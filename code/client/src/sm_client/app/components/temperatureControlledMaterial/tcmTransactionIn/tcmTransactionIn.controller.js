@@ -1,4 +1,4 @@
-// LINT_TAG 45269B3887780AA4AADF9096CC7B761E14F8FDF9D1EA8A3F65426A6F86548FB0
+// LINT_TAG 14CEAD3F56B3A2B4198FBAE71A4B328C12B8CA80025CBC88C82B29F875FD57E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -262,6 +262,13 @@ class TcmTransactionInController extends ComponentController {
             "pageSize": 8
         };
         gridConfig.height = 450;
+        gridConfig.columnFixing = {
+            "enabled": true,
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !self.screenReadOnly,
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
@@ -334,58 +341,81 @@ class TcmTransactionInController extends ComponentController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
-
+        gridConfig.onEditingStart = (e) => {
+            if (e.column && e.column.dataField == 'transactionIn' && this.currentRecord.transactionType != 'Inventory') {
+                e.cancel = true;
+            }
+        };
         return gridConfig;
     }
 
     getGridColumns() {
         let lang = this.vari[0];
-        let columns = [ {
+        let columns = [
+            {
             "alignment": 'center',
+                "dataField":     'transactionIn',
+                "dataType":      'boolean',
+                "caption":       lang.TRANSACTION_IN,
+                "allowEditing":  true,
+                "fixed":         true,
+                "fixedPosition": 'left'
+            },
+            {
+                "alignment":    'center',
             "dataField": 'parentWorkOrder',
+                "allowEditing": false,
             "caption":   lang.WORK_ORDER,
             "visible":   false
         },
         {
             "alignment": 'center',
             "dataField": 'workOrder',
+                "allowEditing": false,
             "caption":   lang.CHILD_WORK_ORDER,
             "visible":   false
         },
         {
             "alignment": 'center',
             "dataField": 'allocationStatus',
+                "allowEditing": false,
             "caption":   lang.ALLOCATION_STATUS,
             "visible":   false
         },
         {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
+                "allowEditing": false,
             "caption":   lang.INVENTORY_ITEM_NUMBER
         },
         {
             "alignment": 'center',
             "dataField": 'inventoryStatus',
+                "allowEditing": false,
             "caption":   lang.INVENTORY_STATUS
         },
         {
             "alignment": 'center',
             "dataField": 'partNumber',
+                "allowEditing": false,
             "caption":   lang.PART_NUMBER
         },
         {
             "alignment": 'center',
             "dataField": 'partDesc',
+                "allowEditing": false,
             "caption":   lang.DESCRIPTION
         },
         {
             "alignment": 'center',
             "dataField": 'lotCode',
+                "allowEditing": false,
             "caption":   lang.LOT_CODE
         },
         {
             "alignment": 'center',
             "dataField": 'container',
+                "allowEditing": false,
             "caption":   lang.CONTAINER
         },
         {
@@ -399,11 +429,13 @@ class TcmTransactionInController extends ComponentController {
         {
             "alignment": 'center',
             "dataField": 'remainingRoomMinutes',
+                "allowEditing": false,
             "caption":   lang.REMAINING_ROOM_MINUTES
         },
         {
             "alignment": 'center',
             "dataField": 'preReleaseNumber',
+                "allowEditing": false,
             "caption":   lang.PRE_RELEASE_NUMBER
         },
         {
@@ -470,7 +502,8 @@ class TcmTransactionInController extends ComponentController {
                                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                                 "loginId":                   this.userData.loginId,
                                 "validateAssetNumber":       validateAssetNumber,
-                                "stockRoomLocation":         this.currentRecord.stockRoomLocation
+                                "stockRoomLocation":         this.currentRecord.stockRoomLocation,
+                                "transactionOutDTO":         this.prepareTransactionOutDTO()
                             };
                             this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
                                 if (data.message) {
@@ -496,8 +529,13 @@ class TcmTransactionInController extends ComponentController {
                                         this.showWarningMessage(data.message);
                                     }
                                 } else {
-                                    if (data.transactionPkList && this.tcmSetup.autoGenLabel == 'T') {
+                                    if (this.tcmSetup.autoGenLabel == 'T') {
+                                        if (data.transactionPkList) {
                                         this.printSheet(data.transactionPkList);
+                                    }
+                                        if (data.transactionOutSnList) {
+                                            this.printSheetList(data.transactionSnList);
+                                        }
                                     }
                                     this.resetScreen();
                                 }
@@ -707,6 +745,7 @@ class TcmTransactionInController extends ComponentController {
                 row.id = this.nextId++;
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber && transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
+                    row.transactionIn = true;
                     this.transactionGridData.push(row);
                 }
             });
@@ -720,6 +759,7 @@ class TcmTransactionInController extends ComponentController {
                     transaction.inventoryItemNumber == row.inventoryItemNumber &&
                     transaction.workOrder == row.workOrder);
                 if (findIndex == -1) {
+                    row.transactionIn = true;
                     this.transactionGridData.push(row);
                 }
             });
@@ -1108,6 +1148,34 @@ class TcmTransactionInController extends ComponentController {
             this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
             this.gtLocationList.unshift({});
         }
+    }
+
+    prepareTransactionOutDTO() {
+        let transactionOutRecords = this.transactionGridData.filter(row => !row.transactionIn);
+        if (transactionOutRecords && transactionOutRecords.length > 0) {
+            return {
+                "containerTransacCB": 'F',
+                "inventoryList":      this.transactionGridData.filter(row => !row.transactionIn),
+                "inventoryStatus":    this.currentRecord.inventoryOutStatus,
+                "locationCode":       this.currentRecord.locationCode,
+                "businessUnit":       this.userData.businessUnit,
+                "loginId":            this.userData.loginId
+            };
+        } else {
+            return null;
+        }
+    }
+
+    printOutSheetList(transactionSnList) {
+        transactionSnList.forEach(sn => this.printOutSheet(sn));
+    }
+
+    printOutSheet(transactionSn) {
+        let params = {
+            "transactionSn": transactionSn,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return downloadFileFromServer('PUT', 'label/printBondingMaterialLabel', params);
     }
 }
 
