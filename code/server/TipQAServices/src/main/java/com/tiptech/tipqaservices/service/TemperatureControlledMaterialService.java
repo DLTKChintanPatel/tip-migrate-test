@@ -1,4 +1,4 @@
-// LINT_TAG CC269E116BD840A12F2BFC4BA27143575FCA5EB494ACD95C16ADC291473E93E3
+// LINT_TAG B12B13E5770A38644DA2D142BF20DCB505FBF080E2382F3EDF43FA34A6C90E08
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -525,7 +525,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                if (workOrder == null && !"OUT".equals(invStatus.getStatus())) {
+                if (!"OUT".equals(invStatus.getStatus())) {
                     success = false;
                     response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
                     response.setErrorValue(invStatus.getTitle());
