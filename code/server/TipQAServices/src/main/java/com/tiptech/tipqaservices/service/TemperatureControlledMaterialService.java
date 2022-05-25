@@ -1,4 +1,4 @@
-// LINT_TAG 13E9A3CF529BF30F7FEEABD9A4BC73160C0AA986015774843A92807FCBF40C1C
+// LINT_TAG 7F5EE0CC48B2FCC475883A1B0D7563CEC7B15F3E72F9D8156A9FB47B57E2A406
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -318,24 +318,8 @@ public class TemperatureControlledMaterialService {
 
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
 
-            //Clearing Cooler Expiration Date and updating Remaining Cooler Minutes
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
-            for (ImMaterialAllocation materialAllocation : materialAllocationRecords) {
-                materialAllocation.setCoolerExpirationDate(null);
-                TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
-                if (transactionInRecord != null) {
-                    Date outDate = dateUtils.getCurrentUTCDate();
-                    Date inDate = transactionInRecord.getInDate();
-                    long diffInMillies = 0;
-                    if (outDate != null && inDate != null) {
-                        diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
-                    }
-                    long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
-                    materialAllocation.setRemainingCoolerMinutes(diff);
-                }
-            }
-            tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
-
+            long transactionSnValue = 0;
+            long transactionSnPreviousValue = inventoryRecord.getTransactionSn();
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
                 inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
@@ -381,10 +365,8 @@ public class TemperatureControlledMaterialService {
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-                    for (ImMaterialAllocation materialAllocation : materialAllocationRecords) {
-                        materialAllocation.setTransactionSn(zNextIdTransactionSn.getNextId());
-                    }
-                    tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
+                    transactionSnValue = zNextIdTransactionSn.getNextId();
+
                     transactionSnList.add(zNextIdTransactionSn.getNextId());
 
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
@@ -419,6 +401,27 @@ public class TemperatureControlledMaterialService {
                     invalidInventoryItems.add(record.getInventoryItemNumber());
                 }
             }
+            //Clearing Cooler Expiration Date and updating Remaining Cooler Minutes
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
+            TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
+            for (ImMaterialAllocation materialAllocation : materialAllocationRecords) {
+                materialAllocation.setCoolerExpirationDate(null);
+                if (transactionSnValue != 0) {
+                    materialAllocation.setTransactionSn(transactionSnValue);
+                }
+
+                if (transactionInRecord != null) {
+                    Date outDate = dateUtils.getCurrentUTCDate();
+                    Date inDate = transactionInRecord.getInDate();
+                    long diffInMillies = 0;
+                    if (outDate != null && inDate != null) {
+                        diffInMillies = Math.abs(outDate.getTime() - inDate.getTime());
+                    }
+                    long diff = TimeUnit.MINUTES.convert(diffInMillies, TimeUnit.MILLISECONDS);
+                    materialAllocation.setRemainingCoolerMinutes(diff);
+                }
+            }
+            tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
         }
 
         if (materialExpirSupOverrides != null) {
@@ -599,29 +602,9 @@ public class TemperatureControlledMaterialService {
         }
         for (IMInventoryTransactionRecordDTO record : records) {
 
-            //Cooler Expiration Date Update
+
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
-            if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
-                    && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
-                    && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
-
-
-                for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
-
-                    if (inventoryRecord.getCoolerLifeMinutes() != null && materialAllocationRecord.getRemainingCoolerMinutes() != null) {
-
-                        Calendar cal = Calendar.getInstance();
-                        Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
-                        cal.setTime(updatedCoolerExpirationDate);
-                        cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
-                        Date result = cal.getTime();
-                        materialAllocationRecord.setCoolerExpirationDate(result);
-                    }
-                }
-                tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
-            }
-
+            long transactionSnUpdatedValue = 0;
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
 
                 TcmInventory inventoryRecordCpy = new TcmInventory();
@@ -679,12 +662,9 @@ public class TemperatureControlledMaterialService {
 
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    transactionSnUpdatedValue = zNextIdTransactionSn.getNextId();
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     transactionSnList.add(zNextIdTransactionSn.getNextId());
-                    for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
-                        materialAllocationRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-                    }
-                    tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
                     //If remaining room minute passed from API then override, use system calculated value otherwise
                     if (canOverride && record.getRemainingRoomMinutes() != null) {
                         inventoryRecord.setRemainingRoomMinutes(record.getRemainingRoomMinutes());
@@ -737,6 +717,29 @@ public class TemperatureControlledMaterialService {
                 } else {
                     invalidIntentoryItems.add(record.getInventoryItemNumber());
                 }
+            }
+
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
+            if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
+                    && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
+                    && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
+
+                //Cooler Expiration Date Update
+                for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
+                    if (transactionSnUpdatedValue != 0) {
+                        materialAllocationRecord.setTransactionSn(transactionSnUpdatedValue);
+                    }
+                    if (inventoryRecord.getCoolerLifeMinutes() != null && materialAllocationRecord.getRemainingCoolerMinutes() != null) {
+
+                        Calendar cal = Calendar.getInstance();
+                        Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
+                        cal.setTime(updatedCoolerExpirationDate);
+                        cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
+                        Date result = cal.getTime();
+                        materialAllocationRecord.setCoolerExpirationDate(result);
+                    }
+                }
+                tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
             }
         }
         if (materialExpirSupOverrides != null) {
