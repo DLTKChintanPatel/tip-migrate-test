@@ -113,33 +113,34 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
             },
         };
 
-        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then((data: SaveCountryCodeResponseDTO) => {
-            let self = this;
-            if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-            } else if (data.gCountryCode) {
-                let countryCodeRecord = data.gCountryCode;
-                countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
-                let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                if (index != -1) {
-                    self.domain.originalGridData[index] = countryCodeRecord;
-                } else {
-                    self.domain.originalGridData.push(countryCodeRecord);
-                }
+        this.countryCodeFormViewService.saveOrUpdateCountryCode(params)
+            .subscribe((data: SaveCountryCodeResponseDTO) => {
+                let self = this;
+                if (data.message) {
+                    let message = data.message;
+                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else if (data.gCountryCode) {
+                    let countryCodeRecord = data.gCountryCode;
+                    countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
+                    let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
+                    if (index != -1) {
+                        self.domain.originalGridData[index] = countryCodeRecord;
+                    } else {
+                        self.domain.originalGridData.push(countryCodeRecord);
+                    }
 
-                index = self.domain.currentCountryCodeGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                if (index != -1) {
-                    self.domain.currentCountryCodeGridResults[index] = countryCodeRecord;
-                } else {
-                    self.domain.currentCountryCodeGridResults.push(countryCodeRecord);
+                    index = self.domain.currentCountryCodeGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
+                    if (index != -1) {
+                        self.domain.currentCountryCodeGridResults[index] = countryCodeRecord;
+                    } else {
+                        self.domain.currentCountryCodeGridResults.push(countryCodeRecord);
+                    }
+                    self.domain.currentSelectedRecord = countryCodeRecord;
+                    self.changeRecordTo(countryCodeRecord);
+                    this.clearDomainFlags();
                 }
-                self.domain.currentSelectedRecord = countryCodeRecord;
-                self.changeRecordTo(countryCodeRecord);
-                this.clearDomainFlags();
-            }
-        });
+            });
     }
 
 

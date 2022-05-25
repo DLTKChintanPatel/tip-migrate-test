@@ -94,4 +94,13 @@ export class AngularDataService {
         this.dataService.pollForLoggedInUsers("ServiceCall");
     }
 
+    // server calls
+    getCountryCodeQueryResult(params: any) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params: any) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
+    }
+
 }

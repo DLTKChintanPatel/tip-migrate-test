@@ -46,7 +46,6 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
     }
 
     clearQuery(){
-        // log.info( 'clearQuery' );
         this.domain.queryData = {
             active: true,
             countryName: null,
@@ -55,32 +54,30 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
     }
 
     queryData(){
-        // log.info( 'queryData' );
         let params : CountryCodeQueryRequestDTO = {
             countryCode: this.domain.queryData.countryCode,
             countryName: this.domain.queryData.countryName,
             rstatus: this.domain.queryData.active == true ? "A" : "I"
         };
-        this.countryCodeQueryService.getCountryCodeList( params )
-            .then( (data: CountryCodeQueryResponseDTO) => {
-                // log.info( 'countryCodeList: ', data );
-                if ( data.message ) {
+        this.countryCodeQueryService.getCountryCodeList(params)
+            .subscribe((data: CountryCodeQueryResponseDTO) => {
+                if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData;
-                    if(data.countryCodeList != null) {
+                    if (data.countryCodeList != null) {
                         modifiedData = data.countryCodeList.map(row => {
                             row["dateModifiedValue"] = dateToFrmtDateDetailed(row.dateModified);
                             return row;
                         });
                     }
-                    
+
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist");
                 }
-            } );
+            });
     }
 }

@@ -1,6 +1,6 @@
 import { GCountryCode } from '../domain/gCountryCode.model';
 
-export class SaveCountryCodeRequestDTO {
+export interface SaveCountryCodeRequestDTO {
     gCountryCode?: GCountryCode;
     
 }

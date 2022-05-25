@@ -1,5 +1,5 @@
 import { BaseDTO } from './baseDTO.model';
 
-export class SuccessDTO extends BaseDTO {
+export interface SuccessDTO extends BaseDTO {
     success?: boolean;
 }

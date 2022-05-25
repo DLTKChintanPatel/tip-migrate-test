@@ -1,4 +1,4 @@
-export class BaseDTO {
+export interface BaseDTO {
     message?: string;
     messageType?: string;
 }

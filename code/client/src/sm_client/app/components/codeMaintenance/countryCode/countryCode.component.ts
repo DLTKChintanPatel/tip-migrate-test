@@ -102,15 +102,17 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
                             "rstatus": 'A'
                         }
                     };
-                    this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then((data : SaveCountryCodeResponseDTO) => {
-                        if (!data.success) {
-                            let warningMessage = data.message;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.removeFromGrid();
-                            this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist", {}, { "reload": "app.codemaintenance.countrycode.countrycodelist" });
-                       }
-                    });
+                    this.countryCodeService.deleteOrReactivateCountryCodeRecord(params)
+                        .subscribe((data: SaveCountryCodeResponseDTO) => {
+                            if (!data.success) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.removeFromGrid();
+                                this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist", {}, 
+                                { "reload": "app.codemaintenance.countrycode.countrycodelist" });
+                            }
+                        });
                 }
             });
     }
@@ -123,15 +125,17 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
             }
         };
 
-        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then((data : SaveCountryCodeResponseDTO) => {
-            if (!data.success) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-                this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist", {}, { "reload": "app.codemaintenance.countrycode.countrycodelist" });
-            }
-        });
+        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params)
+            .subscribe((data: SaveCountryCodeResponseDTO) => {
+                if (!data.success) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.removeFromGrid();
+                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist", {},
+                        { "reload": "app.codemaintenance.countrycode.countrycodelist" });
+                }
+            });
     }
 
     removeFromGrid() {
