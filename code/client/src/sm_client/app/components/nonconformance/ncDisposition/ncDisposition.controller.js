@@ -1,4 +1,4 @@
-// LINT_TAG B60B557F7FCACA831D3D55AF702FB64DEB530DC7E8D76D47C67B415D81FF2C0D
+// LINT_TAG B5E816BF1203AA5B623CF6883BB4EADFB9ED1C0CC3FB636916E17FEF054AD1DA
 
 'use strict';
 import $log from 'hlog';
@@ -5160,6 +5160,7 @@ class ncDispositionController extends NonconformanceController {
                     this.displayErrorMessage(message);
                 } else {
                     this.ncLineItem.childNc = data.ncRecord;
+                    this.loadUILayout();
                 }
             });
         }

@@ -1,4 +1,4 @@
-// LINT_TAG B98C380E19135B4AA36A8CC4E4AA735EF74B391474E2272E4EAC9268DCE519EA
+// LINT_TAG A69C45C5FB5530B26202DEF84F8F672D5323932254DE2295B0603F5C8AAF0F88
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,7 @@ class SFEClockController extends ComponentController {
         this.sfeClockGridData = [];
         this.sfeClockgridCanEdit = false;
         this.sfeMultiClockScreenViewOnly = false;
-
+        this.multiClockedInPendingData = {};
         $log.info("SFEClockController: ", scthis);
     }
 
@@ -487,6 +487,9 @@ class SFEClockController extends ComponentController {
     }
 
     sfeMultiClockSaveAllInternalClockInRecord(clockInDataList) {
+        if (isNull(clockInDataList)) {
+            clockInDataList = {};
+        }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
         return Promise.all(promises)
             .then(responses => {

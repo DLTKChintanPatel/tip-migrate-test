@@ -1,4 +1,4 @@
-// LINT_TAG 4439C94A1D9E255B02C7C08E0BD5C5D7F4575071056E20C11294FC311C30B08
+// LINT_TAG 8227FA3C541C80E528797A60F345B7FB9C08EFCCE21D3358C671027EB60A0A7
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2227,12 +2227,7 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = null;
-                    if (!this.domain.isShopFloorNc) {
-                        stateToGo = 'app.nonconformance.ncdisposition';
-                    } else {
-                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
-                    }
+                    let stateToGo = this.domain.stateToReturn;
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -3971,7 +3966,7 @@ class NonconformanceController extends ComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
         this.ncWorkflowUpdated = false;
-        this.scope.$emit("UPDATE_STEP_NC_STATUS");
+        this.ncscope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {

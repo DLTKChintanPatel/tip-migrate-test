@@ -1,4 +1,4 @@
-// LINT_TAG D1DA616F9B37BA0F920CD95A8199AFA308983084F7B99DE63FD950F883321D4B
+// LINT_TAG 1625FACFD507E3B844701702BC089CB69776116F2985692D7B1858432053A55A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1305,7 +1305,7 @@ class ShopFloorExecutionService {
                 "dataField": 'lotNumber',
                 "caption":   lang.LOT_CODE
             },
-        
+
             {
                 "alignment": "center",
                 "dataField": 'expirationDate',
