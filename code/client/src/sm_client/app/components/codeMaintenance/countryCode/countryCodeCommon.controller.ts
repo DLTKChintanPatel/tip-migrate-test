@@ -4,8 +4,6 @@ import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import {CountryCodeDomain} from './countryCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import {AppEvent} from '../../../appEvent/event.class';
-import {AppEventType} from '../../../appEvent/event.type';
 
 
 export class CountryCodeCommonController extends BaseComponentController {

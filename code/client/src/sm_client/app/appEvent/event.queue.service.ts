@@ -10,7 +10,7 @@ export class EventQueueService<T,R> {
     return this.eventBroker.pipe(filter(event => event.type === eventType));
   }
 
-  dispatch(event: AppEvent<T,R>): void {
+  private dispatch(event: AppEvent<T,R>): void {
     this.eventBroker.next(event);
   }
 
