@@ -1,4 +1,4 @@
-// LINT_TAG 3CE0EFC0489D37EFA7AF2E2713649311E77753877AE11B787FF2D2810ED7C62F
+// LINT_TAG F3918F76B2F2621E80260F8338CE7D92C2FF180A81E3D8EC21E1BD67D5B50EC7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -882,7 +882,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
-        this.QEValue = this.QEValue.toUpperCase().trim();
+        this.QEValue = this.getQEValueForQuery(fromDashboard, dashboardParams);
         this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
@@ -20369,6 +20369,14 @@ class ShopFloorExecutionController extends ComponentController {
         // let opRecord = this.domain.opGridResults[this.domain.opResIndex];
         // return opRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text)
         return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
+    }
+
+    getQEValueForQuery(fromDashboard, dashboardParams) {
+        let QEValue = this.QEValue.toUpperCase().trim();
+        if (fromDashboard && dashboardParams.QEValue) {
+            QEValue = dashboardParams.QEValue.toUpperCase().trim();
+        }
+        return QEValue;
     }
 }
 

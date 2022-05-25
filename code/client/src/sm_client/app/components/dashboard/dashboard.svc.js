@@ -1,4 +1,4 @@
-// LINT_TAG A99655356951EB5E9D0364D48E203F7F773F0EAC805A9298E2FB0F959FBD27BF
+// LINT_TAG 89C6AF173E25B3325E53183672E58A03DCFECDCADB6BC3EA3684A999BC477B20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1244,7 +1244,8 @@ class DashboardService {
                                 let params = {
                                     "loginId":           options.data.loginid,
                                     "isActionItemQuery": true,
-                                    "isFromDashboard":   true
+                                    "isFromDashboard":   true,
+                                    "QEChoice":          "SN"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
@@ -2389,7 +2390,8 @@ class DashboardService {
                                 let params = {
                                     "approvalGroup":   options.data.approvalGroup,
                                     "isWitnessQuery":  true,
-                                    "isFromDashboard": true
+                                    "isFromDashboard": true,
+                                    "QEChoice":        "SN"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
@@ -2413,7 +2415,8 @@ class DashboardService {
                                 let params = {
                                     "approvalGroup":     options.data.approvalGroup,
                                     "isInspectionQuery": true,
-                                    "isFromDashboard":   true
+                                    "isFromDashboard":   true,
+                                    "QEChoice":          "SN"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';

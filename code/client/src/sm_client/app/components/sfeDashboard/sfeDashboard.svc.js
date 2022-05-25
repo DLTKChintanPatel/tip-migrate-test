@@ -1,6 +1,7 @@
-// LINT_TAG 348C8D1ECFBF2C7A3CA4794384E86DD01FE5CD38F1C0B2DB482955BD12477452
+// LINT_TAG C3FBF87CFC3C45599E6F935B0262A274841AF2F9B6E078CDC1433E168BA3E699
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class SfeDashboardService  {
     constructor(dataService) {
@@ -299,9 +300,27 @@ class SfeDashboardService  {
                 "caption":   lang.PART_NUMBER,
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -352,6 +371,24 @@ class SfeDashboardService  {
 
         ];
         return columns;
+    }
+
+    navigateToScreen(self, businessUnit, navigateToState, params) {
+        let menuAccessMap = lodash.get(self.userData, 'menuAccessMap');
+        let menuItem = lodash.get(params, 'menuAccessMap');
+        let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
+        if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
+            self.$state.go(navigateToState, { "data": { "params": params } } );
+        } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
+            self.warningMessage = self.vari[0].NO_ACCESS;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+    }
+
+    checkNavigatePermissionToState(self, menuAccessMap, menuItem) {
+        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
+            && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
     }
 
     static factory(dataService) {
