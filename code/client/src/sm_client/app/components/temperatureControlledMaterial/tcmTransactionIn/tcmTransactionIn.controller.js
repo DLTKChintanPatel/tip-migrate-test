@@ -1,4 +1,4 @@
-// LINT_TAG B04408FA481BA4CF0D8C47ED42F122DD694BE28A6671F3C7CF7225A26079EFD0
+// LINT_TAG 36202075A16AA90A93685350AA9D7B55572272C789E6E69A56EB30B946D192E6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -534,7 +534,7 @@ class TcmTransactionInController extends ComponentController {
                                         this.printSheet(data.transactionPkList);
                                     }
                                         if (data.transactionOutSnList) {
-                                            this.printSheetList(data.transactionSnList);
+                                            this.printOutSheetList(data.transactionOutSnList);
                                         }
                                     }
                                     this.resetScreen();
@@ -775,14 +775,6 @@ class TcmTransactionInController extends ComponentController {
 
     inventoryStatusChanged() {
 
-    }
-
-    inventoryOutStatusChanged() {
-        if (!this.currentRecord || !this.inventoryOutStatusListData) {
-            return;
-        }
-        this.selectedInventoryStatus =  this.inventoryOutStatusListData.filter((data)=> data.title == this.currentRecord.inventoryStatus)[0];
-        this.openContainerTransaction =  this.selectedInventoryStatus.dfltOpnCntnrTransVal == "T" ? true : false;
     }
 
     inventoryOutStatusDisabled () {
@@ -1158,10 +1150,11 @@ class TcmTransactionInController extends ComponentController {
     }
 
     prepareTransactionOutDTO() {
+        let selectedInventoryOutStatus =  this.inventoryOutStatusListData.filter((data)=> data.title == this.currentRecord.inventoryOutStatus)[0];
         let transactionOutRecords = this.transactionGridData.filter(row => !row.transactionIn);
         if (transactionOutRecords && transactionOutRecords.length > 0) {
             return {
-                "containerTransacCB": 'F',
+                "containerTransacCB": selectedInventoryOutStatus.dfltOpnCntnrTransVal,
                 "inventoryList":      this.transactionGridData.filter(row => !row.transactionIn),
                 "inventoryStatus":    this.currentRecord.inventoryOutStatus,
                 "locationCode":       this.currentRecord.locationCode,
