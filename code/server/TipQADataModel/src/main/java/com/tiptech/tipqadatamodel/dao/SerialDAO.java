@@ -1,4 +1,4 @@
-// LINT_TAG 63C5A20BD1604EC87EA9CF26FEA02614045726353CBF2C694782EE2D4EFE3C06
+// LINT_TAG CC20D4C102D664CE2E05F99904EEEA25FC7D30620F9644D6CF59C753D1164731
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -356,7 +357,17 @@ public class SerialDAO extends BaseDAO {
 //        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
 
-        List<SnTransCurr> qlist = query.list();
+        List<SnTransCurr> qlist;
+        try {
+             qlist = query.list();
+        } catch (Exception e) {
+            logger.error("Single quote query: " + query.getQueryString());
+            logger.error("Single quote query parameter: BU List: " + StringUtils.join(buList, ", "));
+            logger.error("Single quote query parameter: Serial Number: " + serialNum);
+            logger.error("Single quote exception: " + e.getMessage(), e);
+            throw e;
+        }
+
         SnTransCurr response = null;
         if ( qlist != null && qlist.size() > 0 ) {
             // most recent record

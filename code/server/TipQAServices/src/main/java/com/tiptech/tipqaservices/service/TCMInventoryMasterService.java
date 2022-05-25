@@ -1,4 +1,4 @@
-// LINT_TAG DB9039063AEEE957D36C7EAF0B541215BD85B8FF5A819250580F9B9696E324B3
+// LINT_TAG A926B5D7ABB8D1A5D24CEE831363804DC13605096A85D64D200A982247BA8EF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,7 +582,8 @@ public class TCMInventoryMasterService {
             cal.add(Calendar.DAY_OF_YEAR, idays);
             inventory.setLifeLimitExpDate(cal.getTime());
         }
-
+        inventory.setPartBuyer(partObj.getPartBuyer());
+        inventory.setPartPlanner(partObj.getPartPlanner());
         inventory.setRevision(inventory.getRevision() + 1);
         inventory.setDateRevised(now);
         inventory.setRevisedBy(currentLoggedInUser);
