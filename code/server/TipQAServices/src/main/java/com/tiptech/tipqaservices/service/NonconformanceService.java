@@ -1,4 +1,4 @@
-// LINT_TAG 5D5B33823B43A1E98013AC6910E88960E416CE37FF3A0B6576DE5D1418CD9174
+// LINT_TAG CAB2AF313EA235E06F6EAD9189CC5F9B7221FC84F359D57745AA71AE7BD5B466
 
 package com.tiptech.tipqaservices.service;
 
@@ -6181,6 +6181,59 @@ public class NonconformanceService {
                     }
                     if (!(res.getTaskPlanTemplates() != null && res.getTaskPlanTemplates().size() > 1 && res.isTypeTemplateRel()
                             && !isNullorEmpty(nclineD.getDisposition()) && "T".equals(nclineD.getDetailTaskPlanReq()))) {
+                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+                    }
+                }
+            }
+        }
+
+        return response;
+    }
+
+    public NclineListDTO creationOfChildNcNeededForDiscrepancy(NclineListDTO req) throws Exception {
+        NclineListDTO response = new NclineListDTO();
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+        if(req.getNcLineList().size() == 0){
+            return response;
+        }
+        List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
+        boolean isNew = true;
+        Ncline ncline =  req.getNcLineList().get(0);
+        Ncline fetchedNcline = null;
+        for (int i = 0; i < nclineListFromDb.size(); i++) {
+            if ( nclineListFromDb.get(i).getNcLetter().equals(ncline.getNcLetter()) ) {
+                isNew = false;
+                fetchedNcline = nclineListFromDb.get(i);
+                break;
+            }
+        }
+
+        Ncline updatesNcline = new Ncline();
+        Ncline  nclineUpdate = null;
+        BeanUtils.copyProperties(ncline, updatesNcline,getNullPropertyNames(ncline));
+        if(isNew) {
+            nclineUpdate = updatesNcline;
+        }
+        if((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
+                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()) && "F".equals(ncType.getActivateDis())))
+                {
+            GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(updatesNcline.getDisposition(), businessUnitList);
+            if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNcline.getChildDocNcsn() && updatesNcline.getChildDocNcsn() == 0) && "F".equals(ncType.getActivateDis())) {
+                List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+                NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+                if ("T".equals(ncPwadmin.getAllowDocumentCreation())) {
+                    NcBaseDTO param = new NcBaseDTO();
+                    NcTaskPlanTemplatesDTO res = null;
+                    param.setBusinessUnit(ncline.getBusinessUnit());
+                    param.setDisposition(ncline.getDisposition());
+                    param.setNcType(ncRecord.getNcType());
+                    if (req != null && req.validate()) {
+                        res = nonconformanceTaskService.getTaskPlanTemplate(param);
+                    }
+                    if (!(res.getTaskPlanTemplates() != null && res.getTaskPlanTemplates().size() > 1 && res.isTypeTemplateRel()
+                            && !isNullorEmpty(ncline.getDisposition()) && "T".equals(ncline.getDetailTaskPlanReq()))) {
                         response.setMessage("FORCE_TO_CREATE_CHILD_NC");
                     }
                 }
