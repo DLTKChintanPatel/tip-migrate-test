@@ -1,4 +1,4 @@
-// LINT_TAG B12B13E5770A38644DA2D142BF20DCB505FBF080E2382F3EDF43FA34A6C90E08
+// LINT_TAG 13E9A3CF529BF30F7FEEABD9A4BC73160C0AA986015774843A92807FCBF40C1C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -381,6 +381,10 @@ public class TemperatureControlledMaterialService {
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    for (ImMaterialAllocation materialAllocation : materialAllocationRecords) {
+                        materialAllocation.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    }
+                    tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
                     transactionSnList.add(zNextIdTransactionSn.getNextId());
 
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
@@ -596,36 +600,35 @@ public class TemperatureControlledMaterialService {
         for (IMInventoryTransactionRecordDTO record : records) {
 
             //Cooler Expiration Date Update
+            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
             if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
                     && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
-                List<ImMaterialAllocationTransactionInDTO> materialAllocationRecordData = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
-                List<ImMaterialAllocation> materialAllocationRecords = new ArrayList<>();
 
-                for (ImMaterialAllocationTransactionInDTO materialData : materialAllocationRecordData) {
-                    ImMaterialAllocation materialAllocationRecord = new ImMaterialAllocation();
-                    BeanUtils.copyProperties(materialData, materialAllocationRecord);
 
-                    if (materialData.getCoolerLifeMinutes() != null && materialData.getRemainingCoolerMinutes() != null) {
-                        Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
+                for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
+
+                    if (inventoryRecord.getCoolerLifeMinutes() != null && materialAllocationRecord.getRemainingCoolerMinutes() != null) {
+
                         Calendar cal = Calendar.getInstance();
+                        Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
                         cal.setTime(updatedCoolerExpirationDate);
-                        cal.add(Calendar.MINUTE, materialData.getRemainingCoolerMinutes().intValue());
+                        cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
                         Date result = cal.getTime();
                         materialAllocationRecord.setCoolerExpirationDate(result);
                     }
-
-                    materialAllocationRecords.add(materialAllocationRecord);
                 }
                 tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
             }
 
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
 
+                TcmInventory inventoryRecordCpy = new TcmInventory();
+                BeanUtils.copyProperties(inventoryRecord, inventoryRecordCpy);
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
                 // null check was added when api was added but caused issue with spit qty not saving
                 if (inventoryRecord != null || !req.isFromAPI()) {
                     if(inventoryRecord == null) {
@@ -678,7 +681,10 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     transactionSnList.add(zNextIdTransactionSn.getNextId());
-
+                    for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
+                        materialAllocationRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                    }
+                    tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
                     //If remaining room minute passed from API then override, use system calculated value otherwise
                     if (canOverride && record.getRemainingRoomMinutes() != null) {
                         inventoryRecord.setRemainingRoomMinutes(record.getRemainingRoomMinutes());
@@ -694,10 +700,17 @@ public class TemperatureControlledMaterialService {
                         transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                     }
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
-                    BeanUtils.copyProperties(inventoryRecord, inventoryHist);
 
                     List<Object> saveObjectList = new ArrayList<>();
-                    saveObjectList.add(inventoryRecord);
+                    if ("WorkOrder".equals(req.getTransactionType())) {
+                        inventoryRecordCpy.setTransactionSn(inventoryRecord.getTransactionSn());
+                        BeanUtils.copyProperties(inventoryRecordCpy, inventoryHist);
+                        saveObjectList.add(inventoryRecordCpy);
+                    } else {
+                        BeanUtils.copyProperties(inventoryRecord, inventoryHist);
+                        saveObjectList.add(inventoryRecord);
+                    }
+
                     saveObjectList.add(inventoryHist);
                     saveObjectList.add(transactionRecord);
                     saveObjectList.add(transactionOutRecord);

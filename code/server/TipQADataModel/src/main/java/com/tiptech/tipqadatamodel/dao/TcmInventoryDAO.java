@@ -1,4 +1,4 @@
-// LINT_TAG 6D9573579E370348B0678CCAA4CB6ED07893F35CBF8A02C9D0107914C1201EC3
+// LINT_TAG 4580A1E659DFD90AD206203C907FF4F54B2074C486C204E9491F463C2ADB22E7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1037,7 +1037,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
-        sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("        TCM_TRANSACTION.INVENTORY_STATUS, ");
         sql.append("        TCM_INVENTORY.TOOL_NUM, ");
         sql.append("        TCM_INVENTORY.PO_NUMBER, ");
         sql.append("        TCM_INVENTORY.PO_RELEASE_NUM, ");
@@ -1108,8 +1108,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        AND IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
-        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = IM_MATERIAL_ALLOCATION.TRANSACTION_SN ");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ");
 
         for (String join : qOptions.getJoins()) {
             sql.append(join);
