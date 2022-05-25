@@ -10,8 +10,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o220525a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -29,7 +29,7 @@ BEGIN
         BEGIN
           Execute Immediate 'UPDATE G_PLAN_APPR SET SPEC_INST_SN = 0 WHERE SPEC_INST_SN IS NULL';
         EXCEPTION
-          WHEN column_exists THEN
+          WHEN column_not_exists THEN
             NULL;
         END;
           
