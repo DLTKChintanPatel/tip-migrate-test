@@ -1577,7 +1577,8 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.LOT_CODE,")
                 .add("TCM_TRANSACTION.CONTAINER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES");
+                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER");
                 
         sql.add("FROM TCM_TRANSACTION");
 
@@ -1596,6 +1597,11 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
+        sql.add("LEFT JOIN IM_MATERIAL_ALLOCATION ON (")
+                .add("IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER")
+                .add("AND")
+                .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
+
         sql.add("WHERE TCM_TRANSACTION.TCM_TRANSACTION_PK = :transactionId")
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
@@ -1609,8 +1615,11 @@ public class TCMInventoryMasterService {
     //        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
             query.setParameter("businessUnit", businessUnit);
 
-            Object[] rawQResult = (Object[]) query.getSingleResult();
-            response = new MaterialInfoResponseDTO(rawQResult);
+
+            List<Object[]> rawQResult = query.getResultList();
+            if(rawQResult != null && !rawQResult.isEmpty()) {
+                response = new MaterialInfoResponseDTO(rawQResult.get(0));
+            }
         } finally {
             if (session != null) {
                 session.close();
@@ -1899,6 +1908,7 @@ public class TCMInventoryMasterService {
                 label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
             }
         }
+        label.setWorkOrder(materialLabelInfo.getWorkOrder());
         label.setPartNumber(materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -2004,6 +2014,7 @@ public class TCMInventoryMasterService {
                     label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
                 }
             }
+            label.setWorkOrder(materialLabelInfo.getWorkOrder());
             label.setPartNumber(materialLabelInfo.getPartNumber());
             label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
 
