@@ -1,4 +1,4 @@
-// LINT_TAG 494E89BBF00CF35F750E571B99A2C2DF35B80FEA3DFE79226100CEC8ECB46E31
+// LINT_TAG FA03D99A14128439B64DB61FFFE36685265BED881815343400E743BB441743F9
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -306,7 +306,8 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
-        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE \n");
+        sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE, \n");
+        sql.append("WOS.BUSINESS_UNIT \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
         sql.append("LEFT JOIN G_WORK_ORDERS WO ON  WOS.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
@@ -345,6 +346,7 @@ public class SFEDashboardDAO extends BaseDAO {
             record.setStepOrderSub((element[12] != null) ? ((BigDecimal) element[12]).longValue() : 0L);
             record.setPrioritySequence((element[13] != null) ? ((BigDecimal) element[13]).longValue() : 0L);
             record.setOperationType((String) element[14]);
+            record.setBusinessUnit((String) element[15]);
             workAssignmentsList.add(record);
         }
         return workAssignmentsList;

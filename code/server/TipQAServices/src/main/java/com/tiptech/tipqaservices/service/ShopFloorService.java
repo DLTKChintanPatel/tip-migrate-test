@@ -1,4 +1,4 @@
-// LINT_TAG 10B6919DAB835DF2C9942FC0B8BABCF0CAE8040D67FB5F2F1AB13B9743CC24C9
+// LINT_TAG 9C27535605CCC0608363E92428F5CD7ED22A798ED582A7EADE9155E4D0825E54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -625,7 +625,7 @@ public class ShopFloorService {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
             stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
         } else {
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+            QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
         }
 
