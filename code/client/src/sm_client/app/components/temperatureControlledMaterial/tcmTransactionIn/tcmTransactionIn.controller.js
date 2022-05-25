@@ -1154,7 +1154,7 @@ class TcmTransactionInController extends ComponentController {
         let transactionOutRecords = this.transactionGridData.filter(row => !row.transactionIn);
         if (transactionOutRecords && transactionOutRecords.length > 0) {
             return {
-                "containerTransacCB": selectedInventoryOutStatus.dfltOpnCntnrTransVal,
+                "containerTransacCB": selectedInventoryOutStatus != null ? selectedInventoryOutStatus.dfltOpnCntnrTransVal : null,
                 "inventoryList":      this.transactionGridData.filter(row => !row.transactionIn),
                 "inventoryStatus":    this.currentRecord.inventoryOutStatus,
                 "locationCode":       this.currentRecord.locationCode,
