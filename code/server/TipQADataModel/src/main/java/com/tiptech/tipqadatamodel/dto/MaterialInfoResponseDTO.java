@@ -31,6 +31,8 @@ public class MaterialInfoResponseDTO {
     @JsonProperty(value = "expirationDate")
     private Date expiresAt;
     private BigDecimal remainingRoomMinutes;
+    @JsonProperty(value = "workOrder")
+    private String workOrder;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
         setDescription((String)rawQResult[1]);
@@ -42,5 +44,6 @@ public class MaterialInfoResponseDTO {
         setContainerCode((String)rawQResult[7]);
         setExpiresAt(rawQResult[8] != null ? new Date(((Timestamp) rawQResult[8]).getTime()) : null);
         setRemainingRoomMinutes((BigDecimal) rawQResult[9]);
+        setWorkOrder((String)rawQResult[10]);
     }
 }
