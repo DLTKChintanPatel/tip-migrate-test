@@ -1,4 +1,4 @@
-// LINT_TAG D7BF9359B04668886D9ADAF22A0B5FD0D2CA603AA9DFAC9F82FB02D24130ADE3
+// LINT_TAG B04408FA481BA4CF0D8C47ED42F122DD694BE28A6671F3C7CF7225A26079EFD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -786,13 +786,17 @@ class TcmTransactionInController extends ComponentController {
     }
 
     inventoryOutStatusDisabled () {
-        return (lodash.get(this.currentRecord, "transactionType", "") != "Inventory")
+        let disabledInventoryOutStatus = (lodash.get(this.currentRecord, "transactionType", "") != "Inventory")
                     || !this.allowOutStatus();
+        if (disabledInventoryOutStatus) {
+            this.currentRecord.inventoryOutStatus = "";
+        }
+        return disabledInventoryOutStatus;
     }
 
     allowOutStatus() {
         return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
-            return transData.transactIn;
+            return (transData.transactionIn == false);
         });
     }
 
