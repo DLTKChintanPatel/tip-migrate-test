@@ -6,10 +6,13 @@ import { FormsModule } from '@angular/forms';
 import { ComponentModule } from './components/components.module';
 import { commonAJSProviders, rootScopeProvider, sharedAJSProviders } from './common/ajs-upgraded-providers';
 import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
 
 @NgModule({
   imports: [
     BrowserModule,
+    HttpClientModule,
     UpgradeModule,
     UIRouterUpgradeModule,
     CommonModule,
@@ -19,7 +22,8 @@ import { CommonModule } from '@angular/common';
   providers: [
     rootScopeProvider, 
     ...commonAJSProviders,
-    ...sharedAJSProviders
+    ...sharedAJSProviders,
+    httpInterceptorProviders
   ]
 })
 
