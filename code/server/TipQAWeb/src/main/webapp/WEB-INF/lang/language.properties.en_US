@@ -11418,3 +11418,5 @@ RISK_COMMENTS = Risk Comments
 LOCATION_DESC = Location Description
 VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION=Host Step %1% Sub-Step %2% cannot be associated to a higher Step %1% Sub-Step 1 Parent operation.
 FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents failed to process\:%1%
+INVENTORY_IN_STATUS = Inventory In Status
+INVENTORY_OUT_STATUS = Inventory Out Status
