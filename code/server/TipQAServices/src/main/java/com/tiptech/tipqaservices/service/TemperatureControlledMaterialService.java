@@ -609,7 +609,9 @@ public class TemperatureControlledMaterialService {
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
 
                 TcmInventory inventoryRecordCpy = new TcmInventory();
-                BeanUtils.copyProperties(inventoryRecord, inventoryRecordCpy);
+                if(inventoryRecord !=null) {
+                    BeanUtils.copyProperties(inventoryRecord, inventoryRecordCpy);
+                }
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
