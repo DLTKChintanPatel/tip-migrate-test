@@ -907,7 +907,9 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
+    public List<ViewTransactionDTO> getViewTransactionQueryList(
+            QueryOptionsDTO qOptions, String rStatus, String businessUnit,
+            List<String> businessUnitList, int limit, String timeZone) {
         StringBuilder sql = new StringBuilder(4096);
 
         sql.append("SELECT DISTINCT \n");
@@ -1025,6 +1027,10 @@ public class TcmInventoryDAO extends BaseDAO{
         
         for(Object[] element : queryResponse) {
             ViewTransactionDTO viewTransactionDTO = new ViewTransactionDTO(element);
+            if(viewTransactionDTO.getDateOfInventory() != null) {
+                Date dateInBUTZ = dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone);
+                viewTransactionDTO.setDateOfInventory(dateInBUTZ);
+            }
             response.add(viewTransactionDTO);
         }
         

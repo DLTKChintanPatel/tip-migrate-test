@@ -1402,7 +1402,9 @@ public class TCMInventoryMasterService {
             maxplus = max + 1;
         }
 
-        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus);
+        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(
+                qOptions, request.getrStatus(), userInfo.getBusinessUnit(),
+                businessUnitList, maxplus, userInfo.getTimeZoneInfo().getTimeZone());
         if (transactionList != null && max > 0 && transactionList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
