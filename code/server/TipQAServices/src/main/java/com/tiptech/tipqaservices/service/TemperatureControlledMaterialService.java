@@ -1,4 +1,4 @@
-// LINT_TAG CD55F0A32698C6C34280E1DD697D04E0224DA8540F6AAB6FEEBB21B85B463759
+// LINT_TAG CC269E116BD840A12F2BFC4BA27143575FCA5EB494ACD95C16ADC291473E93E3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -730,6 +730,10 @@ public class TemperatureControlledMaterialService {
             tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         }
         TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO(transactionSnList);
+        if (!isNull(req.getTransactionOutDTO())) {
+            TcmTransactionSnListResponseDTO transactionOutResponse = saveTcmTransactionOutRecord(req.getTransactionOutDTO());
+            response.setTransactionOutSnList(transactionOutResponse.getTransactionSnList());
+        }
         if (transactionSnList.size() > 0) {
             response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
         }
@@ -879,7 +883,7 @@ public class TemperatureControlledMaterialService {
         List<BondingMaterialLabel> labelContents = new ArrayList<>();
         TcmBondingMaterialLabelDTO bondingMaterialInfo = this.getBondingMaterialInformation(request);
         BondingMaterialLabel label = new BondingMaterialLabel();
-        
+
         label.setLotCode(bondingMaterialInfo.getLotCode());
         if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")) {
             label.setManufacturer(request.getBusinessUnit());
@@ -982,7 +986,7 @@ public class TemperatureControlledMaterialService {
         reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
         return response;
     }
-    
+
     public ValidateResponseDTO warningOverdueFreezerOrCoolerCalibrations(GtToolNumRequestDTO request) throws SQLException{
         ValidateResponseDTO response = new ValidateResponseDTO();
         response.setValid(true);
