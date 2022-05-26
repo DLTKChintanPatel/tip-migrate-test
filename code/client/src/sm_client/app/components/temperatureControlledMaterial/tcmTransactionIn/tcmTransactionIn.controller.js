@@ -930,13 +930,15 @@ class TcmTransactionInController extends ComponentController {
 
     printSheet(transactionPkList) {
         let transactionIdList = transactionPkList.map(id => id.toString());
-        let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "transactionIdList": transactionIdList,
-            "transactionId":     null,
-            "rStatus":           null,
-        };
-        return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
+        transactionIdList.forEach(transact => {
+            let params = {
+                "businessUnit":      this.userData.businessUnit,
+                "transactionIdList": [],
+                "transactionId":     transact,
+                "rStatus":           null,
+            };
+            return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
+        });
     }
 
     openAssetNumberFindForm() {
