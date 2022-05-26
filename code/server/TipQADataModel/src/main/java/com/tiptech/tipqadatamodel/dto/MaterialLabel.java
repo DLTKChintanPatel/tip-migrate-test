@@ -12,11 +12,12 @@ public class MaterialLabel {
     private String dateOfInventory;
     private String qrCode;
     private String remainingRoomMinutes;
+    private String workOrder;
 
     public MaterialLabel() {
     }
 
-    public MaterialLabel(String inventoryItemNumber, String date, String description, String container, String lotCode, String partNumber, String expirationDate, String manufacturer, String dateOfInventory, String qrCode, String remainingRoomMinutes) {
+    public MaterialLabel(String inventoryItemNumber, String date, String description, String container, String lotCode, String partNumber, String expirationDate, String manufacturer, String dateOfInventory, String qrCode, String remainingRoomMinutes, String workOrder) {
         this.inventoryItemNumber = inventoryItemNumber;
         this.date = date;
         this.description = description;
@@ -28,6 +29,7 @@ public class MaterialLabel {
         this.dateOfInventory = dateOfInventory;
         this.qrCode = qrCode;
         this.remainingRoomMinutes = remainingRoomMinutes;
+        this.workOrder = workOrder;
     }
 
     public String getInventoryItemNumber() {
@@ -117,7 +119,12 @@ public class MaterialLabel {
     public void setRemainingRoomMinutes(String remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
     }
-    
 
-    
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
 }
