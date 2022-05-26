@@ -7742,6 +7742,9 @@ public class ShopFloorService {
                                 errorMsg += error.get("message") + "\n";
                                 errorMessage += error.get("message") + "\n";
                             }
+                            if(errorMessage.length() > 0) {
+                                errorMessage = "Message from SFT:\n" +errorMessage;
+                            }
                             logger.error(errorMessage);
                             data.setErrorMsgStr(errorMessage);
                         }
@@ -7827,6 +7830,9 @@ public class ShopFloorService {
                                     errorMsg += error.get("message") + "\n";
                                     errorMessage += error.get("message") + "\n";
                                 }
+                                if(errorMessage.length() > 0) {
+                                    errorMessage = "Message from SFT:\n" +errorMessage;
+                                }
                                 logger.error(errorMessage);
                                 data.setErrorMsgStr(errorMessage);
                             }
@@ -7839,7 +7845,7 @@ public class ShopFloorService {
                     //If there is issue in configuration, set eventoffline to T
                     logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
                     data.setEventOffline("T");
-                    data.setErrorMsgStr("System unresponsive");
+                    data.setErrorMsgStr("SFT System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
                 }
             } catch (Exception e) {
