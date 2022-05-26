@@ -1,4 +1,4 @@
-// LINT_TAG 36202075A16AA90A93685350AA9D7B55572272C789E6E69A56EB30B946D192E6
+// LINT_TAG C1A1AA07A66DDAFE313F37E26B889FEABE55482BE0CAF64420F9E4369C777310
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -486,6 +486,9 @@ class TcmTransactionInController extends ComponentController {
     }
 
     submitTransactions(validateAssetNumber = true) {
+        if (!this.validateTransactionStatus()) {
+            return;
+        }
         if (this.currentRecord.inventoryStatus) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
@@ -545,6 +548,18 @@ class TcmTransactionInController extends ComponentController {
                 }
             });
         }
+    }
+
+    validateTransactionStatus() {
+        if (this.allowInStatus() && this.isNullOrEmptyZeroAsNotNull(this.currentRecord.inventoryStatus)) {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_INVENTORY_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (this.allowOutStatus() && this.isNullOrEmptyZeroAsNotNull(this.currentRecord.inventoryOutStatus)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_AN_INVENTORY_OUT_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     validateStockRoomLocation() {
@@ -789,6 +804,12 @@ class TcmTransactionInController extends ComponentController {
     allowOutStatus() {
         return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
             return (transData.transactionIn == false);
+        });
+    }
+
+    allowInStatus() {
+        return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
+            return (transData.transactionIn == true);
         });
     }
 
