@@ -1,4 +1,4 @@
-// LINT_TAG CFA56CA96375CB5E6E02A371F1525198E7A47FB576EB1217FD1DE4F333B3455E
+// LINT_TAG 2461CCCB52A4F6254309CCC1EB34AE80EA2402981A5FACD83166D148DB7DAA57
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1160,8 +1160,15 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly(canEditThisStatus);
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                            this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                            if (!isValid) {
+                                this.setScreenViewOnly(canEditThisStatus);
+                            }
+                        });
                     }
                 }
 

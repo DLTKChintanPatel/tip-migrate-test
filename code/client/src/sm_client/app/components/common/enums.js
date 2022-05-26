@@ -1,4 +1,4 @@
-// LINT_TAG 3533E2F38F0E109AFCE342958C316C8D9542DDE366ACAC82F9A74E61774D1A8A
+// LINT_TAG 979F2E02052816983E0B12E0D81372963D9C2128F80908809BA25685319ECAE7
 'use strict';
 
 class Enums {
@@ -157,6 +157,7 @@ class Enums {
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
+        this.SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME = 'sfeTransactMaterialGridGenericName';
         this.MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = 'mfgPlanReportOpStepGridContainer';
         this.MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = 'mfgPlanReportOpStepGridGenericName';
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4B294CC3A2D831A7928EA1031A9611B49F7BBA8A12EC8CD946F520136AB63071
+// LINT_TAG B5F8ED3CD02BD008C432E90CCF5B66FC17ED685D01E57F59F3614475BB0F942E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1145,8 +1145,15 @@ class CaClosureController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) || this.caData.recordAlreadyLocked) {
+                    if ((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || this.caData.recordAlreadyLocked) {
                         this.setScreenViewOnly();
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+                            this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
+                            if (!data) {
+                                this.setScreenViewOnly();
+                            }
+                        });
                     }
 
                     if (!this.canEditThisRecord(this.caRecord)) {

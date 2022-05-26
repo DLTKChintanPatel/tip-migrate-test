@@ -1,4 +1,4 @@
-// LINT_TAG B39BFCC5CF359FBCF10F05DB1BB6AF706138FAB7A9EE0B8528CE39DC815B706A
+// LINT_TAG 25230294A083BA5F59FA11212C3A6772C0FE303ABD00989AD147A8A25D55A242
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2442,8 +2442,15 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
-            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly(this.canEditThisStatus);
+            } else if (this.userData.restrictSupplier) {
+                this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                    this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                    if (!isValid) {
+                        this.setScreenViewOnly(this.canEditThisStatus);
+                    }
+                });
             }
         }
     }

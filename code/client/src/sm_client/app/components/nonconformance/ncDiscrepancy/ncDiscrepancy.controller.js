@@ -1,4 +1,4 @@
-// LINT_TAG 1AED55F20538DB83C3BD493899095C44C908B1CC445EFC3B1587DDF9DAB0ADB4
+// LINT_TAG 2E4FC097140E1FA16F104D8EE924AE572E9ABFC7F28CEE7E58D4B1C82FE69477
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2861,9 +2861,17 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    if ( !this.userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
+                    if ( !this.userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly(canEditThisStatus);
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                            this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                            if (!isValid) {
+                                this.setScreenViewOnly(canEditThisStatus);
+                            }
+                        });
                     }
+
                     this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
                     || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) )
                     || (this.domain.isNCOnHold())

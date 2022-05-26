@@ -1,4 +1,4 @@
-// LINT_TAG 97E4CF6D4723BE8C59728A1B46A9D1FE44E867CD67AA504C2266FF669D747612
+// LINT_TAG FABB2F204F25E5F38753D5DB3BB8CF8AD17258600F225DB08BFB5BC580DF3BCB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -85,6 +85,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeTimeLapseCommencementGridContainer = this.enums.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER;
         this.sfeTimeLapseCompletionGridContainer = this.enums.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER;
         this.sfeTransactMaterialGridContainer = this.enums.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER;
+        this.sfeTransactMaterialGridGenericName = this.enums.SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME;
         this.domain.timeLapseNonSerializedBatchSelectGridContainer = this.enums.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_CONTAINER;
         this.domain.timeLapseNonSerializedBatchSelectGenericName = this.enums.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME;
         this.domain.timeLapseSerializedBatchSelectGridContainer = this.enums.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_CONTAINER;
@@ -5201,13 +5202,13 @@ class ShopFloorExecutionController extends ComponentController {
                         let workOrderOperationStep = {
                             "workOrder":             workOrderObj.workOrder,
                             "operationCode":         operationStepObj.operationCode,
-                            "operationStatus":       operationStepObj.workOrderQty == (qtyMfg + this.completionQty + this.domain.scrapQty) ? "C" : "S",
+                            "operationStatus":       operationStepObj.workOrderQty >= (qtyMfg + this.completionQty + this.domain.scrapQty) ? "C" : "S",
                             "whoModifiedStep":       this.userData.loginId,
                             "stepOrder":             operationStepObj.stepOrder,
                             "stepOrderSub":          operationStepObj.stepOrderSub,
                             "businessUnit":          this.userData.businessUnit,
                             "routeRev":              operationStepObj.routeRev,
-                            "mfgQty":                qtyMfg + this.completionQty,
+                            "mfgQty":                qtyMfg + this.completionQty > operationStepObj.workOrderQty ? operationStepObj.workOrderQty : qtyMfg + this.completionQty,
                             "partNumber":            workOrderObj.partNumber,
                             "partRevision":          workOrderObj.partRevision,
                             "dateCodeQuantity":      this.completionQty,
@@ -5308,9 +5309,13 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.data.message == "NOT_SAVED") {
                 this.warningMessage = "NOT_SAVED";
                 angular.element("#warningModalParent").modal("show");
+                //reload operation list if warning exists
+                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
             } else if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#warningModalParent").modal("show");
+                //reload operation list if warning exists
+                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
             } else {
                 if (data.data.isWorkOrderComplete == true) {
                     let msg;
@@ -12187,6 +12192,11 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             self.lowerLevelTransactMaterialRowsSelected = e.selectedRowsData.length > 0;
             self.useLowerLevelTransactionMaterial(e.selectedRowsData[0]);
+        };
+                
+        gridConfig.stateStoring = initGridStateStoring(self, self.sfeTransactMaterialGridContainer, self.sfeTransactMaterialGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.sfeTransactMaterialGridContainer, self.sfeTransactMaterialGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F8DCBB2FECCE93E3A2FCDC9737E293A76F6A14A2FE18F96CE1ADDDB54F759DF7
+// LINT_TAG 3F8F878588FE293FDCB1ABA00CA299E536BBB5F133835C07F6E703288EDC8D06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2311,8 +2311,15 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus) {
                         this.setScreenViewOnly();
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+                            this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
+                            if (!data) {
+                                this.setScreenViewOnly();
+                            }
+                        });
                     }
 
                     if (!this.canEditThisRecord(this.caRecord)) {

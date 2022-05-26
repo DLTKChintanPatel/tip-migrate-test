@@ -1,4 +1,4 @@
-// LINT_TAG D5F3848843066C3F44331EC54E85DCD44D24A15054327CA1409A863D2AD339CC
+// LINT_TAG 9D691CF860E6E53013F75C3B5D5A441348104508FCA0C7794E1F5D7051798AB2
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -334,7 +334,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
             {
                 "alignment": 'center',
                 "dataField": 'dateOfInventory',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_OF_INVENTORY
             },
             {
@@ -480,7 +480,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
@@ -496,7 +496,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
             {
                 "alignment": 'center',
                 "dataField": 'roomTemperatureExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.ROOM_TEMP_EXPIRATION
             },
             {
