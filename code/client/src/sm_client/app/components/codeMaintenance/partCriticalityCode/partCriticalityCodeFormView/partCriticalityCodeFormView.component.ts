@@ -1,17 +1,169 @@
-// LINT_TAG 5B15D4CABB0003887B5A87E7B0C27542FA3D2153DA03E559F5E26E4790CBECDF
+// LINT_TAG 8363B92C529DED5C03EA069C0555CA3E3770A93E0893E0941BB9DCE5C914B682
 'use strict';
-import template from './partCriticalityCodeFormView.html-modified.js';
-import controller from './partCriticalityCodeFormView.controller';
+import $log from 'hlog';
 
-let partCriticalityCodeFormViewComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
-};
+import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
+import { PartCriticalityCodeFormViewService } from './partCriticalityCodeFormView.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import lodash from 'lodash';
+import DataService from '../../../../common/dataservice/dataService'; 
+import PartCriticalityCodeDomain from '../partCriticalityCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { PartCriticalityUpdateRequestDTO } from '../../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
+import { PartCriticalityUpdateResponseDTO } from '../../../../common/dataservice/dto/partCriticalityUpdateResponseDTO.model';
 
-export default partCriticalityCodeFormViewComponent;
+@Component({
+    selector: 'part-criticality-code-form-view',
+    templateUrl: './partCriticalityCodeFormView.html',
+})
+
+export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
+    partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService;
+    dataService: DataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    record: any;
+    constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, dataService: DataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("partCriticalityCodeFormView", dataService, uiRouter, partCriticalityCodeDomain, rootScope);
+        
+        this.partCriticalityCodeFormViewService = partCriticalityCodeFormViewService;
+        this.dataService = dataService;
+        this.domain = partCriticalityCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        if (this.domain.newRecord) {
+            this.changeRecordTo(this.getNewPartCriticalityCodeRecord());
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, 'PART_CRITICALITY_CODE_RECORD_CHANGED', () => {
+            if (this.domain.newRecord) {
+                this.changeRecordTo(this.getNewPartCriticalityCodeRecord());
+            } else {
+                this.changeRecordTo(this.domain.currentSelectedRecord);
+            }
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'SAVE_PART_CRITICALITY_CODE_CHANGES', () => {
+            this.saveData();
+        })
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getNewPartCriticalityCodeRecord() {
+        return {
+            "businessUnit": this.userData.businessUnit
+        };
+    }
+
+    changeRecordTo(record) {
+        setTimeout(() => {
+            this.record = lodash.cloneDeep(record);
+            if (this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.RStatus != "I") {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+        }, 0);
+    }
+
+    validationCheck() {
+        let isValid = true;
+        if (!this.record.partCriticalityCode) {
+            isValid = false;
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING";
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    $("#partCriticality").focus();
+                }
+            });
+        } else if (!this.record.partCriticalityDesc) {
+            isValid = false;
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    $("#description").focus();
+                }
+            });
+        }
+
+        return isValid;
+    }
+
+    saveData() {
+        if (!this.validationCheck()) {
+            return;
+        }
+        let params : PartCriticalityUpdateRequestDTO = {
+            partCriticality: { ...this.record },
+            businessUnit: this.record.businessUnit,
+            isNew: this.domain.newRecord,
+            isReactivating: false
+        };
+
+        this.partCriticalityCodeFormViewService.saveOrUpdatePartCriticality( params )
+            .subscribe((data: PartCriticalityUpdateResponseDTO ) => {
+                if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    $("#partCriticality").focus();
+                } else if (data.partCriticality) {
+                    this.domain.currentSelectedRecord = data.partCriticality;
+                    let index = this.domain.originalGridData.findIndex(item => item.gpartCriticalityPk == this.domain.currentSelectedRecord.gpartCriticalityPk);
+                    if (index != -1) {
+                        this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+                    } else {
+                        this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                    }
+
+                    index = this.domain.originalGridDataResults.findIndex(item => item.gpartCriticalityPk == this.domain.currentSelectedRecord.gpartCriticalityPk);
+                    if (index != -1) {
+                        this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
+                    } else {
+                        this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
+                    }
+                    this.domain.createMapSource();
+                    this.changeRecordTo(this.domain.currentSelectedRecord);
+                    this.clearFlags();
+                }
+            });
+    }
+
+    cleanup ( eventType, event? ) {
+        $log.info("cleanup eventType =" + eventType);
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", event.goingToState);
+                if (this.domain.recordEdited) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

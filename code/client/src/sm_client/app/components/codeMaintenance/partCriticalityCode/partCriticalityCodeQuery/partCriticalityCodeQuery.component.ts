@@ -1,15 +1,16 @@
 // LINT_TAG CAC9C353995C0435AD5F41A06B7C73987C8253F63305581C424C2A236C2AD2D6
 'use strict';
-import $log from 'hlog';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
-import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.svc';
+import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import DataService from '../../../../common/dataservice/dataService';
 import PartCriticalityCodeDomain from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
+import { PartCriticalityCodeListResponseDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListResponseDTO.model';
 
 @Component({
     selector: 'part-criticality-code-query',
@@ -44,27 +45,24 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     }
     
     clearQuery() {
-        // $log.info( 'clearQuery' );
         this.domain.query = {
             "active":        true,
             "usingChildren": false,
-            "partCriticalityCode": "",
-            "partCriticalityDesc": "",
+            "partCriticalityCode": null,
+            "partCriticalityDesc": null,
         };
     }
 
     query() {
-        $log.info( 'query' );
-        let params = {
-            "partCriticalityCode": this.domain.query.partCriticalityCode,
-            "partCriticalityDesc": this.domain.query.partCriticalityDesc,
-            "RStatus":             this.domain.query.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.query.usingChildren
+        let params : PartCriticalityCodeListRequestDTO = {
+            partCriticalityCode: this.domain.query.partCriticalityCode,
+            partCriticalityDesc: this.domain.query.partCriticalityDesc,
+            RStatus:             this.domain.query.active == true ? "A" : "I",
+            businessUnit:        this.userData.businessUnit,
+            queryLbu:            this.domain.query.usingChildren
         };
         this.partCriticalityCodeQueryService.listPartCriticalities( params )
-            .then( data => {
-                $log.info( 'partCriticalityCodeList: ', data );
+            .subscribe((data: PartCriticalityCodeListResponseDTO) => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

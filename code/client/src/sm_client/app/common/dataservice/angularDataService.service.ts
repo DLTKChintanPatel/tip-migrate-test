@@ -103,4 +103,11 @@ export class AngularDataService {
         return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
+    saveOrUpdatePartCriticality(params: any) {
+        return this.doPut('cm/updateSavePartCriticality', params);
+    }
+    listPartCriticalities(params: any) {
+        return this.doPut('cm/listPartCriticalities', params);
+    }
+
 }

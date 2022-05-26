@@ -1,7 +1,7 @@
 import DataService from './dataservice/dataService';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 import PartCriticalityCodeDomain from '../components/codeMaintenance/partCriticalityCode/partCriticalityCode.domain';
-import { PartCriticalityCodeQueryService } from '../components/codeMaintenance/partCriticalityCode/partCriticalityCodeQuery/partCriticalityCodeQuery.svc';
+import { PartCriticalityCodeQueryService } from '../components/codeMaintenance/partCriticalityCode/partCriticalityCodeQuery/partCriticalityCodeQuery.service';
 
 export const rootScopeProvider = {
   provide: '$rootScope',

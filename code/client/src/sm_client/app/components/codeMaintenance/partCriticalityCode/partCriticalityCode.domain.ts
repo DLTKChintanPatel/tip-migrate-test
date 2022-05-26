@@ -6,7 +6,9 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();
 
-export type PartCriticalityCodeDomainEventType = '';
+export type PartCriticalityCodeDomainEventType = 
+    'PART_CRITICALITY_CODE_RECORD_CHANGED' |
+    'SAVE_PART_CRITICALITY_CODE_CHANGES';
 
 class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;

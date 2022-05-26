@@ -7,12 +7,13 @@ import partCriticalityCodeComponent from './partCriticalityCode.component';
 import 'angular-sanitize';
 //import partCriticalityCodeQuery from './partCriticalityCodeQuery/partCriticalityCodeQuery';
 import partCriticalityCodeList from './partCriticalityCodeList/partCriticalityCodeList';
-import partCriticalityCodeFormView from './partCriticalityCodeFormView/partCriticalityCodeFormView';
+//import partCriticalityCodeFormView from './partCriticalityCodeFormView/partCriticalityCodeFormView';
 import partCriticalityCodeService from './partCriticalityCode.svc';
 import partCriticalityCodeDomain from './partCriticalityCode.domain';
 
 import 'angular-ui-sortable';
 import { PartCriticalityCodeQuery } from './partCriticalityCodeQuery/partCriticalityCodeQuery.component';
+import { PartCriticalityCodeFormView } from './partCriticalityCodeFormView/partCriticalityCodeFormView.component';
 import {downgradeComponent} from '@angular/upgrade/static';
 
 let partCriticalityCode = angular.module('partCriticalityCode', [
@@ -20,7 +21,7 @@ let partCriticalityCode = angular.module('partCriticalityCode', [
     'ui.bootstrap',
     // partCriticalityCodeQuery.name,
     partCriticalityCodeList.name,
-    partCriticalityCodeFormView.name
+    //partCriticalityCodeFormView.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -34,6 +35,7 @@ let partCriticalityCode = angular.module('partCriticalityCode', [
     })
 .directive('partcriticalitycode', partCriticalityCodeComponent)
 .directive('partCriticalityCodeQuery', downgradeComponent({component: PartCriticalityCodeQuery}))
+.directive('partCriticalityCodeQuery', downgradeComponent({component: PartCriticalityCodeFormView}))
 .factory('partCriticalityCodeDomain', partCriticalityCodeDomain.factory)
 .factory('partCriticalityCodeService', partCriticalityCodeService.factory)
 export default partCriticalityCode;
