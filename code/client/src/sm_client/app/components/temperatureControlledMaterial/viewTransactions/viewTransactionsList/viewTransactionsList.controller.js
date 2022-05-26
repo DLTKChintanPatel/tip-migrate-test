@@ -1,4 +1,4 @@
-// LINT_TAG DEA2F6410E0880C8C3A033AF3ADE39AE4B357863C529A0A939ECF3A16CCD455E
+// LINT_TAG 28E00F9C55F2EAA441C199E792B8CCD2155CAD1C92F3991D55A706EF0336A15F
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -395,6 +395,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "dataField": 'dateRevised',
                 "dataType":  'datetime',
                 "caption":   lang.DATE_OF_TRANSACTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionSn',
+                "dataType":  'number',
+                "caption":   lang.TRANSACTION_SN
             }
         ];
         return columns;
