@@ -1,4 +1,4 @@
-// LINT_TAG 7F5EE0CC48B2FCC475883A1B0D7563CEC7B15F3E72F9D8156A9FB47B57E2A406
+// LINT_TAG B66B4A9A0269FA5D0EFD231CBC856321BFCBF68F5F0F1AD597960207AFF62BA8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -697,7 +697,9 @@ public class TemperatureControlledMaterialService {
 
                     saveObjectList.add(inventoryHist);
                     saveObjectList.add(transactionRecord);
-                    saveObjectList.add(transactionOutRecord);
+                    if(isNull(record.getTransactionIn()) || record.getTransactionIn()) {
+                        saveObjectList.add(transactionOutRecord);
+                    }
                     temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
 
