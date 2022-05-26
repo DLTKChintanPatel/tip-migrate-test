@@ -1,4 +1,4 @@
-// LINT_TAG 4580A1E659DFD90AD206203C907FF4F54B2074C486C204E9491F463C2ADB22E7
+// LINT_TAG 30AF40314C48FF804D3BA788D882B37BAA1884C3546DE914A9B672147A48E4B7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -28,7 +28,7 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
-import com.tiptech.tipqadatamodel.util.*;
+//import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -1031,6 +1031,10 @@ public class TcmInventoryDAO extends BaseDAO{
                 Date dateInBUTZ = dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone);
                 viewTransactionDTO.setDateOfInventory(dateInBUTZ);
             }
+            if (viewTransactionDTO.getDateRevised() != null) {
+                Date dateInBUTZ = dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateRevised(), timeZone);
+                viewTransactionDTO.setDateRevised(dateInBUTZ);
+            }
             response.add(viewTransactionDTO);
         }
         
@@ -1085,7 +1089,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append("        IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_SN, ");
+        sql.append("        TCM_TRANSACTION.DATE_REVISED ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -1158,6 +1164,7 @@ public class TcmInventoryDAO extends BaseDAO{
         for(Object[] element : queryResponse) {
             ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
             viewTransactionDTO.setDateCured(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateCured(), timeZone));
+            viewTransactionDTO.setDateRevised(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateRevised(), timeZone));
 
 //            viewTransactionDTO.setMatHandlingExpLifeDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getMatHandlingExpLifeDate(), timeZone));
 //            viewTransactionDTO.setDateOfInventory(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone));

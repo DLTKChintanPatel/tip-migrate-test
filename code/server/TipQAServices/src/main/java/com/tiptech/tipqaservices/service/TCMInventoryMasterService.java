@@ -1,4 +1,4 @@
-// LINT_TAG C18B266E068C80B232A585EA89BACBAA55F30808CA0F6915A27BDF5337EB1410
+// LINT_TAG 639CE8481B85DFDBCFDB521D25AA78049D26F4641A06750E8CDAE1A47944D33F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,9 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -1070,9 +1072,21 @@ public class TCMInventoryMasterService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
 
         if(materialAllocations != null && materialAllocations.size() > 0) {
+            List<Object> saveObjectList = new ArrayList<>();
+            Date curDate = dateUtils.getCurrentUTCDate();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 BigDecimal workingQty = request.getWorkingQty();
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
+                TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
+                if ("OUT".equals(tCMInventoryStatus.getStatus())) {
+                    TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
+                    tcmInventoryDAO.saveOrUpdate(transactionRecord);
+                    materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+                } else {
+                    logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
+                    + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
+                    + " which is not in Out status");
+                }
                 List<SnLowerLevel> snLowerLevelList;
 
                 if(request.getSerialNumbers().size() > 0) {
@@ -1093,15 +1107,17 @@ public class TCMInventoryMasterService {
                 request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
                 validateMaterialAllocation(materialAllocations, transactionQuantity, request);
             }
+
             Date currentDate = dateUtils.getCurrentUTCDate();
             materialAllocations = materialAllocations.stream().map(item -> {
                 item.setWhoModified(userInfo.getLoginId());
                 item.setDateModified(currentDate);
                 return item;
             }).collect(Collectors.toList());
-
+            saveObjectList.addAll(materialAllocations);
+            tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
-                tcmInventoryDAO.saveOrUpdateObjects(materialAllocations);
+
                 BigDecimal workingQty = request.getWorkingQty();
 
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
@@ -2178,5 +2194,28 @@ public class TCMInventoryMasterService {
             }
         }
         return timeZoneConvertedDate;
+    }
+    public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
+        TcmTransaction transactionRecord = new TcmTransaction();
+        BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
+        transactionRecord.setRevisedBy(userInfo.getLoginId());
+        transactionRecord.setDateRevised(curDate);
+        Calendar roomTemperatureExpirationDate = Calendar.getInstance();
+        roomTemperatureExpirationDate.setTime(curDate);
+        if (inventory.getRemainingRoomMinutes() != null) {
+            roomTemperatureExpirationDate.add(Calendar.MINUTE, inventory.getRemainingRoomMinutes().intValue());
+        }
+        transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
+        transactionRecord.setStatusType("OUT");
+        transactionRecord.setTcmTransactionPk(0L);
+        transactionRecord.setAllocationStatus(materialAllocation.getAllocationStatus());
+        transactionRecord.setOutDate(curDate);
+        transactionRecord.setRStatus("A");
+        transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
+
+        ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", inventory.getBusinessUnit(), "TRANSACTION_SN");
+        transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+
+        return transactionRecord;
     }
 }
