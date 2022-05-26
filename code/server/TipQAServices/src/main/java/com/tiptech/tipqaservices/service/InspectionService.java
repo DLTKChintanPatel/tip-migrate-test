@@ -2709,7 +2709,7 @@ public class InspectionService {
         } else {
 
             inspectionResponseDTO.setInspStatus( "S" );
-            inspectionResponseDTO.setFromHost(operation != null && !StringHelper.isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
+            inspectionResponseDTO.setFromHost(operation != null && !isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
             inspectionResponseDTO.setSerializedFrmHst( "F" );
             inspectionResponseDTO.setIsSerialized( "F" );
             inspectionResponseDTO.setIsLotControlled( "F" );
@@ -3979,6 +3979,13 @@ public class InspectionService {
         inspectionResponseDTO.setOrderNum(ipRecord.getWorkOrder());
         inspectionResponseDTO.setOperation(ipRecord.getOperationCode());
         inspectionResponseDTO.setSubStepOrder(ipRecord.getStepOrderSub());
+        GOperation operation = null;
+        if (inspectionResponseDTO.getOperation() != null) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(inspectionResponseDTO.getBusinessUnit());
+            operation = operationDAO.getOperation(inspectionResponseDTO.getOperation(), businessUnits);
+        }
+        inspectionResponseDTO.setFromHost(operation != null && !isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
+
         List<SerialDTO> snList = new ArrayList();
         SerialDTO sn;
         List<IpTransact> ipTransactsList = new ArrayList<>();
