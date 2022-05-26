@@ -359,7 +359,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.PO_LINE, ");
         sql.append("                 TCM_INVENTORY.PO_RELEASE_NUM, ");
         sql.append("                 TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
-        sql.append("                 TCM_INVENTORY.TRANSACTION_SN, ");
+        sql.append("                 TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("                 TCM_INVENTORY.CONTAINER_OPENED, ");
         sql.append("                 TCM_INVENTORY.DATE_CONTAINER_OPENED, ");
         sql.append("                 TCM_INVENTORY.PART_BUYER, ");
