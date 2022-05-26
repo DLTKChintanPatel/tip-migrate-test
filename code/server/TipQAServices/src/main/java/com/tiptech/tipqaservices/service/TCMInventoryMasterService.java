@@ -469,7 +469,7 @@ public class TCMInventoryMasterService {
         TCMInventorySaveOrUpdateResponseDTO processedResponse = response;
             
         if(StringUtils.isEmpty(response.getMessage())) {
-            processedResponse = processSaveOrUpdateInventory(session,  req, inventory, partObj);
+            processedResponse = processSaveOrUpdateInventory(session,  req, inventory, partObj);//BADRI
 
             if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
                 performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew());
