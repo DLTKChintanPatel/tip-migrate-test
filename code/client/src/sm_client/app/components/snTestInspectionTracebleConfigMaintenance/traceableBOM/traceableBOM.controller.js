@@ -1,4 +1,4 @@
-// LINT_TAG 5CE0299BE3F5477AB1FAD3DA4A6DD3BF2DE75643C64E16D143563359CA044D26
+// LINT_TAG CD9DFC51D6E5A845768D26297F743E2C6341610CB65BCD7B2BC2DE7C95EFF278
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -640,7 +640,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
-            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {

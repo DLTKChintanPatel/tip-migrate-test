@@ -1,4 +1,4 @@
-// LINT_TAG 97E865EC2372E41822B6C0C09E58FB4B462BCA53FC59C27FE30F49737EC2599F
+// LINT_TAG E2C5D44C411C305A0F076E46C790DEC5F78331E7383B569E9F7321C1BA041BD5
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class TraceableBOMDomain {
         this.upperAttachmentBarSettings = [];
         this.lowerAttachmentBarSettings = [];
         this.ulCommentsAttachSettings = {};
+        this.memoText = null;
     }
 
     clear () {
@@ -32,6 +33,7 @@ class TraceableBOMDomain {
         this.modKeyMemo = '';
         this.lowerLevelGridSettings = {};
         this.lowerRelSaveDeleteEnabled = true;
+        this.memoText = null;
     }
 
     clearFlags() {
