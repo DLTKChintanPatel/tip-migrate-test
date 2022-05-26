@@ -1,4 +1,4 @@
-// LINT_TAG 31189DF3704C9F568C3AEAECBE26ACF20FCD35B936FBC72D4EE95CD99B2B22B8
+// LINT_TAG 1DE5230766C14118FCFB314F0B28C295EF2170D8B8E3DA7792B2B10CCA48D654
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1660,12 +1660,8 @@ public class ShopFloorService {
             List<SnSpecInstructions> specificInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
                     businessUnits, false, snSetup);
             if(specificInstructions != null && specificInstructions.size() > 0) {
-                SnSpecInstructions specificInstructionResponse = null;
-                for(SnSpecInstructions snSpecInstruction : specificInstructions) {
-                    if (userInfo.getBusinessUnit().equals(snSpecInstruction.getBusinessUnit())) {
-                        specificInstructionResponse = snSpecInstruction;
-                    }
-                }
+                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfo.getBusinessUnit().equals(specInst.getBusinessUnit()))
+                        .findFirst().orElse(null);
                 if (specificInstructionResponse == null) {
                     specificInstructionResponse = specificInstructions.get(0);
                 }
