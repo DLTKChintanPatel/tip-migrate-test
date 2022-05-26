@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
