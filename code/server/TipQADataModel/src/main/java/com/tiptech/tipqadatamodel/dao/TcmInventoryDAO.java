@@ -1,4 +1,4 @@
-// LINT_TAG 4580A1E659DFD90AD206203C907FF4F54B2074C486C204E9491F463C2ADB22E7
+// LINT_TAG DD30BEF3A0B06745466F50D029D57197681A5FAAC8C8E666855B0E0578E30FD9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -28,7 +28,6 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
-import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -1027,10 +1026,6 @@ public class TcmInventoryDAO extends BaseDAO{
         
         for(Object[] element : queryResponse) {
             ViewTransactionDTO viewTransactionDTO = new ViewTransactionDTO(element);
-            if(viewTransactionDTO.getDateOfInventory() != null) {
-                Date dateInBUTZ = dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone);
-                viewTransactionDTO.setDateOfInventory(dateInBUTZ);
-            }
             response.add(viewTransactionDTO);
         }
         
