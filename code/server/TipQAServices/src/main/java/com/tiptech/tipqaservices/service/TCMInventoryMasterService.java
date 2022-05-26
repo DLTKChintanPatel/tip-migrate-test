@@ -1,4 +1,4 @@
-// LINT_TAG A926B5D7ABB8D1A5D24CEE831363804DC13605096A85D64D200A982247BA8EF4
+// LINT_TAG C18B266E068C80B232A585EA89BACBAA55F30808CA0F6915A27BDF5337EB1410
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1910,7 +1910,7 @@ public class TCMInventoryMasterService {
                 label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
             }
         }
-        label.setWorkOrder(materialLabelInfo.getWorkOrder());
+        label.setWorkOrder(StringHelper.isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : materialLabelInfo.getWorkOrder());
         label.setPartNumber(materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -2016,7 +2016,7 @@ public class TCMInventoryMasterService {
                     label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
                 }
             }
-            label.setWorkOrder(materialLabelInfo.getWorkOrder());
+            label.setWorkOrder(StringHelper.isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : materialLabelInfo.getWorkOrder());
             label.setPartNumber(materialLabelInfo.getPartNumber());
             label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
 
