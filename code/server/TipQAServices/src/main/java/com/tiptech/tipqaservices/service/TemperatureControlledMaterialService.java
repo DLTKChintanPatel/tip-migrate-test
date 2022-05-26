@@ -597,6 +597,12 @@ public class TemperatureControlledMaterialService {
                 return response;
             }
         }
+        List<String> imTransactionOutList = new ArrayList<>();
+        if(req.getTransactionOutDTO() != null && req.getTransactionOutDTO().getInventoryList() != null && req.getTransactionOutDTO().getInventoryList().size() > 0) {
+            imTransactionOutList = req.getTransactionOutDTO().getInventoryList().stream()
+                    .map(rec -> rec.getInventoryItemNumber())
+                    .collect(Collectors.toList());
+        }
 
         List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
         List<String> completedInventoryRecords = new ArrayList<>();
@@ -677,7 +683,9 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     transactionSnUpdatedValue = zNextIdTransactionSn.getNextId();
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-                    transactionSnList.add(zNextIdTransactionSn.getNextId());
+                    if(imTransactionOutList.size() == 0 || !imTransactionOutList.contains(transactionRecord.getInventoryItemNumber())) {
+                        transactionSnList.add(zNextIdTransactionSn.getNextId());
+                    }
                     //If remaining room minute passed from API then override, use system calculated value otherwise
                     if (canOverride && record.getRemainingRoomMinutes() != null) {
                         inventoryRecord.setRemainingRoomMinutes(record.getRemainingRoomMinutes());
