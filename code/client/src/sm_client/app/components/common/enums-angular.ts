@@ -3,7 +3,9 @@
 
 export enum GRID_CONTAINERS_GENERIC_NAMES {
   COUNTRY_CODE_GRID_CONTAINER = "loginIdCountryCodeListGridContainer",
-  COUNTRY_CODE_GRID_GENERIC_NAME = "loginIdCountryCodeList"
+  COUNTRY_CODE_GRID_GENERIC_NAME = "loginIdCountryCodeList",
+  PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer",
+  PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

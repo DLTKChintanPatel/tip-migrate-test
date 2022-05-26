@@ -3,6 +3,7 @@
 import DataSource from 'devextreme/data/data_source';
 import $log from '../../../../scripts/hiram-logger.js';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 
 const AP = new WeakMap();
 
@@ -21,6 +22,7 @@ class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDom
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
+    dataGrid: GridComponent;
     constructor () {
         super();
         this.clear();
