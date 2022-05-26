@@ -766,7 +766,7 @@ public class TemperatureControlledMaterialService {
             response.setTransactionOutSnList(transactionOutResponse.getTransactionSnList());
         }
         if (transactionSnList.size() > 0) {
-            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList, buList));
         }
         response.setInvalidInventoryItems(invalidIntentoryItems);
         return response;

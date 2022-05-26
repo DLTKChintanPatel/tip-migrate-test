@@ -1656,16 +1656,20 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<Long> getTransactionPkList(List<Long> transactionSnList) {
+    public List<Long> getTransactionPkList(List<Long> transactionSnList, List<String> buList) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
         sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
-        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList)");
+        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList) ");
+        sql.append(" AND STATUS_TYPE = 'IN' ");
+        sql.append(" AND BUSINESS_UNIT IN (:buList) ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
-        query.setParameter("transactionSnList", transactionSnList);
+        query.setParameterList("transactionSnList", transactionSnList);
+        query.setParameterList("buList", buList);
+
         List<Object> queryResponse = query.list();
         List<Long> response = new ArrayList<>();
         for(Object element : queryResponse) {
