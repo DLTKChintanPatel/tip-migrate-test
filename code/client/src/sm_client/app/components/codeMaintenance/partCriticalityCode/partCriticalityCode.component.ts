@@ -35,29 +35,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         // if (!this.$state.previousState.name.includes("app.codemaintenance.partcriticalitycode")) {
         //     this.domain.clear();
         // }
-        // console.log("PartCriticalityCode:", this);
-        // if (!this.vari) {
-        //     this.initLanguage($timeout);
-        // }
-
-        // let self = this;
-        // $scope.$on('UPDATE_LANG', function (event, arg) {
-        //     self.vari = self.dataService.returnLanguage();
-        // });
-
-        // $scope.$on('tip:logout', (event) => {
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if (doLogout === undefined) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
-
+        
         this.setAccess();
     }
 
@@ -95,12 +73,6 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
 
     allowPrev() {
         return ( this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && !this.domain.recordEdited && this.domain.currentRecordIndex > 0 ) ? true : false;
-    }
-
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.setAccess();
-        this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {

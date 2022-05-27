@@ -26,6 +26,12 @@ export class PartCriticalityCodeCommonController extends BaseComponentController
         this.domain.recordEdited = true;
     }
     
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.setAccess();
+        this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
+    }
+
     clearFlags() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
