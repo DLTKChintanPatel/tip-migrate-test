@@ -744,15 +744,16 @@ public class TemperatureControlledMaterialService {
 
             List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((record.getWorkOrder() == null) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
             if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
-                    && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
-                    && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
+                    && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)) {
 
                 //Cooler Expiration Date Update
                 for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
                     if (transactionSnUpdatedValue != 0) {
                         materialAllocationRecord.setTransactionSn(transactionSnUpdatedValue);
                     }
-                    if (inventoryRecord.getCoolerLifeMinutes() != null && materialAllocationRecord.getRemainingCoolerMinutes() != null) {
+                    if (inventoryRecord.getCoolerLifeMinutes() != null
+                            && materialAllocationRecord.getRemainingCoolerMinutes() != null
+                            && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
 
                         Calendar cal = Calendar.getInstance();
                         Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
@@ -760,6 +761,10 @@ public class TemperatureControlledMaterialService {
                         cal.add(Calendar.MINUTE, materialAllocationRecord.getRemainingCoolerMinutes().intValue());
                         Date result = cal.getTime();
                         materialAllocationRecord.setCoolerExpirationDate(result);
+                    }
+                    if(req.getStorageType().equals("FREEZER")){
+                        //room temp expiration date from TC_Transact also needs to be cleared
+                        materialAllocationRecord.setCoolerExpirationDate(null);
                     }
                 }
                 tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
