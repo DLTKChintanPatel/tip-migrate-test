@@ -605,7 +605,8 @@ class TcmTransactionOutController extends ComponentController {
                         "locationCode":              this.currentRecord.locationCode,
                         "businessUnit":              this.userData.businessUnit,
                         "materialExpirSupOverrides": this.materialExpirSupOverrides,
-                        "loginId":                   this.userData.loginId
+                        "loginId":                   this.userData.loginId,
+                        "transactionType":           this.currentRecord.transactionType,
                     };
                     this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
                         if (data.message) {
