@@ -9,7 +9,7 @@ import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.mod
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
 import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
-import { throwError } from 'rxjs';
+import { defer, throwError } from 'rxjs';
 import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeListRequestDTO.model';
 import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
@@ -40,45 +40,47 @@ export class AngularDataService {
     }
 
     doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
-        const url = this.getBaseApiUrl() + api;
-        let queryJson = JSON.stringify(queryData);
-        this.updateLoggedInUsers();
-        let ms = new Date().getTime();
-
-        // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
-
-        this.updateRequests(hideLoadPanel);
-        this.detectNewUserLogin();
-
-        if (!customHeader) customHeader = {};
-
-        return this.http.put<T>(url, queryJson, { observe: 'response' }).pipe(
-            tap(
-                response => {
-                    console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let queryJson = JSON.stringify(queryData);
+            this.updateLoggedInUsers();
+            let ms = new Date().getTime();
+    
+            // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+    
+            this.updateRequests(hideLoadPanel);
+            this.detectNewUserLogin();
+    
+            if (!customHeader) customHeader = {};
+    
+            return this.http.put<T>(url, queryJson, { observe: 'response' }).pipe(
+                tap(
+                    response => {
+                        console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+                        this.updateResponses(hideLoadPanel);
+                        this.updateSessionTimeout();
+                        if (!this.getPollForLoggedInUsersTimeout()) {
+                            this.pollForLoggedInUsers();
+                        }
+                        return response;
+                    }
+                ),
+                catchError((response: HttpErrorResponse) => {
+                    console.error('Server Request Error Response: ', response);
+                    console.info('response: ', response.statusText);
+                    if (response.status == 401 || response.statusText == 'Unauthorized') {
+                        let vari = this.getLanguage();
+                        if (!vari || !vari[0]) {
+                            vari = [];
+                            vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        }
+                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                    }
                     this.updateResponses(hideLoadPanel);
-                    this.updateSessionTimeout();
-                    if (!this.getPollForLoggedInUsersTimeout()) {
-                        this.pollForLoggedInUsers();
-                    }
-                    return response;
-                }
-            ),
-            catchError((response: HttpErrorResponse) => {
-                console.error('Server Request Error Response: ', response);
-                console.info('response: ', response.statusText);
-                if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    let vari = this.getLanguage();
-                    if (!vari || !vari[0]) {
-                        vari = [];
-                        vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
-                    }
-                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
-                }
-                this.updateResponses(hideLoadPanel);
-                return throwError(response);
-            })
-        );
+                    return throwError(response);
+                })
+            );
+        });
     }
 
     updateLoggedInUsers() {
