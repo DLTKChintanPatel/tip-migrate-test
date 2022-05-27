@@ -9,9 +9,8 @@ import { Column } from '../../../tipBasicComponents/grid/grid.component';
 })
 
 export class PartCriticalityCodeListService {
-    dataService: DataService;
-    constructor(dataService: DataService) {
-        this.dataService = dataService;
+    constructor() {
+    
     }
 
     getListGridColumns(lang: Map<string, string>) {

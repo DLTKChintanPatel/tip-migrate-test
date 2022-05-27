@@ -8,7 +8,6 @@ import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon
 import { PartCriticalityCodeService } from './partCriticalityCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
-import { PartCriticalityUpdateResponseDTO } from '../../../common/dataservice/dto/partCriticalityUpdateResponseDTO.model';
 
 @Component({
     selector: 'part-criticality-code',
@@ -137,7 +136,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         } else {
             this.domain.currentSelectedRecord.RStatus = "A";
         }
-        this.partCriticalityCodeService.saveOrUpdatePartCriticality(params).subscribe((data: PartCriticalityUpdateResponseDTO) => {
+        this.partCriticalityCodeService.saveOrUpdatePartCriticality(params).subscribe((data) => {
             if (data.message) {
                 if (this.domain.currentSelectedRecord.RStatus === "A") {
                     this.domain.currentSelectedRecord.RStatus = "I";

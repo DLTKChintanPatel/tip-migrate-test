@@ -18,10 +18,7 @@ export class PartCriticalityCodeFormViewService {
     }
     
     saveOrUpdatePartCriticality(params: PartCriticalityUpdateRequestDTO) {
-        //return this.dataService.saveOrUpdatePartCriticality(params).then(result => result.data);
         return this.angularDataService.saveOrUpdatePartCriticality(params).pipe(
-            map((response: HttpResponse<PartCriticalityUpdateResponseDTO>) => {
-                return response.body;
-            }));
+            map(response => response.body));
     }
 }

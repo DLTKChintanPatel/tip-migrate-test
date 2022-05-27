@@ -17,7 +17,6 @@ export class PartCriticalityCodeQueryService {
     }
 
     listPartCriticalities(params: PartCriticalityCodeListRequestDTO) {
-        //return this.dataService.listPartCriticalities(params).then(result => result.data);
         return this.angularDataService.listPartCriticalities(params).pipe(
             map(response => response.body)
         )
