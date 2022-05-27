@@ -1,4 +1,4 @@
-// LINT_TAG 639CE8481B85DFDBCFDB521D25AA78049D26F4641A06750E8CDAE1A47944D33F
+// LINT_TAG 32DB332749C3F6486B32CBA36024A5CFCF18E9FE497BEEDF15C41847D1C1B7D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1078,15 +1078,15 @@ public class TCMInventoryMasterService {
                 BigDecimal workingQty = request.getWorkingQty();
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
                 TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-                if ("OUT".equals(tCMInventoryStatus.getStatus())) {
-                    TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
-                    tcmInventoryDAO.saveOrUpdate(transactionRecord);
-                    materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
-                } else {
-                    logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
-                    + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
-                    + " which is not in Out status");
-                }
+
+                TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
+                tcmInventoryDAO.saveOrUpdate(transactionRecord);
+                materialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+
+                logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
+                        + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
+                        + " which status is " + tCMInventoryStatus.getStatus());
+
                 List<SnLowerLevel> snLowerLevelList;
 
                 if(request.getSerialNumbers().size() > 0) {

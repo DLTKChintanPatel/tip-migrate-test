@@ -1446,15 +1446,15 @@ public class TraceableConfigurationListService {
         Date curDate = dateUtils.getCurrentUTCDate();
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, imMaterialAllocation.getInventoryItemNumber(), null);
         TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-        if ("OUT".equals(tCMInventoryStatus.getStatus())) {
-            TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
-            tcmInventoryDAO.saveOrUpdate(transactionRecord);
-            imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
-        } else {
-            logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
-                    + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
-                    + " which is not in Out status");
-        }
+
+        TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
+        tcmInventoryDAO.saveOrUpdate(transactionRecord);
+        imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+
+        logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
+                + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
+                + " which status is " + tCMInventoryStatus.getStatus());
+
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
