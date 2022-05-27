@@ -1056,7 +1056,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.RECEIVED_BY, ");
         sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("        TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
-        sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ");
         sql.append("        TCM_INVENTORY.RECEIVER_NUMBER, ");
         sql.append("        TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
         sql.append("        TCM_INVENTORY.INSPECTED_BY, ");
