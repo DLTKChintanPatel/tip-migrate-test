@@ -748,7 +748,7 @@ public class TemperatureControlledMaterialService {
 
                 //Cooler Expiration Date Update
                 for (ImMaterialAllocation materialAllocationRecord : materialAllocationRecords) {
-                    if (transactionSnUpdatedValue != 0 && (!isNull(record.getInventoryItemNumber()) && record.getInventoryItemNumber().equals(materialAllocationRecord.getInventoryItemNumber())) {
+                    if (transactionSnUpdatedValue != 0 && (!isNull(record.getInventoryItemNumber()) && record.getInventoryItemNumber().equals(materialAllocationRecord.getInventoryItemNumber()))) {
                         materialAllocationRecord.setTransactionSn(transactionSnUpdatedValue);
                     }
                     if (inventoryRecord.getCoolerLifeMinutes() != null
