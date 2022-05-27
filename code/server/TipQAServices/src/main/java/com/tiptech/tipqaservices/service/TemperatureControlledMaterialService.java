@@ -412,7 +412,7 @@ public class TemperatureControlledMaterialService {
             TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
             for (ImMaterialAllocation materialAllocation : materialAllocationRecords) {
                 materialAllocation.setCoolerExpirationDate(null);
-                if (transactionSnValue != 0) {
+                if (transactionSnValue != 0 && (!isNull(record.getInventoryItemNumber()) && record.getInventoryItemNumber().equals(materialAllocation.getInventoryItemNumber()))) {
                     materialAllocation.setTransactionSn(transactionSnValue);
                 }
 
