@@ -358,6 +358,10 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes");
                     BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn");
+                    transactionRecord.setInventoryStatus(req.getInventoryStatus());
+                    transactionRecord.setRevisedBy(req.getLoginId());
+                    transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
+
                     Calendar roomTemperatureExpirationDate = Calendar.getInstance();
                     roomTemperatureExpirationDate.setTime(dateUtils.getCurrentUTCDate());
                     if (inventoryRecord.getRemainingRoomMinutes() != null) {
