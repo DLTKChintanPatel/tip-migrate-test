@@ -1,4 +1,4 @@
-// LINT_TAG C5A376AF1E402D669181E1913A04F76DE7106C0C47C4B7858F9F5AD7462FB126
+// LINT_TAG 48B0174E92E5D50281D54F7F05457AA524E748616007694C5C9701896EAFDDC9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1075,9 +1075,13 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<GWorkOrdersPickList> getPickListValues( String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
-        logger.debug("workOrder: " + workOrder);
         Session session = sessionFactory.getCurrentSession();
-        
+        return getPickListValues(session, workOrder,llPartNumber, llComponentBomConfigID, businessUnits);
+    }
+
+    public List<GWorkOrdersPickList> getPickListValues( Session session, String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
+        logger.debug("workOrder: " + workOrder);
+
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("component", llPartNumber));
@@ -1086,7 +1090,7 @@ public class ItemDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
+
         List<GWorkOrdersPickList> gWorkOrdersPickListList = cr.list();
         return gWorkOrdersPickListList;
     }
@@ -1172,9 +1176,28 @@ public class ItemDAO extends BaseDAO {
             session.close();
         }
     }
-    
+
     @Transactional
     public void saveSnLowerLevel(SnLowerLevel snLowerLevel) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            saveSnLowerLevel(session, snLowerLevel);
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new Exception(e);
+        } finally {
+            session.close();
+        }
+    }
+
+    @Transactional
+    public void saveSnLowerLevel(Session session, SnLowerLevel snLowerLevel) throws Exception {
 
         if (snLowerLevel.getLlsn() == 0) {
             ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
@@ -1186,22 +1209,7 @@ public class ItemDAO extends BaseDAO {
             snLowerLevel.setComponentId(zNextIdSnUpperLevel.getNextId());
             snLowerLevel.setComponentRev(1);
         }
-        
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(snLowerLevel);
-            tx.commit();
-        } catch (IllegalArgumentException e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw new Exception(e);
-        } finally {
-            session.close();
-        }
+        session.saveOrUpdate(snLowerLevel);
     }
     
     @Transactional
@@ -3508,6 +3516,11 @@ public class ItemDAO extends BaseDAO {
     @Transactional
     public List<GItemMasterExt> getItemMasterExtList(String partNumber, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getItemMasterExtList(session, partNumber, businessUnitList);
+    }
+
+    @Transactional
+    public List<GItemMasterExt> getItemMasterExtList(Session session, String partNumber, List<String> businessUnitList) {
         Criteria cr = session.createCriteria(GItemMasterExt.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(!isNullorEmpty(partNumber)) {
@@ -3517,9 +3530,9 @@ public class ItemDAO extends BaseDAO {
                 cr.add(Restrictions.eq("partNumber", partNumber));
             }
         }
-        
+
         return (List<GItemMasterExt>)  cr.list();
-        
+
     }
     
     @Transactional
