@@ -2,7 +2,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import DataService from '../../../../common/dataservice/dataService';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
 
@@ -11,11 +10,9 @@ import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/c
 })
 
 export class CountryCodeQueryService {
-  dataService: DataService;
   angularDataService: AngularDataService;
 
-  constructor(dataService: DataService, angularDataService: AngularDataService) {
-    this.dataService = dataService;
+  constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
   }
 

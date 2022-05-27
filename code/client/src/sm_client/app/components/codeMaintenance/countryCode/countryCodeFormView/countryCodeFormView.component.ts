@@ -114,7 +114,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         };
 
         this.countryCodeFormViewService.saveOrUpdateCountryCode(params)
-            .subscribe((data: SaveCountryCodeResponseDTO) => {
+            .subscribe(data => {
                 let self = this;
                 if (data.message) {
                     let message = data.message;

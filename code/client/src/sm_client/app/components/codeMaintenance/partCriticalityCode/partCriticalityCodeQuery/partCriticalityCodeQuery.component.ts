@@ -62,7 +62,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
             queryLbu:            this.domain.query.usingChildren
         };
         this.partCriticalityCodeQueryService.listPartCriticalities( params )
-            .subscribe((data: PartCriticalityCodeListResponseDTO) => {
+            .subscribe(data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
