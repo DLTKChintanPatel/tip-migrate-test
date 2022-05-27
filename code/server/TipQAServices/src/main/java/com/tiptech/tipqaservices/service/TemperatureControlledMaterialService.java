@@ -378,8 +378,10 @@ public class TemperatureControlledMaterialService {
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
                     BeanUtils.copyProperties(inventoryRecord, inventoryHist);
                     List<Object> saveObjectList = new ArrayList<>();
-                    saveObjectList.add(inventoryRecord);
-                    saveObjectList.add(inventoryHist);
+                    if (!"WorkOrder".equals(req.getTransactionType())) {
+                        saveObjectList.add(inventoryRecord);
+                        saveObjectList.add(inventoryHist);
+                    }
                     saveObjectList.add(transactionRecord);
 
 
@@ -703,16 +705,12 @@ public class TemperatureControlledMaterialService {
                     TcmInventoryHist inventoryHist = new TcmInventoryHist();
 
                     List<Object> saveObjectList = new ArrayList<>();
-                    if ("WorkOrder".equals(req.getTransactionType())) {
-                        inventoryRecordCpy.setTransactionSn(((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L));
-                        BeanUtils.copyProperties(inventoryRecordCpy, inventoryHist);
-                        saveObjectList.add(inventoryRecordCpy);
-                    } else {
+                    if (!"WorkOrder".equals(req.getTransactionType())) {
                         BeanUtils.copyProperties(inventoryRecord, inventoryHist);
                         saveObjectList.add(inventoryRecord);
+                        saveObjectList.add(inventoryHist);
                     }
 
-                    saveObjectList.add(inventoryHist);
                     saveObjectList.add(transactionRecord);
                     if(isNull(record.getTransactionIn()) || record.getTransactionIn()) {
                         saveObjectList.add(transactionOutRecord);
