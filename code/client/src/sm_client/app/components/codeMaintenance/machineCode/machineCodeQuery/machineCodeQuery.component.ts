@@ -1,0 +1,83 @@
+// LINT_TAG 4D6DE08051AA5FA85E0429FCB1E00E312141ADC01B49589449B60429DE7DA383
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import { MachineCodeCommonController } from '../machineCodeCommon.controller';
+import { MachineCodeQueryService } from './machineCodeQuery.service';
+import { SpcMachineListRequestDTO } from '../../../../common/dataservice/dto/spcMachineListRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import MachineCodeQueryDomain from '../machineCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+
+import $log from 'hlog';
+import DataService from '../../../../common/dataservice/dataService';
+
+@Component({
+    selector: 'machine-code-query',
+    templateUrl: '/machineCodeQuery.html',
+})
+
+export class MachineCodeQuery extends MachineCodeCommonController {
+    machineCodeQueryService: MachineCodeQueryService;
+    dataService: DataService;
+    domain: MachineCodeQueryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(machineCodeQueryService: MachineCodeQueryService, dataService: DataService,
+        machineCodeQueryDomain: MachineCodeQueryDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+        super('machineCodeQuery', dataService, uiRouter, machineCodeQueryDomain, rootScope);
+
+        this.machineCodeQueryService = machineCodeQueryService;
+        this.dataService = dataService;
+        this.domain = machineCodeQueryDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit() : void {
+        super.onInit();
+    }
+
+    ngOnDestroy() : void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            "allowQueryLbu": false,
+            "active":        true,
+            "machine": '',
+            "machineDesc": '',
+        };
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params : SpcMachineListRequestDTO = {
+            machine:      this.domain.queryData.machine,
+            machineDesc:  this.domain.queryData.machineDesc,
+            RStatus:      this.domain.queryData.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+            queryLbu:     this.domain.queryData.allowQueryLbu
+        };
+        this.machineCodeQueryService.listSpcMachines( params )
+            .subscribe( data => {
+                $log.info( 'machineCodeList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.spcMachineList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.createMapSource();
+                    this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodelist');
+                }
+            } );
+    }
+}

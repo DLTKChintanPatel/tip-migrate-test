@@ -1,6 +1,8 @@
 import DataService from './dataservice/dataService';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 
+import MachineCodeDomain from '../components/codeMaintenance/machineCode/machineCode.domain';
+
 export const rootScopeProvider = {
   provide: '$rootScope',
   useFactory: ($injector: any) => $injector.get('$rootScope'),
@@ -18,6 +20,8 @@ export function getService <T> (serviceName: string, service: T) {
 export const dataServiceProvider = getService('dataService', DataService);
 export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
 
+export const partCriticalityCodeDomainServiceProvider = getService('machineCodeDomain', MachineCodeDomain)
+
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
@@ -31,5 +35,5 @@ export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceP
 // Please remove once migration done.
 // Also it is recommended to put a comment besides each provider added into list to explain the reason and dependents
 export const sharedAJSProviders = [ 
-  
+  partCriticalityCodeDomainServiceProvider
 ];

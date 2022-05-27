@@ -10,7 +10,6 @@ import DataService from '../../../../common/dataservice/dataService';
 import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
-import { PartCriticalityCodeListResponseDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListResponseDTO.model';
 
 @Component({
     selector: 'part-criticality-code-query',

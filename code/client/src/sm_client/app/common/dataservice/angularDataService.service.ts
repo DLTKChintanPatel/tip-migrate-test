@@ -14,6 +14,7 @@ import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeList
 import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
 import { PartCriticalityUpdateResponseDTO } from './dto/partCriticalityUpdateResponseDTO.model';
+import { SpcMachineListResponseDTO } from './dto/spcMachineListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -121,6 +122,10 @@ export class AngularDataService {
     }
     listPartCriticalities(params: PartCriticalityCodeListRequestDTO) {
         return this.doPut<PartCriticalityCodeListResponseDTO>('cm/listPartCriticalities', params);
+    }
+    
+    listSpcMachines(params) {
+        return this.doPut<SpcMachineListResponseDTO>('spc/listSpcMachines', params);
     }
 
 }

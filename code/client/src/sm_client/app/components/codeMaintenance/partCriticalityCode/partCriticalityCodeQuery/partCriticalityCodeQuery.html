@@ -19,7 +19,9 @@
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-                <!-- <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.query.usingChildren" class="dx-check-box-font-fix"></div></span> -->
+                <!-- <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]='false' text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                </span> -->
                 <label>
                     <dx-check-box [(value)]="domain.query.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
