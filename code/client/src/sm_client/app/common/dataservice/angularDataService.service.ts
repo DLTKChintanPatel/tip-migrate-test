@@ -2,9 +2,18 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from './dataService';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { tap, catchError } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
+import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
+import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
+import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
+import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
+import { throwError } from 'rxjs';
+import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeListRequestDTO.model';
+import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
+import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
+import { PartCriticalityUpdateResponseDTO } from './dto/partCriticalityUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -30,7 +39,7 @@ export class AngularDataService {
         return this.dataService.vari;
     }
 
-    doPut(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
+    doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
         const url = this.getBaseApiUrl() + api;
         let queryJson = JSON.stringify(queryData);
         this.updateLoggedInUsers();
@@ -43,18 +52,20 @@ export class AngularDataService {
 
         if (!customHeader) customHeader = {};
 
-        return this.http.put<any>(url, queryJson, { observe: 'response' }).pipe(
-            tap(response => {
-                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
-                this.updateReponses(hideLoadPanel);
-                this.updateSessionTimout();
-                if (!this.getPollForLoggedInUsersTimeout()) {
-                    this.pollForLoggedInUsers();
+        return this.http.put<T>(url, queryJson, { observe: 'response' }).pipe(
+            tap(
+                response => {
+                    console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+                    this.updateResponses(hideLoadPanel);
+                    this.updateSessionTimeout();
+                    if (!this.getPollForLoggedInUsersTimeout()) {
+                        this.pollForLoggedInUsers();
+                    }
+                    return response;
                 }
-                return response;
-            }),
-            catchError(response => {
-                console.error('Server Request Error: ', response);
+            ),
+            catchError((response: HttpErrorResponse) => {
+                console.error('Server Request Error Response: ', response);
                 console.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
                     let vari = this.getLanguage();
@@ -64,8 +75,8 @@ export class AngularDataService {
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
-                this.updateReponses(hideLoadPanel);
-                return response;
+                this.updateResponses(hideLoadPanel);
+                return throwError(response);
             })
         );
     }
@@ -82,11 +93,11 @@ export class AngularDataService {
         this.dataService.detectNewUserLogin();
     }
 
-    updateReponses(hideLoadPanel: boolean | null) {
+    updateResponses(hideLoadPanel: boolean | null) {
         this.dataService.updateReponses(hideLoadPanel);
     }
 
-    updateSessionTimout() {
+    updateSessionTimeout() {
         this.dataService.updateSessionTimout();
     }
 
@@ -95,19 +106,19 @@ export class AngularDataService {
     }
 
     // server calls
-    getCountryCodeQueryResult(params: any) {
-        return this.doPut("cm/getCountryCodeQueryResult", params);
+    getCountryCodeQueryResult(params: CountryCodeQueryRequestDTO) {
+        return this.doPut<CountryCodeQueryResponseDTO>("cm/getCountryCodeQueryResult", params);
     }
 
-    saveOrUpdateCountryCode(params: any) {
-        return this.doPut("cm/saveOrUpdateCountryCode", params);
+    saveOrUpdateCountryCode(params: SaveCountryCodeRequestDTO) {
+        return this.doPut<SaveCountryCodeResponseDTO>("cm/saveOrUpdateCountryCode", params);
     }
 
-    saveOrUpdatePartCriticality(params: any) {
-        return this.doPut('cm/updateSavePartCriticality', params);
+    saveOrUpdatePartCriticality(params: PartCriticalityUpdateRequestDTO) {
+        return this.doPut<PartCriticalityUpdateResponseDTO>('cm/updateSavePartCriticality', params);
     }
-    listPartCriticalities(params: any) {
-        return this.doPut('cm/listPartCriticalities', params);
+    listPartCriticalities(params: PartCriticalityCodeListRequestDTO) {
+        return this.doPut<PartCriticalityCodeListResponseDTO>('cm/listPartCriticalities', params);
     }
 
 }

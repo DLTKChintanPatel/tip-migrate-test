@@ -4,10 +4,8 @@
 import DataService from "../../../../common/dataservice/dataService";
 
 import { Injectable } from "@angular/core";
-import { HttpResponse } from "@angular/common/http";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
-import { PartCriticalityUpdateResponseDTO } from "../../../../common/dataservice/dto/partCriticalityUpdateResponseDTO.model";
 import { PartCriticalityUpdateRequestDTO } from "../../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model";
 
 @Injectable({
@@ -24,9 +22,8 @@ export class PartCriticalityCodeFormViewService {
     
     saveOrUpdatePartCriticality(params: PartCriticalityUpdateRequestDTO) {
         //return this.dataService.saveOrUpdatePartCriticality(params).then(result => result.data);
-        return this.angularDataService.saveOrUpdateCountryCode(params).pipe(
-            map((response: HttpResponse<PartCriticalityUpdateResponseDTO>) => {
-                return response.body;
-            }));
+        return this.angularDataService.saveOrUpdatePartCriticality(params).pipe(
+            map(response => response.body)
+        );
     }
 }
