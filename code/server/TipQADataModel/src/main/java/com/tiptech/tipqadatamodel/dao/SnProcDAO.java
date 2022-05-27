@@ -1,4 +1,4 @@
-// LINT_TAG BCDBF42405484CCED2469C99A76900467DF30B8F9594FABB653ECC9B2C8C147F
+// LINT_TAG 6759D87886C7464A3DADFEB364BBF0F1552952CEA493D55DBBA0313EF54100CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1863,8 +1863,21 @@ public class SnProcDAO extends BaseDAO {
         try {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
             List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder() == null? "" : Long.toString(aRequest.getStepOrder()), aRequest.getStepOrderSub() == null? "" : Long.toString(aRequest.getStepOrderSub()), aRequest.getBusinessUnit(), gBusinessUnit.getParentBu(), aRequest.getSerialnum());
+
             //Create G_HOST_TRANS record for this test/inspection.
-            long currHostTransPk = insertOutBoundSnHeader(aRequest,isInsertOutbound);  
+            long currHostTransPk = 0;
+            GOperation operation = null;
+            if (aRequest.getOperationCode() != null) {
+                List<String> businessUnits = new ArrayList<>();
+                businessUnits.add(gBusinessUnit.getBusinessUnit());
+                businessUnits.add(gBusinessUnit.getParentBu());
+                operation = operationDAO.getOperation(aRequest.getOperationCode(), businessUnits);
+                if (operation != null && !isNullorEmpty(operation.getHostMrpType())) {
+                    currHostTransPk = insertOutBoundSnHeader(aRequest, isInsertOutbound);
+                }
+            } else {
+                currHostTransPk = insertOutBoundSnHeader(aRequest, isInsertOutbound);
+            }
             
             //If the serial number array is null or empty, then fill it with one record where the serial number is empty string.
             if (aRequest.getSerialnum() == null) {

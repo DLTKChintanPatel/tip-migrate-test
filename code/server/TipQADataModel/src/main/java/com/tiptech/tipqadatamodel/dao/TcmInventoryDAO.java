@@ -1,4 +1,4 @@
-// LINT_TAG 4580A1E659DFD90AD206203C907FF4F54B2074C486C204E9491F463C2ADB22E7
+// LINT_TAG 76BDFDD4D43874C89879785D85B39D638471CC67559126695C11F954090ACC2D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -19,6 +19,11 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.dto.SfeMaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
@@ -28,7 +33,6 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
-import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -1027,10 +1031,6 @@ public class TcmInventoryDAO extends BaseDAO{
         
         for(Object[] element : queryResponse) {
             ViewTransactionDTO viewTransactionDTO = new ViewTransactionDTO(element);
-            if(viewTransactionDTO.getDateOfInventory() != null) {
-                Date dateInBUTZ = dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone);
-                viewTransactionDTO.setDateOfInventory(dateInBUTZ);
-            }
             response.add(viewTransactionDTO);
         }
         
@@ -1656,16 +1656,20 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<Long> getTransactionPkList(List<Long> transactionSnList) {
+    public List<Long> getTransactionPkList(List<Long> transactionSnList, List<String> buList) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
         sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
-        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList)");
+        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList) ");
+        sql.append(" AND STATUS_TYPE = 'IN' ");
+        sql.append(" AND BUSINESS_UNIT IN (:buList) ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
-        query.setParameter("transactionSnList", transactionSnList);
+        query.setParameterList("transactionSnList", transactionSnList);
+        query.setParameterList("buList", buList);
+
         List<Object> queryResponse = query.list();
         List<Long> response = new ArrayList<>();
         for(Object element : queryResponse) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7F5EE0CC48B2FCC475883A1B0D7563CEC7B15F3E72F9D8156A9FB47B57E2A406
+// LINT_TAG 53C8DEFCCE2990BAC547F0B0BC90B3507A102EBCB08B33AD5127A91E5BD429E1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -21,8 +21,8 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
@@ -202,60 +202,64 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
-                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
-                if (invStatus == null) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if(pwadmin == null) {
-                    success = false;
-                    String errorMessage = PropertyUtil.getString("MODULE_SETUP_MISSING").replace("%s", "TCM");
-                    response.setMessage(errorMessage);
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getPreventCheckOut())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if (!"IN".equals(invStatus.getStatus())) {
-                    success = false;
-                    response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
+                // ignore validation for bad Material Allocation data.
+                if (!"WorkOrder".equals(req.getTransactionType()) || ( "WorkOrder".equals(req.getTransactionType()) && (record.getTransactionSn() != null && record.getTransactionSn() != 0))) {
+
+                    TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                    if (invStatus == null) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if (pwadmin == null) {
+                        success = false;
+                        String errorMessage = PropertyUtil.getString("MODULE_SETUP_MISSING").replace("%s", "TCM");
+                        response.setMessage(errorMessage);
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getPreventCheckOut())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if (!"IN".equals(invStatus.getStatus())) {
+                        success = false;
+                        response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
                 }
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
                 if (inventoryRecord != null && inventoryRecord.getRemainingRoomMinutes() != null && inventoryRecord.getRoomLifeWarningMinutes() != null
@@ -265,6 +269,7 @@ public class TemperatureControlledMaterialService {
                     response.setRoomLifeWarningMinutes(inventoryRecord.getRoomLifeWarningMinutes());
                     response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN");
                 }
+
                 Calendar currentDate = Calendar.getInstance();
                 //update time to start of day because material is not expired till eod
                 currentDate.setTime(dateUtils.getCurrentUTCDate());
@@ -403,7 +408,7 @@ public class TemperatureControlledMaterialService {
                 }
             }
             //Clearing Cooler Expiration Date and updating Remaining Cooler Minutes
-            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
+            List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder((isNullorEmpty(record.getWorkOrder())) ? record.getParentWorkOrder() : record.getWorkOrder(), req.getBusinessUnit());
             TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(transactionSnPreviousValue, buList);
             for (ImMaterialAllocation materialAllocation : materialAllocationRecords) {
                 materialAllocation.setCoolerExpirationDate(null);
@@ -488,58 +493,62 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
-                TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
-                TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(record.getTransactionSn(), withParentBuList);
-                record.setTcmTransaction(transactionOutRecord);
-                responseInventoryRecordList.add(record);
 
-                if (invStatus == null) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
-                    response.setTakeConfirmation(false);
-                    break;
+                // ignore validation for bad Material Allocation data.
+                if (!"WorkOrder".equals(req.getTransactionType()) || ( "WorkOrder".equals(req.getTransactionType()) && (record.getTransactionSn() != null && record.getTransactionSn() != 0))) {
+                    TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                    TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(record.getTransactionSn(), withParentBuList);
+                    record.setTcmTransaction(transactionOutRecord);
+
+                    if (invStatus == null) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getPreventCheckIn())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
+                        success = false;
+                        response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
+                    if (!"OUT".equals(invStatus.getStatus())) {
+                        success = false;
+                        response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
+                        response.setErrorValue(invStatus.getTitle());
+                        response.setTakeConfirmation(false);
+                        break;
+                    }
                 }
-                if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getPreventCheckIn())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
-                    success = false;
-                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
-                if (!"OUT".equals(invStatus.getStatus())) {
-                    success = false;
-                    response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
-                    response.setErrorValue(invStatus.getTitle());
-                    response.setTakeConfirmation(false);
-                    break;
-                }
+                responseInventoryRecordList.add(record);
 
                 List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
                 for (ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations) {
@@ -587,6 +596,12 @@ public class TemperatureControlledMaterialService {
                 response.setMessage(dto.getMessage());
                 return response;
             }
+        }
+        List<String> imTransactionOutList = new ArrayList<>();
+        if(req.getTransactionOutDTO() != null && req.getTransactionOutDTO().getInventoryList() != null && req.getTransactionOutDTO().getInventoryList().size() > 0) {
+            imTransactionOutList = req.getTransactionOutDTO().getInventoryList().stream()
+                    .map(rec -> rec.getInventoryItemNumber())
+                    .collect(Collectors.toList());
         }
 
         List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
@@ -668,7 +683,9 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
                     transactionSnUpdatedValue = zNextIdTransactionSn.getNextId();
                     inventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-                    transactionSnList.add(zNextIdTransactionSn.getNextId());
+                    if(imTransactionOutList.size() == 0 || !imTransactionOutList.contains(transactionRecord.getInventoryItemNumber())) {
+                        transactionSnList.add(zNextIdTransactionSn.getNextId());
+                    }
                     //If remaining room minute passed from API then override, use system calculated value otherwise
                     if (canOverride && record.getRemainingRoomMinutes() != null) {
                         inventoryRecord.setRemainingRoomMinutes(record.getRemainingRoomMinutes());
@@ -697,7 +714,9 @@ public class TemperatureControlledMaterialService {
 
                     saveObjectList.add(inventoryHist);
                     saveObjectList.add(transactionRecord);
-                    saveObjectList.add(transactionOutRecord);
+                    if(isNull(record.getTransactionIn()) || record.getTransactionIn()) {
+                        saveObjectList.add(transactionOutRecord);
+                    }
                     temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
 
@@ -755,7 +774,7 @@ public class TemperatureControlledMaterialService {
             response.setTransactionOutSnList(transactionOutResponse.getTransactionSnList());
         }
         if (transactionSnList.size() > 0) {
-            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList, buList));
         }
         response.setInvalidInventoryItems(invalidIntentoryItems);
         return response;
