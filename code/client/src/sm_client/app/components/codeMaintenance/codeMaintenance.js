@@ -67,7 +67,7 @@ import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 import action from './action/action';
 import findingCode from './findingCode/findingCode';
-import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
+// import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import machineCode from './machineCode/machineCode';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
@@ -101,7 +101,6 @@ import 'angular-ui-sortable';
 
 import {downgradeComponent} from '@angular/upgrade/static';
 // import {CountryCode} from './countryCode/countryCode.component';
-import { PartCriticalityCodeQuery } from './partCriticalityCode/partCriticalityCodeQuery/partCriticalityCodeQuery.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
@@ -158,7 +157,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     repair.name,
     action.name,
     findingCode.name,
-    partCriticalityCode.name,
+    // partCriticalityCode.name,
     machineCode.name,
     manufacturer.name,
     criteriaClassification.name,
@@ -202,6 +201,5 @@ let codemaintenance = angular.module('app.codemaintenance', [
     })
     .directive('codemaintenance', codeMaintenanceComponent)
     // .directive('countrycode', downgradeComponent({component: CountryCode}))
-    .directive('partcriticalitycodequery', downgradeComponent({component: PartCriticalityCodeQuery}))
     .factory('codemaintenancedomain', codeMaintenanceDomain.factory);
 export default codemaintenance;

@@ -1,7 +1,5 @@
 import DataService from './dataservice/dataService';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
-import PartCriticalityCodeDomain from '../components/codeMaintenance/partCriticalityCode/partCriticalityCode.domain';
-import { PartCriticalityCodeQueryService } from '../components/codeMaintenance/partCriticalityCode/partCriticalityCodeQuery/partCriticalityCodeQuery.service';
 
 export const rootScopeProvider = {
   provide: '$rootScope',
@@ -20,9 +18,6 @@ export function getService <T> (serviceName: string, service: T) {
 export const dataServiceProvider = getService('dataService', DataService);
 export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
 
-export const partCriticalityCodeDomainServiceProvider = getService('partCriticalityCodeDomain', PartCriticalityCodeDomain);
-export const partCriticalityCodeQueryServiceProvider = getService('partCriticalityCodeQuery', PartCriticalityCodeQueryService);
-
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
@@ -36,6 +31,5 @@ export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceP
 // Please remove once migration done.
 // Also it is recommended to put a comment besides each provider added into list to explain the reason and dependents
 export const sharedAJSProviders = [ 
-  partCriticalityCodeDomainServiceProvider, // Used by part criticality code child components, will delete after migrating part criticality code.
-  //partCriticalityCodeQueryServiceProvider,
+  
 ];

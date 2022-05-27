@@ -1,5 +1,6 @@
 // LINT_TAG CC4CCFB224BD4D47D54A7149D7F951499923B4999BA8F4ADBA8C9023048F3C88
 'use strict';
+import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from '../../../../scripts/hiram-logger.js';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
@@ -11,7 +12,11 @@ export type PartCriticalityCodeDomainEventType =
     'PART_CRITICALITY_CODE_RECORD_CHANGED' |
     'SAVE_PART_CRITICALITY_CODE_CHANGES';
 
-class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
+@Injectable({
+    providedIn: 'root',
+})
+
+export class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
     currentSelectedRecord: any;
@@ -64,9 +69,4 @@ class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDom
         $log.info( 'partCriticalityCodeDomain ', AP.get( this ) );
     }
 
-    static factory () {
-        return new PartCriticalityCodeDomain();
-    }
 }
-
-export default PartCriticalityCodeDomain;

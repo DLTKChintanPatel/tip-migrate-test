@@ -7,7 +7,7 @@ import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommo
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import DataService from '../../../../common/dataservice/dataService';
-import PartCriticalityCodeDomain from '../partCriticalityCode.domain';
+import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
 import { PartCriticalityCodeListResponseDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListResponseDTO.model';

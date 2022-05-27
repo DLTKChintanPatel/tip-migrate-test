@@ -9,7 +9,7 @@ import { PartCriticalityCodeListService } from './partCriticalityCodeList.servic
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import PartCriticalityCodeDomain from '../partCriticalityCode.domain';
+import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent, GridConfig, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 
@@ -146,7 +146,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
                         });
                 }
             }
-            // this.setAccess(); //IN PARENT CONTROLLER
+            this.setAccess(); 
         };
 
         // gridConfig.stateStoring = initGridStateStoring(this, this.partCriticalityCodeGridContainer, this.partCriticalityCodeGridGenericName);
@@ -159,7 +159,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
                     this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    // this.setAccess(); //IN PARENT CONTROLLER
+                    this.setAccess(); 
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                     this.changeSelectedRow();
                 }

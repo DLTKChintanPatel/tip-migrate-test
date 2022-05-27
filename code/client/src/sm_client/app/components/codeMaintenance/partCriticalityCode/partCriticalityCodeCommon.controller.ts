@@ -2,7 +2,7 @@ import DataService from "../../../common/dataservice/dataService";
 import BaseComponentController from "../../baseComponent.controller";
 
 import { UIRouter } from "@uirouter/core";
-import PartCriticalityCodeDomain from './partCriticalityCode.domain';
+import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 
 export class PartCriticalityCodeCommonController extends BaseComponentController {
     domain: PartCriticalityCodeDomain;
@@ -11,6 +11,15 @@ export class PartCriticalityCodeCommonController extends BaseComponentController
         super(name, dataService, uiRouter, partCriticalityCodeDomain, rootScope);
         
         this.domain = partCriticalityCodeDomain;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmPartCriticalityCode953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
     }
 
     dataModified() {
