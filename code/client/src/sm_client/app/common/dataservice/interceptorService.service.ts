@@ -30,7 +30,7 @@ export class InterceptorService implements HttpInterceptor {
                     errorMsg = `Error Code: ${error.status},  Message: ${error.message}`;
                 }
                 console.log(errorMsg);
-                return throwError(errorMsg);
+                return throwError(error);
             })
         );
     }

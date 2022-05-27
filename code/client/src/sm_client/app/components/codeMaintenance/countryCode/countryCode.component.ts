@@ -103,7 +103,7 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
                         }
                     };
                     this.countryCodeService.deleteOrReactivateCountryCodeRecord(params)
-                        .subscribe((data: SaveCountryCodeResponseDTO) => {
+                        .subscribe(data => {
                             if (!data.success) {
                                 let warningMessage = data.message;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -126,7 +126,7 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         };
 
         this.countryCodeService.deleteOrReactivateCountryCodeRecord(params)
-            .subscribe((data: SaveCountryCodeResponseDTO) => {
+            .subscribe(data => {
                 if (!data.success) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

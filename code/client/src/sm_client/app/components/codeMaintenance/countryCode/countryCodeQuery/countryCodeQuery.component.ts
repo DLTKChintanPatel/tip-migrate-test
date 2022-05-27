@@ -60,7 +60,7 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
             rstatus: this.domain.queryData.active == true ? "A" : "I"
         };
         this.countryCodeQueryService.getCountryCodeList(params)
-            .subscribe((data: CountryCodeQueryResponseDTO) => {
+            .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
