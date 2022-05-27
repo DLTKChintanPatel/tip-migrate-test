@@ -4613,6 +4613,7 @@ public class TraceableConfigurationListService {
 
         tcmInventory.setInventoryStatus(tcmInventoryStatus.getTitle());
         GetInventoryRecordForTransactionOutResponseDTO request = prepareRequestDTOForTransactionOut(tcmInventory);
+        request.setTransactionType("WorkOrder");
         temperatureControlledMaterialService.saveTcmTransactionOutRecord(request);
         tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
     }
