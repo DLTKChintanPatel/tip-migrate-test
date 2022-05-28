@@ -372,7 +372,7 @@ public class TemperatureControlledMaterialService {
                         } else {
                             roomTemperatureExpirationDate.add(Calendar.MINUTE,
                                     ((transactionInRecord != null && transactionInRecord.getRemainingRoomMinutes() != null) ?
-                                            transactionInRecord.getRemainingRoomMinutes().intValue() : inventoryRecord.getRemainingRoomMinutes().intValue());
+                                            transactionInRecord.getRemainingRoomMinutes().intValue() : inventoryRecord.getRemainingRoomMinutes().intValue()));
                         }
                     }
                     transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
