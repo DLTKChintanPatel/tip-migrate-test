@@ -357,7 +357,9 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes");
-                    BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn");
+                    if(transactionInRecord != null) {
+                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn");
+                    }
                     transactionRecord.setInventoryStatus(req.getInventoryStatus());
                     transactionRecord.setRevisedBy(req.getLoginId());
                     transactionRecord.setDateRevised(dateUtils.getCurrentUTCDate());
