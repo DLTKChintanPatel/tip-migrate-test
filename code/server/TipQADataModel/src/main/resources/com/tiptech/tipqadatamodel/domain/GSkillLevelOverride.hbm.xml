@@ -4,11 +4,11 @@
     <class name="com.tiptech.tipqadatamodel.domain.GSkillLevelOverride" optimistic-lock="version" table="G_SKILL_LEVEL_OVERRIDE">
         <comment>Table for Skill Overrides</comment>
         <composite-id>
-          <key-property name="businessUnit" type="string">
+          <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
               <comment>Business Unit</comment>
             </column>
-          </key-property>
+          </property>
         </composite-id>
         <property name="dateApproved" type="timestamp">
           <column length="7" name="DATE_APPROVED" not-null="true">
