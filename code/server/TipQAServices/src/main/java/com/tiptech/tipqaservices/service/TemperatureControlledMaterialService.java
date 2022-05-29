@@ -366,15 +366,22 @@ public class TemperatureControlledMaterialService {
 
                     Calendar roomTemperatureExpirationDate = Calendar.getInstance();
                     roomTemperatureExpirationDate.setTime(dateUtils.getCurrentUTCDate());
+
                     if (inventoryRecord.getRemainingRoomMinutes() != null) {
+                        Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes();
+
                         if (!"WorkOrder".equals(req.getTransactionType())) {
                             roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
                         } else {
+                            remainingRoomMinutes = ((transactionInRecord != null && transactionInRecord.getRemainingRoomMinutes() != null) ?
+                                    transactionInRecord.getRemainingRoomMinutes() : remainingRoomMinutes);
                             roomTemperatureExpirationDate.add(Calendar.MINUTE,
                                     ((transactionInRecord != null && transactionInRecord.getRemainingRoomMinutes() != null) ?
                                             transactionInRecord.getRemainingRoomMinutes().intValue() : inventoryRecord.getRemainingRoomMinutes().intValue()));
                         }
+                        transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                     }
+
                     transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
