@@ -356,19 +356,8 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory inventory = (TcmInventory) querySingle(session, TcmInventory.class, conditions);
         return inventory;
     }
-    
-    @Transactional
-    public TcmInventory getTCMInventoryRecord(List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
-        if (StringUtils.isNotEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-        }
-        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
-        return inventory;
-    }
-    
+
+
     
     // TO DO: Upper methods call hierachy change
     @Transactional

@@ -322,7 +322,7 @@ public class TemperatureControlledMaterialService {
         List<String> invalidInventoryItems = new ArrayList<>();
         for (IMInventoryTransactionRecordDTO record : records) {
 
-            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
+            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
 
             long transactionSnValue = 0;
             long transactionSnPreviousValue = ((record.getTransactionSn() != null) ? record.getTransactionSn() :
@@ -830,7 +830,7 @@ public class TemperatureControlledMaterialService {
         TcmTransaction transactionOutRecord = new TcmTransaction();
 
         if (req.getInventory() != null) {
-            inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(withParentBuList, req.getInventory().getInventoryItemNumber(), "A");
+            inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(withParentBuList, req.getInventory().getPartNumber(), req.getInventory().getInventoryItemNumber(), "A");
             if(isNull(inventoryRecord)) {
                 response.setMessage("Entered Inventory Number is invalid.");
                 return response;
