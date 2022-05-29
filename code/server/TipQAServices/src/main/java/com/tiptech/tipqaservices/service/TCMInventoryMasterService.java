@@ -991,7 +991,7 @@ public class TCMInventoryMasterService {
         boolean continueClicked = request.isContinueClicked();
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
-            TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
+            TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
             if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
                 throw new TIPException("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
@@ -1076,7 +1076,7 @@ public class TCMInventoryMasterService {
             Date curDate = dateUtils.getCurrentUTCDate();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 BigDecimal workingQty = request.getWorkingQty();
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, materialAllocation.getInventoryItemNumber(), null);
                 TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
                 TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
@@ -1120,7 +1120,7 @@ public class TCMInventoryMasterService {
 
                 BigDecimal workingQty = request.getWorkingQty();
 
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, materialAllocation.getInventoryItemNumber(), null);
 
                 List<SnLowerLevel> snLowerLevelList;
 
@@ -2098,7 +2098,7 @@ public class TCMInventoryMasterService {
     public TCMInventoryListDTO getTcmInventoryList(TCMInventoryFindFormQueryRequestDTO req) {
         TCMInventoryListDTO tcmInventoryListDTO = new TCMInventoryListDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getPartNumber(), req.getInventoryItemNumber(), "A");
 
         if(!isNull(inventory)){
             List<TcmInventory> inventoryList = new ArrayList<>();
