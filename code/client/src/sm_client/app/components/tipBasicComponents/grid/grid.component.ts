@@ -295,6 +295,7 @@ export interface Column {
   dataField: string;
   alignment?: string;
   dataType?: string;
+  calculateCellValue?: DxiColumnComponent['calculateCellValue'];
 }
 
 export interface GridConfig {
