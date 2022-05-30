@@ -1,4 +1,4 @@
-// LINT_TAG 36202075A16AA90A93685350AA9D7B55572272C789E6E69A56EB30B946D192E6
+// LINT_TAG D8F587E14CB7AFA7A41EA1BC9A4221FAC3CF942A936EB9C55D178CE32462FF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -441,7 +441,7 @@ class TcmTransactionInController extends ComponentController {
             {
                 "alignment":    'center',
                 "dataField":    'shelfLifeWipExpirationDate',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": false,
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
@@ -486,6 +486,9 @@ class TcmTransactionInController extends ComponentController {
     }
 
     submitTransactions(validateAssetNumber = true) {
+        if (!this.validateTransactionStatus()) {
+            return;
+        }
         if (this.currentRecord.inventoryStatus) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
@@ -545,6 +548,18 @@ class TcmTransactionInController extends ComponentController {
                 }
             });
         }
+    }
+
+    validateTransactionStatus() {
+        if (this.allowInStatus() && this.isNullOrEmptyZeroAsNotNull(this.currentRecord.inventoryStatus)) {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_INVENTORY_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (this.allowOutStatus() && this.isNullOrEmptyZeroAsNotNull(this.currentRecord.inventoryOutStatus)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_AN_INVENTORY_OUT_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     validateStockRoomLocation() {
@@ -792,6 +807,12 @@ class TcmTransactionInController extends ComponentController {
         });
     }
 
+    allowInStatus() {
+        return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
+            return (transData.transactionIn == true);
+        });
+    }
+
     valueChanged(event, fieldName) {
         if (fieldName == 'transactionType') {
             if (this.currentRecord.transactionType == 'Inventory') {
@@ -909,13 +930,15 @@ class TcmTransactionInController extends ComponentController {
 
     printSheet(transactionPkList) {
         let transactionIdList = transactionPkList.map(id => id.toString());
-        let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "transactionIdList": transactionIdList,
-            "transactionId":     null,
-            "rStatus":           null,
-        };
-        return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
+        transactionIdList.forEach(transact => {
+            let params = {
+                "businessUnit":      this.userData.businessUnit,
+                "transactionIdList": [],
+                "transactionId":     transact,
+                "rStatus":           null,
+            };
+            return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
+        });
     }
 
     openAssetNumberFindForm() {

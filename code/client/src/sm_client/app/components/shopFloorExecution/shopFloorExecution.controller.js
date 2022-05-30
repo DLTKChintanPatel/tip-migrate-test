@@ -1,4 +1,4 @@
-// LINT_TAG 3CE0EFC0489D37EFA7AF2E2713649311E77753877AE11B787FF2D2810ED7C62F
+// LINT_TAG CC5CBE574711E226FBAEC8E13F268231E009C23F59BA0B0EF7D0D97F127E5B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5213,7 +5213,7 @@ class ShopFloorExecutionController extends ComponentController {
                         let workOrderOperationStep = {
                             "workOrder":             workOrderObj.workOrder,
                             "operationCode":         operationStepObj.operationCode,
-                            "operationStatus":       operationStepObj.workOrderQty >= (qtyMfg + this.completionQty + this.domain.scrapQty) ? "C" : "S",
+                            "operationStatus":       operationStepObj.workOrderQty <= (qtyMfg + this.completionQty + this.domain.scrapQty) ? "C" : "S",
                             "whoModifiedStep":       this.userData.loginId,
                             "stepOrder":             operationStepObj.stepOrder,
                             "stepOrderSub":          operationStepObj.stepOrderSub,

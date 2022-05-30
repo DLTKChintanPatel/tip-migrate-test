@@ -1,4 +1,4 @@
-// LINT_TAG 672118612FB88D98FA1D5CD6FA4843C10C2B94602CD0FAA234DB87B38A52ADE5
+// LINT_TAG 25D1A91988B977D28F889A2B77B411B39D162588A1E20E026C18429EE0AA4AAB
 'use strict';
 
 class inventoryMasterListService {
@@ -196,7 +196,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'datetime',
+                "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
