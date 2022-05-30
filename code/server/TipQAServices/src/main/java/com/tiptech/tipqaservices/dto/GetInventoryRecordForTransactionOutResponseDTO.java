@@ -25,6 +25,7 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private Long remainingRoomMinutes;
     private Long roomLifeWarningMinutes;
     private String loginId;
+    private String transactionType;
 
     public GetInventoryRecordForTransactionOutResponseDTO() {
     }
@@ -163,5 +164,13 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 }

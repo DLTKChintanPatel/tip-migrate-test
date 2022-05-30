@@ -1,4 +1,4 @@
-// LINT_TAG 76BDFDD4D43874C89879785D85B39D638471CC67559126695C11F954090ACC2D
+// LINT_TAG 7030E6785193C18F1347590DF24589C81AF19D35468D588BF94E40283AA662F3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -356,19 +356,8 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory inventory = (TcmInventory) querySingle(session, TcmInventory.class, conditions);
         return inventory;
     }
-    
-    @Transactional
-    public TcmInventory getTCMInventoryRecord(List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
-        if (StringUtils.isNotEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-        }
-        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
-        return inventory;
-    }
-    
+
+
     
     // TO DO: Upper methods call hierachy change
     @Transactional
@@ -376,7 +365,9 @@ public class TcmInventoryDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        if (!isNullOrEmpty(partNumber)) {
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
         if (!isNullOrEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
@@ -698,7 +689,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_INVENTORY.LOT_CODE, ");
         sql.append("       TCM_INVENTORY.CONTAINER, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
-        sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("       TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ");
         sql.append("       TCM_INVENTORY.PART_NUMBER, ");
         sql.append("       G_ITEM_MASTER.PART_DESC, ");
         sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
@@ -1056,7 +1047,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.RECEIVED_BY, ");
         sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("        TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
-        sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ");
         sql.append("        TCM_INVENTORY.RECEIVER_NUMBER, ");
         sql.append("        TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
         sql.append("        TCM_INVENTORY.INSPECTED_BY, ");
@@ -1085,7 +1076,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append("        IM_MATERIAL_ALLOCATION.MAT_HANDLING_LIFE_EXP_DATE, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REM_HANDLING_LIFE_MIN_CURE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.TRANSACTION_SN, ");
+        sql.append("        TCM_TRANSACTION.DATE_REVISED ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");

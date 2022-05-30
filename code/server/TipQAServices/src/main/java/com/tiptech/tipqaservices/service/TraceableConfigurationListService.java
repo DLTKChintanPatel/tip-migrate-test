@@ -1444,17 +1444,17 @@ public class TraceableConfigurationListService {
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
         Date curDate = dateUtils.getCurrentUTCDate();
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, imMaterialAllocation.getInventoryItemNumber(), null);
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, imMaterialAllocation.getInventoryItemNumber(), null);
         TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-        if ("OUT".equals(tCMInventoryStatus.getStatus())) {
-            TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
-            tcmInventoryDAO.saveOrUpdate(transactionRecord);
-            imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
-        } else {
-            logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
-                    + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
-                    + " which is not in Out status");
-        }
+
+        TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
+        tcmInventoryDAO.saveOrUpdate(transactionRecord);
+        imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+
+        logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
+                + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
+                + " which status is " + tCMInventoryStatus.getStatus());
+
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
@@ -4613,6 +4613,7 @@ public class TraceableConfigurationListService {
 
         tcmInventory.setInventoryStatus(tcmInventoryStatus.getTitle());
         GetInventoryRecordForTransactionOutResponseDTO request = prepareRequestDTOForTransactionOut(tcmInventory);
+        request.setTransactionType("WorkOrder");
         temperatureControlledMaterialService.saveTcmTransactionOutRecord(request);
         tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
     }
