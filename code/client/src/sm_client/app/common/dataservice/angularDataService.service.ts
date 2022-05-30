@@ -15,6 +15,10 @@ import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeLis
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
 import { PartCriticalityUpdateResponseDTO } from './dto/partCriticalityUpdateResponseDTO.model';
 import { SpcMachineListResponseDTO } from './dto/spcMachineListResponseDTO.model';
+import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOrReactivateRequestDTO.model';
+import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
+import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
+import { BaseDTO } from './dto/baseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -120,6 +124,7 @@ export class AngularDataService {
     saveOrUpdatePartCriticality(params: PartCriticalityUpdateRequestDTO) {
         return this.doPut<PartCriticalityUpdateResponseDTO>('cm/updateSavePartCriticality', params);
     }
+
     listPartCriticalities(params: PartCriticalityCodeListRequestDTO) {
         return this.doPut<PartCriticalityCodeListResponseDTO>('cm/listPartCriticalities', params);
     }
@@ -127,5 +132,12 @@ export class AngularDataService {
     listSpcMachines(params) {
         return this.doPut<SpcMachineListResponseDTO>('spc/listSpcMachines', params);
     }
+    
+    deleteOrReactivateActionCode(params: ActionCodeDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateActionCode', params);
+    }
 
+    listActionCodes(params: ActionCodeListRequestDTO) {
+        return this.doPut<ActionCodeListResponseDTO>('cm/listActionCodes', params);
+    }
 }
