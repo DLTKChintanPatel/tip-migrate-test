@@ -1,4 +1,4 @@
-// LINT_TAG C3FBF87CFC3C45599E6F935B0262A274841AF2F9B6E078CDC1433E168BA3E699
+// LINT_TAG D37CB78DA349C5F4C947E602DAB161DBFEAFF06ACD5A302C6B162563F0DB796
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,10 +49,10 @@ class SfeDashboardService  {
                     if (operator === null) {
                         operator = 'Unassgined';
                         container.append(`${operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
                     } else {
                         container.append(`${options.data.operator} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
                     }
                 }
             },

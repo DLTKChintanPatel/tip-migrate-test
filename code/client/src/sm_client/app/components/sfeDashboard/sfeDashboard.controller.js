@@ -1,4 +1,4 @@
-// LINT_TAG 2859E8D8FA3B3EC9BF3B02621DE8E7467C1A07670381BE0F0ED71907885B015E
+// LINT_TAG D2493F9AC0B64DD841537494A00EBC511DE739E1DBDB38F280503E39F08899F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -71,6 +71,8 @@ class SfeDashboardController extends ComponentController {
         this.approvalGroupAssginedGridData = [];
         this.totalDashboardAssingedRecord = [];
         $scope.IsVisible = false;
+        this.currentSelectedOperatorFromOperatorGrid = null;
+        this.selectedInterval = "7D";
 
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -145,7 +147,8 @@ class SfeDashboardController extends ComponentController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.loadOperatorGrid(e.rowIndex, 'operator');
+            this.currentSelectedOperatorFromOperatorGrid = lodash.get(e, 'data.operator');
+            this.loadGridsDataForSelectedTimeFrame();
         };
 
         gridConfig.onCellClick = (e) => {
@@ -289,91 +292,9 @@ class SfeDashboardController extends ComponentController {
         return gridConfig;
     }
 
-    // reorderRecentActivityGrid(toIndex, fromIndex, self) {
-    //     let params = {
-    //         "loginId":   this.userData.loginId,
-    //         "toIndex":   toIndex + 1,
-    //         "fromIndex": fromIndex + 1
-    //     };
-    //     self.sfedashboardService.reorderDashboardRecentActivityRows(params).then(data => {
-    //         if (data.message) {
-    //             self.warningMessage = data.message;
-    //             angular.element("#warningMess").modal("show");
-    //         } else if (data.sfeRecentActivityDataList && data.sfeRecentActivityDataList.length > 0) {
-    //             self.recentActivityGridData = data.sfeRecentActivityDataList;
-    //         }
-    //     });
-    // }
-
-    showLast8Hours() {
-        var self = this;
-        this.scope.IsVisible = false;
-        let params = {
-            "loginid":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "interval":     "8H"
-        };
-        this.sfedashboardService.getOperatorStatus(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else if (data.sfeOperatorDataList) {
-                self.operatorGridData = data.sfeOperatorDataList;
-            }
-        });
-    }
-    showLast24Hours() {
-        var self = this;
-        this.scope.IsVisible = false;
-        let params = {
-            "loginid":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "interval":     "24H"
-        };
-        this.sfedashboardService.getOperatorStatus(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else if (data.sfeOperatorDataList) {
-                self.operatorGridData = data.sfeOperatorDataList;
-            }
-        });
-    }
-
-    showLastThreeMonths() {
-        var self = this;
-        this.scope.IsVisible = false;
-        let params = {
-            "loginid":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "interval":     "3M"
-        };
-        this.sfedashboardService.getOperatorStatus(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else if (data.sfeOperatorDataList) {
-                self.operatorGridData = data.sfeOperatorDataList;
-            }
-        });
-    }
-
-    showLastSevenDays() {
-        var self = this;
-        this.scope.IsVisible = false;
-        let params = {
-            "loginid":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "interval":     "7D"
-        };
-        this.sfedashboardService.getOperatorStatus(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else if (data.sfeOperatorDataList) {
-                self.operatorGridData = data.sfeOperatorDataList;
-            }
-        });
+    intervalForRetrivingGridsData(interval) {
+        this.selectedInterval = interval;
+        this.loadGridsDataForSelectedTimeFrame();
     }
 
     loadOperatorStatusGrid() {
@@ -440,6 +361,23 @@ class SfeDashboardController extends ComponentController {
 
     cancelChange() {
         this.loadWorkAssignments();
+    }
+
+    loadGridsDataForSelectedTimeFrame() {
+        this.scope.IsVisible = true;
+        let params = {
+            "loginid":      this.currentSelectedOperatorFromOperatorGrid,
+            "businessUnit": this.userData.businessUnit,
+            "interval":     this.selectedInterval
+        };
+        //Load operator related grids one by one
+        let promise1 = this.getOperatorRecentActivity(params);
+        let promise2 = this.getOperatorNcActivity(params);
+        let promise3 = this.getOperatorSkills(params);
+
+        Promise.all([ promise1, promise2, promise3 ]).then(data => {
+            $log.info('Operator Dashboard Grid: ', data);
+        });
     }
 
     loadOperatorGrid(rowIndex, operator) {
