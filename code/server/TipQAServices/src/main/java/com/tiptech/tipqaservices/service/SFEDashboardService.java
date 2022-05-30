@@ -1,4 +1,4 @@
-// LINT_TAG F57079D282F1962FA003B59DC8CCD0F3CB4C26775BEFBEC2241764E1C4BAEC2C
+// LINT_TAG 94BC38825AE8D42CE852E0A1CD905D63F293607F34210A92B34EC7746F76279D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -27,9 +27,9 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 //import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -78,12 +78,12 @@ public class SFEDashboardService {
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
-        Map<String, Integer> checkLoginId = new HashMap<>();
+        Set<String> alreadyIncludedLoginId = new HashSet<>();
         List<SFEDashboardOperatorDataDTO> operatorList = new ArrayList<>();
 
-        sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval(), checkLoginId, operatorList);
-        sfeDashboardDAO.getSFEDashboardOperatorListForNonSfeClock(request.getLoginid(), request.getBusinessUnit(), checkLoginId, operatorList);
-        sfeDashboardDAO.getSFEDashboardOperatorListForOnlyOperator(request.getLoginid(), checkLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForSfeClock(request.getLoginid(), request.getBusinessUnit(),request.getInterval(), alreadyIncludedLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForNonSfeClock(request.getLoginid(), request.getBusinessUnit(), alreadyIncludedLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForOnlyOperator(request.getLoginid(), alreadyIncludedLoginId, operatorList);
 
         response.setSfeOperatorDataList(operatorList);
         return response;

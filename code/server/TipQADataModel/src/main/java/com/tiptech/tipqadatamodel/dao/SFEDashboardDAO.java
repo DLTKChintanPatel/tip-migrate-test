@@ -1,4 +1,4 @@
-// LINT_TAG 494E89BBF00CF35F750E571B99A2C2DF35B80FEA3DFE79226100CEC8ECB46E31
+// LINT_TAG A13365203188EADB34E2F4C694311D3096C916236FCC29161C314C2527882D96
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 //import com.tiptech.tipqaservices.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -32,12 +33,9 @@ public class SFEDashboardDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
     final static String KEY_SEPARATOR = "#";
     String Interval = "3M";
-    public void getSFEDashboardOperatorList(String loginId, String businessUnit, String interval, Map<String, Integer> checkLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
-
-//        try {
+    public void getSFEDashboardOperatorListForSfeClock(String loginId, String businessUnit, String interval, Set<String> alreadyIncludedLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-
 
         Interval = interval;
         sql.append("SELECT * FROM ( \n");
@@ -120,7 +118,7 @@ public class SFEDashboardDAO extends BaseDAO {
 
         for (Object[] element : queryResult) {
             SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
-            checkLoginId.put((String) element[0],1);
+            alreadyIncludedLoginId.add((String) element[0]);
             addDurationForWorkOrderStep(record, durationSumForSpecificStep);
             operatorList.add(record);
         }
@@ -129,15 +127,10 @@ public class SFEDashboardDAO extends BaseDAO {
             operation.setDuration(durationSumForSpecificStep.get(getKeyForUniqueStep(operation)));
             setPercentageConsumed(operation);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
-
     }
 
     //Get all operators that do not have records in SFE_CLOCK but have records in G_OPERATION_WORK_STEPS table.
-    public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+    public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Set<String> alreadyIncludedLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -164,7 +157,7 @@ public class SFEDashboardDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
 
         for(Object[] element: queryResult) {
-            if(checkLoginId.containsKey((String)element[0]) == false) {
+            if (!alreadyIncludedLoginId.contains((String)element[0])) {
                 SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO();
                 record.setOperator((String) element[0]);
                 record.setOperatorName((String)element[1]);
@@ -177,13 +170,13 @@ public class SFEDashboardDAO extends BaseDAO {
                 record.setDuration(BigDecimal.ZERO);
                 record.setStandard(BigDecimal.ZERO);
                 operatorList.add(record);
-                checkLoginId.put((String) element[0], 1);
+                alreadyIncludedLoginId.add((String) element[0]);
             }
         }
     }
 
     //Get all operators that do not have records in the SFE_CLOCK and G_OPERATION_WORK_STEPS table.
-    public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+    public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Set<String> alreadyIncludedLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
 
@@ -195,7 +188,7 @@ public class SFEDashboardDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
         for(Object[] element: queryResult) {
-            if(checkLoginId.containsKey((String)element[0]) == false) {
+            if (!alreadyIncludedLoginId.contains((String) element[0])) {
                 SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO();
                 record.setOperator((String) element[0]);
                 record.setOperatorName((String)element[1]);
