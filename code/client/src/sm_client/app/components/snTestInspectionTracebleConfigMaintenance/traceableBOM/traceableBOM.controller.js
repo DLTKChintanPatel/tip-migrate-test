@@ -1,4 +1,4 @@
-// LINT_TAG 3E494D2A6909C5BCABF68C4C2BD38EA78BFED944400AAD148781DC81AE1FCE5
+// LINT_TAG A962E0EB7FF7CAFF13C5F3EC758ED447EB75CC3F2FDD4FB189F6DEC16221A702
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -537,7 +537,7 @@ class TraceableBOMController extends ComponentController {
                             this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.length - 1;
                         }
                         this.domain.traceableBOMUpperListOriginalGridData = this.domain.traceableBOMUpperListGridData.slice();
-                        this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice();
+                        this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice(); //this line add to select row after updating value through Modify key data.
                         if (data.lowerLevels) {
                             this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
                             this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
