@@ -1,4 +1,4 @@
-// LINT_TAG 784CCFABE9169F90137DC7C9947585DED5A896C9225AE93CCD219743A8629964
+// LINT_TAG 5F1A692807871A3E74E9D87A085341835ED0F91AFE076F5C89D026D748E9A2BF
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -136,7 +136,7 @@ public class SFEDashboardDAO extends BaseDAO {
 
     }
 
-
+    //Get all operators that do not have records in SFE_CLOCK but have records in G_OPERATION_WORK_STEPS table.
     public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
 
         Session session = sessionFactory.getCurrentSession();
@@ -182,6 +182,7 @@ public class SFEDashboardDAO extends BaseDAO {
         }
     }
 
+    //Get all operators that do not have records in the SFE_CLOCK and G_OPERATION_WORK_STEPS table.
     public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
