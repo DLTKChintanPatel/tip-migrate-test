@@ -7219,7 +7219,7 @@ public class ReceivingInspectionService {
     }
 
     public List<Object> updateInventoryByRiTransact(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String inspectedBy, List<String> buList) throws SQLException {
-        TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, null, inventoryItemNumber, "A");
+        TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, savedRiTransact.getPartNumber(), inventoryItemNumber, "A");
 
         inventoryToSave.setReceiverNumber(savedRiTransact.getReceiverNum());
         inventoryToSave.setReceiverDisposition(savedRiTransact.getAction());

@@ -986,12 +986,12 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    private void validateMaterialAllocation(List<ImMaterialAllocation> materialAllocations, BigDecimal transactionQuantity, SaveMaterialAllocationRequestDTO request) throws Exception {
+    private void validateMaterialAllocation(List<ImMaterialAllocation> materialAllocations, String llPartNumber, BigDecimal transactionQuantity, SaveMaterialAllocationRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         boolean continueClicked = request.isContinueClicked();
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
-            TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, materialAllocation.getInventoryItemNumber(), null);
+            TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, llPartNumber, materialAllocation.getInventoryItemNumber(), null);
             SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
             if(allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) > 0) {
                 throw new TIPException("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
@@ -1076,7 +1076,7 @@ public class TCMInventoryMasterService {
             Date curDate = dateUtils.getCurrentUTCDate();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 BigDecimal workingQty = request.getWorkingQty();
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, materialAllocation.getInventoryItemNumber(), null);
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
                 TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
                 TcmTransaction transactionRecord = processTransactionOutForMaterialAllocations(inventory,materialAllocation,curDate);
@@ -1105,7 +1105,7 @@ public class TCMInventoryMasterService {
                 BigDecimal transactionQuantity = workingQty.multiply(snLowerLevel.getLlQuantity());
                 ImSetup imSetup = getImSetup(request);
                 request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
-                validateMaterialAllocation(materialAllocations, transactionQuantity, request);
+                validateMaterialAllocation(materialAllocations, snLowerLevel.getLlPartNumber(), transactionQuantity, request);
             }
 
             Date currentDate = dateUtils.getCurrentUTCDate();
@@ -1120,7 +1120,7 @@ public class TCMInventoryMasterService {
 
                 BigDecimal workingQty = request.getWorkingQty();
 
-                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, null, materialAllocation.getInventoryItemNumber(), null);
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), materialAllocation.getInventoryItemNumber(), null);
 
                 List<SnLowerLevel> snLowerLevelList;
 
