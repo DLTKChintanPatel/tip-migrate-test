@@ -1,4 +1,4 @@
-// LINT_TAG F8FE0A1650F24D63B11C03D2CE43360774EC02D7D9F0DF45EC0BFF511F3D6214
+// LINT_TAG 7FE100ABC1FCE106459A9AC9C96B5DF979D54C299A900359BA6F26C7EB716D44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.UtilDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -21,6 +19,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -40,10 +40,10 @@ public class DmApprDAO extends BaseDAO{
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.addOrder(Order.desc("dmApprPk"));
+        cr.addOrder(Order.asc("asmntOrder"));
+        cr.addOrder(Order.asc("dmApprPk"));
 //        cr.addOrder(Order.asc("docRev"));
 //        cr.addOrder(Order.asc("presp"));
-//        cr.addOrder(Order.asc("asmntOrder"));
        List<DmAppr> list = cr.list();
         return list;
    }
