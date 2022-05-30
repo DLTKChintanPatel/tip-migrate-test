@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2022-05-25T19:51:06 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.331000000000005"/>
@@ -25,7 +26,7 @@
 	<field name="startedBy" class="java.lang.String"/>
 	<field name="whoModified" class="java.lang.String"/>
 	<field name="dateModified" class="java.util.Date"/>
-	<field name="calibrationCost" class="java.lang.Long"/>
+	<field name="calibrationCost" class="java.math.BigDecimal"/>
 	<field name="toolStatus" class="java.lang.String"/>
 	<field name="locationCode" class="java.lang.String"/>
 	<field name="inspectorRemarksText" class="java.lang.String"/>
@@ -484,7 +485,7 @@
 					</textElement>
 					<text><![CDATA[Inspector's Remarks]]></text>
 				</staticText>
-				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<textField isBlankWhenNull="true">
 					<reportElement positionType="Float" x="10" y="21" width="537" height="20" isRemoveLineWhenBlank="true" uuid="e5bae132-dce9-48a4-89e1-571017a4f135"/>
 					<textElement markup="html">
 						<font size="11"/>

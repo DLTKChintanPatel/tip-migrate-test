@@ -1,4 +1,4 @@
-// LINT_TAG 701F7F3A14A9F22337343734A2D1E4C0D2F0C742B28AAFEF75AF04356FE74BB7
+// LINT_TAG 6345F04C516EDA64E7442C538F600ACDF897C6EB60131807A0720CD40AE9EF48
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -94,6 +94,10 @@ public class ViewAllocationDTO {
     
     //Additional fields
     private boolean requalificationsAllowed;
+    private Long transactionSn;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date dateRevised;
     
     public ViewAllocationDTO() {
         
@@ -163,5 +167,9 @@ public class ViewAllocationDTO {
         this.roomTemperatureExpirationDate = (Date)element[i++];
         this.matHandlingExpLifeDate = (Date)element[i++];
         this.remHandlingLifeMinCure = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i ++;
+        this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i ++;
+        this.dateRevised = (Date)element[i];
     }
 }

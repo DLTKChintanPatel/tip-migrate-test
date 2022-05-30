@@ -1,4 +1,4 @@
-// LINT_TAG 1D855634259B5447DAE0CE5EE7667E01168F289165A36B07CDC9705CEA05A6E8
+// LINT_TAG EDBA726B6C5A791E4F36022658DBDED0374A9F287E36039C294EB8D5F833C82D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -35,6 +35,7 @@ public class ImMaterialAllocation {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date matHandlingExpLifeDate;
     private Long remHandlingLifeMinCure;
+    private Long transactionSn;
 
 
     public String getSuppressMatAllocToHost() {
@@ -193,5 +194,13 @@ public class ImMaterialAllocation {
 
     public void setRemHandlingLifeMinCure(Long remHandlingLifeMinCure) {
         this.remHandlingLifeMinCure = remHandlingLifeMinCure;
+    }
+    
+    public Long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(Long transactionSn) {
+        this.transactionSn = transactionSn;
     }
 }

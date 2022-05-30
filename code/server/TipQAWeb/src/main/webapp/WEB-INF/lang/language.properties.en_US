@@ -11423,3 +11423,7 @@ LOCATION_DESC = Location Description
 VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION=Host Step %1% Sub-Step %2% cannot be associated to a higher Step %1% Sub-Step 1 Parent operation.
 FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents failed to process\:%1%
 NUMBER_OF_SELECTED_SERIAL_NUMBERS_NOT_EQUAL_STEP_QTY=The number of selected Serial Numbers does not equal the Step Quantity %1%
+INVENTORY_IN_STATUS = Inventory In Status
+INVENTORY_OUT_STATUS = Inventory Out Status
+PLEASE_SELECT_AN_INVENTORY_OUT_STATUS = Please select a valid Inventory Out Status Code before continuing
+

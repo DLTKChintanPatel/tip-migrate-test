@@ -12,6 +12,7 @@
 	<field name="description" class="java.lang.String"/>
 	<field name="date" class="java.lang.String"/>
 	<field name="dateOfInventory" class="java.lang.String"/>
+	<field name="workOrder" class="java.lang.String"/>
 	<field name="lotCode" class="java.lang.String"/>
 	<field name="container" class="java.lang.String"/>
 	<field name="expirationDate" class="java.lang.String"/>
@@ -81,30 +82,38 @@
 				<reportElement mode="Opaque" x="0" y="238" width="752" height="35" forecolor="#000000" backcolor="#A7A8A3" uuid="8b77e288-7874-458f-9672-05fd7543a445"/>
 			</rectangle>
 			<line>
-				<reportElement x="219" y="167" width="1" height="73" uuid="96e64c05-b182-4e89-856e-0211e6aba3e0"/>
+				<reportElement x="219" y="167" width="1" height="160" uuid="96e64c05-b182-4e89-856e-0211e6aba3e0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 			</line>
 			<line>
-				<reportElement x="490" y="165" width="1" height="73" uuid="cc6add34-4edf-4058-907c-ad4cf08a286f"/>
-			</line>
-			<line>
-				<reportElement x="371" y="240" width="1" height="96" uuid="8142bdc8-d19b-4421-8c0a-1cd590c3a84b"/>
+				<reportElement x="490" y="165" width="1" height="160" uuid="cc6add34-4edf-4058-907c-ad4cf08a286f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 			</line>
 			<staticText>
-				<reportElement x="0" y="239" width="371" height="30" uuid="a61a96b8-5eb7-4fff-b9db-352bfc91e2b9"/>
+				<reportElement x="-11" y="239" width="231" height="30" uuid="a61a96b8-5eb7-4fff-b9db-352bfc91e2b9"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Work Order]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="239" width="270" height="30" uuid="a61a96b8-5eb7-4fff-b9db-352bfc91e2b9"/>
 				<textElement textAlignment="Center">
 					<font size="18" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Lot Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="372" y="240" width="380" height="30" uuid="f0c3c51f-74a8-4215-9cc8-ef745b15f04c"/>
+				<reportElement x="490" y="240" width="262" height="30" uuid="f0c3c51f-74a8-4215-9cc8-ef745b15f04c"/>
 				<textElement textAlignment="Center">
 					<font size="18" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Container]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="220" y="166" width="270" height="34" uuid="9601e3fd-1adc-477b-870f-2ac2098fe960"/>
+				<reportElement x="223" y="166" width="270" height="34" uuid="9601e3fd-1adc-477b-870f-2ac2098fe960"/>
 				<textElement textAlignment="Center">
 					<font size="18" isBold="true"/>
 				</textElement>
@@ -145,15 +154,24 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateOfInventory}]]></textFieldExpression>
 			</textField>
+			<textField>
+				<reportElement x="0" y="273" width="220" height="52" uuid="433af590-a560-4d6c-b057-80c56902a1f0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
+			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="1" y="273" width="370" height="52" uuid="433af590-a560-4d6c-b057-80c56902a1f0"/>
+				<reportElement x="219" y="273" width="272" height="52" uuid="433af590-a560-4d6c-b057-80c56902a1f0"/>
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lotCode}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="372" y="273" width="380" height="52" uuid="719f7b67-d39f-4231-9364-c9e39611be29"/>
+				<reportElement x="491" y="273" width="261" height="52" uuid="719f7b67-d39f-4231-9364-c9e39611be29"/>
 				<textElement textAlignment="Center">
 					<font size="26" isBold="true"/>
 				</textElement>

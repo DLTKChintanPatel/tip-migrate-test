@@ -1,4 +1,4 @@
-// LINT_TAG 7DD93DBD58EF720FDEE03F97F9DFE4F8F40E5DBF9FC5459F747EDDFFE5900526
+// LINT_TAG 21EBE9D46E11BAF8CB1EA1244B06D31F2D34235EBE60D8F2ACE782EBCFD97E33
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -624,7 +624,9 @@ public class ManufacturingPlanService {
         if(req.getForceCloneOperationList() == null) {
             req.setForceCloneOperationList(new ArrayList<>());
         }
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        List<String> businessUnitListWithoutChildParent = new ArrayList<>();
+        businessUnitListWithoutChildParent.add(req.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitListWithoutChildParent, null);
 
         // Finding the operations that are not being used anymore under this plan and inactivating them and associated instructions
         List<GRouteOperationSteps> oldOperationSteps = routingCodeService.getOperationStepsForRoute(req.getRouteCode());
@@ -823,7 +825,10 @@ public class ManufacturingPlanService {
         long planNumber = ((req.getPlanNumber() != null) ? req.getPlanNumber() : 0L);
         long planRevision = ((req.getPlanRevision() != null) ? req.getPlanRevision() : 0L);
 
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        
+        List<String> businessUnitListWithoutChildParent = new ArrayList<>();
+        businessUnitListWithoutChildParent.add(req.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitListWithoutChildParent, null);
         logger.error("TEMP : Mfg Plan retrieved from DB is : "+plan);
         if(req.isOverwritePlanAlternate()) {
             plan.setAlternate(routeCode.getAlternate());
@@ -1000,7 +1005,7 @@ public class ManufacturingPlanService {
         logger.error("TEMP : response OperationSteps : "+response.getOperationSteps());
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         logger.error("TEMP : After saving/updates to Route");
-        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitListWithoutChildParent, null);
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
@@ -2243,7 +2248,9 @@ public class ManufacturingPlanService {
         GetSummeryChagesForPlanResponseDTO response = new GetSummeryChagesForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
-        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        List<String> businessUnitListWithoutChildParent = new ArrayList<>();
+        businessUnitListWithoutChildParent.add(request.getBusinessUnit());
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitListWithoutChildParent, null);
         if(gManufacturingPlan != null) {
             response.setDateModified(gManufacturingPlan.getDateModified());
             response.setAuditRevision(gManufacturingPlan.getAuditRevision());
