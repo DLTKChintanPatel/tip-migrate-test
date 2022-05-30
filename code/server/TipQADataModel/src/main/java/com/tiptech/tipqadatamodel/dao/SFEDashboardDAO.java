@@ -1,4 +1,4 @@
-// LINT_TAG A13365203188EADB34E2F4C694311D3096C916236FCC29161C314C2527882D96
+// LINT_TAG 20CF65907CA555F7EBA832EB4241E6B120BEFEBE04CF300D6098D4335E89EE4B
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -32,12 +32,10 @@ public class SFEDashboardDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
     final static String KEY_SEPARATOR = "#";
-    String Interval = "3M";
-    public void getSFEDashboardOperatorListForSfeClock(String loginId, String businessUnit, String interval, Set<String> alreadyIncludedLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
+    public void getSFEDashboardOperatorListForSfeClock(String loginId, String businessUnit, Set<String> alreadyIncludedLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
 
-        Interval = interval;
         sql.append("SELECT * FROM ( \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("SELECT Z.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME as OPERATOR_NAME, \n");
@@ -74,31 +72,6 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEAD(CLOCK_IN_OUT_TIME) OVER(PARTITION BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB ORDER BY CLOCK_IN_OUT_TIME)  AS CLOCKOUT \n");
         sql.append("FROM SFE_CLOCK \n");
         sql.append("WHERE BUSINESS_UNIT=:businessUnit \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETUTCDATE()) \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETUTCDATE()) \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETUTCDATE()) \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETUTCDATE()) \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETUTCDATE()) \n");
-            }
-        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3)  \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7)  \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 1)  \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) -8/24)  \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3)  \n");
-            }
-        }
         sql.append(") X \n");
         sql.append("WHERE TRANSACT_TYPE='I' \n");
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) Z \n");

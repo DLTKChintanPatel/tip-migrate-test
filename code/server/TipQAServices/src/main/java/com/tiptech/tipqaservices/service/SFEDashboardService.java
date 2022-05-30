@@ -1,4 +1,4 @@
-// LINT_TAG 94BC38825AE8D42CE852E0A1CD905D63F293607F34210A92B34EC7746F76279D
+// LINT_TAG 69048CE5287354900160F86E74F7D3E347169D86C0A7FD1B7D4E3AD841836C88
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -81,7 +81,7 @@ public class SFEDashboardService {
         Set<String> alreadyIncludedLoginId = new HashSet<>();
         List<SFEDashboardOperatorDataDTO> operatorList = new ArrayList<>();
 
-        sfeDashboardDAO.getSFEDashboardOperatorListForSfeClock(request.getLoginid(), request.getBusinessUnit(),request.getInterval(), alreadyIncludedLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForSfeClock(request.getLoginid(), request.getBusinessUnit(), alreadyIncludedLoginId, operatorList);
         sfeDashboardDAO.getSFEDashboardOperatorListForNonSfeClock(request.getLoginid(), request.getBusinessUnit(), alreadyIncludedLoginId, operatorList);
         sfeDashboardDAO.getSFEDashboardOperatorListForOnlyOperator(request.getLoginid(), alreadyIncludedLoginId, operatorList);
 
