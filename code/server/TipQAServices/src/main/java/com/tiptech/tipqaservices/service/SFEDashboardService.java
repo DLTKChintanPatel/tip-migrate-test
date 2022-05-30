@@ -1,4 +1,4 @@
-// LINT_TAG 69048CE5287354900160F86E74F7D3E347169D86C0A7FD1B7D4E3AD841836C88
+// LINT_TAG 9022088B472EC3CD8410E5DA006043962B93FC7AAA0F0465652DD9435E658329
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -90,19 +90,21 @@ public class SFEDashboardService {
     }
     public SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardRecentActivityResponseDTO response = new SFEDashboardRecentActivityResponseDTO();
-        response.setSfeRecentActivityDataList(sfeDashboardDAO.getSFEDashboardRecentActivityList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeRecentActivityDataList(sfeDashboardDAO.getSFEDashboardRecentActivityList(request.getLoginid(),
+                request.getBusinessUnit(), request.getInterval()));
         return response;
     }
 
     public SFEDashboardNcActivityResponseDTO getOperatorNcActivity(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardNcActivityResponseDTO response = new SFEDashboardNcActivityResponseDTO();
-        response.setSfeNcActivityDataList(sfeDashboardDAO.getSFEDashboardNcActivityList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeNcActivityDataList(sfeDashboardDAO.getSFEDashboardNcActivityList(request.getLoginid(),
+                request.getBusinessUnit(), request.getInterval()));
         return response;
     }
 
     public SFEDashboardSkillsResponseDTO getOperatorSkills(SFEDashboardRecentActivityRequestDTO request) {
         SFEDashboardSkillsResponseDTO response = new SFEDashboardSkillsResponseDTO();
-        response.setSfeSkillsDataList(sfeDashboardDAO.getSFEDashboardSkillsList(request.getLoginid(),request.getBusinessUnit()));
+        response.setSfeSkillsDataList(sfeDashboardDAO.getSFEDashboardSkillsList(request.getLoginid(), request.getBusinessUnit()));
         return response;
     }
 

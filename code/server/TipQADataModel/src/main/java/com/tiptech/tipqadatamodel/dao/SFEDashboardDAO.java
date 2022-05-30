@@ -1,4 +1,4 @@
-// LINT_TAG 20CF65907CA555F7EBA832EB4241E6B120BEFEBE04CF300D6098D4335E89EE4B
+// LINT_TAG 70A4E4350E06A4662E0AB1F9BB0304AEDF46FAA613FBA2DAC7CD1E2A7FE48FC2
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -198,7 +198,7 @@ public class SFEDashboardDAO extends BaseDAO {
         return record.getWorkOrder() + KEY_SEPARATOR + record.getOperatorCode() + KEY_SEPARATOR + record.getStepOrder() + KEY_SEPARATOR + record.getStepOrderSub();
     }
 
-    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit) {
+    public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit, String interval) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
         StringBuilder sql = new StringBuilder(2048);
@@ -236,31 +236,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("LEAD(CLOCK_IN_OUT_TIME) OVER(PARTITION BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB ORDER BY CLOCK_IN_OUT_TIME)  AS CLOCKOUT \n");
         sql.append("FROM SFE_CLOCK \n");
         sql.append(" WHERE BUSINESS_UNIT=:businessUnit \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-            }
-        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
-            } else {
-                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
-            }
-        }
+        sql.append(" AND " + getQueryStringForFilterByInterval("CLOCK_IN_OUT_TIME", interval));
         sql.append(") X \n");
         sql.append("WHERE TRANSACT_TYPE='I' \n");
         sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) \n");
@@ -284,15 +260,16 @@ public class SFEDashboardDAO extends BaseDAO {
         return recentActivityList;
     }
 
-    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId, String businessUnit) {
+    public List<SFEDashboardNcActivityDataDTO> getSFEDashboardNcActivityList(String loginId, String businessUnit, String interval) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardNcActivityDataDTO> recentNcActivityList = null;
-//        try {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT distinct NONCONFORM.NCNUMBER,NONCONFORM.OPERATION_CODE,NONCONFORM.NC_PN AS PART_NUMBER,NONCONFORM.NC_INSPECTOR AS AUTHOR, \n");
         sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER \n");
-        sql.append("FROM NONCONFORM  INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
-        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND  NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId ) \n");
+        sql.append("AND " + getQueryStringForFilterByInterval("NONCONFORM.NC_DATE_CREAT", interval));
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -305,17 +282,12 @@ public class SFEDashboardDAO extends BaseDAO {
             SFEDashboardNcActivityDataDTO record = new SFEDashboardNcActivityDataDTO(element);
             recentNcActivityList.add(record);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
         return recentNcActivityList;
     }
 
     public List<SFEDashboardSkillsDataDTO> getSFEDashboardSkillsList(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardSkillsDataDTO> recentSkillsList = null;
-//        try {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT DISTINCT GKE.SKILL_LEVEL AS SKILL,GKE.DATE_SKILL_OBTAINED AS DATE_OBTAINED,GKE.DATE_SKILL_EXPIRES AS DATE_EXPIRES, \n");
@@ -334,10 +306,6 @@ public class SFEDashboardDAO extends BaseDAO {
             SFEDashboardSkillsDataDTO record = new SFEDashboardSkillsDataDTO(element);
             recentSkillsList.add(record);
         }
-//        } catch (Exception ex) {
-//            logger.error("Unable to load all fields from the database.", ex);
-//            throw ex;
-//        }
         return recentSkillsList;
     }
 
@@ -409,6 +377,36 @@ public class SFEDashboardDAO extends BaseDAO {
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.executeUpdate();
         return true;
+    }
+
+    private String getQueryStringForFilterByInterval(String columnName, String interval) {
+        StringBuilder sb = new StringBuilder();
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            if ("3M".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(MONTH, -3, GETUTCDATE()) \n", columnName));
+            } else if ("7D".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(DAY, -7, GETUTCDATE()) \n", columnName));
+            } else if ("24H".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(DAY, -1, GETUTCDATE()) \n", columnName));
+            } else if ("8H".equals(interval)) {
+                sb.append(String.format(" %s >= DATEADD(HOUR, -8, GETUTCDATE()) \n", columnName));
+            } else {
+                sb.append(String.format(" %s >= DATEADD(DAY, -7, GETUTCDATE()) \n", columnName));
+            }
+        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if ("3M".equals(interval)) {
+                sb.append(String.format(" %s >= ADD_MONTHS(CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE), -3) \n", columnName));
+            } else if ("7D".equals(interval)) {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7) \n", columnName));
+            } else if ("24H".equals(interval)) {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 1) \n", columnName));
+            } else if ("8H".equals(interval)) {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) -8/24) \n", columnName));
+            } else {
+                sb.append(String.format(" %s >= (CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE) - 7) \n", columnName));
+            }
+        }
+        return sb.toString();
     }
 }
 
