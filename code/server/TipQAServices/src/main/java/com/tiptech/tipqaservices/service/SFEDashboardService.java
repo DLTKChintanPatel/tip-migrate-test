@@ -1,4 +1,4 @@
-// LINT_TAG 49AB2045A95F2FA3ED2D3C67D144FAAB2B5FD8182756A49D2D24F110B6A161F8
+// LINT_TAG F57079D282F1962FA003B59DC8CCD0F3CB4C26775BEFBEC2241764E1C4BAEC2C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
@@ -25,6 +26,10 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 //import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
 
@@ -73,7 +78,14 @@ public class SFEDashboardService {
 
     public SFEDashboardOperatorResponseDTO getOperatorStatus(SFEDashboardOperatorRequestDTO request) {
         SFEDashboardOperatorResponseDTO response = new SFEDashboardOperatorResponseDTO();
-        response.setSfeOperatorDataList(sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval()));
+        Map<String, Integer> checkLoginId = new HashMap<>();
+        List<SFEDashboardOperatorDataDTO> operatorList = new ArrayList<>();
+
+        sfeDashboardDAO.getSFEDashboardOperatorList(request.getLoginid(), request.getBusinessUnit(),request.getInterval(), checkLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForNonSfeClock(request.getLoginid(), request.getBusinessUnit(), checkLoginId, operatorList);
+        sfeDashboardDAO.getSFEDashboardOperatorListForOnlyOperator(request.getLoginid(), checkLoginId, operatorList);
+
+        response.setSfeOperatorDataList(operatorList);
         return response;
     }
     public SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(SFEDashboardRecentActivityRequestDTO request) {
