@@ -1,4 +1,4 @@
-// LINT_TAG 8C504188367D6BFB19F6FEF65FA4842C8F078A60BF5EB1354E4A6BF93259322E
+// LINT_TAG 87B0F4BFBB8ECA72FDA82A5EAD2A5FF9CD320FF706D67AC2D4649F0FF530B097
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -280,6 +280,11 @@ class DmApprovalsController extends dmProcessController {
                     //reset domain copy
                     this.domain.makeDmCopy();
                     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                } else if (data.data.message === "ASSIGN_LOGIN") {
+                    this.forceLoginIdOpen(data.data.loginIdList).then(loginId => {
+                        params.reassignTo = loginId;
+                        this.saveOrUpdateDmAppr(params);
+                    });
                 } else {
                     angular.element('#warningMessDmAppr').modal('show');
                 }
@@ -290,8 +295,12 @@ class DmApprovalsController extends dmProcessController {
                 }
                 //reset domain copy
                 this.domain.makeDmCopy();
-                let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
-                gridInstance.selectRowsByIndexes([ gridInstance.selectRowsByIndexes(this.selectedRowIndex) ]);
+                if (this.selectedRowIndex + 1 < this.domain.dmData.approvals.length) {
+                    this.selectedRowIndex++;
+                    let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
+                    gridInstance.selectRowsByIndexes(this.selectedRowIndex);
+                    this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
+                }
             }
         });
     }
