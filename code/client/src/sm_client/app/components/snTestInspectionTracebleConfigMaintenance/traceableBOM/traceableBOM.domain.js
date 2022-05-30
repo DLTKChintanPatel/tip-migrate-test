@@ -1,4 +1,4 @@
-// LINT_TAG E2C5D44C411C305A0F076E46C790DEC5F78331E7383B569E9F7321C1BA041BD5
+// LINT_TAG 5B29DBF3D2BE8CCCF1BDF5DC718C82AD90DE442F237E9C629446C89DBB69B37C
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,6 @@ class TraceableBOMDomain {
         this.upperAttachmentBarSettings = [];
         this.lowerAttachmentBarSettings = [];
         this.ulCommentsAttachSettings = {};
-        this.memoText = null;
     }
 
     clear () {

@@ -1,4 +1,4 @@
-// LINT_TAG CD9DFC51D6E5A845768D26297F743E2C6341610CB65BCD7B2BC2DE7C95EFF278
+// LINT_TAG 3E494D2A6909C5BCABF68C4C2BD38EA78BFED944400AAD148781DC81AE1FCE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -537,6 +537,7 @@ class TraceableBOMController extends ComponentController {
                             this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.length - 1;
                         }
                         this.domain.traceableBOMUpperListOriginalGridData = this.domain.traceableBOMUpperListGridData.slice();
+                        this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice();
                         if (data.lowerLevels) {
                             this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
                             this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
