@@ -1,4 +1,4 @@
-// LINT_TAG D0456E382597F5A85E47CF3BD8822976655ACE7F3EBFCFB00623CE207A0A65F3
+// LINT_TAG 85C1579B8D07A36B84C71EDE47AE276194AB03203ADE0F7F59947093183F7B02
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -81,6 +81,10 @@ public class IMInventoryTransactionRecordDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpDate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date manufactureDate;
+    private Boolean transactionIn;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -557,5 +561,21 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setShelfLifeWipExpDate(Date shelfLifeWipExpDate) {
         this.shelfLifeWipExpDate = shelfLifeWipExpDate;
+    }
+
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
+    }
+
+    public Boolean getTransactionIn() {
+        return transactionIn;
+    }
+
+    public void setTransactionIn(Boolean transactionIn) {
+        this.transactionIn = transactionIn;
     }
 }

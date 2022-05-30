@@ -25,46 +25,7 @@ import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.AmCustomData;
-import com.tiptech.tipqadatamodel.domain.ApqCustomData;
-import com.tiptech.tipqadatamodel.domain.CaCustomData;
-import com.tiptech.tipqadatamodel.domain.ChCustomData;
-import com.tiptech.tipqadatamodel.domain.CmCustomData;
-import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
-import com.tiptech.tipqadatamodel.domain.DmCustomData;
-import com.tiptech.tipqadatamodel.domain.FmeCustomData;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.GUiLayout;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqadatamodel.domain.GtCustomData;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtToolFamily;
-import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.domain.IpCustomData;
-import com.tiptech.tipqadatamodel.domain.NcCustomData;
-import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
-import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
-import com.tiptech.tipqadatamodel.domain.QChoice;
-import com.tiptech.tipqadatamodel.domain.QField;
-import com.tiptech.tipqadatamodel.domain.QOpGroup;
-import com.tiptech.tipqadatamodel.domain.QOperation;
-import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.RiCustomData;
-import com.tiptech.tipqadatamodel.domain.RskCustomData;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
-import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
-import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
-import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SrCustomData;
-import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -1401,6 +1362,12 @@ public class CustomDataCaptureService {
                 updateBatchToSerialRelRecordsToHaveUpdatedDateAndWhoModified(reqSerialNums, null, whoModified, now, relationsToSave);
             }
         }
+        //Check if SFE Batch Records Hist Exists for the new Revision record
+        SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+        if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+            batchRecord.setRevision(histRecord.getRevision()+1);
+        }
+
         OpTimeLapseBatchRel newTimeLapseBatchRel = getUpdatedTimeLapseBatchRelOnCustomElementUpdate(batchRecordDTO, batchRecord, now);
         shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
         return batchRecord;

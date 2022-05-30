@@ -1,4 +1,4 @@
-// LINT_TAG D1135CE3558FE3CBD6B059D9C16A98F19C4D616686342FB6C3F5D5CCFA895CD2
+// LINT_TAG CAB2AF313EA235E06F6EAD9189CC5F9B7221FC84F359D57745AA71AE7BD5B466
 
 package com.tiptech.tipqaservices.service;
 
@@ -3366,6 +3366,11 @@ public class NonconformanceService {
             ncRecord.setStepOrderSub(request.getNonconformance().getStepOrderSub());
             ncRecord.setMslLevel(request.getNonconformance().getMslLevel());
             ncRecord.setOperationCode(request.getNonconformance().getOperationCode());
+            if("T".equals(ncType.getEnableNcHold())) {
+                ncRecord.setHoldOperationCode(ncRecord.getOperationCode());
+                ncRecord.setHoldStepOrder(ncRecord.getStepOrder());
+                ncRecord.setHoldStepOrderSub(ncRecord.getStepOrderSub());
+            }
         }
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
             ncRecord.setWhoModified(request.getLoginId());
@@ -6185,6 +6190,59 @@ public class NonconformanceService {
         return response;
     }
 
+    public NclineListDTO creationOfChildNcNeededForDiscrepancy(NclineListDTO req) throws Exception {
+        NclineListDTO response = new NclineListDTO();
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+        if(req.getNcLineList().size() == 0){
+            return response;
+        }
+        List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
+        boolean isNew = true;
+        Ncline ncline =  req.getNcLineList().get(0);
+        Ncline fetchedNcline = null;
+        for (int i = 0; i < nclineListFromDb.size(); i++) {
+            if ( nclineListFromDb.get(i).getNcLetter().equals(ncline.getNcLetter()) ) {
+                isNew = false;
+                fetchedNcline = nclineListFromDb.get(i);
+                break;
+            }
+        }
+
+        Ncline updatesNcline = new Ncline();
+        Ncline  nclineUpdate = null;
+        BeanUtils.copyProperties(ncline, updatesNcline,getNullPropertyNames(ncline));
+        if(isNew) {
+            nclineUpdate = updatesNcline;
+        }
+        if((isNew && !isNullorEmpty(nclineUpdate.getDisposition())) || (!isNew && !isNullorEmpty(updatesNcline.getDisposition())
+                && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition()) && "F".equals(ncType.getActivateDis())))
+                {
+            GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(updatesNcline.getDisposition(), businessUnitList);
+            if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNcline.getChildDocNcsn() && updatesNcline.getChildDocNcsn() == 0) && "F".equals(ncType.getActivateDis())) {
+                List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+                NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+                if ("T".equals(ncPwadmin.getAllowDocumentCreation())) {
+                    NcBaseDTO param = new NcBaseDTO();
+                    NcTaskPlanTemplatesDTO res = null;
+                    param.setBusinessUnit(ncline.getBusinessUnit());
+                    param.setDisposition(ncline.getDisposition());
+                    param.setNcType(ncRecord.getNcType());
+                    if (req != null && req.validate()) {
+                        res = nonconformanceTaskService.getTaskPlanTemplate(param);
+                    }
+                    if (!(res.getTaskPlanTemplates() != null && res.getTaskPlanTemplates().size() > 1 && res.isTypeTemplateRel()
+                            && !isNullorEmpty(ncline.getDisposition()) && "T".equals(ncline.getDetailTaskPlanReq()))) {
+                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+                    }
+                }
+            }
+        }
+
+        return response;
+    }
+
     public NclineDListDTO saveNclineDForNc(NclineDListDTO req) throws Exception{
         NclineDListDTO response = new NclineDListDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
@@ -8723,12 +8781,18 @@ public class NonconformanceService {
         for (NcWorkflowHoldSerialsDTO serial : serialList) {
             if (!isNull(request.getStepOrder()) && !isNull(request.getStepOrderSub())) {
                 int stepCmp;
+                int reworkStepCmp;
                 int stepSubCmp;
+                int reworkStepSubCmp;
                 if (Arrays.asList("WCA", "WCL").contains(serial.getNcStatus())) {
-                    stepCmp = request.getStepOrder().compareTo(serial.getReworkStepOrder());
-                    stepSubCmp = request.getStepOrderSub().compareTo(serial.getReworkStepOrderSub());
-                    if ((stepCmp == 1 && serial.getReworkStepOrder() > 0)
-                            || (stepCmp == 0 && stepSubCmp >= 0 && serial.getReworkStepOrderSub() > 0)) {
+                    reworkStepCmp = request.getStepOrder().compareTo(serial.getReworkStepOrder());
+                    reworkStepSubCmp = request.getStepOrderSub().compareTo(serial.getReworkStepOrderSub());
+                    stepCmp = request.getStepOrder().compareTo(serial.getHoldStepOrder());
+                    stepSubCmp = request.getStepOrderSub().compareTo(serial.getHoldStepOrderSub());
+                    if (((reworkStepCmp == 1 && serial.getReworkStepOrder() > 0)
+                            || (reworkStepCmp == 0 && reworkStepSubCmp >= 0 && serial.getReworkStepOrderSub() > 0)) ||
+                            ("WCA".equals(serial.getNcStatus()) && ((stepCmp == 1 && serial.getHoldStepOrder() > 0)
+                            || (stepCmp == 0 && stepSubCmp >= 0 && serial.getHoldStepOrderSub() > 0)))) {
                         serial.setHold(true);
                         serial.setReworkFailed(true);
                     }

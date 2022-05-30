@@ -1,4 +1,4 @@
-// LINT_TAG F5D3D5802C9CCEA9E803F68483C88A7B0A53C1BB7DB2027077A444536EC6AD41
+// LINT_TAG 981DC0218F9C1880058BB681D8334CE811390966B9A940FA9563541C6E13A844
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -328,13 +328,13 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER,  ");
-        sql.append("                 TCM_INVENTORY.INVENTORY_STATUS,  ");
+        sql.append("                 TCM_TRANSACTION.INVENTORY_STATUS,  ");
         sql.append("                 TCM_INVENTORY.PART_NUMBER,  ");
         sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
         sql.append("                 TCM_INVENTORY.LOT_CODE,  ");
         sql.append("                 TCM_INVENTORY.CONTAINER,  ");
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,  ");
-        sql.append("                 TCM_INVENTORY.REMAINING_ROOM_MINUTES,  ");
+        sql.append("                 TCM_TRANSACTION.REMAINING_ROOM_MINUTES,  ");
         sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS,  ");
@@ -359,7 +359,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.PO_LINE, ");
         sql.append("                 TCM_INVENTORY.PO_RELEASE_NUM, ");
         sql.append("                 TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
-        sql.append("                 TCM_INVENTORY.TRANSACTION_SN, ");
+        sql.append("                 TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("                 TCM_INVENTORY.CONTAINER_OPENED, ");
         sql.append("                 TCM_INVENTORY.DATE_CONTAINER_OPENED, ");
         sql.append("                 TCM_INVENTORY.PART_BUYER, ");
@@ -379,8 +379,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        JOIN TCM_INVENTORY  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");
         sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT  ");
-        sql.append("        JOIN TCM_INV_STAT  ");
-        sql.append("          ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS  ");
+        sql.append("        LEFT JOIN TCM_TRANSACTION  ");
+        sql.append("          ON IM_MATERIAL_ALLOCATION.TRANSACTION_SN = TCM_TRANSACTION.TRANSACTION_SN  ");
+        sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT  ");
+        sql.append("        LEFT JOIN TCM_INV_STAT  ");
+        sql.append("          ON TCM_INV_STAT.INVENTORY_STATUS = TCM_TRANSACTION.INVENTORY_STATUS  ");
         sql.append("             AND TCM_INV_STAT.BUSINESS_UNIT IN (:withParentBuList)   ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM  ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER  ");

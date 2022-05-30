@@ -1,4 +1,4 @@
-// LINT_TAG 9FF1E85954DE1475704BEB6167CEE10BEA56DD2361504C7018EA307B5CCA325D
+// LINT_TAG 8E6E393F3935B783907D31E1558E1D2F26E3428EBDACCEF3D86A55A3B7229CB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,37 +33,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.ActionItem;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.IpRecord;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
-import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
-import com.tiptech.tipqadatamodel.domain.SfePriority;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
-import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -491,7 +461,7 @@ public class WorkOrderService {
 
                     if(!isNullorEmpty(nc.getReworkOperationCode())
                             && ("WCL".equals(nc.getNcStatus())
-                            || ("WCA".equals(nc.getNcStatus()) && "T".equals(nt.getMoveCcaToCls())))) {
+                            || ("WCA".equals(nc.getNcStatus()) && "F".equals(nt.getMoveCcaToCls())))) {
 
                         if(nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
@@ -984,6 +954,11 @@ public class WorkOrderService {
 //            if(workOrderNew.getPlanNumber() != 0) {
 //                workOrderNew.setPlanApprovalStatus("NEW");
 //            }
+            //Check if G Work Orders Audit Exists for the new Revision record
+            GWorkOrdersAudit histRecord = workOrderDAO.getMaxGWorkOrdersAuditByRevision(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
+            if(histRecord != null && histRecord.getWorkOrderRevision() >= workOrderNew.getWorkOrderRevision()) {
+                workOrderNew.setWorkOrderRevision(histRecord.getWorkOrderRevision()+1);
+            }
             workOrderDAO.saveGWorkOrders(workOrderNew);
             response.setWorkOrder(workOrderNew);
             sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),

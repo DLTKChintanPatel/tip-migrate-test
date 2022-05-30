@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="loginid" type="string">
-            <column length="8" name="LOGINID" not-null="true" unique="true">
+            <column length="8" name="LOGINID" not-null="true">
             </column>
         </property>
         <property name="supplierNumber" type="string">
