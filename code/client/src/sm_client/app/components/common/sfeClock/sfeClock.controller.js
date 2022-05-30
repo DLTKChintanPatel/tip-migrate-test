@@ -1,4 +1,4 @@
-// LINT_TAG B789967B56596ED38DB6608575DD4B9CAA991CB11C4D8B4E8EC458DCFE604F1A
+// LINT_TAG A69C45C5FB5530B26202DEF84F8F672D5323932254DE2295B0603F5C8AAF0F88
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,7 @@ class SFEClockController extends ComponentController {
         this.sfeClockGridData = [];
         this.sfeClockgridCanEdit = false;
         this.sfeMultiClockScreenViewOnly = false;
-
+        this.multiClockedInPendingData = {};
         $log.info("SFEClockController: ", scthis);
     }
 
@@ -487,6 +487,9 @@ class SFEClockController extends ComponentController {
     }
 
     sfeMultiClockSaveAllInternalClockInRecord(clockInDataList) {
+        if (isNull(clockInDataList)) {
+            clockInDataList = {};
+        }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
         return Promise.all(promises)
             .then(responses => {
@@ -630,7 +633,7 @@ class SFEClockController extends ComponentController {
             "workCenter":     lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter", null),
             "clockInOutTime": currentDateTime ? currentDateTime : null,
             "businessUnit":   this.userData.businessUnit,
-            "laborType":      this.laborType,
+            "laborType":      this.isNullOrEmptyZeroAsNotNull(this.laborType) ? "REG" : this.laborType,
             "rejectDocument": this.ncNumber,
             "deptNum":        lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.deptCode", null)
         };

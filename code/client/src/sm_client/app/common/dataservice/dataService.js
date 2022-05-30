@@ -1,4 +1,4 @@
-// LINT_TAG 2CC7724087C674636B387B0BDF02EDF85EF9C3B40A11CE1930271BAB72742493
+// LINT_TAG 783EA054C0DC6836F7F3FC16C6DC414175FFF63AB2656384798B341F1CA0E8D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3407,6 +3407,10 @@ class DataService {
 
     getConfirmationChildNcSaving(params) {
         return this.doPut('nc/confirmChildNcSave', params);
+    }
+
+    getConfirmationChildNcSavingForDiscrepancy(params) {
+        return this.doPut('nc/confirmChildNcSaveforDiscrepancy', params);
     }
 
     saveNcDisposition(params) {

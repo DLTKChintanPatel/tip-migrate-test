@@ -1,4 +1,4 @@
-// LINT_TAG F8D12CF81D3D783E2862BDFB5F8EB082535BC46972B37399C712EA655BD3B387
+// LINT_TAG C388D3F0174C0EA7C0E774C79905FDCB33811CD30CCB0ADD802641A229ED213D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2271,9 +2271,18 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     openProgramFindForm() {
         this.findFormLoaded.program = true;
+        let params = {};
+        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!this.isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? "T" : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#programQuery').modal('show');
-            openProgramFindForm(this);
+            openProgramFindForm(this, params);
         }, 0);
     }
     programFindFormGridClickOK(rowData) {

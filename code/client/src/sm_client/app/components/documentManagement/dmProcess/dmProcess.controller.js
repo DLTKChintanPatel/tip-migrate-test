@@ -946,7 +946,10 @@ class dmProcessController extends ComponentController {
         }
     }
 
-    processDm(loginId) {
+    processDm(loginId, isUpdateButtonClicked) {
+        if (isUpdateButtonClicked) {
+            this.dmProcessValid.childCheckConfirmed = true;
+        }
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "dmsn":                    this.domain.dmData.dmRecord.dmsn,
@@ -995,7 +998,7 @@ class dmProcessController extends ComponentController {
                     //fill in child docs
                     let childDocsFailureList = [];
                     for (var i = 0;i < data.data.childDocsFailures.length;i++) {
-                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                        childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                     }
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
@@ -1059,7 +1062,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
+                            childDocsFailureList.push("\n" + data.data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.data.childDocsFailures[i].childErrMsg));
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());

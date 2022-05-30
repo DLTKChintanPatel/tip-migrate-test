@@ -63,7 +63,7 @@
                             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleReassign()" ng-disabled="vm.disallowReassign()">{{vm.vari[0].REASSIGN}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="vm.disallowReverse()" ng-click="vm.toggleReverseDm()">{{vm.vari[0].REVERSE}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].OBOSOLETE}}" ng-disabled="vm.disallowObsolete()" ng-click="vm.showDmObsolete()">{{vm.vari[0].OBOSOLETE}}</button>
-                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.updateDisable()" ng-click="vm.processDm()">{{vm.vari[0].UPDATE}}</button>
+                            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].UPDATE}}" ng-disabled="vm.updateDisable()" ng-click="vm.processDm('null', 'updateButtonIsClicked')">{{vm.vari[0].UPDATE}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIBE}}" ng-disabled="vm.subscribeDisable()" ng-click="vm.toggleSubscribe()">{{vm.vari[0].SUBSCRIBE}}</button>
                             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.processDm()" ng-disabled="vm.processDisable()">{{vm.vari[0].PROCESS}}</button>
                         </div>

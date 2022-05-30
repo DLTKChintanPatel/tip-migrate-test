@@ -1,12 +1,9 @@
-// LINT_TAG 6C752BAABA759AE9EC102616D1DBB2AC37B137ED7F147E7B0D82031CAA8A93DD
+// LINT_TAG 3A5B7629E3DC323C364314BC9FB02E5120F037A39B90EBECA2A945A8DD21B531
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
-import {
-    getGridInstance, gridDoubleClick
-} from './../../grid/grid.controller';
-
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../grid/grid.controller';
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
@@ -57,6 +54,7 @@ class TcmTransactionOutController extends ComponentController {
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfig();
         this.getInventoryStatusByStatusType();
         this.resetScreen();
@@ -497,6 +495,12 @@ class TcmTransactionOutController extends ComponentController {
                 grid.selectRows([ this.currentSelectedRecord ]);
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         return gridConfig;
     }
 
@@ -579,7 +583,7 @@ class TcmTransactionOutController extends ComponentController {
             {
                 "alignment":    'center',
                 "dataField":    'shelfLifeWipExpirationDate',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": false,
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
@@ -601,7 +605,8 @@ class TcmTransactionOutController extends ComponentController {
                         "locationCode":              this.currentRecord.locationCode,
                         "businessUnit":              this.userData.businessUnit,
                         "materialExpirSupOverrides": this.materialExpirSupOverrides,
-                        "loginId":                   this.userData.loginId
+                        "loginId":                   this.userData.loginId,
+                        "transactionType":           this.currentRecord.transactionType,
                     };
                     this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
                         if (data.message) {
@@ -858,7 +863,6 @@ class TcmTransactionOutController extends ComponentController {
         this.currentRecord.workOrder = '';
     }
 
-    
     ///
     prevRecord() {
         let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
