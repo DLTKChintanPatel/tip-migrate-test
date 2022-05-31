@@ -1,4 +1,4 @@
-// LINT_TAG 3425050D1B1D84558132B21B3D3514F3486621ADDC9C84B324AA60EFEF492F2
+// LINT_TAG 43C55C40A389F2503D6FDCE4B860DAD93944D5398AEE73D739B7F1C7FB25BC37
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -749,7 +749,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         if (this.cmRecord) {
             this.cmRecord.cmProject = projectRowData.project;
             this.cmRecord.cmPriority = projectRowData.priorityRating;
-            this.cmRecord.cmProjectDesc =  projectRowData.cmProjectDesc;
+            this.cmRecord.cmProjectDesc =  projectRowData.projectDesc;
             if (projectRowData.contract) {
                 this.cmRecord.cmContract = projectRowData.contract;
             }

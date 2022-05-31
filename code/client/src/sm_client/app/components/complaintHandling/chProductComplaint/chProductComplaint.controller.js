@@ -1,4 +1,4 @@
-// LINT_TAG 9C34267EEBAC99BB30A66BA830CAD16FD0D21C2E41CB460C73C8D8BD82EDC8DA
+// LINT_TAG DD6348928F4490615D39AFCC74FFB3B63DFF7CE0160C6D11D8CD154D3324B471
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3553,7 +3553,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.chProductComplaint.product.project = selectedRow[0].project;
-        this.updateProjectOrContractAssociatedFields('project');
+        this.projectOrContractChanged('project');
     }
 
     openContractFindForm() {
