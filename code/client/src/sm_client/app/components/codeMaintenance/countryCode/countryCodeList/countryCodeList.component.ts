@@ -92,7 +92,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     }
 
     getListGridConfig() {
-        let gridConfig = new GridComponent().getGridDefaultConfig(this.countryCodeGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.countryCodeGridContainer);
         gridConfig.columns = this.countryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

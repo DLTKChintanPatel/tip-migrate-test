@@ -70,7 +70,7 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
     }
 
     getListGridConfig(self) {
-        let gridConfig = new GridComponent().getGridDefaultConfig(this.actionGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.actionGridContainer);
         gridConfig.columns = self.actionListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

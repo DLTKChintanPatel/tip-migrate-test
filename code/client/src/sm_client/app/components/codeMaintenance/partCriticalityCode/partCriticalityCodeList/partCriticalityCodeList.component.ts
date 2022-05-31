@@ -92,7 +92,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     }
 
     getListGridConfig() {
-        let gridConfig = new GridComponent().getGridDefaultConfig(this.partCriticalityCodeGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.partCriticalityCodeGridContainer);
         gridConfig.columns = this.partCriticalityCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

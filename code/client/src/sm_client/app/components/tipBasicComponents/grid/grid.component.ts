@@ -28,11 +28,11 @@ export class GridComponent implements OnInit{
 
   ngOnInit(): void {
     if(!this.gridConfig) {
-        this.gridConfig = this.getGridDefaultConfig<any>('gridContainer')
+        this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer')
     }
   }
 
-  getGridDefaultConfig<T> (gridContainer: string, showRecordNum?: boolean) {
+  static getGridDefaultConfig<T> (gridContainer: string, showRecordNum?: boolean) {
     const config: TipGridConfig<T> = {
         "columns": [],
         "allowColumnReordering": true,
