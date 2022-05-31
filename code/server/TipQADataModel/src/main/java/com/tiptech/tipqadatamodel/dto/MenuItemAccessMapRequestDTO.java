@@ -1,8 +1,11 @@
-// LINT_TAG D5048816DB92C2D7601E2A25579D09DF66D71675579272B0E5AACB1CC5B7CF65
+// LINT_TAG C90781650AC8F5375635B4038F77758F69F06C430E700A8A2B9B4FA133BF082C
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
 
 public class MenuItemAccessMapRequestDTO extends BaseRequestDTO {
     private String loginId;
+    private List<String> modules;
 
     public String getLoginId() {
         return loginId;
@@ -10,6 +13,14 @@ public class MenuItemAccessMapRequestDTO extends BaseRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public List<String> getModules() {
+        return modules;
+    }
+
+    public void setModules(List<String> modules) {
+        this.modules = modules;
     }
 
     @Override
