@@ -1,4 +1,4 @@
-// LINT_TAG 10B6919DAB835DF2C9942FC0B8BABCF0CAE8040D67FB5F2F1AB13B9743CC24C9
+// LINT_TAG 1DE5230766C14118FCFB314F0B28C295EF2170D8B8E3DA7792B2B10CCA48D654
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1660,7 +1660,11 @@ public class ShopFloorService {
             List<SnSpecInstructions> specificInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
                     businessUnits, false, snSetup);
             if(specificInstructions != null && specificInstructions.size() > 0) {
-                SnSpecInstructions specificInstructionResponse = specificInstructions.get(0);
+                SnSpecInstructions specificInstructionResponse = specificInstructions.stream().filter(specInst -> userInfo.getBusinessUnit().equals(specInst.getBusinessUnit()))
+                        .findFirst().orElse(null);
+                if (specificInstructionResponse == null) {
+                    specificInstructionResponse = specificInstructions.get(0);
+                }
                 specificInstructionResponse.setPlanNumber(specificInstructionToSave.getPlanNumber());
                 specificInstructionResponse.setPlanRevision(specificInstructionToSave.getPlanRevision());
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
@@ -7738,6 +7742,9 @@ public class ShopFloorService {
                                 errorMsg += error.get("message") + "\n";
                                 errorMessage += error.get("message") + "\n";
                             }
+                            if(errorMessage.length() > 0) {
+                                errorMessage = "Message from SFT:\n" +errorMessage;
+                            }
                             logger.error(errorMessage);
                             data.setErrorMsgStr(errorMessage);
                         }
@@ -7823,6 +7830,9 @@ public class ShopFloorService {
                                     errorMsg += error.get("message") + "\n";
                                     errorMessage += error.get("message") + "\n";
                                 }
+                                if(errorMessage.length() > 0) {
+                                    errorMessage = "Message from SFT:\n" +errorMessage;
+                                }
                                 logger.error(errorMessage);
                                 data.setErrorMsgStr(errorMessage);
                             }
@@ -7835,7 +7845,7 @@ public class ShopFloorService {
                     //If there is issue in configuration, set eventoffline to T
                     logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
                     data.setEventOffline("T");
-                    data.setErrorMsgStr("System unresponsive");
+                    data.setErrorMsgStr("SFT System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
                 }
             } catch (Exception e) {

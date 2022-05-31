@@ -1803,7 +1803,7 @@ public class InspectionService {
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( inspectionResponseDTO.getBusinessUnit() );
         List<String> businessUnits = businessUnitService.getBusinessUnitList( inspectionResponseDTO.getBusinessUnit() );
-
+    //Get GOperation & get its
         createInspectionAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipType, gBusinessUnit );
         //JPC 3/8/16 If no criteria have been generated then skip creation of the inspection.
         if ( !inspectionResponseDTO.getSpecificCriteriaDTOList().isEmpty() ) {
@@ -2697,6 +2697,10 @@ public class InspectionService {
                 inspectionResponseDTO.setFactoryCode( gItemMaster.getFactoryCode() );
             }
         }
+        GOperation operation = null;
+        if ( inspectionListingRequestDTO.getOperation() != null) {
+            operation = operationDAO.getOperation(inspectionListingRequestDTO.getOperation(), businessUnits);
+        }
 
         if ( "T".equals( ipType.getForceWoSn() ) && "T".equals( gItemMaster.getTraceBySerialNumber() ) && inspectionListingRequestDTO.getSerials().length <= 0 ) {
             logger.error( "The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection" );
@@ -2705,7 +2709,7 @@ public class InspectionService {
         } else {
 
             inspectionResponseDTO.setInspStatus( "S" );
-            inspectionResponseDTO.setFromHost( "F" );
+            inspectionResponseDTO.setFromHost(operation != null && !isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
             inspectionResponseDTO.setSerializedFrmHst( "F" );
             inspectionResponseDTO.setIsSerialized( "F" );
             inspectionResponseDTO.setIsLotControlled( "F" );
@@ -3975,6 +3979,13 @@ public class InspectionService {
         inspectionResponseDTO.setOrderNum(ipRecord.getWorkOrder());
         inspectionResponseDTO.setOperation(ipRecord.getOperationCode());
         inspectionResponseDTO.setSubStepOrder(ipRecord.getStepOrderSub());
+        GOperation operation = null;
+        if (inspectionResponseDTO.getOperation() != null) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(inspectionResponseDTO.getBusinessUnit());
+            operation = operationDAO.getOperation(inspectionResponseDTO.getOperation(), businessUnits);
+        }
+        inspectionResponseDTO.setFromHost(operation != null && !isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
+
         List<SerialDTO> snList = new ArrayList();
         SerialDTO sn;
         List<IpTransact> ipTransactsList = new ArrayList<>();

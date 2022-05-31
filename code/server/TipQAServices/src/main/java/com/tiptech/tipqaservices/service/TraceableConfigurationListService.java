@@ -5,61 +5,9 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
-import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
-import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
-import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
-import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
-import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SnEventDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
-import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
-import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
-import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
-import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
-import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.SnLogEventSummaryExtraDTO;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
-import com.tiptech.tipqadatamodel.domain.SnPwadmin;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -401,8 +349,12 @@ public class TraceableConfigurationListService {
     @Autowired
     private SnEventDAO snEventDAO;
 
+
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1363,7 +1315,7 @@ public class TraceableConfigurationListService {
                     if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now);
+                                requestDTO.getBusinessUnit(), now, businessUnits);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1398,7 +1350,7 @@ public class TraceableConfigurationListService {
                     if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now);
+                                requestDTO.getBusinessUnit(), now, businessUnits);
                     }
 
                     //Insert old revision back into table for history - audit trail.
@@ -1473,7 +1425,7 @@ public class TraceableConfigurationListService {
     }
 
     private void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
-                                                     String workOrder, String allocStatus, String businessUnit, Date now) throws Exception {
+                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList) throws Exception {
         ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
         imMaterialAllocation.setWorkOrder(workOrder);
         imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
@@ -1491,6 +1443,18 @@ public class TraceableConfigurationListService {
         }
         imMaterialAllocation.setDateModified(now);
         imMaterialAllocation.setImMaterialAllocationPk(0);
+        Date curDate = dateUtils.getCurrentUTCDate();
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, newSnLowerLevel.getLlPartNumber(), imMaterialAllocation.getInventoryItemNumber(), null);
+        TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
+
+        TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
+        tcmInventoryDAO.saveOrUpdate(transactionRecord);
+        imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+
+        logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
+                + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
+                + " which status is " + tCMInventoryStatus.getStatus());
+
         tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
         ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
@@ -4649,6 +4613,7 @@ public class TraceableConfigurationListService {
 
         tcmInventory.setInventoryStatus(tcmInventoryStatus.getTitle());
         GetInventoryRecordForTransactionOutResponseDTO request = prepareRequestDTOForTransactionOut(tcmInventory);
+        request.setTransactionType("WorkOrder");
         temperatureControlledMaterialService.saveTcmTransactionOutRecord(request);
         tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
     }
