@@ -46,7 +46,7 @@ export class ActionQuery extends ActionCommonController implements OnInit, OnDes
             "actionCode":          this.domain.query.actionCode,
             "actionCodeDesc":      this.domain.query.actionCodeDesc,
             "isReplacementAction": this.domain.query.isReplacementAction ? 'T' : !this.domain.query.isReplacementAction ? 'F' : null,
-            "RStatus":             this.domain.query.active == true ? "A" : "I",
+            "rstatus":             this.domain.query.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
             "queryLbu":            this.domain.query.usingChildren
         };
@@ -61,7 +61,7 @@ export class ActionQuery extends ActionCommonController implements OnInit, OnDes
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.uiRouter.stateService.go('app.codemaintenance.action.actionquery');
+                    this.uiRouter.stateService.go('app.codemaintenance.action.actionlist');
                 }
             } );
     }

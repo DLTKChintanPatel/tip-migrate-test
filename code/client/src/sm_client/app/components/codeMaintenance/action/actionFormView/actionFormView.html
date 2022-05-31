@@ -16,7 +16,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <dx-check-box [(ngModel)]="record.isReplacementAction" (change)="dataModified()" class="dx-check-box-font-fix" [value]="record.isReplacementAction == 'T'"
+            <dx-check-box (onValueChanged)="dataModified()" class="dx-check-box-font-fix" [(value)]="isReplacementActionValue" text={{vari[0].REPLACEMENT_ACTION}}
                 (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></dx-check-box>
         </div>
     </div>

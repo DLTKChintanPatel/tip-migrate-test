@@ -8,6 +8,7 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class ActionCommonController extends BaseComponentController {
     domain: ActionDomain;
+    recordChanging: boolean;
 
     constructor(name: string, dataService: DataService, uiRouter : UIRouter, actionDomain: ActionDomain, rootScope: any) {
         super(name, dataService, uiRouter, actionDomain, rootScope);
@@ -49,6 +50,14 @@ export class ActionCommonController extends BaseComponentController {
         this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
     }
 
+    allowPrev() {
+        return !this.domain.recordEdited && this.domain.originalGridDataResults && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return !this.domain.recordEdited && this.domain.originalGridDataResults && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1;
+    }
+
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
@@ -64,6 +73,10 @@ export class ActionCommonController extends BaseComponentController {
     }
 
     dataModified() {
-        this.domain.recordEdited = true;
+        if (this.recordChanging) {
+            this.recordChanging = false;
+        } else {
+            this.domain.recordEdited = true;
+        }
     }
 }

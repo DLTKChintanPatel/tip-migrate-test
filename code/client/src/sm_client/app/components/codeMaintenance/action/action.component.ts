@@ -48,6 +48,7 @@ export class Action extends ActionCommonController implements OnInit, OnDestroy 
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -127,7 +128,7 @@ export class Action extends ActionCommonController implements OnInit, OnDestroy 
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
         this.domain.createMapSource();
-        this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
+        this.domain.dataGrid.getGridInstance().refresh();
     }
 
     createNewAction() {

@@ -129,7 +129,7 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.$state.go('app.codemaintenance.action.actionformview');
+                    this.uiRouter.stateService.go('app.codemaintenance.action.actionformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

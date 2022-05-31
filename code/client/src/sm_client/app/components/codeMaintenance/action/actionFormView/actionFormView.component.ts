@@ -20,6 +20,7 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
     domain: ActionDomain;
     record: GActionCodes;
     messageDialogBoxService: MessageDialogBoxService;
+    isReplacementActionValue: boolean;
 
     constructor(actionFormViewService: ActionFormViewService, dataService: DataService, 
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -39,6 +40,7 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "ACTION_RECORD_CHANGED", () => {
+            this.recordChanging = true;
             if (this.domain.newRecord) {
                 this.changeRecordTo(this.getNewActionRecord());
             } else {
@@ -62,12 +64,17 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
             this.domain.isScreenReadOnly = true;
         }
         record.dateRevised = dateToFrmtDateDetailedWithoutAmPm(record.dateRevised);
+        let newIsReplacementActionValue = record.isReplacementAction == "T";
+        if (this.isReplacementActionValue == newIsReplacementActionValue) {
+            this.recordChanging = false;
+        }
+        this.isReplacementActionValue = newIsReplacementActionValue;
     }
 
     getNewActionRecord() {
         return {
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
+            "rstatus":      'A'
         };
     }
 
@@ -90,6 +97,7 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
         if (this.validationCheck()) {
             return;
         }
+        this.record.isReplacementAction = this.isReplacementActionValue ? "T" : "F";
         let params = {
             "actionCode": {
                 ...this.record

@@ -3,6 +3,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { ActionQueryState } from './actionQuery.state';
 import { ActionQuery } from './actionQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common'; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 
@@ -10,6 +11,7 @@ import { FormsModule } from "@angular/forms";
   imports: [
     FormsModule,
     DxCheckBoxModule,
+    CommonModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [

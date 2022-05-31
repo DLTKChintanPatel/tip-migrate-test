@@ -5,29 +5,32 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].ACTION_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.query.actionCode" autocomplete="off" name="none" capitalize="true"
+                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.query.actionCode" autocomplete="off" name="actionCode" capitalize="true"
                     (focus)="helpModalListener(vari[0].ACTION_CODE, 'Action_Code', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.actionCodeDesc" autocomplete="off"  name="none"
+                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.actionCodeDesc" autocomplete="off"  name="actionCodeDesc"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:1')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <div id="isReplacementAction" dx-check-box='{value: undefined, text: vari[0].REPLACEMENT_ACTION, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.query.isReplacementAction" class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></div>
+                    <dx-check-box id="isReplacementAction" name="isReplacementAction" [(value)]="domain.query.isReplacementAction" text={{vari[0].REPLACEMENT_ACTION}}
+                        class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></dx-check-box>
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
                 <label>
-                    <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.query.usingChildren" class="dx-check-box-font-fix"></div></span>
+                    <label style="margin-right: 10px;">
+                        <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.query.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    </label>
                     <label>
-                        <dx-check-box [(value)]="domain.query.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                        <dx-check-box [(value)]="domain.query.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
                     </label>
                 </label>
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>

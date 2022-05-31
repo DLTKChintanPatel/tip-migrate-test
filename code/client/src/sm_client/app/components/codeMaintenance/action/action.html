@@ -6,18 +6,18 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="domain.recordEdited" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="domain.recordEdited" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="domain.recordEdited" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="domain.recordEdited" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmAction953 && userData.menuAccessMap.MDfrmAction953.accessType == 'E')" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmAction953 && userData.menuAccessMap.MDfrmAction953.accessType == 'E')" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="createNewAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="!domain.currentSelectedRecord.RStatus || domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSelectedRecord()">{{ vari[0].REACTIVATE }}</button>               
+                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord.rstatus && domain.currentSelectedRecord.rstatus == 'I'" (click)="reactivateSelectedRecord()">{{ vari[0].REACTIVATE }}</button>               
             </div>
         </div>
     </div>
