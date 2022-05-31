@@ -1,4 +1,4 @@
-// LINT_TAG F0815A670E7D27B1E589C6503CFC697CB21613A0F785A1F702624A8E983D3F01
+// LINT_TAG 8779B1F29FF4BD5973A763AB7ABC47A85AD7D94EA1A039562ACEA5F98479F21A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -917,7 +917,7 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
                 auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,

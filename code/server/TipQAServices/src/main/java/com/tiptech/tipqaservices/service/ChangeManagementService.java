@@ -1,4 +1,4 @@
-// LINT_TAG 487FBFFC278016039CD6C59A4FEFA22982E12FDA27FDC193438DB00E366F8994
+// LINT_TAG 5B49F662589FB704BCDA275BCF0570633DC14FDFFC121DDB81300047B6A4F1CD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -676,6 +676,13 @@ public class ChangeManagementService {
             isCmViewOnly = isCmTypeViewOnly(cmType);
         }
 
+        if (!isNullorEmpty(cmRecord.getCmProject())) {
+            GProject gProject = projectDAO.getProject(cmRecord.getCmProject(), businessUnitList);
+            if(gProject != null) {
+                cmRecord.setCmProjectDesc(gProject.getProjectDesc());
+            }
+        }
+
         response.setCmRecord(cmRecord);
         response.setCmType(cmType);
         response.setAdditionalInfo(additionalInfoDTO);
@@ -790,13 +797,6 @@ public class ChangeManagementService {
         CmTypeHist cmType = null;
         if (!isNull(cmRecord)) {
             cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
-
-            if (!isNullorEmpty(cmRecord.getCmProject())) {
-                GProject gProject = projectDAO.getProject(cmRecord.getCmProject(), businessUnitList);
-                if(gProject != null) {
-                    cmRecord.setCmProjectDesc(gProject.getProjectDesc());
-                }
-            }
         }
 
         return getCmDataForCmRecord(null, cmRecord, cmType, businessUnitList);

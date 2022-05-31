@@ -1,4 +1,4 @@
-// LINT_TAG 5F3FB702A3AB017AB0A8F3B1DEA4C989D9A5B09BF4D742214E3207B4B7D41103
+// LINT_TAG 10FD0ACD0DFEAC5C4E9F9E4A51CBEFE41D95D78DE9FA47585E9A1562F4E9CFE5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -167,7 +167,7 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("    CM_RECORD.NC_NUM, \n");
             sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
             sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
-            sql.append("    CM_RECORD.CHANGE_PRIORITY \n");
+            sql.append("    CM_RECORD.CHANGE_PRIORITY, \n");
             sql.append("    G_PROJECT.PROJECT_DESC \n");
 
             if (showDetail) {
