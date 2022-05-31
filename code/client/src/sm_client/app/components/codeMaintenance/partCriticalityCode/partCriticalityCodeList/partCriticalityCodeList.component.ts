@@ -11,7 +11,10 @@ import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import DataSource from 'devextreme/data/data_source';
-import { GridComponent, GridConfig, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
     selector: 'part-criticality-code-list',
@@ -29,10 +32,11 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     mapSource: DataSource;
     partCriticalityCodeRowData: any;
     partCriticalityCodeGridData: any[];
-    partCriticalityCodeGridConfig: GridConfig;
+    partCriticalityCodeGridConfig: TipGridConfig<any>;
     partCriticalityCodeGridContainer: string;
     partCriticalityCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    partCriticalityGridHelper: GridHelper;
 
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, dataService: DataService, 
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -53,7 +57,6 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
             "store": this.domain.originalGridData.slice(),
             "paginate": false,
         })
-        this.loadData();
     }
 
     ngOnInit(): void {
@@ -70,6 +73,8 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
+        this.partCriticalityGridHelper = new GridHelper(this.dataService, this.partCriticalityCodeGridContainer, this.partCriticalityCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.loadData();
     }
 
     loadData() {
@@ -87,7 +92,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     }
 
     getListGridConfig() {
-        let gridConfig = new GridComponent().getGridDefaultConfig();
+        let gridConfig = new GridComponent().getGridDefaultConfig(this.partCriticalityCodeGridContainer);
         gridConfig.columns = this.partCriticalityCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -116,9 +121,9 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
                 let lastSelectedRow = this.domain.currentSelectedRecord;
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || lastSelectedRow === {})) {
-                    e.component.selectRowsByIndexes(0);
-                    this.partCriticalityCodeRowData = e.component.getSelectedRowsData(0)[0];
+                if (keys.length == 0 && (lastSelectedRow == null || objectIsEmpty(lastSelectedRow))) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.partCriticalityCodeRowData = e.component.getSelectedRowsData()[0];
                     if (this.partCriticalityCodeRowData) {
                         this.domain.currentSelectedRecord = this.partCriticalityCodeRowData;
                     }
@@ -148,11 +153,6 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
             }
             this.setAccess(); 
         };
-
-        // gridConfig.stateStoring = initGridStateStoring(this, this.partCriticalityCodeGridContainer, this.partCriticalityCodeGridGenericName);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.partCriticalityCodeGridContainer, this.partCriticalityCodeGridGenericName, this.gridConfigList, this.vari[0]);
-        // };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
@@ -165,6 +165,9 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
                 }
             }
         };
+
+        gridConfig.stateStoring = this.partCriticalityGridHelper.initGridStateStoring()
+        gridConfig.toolbar = this.partCriticalityGridHelper.getToolBarConfig(gridConfig.columns)
 
         return gridConfig;
     }

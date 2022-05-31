@@ -2,10 +2,9 @@
 'use strict';
 
 export enum GRID_CONTAINERS_GENERIC_NAMES {
-
   // AC > Country Code
-  COUNTRY_CODE_GRID_CONTAINER = "loginIdCountryCodeListGridContainer",
-  COUNTRY_CODE_GRID_GENERIC_NAME = "loginIdCountryCodeList",
+  COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
+  COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
 
   // MD > Part Criticality
   PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer",

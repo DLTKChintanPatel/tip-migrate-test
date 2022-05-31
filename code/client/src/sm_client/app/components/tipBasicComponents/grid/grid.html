@@ -1,81 +1,155 @@
 <!-- --ignore-html-conversion -->
-<dx-data-grid
-      [id]="gridContainer"
-      [dataSource]="dataSource"
-      [allowColumnReordering]="gridConfig.allowColumnReordering"
-      [allowColumnResizing]="gridConfig.allowColumnResizing"
-      [columnResizingMode]="gridConfig.columnResizingMode"
-      [columnAutoWidth]="gridConfig.columnAutoWidth"
-      [rowAlternationEnabled]="gridConfig.rowAlternationEnabled"
-      [height]="gridConfig.height"
-      [wordWrapEnabled]="gridConfig.wordWrapEnabled"
-      [cacheEnabled]="gridConfig.cacheEnabled"
-      (onContentReady)="gridConfig.onContentReady($event)"
-      (onCellClick)="gridConfig.onCellClick($event)"
-      (onRowScroll)="gridConfig.onRowScroll($event)"
-      (onExporting)="gridConfig.onExporting($event)"
-      (onContextMenuPreparing)="gridConfig.onContextMenuPreparing($event)"
-      (onRowClick)="gridConfig.onRowClick($event)">
+<dx-data-grid [id]="gridContainer" [dataSource]="results" [columns]="gridConfig.columns"
+    [allowColumnReordering]="gridConfig.allowColumnReordering" [allowColumnResizing]="gridConfig.allowColumnResizing"
+    [columnResizingMode]="gridConfig.columnResizingMode" [columnAutoWidth]="gridConfig.columnAutoWidth"
+    [rowAlternationEnabled]="gridConfig.rowAlternationEnabled" [height]="gridConfig.height"
+    [wordWrapEnabled]="gridConfig.wordWrapEnabled" [cacheEnabled]="gridConfig.cacheEnabled"
+    (onContentReady)="gridConfig.onContentReady($event)" (onCellClick)="gridConfig.onCellClick($event)"
+    (onExporting)="gridConfig.onExporting($event)" (onContextMenuPreparing)="gridConfig.onContextMenuPreparing($event)"
+    (onRowClick)="gridConfig.onRowClick($event)" [customizeColumns]="gridConfig.customizeColumns">
 
-    <dxi-column *ngFor="let col of gridConfig.columns" 
-        [dataField]="col.dataField" 
-        [caption]="col.caption"
-        [alignment]="col.alignment"
-        [dataType]="col.dataType"
-        [calculateCellValue]="col.calculateCellValue">
-    </dxi-column>
+    <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
+        [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
+        [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
+    </dxo-column-chooser>
 
-  <dxo-column-chooser 
-      [enabled]="gridConfig.columnChooser.enabled"
-      [height]="gridConfig.columnChooser.height"
-      [width]="gridConfig.columnChooser.width"
-      [mode]="gridConfig.columnChooser.mode"
-      [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
-  </dxo-column-chooser>
+    <dxo-export *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.export.enabled"
+        [fileName]="gridConfig.export.fileName" [allowExportSelectedData]="gridConfig.export.allowExportSelectedData">
+    </dxo-export>
 
-  <dxo-export 
-      [enabled]="gridConfig.export.enabled" 
-      [fileName]="gridConfig.export.fileName"
-      [allowExportSelectedData]="gridConfig.export.allowExportSelectedData">
-  </dxo-export>
+    <dxo-grouping *ngIf="gridConfig.grouping" [autoExpandAll]="gridConfig.grouping.autoExpandAll"
+        [expandMode]="gridConfig.grouping.expandMode">
+    </dxo-grouping>
 
-  <dxo-grouping 
-      [autoExpandAll]="gridConfig.grouping.autoExpandAll"
-      [expandMode]="gridConfig.grouping.expandMode"> 
-  </dxo-grouping>
+    <dxo-group-panel *ngIf="gridConfig.groupPanel" [visible]="gridConfig.groupPanel.visible">
+    </dxo-group-panel>
 
-  <dxo-group-panel 
-      [visible]="gridConfig.groupPanel.visible"> 
-  </dxo-group-panel>
-  
-  <dxo-filter-row 
-      [visible]="gridConfig.filterRow.visible"> 
-  </dxo-filter-row>
-  
-  <dxo-header-filter 
-      [visible]="gridConfig.headerFilter.visible"
-      [allowSearch]="gridConfig.headerFilter.allowSearch"> 
-  </dxo-header-filter>
-  
-  <dxo-sorting 
-      [mode]="gridConfig.sorting.mode"> 
-  </dxo-sorting>
-  
-  <dxo-selection 
-      [mode]="gridConfig.selection.mode"> 
-  </dxo-selection>
-  
-  <dxo-paging 
-      [enabled]="gridConfig.paging.enabled"> 
-  </dxo-paging>
-  
-  <dxo-scrolling 
-      [mode]="gridConfig.scrolling.mode"
-      [showScrollbar]="gridConfig.scrolling.showScrollbar"
-      [useNative]="gridConfig.scrolling.useNative"
-      [scrollByContent]="gridConfig.scrolling.scrollByContent"
-      [scrollByThumb]="gridConfig.scrolling.scrollByThumb"> 
-  </dxo-scrolling>
-  <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment" 
+    <dxo-filter-row *ngIf="gridConfig.filterRow" [visible]="gridConfig.filterRow.visible">
+    </dxo-filter-row>
+
+    <dxo-header-filter *ngIf="gridConfig.headerFilter" [visible]="gridConfig.headerFilter.visible"
+        [allowSearch]="gridConfig.headerFilter.allowSearch">
+    </dxo-header-filter>
+
+    <dxo-sorting *ngIf="gridConfig.sorting" [mode]="gridConfig.sorting.mode">
+    </dxo-sorting>
+
+    <dxo-selection *ngIf="gridConfig.selection" [mode]="gridConfig.selection.mode">
+    </dxo-selection>
+
+    <dxo-paging *ngIf="gridConfig.paging" [enabled]="gridConfig.paging.enabled">
+    </dxo-paging>
+
+    <dxo-scrolling *ngIf="gridConfig.scrolling" [mode]="gridConfig.scrolling.mode"
+        [showScrollbar]="gridConfig.scrolling.showScrollbar" [useNative]="gridConfig.scrolling.useNative"
+        [scrollByContent]="gridConfig.scrolling.scrollByContent" [scrollByThumb]="gridConfig.scrolling.scrollByThumb">
+    </dxo-scrolling>
+    <dxo-state-storing *ngIf="gridConfig.stateStoring" [enabled]="gridConfig.stateStoring.enabled"
+        [savingTimeout]="gridConfig.stateStoring.savingTimeout" [type]="gridConfig.stateStoring.type"
+        [customLoad]="gridConfig.stateStoring.customLoad" [customSave]="gridConfig.stateStoring.customSave">
+    </dxo-state-storing>
+    <dxo-toolbar *ngIf="gridConfig.toolbar" [items]="gridConfig.toolbar.items"></dxo-toolbar>
+    <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
 </dx-data-grid>
+
+<div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">
+    <p style="display: inline"> {{lang.RECORDS}}: </p><input id="{{gridContainer}}recordNum" type="text"
+        class="form-control input-sm" readonly style="display: inline; width: 70px;">
+</div>
+<!-- Save Grid Config modal -->
+<div class="modal" id="{{gridContainer}}Config" tabindex="-1" style="z-index: 3000;" role="dialog"
+    data-backdrop="static" *ngIf="gridHelper && gridHelper.selectedGridLayoutConfig">
+    <div class="modal-dialog" role="document" style="width:225px; margin-top: 160px; margin-bottom: 5px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div>
+                            <label title="{{lang.SAVE_GRID_CONFIG_AS}}" class="wrap-lablel"
+                                style="width:95px">{{lang.SAVE_GRID_CONFIG_AS}}:</label>
+                            <input type="text" maxlength="20" class="form-control"
+                                (change)="gridHelper.selectedGridLayoutConfig.canEdit = 'true'"
+                                [(ngModel)]="gridHelper.selectedGridLayoutConfig.configName" name="none"
+                                autocomplete="off" />
+                        </div>
+                        <div>
+                            <input type="checkbox"
+                                [(ngModel)]="gridHelper.selectedGridLayoutConfig.isPublic"
+                                [disabled]="(!gridHelper.selectedGridLayoutConfig.canEdit && !gridHelper.selectedGridLayoutConfig.hasSecGroups) || !gridHelper.selectedGridLayoutConfig.canEdit || !gridHelper.selectedGridLayoutConfig.hasSecGroups">
+                            <label title="{{lang.PUBLIC}}">{{lang.PUBLIC}}</label>
+                        </div>
+                        <label title="{{lang.SECURITY_GROUPS}}" class="wrap-lablel"
+                            style="width:95px">{{lang.SECURITY_GROUPS}}</label>
+                        <div class="grid-save-dialog">
+                            <div *ngFor="let keyValue of gridHelper.securityGroups | keyvalue">
+                                <input type="checkbox"
+                                    [(ngModel)]="gridHelper.securityGroups[keyValue.key]"
+                                    [disabled]="!gridHelper.selectedGridLayoutConfig.canEdit || !gridHelper.selectedGridLayoutConfig.isPublic">
+                                {{keyValue.key}}<br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"
+                    (click)="closeModal(gridContainer+'Config')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary"
+                    [disabled]="!gridHelper.selectedGridLayoutConfig.canEdit"
+                    (click)="gridHelper.saveGridConfigOkClick(false)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" *ngIf="gridHelper" id="{{gridContainer}}Warn" tabindex="-1" style="z-index: 5000;" role="dialog"
+    data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{gridHelper.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="closeModal(gridContainer+'Warn')"
+                    title="{{lang.OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{lang.OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Delete alert Modal -->
+<div class="modal" id="{{gridContainer}}DeletePrompt" tabindex="-1" style="z-index: 4000;" role="dialog"
+    data-backdrop="static" *ngIf="gridHelper">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{gridHelper.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"
+                    (click)="closeModal(gridContainer+'DeletePrompt')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary"
+                    (click)="gridHelper.onGridConfigDeleteClick(true)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- save alert Modal -->
+<div class="modal" id="{{gridContainer}}SavePrompt" tabindex="-1" style="z-index: 4000;" role="dialog"
+    data-backdrop="static" *ngIf="gridHelper">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{gridHelper.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"
+                    (click)="closeModal(gridContainer+'SavePrompt')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary"
+                    (click)="gridHelper.saveGridConfigOkClick(true)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

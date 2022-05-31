@@ -1,45 +1,44 @@
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import lodash from 'lodash';
-import DataSource from 'devextreme/data/data_source';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { DxiColumnComponent } from 'devextreme-angular/ui/nested/column-dxi';
+import { TipGridConfig } from './grid.types';
+import { GridHelper } from './gridHelper.util';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { ShownEvent } from 'devextreme/ui/popup';
+import dxDateBox from 'devextreme/ui/date_box';
 
 @Component({
   selector: 'tip-grid-angular',
   templateUrl: './grid.html'
 })
 
-
-
 export class GridComponent implements OnInit{
-  @Input() results: Array<any>;
-  @Input() gridConfig: GridConfig;
-  @Input() gridContainer: String;
-  @Input() stateGenericName: String;
+  @Input() results: DxDataGridComponent["dataSource"];
+  @Input() gridConfig: TipGridConfig<any>;
+  @Input() gridContainer: string;
+  @Input() stateGenericName: string;
   @Input() lang: any;
-  gridDefaultConfig: GridConfig;
-  dataSource : DataSource;
+  @Input() gridHelper?: GridHelper;
   @ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
+  warningMessage: string;
   
   constructor() {
     
   }
 
   ngOnInit(): void {
-    this.dataSource = new DataSource({
-      "store":    this.results,
-      "paginate": false
-    });
+    if(!this.gridConfig) {
+        this.gridConfig = this.getGridDefaultConfig<any>('gridContainer')
+    }
   }
 
-  getGridDefaultConfig () {
-    this.gridDefaultConfig = {
+  getGridDefaultConfig<T> (gridContainer: string, showRecordNum?: boolean) {
+    const config: TipGridConfig<T> = {
         "columns": [],
         "allowColumnReordering": true,
         "columnResizingMode":    'widget',
         "allowColumnResizing":   true,
         "columnAutoWidth":       true,
-        // TODO: migrate
         "columnChooser":         {
             "enabled":        true,
             "height":         550,
@@ -47,15 +46,6 @@ export class GridComponent implements OnInit{
             "mode":           'select',
             "emptyPanelText": 'A place to hide the columns'
         },
-        // "bindingOptions": {
-        //     "dataSource": 'vm.results'
-        // },
-        // TODO: migrate
-        // "editorOptions": {
-        //     "inputAttr": {
-        //         'autocomplete': 'off'
-        //     }
-        // },
         "export": {
             "enabled":                 true,
             "fileName":                "DataFile",
@@ -95,74 +85,67 @@ export class GridComponent implements OnInit{
         "height":          500,
         "wordWrapEnabled": true,
         "cacheEnabled":    false,
-        "onContentReady":  ( e, showRecordNum? ) => {
-            console.info( `onContentReady super: ${e.element.id}` );
+        "onContentReady":  function ( e ) {
+            console.info( `onContentReady super: ${gridContainer}` );
             let gridInstance = e.component;
 
             // TODO: migrate
-            // let columnChooserView = e.component.getView( "columnChooserView" );
-            // if ( !columnChooserView._popupContainer ) {
-            //     columnChooserView._initializePopupContainer();
-            //     columnChooserView.render();
-            //     columnChooserView._popupContainer.on( "shown", function ( f ) {
-            //         console.info( 'colum chooser open event' );
-            //         // updateColumnChooserData(gridInstance);
-            //         // initDragging( gridInstance );
-            //     } );
-            // } else {
-            //     // updateColumnChooserData(gridInstance);
-            //     // initDragging( gridInstance );
-            // }
-            // $(".dx-datagrid-column-chooser-button").click(function() {
-            //     if (!$(".dx-popup-normal").is(":visible")) {
-            //         $(".dx-popup-normal").show();
-            //     }
-            // });
-            // const gridContainer = e.element[0].id;
-            // // $(".recordNumInfoSelector").hide();
-            // if (gridContainer != '{{vm.gridcontainer}}') {
-            //     $("#" + gridContainer + "recordNumInfo").hide();
-            //     if (showRecordNum) {
-            //         if (e.component.totalCount() != null || e.component.totalCount() != undefined) {
-            //             $("#" + gridContainer + "recordNumInfo").show();
-            //             $("#" + gridContainer + "recordNum").val(e.component.totalCount());
-            //         }
-            //     }
-            // }
+            let columnChooserView = (e.component as any).getView( "columnChooserView" );
+            if ( !columnChooserView._popupContainer ) {
+                columnChooserView._initializePopupContainer();
+                columnChooserView.render();
+                columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
+                    console.info( 'colum chooser open event' );
+                    // updateColumnChooserData(gridInstance);
+                    initDragging( gridInstance, f.component.content() );
+                } );
+            } else {
+                initDragging( gridInstance, columnChooserView._popupContainer.content() );
+            }
+            // $(".recordNumInfoSelector").hide();
+            if (gridContainer != '{{vm.gridcontainer}}') {
+                $("#" + gridContainer + "recordNumInfo").hide();
+                if (showRecordNum) {
+                    if (e.component.totalCount() != null || e.component.totalCount() != undefined) {
+                        $("#" + gridContainer + "recordNumInfo").show();
+                        $("#" + gridContainer + "recordNum").val(e.component.totalCount());
+                    }
+                }
+            }
 
-            //TODO: migrate
-            //Change the color of filtered row
-            // var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
-            // let sortOptions = gridInstance.getDataSource() ? gridInstance.getDataSource().sort() : null;
-            // let filterOptions = e.component.getCombinedFilter();
-            // $.each(filteredIcons, function(ind, item) {
-            //     //$(item).closest('td').addClass('.filterApplied');
-            //     $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
-            //     $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
-            // });
-            // var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
-            // $.each(notFilteredIcons, function(ind, item) {
-            //     //$(item).closest('td').removeClass('.filterApplied');
-            //     if ((filteredIcons && filteredIcons.length > 0) || sortOptions || filterOptions) {
-            //         $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
-            //         $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
-            //     } else {
-            //         $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
-            //         $(item).closest('td').css('color', '#3178B9');
-            //     }
-            // });
-            // gridInstance.beginUpdate();
-            // let visibleColumns = gridInstance.getVisibleColumns();
-            // if (visibleColumns && visibleColumns.length > 0) {
-            //     visibleColumns.forEach(column => {
-            //         if (!column.allowEditing) {
-            //             gridInstance.columnOption(column.dataField, "cssClass", 'readonly');
-            //         }
-            //     });
-            // }
-            // gridInstance.endUpdate();
+            // TODO: migrate
+            // Change the color of filtered row
+            var filteredIcons = $(e.element).find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
+            let sortOptions = gridInstance.getDataSource() ? gridInstance.getDataSource().sort() : null;
+            let filterOptions = e.component.getCombinedFilter();
+            $.each(filteredIcons, function(ind, item) {
+                //$(item).closest('td').addClass('.filterApplied');
+                $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+            });
+            var notFilteredIcons = $(e.element).find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
+            $.each(notFilteredIcons, function(ind, item) {
+                //$(item).closest('td').removeClass('.filterApplied');
+                if ((filteredIcons && filteredIcons.length > 0) || sortOptions || filterOptions) {
+                    $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                    $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                } else {
+                    $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
+                    $(item).closest('td').css('color', '#3178B9');
+                }
+            });
+            gridInstance.beginUpdate();
+            let visibleColumns = gridInstance.getVisibleColumns();
+            if (visibleColumns && visibleColumns.length > 0) {
+                visibleColumns.forEach(column => {
+                    if (!column.allowEditing) {
+                        gridInstance.columnOption(column.dataField, "cssClass", 'readonly');
+                    }
+                });
+            }
+            gridInstance.endUpdate();
         },
-        "onCellClick": (e) => {
+        "onCellClick": function (e) {
             console.info( 'onCellClick super' );
             if (e && e.data && e.rowType == 'data' && e.column && e.column.dataType == 'date') {
                 //38326 - Set todays date on cell double click
@@ -178,21 +161,16 @@ export class GridComponent implements OnInit{
                 return column1.visibleIndex - column2.visibleIndex;
             } );
             for ( let i = 0; i < columns.length; i++ ) {
-                columns[i].index = columns[i].visibleIndex;
+                (columns[i] as any).index = columns[i].visibleIndex;
             }
         },
-        "onRowScroll": (e) => {
-            console.info( 'onRowScroll super' );
-            var scrollable = e.component.getView('rowsView')._scrollable;
-            var selectedRowElements = e.component.element().find('tr.dx-selection');
-            scrollable.scrollToElement(selectedRowElements);
-        },
-        "onExporting": (e) => {
+        "onExporting": function(e) {
             console.info( 'onExporting super' );
+            e.component.getDataSource().items()
             let gridData = lodash.get(e, 'component._options.dataSource', []);
             try {
                 if (gridData.length <= 0) {
-                    gridData = e.component.getDataSource()._items;
+                    gridData = e.component.getDataSource().items();
                 }
             } catch (ex) {
                 gridData = [];
@@ -208,7 +186,7 @@ export class GridComponent implements OnInit{
                     }
                 }
             }
-            e.component._options.dataSource = gridData;
+            e.component.option("dataSource", gridData);
         },
         "onContextMenuPreparing": function(e) {
             let dataGrid = e.component;
@@ -227,7 +205,7 @@ export class GridComponent implements OnInit{
                         e.items.push({
                             "text":        groupContextMenu.text,
                             "onItemClick": function() {
-                                let groupItems = dataGrid.option("summary.groupItems");
+                                let groupItems = dataGrid.option("summary.groupItems") as any[];
                                 if (!groupItems) {
                                     groupItems = [];
                                 }
@@ -248,84 +226,90 @@ export class GridComponent implements OnInit{
             }
         }
     };
-    // DevExpress.ui.dxTreeView.defaultOptions( {
-    //     "options": {
-    //         "onInitialized": function ( e ) {
-    //             e.component.on( "contentReady", function ( args ) {
-    //                 args.element
-    //                     .find( ".dx-scrollable" )
-    //                     .data( "dxScrollable" )
-    //                     .option( "useNative", true );
-    //             } );
-    //         }
-    //     }
-    // } );
-    // DevExpress.ui.dxDateBox.defaultOptions( {
-    //     "options": {
-    //         "useMaskBehavior": true,
-    //         "showClearButton": true,
-    //     }
-    // } );
-    // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
-    //     "extenders": {
-    //         "controllers": {
-    //             "columns": {
-    //                 "getChooserColumns": function() {
-    //                     var result = this._columns;
-    //                     result.sort(function(column1, column2) {
-    //                         return column1.visibleIndex - column2.visibleIndex;
-    //                     });
-    //                     return result;
-    //                 }
-    //             }
-    //         }
-    //     }
-    // });
-    return this.gridDefaultConfig;
+    dxDateBox.defaultOptions( {
+        "options": {
+            "useMaskBehavior": true,
+            "showClearButton": true,
+        }
+    } );
+    return config;
   }
 
   getGridInstance() {
     return this.dataGrid.instance;
   }
+
+  closeModal ( modal:string ) {
+      hideModal( '#' + modal );
+  }
   
 }
 
-
-export interface Column {
-  caption: string;
-  dataField: string;
-  alignment?: string;
-  dataType?: string;
-  calculateCellValue?: DxiColumnComponent['calculateCellValue'];
+function getColumnIndex ( columns, dataIndex ) {
+    for ( let i = 0; i < columns.length; i++ ) {
+        if ( columns[i].index == dataIndex ) {
+            return i;
+        }
+    }
 }
 
-export interface GridConfig {
-  columns: Array<Column>;
-  allowColumnReordering: boolean; 
-  columnResizingMode: string; 
-  allowColumnResizing: boolean; 
-  columnAutoWidth: boolean; 
-  columnChooser: { visible?: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; 
-  bindingOptions?: { dataSource: string; }; 
-  // editorOptions: { inputAttr: { autocomplete: string; }; }; 
-  export: { enabled?: boolean; fileName?: string; allowExportSelectedData?: boolean; }; 
-  grouping: { autoExpandAll: boolean; expandMode: string; }; 
-  groupPanel: { visible: boolean; }; filterRow: { visible: boolean; }; 
-  headerFilter: { visible: boolean; allowSearch: boolean; }; 
-  sorting: { mode: string; }; 
-  rowAlternationEnabled: boolean; 
-  selection: { mode: string; }; 
-  paging: { enabled: boolean; }; 
-  scrolling: { mode?: string; showScrollbar?: string; useNative?: boolean; scrollByContent?: boolean; scrollByThumb?: boolean; }; 
-  height: number; wordWrapEnabled: boolean; cacheEnabled: boolean; 
-  onContentReady: (e: any, showRecordNum?: any) => void; 
-  onCellClick: (e: any) => void; 
-  customizeColumns: (columns: any) => void; 
-  onRowScroll: (e: any) => void; 
-  onExporting: (e: any) => void; 
-  onContextMenuPreparing: (e: any) => void; 
-  onRowClick?: (e: any) => void; 
+function initDragging ( gridInstance, popupContent ) {
+    ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
+        "cursor": "move",
+        "helper": 'clone',
+        "scroll": true,
+        "start":  function ( event, ui ) {
+            var $originalRow = $( this ),
+                $clonedRow = ui.helper;
+            var $originalRowCells = $originalRow.children(),
+                $clonedRowCells = $clonedRow.children();
+            for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+            }
+            $clonedRow
+                .width( $originalRow.width() )
+                .addClass( 'drag-helper' );
+        }
+    } );
+
+    ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).droppable( {
+        "hoverClass": 'column-chooser-drop-hover',
+        "drop":       function ( event, ui ) {
+            gridInstance.beginUpdate();
+            let columnChooserView = gridInstance.getView( "columnChooserView" );
+            let visibleColumns = columnChooserView._columnsController._columns;
+            let draggingRowKey = getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
+            let targetRowKey = getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
+
+            let draggingIndex = null;
+            let targetIndex = null;
+            let draggingColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
+            let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
+
+            draggingIndex = draggingRowKey;
+            targetIndex = targetRowKey;
+            var draggingDirection = ( targetColumn.visibleIndex < draggingColumn.visibleIndex ) ? 1 : -1;
+            var moveTo = lodash.cloneDeep( visibleColumns[targetColumn.visibleIndex] );
+            for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
+                if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) ) {
+                    let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
+                    visibleColumns[dataIndex].visibleIndex = updatedIndex;
+                }
+            }
+            visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
+            visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
+            let allOptions = gridInstance.option();
+            allOptions.customizeColumns( visibleColumns, true );
+            columnChooserView._updateList( true );
+            gridInstance.option("columns", visibleColumns);
+            gridInstance.endUpdate();
+            gridInstance.refresh();
+
+            // gridInstance.repaint();
+        }
+    } );
 }
+
 
 export function gridDoubleClick ( e ) {
   // $log.info( 'gridDoubleClick' );

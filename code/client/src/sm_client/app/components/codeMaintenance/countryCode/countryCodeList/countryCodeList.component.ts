@@ -8,13 +8,15 @@ import { CountryCodeListService } from './countryCodeList.service';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import {GridConfig, gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
+import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import $log from 'hlog';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
 	selector: 'country-code-list',
@@ -27,7 +29,8 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     countryCodeGridData: any[];
     mapSource: DataSource;
     domain: CountryCodeDomain;
-    countryCodeGridConfig: GridConfig;
+    countryCodeGridConfig: TipGridConfig<any>;
+    countryCodeGridHelper: GridHelper;
     dataService: DataService;
     uiRouter: UIRouter;
     countryCodeRowData: any;
@@ -54,18 +57,19 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.loadData();
     }
-
+    
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "COUNTRY_CODE_RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
     }
-
+    
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
+        this.countryCodeGridHelper = new GridHelper(this.dataService, this.countryCodeGridContainer, this.countryCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.loadData();
     }
 
     ngOnDestroy(): void {
@@ -88,7 +92,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     }
 
     getListGridConfig() {
-        let gridConfig = new GridComponent().getGridDefaultConfig();
+        let gridConfig = new GridComponent().getGridDefaultConfig(this.countryCodeGridContainer);
         gridConfig.columns = this.countryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -119,7 +123,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
                 let lastSelectedRow = this.domain.currentSelectedRecord;
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && (objectIsEmpty(lastSelectedRow))) {
-                    e.component.selectRowsByIndexes(0);
+                    e.component.selectRowsByIndexes([0]);
                     this.countryCodeRowData = e.component.getSelectedRowsData()[0];
                     if (this.countryCodeRowData) {
                         this.domain.currentSelectedRecord = this.countryCodeRowData;
@@ -158,10 +162,8 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
             }
         };
 
-        // gridConfig.stateStoring = initGridStateStoring(this, this.countryCodeGridContainer, this.countryCodeGridGenericName);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.countryCodeGridContainer, this.countryCodeGridGenericName, this.gridConfigList, this.vari[0]);
-        // };
+        gridConfig.stateStoring = this.countryCodeGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.countryCodeGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

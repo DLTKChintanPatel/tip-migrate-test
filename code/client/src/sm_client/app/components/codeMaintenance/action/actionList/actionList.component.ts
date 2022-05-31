@@ -9,8 +9,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GActionCodes } from '../../../../common/dataservice/domain/gActionCodes.model';
-import { GridComponent, GridConfig, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import lodash from "lodash";
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 
 @Component({
 	selector: 'action-list',
@@ -22,8 +24,9 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
     actionListGridGenericName: string;
     actionListData: GActionCodes[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    actionGridConfig: GridConfig;
+    actionGridConfig: TipGridConfig<any>;
     $state: any;
+    actionGridHelper: GridHelper;
 
     constructor(actionListService: ActionListService, dataService: DataService, 
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -37,18 +40,19 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
         this.actionListData = [];
 
         this.domain.createMapSource();
-        this.loadData();
     }
-
+    
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "ACTION_RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
     }
-
+    
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
+        this.actionGridHelper = new GridHelper(this.dataService, this.actionGridContainer, this.actionListGridGenericName, this.dataGrid.getGridInstance());
+        this.loadData();
     }
 
     ngOnDestroy(): void {
@@ -66,7 +70,7 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
     }
 
     getListGridConfig(self) {
-        let gridConfig = new GridComponent().getGridDefaultConfig();
+        let gridConfig = new GridComponent().getGridDefaultConfig(this.actionGridContainer);
         gridConfig.columns = self.actionListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -90,8 +94,8 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    self.actionRowData = e.component.getSelectedRowsData(0)[0];
+                    e.component.selectRowsByIndexes([0]);
+                    self.actionRowData = e.component.getSelectedRowsData()[0];
                     if (self.actionRowData) {
                         this.domain.currentSelectedRecord = self.actionRowData;
                     }
@@ -121,11 +125,6 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
             }
             this.setAccess();
         };
-
-        // gridConfig.stateStoring = initGridStateStoring(self, self.actionGridContainer, self.actionListGridGenericName);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, self, self.actionGridContainer, self.actionListGridGenericName, self.gridConfigList, self.vari[0]);
-        // };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
@@ -138,6 +137,9 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
                 }
             }
         };
+
+        gridConfig.stateStoring = this.actionGridHelper.initGridStateStoring()
+        gridConfig.toolbar = this.actionGridHelper.getToolBarConfig(gridConfig.columns)
 
         return gridConfig;
     }

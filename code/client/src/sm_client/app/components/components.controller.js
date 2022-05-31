@@ -1032,7 +1032,10 @@ class ComponentController {
             dataGrid.columnOption(columns[columnIndex].dataField, "visible", true);
         }
         let visibleColumns = dataGrid.getVisibleColumns();
-        dataGrid.option().customizeColumns(visibleColumns);
+        const customizeColumns = dataGrid.option().customizeColumns;
+        if(customizeColumns){
+            customizeColumns(visibleColumns);
+        }
         dataGrid.option("columns", visibleColumns);
 
         dataGrid.endUpdate();
