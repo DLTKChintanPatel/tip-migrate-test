@@ -2,6 +2,7 @@ import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 import { DxDataGridComponent } from 'devextreme-angular';
+import { DxiColumnComponent } from 'devextreme-angular/ui/nested/column-dxi';
 
 @Component({
   selector: 'tip-grid-angular',
