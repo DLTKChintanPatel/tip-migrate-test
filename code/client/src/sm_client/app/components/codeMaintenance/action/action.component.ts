@@ -1,46 +1,57 @@
-// LINT_TAG 1D83D2C2507E9C558087DB054B0B98E7654E5A2767B7BF43438D8035D73871DD
 'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import { ActionService } from './action.service'
+import { ActionCommonController } from './actionCommon.controller';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import { ActionDomain } from './action.domain';
+import lodash from "lodash";
 
-class ActionController extends CodeMaintenanceController {
-    constructor(name, actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, actionDomain, $state, $stateParams, $q, $scope);
+
+@Component({
+	selector: 'action',
+    templateUrl: './action.html'
+  })
+export class Action extends ActionCommonController implements OnInit, OnDestroy {
+    actionService: ActionService;
+    dataService: DataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+
+
+    constructor(actionService: ActionService, dataService: DataService,
+        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("action", dataService, uiRouter, actionDomain, rootScope);
         this.actionService = actionService;
         this.dataService = dataService;
-        this.$state = $state;
-        this.domain = actionDomain;
-        this.Scope = $scope;
-        this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        
         $log.info("Action:", this);
         if (!this.vari) {
-            this.initLanguage(timeout);
+            this.initLanguage();
         }
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
+        rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
         });
 
         super.activate();
 
         this.setAccess();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     setAccess() {
@@ -50,40 +61,6 @@ class ActionController extends CodeMaintenanceController {
         } else {
             this.domain.isScreenReadOnly = true;
         }
-    }
-
-    prevRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    nextRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.setAccess();
-        this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
@@ -107,7 +84,7 @@ class ActionController extends CodeMaintenanceController {
                         "actionCode":   this.domain.currentSelectedRecord.actionCode
                     };
 
-                    this.actionService.deleteOrReactivateActionCode(params).then(data => {
+                    this.actionService.deleteOrReactivateActionCode(params).subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message];
                             warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
@@ -126,7 +103,7 @@ class ActionController extends CodeMaintenanceController {
             "actionCode":   this.domain.currentSelectedRecord.actionCode
         };
 
-        this.actionService.deleteOrReactivateActionCode(params).then(data => {
+        this.actionService.deleteOrReactivateActionCode(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -138,11 +115,11 @@ class ActionController extends CodeMaintenanceController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.$state.go('app.codemaintenance.action.actionquery');
+            this.uiRouter.stateService.go('app.codemaintenance.action.actionquery');
         } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
@@ -150,33 +127,23 @@ class ActionController extends CodeMaintenanceController {
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
         this.domain.createMapSource();
-        this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
+        this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
     }
 
     createNewAction() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
-        this.$state.go('app.codemaintenance.action.actionformview');
+        this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
+        this.uiRouter.stateService.go('app.codemaintenance.action.actionformview', {}, 
+                                { "reload": 'app.codemaintenance.action.actionformview' });
     }
 
     cancelChanges() {
         this.clearFlags();
-        this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
-    }
-
-    clearFlags() {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
+        this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_RI_CLAUSE_CHANGES');
-    }
-
-    dataModified() {
-        this.domain.recordEdited = true;
+        this.domain.dispatchEvent('SAVE_ACTION_CHANGES');
     }
 }
-
-export default ActionController;

@@ -308,7 +308,7 @@ export interface GridConfig {
   columnChooser: { visible?: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; 
   bindingOptions?: { dataSource: string; }; 
   // editorOptions: { inputAttr: { autocomplete: string; }; }; 
-  export: { enabled: boolean; fileName: string; allowExportSelectedData: boolean; }; 
+  export: { enabled?: boolean; fileName?: string; allowExportSelectedData?: boolean; }; 
   grouping: { autoExpandAll: boolean; expandMode: string; }; 
   groupPanel: { visible: boolean; }; filterRow: { visible: boolean; }; 
   headerFilter: { visible: boolean; allowSearch: boolean; }; 
@@ -316,7 +316,7 @@ export interface GridConfig {
   rowAlternationEnabled: boolean; 
   selection: { mode: string; }; 
   paging: { enabled: boolean; }; 
-  scrolling: { mode: string; showScrollbar: string; useNative: boolean; scrollByContent: boolean; scrollByThumb: boolean; }; 
+  scrolling: { mode?: string; showScrollbar?: string; useNative?: boolean; scrollByContent?: boolean; scrollByThumb?: boolean; }; 
   height: number; wordWrapEnabled: boolean; cacheEnabled: boolean; 
   onContentReady: (e: any, showRecordNum?: any) => void; 
   onCellClick: (e: any) => void; 

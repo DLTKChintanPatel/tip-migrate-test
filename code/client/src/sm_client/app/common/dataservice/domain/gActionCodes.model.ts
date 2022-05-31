@@ -1,4 +1,6 @@
-export class GActionCodes {
+import { BaseInterface } from "./baseInterface.model";
+
+export class GActionCodes implements BaseInterface{
     GActionCodesPk?: number;
     actionCode?: string;
     businessUnit?: string;

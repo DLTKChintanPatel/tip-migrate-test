@@ -19,6 +19,11 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
+import lodash from "lodash";
+import { MemoRequestDTO } from './dto/memoRequestDTO.model';
+import { MemoResponseDTO } from './dto/memoResponseDTO.model';
+import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
+import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -112,6 +117,11 @@ export class AngularDataService {
         this.dataService.pollForLoggedInUsers("ServiceCall");
     }
 
+    isUndefinedOrNull(obj) {
+        return lodash.isNil(obj);
+    }
+
+
     // server calls
     getCountryCodeQueryResult(params: CountryCodeQueryRequestDTO) {
         return this.doPut<CountryCodeQueryResponseDTO>("cm/getCountryCodeQueryResult", params);
@@ -139,5 +149,26 @@ export class AngularDataService {
 
     listActionCodes(params: ActionCodeListRequestDTO) {
         return this.doPut<ActionCodeListResponseDTO>('cm/listActionCodes', params);
+    }
+
+    saveOrUpdateActionCode(params : ActionCodeUpdateRequestDTO) {
+        return this.doPut<ActionCodeUpdateResponseDTO>('cm/updateSaveActionCode', params);
+    }
+ 
+    getMemo(memoRequestDto : MemoRequestDTO) {
+        if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
+            throw 'getMemo::memoRequestDto missing businessUnit';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.moduleType)) {
+            throw 'getMemo::memoRequestDto missing moduleType';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.rStatus)) {
+            throw 'getMemo::memoRequestDto missing rStatus';
+        }
+        if (this.isUndefinedOrNull(memoRequestDto.mtsn)) {
+            memoRequestDto.mtsn = 0;
+        }
+
+        return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
     }
 }

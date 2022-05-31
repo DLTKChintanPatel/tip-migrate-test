@@ -5,12 +5,11 @@ import { ActionList } from './actionList.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
   imports: [
-    FormsModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
+    GridModule,
     UIRouterModule.forChild({
       states: [
         ActionListState

@@ -1,45 +1,67 @@
-// LINT_TAG 8E3793CFECEB6C9DFEA2DCC0D64E6B2F2E26F39FDAB1B81112F3DF1FB15A1A9B
 'use strict';
 import $log from 'hlog';
-import ActionController from '../action.controller';
+import { ActionCommonController } from '../actionCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ActionFormViewService } from './actionFormView.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { ActionDomain } from '../action.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import lodash from "lodash";
+import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
-class ActionFormViewController extends ActionController {
-    constructor(actionFormViewService, dataService, $state, actionDomain, $stateParams, $q, $scope, $location, $timeout, actionService, messageDialogBoxService) {
-        super("actionFormView", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
+@Component({
+	selector: 'action-form-view',
+	templateUrl: './actionFormView.html'
+})
+export class ActionFormView extends ActionCommonController implements OnInit, OnDestroy {
+    actionFormViewService: ActionFormViewService;
+    domain: ActionDomain;
+    record: GActionCodes;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    constructor(actionFormViewService: ActionFormViewService, dataService: DataService, 
+        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("actionFormView", dataService, uiRouter, actionDomain, rootScope);
+        
         this.actionFormViewService = actionFormViewService;
-        let self = this;
+        this.domain = actionDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewActionRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
+    }
 
-        $scope.$on('RI_CLAUSE_RECORD_CHANGED', function (event, arg) {
-            if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewActionRecord());
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "ACTION_RECORD_CHANGED", () => {
+            if (this.domain.newRecord) {
+                this.changeRecordTo(this.getNewActionRecord());
             } else {
-                self.changeRecordTo(self.domain.currentSelectedRecord);
+                this.changeRecordTo(this.domain.currentSelectedRecord);
             }
         });
-
-        $scope.$on('SAVE_RI_CLAUSE_CHANGES', (event) => {
+        this.subscribeToEventQueueService(this.domain, "SAVE_ACTION_CHANGES", () => {
             this.saveData();
         });
     }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
     changeRecordTo(record) {
-        this.timeout(() => {
-            this.record = angular.copy(record);
-            this.record.isReplacementAction = this.record.isReplacementAction === 'T';
-            if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
-                this.domain.isScreenReadOnly = false;
-            } else {
-                this.domain.isScreenReadOnly = true;
-            }
-        }, 0);
+        this.record = lodash.cloneDeep(record);
+        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
+        record.dateRevised = dateToFrmtDateDetailedWithoutAmPm(record.dateRevised);
     }
 
     getNewActionRecord() {
@@ -75,9 +97,8 @@ class ActionFormViewController extends ActionController {
             "isNew":        this.domain.newRecord,
             "businessUnit": this.userData.businessUnit
         };
-        params.actionCode.isReplacementAction = params.actionCode.isReplacementAction === true ? 'T' : 'F';
 
-        this.actionFormViewService.saveOrUpdateActionCode(params).then(data => {
+        this.actionFormViewService.saveOrUpdateActionCode(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
@@ -101,28 +122,32 @@ class ActionFormViewController extends ActionController {
                 }
                 this.domain.createMapSource();
                 this.clearFlags();
-                this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
+                this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
             }
         });
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.recordEdited) {
-                    event.preventDefault();
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
+    }
+
+    formatDate() {
+
     }
 }
-
-export default ActionFormViewController;

@@ -1,34 +1,37 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.query()">
+    <div class="row" (keyup)="$event.keyCode == 13 && query()">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].ACTION_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.query.actionCode" autocomplete="off" name="none" capitalize="true"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ACTION_CODE, 'Action_Code', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:0')" />
+                    <label>{{vari[0].ACTION_CODE}}</label>
+                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.query.actionCode" autocomplete="off" name="none" capitalize="true"
+                    (focus)="helpModalListener(vari[0].ACTION_CODE, 'Action_Code', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.query.actionCodeDesc" autocomplete="off"  name="none"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:1')" />
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.actionCodeDesc" autocomplete="off"  name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:1')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <div id="isReplacementAction" dx-check-box='{value: undefined, text: vm.vari[0].REPLACEMENT_ACTION, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.isReplacementAction" class="dx-check-box-font-fix" ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></div>
+                    <div id="isReplacementAction" dx-check-box='{value: undefined, text: vari[0].REPLACEMENT_ACTION, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.query.isReplacementAction" class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></div>
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
                 <label>
-                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.query.usingChildren" class="dx-check-box-font-fix"></div></span>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.query.active" class="dx-check-box-font-fix"></div>
+                    <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.query.usingChildren" class="dx-check-box-font-fix"></div></span>
+                    <label>
+                        <dx-check-box [(value)]="domain.query.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    </label>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.query()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="query()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

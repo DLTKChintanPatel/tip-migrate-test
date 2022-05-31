@@ -58,19 +58,12 @@ export class ActionCommonController extends BaseComponentController {
         }
     }
 
-    // recordIsEdited() {
-    //     this.domain.recordEdited = true;
-    //     this.domain.saveDataDisable = false;
-    // }
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+    }
 
-    // clearDomainFlags() {
-    //     this.domain.recordEdited = false;
-    //     this.domain.newRecord = false;
-    //     this.domain.saveDataDisable = true;
-    // }
-
-    // setRecord(record) {
-    //     this.domain.currentSelectedRecord = record;
-    //     this.domain.dispatchEvent("COUNTRY_CODE_RECORD_CHANGED");
-    // }
+    dataModified() {
+        this.domain.recordEdited = true;
+    }
 }

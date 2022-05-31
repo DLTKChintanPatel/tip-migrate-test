@@ -12,8 +12,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName",
 
   // MD > Action
-  ACTION_LIST_GRID_CONTAINER = "actionGridContainer";
-  ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName";
+  ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
+  ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName"
 }
 
 export enum MESSAGE_DIALOG_BOX {

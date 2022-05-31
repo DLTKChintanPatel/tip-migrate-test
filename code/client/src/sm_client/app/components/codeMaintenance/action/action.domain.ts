@@ -7,8 +7,6 @@ import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.mo
 import DataSource from 'devextreme/data/data_source';
 
 export type ActionDomainEventTypes = 'ACTION_RECORD_CHANGED' |
-    'CREATE_COUNTRY_CODE_RECORD' |
-    'CANCEL_COUNTRY_CODE_CHANGES' |
     'SAVE_ACTION_CHANGES';
 
 @Injectable({
