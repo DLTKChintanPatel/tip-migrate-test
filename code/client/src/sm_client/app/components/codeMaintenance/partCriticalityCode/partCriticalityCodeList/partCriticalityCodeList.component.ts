@@ -3,7 +3,7 @@
 import $log from 'hlog';
 
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -21,7 +21,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
     templateUrl: './partCriticalityCodeList.html',
 })
 
-export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
+export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     partCriticalityCodeListService: PartCriticalityCodeListService;
     dataService: DataService;
     domain: PartCriticalityCodeDomain;

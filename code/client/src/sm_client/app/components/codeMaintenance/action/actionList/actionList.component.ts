@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { ActionCommonController } from '../actionCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActionListService } from './actionList.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ActionDomain } from '../action.domain';
@@ -18,7 +18,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 	selector: 'action-list',
 	templateUrl: './actionList.html'
 })
-export class ActionList extends ActionCommonController implements OnInit, OnDestroy {
+export class ActionList extends ActionCommonController implements OnInit, OnDestroy, AfterViewInit {
     actionListService: ActionListService;
     actionGridContainer: string;
     actionListGridGenericName: string;

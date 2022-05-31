@@ -2,7 +2,7 @@
 'use strict';
 import DataSource from 'devextreme/data/data_source';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { CountryCodeListService } from './countryCodeList.service';
 import {CountryCodeDomain} from '../countryCode.domain';
@@ -22,7 +22,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 	selector: 'country-code-list',
 	templateUrl: './countryCodeList.html'
   })
-export class CountryCodeList extends CountryCodeCommonController implements OnInit, OnDestroy {
+export class CountryCodeList extends CountryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     countryCodeListService: CountryCodeListService;
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
