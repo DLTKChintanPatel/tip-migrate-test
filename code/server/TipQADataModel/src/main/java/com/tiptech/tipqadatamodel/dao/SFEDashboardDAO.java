@@ -1,4 +1,4 @@
-// LINT_TAG 494E89BBF00CF35F750E571B99A2C2DF35B80FEA3DFE79226100CEC8ECB46E31
+// LINT_TAG 5F1A692807871A3E74E9D87A085341835ED0F91AFE076F5C89D026D748E9A2BF
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -32,11 +32,13 @@ public class SFEDashboardDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
     final static String KEY_SEPARATOR = "#";
     String Interval = "3M";
-    public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit, String interval) {
-        List<SFEDashboardOperatorDataDTO> operatorList = null;
+    public void getSFEDashboardOperatorList(String loginId, String businessUnit, String interval, Map<String, Integer> checkLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
+
 //        try {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
+
+
         Interval = interval;
         sql.append("SELECT * FROM ( \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -114,11 +116,11 @@ public class SFEDashboardDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResult = query.list();
-        operatorList = new ArrayList<>();
         Map<String, BigDecimal> durationSumForSpecificStep = new HashMap<>();
 
         for (Object[] element : queryResult) {
             SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO(element);
+            checkLoginId.put((String) element[0],1);
             addDurationForWorkOrderStep(record, durationSumForSpecificStep);
             operatorList.add(record);
         }
@@ -131,8 +133,81 @@ public class SFEDashboardDAO extends BaseDAO {
 //            logger.error("Unable to load all fields from the database.", ex);
 //            throw ex;
 //        }
-        return operatorList;
+
     }
+
+    //Get all operators that do not have records in SFE_CLOCK but have records in G_OPERATION_WORK_STEPS table.
+    public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT ai.loginId, ai.FIRSTNAME + ' ' + ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
+                "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
+                "INNER JOIN (\n" +
+                "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
+                "    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n" +
+                "    WHERE BUSINESS_UNIT =:businessUnit\n" +
+                "    GROUP BY OPERATOR \n" +
+                ") b ON gwoos.STEP_SN  = b.STEP_SN AND gwoos.OPERATOR  = b.OPERATOR\n" +
+                "\n" +
+                "LEFT join AC_IDS ai on ai.LOGINID = gwoos.OPERATOR \n" +
+                "LEFT JOIN AC_IDS_BUM aib on aib.LOGINID = gwoos.OPERATOR\n" +
+                "LEFT  JOIN G_WORK_ORDERS gwo on gwo.WORK_ORDER = gwoos.WORK_ORDER  AND gwoos.ROUTE_REV = gwo.ROUTE_REV  \n" +
+                "WHERE aib.SUPERVISOR =:loginId ");
+
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+
+        for(Object[] element: queryResult) {
+            if(checkLoginId.containsKey((String)element[0]) == false) {
+                SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO();
+                record.setOperator((String) element[0]);
+                record.setOperatorName((String)element[1]);
+                record.setOperatorCode((String) element[2] );
+                record.setWorkOrder((String) element[3]);
+                record.setPartNumber((String) element[4]);
+                record.setStepOrder(element[5] != null ? ((BigDecimal) element[5]).longValue() : 0);
+                record.setStepOrderSub(element[6] != null ? ((BigDecimal) element[6]).longValue() : 0);
+                record.setTimeSpentPercentage(BigDecimal.ZERO);
+                record.setDuration(BigDecimal.ZERO);
+                record.setStandard(BigDecimal.ZERO);
+                operatorList.add(record);
+                checkLoginId.put((String) element[0], 1);
+            }
+        }
+    }
+
+    //Get all operators that do not have records in the SFE_CLOCK and G_OPERATION_WORK_STEPS table.
+    public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Map<String, Integer> checkLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("select ai.LOGINID , ai.FIRSTNAME + ' ' + ai.LASTNAME as OPERATOR_NAME from AC_IDS ai \n" +
+                "LEFT JOIN AC_IDS_BUM aib on ai.LOGINID = aib.LOGINID \n" +
+                "WHERE aib.SUPERVISOR =:loginId");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        List<Object[]> queryResult = query.list();
+        for(Object[] element: queryResult) {
+            if(checkLoginId.containsKey((String)element[0]) == false) {
+                SFEDashboardOperatorDataDTO record = new SFEDashboardOperatorDataDTO();
+                record.setOperator((String) element[0]);
+                record.setOperatorName((String)element[1]);
+                record.setTimeSpentPercentage(BigDecimal.ZERO);
+                record.setDuration(BigDecimal.ZERO);
+                record.setStandard(BigDecimal.ZERO);
+                operatorList.add(record);
+            }
+        }
+    }
+
+
 
     private void addDurationForWorkOrderStep(SFEDashboardOperatorDataDTO record, Map<String, BigDecimal> durationSumForSpecificStep) {
         String key = getKeyForUniqueStep(record);
