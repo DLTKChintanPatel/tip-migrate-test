@@ -1,4 +1,4 @@
-// LINT_TAG 1B0BB87D6FCA6744E27E5FE4C549A06BE9DCA7EF96C18000A9E8F75FDB4F58E0
+// LINT_TAG C87F1DAD3ED8EB8B9DAB5B68F0A41D295C8F0EDF74AB355D9DD9BCF453764560
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,8 @@ import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapResponseDTO;
 import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -75,6 +77,7 @@ import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -130,6 +133,9 @@ public class BusinessUnitService {
 
     @Autowired
     private ToolDAO toolDAO;
+
+    @Autowired
+    private UserService userService;
 
     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
@@ -1141,5 +1147,22 @@ public class BusinessUnitService {
         }
 
         return gAgentServersPk;
+    }
+    
+    public List<String> getBuListWithEditViewAccessMenuItems(List<String> draftBusinessUList, String loginId, String module, String menuItem) {
+        List<String> businessUList = new ArrayList<String>(Arrays.asList(draftBusinessUList.get(0)));
+        MenuItemAccessMapRequestDTO req = new MenuItemAccessMapRequestDTO();
+        req.setLoginId(loginId);
+        req.setModules(new ArrayList<String>(Arrays.asList(module)));
+
+        for (String bu : draftBusinessUList) {
+            req.setBusinessUnit(bu);
+            MenuItemAccessMapResponseDTO menuItemAccess = userService.getMenuItemAccessMap(req);
+
+            if(menuItemAccess.getMenuAccessMap().containsKey(menuItem)) {
+                businessUList.add(bu);
+            }
+        }
+        return businessUList;
     }
 }

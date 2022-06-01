@@ -1,4 +1,4 @@
-// LINT_TAG 95EA07C321A66FE50F1B2D79FE425A4738EE330273490FAB4518B9BAE71E6824
+// LINT_TAG 5732831A2E8ACC6B06843BC64E9BC84817CE9B19500568EB0CEA03B1B2D83174
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1281,7 +1281,7 @@ public class UserService {
         MenuAccessDataDTO menuData = securityDAO.getMenuAccess(
                 securityGroupList.stream().map(secGrp -> secGrp.getSecurityGroup()).collect(Collectors.toList()),
                 request.getBusinessUnit(),
-                null,
+                request.getModules(),
                 null
         );
         Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
