@@ -1,4 +1,4 @@
-// LINT_TAG B0DB53FCDB69E33111073E53B95D88CC59DD3FFD33F02CC6145AE2891FAE9399
+// LINT_TAG A9F8AEC66D1CA3F751271E7C999CE7F26D81FA1ED3B0A85979F102E3B77C7154
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -66,7 +66,6 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.PotentialAreasOfImpactResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignRskRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -1417,7 +1416,7 @@ public class RiskManagementService extends BaseDAO {
                 isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, rskType, req.getLoginId(), priorTaskPlan);
-                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
@@ -1425,7 +1424,7 @@ public class RiskManagementService extends BaseDAO {
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, rskType, req.getLoginId(), priorTaskPlan);
-                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+                updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
@@ -1517,18 +1516,11 @@ public class RiskManagementService extends BaseDAO {
         }
     }
 
-    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan, boolean isNew) {
+    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan) {
         if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
-            String memoText = taskPlan.getTaskPlanText();
-            if (isNew) {
-                MemoRequestDTO memoReq = new MemoRequestDTO();
-                memoReq.setModuleType("G");
-                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
-                memoReq.setrStatus("A");
-                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
-                taskPlan.setTaskPlanMtsn(0L);
-            }
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
+        } else if(!isNull(taskPlan.getPreviousTaskPlanMtsn()) && taskPlan.getPreviousTaskPlanMtsn() > 0) {
+            memosDAO.updateMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanMtsn(), taskPlan.getPreviousTaskPlanMtsn());
         }
 //        if ("T".equals(taskPlan.getIsResultTextRevised())) {
 //            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
