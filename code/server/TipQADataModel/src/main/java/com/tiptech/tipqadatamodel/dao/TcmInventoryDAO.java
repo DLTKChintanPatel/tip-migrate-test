@@ -423,12 +423,13 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public long getNextContainerVal(String lotCode, String businessUnit) {
+    public long getNextContainerVal(String lotCode, String businessUnit, String partNumber) {
         StringBuilder sql = new StringBuilder(200);
-        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND BUSINESS_UNIT = :businessUnit");
+        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND PART_NUMBER = :partNumber AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lotCode", lotCode);
+        query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
         long response = -1;
         try{
