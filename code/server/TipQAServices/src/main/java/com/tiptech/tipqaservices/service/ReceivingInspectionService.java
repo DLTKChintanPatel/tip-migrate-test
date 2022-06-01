@@ -1,4 +1,4 @@
-// LINT_TAG 2CCE5A85FF938FEB9CE78A690CA3C16D19A82FACCF16DC237B2D321C4A217E39
+// LINT_TAG A6833FF63537382026A32B707630EEA958A607BBD3FBEF1E621E729C3FB8876E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7368,7 +7368,7 @@ public class ReceivingInspectionService {
 
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
         gHostTrans.setInspId( riRecord.getRisn() );
-        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
+        gHostTrans.setDateModified( dateUtils.getCurrentUTCDate() );
 
         if ( "C".equals( riRecord.getInspStatus() ) ) {
             gHostTrans.setDateCompleted( riRecord.getDateCompleted() );
@@ -7896,9 +7896,12 @@ public class ReceivingInspectionService {
                     }
                 }
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
-                gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
+                gHostTransDisp.setDateModified(dateUtils.getCurrentUTCDate());
                 //gHostTransDisp.setgHostTransPk(gHostTransPk);
                 gHostTransDisp.setNcsn(gHostTransDisp.getNcsn() != null ? gHostTransDisp.getNcsn() : null);
+                if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+                }
                 logger.log(Level.DEBUG, "save gHostTransDisp data");
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
@@ -8114,7 +8117,7 @@ public class ReceivingInspectionService {
             gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
         }
         gHostTrans.setInspId( riRecord.getRisn() );
-        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
+        gHostTrans.setDateModified( dateUtils.getCurrentUTCDate() );
         if ( "C".equals( riRecord.getInspStatus() ) ) {
             gHostTrans.setDateCompleted( riRecord.getDateCompleted() );
         } else {
@@ -8228,6 +8231,9 @@ public class ReceivingInspectionService {
             if (!shouldSaveGHostTransFromRIRecord(riRecord,bu)) {
                 return;
             } else {
+                if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+                }
                 logger.log(Level.DEBUG, "save gHostTrans data");
                 inspectionDAO.saveGHostTrans(gHostTrans);
             }

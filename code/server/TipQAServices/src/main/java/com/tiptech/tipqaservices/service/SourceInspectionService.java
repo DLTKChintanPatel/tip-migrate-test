@@ -1,4 +1,4 @@
-// LINT_TAG 5C4CE42A7A838F96DD1AF28529467B750AD13FEABAB5AA9DF81078C12CEBBA75
+// LINT_TAG B75C100A6331D2355EF78E7CF619E6BE07D60398FF1A0D7B8E9F75A81D70C834
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CalculationHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -236,6 +237,9 @@ public class SourceInspectionService {
 
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
     
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
 //        List<String> joins = qOptions.getJoins();
@@ -2092,12 +2096,15 @@ public class SourceInspectionService {
         gHostTrans.setQtyRejected(new BigDecimal(0L));
         gHostTrans.setQtyScrap(new BigDecimal(0L));
         gHostTrans.setInspId(risn);
-        gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
+        gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
         if ("C".equals(inspectionResponseDTO.getInspStatus())) {
             gHostTrans.setDateCompleted(dateCompleted);
 
         }
         gHostTrans.setInspBy(inspectionResponseDTO.getInspBy());
+        if (inspectionResponseDTO.getRiRecord() != null && EnumTypes.MRP_TYPE.TIPQA.getValue().equals(inspectionResponseDTO.getRiRecord().getHostMrpType())) {
+            timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+        }
         logger.log(Level.DEBUG, "save gHostTrans data");
         long gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
 
@@ -2114,8 +2121,11 @@ public class SourceInspectionService {
             gHostTransDisp.setQaOrderNumber(inspectionResponseDTO.getRiRecord().getPoNumber());
             gHostTransDisp.setSerialNum(serialDTO.getSerialNum());
             gHostTransDisp.setHostOrderNumber(hostOrderNumber);
-            gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+            gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
             gHostTransDisp.setgHostTransPk(gHostTransPk);
+            if (inspectionResponseDTO.getRiRecord() != null && EnumTypes.MRP_TYPE.TIPQA.getValue().equals(inspectionResponseDTO.getRiRecord().getHostMrpType())) {
+                timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+            }
             logger.log(Level.DEBUG, "save gHostTransDisp data");
             inspectionDAO.saveGHostTransDisp(gHostTransDisp);
         }

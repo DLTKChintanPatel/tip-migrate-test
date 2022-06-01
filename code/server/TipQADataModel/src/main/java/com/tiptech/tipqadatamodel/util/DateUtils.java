@@ -1,16 +1,16 @@
-// LINT_TAG 5D38EBAF249729F4E421DD2EB0FC86A360E3BFFA17325CD2958DC0AD43DDE773
+// LINT_TAG A9379D31A61D15BB74E0A412E0CD21F53EE61D1E30D0B5BC83C459C51448E556
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import java.lang.reflect.Method;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.text.DateFormat;
@@ -22,11 +22,13 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TimeZone;
@@ -787,6 +789,38 @@ public class DateUtils {
 
     public Date getCurrentBuTimeZoneDate(String businessUnit) {
         return convertToBuTimeZone(getCurrentUTCDate(), businessUnitDAO.getBuTimeZone(businessUnit));
+    }
+
+    private List<Method> getSourceMethodForDateConversion(Object source) {
+        return Arrays.stream(source.getClass().getMethods())
+                .filter(s -> s.getReturnType().equals(Date.class) || (s.getParameterCount() == 1 && s.getParameterTypes()[0].equals(Date.class)))
+                .collect(Collectors.toList());
+    }
+
+    public void convertToBuTimeZoneForObject(Object source, String [] fieldNames, String timeZoneId) throws Exception {
+        List<Method> sourceMethod = getSourceMethodForDateConversion(source);
+        Map<String, Method> mapSourcePropToGetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, sourceMethod,
+                "get");
+        Map<String, Method> mapTargetPropToSetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, sourceMethod,
+                "set");
+        for(String fieldName : fieldNames) {
+            Date date = (Date) mapSourcePropToGetterMethod.get(fieldName).invoke(source);
+            date = convertToBuTimeZone(date, timeZoneId);
+            mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
+        }
+    }
+
+    public void convertToUTCTimeZoneForObject(Object source, String [] fieldNames, String timeZoneId) throws Exception {
+        List<Method> sourceMethod = getSourceMethodForDateConversion(source);
+        Map<String, Method> mapSourcePropToGetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, sourceMethod,
+                "get");
+        Map<String, Method> mapTargetPropToSetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, sourceMethod,
+                "set");
+        for(String fieldName : fieldNames) {
+            Date date = (Date) mapSourcePropToGetterMethod.get(fieldName).invoke(source);
+            date = convertToUTCTimezone(date, timeZoneId);
+            mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
+        }
     }
 }
 
