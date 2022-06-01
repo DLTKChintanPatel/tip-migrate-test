@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 05/31/2022
+       date: 06/01/2022
    versions: 10.0.0.17
       issue: TWJ-8034
        desc: Updating TIME_ZONE_ID of G_INTERFACE_PROFILE to Business Unit time zone in place of UTC
@@ -13,7 +13,7 @@ DECLARE @profileName NVARCHAR(21);
 DECLARE @res int;
 DECLARE @PROFILE_NAMES CURSOR;
 
-select @filename = 'm220531a'
+select @filename = 'm220601a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
@@ -41,9 +41,9 @@ Begin
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
                 UPDATE G_INTERFACE_PROFILE SET TIME_ZONE_ID = (
-					SELECT gbu.TIME_ZONE_ID FROM G_BUSINESS_UNIT_EXT gbu
-					WHERE gbu.BUSINESS_UNIT_REV = (SELECT MAX(BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = gbu.BUSINESS_UNIT)
-					and BUSINESS_UNIT = (SELECT BUSINESS_UNIT FROM G_INTERFACE_PROFILE_BU WHERE PROFILE_NAME = @profileName)
+					SELECT buext.TIME_ZONE_ID FROM G_BUSINESS_UNIT_EXT buext
+					WHERE buext.BUSINESS_UNIT_REV = (SELECT MAX(buext2.BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT_EXT buext2 WHERE buext2.BUSINESS_UNIT = buext.BUSINESS_UNIT)
+					and buext.BUSINESS_UNIT = (SELECT BUSINESS_UNIT FROM G_INTERFACE_PROFILE_BU WHERE PROFILE_NAME = @profileName)
 				)
 				WHERE PROFILE_NAME = @profileName;
                 
