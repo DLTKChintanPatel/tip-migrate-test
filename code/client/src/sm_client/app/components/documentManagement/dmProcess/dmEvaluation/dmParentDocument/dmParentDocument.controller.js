@@ -1,4 +1,4 @@
-// LINT_TAG AAB4C03FEE6C783CD3F5DBCA16DCEF4A80DCBB25975593912A1E33DA317C333F
+// LINT_TAG 56BD7481A12CE9A05EFC0B8E88D7F0F1C6C6C822D0A55C20C85DD63846D9A37E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -308,10 +308,38 @@ class DmParentDocumentController extends dmEvaluationController {
 
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
-        this.domain.dmData.dmRecord.project = selectedRow[0].project;
-        this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
-        this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
-        this.recordEdited();
+        this.populateProjectRelatedFields(selectedRow[0]);
+    }
+
+    projectChanged() {
+        let project = lodash.get(this, "domain.dmData.dmRecord.project", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.apqRecord) {
+            this.domain.dmData.dmRecord.project = projectRecord.project;
+            this.domain.dmData.dmRecord.contract = projectRecord.contract;
+            this.domain.dmData.dmRecord.priorityRating = projectRecord.priorityRating;
+            this.domain.dmData.dmRecord.projectDesc = projectRecord.projectDesc;
+            this.recordEdited();
+        }
     }
 
     openContractFindForm() {
@@ -670,7 +698,7 @@ class DmParentDocumentController extends dmEvaluationController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyword(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -2792,7 +2820,26 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
 
         this.criticalView = [
             {
@@ -3062,6 +3109,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "bindValue":               "project",
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "openProjectFindForm",
+                "ngBlurEventName":         "projectChanged",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
