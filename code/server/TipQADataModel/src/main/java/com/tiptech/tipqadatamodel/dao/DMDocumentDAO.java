@@ -1,4 +1,4 @@
-// LINT_TAG FD47B2D7F6AA499A945C8737AAE6F080D10D1A79AA69A6BC432FFC060FB78B2C
+// LINT_TAG E13958AF4F4E1DAF200F3FCB74054077D54ADAA5B1A5A433DACD36D14DB29045
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -907,7 +907,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
         sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
-        sql.append("DM_DOCUMENT.CM_RECORD_PK"); //82
+        sql.append("DM_DOCUMENT.CM_RECORD_PK, "); //82
         sql.append("G_PROJECT.PROJECT_DESC"); //79
 
         for(SelectDTO s : selects) {
