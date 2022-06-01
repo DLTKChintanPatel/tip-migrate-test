@@ -1,4 +1,4 @@
-// LINT_TAG 2461CCCB52A4F6254309CCC1EB34AE80EA2402981A5FACD83166D148DB7DAA57
+// LINT_TAG E9BC98FCE26DD884BAFAE280EE6E5FF8A17F48021C81C5FC2B80A43A68F206AB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -36,7 +36,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.hasDependency = true;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.setIsStatusViewOnly( false );
@@ -1337,9 +1337,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

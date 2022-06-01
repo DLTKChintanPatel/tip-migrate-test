@@ -1,4 +1,4 @@
-// LINT_TAG CC4282D9EFD26FC752C92BEF93D9923224845E5A8502548B3A1F28D14501C3E5
+// LINT_TAG F1FA90350C3941EAB2F9C8058A957473CC540FE40E08A7E7A3340E6D76AC32D5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1222,9 +1222,9 @@ class NcApprovalsController extends NonconformanceController {
                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
