@@ -367,7 +367,8 @@ class inventoryController extends InventoryMasterController {
 
     getNextContainerVal() {
         let params = {
-            "lotCode": this.record.lotCode
+            "lotCode": this.record.lotCode,
+            "partNumber": this.record.partNumber
         };
         return this.dataService.getMaxContainerVal(params)
             .then(data => {
