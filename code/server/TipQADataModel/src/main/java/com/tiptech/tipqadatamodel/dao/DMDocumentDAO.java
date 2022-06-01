@@ -1,4 +1,4 @@
-// LINT_TAG 4CE25DAB9AD48E971444DD4E85F4A0605E5A06AC65B0DA5470E06F9479FB9556
+// LINT_TAG FD47B2D7F6AA499A945C8737AAE6F080D10D1A79AA69A6BC432FFC060FB78B2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -908,6 +908,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
         sql.append("DM_DOCUMENT.CM_RECORD_PK"); //82
+        sql.append("G_PROJECT.PROJECT_DESC"); //79
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -928,6 +929,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(supplierSiteCodeMap != null && !supplierSiteCodeMap.isEmpty()) {
             sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         }
+        sql.append("LEFT JOIN G_PROJECT ON DM_DOCUMENT.PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
         
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
@@ -1139,12 +1141,14 @@ public class DMDocumentDAO extends BaseDAO {
             dto.setCheckedoutDocPath((String)item[i]);
             i++;
             dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setProjectDesc((String) item[i]);
 
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 79;
+                int z = 80;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
