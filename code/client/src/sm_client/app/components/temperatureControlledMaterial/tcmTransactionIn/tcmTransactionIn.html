@@ -221,7 +221,7 @@
                 <div class="row">
                     <div class="col-md-12 form-inline">
                         <label>{{vm.vari[0].SPLIT_QUANTITY}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.splitQuantity"/>
+                        <input type="text" validate-number min="0" max="100" maxlength="3" class="form-control" ng-model="vm.splitQuantity"/>
                     </div>
                 </div>
             </div>
