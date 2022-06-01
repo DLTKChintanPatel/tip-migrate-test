@@ -12855,7 +12855,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.selectedInventoryItemNumber = this.currentLowerRecord.inventoryItemNumber;
             angular.element('#inventoryItemNumberPrompt').modal('show');
             this.timeout(() => {
-                this.prepareTempInventoryItemDataOnBlur();
+                this.prepareTempInventoryItemDataOnBlur(this.currentLowerRecord.partNumber);
             }, 100);
         } else {
             this.selectedInventoryItemNumber = null;
@@ -13035,11 +13035,13 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    prepareTempInventoryItemDataOnBlur() {
+    prepareTempInventoryItemDataOnBlur(llPartNumber) {
+        llPartNumber =  llPartNumber ? llPartNumber : this.currentLowerRecord.partNumber;
         this.clearInventoryItemNumberdata();
         if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
             let params = {
-                "inventoryItemNumber": this.selectedInventoryItemNumber
+                "inventoryItemNumber": this.selectedInventoryItemNumber,
+                "partNumber":llPartNumber
             };
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
                 if (data.inventoryLists && data.inventoryLists.length > 0) {
