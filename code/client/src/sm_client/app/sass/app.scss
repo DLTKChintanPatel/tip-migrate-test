@@ -5191,3 +5191,7 @@ a.title, a > span.title {
   border-color: #f44336;
   border-width: medium;
 }
+
+[hidden] { 
+  display: none !important;
+}

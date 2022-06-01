@@ -1,0 +1,23 @@
+<div *ngIf="element.elementType == 'sectionHeader'" [hidden]="!element.isVisible">
+	<div class="row has-feedback">
+		<div class="col-sm-12">
+			<h4 style="font-weight: 900;" (click)="element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
+		</div>
+		<div class="col-sm-12">
+			<hr style="border-width: 2px; margin-top: 0px; margin-bottom: 0px; border-color: black;"/>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'label'" [hidden]="!element.isVisible">
+	<div class="row has-feedback">
+		<div class="col-sm-12">
+			<h4 style="font-weight: 900;" (click)="element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'filler'" [hidden]="!element.isVisible">
+	<div class="row has-feedback">
+		<div class="col-sm-12" style="height: 58px;">
+		</div>
+	</div>
+</div>

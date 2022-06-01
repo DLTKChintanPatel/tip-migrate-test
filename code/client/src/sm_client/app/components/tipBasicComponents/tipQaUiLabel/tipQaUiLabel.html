@@ -1,0 +1,21 @@
+<!-- --ignore-html-conversion -->
+<label (mouseover)="element.labelMouseEnterEvent()" (mouseout)="element.labelMouseLeaveEvent()" 
+    *ngIf="!element.labelEditEnabled" class="{{fontClass ? fontClass: ''}}">{{lang[displayLabelId] || element.label}}
+</label>
+<!-- <label (dblclick)="startLabelEdit($event)" *ngIf="!editable && element.labelEditEnabled" class="{{fontClass ? fontClass: ''}}">
+    {{element.localizationService.modifiedLang[displayLabelId]}}
+</label> -->
+    
+    <!-- <tip-auto-growable-text-box
+        ng-if="editable"
+        ng-model="element.localizationService.modifiedLang[displayLabelId]"
+        ng-change="element.localizationService.modifyingLabel(displayLabelId)"
+        ng-blur="finishLabelEdit()"
+        max-width="100"
+        width-in-unit="%"
+        parent-selector="parentSelector"
+        blur-on-enter="true"
+        class-name="tipui-editable-label {{fontClass ? fontClass: ''}}"
+        sibling-selector-to-negate="{{siblingSelectorToNegate}}"
+        extra-space="{{extraSpace}}"
+    ></tip-auto-growable-text-box> -->
