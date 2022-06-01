@@ -1,4 +1,4 @@
-// LINT_TAG 8AC6E5C95FF0B2C04532ACBE7954A8D8769FC3A91632C3B7A674DEF6E37B09F5
+// LINT_TAG B0DB2268FF8DFAB3A776ED0D824E524F0C158CD7579D8CA442EB31CC552BC564
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -701,6 +701,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             if (projectRowData[0].contract) {
                 this.fmeRecord.fmeContract = projectRowData[0].contract;
             }
+            this.fmeRecord.fmeProjectDesc = projectRowData[0].projectDesc;
             this.dataModified();
             this.focusId = "fmeProject";
             this.doFocus();
@@ -902,7 +903,26 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "fmeProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "fmeRecord",
+                "bindValue":               "fmeProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "fmeSummary",
@@ -1589,6 +1609,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                             this.fmeRecord.fmeContract = projectList[0].contract;
                         }
                         this.fmeRecord.fmePriority = projectList[0].priorityRating;
+                        this.fmeRecord.fmeProjectDesc = projectList[0].projectDesc;
                     }
                 }
             });
