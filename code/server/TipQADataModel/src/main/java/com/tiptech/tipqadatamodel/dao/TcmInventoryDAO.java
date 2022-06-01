@@ -1,4 +1,4 @@
-// LINT_TAG 4D45B64C1ECEA0690D4CBDA84017543EFAF234D0AE00210B6C4B4E425784C4CC
+// LINT_TAG 271815BDB69A9CE29F4F9E9950C5CEF567F851BECBD1481F49713C52F84A70EA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -949,8 +949,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        TCM_TRANSACTION.REVISED_BY, ");
         sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
-        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE \n");
-        
+        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, \n");
+        sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER \n");
+
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
             sql.append(s.getDbField());
