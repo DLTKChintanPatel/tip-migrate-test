@@ -1,4 +1,4 @@
-// LINT_TAG 53F202C9D187A137F2860ACC83AE0D43E8EB6DDED8D151D23F67DB3DB0F876B3
+// LINT_TAG 590CA60E23F23241A36210BCF05B37D206BC4D8586D197FE8A1BB9CDC65A3C37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -333,6 +333,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -602,6 +603,9 @@ public class ShopFloorService {
 
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -4448,6 +4452,9 @@ public class ShopFloorService {
         ghostTransRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
         ghostTransRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
         ghostTransRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getCurrentWoOperationStep().getHostMrpType())) {
+            timeZoneConvertService.convertTimeZoneForGHostTrans(ghostTransRecord);
+        }
         inspectionDAO.saveGHostTrans(ghostTransRecord);
     }
 
@@ -5768,6 +5775,9 @@ public class ShopFloorService {
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 hostTrans.setInspBy(userInfo.getLoginId());
+                if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTrans(hostTrans);
+                }
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
                 // project requires no gHost trans disp
                 GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
@@ -5784,6 +5794,9 @@ public class ShopFloorService {
                     hostTransDisp.setLotCode(material.getLotNumber());
                     hostTransDisp.setSerialNum(material.getSerialnum());
                     hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
+                    if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
+                        timeZoneConvertService.convertTimeZoneForGHostTransDisp(hostTransDisp);
+                    }
                     inspectionDAO.saveGHostTransDisp(hostTransDisp);
                 }
             }

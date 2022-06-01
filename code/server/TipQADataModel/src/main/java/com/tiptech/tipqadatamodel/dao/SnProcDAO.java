@@ -1,4 +1,4 @@
-// LINT_TAG 6759D87886C7464A3DADFEB364BBF0F1552952CEA493D55DBBA0313EF54100CD
+// LINT_TAG BB681E8DD58C7F464DD39C8A054073A899E6BF7D3CBDDC5A8C4CA885F4662C8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,9 @@ public class SnProcDAO extends BaseDAO {
     
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
     
     private SnSetupDTO snSetup;
     private boolean inspectionOperation;
@@ -1967,10 +1970,12 @@ public class SnProcDAO extends BaseDAO {
         }
         String woHostOrg = "";
         if (isInsertOutbound && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
-            java.sql.Date currentDBDate = dateUtils.getCurrentSQLDate(); 
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+            String mrpTypeForTimeZoneConversion = "";
             if (gWorkOrder != null) {
                 woHostOrg = gWorkOrder.getHostOrganization();
+                mrpTypeForTimeZoneConversion = gWorkOrder.getHostMrpType();
             }
             GHostTrans gHostTrans = new GHostTrans();
             gHostTrans.setModuleCode("SN");
@@ -2014,7 +2019,9 @@ public class SnProcDAO extends BaseDAO {
                 gHostTrans.setQtyMrb(new BigDecimal(0L));
                 gHostTrans.setQtyRejected(new BigDecimal(0L));
             }
-
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+                interfaceDAO.convertTimeZoneForGHostTrans(gHostTrans);
+            }
             logger.log(Level.DEBUG, "save gHostTrans data");
             return inspectionDAO.saveGHostTrans(gHostTrans);
         }
@@ -2293,6 +2300,7 @@ public class SnProcDAO extends BaseDAO {
     }
     
     private void insertOutBoundSnDisp(SnProcRequestDTO aRequest, String serialnum, long gHostTransPk) throws SQLException, Exception {
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
         GHostTransDisp gHostTransDisp = new GHostTransDisp();
         logger.log(Level.DEBUG, "set gHostTransDisp data");
         gHostTransDisp.setTranstat("R");
@@ -2310,8 +2318,11 @@ public class SnProcDAO extends BaseDAO {
             gHostTransDisp.setDisposition("A");
         }
         gHostTransDisp.setQuantity(new BigDecimal(1L));
-        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+        gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
         gHostTransDisp.setgHostTransPk(gHostTransPk);
+        if (gWorkOrders != null && EnumTypes.MRP_TYPE.TIPQA.getValue().equals(gWorkOrders.getHostMrpType())) {
+            interfaceDAO.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+        }
         logger.log(Level.DEBUG, "save gHostTransDisp data");
         inspectionDAO.saveGHostTransDisp(gHostTransDisp);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 22CE06D047650F3D69254E277B83104A33CFC10826347A933030CD3F686B197
+// LINT_TAG 165E1578644582FD4ABC8D93E8DCB388F233649D490623AFD461D232DA104AA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -242,6 +242,7 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -482,6 +483,9 @@ public class InspectionService {
 
     @Autowired
     private UserDAO userDAO;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -2143,10 +2147,14 @@ public class InspectionService {
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
+        String mrpTypeForTimeZoneConversion = null;
         if (isNullorEmpty(gHostTrans.getHostOrganization()) && !isNullorEmpty(inspectionResponseDTO.getWorkOrder())) {
             GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionResponseDTO.getWorkOrder(), inspectionResponseDTO.getBusinessUnit());
             if (gWorkOrders != null && !isNullorEmpty(gWorkOrders.getHostOrganization())) {
                 gHostTrans.setHostOrganization(gWorkOrders.getHostOrganization());
+            }
+            if (gWorkOrders != null) {
+                mrpTypeForTimeZoneConversion = gWorkOrders.getHostMrpType();
             }
         }
         logger.log( Level.DEBUG, "set gHostTrans data" );
@@ -2165,11 +2173,14 @@ public class InspectionService {
         gHostTrans.setQtyRejected( new BigDecimal( 0L ) );
         gHostTrans.setQtyScrap( new BigDecimal( 0L ) );
         gHostTrans.setInspId( ipsn );
-        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
+        gHostTrans.setDateModified( dateUtils.getCurrentUTCDate() );
         if ( "C".equals( inspectionResponseDTO.getInspStatus() ) ) {
             gHostTrans.setDateCompleted( dateCompleted );
         }
         gHostTrans.setInspBy( inspectionResponseDTO.getInspBy() );
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+            timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+        }
         logger.log( Level.DEBUG, "save gHostTrans data" );
         long gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
 
@@ -2189,8 +2200,11 @@ public class InspectionService {
             gHostTransDisp.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
             gHostTransDisp.setSerialNum( serialDTO.getSerialNum() );
             gHostTransDisp.setHostOrderNumber( hostOrderNumber );
-            gHostTransDisp.setdateModified( dateUtils.getCurrentSQLDate() );
+            gHostTransDisp.setdateModified( dateUtils.getCurrentUTCDate() );
             gHostTransDisp.setgHostTransPk( gHostTransPk );
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+                timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+            }
             logger.log( Level.DEBUG, "save gHostTransDisp data" );
             inspectionDAO.saveGHostTransDisp( gHostTransDisp );
         }
@@ -2207,10 +2221,14 @@ public class InspectionService {
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
+        String mrpTypeForTimeZoneConversion = null;
         if (isNullorEmpty(gHostTrans.getHostOrganization()) && !isNullorEmpty(inspectionResponseDTO.getWorkOrder())) {
             GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionResponseDTO.getWorkOrder(), inspectionResponseDTO.getBusinessUnit());
             if (gWorkOrders != null && !isNullorEmpty(gWorkOrders.getHostOrganization())) {
                 gHostTrans.setHostOrganization(gWorkOrders.getHostOrganization());
+            }
+            if (gWorkOrders != null) {
+                mrpTypeForTimeZoneConversion = gWorkOrders.getHostMrpType();
             }
         }
         logger.log( Level.DEBUG, "set gHostTrans data" );
@@ -2229,11 +2247,14 @@ public class InspectionService {
         gHostTrans.setQtyRejected(ipRecordQtyRejected);
         gHostTrans.setQtyScrap(ipRecordQtyScrap);
         gHostTrans.setInspId( ipsn );
-        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
+        gHostTrans.setDateModified( dateUtils.getCurrentUTCDate() );
         if ( "C".equals( inspectionResponseDTO.getInspStatus() ) ) {
             gHostTrans.setDateCompleted( dateCompleted );
         }
         gHostTrans.setInspBy( inspectionResponseDTO.getInspBy() );
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+            timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+        }
         logger.log( Level.DEBUG, "save gHostTrans data" );
         long gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
 
@@ -2253,8 +2274,11 @@ public class InspectionService {
             gHostTransDisp.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
             gHostTransDisp.setSerialNum( serialDTO.getSerialNum() );
             gHostTransDisp.setHostOrderNumber( hostOrderNumber );
-            gHostTransDisp.setdateModified( dateUtils.getCurrentSQLDate() );
+            gHostTransDisp.setdateModified( dateUtils.getCurrentUTCDate() );
             gHostTransDisp.setgHostTransPk( gHostTransPk );
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+                timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+            }
             logger.log( Level.DEBUG, "save gHostTransDisp data" );
             inspectionDAO.saveGHostTransDisp( gHostTransDisp );
         }
@@ -7555,38 +7579,39 @@ public class InspectionService {
             } else  if (res.getCritSn() != null && res.getCritSn() > 0) {
                 // regular criteria
                 IpCriteria crit = inspectionDAO.getIpCriteria(res.getCritSn(), res.getOriginatingBusinessUnit());
-
-                if ("C".equals(crit.getAccountability())) {
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    List<String> toolNumList = toolList.stream()
-                            .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null )
-                            .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
-                            .collect(Collectors.toList());
-                    String toolNums = String.join(", ", toolNumList);
-                    dto3.setTooling(toolNums);
-                } else if ("P".equals(crit.getAccountability())) {
-                    dto.setProcessSpec(res.getProcessSpec());
-                    dto.setProcessCategory(res.getProcessCategory());
-                    dto.setProcessName(crit.getCritDesc());
-                    dto.setCustomerApproval(res.getCustomerApproval());
-                }
-                if ("F".equals(crit.getAccountability())) {
-                    String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
-                    if(!isNullorEmpty(functionalTest)) {
-                        functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
-                    } else {
-                        functionalTest = regCritFunctionaltestResult;
+                if(!isNull(crit)) {
+                    if ("C".equals(crit.getAccountability())) {
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+                        List<String> toolNumList = toolList.stream()
+                                .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null )
+                                .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
+                                .collect(Collectors.toList());
+                        String toolNums = String.join(", ", toolNumList);
+                        dto3.setTooling(toolNums);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        dto.setProcessSpec(res.getProcessSpec());
+                        dto.setProcessCategory(res.getProcessCategory());
+                        dto.setProcessName(crit.getCritDesc());
+                        dto.setCustomerApproval(res.getCustomerApproval());
                     }
-                }
-                if ("A".equals(crit.getAccountability())) {
-                    String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
-                    if(!isNullorEmpty(acceptanceReport)) {
-                        acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
-                    } else {
-                        acceptanceReport = regCritAcceptanceReportResult;
+                    if ("F".equals(crit.getAccountability())) {
+                        String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                        if(!isNullorEmpty(functionalTest)) {
+                            functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
+                        } else {
+                            functionalTest = regCritFunctionaltestResult;
+                        }
+                    }
+                    if ("A".equals(crit.getAccountability())) {
+                        String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                        if(!isNullorEmpty(acceptanceReport)) {
+                            acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
+                        } else {
+                            acceptanceReport = regCritAcceptanceReportResult;
+                        }
                     }
                 }
             } else {
