@@ -1,4 +1,4 @@
-// LINT_TAG 4E0620C4EECAE2FE5EC305FF35AF240A94E1EFD79DC4A33E4923FDA4D9F96AE0
+// LINT_TAG 9E7162B7B40B6D20D8F3D3F6CB58D877151674AA81F6713F7634FE4E2AE98F40
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -87,6 +87,7 @@ import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.SNLowerLevelUpdateEmailDTO;
 import com.tiptech.tipqaservices.dto.SaveNotificationTemplateDTO;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -115,6 +116,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
@@ -188,6 +192,9 @@ public class NotificationTemplateService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
+    
+    @Autowired
+    private ThreadExecutorService executorService;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -378,63 +385,12 @@ public class NotificationTemplateService {
 
     public Boolean sendEmailAndInsertLogEmail(Session session, GEmailMsgWeb emailMsg, Date today,
                                               String errorMsgHeader, String successMessage,
-                                              TEmailOptions emailOptions) {
-        Boolean response = false;
-        if (errorMsgHeader == null) {
-            errorMsgHeader = "";
-        }
-        String toList = emailMsg.getRecipntEmailAddr();
-        if (toList == null) {
-            toList = "";
-        } else {
-            toList = toList.trim();
-        }
-        if (StringUtils.isNotEmpty(emailMsg.getRecipntEmailAddr2())) {
-            toList = toList + (toList.endsWith(";") ? "" : ";") + emailMsg.getRecipntEmailAddr2().trim();
-        }
-        toList = toList.replaceAll(";", ",");
-        String ccList = emailMsg.getCcEmailAddr();
-        if (ccList == null) {
-            ccList = "";
-        } else {
-            ccList = ccList.trim();
-        }
-        if (StringUtils.isNotEmpty(emailMsg.getCcEmailAddr2())) {
-            ccList = ccList + (ccList.endsWith(";") ? "" : ";") + emailMsg.getCcEmailAddr2().trim();
-        }
-        ccList = ccList.replaceAll(";", ",");
-        try {
-            NotificationService.sendHTMLEmail(NotificationService.createEmailSession(emailOptions.smtpServer,
-                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), emailOptions.smtpUserName,
-                    emailOptions.decryptPassword(emailOptions.smtpPwd), Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                    Boolean.parseBoolean(emailOptions.smtpUseTLS)), emailMsg.getFromEmail(), emailOptions.smtpUserName,
-                    toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), today);
-            emailMsg.setrStatus("D");
-            emailMsg.setSentDate(today);
-            emailMsg.setBothMessageText(successMessage);
-            response = true;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            emailMsg.setrStatus("E");
-            emailMsg.setSentDate(today);
-            String errorMessage = "";
-            if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
-                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>",
-                        sanitizeString(emailMsg.getRecipientCode()));
-            } else if ("Illegal address".equals(ex.getMessage())) {
-                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>",
-                        sanitizeString(emailMsg.getRecipientCode()));
-            } else {
-                errorMessage = ex.getMessage();
-            }
-            emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
-            response = false;
-        }
-        try {
-            emailMsgWebDAO.insertEmailMsgWebRecord(session, emailMsg);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-        }
+                                              TEmailOptions emailOptions) throws ExecutionException, InterruptedException {
+        ExecutorService executor = executorService.getInstance();
+        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false);
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
+        Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+        Boolean response = emailSendingFuture.get();
         return response;
     }
 
@@ -820,7 +776,7 @@ public class NotificationTemplateService {
                                 String templateDescription, boolean escalation, Nonconform ncRecord,
                                 TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
-                                Map<String, String> nameByLogin, List<String> taskCodeList) throws SQLException {
+                                Map<String, String> nameByLogin, List<String> taskCodeList) throws Exception {
         logger.debug(nameByLogin);
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
@@ -1078,7 +1034,7 @@ public class NotificationTemplateService {
         return "";
     }
 
-    private String sanitizeString(String str) {
+    public String sanitizeString(String str) {
         return str == null ? "" : str;
     }
 
@@ -2703,13 +2659,13 @@ public class NotificationTemplateService {
                 if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                     emailOptions = agentInfo.getAgentOptions().tEmailOptions;
                 }
-                NotificationService.sendHTMLEmail(NotificationService.createEmailSession(emailOptions.smtpServer,
-                        emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                        emailOptions.smtpUserName, emailOptions.decryptPassword(emailOptions.smtpPwd),
-                        Boolean.parseBoolean(emailOptions.smtpUserAuth), Boolean.parseBoolean(emailOptions.smtpUseTLS)),
-                        notificationTemplate.getFromEmail(), emailOptions.smtpUserName, email, "",
-                        notificationTemplate.getSubject(), notificationTemplate.getContentText(),
-                        dateUtils.getCurrentUTCDate());
+                SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(email, notificationTemplate.getFromEmail(), emailOptions.smtpUserName, 
+                        notificationTemplate.getSubject(),
+                        notificationTemplate.getContentText(), "", dateUtils.getCurrentUTCDate(), true, 
+                        false, true);
+                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+                ExecutorService executor = executorService.getInstance();
+                executor.submit(emailSendingService);
             } catch (Exception e) {
                 throw e;
             }
