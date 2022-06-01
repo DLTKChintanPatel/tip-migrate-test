@@ -1,4 +1,4 @@
-// LINT_TAG 1D8CBC29369407C8918B4256A0CE580E31B9A41CFE5696ECE90CF2830BA514B4
+// LINT_TAG 744FE71C124C03B7A87E998176704AFB1690C8981BC9007A3A6B496F72B8407A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -49,6 +49,7 @@ import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -137,6 +138,9 @@ public class NonconformanceClosureService {
 
     @Autowired
     private OperationDAO operationDAO;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         if (isNull(request)){
@@ -663,8 +667,8 @@ public class NonconformanceClosureService {
             gHostTrans.setOpControlManufacturing(snTransHist.getOpControlManufacturing());
             gHostTrans.setOpControlOsp(snTransHist.getOpControlOsp());
 
-            gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
-            gHostTrans.setDateCompleted(dateUtils.getCurrentSQLDate());
+            gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
+            gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
 
             gHostTrans.setQtyAccepted(new BigDecimal(accept));
             gHostTrans.setQtyMrb(new BigDecimal(0L));
@@ -680,6 +684,9 @@ public class NonconformanceClosureService {
             gHostTrans.setNcReferenceDoc(nonconform.getNcReferenceDoc());
             gHostTrans.setPersonnelId(userDAO.getPersonnelId(nonconform.getWhoModified()));
             gHostTrans.setOrigLotQty(nonconform.getNcLotQty());
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(nonconform.getHostMrpType())) {
+                timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+            }
             inspectionDAO.saveGHostTrans(gHostTrans);
         }
     }
@@ -788,7 +795,10 @@ public class NonconformanceClosureService {
                 gHostTransDisp.setSerialNum((String)row[0]);
                 gHostTransDisp.setDisposition((String)row[1]);
                 gHostTransDisp.setQuantity(new BigDecimal(1L));
-                gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
+                if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(snTransHist.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+                }
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
         }
