@@ -1,4 +1,4 @@
-// LINT_TAG 2E8F0DF421AB76AA516FD70BAF58929161594FF31D36F0DF48D628D9C9DFAB55
+// LINT_TAG 94FD54A22DFC9AD40CCD313233595C5B25D53540A0DC6B10D5D8E5835D91A709
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -389,7 +389,7 @@ public class NotificationTemplateService {
                                               String errorMsgHeader, String successMessage,
                                               TEmailOptions emailOptions) throws ExecutionException, InterruptedException {
         ExecutorService executor = executorService.getInstance();
-        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false);
+        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false, false);
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
         return emailSendingFuture;

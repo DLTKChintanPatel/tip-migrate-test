@@ -1,4 +1,4 @@
-// LINT_TAG B9D7729874E94834BEBC315AB24D43DCA9DF707E2B0677ABC8E4934E9F3ACA1D
+// LINT_TAG E097839AA28F2E7CE848DBF84F4D664577322170BE5B16E4BD98E62631EC95ED
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -116,14 +116,14 @@ public class EmailSendingService implements Callable<Boolean> {
         
         return sendEmailAndInsertLogEmail(
                 this.emailSession, this.hibernateSession, this.emailInfoDto.getEmailMsgWeb(), this.emailInfoDto.getToday(), 
-                this.emailInfoDto.getErrorMsgHeader(),
-                this.emailInfoDto.getSuccessMessage(), this.emailInfoDto.getEmailOptions(), this.emailInfoDto.isHtmlCotent()
+                this.emailInfoDto.getErrorMsgHeader(), this.emailInfoDto.getSuccessMessage(), 
+                this.emailInfoDto.getEmailOptions(), this.emailInfoDto.isHtmlCotent(), this.emailInfoDto.isUpdateEmailMsg()
         );
     }
 
     public Boolean sendEmailAndInsertLogEmail(javax.mail.Session emailSession, Session session, GEmailMsgWeb emailMsg, Date today,
                                               String errorMsgHeader, String successMessage,
-                                              TEmailOptions emailOptions, boolean isHtmlContent) {
+                                              TEmailOptions emailOptions, boolean isHtmlContent, boolean updateEmailMsg) {
         Boolean response = false;
         errorMsgHeader = isNullorEmpty(errorMsgHeader) ? "" : errorMsgHeader;
        
@@ -144,7 +144,7 @@ public class EmailSendingService implements Callable<Boolean> {
             emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
             response = false;
         } finally {
-            insertEmailLog(session, emailMsg);
+            insertEmailLog(session, emailMsg, updateEmailMsg);
         }
        
         return response;
@@ -192,12 +192,20 @@ public class EmailSendingService implements Callable<Boolean> {
         return errorMessage;
     }
     
-    public void insertEmailLog(Session hibernateSession, GEmailMsgWeb emailMsg) {
+    public void insertEmailLog(Session hibernateSession, GEmailMsgWeb emailMsg, boolean updateEmailMsg) {
         try {
             if(hibernateSession != null) {
-                emailMsgWebDAO.insertEmailMsgWebRecord(hibernateSession, emailMsg);
+                if(updateEmailMsg && emailMsg.getMsgId() != 0) {
+                    emailMsgWebDAO.updateEmailMsgWebRecord(hibernateSession, emailMsg);
+                } else {
+                    emailMsgWebDAO.insertEmailMsgWebRecord(hibernateSession, emailMsg);
+                }
             } else {
-                emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+                if(updateEmailMsg && emailMsg.getMsgId() != 0) {
+                    emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+                } else {
+                    emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+                }
             }
         } catch (Exception e) {
             System.err.println(e.getMessage());

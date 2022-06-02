@@ -1,4 +1,4 @@
-// LINT_TAG BD10CF52F399A380463F79ADCDF23BCDD1B8D17419759C2A4B41FC5AF698EAA4
+// LINT_TAG F425B7218DED521AC79C49465497122DF1A456705006A953422580822BB6D87A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -727,14 +727,13 @@ public class InterfaceService {
             String successMessage = "Successfully Sent" + commonMessage.replace("Error Processing", "");
             String errorMsgHeader = commonMessage;
             TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
-            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false);
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false, true);
             EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
-            Boolean result = emailSendingFuture.get();
-            emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+            emailSendingFuture.get();
             List<GEmailMsgWeb> updatedMsgs = new ArrayList<>();
-            updatedMsgs.add(emailMsg);
+            updatedMsgs.add(emailInfoDTO.getEmailMsgWeb());
             response.setgEmailMsg(emailMsgList);
         }
         return response;

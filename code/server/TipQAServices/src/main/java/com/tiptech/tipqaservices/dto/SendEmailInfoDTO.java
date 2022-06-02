@@ -1,4 +1,4 @@
-// LINT_TAG 40DE7A6D0EE195BC2FE39B8374B06BB1B9BE8B27A8776BF9B214095748DCB498
+// LINT_TAG 3D8362A4895572C8EFBDBA1F8E95BB8DB438E1968019DDF47E4FB4FD06BDFA0D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -24,6 +24,8 @@ public class SendEmailInfoDTO {
     private String body;
     private String ccEmail;
     private boolean sendEmailWithoutEmailLog;
+    //If user wants to update a log instead of inserting a new one
+    private boolean updateEmailMsg;
 
 
     //Default constructor
@@ -34,7 +36,7 @@ public class SendEmailInfoDTO {
 
     //Constructor to send email with log insertion
     public SendEmailInfoDTO(GEmailMsgWeb emailMsgWeb, TEmailOptions emailOptions, String errorMsgHeader, String successMessage, Date today, 
-                            boolean isHtmlCotent, boolean interfaceReportEmail, boolean sendEmailWithoutEmailLog) {
+                            boolean isHtmlCotent, boolean interfaceReportEmail, boolean sendEmailWithoutEmailLog, boolean updateEmailMsg) {
         this.emailMsgWeb = emailMsgWeb;
         this.emailOptions = emailOptions;
         this.errorMsgHeader = errorMsgHeader;
@@ -43,6 +45,7 @@ public class SendEmailInfoDTO {
         this.isHtmlCotent = isHtmlCotent;
         this.interfaceReportEmail = interfaceReportEmail;
         this.sendEmailWithoutEmailLog = sendEmailWithoutEmailLog;
+        this.updateEmailMsg = updateEmailMsg;
     }
 
     //constructor to send email without log insertion
@@ -82,7 +85,7 @@ public class SendEmailInfoDTO {
     //Second default constructor with all elements
     public SendEmailInfoDTO(GEmailMsgWeb emailMsgWeb, TEmailOptions emailOptions, String errorMsgHeader, String successMessage, Date today, 
                             boolean isHtmlCotent, byte[] bytearray, boolean interfaceReportEmail, String title, String toEmail,
-                            String fromEmail, String userName,  String subject, String body, boolean sendEmailWithoutEmailLog, String ccEmail) {
+                            String fromEmail, String userName,  String subject, String body, boolean sendEmailWithoutEmailLog, String ccEmail, boolean updateEmailMsg) {
         this.emailMsgWeb = emailMsgWeb;
         this.emailOptions = emailOptions;
         this.errorMsgHeader = errorMsgHeader;
@@ -99,6 +102,7 @@ public class SendEmailInfoDTO {
         this.body = body;
         this.sendEmailWithoutEmailLog = sendEmailWithoutEmailLog;
         this.ccEmail = ccEmail;
+        this.updateEmailMsg = updateEmailMsg;
     }
     
 
@@ -230,5 +234,13 @@ public class SendEmailInfoDTO {
 
     public void setCcEmail(String ccEmail) {
         this.ccEmail = ccEmail;
+    }
+
+    public boolean isUpdateEmailMsg() {
+        return updateEmailMsg;
+    }
+
+    public void setUpdateEmailMsg(boolean updateEmailMsg) {
+        this.updateEmailMsg = updateEmailMsg;
     }
 }
