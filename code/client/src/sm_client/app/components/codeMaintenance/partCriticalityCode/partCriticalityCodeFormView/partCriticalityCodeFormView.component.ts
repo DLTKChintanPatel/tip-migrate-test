@@ -88,16 +88,16 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
         if (!this.record.partCriticalityCode) {
             isValid = false;
             let warningMessage = this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING";
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.OK) {
                     $("#partCriticality").focus();
                 }
             });
         } else if (!this.record.partCriticalityDesc) {
             isValid = false;
             let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.OK) {
                     $("#description").focus();
                 }
             });
@@ -123,7 +123,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     $("#partCriticality").focus();
                 } else if (data.partCriticality) {
                     this.domain.currentSelectedRecord = data.partCriticality;
@@ -155,7 +155,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
                 $log.info("goingtostate=", event.goingToState);
                 if (this.domain.recordEdited) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

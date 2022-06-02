@@ -6,7 +6,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();
 
-export type MachineCodeDomainEventType = '';
+export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_MACHINE_CODE_CHANGES';
 
 class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;

@@ -18,7 +18,7 @@ import DataService from '../../../../common/dataservice/dataService';
     templateUrl: '/machineCodeQuery.html',
 })
 
-export class MachineCodeQuery extends MachineCodeCommonController {
+export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeQueryService: MachineCodeQueryService;
     dataService: DataService;
     domain: MachineCodeQueryDomain;
