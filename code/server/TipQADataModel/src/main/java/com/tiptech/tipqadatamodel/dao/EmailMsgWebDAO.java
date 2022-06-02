@@ -1,4 +1,4 @@
-// LINT_TAG F4A161C9843183DD948F63E27D67DE6B1E781D455CEE40485994182DBDCD3CDE
+// LINT_TAG CE14BEEB991F2A2503D99DFA4A241A6969CC6C09F027A931034FBD957E1B92F3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -181,14 +181,19 @@ public class EmailMsgWebDAO extends BaseDAO {
         }
         return isSuccess;
     }
+    
 
     public boolean updateEmailMsgWebRecord(GEmailMsgWeb emailMsg) {
-        boolean isSuccess = false;
         Session session = sessionFactory.getCurrentSession();
+        return updateEmailMsgWebRecord(session, emailMsg);
+    }
+
+    public boolean updateEmailMsgWebRecord(Session session,GEmailMsgWeb emailMsg) {
+        boolean isSuccess = false;
         session.update(emailMsg);
         return isSuccess;
     }
-
+    
     public boolean deleteEmailMsgWeb(GEmailMsgWeb emailMsg) {
         boolean isSuccess = false;
         Session session = sessionFactory.getCurrentSession();
