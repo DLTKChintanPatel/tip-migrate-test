@@ -11,7 +11,7 @@
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !(domain.isScreenReadOnly)" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord.RStatus == 'I')" (click)="createNewPartCriticalityCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord.RStatus == 'I')" (click)="createNewPartCriticalityCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord.RStatus == 'I')" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
                 <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord.RStatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
