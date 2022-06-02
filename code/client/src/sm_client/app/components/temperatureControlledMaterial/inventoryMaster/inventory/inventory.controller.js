@@ -1,4 +1,4 @@
-// LINT_TAG 3C1A5DFCA194BCD0028B17769E1B1BD36010EEAA059AE68A3C7209591F298454
+// LINT_TAG 802F78667553AA6E0B02EB5BEE8470FA79A45C7D1C3A02526FE6998C24ECC74A
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -367,7 +367,7 @@ class inventoryController extends InventoryMasterController {
 
     getNextContainerVal() {
         let params = {
-            "lotCode": this.record.lotCode,
+            "lotCode":    this.record.lotCode,
             "partNumber": this.record.partNumber
         };
         return this.dataService.getMaxContainerVal(params)
@@ -962,7 +962,9 @@ class inventoryController extends InventoryMasterController {
         this.record.inventoryItemNumber = "";
         this.record.container = "";
         this.record.requalificationPerformed = 0;
-        this.record.preReleaseNumber = "";
+        if (!this.domain.copyPRNtoNewRecord) {
+            this.record.preReleaseNumber = "";
+        }
         this.record.revisedBy = this.userData.loginId;
         this.record.dateRevised = null;
         this.record.revision = 1;
