@@ -1,4 +1,4 @@
-// LINT_TAG EB0EA96B9BF0B52712AC2ABC20876E6E5045811B5200A60DAAA963ECABFDF0B6
+// LINT_TAG 5E267D67D270D7B7F8E941EE521DDAA3500A1DFFDD08FEBA1713D22C13E796B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -73,7 +73,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.oldCaValues = new Map();
         this.userClickedOkayForNcDescWarning = [];
         this.userClickedOkayForNcInvestWarning = [];
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -1426,9 +1426,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     });
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

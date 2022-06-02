@@ -1,4 +1,4 @@
-// LINT_TAG B5E816BF1203AA5B623CF6883BB4EADFB9ED1C0CC3FB636916E17FEF054AD1DA
+// LINT_TAG 8E8F82D8267E5CA046F08718B7F170583A64CE95EF4E0AECDEC59E1E81C163CE
 
 'use strict';
 import $log from 'hlog';
@@ -54,7 +54,7 @@ class ncDispositionController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.userClickedOkayForNcInvestWarning = [];
@@ -1683,9 +1683,9 @@ class ncDispositionController extends NonconformanceController {
                     self.displayErrorMessage(self.warningMessage);
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        self.defaultContacts[0] = data.data.contactList[0];
+                        self.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            self.defaultContacts[1] = data.data.contactList[1];
+                            self.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

@@ -103,7 +103,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.autoCreateLotConfiguration == 'F'" ng-change="vm.dataModified()"
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
                             ng-model="vm.domain.currentBuRecord.workOrderAsLotCode" ng-true-value="'T'" ng-false-value="'F'"
                             ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_AS_LOT_CODE, 'Configuration_Automation_GB', 'd9c96b3c616bc12828c4b41e22e532913bd182240e6409c15fd544740fdd3e6c:10')" >
                             {{vm.vari[0].WORK_ORDER_AS_LOT_CODE}}

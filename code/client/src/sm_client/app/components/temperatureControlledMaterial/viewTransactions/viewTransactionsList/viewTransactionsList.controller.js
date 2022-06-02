@@ -1,9 +1,9 @@
-// LINT_TAG A44696D9AB365DE55091A6DB7B8CC04DB903678CE1AF1372E30A2FF2DD5D81F9
+// LINT_TAG 43555435D9718F45ACA23FBD4BED36AA145583866CF0B36553DC6E1BD5E3A1A1
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 import JsBarcode from 'jsbarcode';
 //import 'html2pdf';
 import { setupConditionFormat, openConditionFormat, formatGridRows } from "../../../common/conditionFormat/conditionFormat.controller";
@@ -40,6 +40,8 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
         this.materialExpirViewOverrideGridData = [];
         this.currentSelectedViewOverrideRecord = null;
+        this.filter = null;
+        this.sortOptions = null;
         this.initViewOverrideAttachmentBar();
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -48,7 +50,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         });
 
         $scope.$on('RECORD_CHANGED', function ( ) {
-            self.updateGridRow();
+            self.changeSelectedRow();
         } );
         $scope.$on( 'PRINT_LABEL', function ( ) {
             self.printTransactionReport();
@@ -110,29 +112,61 @@ class ViewTransactionsListController extends ViewTransactionsController {
         formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
 
-    updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-    }
-
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
             superContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
             if (self.domain.viewTransactionsListGridData.length > 0) {
-                if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedRow == null) {
+                        self.domain.currentSelectedRecord = self.domain.viewTransactionsListGridDataResult[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
-                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                self.domain.viewTransactionsListGridDataResult = e.component.getDataSource().store()._array;
-                self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(self.domain.currentSelectedRecord);
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.viewTransactionMapSource.filter(self.filter ? self.filter : null);
+                    self.viewTransactionMapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.viewTransactionsListGridDataResult = self.viewTransactionMapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.viewTransactionMapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.viewTransactionsListGridDataResult = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
+                }
             }
         };
 
@@ -143,13 +177,14 @@ class ViewTransactionsListController extends ViewTransactionsController {
             }
         };
 
-        gridConfig.scrolling = {
-            "mode": "standard"
-        };
-
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
-            superOnRowScroll(e);
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -202,8 +237,20 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 this.domain.viewTransactionsListGridData = data.transactionList;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
+                this.createMapSource();
             }
         } );
+    }
+
+    createMapSource() {
+        this.viewTransactionMapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.viewTransactionsListGridData.slice(),
+            "paginate": false
+        });
+        this.domain.viewTransactionsListGridDataResult = this.viewTransactionMapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+        this.firstLoad = true;
     }
 
     getListGridColumns(lang) {
@@ -401,6 +448,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "dataField": 'transactionSn',
                 "dataType":  'number',
                 "caption":   lang.TRANSACTION_SN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             }
         ];
         return columns;
@@ -526,6 +578,40 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 angular.element('#materialExpirViewOverrideModal').modal('show');
             }
         });
+    }
+
+    changeSelectedRow () {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.loggedInUsersGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.viewTransactionsListGridDataResult.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.viewTransactionsListGridDataResult.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.viewTransactionsListGridDataResult[0];
+                this.changeSelectedRow();
+            } else {
+                this.clearGridSelection();
+            }
+        } else {
+            this.changeSelectedRow();
+        }
     }
 }
 
