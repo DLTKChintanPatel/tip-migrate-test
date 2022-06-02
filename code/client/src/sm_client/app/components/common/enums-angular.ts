@@ -10,6 +10,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer",
   PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName",
 
+  // MD > Machine Code
+  MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer",
+  MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName",
+
   // MD > Action
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName"

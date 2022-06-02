@@ -3,6 +3,7 @@
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 const AP = new WeakMap();
 
@@ -15,10 +16,12 @@ class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, an
     originalGridData: any[];
     originalGridDataResults: any[];
     isScreenReadOnly: boolean;
+    dataGrid: GridComponent;
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
+    machineCodeGridState: any;
     constructor () {
         super();
         this.clear();
@@ -58,6 +61,45 @@ class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, an
 
     dumpToLog () {
         $log.info( 'machineCodeDomain ', AP.get( this ) );
+    }
+    public getCurrentSelectedRecord(): any {
+        return this.currentSelectedRecord;
+    }
+
+    public setCurrentSelectedRecord(currentSelectedRecord: any): void {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    public getOriginalGridData(): any {
+        return this.originalGridData;
+    }
+
+    public setOriginalGridData(originalGridData: any): void {
+        this.originalGridData = originalGridData;
+    }
+
+    public getOriginalGridDataResults(): any {
+        return this.originalGridDataResults;
+    }
+
+    public setOriginalGridDataResults(originalGridDataResults: any): void {
+        this.originalGridDataResults = originalGridDataResults;
+    }
+
+    public getCurrentRecordIndex(): number {
+        return this.currentRecordIndex;
+    }
+
+    public setCurrentRecordIndex(currentRecordIndex: number): void {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    public getMachineCodeGridState(): any {
+        return this.machineCodeGridState;
+    }
+
+    public setMachineCodeGridState(machineCodeGridState: any): void {
+        this.machineCodeGridState = machineCodeGridState;
     }
 
     static factory () {
