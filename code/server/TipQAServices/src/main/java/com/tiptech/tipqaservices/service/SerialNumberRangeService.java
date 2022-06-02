@@ -1,4 +1,4 @@
-// LINT_TAG 8D9B1C8481419876B32DC6CD15F01D9338DC90B82A31A78F1E1FCC783C8BC7B2
+// LINT_TAG 1AE23DA10343201B95EE70840152653A180AD5614B49C4BD585F30AF3A2E18CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -24,13 +24,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.inject.Singleton;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -42,6 +39,7 @@ import static java.util.Objects.isNull;
  * @author rjw
  */
 @Service( value = "SerialNumberRangeService" )
+@Singleton
 public class SerialNumberRangeService {
 
     @Autowired
@@ -324,6 +322,17 @@ public class SerialNumberRangeService {
         }
 
         return responseDTO;
+    }
+
+    public static void main(String[] args) {
+        SerialNumberRangeService service = new SerialNumberRangeService();
+        List<String> serials = new Vector<>();
+        Pattern specialPat = null;
+        SerialNumberRangeRequestDTO requestDTO = new SerialNumberRangeRequestDTO();
+        requestDTO.setSerialPattern("^^^-######");
+        requestDTO.setEndingSerial("MWI-999999");
+        requestDTO.setStartingSerial("MWI-000001");
+        service.getUniqueSerials(null, serials, requestDTO, specialPat, true);
     }
 
     public void getUniqueSerials(Session session, List<String> serials, SerialNumberRangeRequestDTO requestDTO, Pattern specialPat, boolean isAutoGenerateSerial) {
@@ -810,9 +819,10 @@ public class SerialNumberRangeService {
                 maxTriesReached = true;
             }
 
-            duplicateSerials.clear();
-            if (session != null) {
-                validateDuplicateSerial(session, response, requestDTO, duplicateSerials);
+            if (session != null  && "G".equals(requestDTO.getModuleType())) {
+                duplicateSerials.clear();
+                List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, response, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
+                duplicateSerials.addAll(duplicateSerialTemp);
                 response.removeAll(duplicateSerials);
             }
             if (startingQuantity > 0) {

@@ -853,8 +853,8 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
 
                 TcmTransaction newTransactionOut = new TcmTransaction();
-                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut);
-                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut);
+                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut, "transactionSn");
+                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut, "transactionSn");
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                 newTransactionOut.setTransactionSn(zNextIdTransactionSn.getNextId());
                 newInventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());

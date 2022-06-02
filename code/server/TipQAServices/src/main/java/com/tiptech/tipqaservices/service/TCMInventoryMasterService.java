@@ -357,7 +357,7 @@ public class TCMInventoryMasterService {
             lotCode = workOrder;
         }
         inventory.setLotCode(lotCode);
-        inventory.setContainer(String.valueOf(tcmInventoryDAO.getNextContainerVal(lotCode, businessUnit) + 1));
+        inventory.setContainer(String.valueOf(tcmInventoryDAO.getNextContainerVal(lotCode, businessUnit, partNumber) + 1));
         inventory.setInventoryItemNumber(inventory.getLotCode() + "/" + inventory.getContainer());
     }
 
@@ -847,8 +847,8 @@ public class TCMInventoryMasterService {
         tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventory, false);
     }
 
-    public long getMaxContainerVal(String lotCode) {
-        long response = tcmInventoryDAO.getNextContainerVal(lotCode, userInfo.getBusinessUnit());
+    public long getMaxContainerVal(String lotCode, String partNumber) {
+        long response = tcmInventoryDAO.getNextContainerVal(lotCode, userInfo.getBusinessUnit(), partNumber);
         return response;
     }
 
