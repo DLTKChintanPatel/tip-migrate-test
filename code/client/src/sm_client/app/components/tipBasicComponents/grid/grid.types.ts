@@ -66,17 +66,17 @@ export type TipGridConfig<TRowData> = {
     columns?: DxDataGridComponent["columns"];
     allowColumnReordering?: DxDataGridComponent["allowColumnReordering"];
     allowColumnResizing?: DxDataGridComponent["allowColumnResizing"];
-    columnResizingMode?: DxDataGridComponent["columnResizingMode"];
-    columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
-    rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
-    height?: DxDataGridComponent["height"];
-    wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     cacheEnabled?: DxDataGridComponent["cacheEnabled"];
-	onContentReady?: ($event: ContentReadyEvent) => any;
-    onCellClick?: ($event: CellClickEvent) => any; 
+    columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
+    columnResizingMode?: DxDataGridComponent["columnResizingMode"];
     customizeColumns?: (columns: Array<DxGridColumn<TRowData>>) => any;
-    onExporting?: ($event: ExportingEvent) => any; 
+    height?: DxDataGridComponent["height"];
+    rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
+    wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
+    onCellClick?: ($event: CellClickEvent) => any; 
+	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
+    onExporting?: ($event: ExportingEvent) => any; 
     onRowClick?: ($event: RowClickEvent) => any;
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
     
