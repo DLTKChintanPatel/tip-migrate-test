@@ -4,6 +4,7 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
+import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model.js';
 
 export type CountryCodeDomainEventTypes = 'COUNTRY_CODE_RECORD_CHANGED' |
     'CREATE_COUNTRY_CODE_RECORD' |
@@ -14,17 +15,18 @@ export type CountryCodeDomainEventTypes = 'COUNTRY_CODE_RECORD_CHANGED' |
   providedIn: 'root',
 })
 export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: any;
-    currentCountryCodeGridResults: any;
-    recordEdited: any;
-    currentSelectedRecord: any;
-    originalGridData: any;
+    currentRecordIndex: number;
+    currentCountryCodeGridResults: (GCountryCode) [];
+    recordEdited: boolean;
+    currentSelectedRecord: GCountryCode;
+    originalGridData: (GCountryCode) [];
     newRecord: boolean;
     saveDataDisable: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
+    gridSettings: any;
 
     constructor () {
         super();
@@ -52,4 +54,45 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.currentCountryCodeGridResults = [];
         this.firstLoad = false;
     }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+
+    getCurrentCountryCodeGridResults() {
+        return this.currentCountryCodeGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: GCountryCode[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentCountryCodeGridResults(currentCountryCodeGridResults: GCountryCode[]) {
+        this.currentCountryCodeGridResults = currentCountryCodeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: GCountryCode) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
+
 }

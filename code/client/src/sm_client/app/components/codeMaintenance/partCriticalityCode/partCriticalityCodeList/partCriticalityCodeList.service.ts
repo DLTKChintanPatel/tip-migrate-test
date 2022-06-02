@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import { Column } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -14,7 +14,7 @@ export class PartCriticalityCodeListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        let columns : Array<Column> = [
+        let columns : Array<TipGridColumn> = [
             {
                 alignment: 'center',
                 dataField: 'partCriticalityCode',

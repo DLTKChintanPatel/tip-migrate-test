@@ -2,10 +2,17 @@
 'use strict';
 
 export enum GRID_CONTAINERS_GENERIC_NAMES {
-  COUNTRY_CODE_GRID_CONTAINER = "loginIdCountryCodeListGridContainer",
-  COUNTRY_CODE_GRID_GENERIC_NAME = "loginIdCountryCodeList",
+  // AC > Country Code
+  COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
+  COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
+
+  // MD > Part Criticality
   PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer",
   PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName",
+
+  // MD > Action
+  ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
+  ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName"
 }
 
 export enum MESSAGE_DIALOG_BOX {

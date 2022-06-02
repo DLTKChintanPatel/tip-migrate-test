@@ -65,7 +65,6 @@ import procedureCode from './procedureCode/procedureCode';
 import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
-import action from './action/action';
 import findingCode from './findingCode/findingCode';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import machineCode from './machineCode/machineCode';
@@ -155,7 +154,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoom.name,
     stockRoomLocation.name,
     repair.name,
-    action.name,
     findingCode.name,
     // partCriticalityCode.name,
     machineCode.name,

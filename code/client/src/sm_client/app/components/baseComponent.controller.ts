@@ -924,7 +924,7 @@ class BaseComponentController {
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
-    helpModalListener(name, helpPage, element) {
+    helpModalListener(name, helpPage, element?) {
         let scope = this.rootScope;      //The current scope.
         var map = { "18": false, "112": false };    //The keys Alt (18) and F1 (112).
 
