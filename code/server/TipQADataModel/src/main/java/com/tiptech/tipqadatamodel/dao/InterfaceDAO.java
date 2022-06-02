@@ -1,4 +1,4 @@
-// LINT_TAG 561E194ABFECFD7415EA9B9C1CB9F21335BEACCC21FF332E62860003E65E7224
+// LINT_TAG 8E15CFF40E6E1EFB11D8A29BDF6AB89D1B850D5607995639F1B10541BA3847DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
@@ -276,6 +278,11 @@ public class InterfaceDAO {
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getInterfaceProfilesByMrpAndBU(mrpType, businessUnits, session);
+    }
+
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits, Session session) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -299,7 +306,9 @@ public class InterfaceDAO {
             sql.append("  and PB.BUSINESS_UNIT IN :businessUnits");
         }
 
-        Session session = sessionFactory.getCurrentSession();
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
         if(businessUnits != null && !businessUnits.isEmpty()) {
@@ -1482,6 +1491,43 @@ public class InterfaceDAO {
                         sortOption.setSelector(sortOption.getSelector() + "Clob");
                 }
             }
+        }
+    }
+
+    public String getTimeZoneFromInterfaceProfile(String businessUnit) throws SQLException {
+        return getTimeZoneFromInterfaceProfile(businessUnit, null);
+    }
+
+    public String getTimeZoneFromInterfaceProfile(String businessUnit, Session session) throws SQLException {
+        String timeZoneId = null;
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        List<InterfaceProfileToBuDTO> interfaceProfiles = null;
+        if (session != null) {
+            interfaceProfiles = getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE.TIPQA, buList, session);
+        } else {
+            interfaceProfiles = getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE.TIPQA, buList);
+        }
+        if (interfaceProfiles != null && interfaceProfiles.get(0) != null) {
+            timeZoneId = interfaceProfiles.get(0).getTimeZoneId();
+        }
+        return timeZoneId;
+    }
+
+
+    public void convertTimeZoneForGHostTrans(GHostTrans gHostTrans) throws Exception {
+        String timeZoneId = getTimeZoneFromInterfaceProfile(gHostTrans.getBusinessUnit());
+        String []fields = {"dateCompleted", "dateModified"};
+        if (!StringHelper.isNullorEmpty(timeZoneId)) {
+            dateUtils.convertToBuTimeZoneForObject(gHostTrans, fields, timeZoneId);
+        }
+    }
+
+    public void convertTimeZoneForGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {
+        String timeZoneId = getTimeZoneFromInterfaceProfile(gHostTransDisp.getBusinessUnit());
+        String []fields = {"shelfLifeExpire", "dateModified"};
+        if (!StringHelper.isNullorEmpty(timeZoneId)) {
+            dateUtils.convertToBuTimeZoneForObject(gHostTransDisp, fields, timeZoneId);
         }
     }
 }

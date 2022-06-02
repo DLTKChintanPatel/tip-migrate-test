@@ -85,10 +85,12 @@ public class TestInspectListService {
         boolean userHasSkills = true;
         Long planNumber = req.getPlanNumber();
         Long planRevision = req.getPlanRevision();
-        if(!isNull(req.getGOperationHistPk())) {
+        if(!isNull(req.getGOperationHistPk()) && req.getGOperationHistPk() > 0L) {
             GOperation op = operationDAO.getOperationByHist(req.getGOperationHistPk());
-            planNumber = op.getPlanNumber();
-            planRevision = op.getPlanRevision();
+            if (op != null) {
+                planNumber = op.getPlanNumber();
+                planRevision = op.getPlanRevision();
+            }
         }
         List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), planNumber, planRevision, req.getBusinessUnit(), req.getMasterBusinessUnit());
         if (gOperationToSkillList != null && !gOperationToSkillList.isEmpty()) {

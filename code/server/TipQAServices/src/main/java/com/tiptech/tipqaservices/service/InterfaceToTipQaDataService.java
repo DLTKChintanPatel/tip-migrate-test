@@ -1,4 +1,4 @@
-// LINT_TAG B8620B97D66F2AA24B4EA586CB49B6CE2758EA32EA605F37DE10DADEEDF3047E
+// LINT_TAG E90C284496526C8033EB11F18CDB96DABC3E5FD8DCF721B1DC44945D974EAE76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10759,8 +10759,8 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
-        if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
-            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        if (!isNullorEmpty(interfaceProfile.getTimeZoneId())) {
             return interfaceProfile.getTimeZoneId();
         } else {
             return businessUnitDAO.getBuTimeZone(agentInfo.getBusinessUnit());

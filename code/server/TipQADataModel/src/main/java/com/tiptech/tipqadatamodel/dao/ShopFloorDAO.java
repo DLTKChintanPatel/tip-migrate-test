@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
@@ -97,6 +98,9 @@ public class ShopFloorDAO extends BaseDAO {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer,
                                                     QueryOptionsDTO qOptions, String rStatus, int limit ) {
@@ -2409,6 +2413,7 @@ public class ShopFloorDAO extends BaseDAO {
             String opControlInspection = "F";
             String opControlManufacturing = "F";
             String opControlOsp = "F";
+            String mrpTypeForTimeZoneConversion = "";
 
             if (!isNull(steps)) {
                 if (!isNullorEmpty(workOrder.getHostOrganization())) {
@@ -2417,6 +2422,13 @@ public class ShopFloorDAO extends BaseDAO {
                 //If operation work order doesn't have host organization then get it from step
                 if (isNullorEmpty(hostOrg) && !isNullorEmpty(steps.getHostOrganization())) {
                     hostOrg = steps.getHostOrganization();
+                }
+
+                if (!isNullorEmpty(workOrder.getHostMrpType())) {
+                    mrpTypeForTimeZoneConversion = workOrder.getHostMrpType();
+                }
+                if (isNullorEmpty(mrpTypeForTimeZoneConversion) && !isNullorEmpty(steps.getHostMrpType())) {
+                    mrpTypeForTimeZoneConversion = steps.getHostMrpType();
                 }
 
                 if (!isNullorEmpty(steps.getOpControlInspection())) {
@@ -2448,7 +2460,11 @@ public class ShopFloorDAO extends BaseDAO {
             gHostTrans.setQtyScrap(BigDecimal.ZERO);
             gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
             gHostTrans.setQtyMrb(BigDecimal.ZERO);
+            gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
 
+            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+                interfaceDAO.convertTimeZoneForGHostTrans(gHostTrans);
+            }
             long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
             if (gHostTransPk != 0) {
                 List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
@@ -2462,8 +2478,11 @@ public class ShopFloorDAO extends BaseDAO {
                         gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
                         gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
                         gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
-                        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                        gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
                         gHostTransDisp.setgHostTransPk(gHostTransPk);
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+                            interfaceDAO.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+                        }
                         logger.log(Level.DEBUG, "save gHostTransDisp data");
                         inspectionDao.saveGHostTransDisp(gHostTransDisp);
                     }

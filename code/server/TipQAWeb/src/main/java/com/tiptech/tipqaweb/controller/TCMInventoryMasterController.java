@@ -145,7 +145,7 @@ public class TCMInventoryMasterController {
     public TCMInventoryGetMaxContainerDTO getMaxContainerVal(@RequestBody TCMInventoryFindFormQueryRequestDTO request) {
         TCMInventoryGetMaxContainerDTO response = new TCMInventoryGetMaxContainerDTO();
         try {
-            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode()));
+            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode(), request.getPartNumber()));
         } catch (Throwable e) {
             response = new TCMInventoryGetMaxContainerDTO();
             logger.error(e.getMessage(), e);
