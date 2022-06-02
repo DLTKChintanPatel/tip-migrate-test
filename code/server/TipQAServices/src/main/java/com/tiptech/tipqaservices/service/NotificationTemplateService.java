@@ -1,4 +1,4 @@
-// LINT_TAG 615459826CF5F993DB0156B10D44E0112EB5DE52C165C62EE92A2BDCD0AE6058
+// LINT_TAG 711148D4007933F22AECF1ECA106A0D07EA351A78E5892C0B8643058EFCF1657
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2662,7 +2662,7 @@ public class NotificationTemplateService {
                 if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                     emailOptions = agentInfo.getAgentOptions().tEmailOptions;
                 }
-                SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(email, notificationTemplate.getFromEmail(), emailOptions.smtpUserName, 
+                SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailOptions, email, notificationTemplate.getFromEmail(), emailOptions.smtpUserName, 
                         notificationTemplate.getSubject(),
                         notificationTemplate.getContentText(), "", dateUtils.getCurrentUTCDate(), true, 
                         false, true);

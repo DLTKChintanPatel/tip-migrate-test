@@ -1,4 +1,4 @@
-// LINT_TAG 4BB4E28B33D25CC53F04B93DE09F82AD308FDE575D32DE02AA2E623844E8C62B
+// LINT_TAG 5449E12A721D2C44B7394B122F22B8AEF08AAEED9D8AF47F0DA8AB8F44229DAB
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -46,8 +46,9 @@ public class SendEmailInfoDTO {
     }
 
     //constructor to send email without log insertion
-    public SendEmailInfoDTO(String toEmail, String fromEmail, String userName, String subject, String body, String ccEmail, 
+    public SendEmailInfoDTO(TEmailOptions emailOptions, String toEmail, String fromEmail, String userName, String subject, String body, String ccEmail, 
                             Date today, boolean isHtmlCotent, boolean interfaceReportEmail, boolean sendEmailWithoutEmailLog) {
+        this.emailOptions = emailOptions;
         this.today = today;
         this.isHtmlCotent = isHtmlCotent;
         this.interfaceReportEmail = interfaceReportEmail;

@@ -1,4 +1,4 @@
-// LINT_TAG D293E1A2FDDBC441E92834A23378712A3299A848BF336411E6AB07AAF35AC18B
+// LINT_TAG 3C15883951A57C3C454C4F20182A1DD8E46FA9CBCEAA4BD8F8BFFE48CCCBCDDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,7 +206,7 @@ public class NotificationService {
                     && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
-            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(toEmail, emailOptions.smtpUserName, emailOptions.smtpUserName, emailSubject,
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailOptions, toEmail, emailOptions.smtpUserName, emailOptions.smtpUserName, emailSubject,
                     emailBody, "", dateUtils.getCurrentUTCDate(), true, false, true);
             EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
             ExecutorService executor = executorService.getInstance();
@@ -325,7 +325,7 @@ public class NotificationService {
     
     private void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
 //        msg.addHeader("Content-Transfer-Encoding", "8bit");
-        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(toEmail, fromEmail, userName, subject, body, null, sentDate, false, 
+        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(null, toEmail, fromEmail, userName, subject, body, null, sentDate, false, 
                 false, true);
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
         ExecutorService executor = executorService.getInstance();
