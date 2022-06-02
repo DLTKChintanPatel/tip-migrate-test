@@ -11421,3 +11421,4 @@ FAILED_TO_PROCESS_CHILD_DOCS = The Following associated Child Documents failed t
 INVENTORY_IN_STATUS = Inventory In Status
 INVENTORY_OUT_STATUS = Inventory Out Status
 PLEASE_SELECT_AN_INVENTORY_OUT_STATUS = Please select a valid Inventory Out Status Code before continuing
+COPY_PRN_TO_NEW_RECORD = Copy Pre Release Number to New Record(s)
