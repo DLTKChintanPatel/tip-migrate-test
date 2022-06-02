@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { showHelpForm } from '../../common/modalHelpDoc/helpForm.controller';
 import { TipQaUiElement } from './tipQaUi.types';
@@ -12,9 +12,9 @@ var currentElement = "";      //Used in helpModalListener() to hold the current 
   templateUrl: './tipQaUi.html'
 })
 
-export class TipQaUiComponent {
+export class TipQaUiComponent implements OnChanges {
     @Input() element: TipQaUiElement;
-    // @Output() elementChange = new EventEmitter();
+    @Output() elementChange = new EventEmitter();
     @Input() lang: any;
     @Input() pageScope: any;
     name: string;
@@ -23,6 +23,10 @@ export class TipQaUiComponent {
     constructor(@Inject('$rootScope') rootScope: any) {
         this.name = 'tipQaUi';
         this.rootScope = rootScope;
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        this.elementChange.emit(this.element);
     }
 
     // checkBoxToggled (e) {

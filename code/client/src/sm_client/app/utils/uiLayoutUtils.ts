@@ -1,6 +1,7 @@
 import angular from 'angular'
 import lodash from 'lodash'
 import $log from 'hlog'
+import { TipQaUiElement } from '../components/tipBasicComponents/tipQaUi/tipqaUi.types';
 
 class UiLayoutUtils {
     setScreenViewOnly(allSections) {
@@ -135,10 +136,10 @@ class UiLayoutUtils {
         if (view && angular.isArray(view)) {
             view.forEach(element => {
                 if (element.dataSourceName) {
-                    this.assignUILayoutDataBindSource(element);
+                    // this.assignUILayoutDataBindSource(element);
                 }
                 if (element.attachmentSettingsName) {
-                    this.assignUILayoutAttachmentBarSettings(element);
+                    // this.assignUILayoutAttachmentBarSettings(element);
                 }
                 if (element.attachmentSaveEventName) {
                     element.attachmentSaveEvent = (attachmentGrp) => {
@@ -298,34 +299,34 @@ class UiLayoutUtils {
     /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue.
      * This allows the "data" of the field to be seen and edited (bound).
      */
-    assignUILayoutDataBindSource(element) {
-        let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
-        if (dataSource) {
-            element.dataSource = dataSource;
-            if (element.defaultValue) {
-                element.dataSource[element.bindValue] = element.defaultValue;
-            }
-        } else if (element.elementType === 'QBinput') {
-            if (element.defaultValue) {
-                if (!element.dataSource) {
-                    element.dataSource = {};
-                }
-                if (!element.dataSource[element.bindValue]) {
-                    element.dataSource[element.bindValue] = element.defaultValue;
-                }
-            }
-        } else {
-            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
-        }
-    }
-    assignUILayoutAttachmentBarSettings(element) {
-        let attachmentSettings = this.getMultiPartObjectFromThis(element.attachmentSettingsName);
-        if (attachmentSettings) {
-            element.attachmentSettings = attachmentSettings;
-        } else {
-            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
-        }
-    }
+    // assignUILayoutDataBindSource(element) {
+    //     let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
+    //     if (dataSource) {
+    //         element.dataSource = dataSource;
+    //         if (element.defaultValue) {
+    //             element.dataSource[element.bindValue] = element.defaultValue;
+    //         }
+    //     } else if (element.elementType === 'QBinput') {
+    //         if (element.defaultValue) {
+    //             if (!element.dataSource) {
+    //                 element.dataSource = {};
+    //             }
+    //             if (!element.dataSource[element.bindValue]) {
+    //                 element.dataSource[element.bindValue] = element.defaultValue;
+    //             }
+    //         }
+    //     } else {
+    //         $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+    //     }
+    // }
+    // assignUILayoutAttachmentBarSettings(element) {
+    //     let attachmentSettings = this.getMultiPartObjectFromThis(element.attachmentSettingsName);
+    //     if (attachmentSettings) {
+    //         element.attachmentSettings = attachmentSettings;
+    //     } else {
+    //         $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
+    //     }
+    // }
     /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
     getMultiPartObjectFromThis(referenceString) {
         let obj = this;
@@ -414,6 +415,46 @@ class UiLayoutUtils {
         elements.forEach(element => {
             element.isValidationIconDisabled = true;
         });
+    }
+
+    // if dataSource for a element is null/undefined, setting and empty object; Also setting the default value in model if exist.
+    setEmptyDataSourceIfNullAndDefaultValues(elements) {
+        elements.forEach(element => {
+            if (!element.dataSource) {
+                element.dataSource = {};
+            }
+            if (element.defaultValue && element.bindValue && element.dataSource) {
+                element.dataSource[element.bindValue] = element.defaultValue;
+            }
+        });
+    }
+
+    // bind the desired method to the tip qa ui element event, passing nothing to the method.
+    bindEventNoArg(scope: object, method : string) {
+        return (event: Event, element: TipQaUiElement) => {
+            scope[method]();
+        };
+    }
+
+    // bind the desired method to the tip qa ui element event, passing the event to the method.
+    bindEventWithEventArg(scope: object, method : string) {
+        return (event: Event, element: TipQaUiElement) => {
+            scope[method](event);
+        };
+    }
+
+    // bind the desired method to the tip qa ui element event, passing the event and element to the method.    
+    bindEventWithEventAndElementArg(scope: object, method : string) {
+        return (event: Event, element: TipQaUiElement) => {
+            scope[method](event, element);
+        };
+    }
+
+    // bind the desired method to the tip qa ui element event, passing element to the method.    
+    bindEventWithElementArg(scope: object, method : string) {
+        return (event: Event, element: TipQaUiElement) => {
+            scope[method](element);
+        };
     }
 
 }

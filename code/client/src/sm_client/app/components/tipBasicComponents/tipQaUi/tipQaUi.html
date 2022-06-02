@@ -1,23 +1,77 @@
+<!-- sectionHeader: Label with border below 
+	Available events: 
+		ngClickEvent
+-->
 <div *ngIf="element.elementType == 'sectionHeader'" [hidden]="!element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
-			<h4 style="font-weight: 900;" (click)="element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
+			<h4 style="font-weight: 900;" (click)="element.ngClickEvent && element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
 		</div>
 		<div class="col-sm-12">
 			<hr style="border-width: 2px; margin-top: 0px; margin-bottom: 0px; border-color: black;"/>
 		</div>
 	</div>
 </div>
+<!-- label: Simple label 
+	Available events: 
+		ngClickEvent
+-->
 <div *ngIf="element.elementType == 'label'" [hidden]="!element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
-			<h4 style="font-weight: 900;" (click)="element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
+			<h4 style="font-weight: 900;" (click)="element.ngClickEvent && element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
 		</div>
 	</div>
 </div>
+<!-- filler: fills empty space in the size amount of one element -->
 <div *ngIf="element.elementType == 'filler'" [hidden]="!element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12" style="height: 58px;">
+		</div>
+	</div>
+</div>
+<!-- input: Text input field
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Machine, Accept - Data Segment
+		drillDownInfo
+		Download Icon
+		Delete - UI Config
+		External Link
+	Available events (Except the button/icons above): 
+		ngClickEvent
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'input' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="row has-feedback tipui-has-feedback">
+		<div class="col-sm-12">
+			<tipqa-ui-label [(element)]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<!-- <div style="float: right;" *ngIf="element.typeCodeSetup" [ngClass]="{'div-not-active': element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div> -->
+			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
+				[disabled]="element.disableMachineEvent && element.disableMachineEvent($event, element)" 
+				(click)="element.machineEvent && element.machineEvent($event, element)"> {{ lang.MACHINE }}</button>
+			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || !element.isInPollingMode" 
+				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang.ACCEPT }}</button>
+			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
+				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" capitalize="true" 
+				(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+				autocomplete="off" name="{{element.id}}"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<span [hidden]="!element.isDownload" (click)="element.ngDownloadEvent && element.ngDownloadEvent($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
+			<span [hidden]="!element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+				(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)"></span>
+			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" 
+				[ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && !element.showSearch}">
+				<i class="fa fa-external-link"></i>
+			</span>
 		</div>
 	</div>
 </div>

@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import lodash from 'lodash';
+import { TipQaUiElement } from '../tipQaUi/tipqaUi.types';
 
 @Component({
   selector: 'tipQa-ui-label',
@@ -9,7 +10,7 @@ import lodash from 'lodash';
 
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
-    @Input() element: any;
+    @Input() element: TipQaUiElement;
     @Output() elementChange = new EventEmitter();
     @Input() parentSelector: string;
     @Input() lang: any;
@@ -40,6 +41,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
             this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
             this.setDisplayLabelId();
         }
+        this.elementChange.emit(this.element);
     }
 
     initialize() {
@@ -80,7 +82,6 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
                 text = text.trim();
             }
             this.element.localizationService.labelModificationCompleted(this.displayLabelId, text);
-            this.elementChange.emit(this.element);
         }
         this.editable = false;
     }

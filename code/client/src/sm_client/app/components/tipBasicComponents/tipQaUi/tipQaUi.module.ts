@@ -4,13 +4,15 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
 import { TipQaUiComponent } from "./tipQaUi.component";
 import { TipQaUiLabelModule } from "../tipQaUiLabel/tipQaUiLabel.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
         BrowserModule,
-        TipQaUiLabelModule
+        TipQaUiLabelModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [TipQaUiComponent],
     exports: [

@@ -1,18 +1,42 @@
+import LocalizationService from "src/sm_client/app/common/localizationService/localizationService";
+
 export type TipQaUiElement = {
     id?: number | string;
     elementType?: string;
     isVisible?: boolean;
+    isRequired?: boolean;
     displayLabelID?: string;
     label?: string;
     drawRedBorder?: boolean;
     isReadOnly?: boolean;
+    embeddedHtml?: boolean;
     isLockIconVisible?: boolean;
     isRequiredIconVisible?: boolean;
     isLookupIconVisible?: boolean;
     isNullIconVisible?: boolean;
     isValidationIconVisible?: boolean;
-    ngClickEventName?: string;
-    ngClickEvent?: (param1?: any, param2?: any) => void;
-    ngEnterEventName?: string;
-    ngEnterEvent?: (id?: string) => void;   
+    labelEditEnabled?: boolean;
+    localizationService?: LocalizationService;
+    isMachineCapable?: boolean;
+    isInPollingMode?: boolean;
+    isDrilldown?: boolean;
+    canDelete?: boolean;
+    isDownload?: boolean;
+    showSearch?: boolean;
+    maxlength?: number;
+    dataSource?: object;
+    bindValue?: string;
+    cssClass?: string;
+    helpdoc_key?: string;
+    ngClickEvent?: (event?: Event, element?: TipQaUiElement) => void;
+    ngEnterEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    machineEvent?: (event?: Event, element?: TipQaUiElement) => void; 
+    disableMachineEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    acceptPolingValueEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    ngChangeEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    ngBlurEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    drilldownClickEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    ngDownloadEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    deleteClickEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    externalLinkEvent?: (event?: Event, element?: TipQaUiElement) => void;   
 }
