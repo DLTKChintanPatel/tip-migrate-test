@@ -1,4 +1,4 @@
-// LINT_TAG 48E36D0D05A95358E59EE283539CB597884C2DCE04A47151460827173CF582D5
+// LINT_TAG A345E9B97953FDD4638ACDD65521FEA2110DCC9A297C9FB4F8E3223E05D6135B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,9 +45,6 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceCronsDAO.class);
 
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -56,16 +53,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
     private AgentLog agentLog;
     
     @Autowired
-    private ServletContext context;
-    
-    @Autowired
     private InterfaceDAO interfaceDao;
-    
-    @Autowired
-    private UserDAO userDAO;
-
-    @Autowired
-    private EmailMsgWebDAO emailMsgWebDAO;
 
     public void addInitializationLog(String agentName, long logId, AgentInfoDTO agentInfo) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
@@ -74,140 +62,6 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
     public void pushExceptionLog(AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId, String agentName, Exception e) {
         String stackTrace =  AgentUtil.getStackTraceMessage(e);
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs, stackTrace);
-    }
-
-    public Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
-        
-        boolean response = false;
-
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        
-        List<Object[]> poDetailList = getPoForRiWarning(businessUnit);
-        
-        List<RiWarningReportDTO> riWarningReportList = new ArrayList<RiWarningReportDTO>();
-        for (Object[] item : poDetailList) {
-//            RiPoLineItem poLine = new RiPoLineItem();
-//
-//            poLine.setBusinessUnit((String) item[0]);
-//            poLine.setPartNumber((String) item[1]);
-//            poLine.setPartRevision((String) item[2]);
-//            poLine.setSupplier((String) item[3]);
-//            poLine.setSiteCode((String) item[4]);
-//            poLine.setPoNumber((String) item[5]);
-//            poLine.setPoLine(((Number) item[6]).longValue());
-            
-//            if (hasSpecificCriteriaForRiWarning(poLine, businessUnit) == true
-//             || hasCommonCriteriaByClauseForRiWarning((String) item[5], businessUnit) == true
-//             || hasCommonCriteriaByPartGroupForRiWarning((String) item[8], businessUnit) == true
-//             || hasCommonCriteriaByCommodityCodeForRiWarning((String) item[7], businessUnit) == true) {
-//                continue;
-//            }
-            
-            RiWarningReportDTO riWarningReport = new RiWarningReportDTO();
-            riWarningReport.setPartNumber((String) item[0]);
-            riWarningReport.setPartGroup((String) item[1]);
-            riWarningReport.setPartDesc((String) item[2]);
-            riWarningReport.setModelNumber((String) item[3]);
-            riWarningReport.setDateModified((Date) item[4]);
-            riWarningReport.setCommRefNum((String) item[5]);
-            riWarningReport.setBusinessUnit((String) item[6]);
-            riWarningReport.setPartRevision((String) item[7]);
-
-//            riWarningReport.setBusinessUnit((String) item[0]);
-//            riWarningReport.setPartNumber((String) item[1]);
-//            riWarningReport.setPartRevision((String) item[2]);
-//            riWarningReport.setCommRefNum((String) item[7]);
-//            riWarningReport.setPartGroup((String) item[8]);
-//            riWarningReport.setPartDesc((String) item[9]);
-//            riWarningReport.setModelNumber((String) item[10]);
-//            riWarningReport.setDateModified((Date) item[11]);
-            
-            riWarningReportList.add(riWarningReport);
-        }
-
-        List<Object[]> partDetailList = getPartDetailsForRiWarning(businessUnit);
-        List<RiWarningReportDTO> riPartWarningReportList = new ArrayList<RiWarningReportDTO>();
-        for(Object[] item : partDetailList) {
-            RiWarningReportDTO partWarning = new RiWarningReportDTO();
-            partWarning.setPartNumber((String) item[0]);
-            partWarning.setPartGroup((String) item[1]);
-            partWarning.setPartDesc((String) item[2]);
-            partWarning.setModelNumber((String) item[3]);
-            partWarning.setDateModified((Date) item[4]);
-            partWarning.setCommRefNum((String) item[5]);
-            partWarning.setBusinessUnit((String) item[6]);
-            partWarning.setPartRevision((String) item[7]);
-            riPartWarningReportList.add(partWarning);
-        }
-
-        try {
-            /* User home directory location */
-            //String userHomeDirectory = System.getProperty("user.home");
-            /* Output file location */
-            //String outputFile = userHomeDirectory + File.separatorChar + "JasperTableExample2.pdf";
-
-            /* Convert List to JRBeanCollectionDataSource */
-            JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riWarningReportList);
-            JRBeanCollectionDataSource partJRBean = new JRBeanCollectionDataSource(riPartWarningReportList);
-
-            //dont send email if no records to send.
-            if(riWarningReportList.size() <= 0 && riPartWarningReportList.size() <= 0) {
-                return response;
-            }
-
-            /* Map to hold Jasper report Parameters */
-            Map<String, Object> parameters = new HashMap<String, Object>();
-            parameters.put("ItemDataSource", itemsJRBean);
-            parameters.put("PartDataSource", partJRBean);
-            parameters.put("BusinessUnit", businessUnit.getBusinessUnit());
-            if(riWarningReportList.size() > 0) {
-                parameters.put("Header1", "Parts Currently on PO");
-            }
-            if(riPartWarningReportList.size() > 0) {
-                String curDate = dateUtils.getCurrentUTCDate().toString();
-                parameters.put("Header2", "Parts with no PO as of: " + curDate);
-            }
-
-            /* Using compiled version(.jasper) of Jasper report to generate PDF */
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "riWarningReport" + File.separator + "riWarningReport.jasper";
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-            
-            /* outputStream to create PDF */
-            //OutputStream outputStream = new FileOutputStream(new File(outputFile));
-            /* Write content to PDF file */
-//            JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);
-//            outputStream.close();
-            
-            AgentInfoDTO agentDetail = (interfaceDao.getAgentDetail(businessUnit.getBusinessUnit(), "RIWARNING", "REPORTS", "REPORTS")).get(0);
-            List<String> loginids = Arrays.asList(agentDetail.getAgentOptions().tRIWarningOptions.emailRecipient.split("\\s*;\\s*"));
-            List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
-            
-            List<String> emailRecipients = new ArrayList<>();
-            String recString = "";
-            for (FindFormLoginIdDTO loginId : loginIdList) {
-                String email = loginId.getEmail();
-                if (email != null && isValidEmail(email)) {
-                    emailRecipients.add(email);
-                    recString = recString + email + ";";
-                }
-            }
-
-            TEmailOptions emailOptions = getEmailOptions(agentDetail.getBusinessUnit());
-            
-            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentUTCDate(), emailOptions, agentDetail.getAgentOptions().tRIWarningOptions.pageContent, agentInfo.getBusinessUnit());
-            if(response) {
-                //create email record to show in event viewer.
-                GEmailMsgWeb emailMsg = createEmailMsgWeb("RI", agentInfo.getBusinessUnit(), "",
-                        "", "", "", recString, "", "", "", dateUtils.getCurrentUTCDate(), agentDetail.getAgentOptions().tRIWarningOptions.pageContent, "Supplier Parts Without Planning");
-                Session hibSession = sessionFactory.getCurrentSession();
-                emailMsgWebDAO.insertEmailMsgWebRecord(hibSession, emailMsg);
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
-
-        return response;
     }
 
     public GEmailMsgWeb createEmailMsgWeb(String messageType, String businessUnit, String recipient, String rtype,
@@ -244,7 +98,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         return emailMsg;
     }
     
-    private boolean isValidEmail(String email) {
+    public boolean isValidEmail(String email) {
         String regex = "^[\\w-_\\.+]*[\\w-_\\.]\\@([\\w]+\\.)+[\\w]+[\\w]$";
         return email.matches(regex);
     }
@@ -404,7 +258,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         return poDetailList;
     }
 
-    private List<Object[]> getPoForRiWarning(GBusinessUnit businessUnit) {
+    public List<Object[]> getPoForRiWarning(GBusinessUnit businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT im.part_number, im.part_group, im.part_desc, im.model_number, im.date_modified, im.COMM_REF_NUM, im.business_unit, im.part_revision ");
         sql.append(" from G_ITEM_MASTER im ");
