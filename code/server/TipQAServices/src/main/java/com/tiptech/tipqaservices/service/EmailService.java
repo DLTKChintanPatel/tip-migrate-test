@@ -1,4 +1,4 @@
-// LINT_TAG 1950D4E396F5A2B187D31645785C86CC812E078D8E0B7E64D24873B506977C7D
+// LINT_TAG 54B5776FAC3DABD6CD1AA2E8CDE2DC92CDAB9A223CC834F8B3F079BFB2D720F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -729,7 +729,6 @@ public class EmailService {
         } else {
             return false;
         }
-        //TODO: Need to change the plain english text to language variable
         try {
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
                     emailOptions, dateUtils.getCurrentUTCDate(), reportResponse.getAttachment(), true, reportResponse.getFilename(), req.getEmailTo(), req.getEmailFrom(), null, 

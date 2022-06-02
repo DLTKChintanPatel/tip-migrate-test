@@ -1,4 +1,4 @@
-// LINT_TAG 711148D4007933F22AECF1ECA106A0D07EA351A78E5892C0B8643058EFCF1657
+// LINT_TAG 2E8F0DF421AB76AA516FD70BAF58929161594FF31D36F0DF48D628D9C9DFAB55
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -392,7 +392,6 @@ public class NotificationTemplateService {
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false);
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
-//        Boolean response = emailSendingFuture.get();
         return emailSendingFuture;
     }
 

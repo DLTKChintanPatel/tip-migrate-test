@@ -1,4 +1,4 @@
-// LINT_TAG 5449E12A721D2C44B7394B122F22B8AEF08AAEED9D8AF47F0DA8AB8F44229DAB
+// LINT_TAG 40DE7A6D0EE195BC2FE39B8374B06BB1B9BE8B27A8776BF9B214095748DCB498
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -16,7 +16,7 @@ public class SendEmailInfoDTO {
     private byte[] bytearray;
     private boolean interfaceReportEmail;
     private String title;
-    //Fields for sending email without email web message
+    //Fields for sending email without email web message when there is no log intended
     private String toEmail;
     private String fromEmail;
     private String userName;

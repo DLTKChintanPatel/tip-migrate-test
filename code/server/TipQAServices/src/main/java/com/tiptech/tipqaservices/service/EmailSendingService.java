@@ -1,4 +1,4 @@
-// LINT_TAG 276C932D75639946BE29F7F17BD82DB29E901B26B816CB205BBA6013C31BA8E0
+// LINT_TAG B9D7729874E94834BEBC315AB24D43DCA9DF707E2B0677ABC8E4934E9F3ACA1D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -74,19 +74,27 @@ public class EmailSendingService implements Callable<Boolean> {
     
     
     private void getEmailSession(TEmailOptions emailOptions) {
-        this.emailSession = NotificationService.createEmailSession(
-                emailOptions.smtpServer,
-                emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
-                emailOptions.smtpUserName,
-                emailOptions.decryptPassword(emailOptions.smtpPwd), 
-                Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                Boolean.parseBoolean(emailOptions.smtpUseTLS)
-        );
+        if(emailOptions != null) {
+            this.emailSession = NotificationService.createEmailSession(
+                    emailOptions.smtpServer,
+                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
+                    emailOptions.smtpUserName,
+                    emailOptions.decryptPassword(emailOptions.smtpPwd), 
+                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                    Boolean.parseBoolean(emailOptions.smtpUseTLS)
+            );
+        } else {
+            this.emailSession = null;
+        }
     }
 
     
     @Override
     public Boolean call() throws Exception {
+        
+        if(this.emailSession == null || this.emailInfoDto == null) {
+            return false;
+        }
         
         if(this.emailInfoDto.isInterfaceReportEmail()) {
             return sendIntefaceReportMail(
@@ -281,8 +289,6 @@ public class EmailSendingService implements Callable<Boolean> {
     public MimeMessage createBasicMimeMessageWithoutContentAndRecipient(javax.mail.Session emailSession, String fromEmail, String username, Date today, String subject) throws Exception {
         MimeMessage msg = new MimeMessage(emailSession);
         msg.addHeader("format", "flowed");
-        //TODO: may need to make parameterized
-//        msg.addHeader("Content-Transfer-Encoding", "8bit");
         fromEmail = notificationService.getUpdatedFromEmail(fromEmail);
         msg.setFrom(isNullorEmpty(username) ? new InternetAddress(fromEmail) : new InternetAddress(fromEmail, username));
         msg.setSubject(subject, "UTF-8");
