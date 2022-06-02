@@ -1,4 +1,4 @@
-// LINT_TAG 8D9B1C8481419876B32DC6CD15F01D9338DC90B82A31A78F1E1FCC783C8BC7B2
+// LINT_TAG 1AE23DA10343201B95EE70840152653A180AD5614B49C4BD585F30AF3A2E18CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -819,9 +819,10 @@ public class SerialNumberRangeService {
                 maxTriesReached = true;
             }
 
-            duplicateSerials.clear();
-            if (session != null) {
-                validateDuplicateSerial(session, response, requestDTO, duplicateSerials);
+            if (session != null  && "G".equals(requestDTO.getModuleType())) {
+                duplicateSerials.clear();
+                List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, response, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
+                duplicateSerials.addAll(duplicateSerialTemp);
                 response.removeAll(duplicateSerials);
             }
             if (startingQuantity > 0) {
