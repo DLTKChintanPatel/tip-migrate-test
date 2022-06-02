@@ -1,4 +1,4 @@
-// LINT_TAG 9E7162B7B40B6D20D8F3D3F6CB58D877151674AA81F6713F7634FE4E2AE98F40
+// LINT_TAG 615459826CF5F993DB0156B10D44E0112EB5DE52C165C62EE92A2BDCD0AE6058
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -116,6 +116,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -361,37 +362,38 @@ public class NotificationTemplateService {
         return emailMsg;
     }
 
-    public Boolean sendEmailAndInsertLogEmail(GEmailMsgWeb emailMsg, Date today, String errorMsgHeader,
+    public Future<Boolean> sendEmailAndInsertLogEmail(GEmailMsgWeb emailMsg, Date today, String errorMsgHeader,
                                               String successMessage, TEmailOptions emailOptions) {
-        Boolean res = false;
+        Future<Boolean> emailSendingFuture = null;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = sendEmailAndInsertLogEmail(session, emailMsg, today, errorMsgHeader, successMessage, emailOptions);
+            emailSendingFuture = sendEmailAndInsertLogEmail(session, emailMsg, today, errorMsgHeader, successMessage, emailOptions);
 
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+            emailSendingFuture = CompletableFuture.completedFuture(false);
         } finally {
             if (session != null) {
                 session.close();
             }
         }
-        return res;
+        return emailSendingFuture;
     }
 
-    public Boolean sendEmailAndInsertLogEmail(Session session, GEmailMsgWeb emailMsg, Date today,
+    public Future<Boolean> sendEmailAndInsertLogEmail(Session session, GEmailMsgWeb emailMsg, Date today,
                                               String errorMsgHeader, String successMessage,
                                               TEmailOptions emailOptions) throws ExecutionException, InterruptedException {
         ExecutorService executor = executorService.getInstance();
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailOptions, errorMsgHeader, successMessage, today, true, false, false);
         EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
         Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
-        Boolean response = emailSendingFuture.get();
-        return response;
+//        Boolean response = emailSendingFuture.get();
+        return emailSendingFuture;
     }
 
     public String getNCEmailSuccessfulMessage(Nonconform ncRecord, String templateDescription) {
@@ -2521,11 +2523,12 @@ public class NotificationTemplateService {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
 
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
+            Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(templateDescription, "Document Management",
                             String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
                     getEmailSuccessfulMessage(templateDescription, "Document Management",
                             String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()), emailOptions);
+            response = emailSendingFuture.get();
         }
         return response;
     }
@@ -3555,11 +3558,12 @@ public class NotificationTemplateService {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
             emailMsg.setMessageType("SFE");
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
+            Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(templateDescription, "Interface Work Order Routing Sub",
                             gWorkOrders.getWorkOrder(), acIds.getLoginid()),
                     getEmailSuccessfulMessage(templateDescription, "Interface Work Order Routing Sub",
                             gWorkOrders.getWorkOrder(), acIds.getLoginid()), emailOptions);
+            response = emailSendingFuture.get();
         }
         return response;
     }
@@ -5217,9 +5221,10 @@ public class NotificationTemplateService {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
             emailMsg.setMessageType(conditionalFormat.getModuleType());
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
+            Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                     getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+            response = emailSendingFuture.get();
         }
         
         return response;
@@ -5251,9 +5256,10 @@ public class NotificationTemplateService {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
             emailMsg.setMessageType(conditionalFormat.getModuleType());
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
+            Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                     getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+            response = emailSendingFuture.get();
         }
         
         return response;
@@ -5285,9 +5291,10 @@ public class NotificationTemplateService {
                 toEmails.add(acIds.getEmail());
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
                 emailMsg.setMessageType(conditionalFormat.getModuleType());
-                response = sendEmailAndInsertLogEmail(emailMsg, today,
+                Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                         getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                         getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+                response = emailSendingFuture.get();
             }
         }
         
@@ -5442,10 +5449,11 @@ public class NotificationTemplateService {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
             emailMsg.setMessageType(conditionalFormat.getModuleType());
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
+            Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                     getEmailSuccessfulMessage(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                     emailOptions);
+            response = emailSendingFuture.get();
         }
 
         return response;
@@ -5478,10 +5486,11 @@ public class NotificationTemplateService {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
             emailMsg.setMessageType(conditionalFormat.getModuleType());
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
+            Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                     getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
                     emailOptions);
+            response = emailSendingFuture.get();
         }
         
         return response;

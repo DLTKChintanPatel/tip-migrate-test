@@ -1,4 +1,4 @@
-// LINT_TAG 565D08F2B431CD35BEAC00E56835D2351150AD27CAD1A26CD6D771E73F12AA12
+// LINT_TAG 276C932D75639946BE29F7F17BD82DB29E901B26B816CB205BBA6013C31BA8E0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -51,18 +51,21 @@ public class EmailSendingService implements Callable<Boolean> {
         
     }
 
+    //only hibernate session
     public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = hibernateSession;
         getEmailSession(this.emailInfoDto.getEmailOptions());
     }
     
+    //No hibernate session, no email session
     public EmailSendingService(SendEmailInfoDTO emailInfoDto) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
         getEmailSession(this.emailInfoDto.getEmailOptions());
     }
     
+    //Pass already created email session
     public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;

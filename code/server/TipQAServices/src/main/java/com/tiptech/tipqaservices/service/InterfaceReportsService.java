@@ -1,4 +1,4 @@
-// LINT_TAG F5C0AFDBB3563F5C1D8F57FE8E112A169ED2AB7BFAD4A083FBA765205651E91
+// LINT_TAG 60D4EDCAA27807D30BAF3E3C48CA6FDE4CFF2FC7F618069A3271D55FE4A0E767
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -42,6 +43,10 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 
 @Service(value = "InterfaceReportsService")
@@ -76,6 +81,9 @@ public class InterfaceReportsService extends InterfaceERPService {
 
     @Autowired
     private EmailMsgWebDAO emailMsgWebDAO;
+    
+    @Autowired
+    private ThreadExecutorService executorService;
     
 
     @Override
@@ -219,7 +227,17 @@ public class InterfaceReportsService extends InterfaceERPService {
 
             TEmailOptions emailOptions = interfaceReportsDAO.getEmailOptions(agentDetail.getBusinessUnit());
 
-            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentUTCDate(), emailOptions, agentDetail.getAgentOptions().tRIWarningOptions.pageContent, agentInfo.getBusinessUnit());
+            String emailToAddress = getEmailToStringFromListOfRecipients(emailRecipients);
+            String emailFromAddress = !isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : InterfaceReportsMailDAO.getDefaultFrom();
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
+                    emailOptions, dateUtils.getCurrentUTCDate(), InterfaceReportsMailDAO.exportReportToByteArray(jasperPrint), true, 
+                    "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning", 
+                    agentDetail.getAgentOptions().tRIWarningOptions.pageContent, false,""
+            );
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            ExecutorService executor = executorService.getInstance();
+            Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+            response = emailSendingFuture.get().booleanValue();
             if(response) {
                 //create email record to show in event viewer.
                 GEmailMsgWeb emailMsg = interfaceReportsDAO.createEmailMsgWeb("RI", agentInfo.getBusinessUnit(), "",
@@ -232,5 +250,10 @@ public class InterfaceReportsService extends InterfaceERPService {
         }
 
         return response;
+    }
+    
+    public String getEmailToStringFromListOfRecipients(List<String> recipients) {
+        String toList = String.join(";", recipients);
+        return toList;
     }
 }
