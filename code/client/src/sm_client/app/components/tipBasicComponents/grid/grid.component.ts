@@ -88,8 +88,6 @@ export class GridComponent implements OnInit{
         "onContentReady":  function ( e ) {
             console.info( `onContentReady super: ${gridContainer}` );
             let gridInstance = e.component;
-
-            // TODO: migrate
             let columnChooserView = (e.component as any).getView( "columnChooserView" );
             if ( !columnChooserView._popupContainer ) {
                 columnChooserView._initializePopupContainer();
@@ -112,8 +110,6 @@ export class GridComponent implements OnInit{
                     }
                 }
             }
-
-            // TODO: migrate
             // Change the color of filtered row
             var filteredIcons = $(e.element).find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
             let sortOptions = gridInstance.getDataSource() ? gridInstance.getDataSource().sort() : null;

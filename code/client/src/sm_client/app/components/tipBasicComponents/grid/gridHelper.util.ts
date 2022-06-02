@@ -6,6 +6,7 @@ import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store"
 import dxSelectBox from "devextreme/ui/select_box";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export class GridHelper {
     gridContainer: string;
@@ -46,13 +47,13 @@ export class GridHelper {
         });
     }
 
-    initGridStateStoring() {
+    initGridStateStoring(predefinedState?) {
         let config: StateStoringConfig = {
             "enabled": true,
             "savingTimeout": 5000,
             "type": 'custom',
             "customLoad": () => {
-                return this.dataService.getGridLayout(this.dataService.getUser(), this.genericConfigName, null);
+                return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.dataService.getGridLayout(this.dataService.getUser(), this.genericConfigName, null);
             },
             "customSave": (e) => {
                 return this.dataService.setGridLayout(this.dataService.getUser(), this.genericConfigName, null, e);
@@ -368,5 +369,22 @@ export class GridHelper {
                 }
             }
         });
+    }
+
+    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
+    }
+
+    static scrollToSelectedListRowStandard (dataGrid: dxDataGrid, rowKey?: any) {
+        if(!rowKey) {
+            rowKey = dataGrid.getSelectedRowKeys()[0]
+        }
+        dataGrid.navigateToRow(rowKey);
     }
 }

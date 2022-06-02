@@ -10,9 +10,9 @@ import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GActionCodes } from '../../../../common/dataservice/domain/gActionCodes.model';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import lodash from "lodash";
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'action-list',
@@ -27,6 +27,7 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
     actionGridConfig: TipGridConfig<any>;
     $state: any;
     actionGridHelper: GridHelper;
+    actionGridDataSource: any;
 
     constructor(actionListService: ActionListService, dataService: DataService, 
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -38,8 +39,6 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
         this.actionListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACTION_LIST_GRID_GENERIC_NAME;
 
         this.actionListData = [];
-
-        this.domain.createMapSource();
     }
     
     ngOnInit(): void {
@@ -52,6 +51,15 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.actionGridHelper = new GridHelper(this.dataService, this.actionGridContainer, this.actionListGridGenericName, this.dataGrid.getGridInstance());
+        this.actionGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getOriginalGridDataResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setOriginalGridDataResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
         this.loadData();
     }
 
@@ -67,6 +75,7 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
     getListGridConfig(self) {
@@ -78,51 +87,27 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'standard',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
-
-            if (this.domain.originalGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = e.component.getDataSource().sort();
-
-                let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes([0]);
-                    self.actionRowData = e.component.getSelectedRowsData()[0];
-                    if (self.actionRowData) {
-                        this.domain.currentSelectedRecord = self.actionRowData;
-                    }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
-                }
-
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
-
-                if (filter || sortOptions) {
-                    self.domain.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.originalGridDataResults = items;
-                            if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.originalGridDataResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
-                        });
-                }
-            }
+            this.actionGridDataSource.initializeSelectionOnContentReady(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this),
+                forceSelection: true
+            });
+            this.actionGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.actionGridDataSource.storeState(e.component, this.domain.setActionGridState.bind(this.domain));
             this.setAccess();
         };
         gridConfig.onRowClick = (e) => {
@@ -138,7 +123,7 @@ export class ActionList extends ActionCommonController implements OnInit, OnDest
             }
         };
 
-        gridConfig.stateStoring = this.actionGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.actionGridHelper.initGridStateStoring(this.domain.getActionGridState());
         gridConfig.toolbar = this.actionGridHelper.getToolBarConfig(gridConfig.columns)
 
         return gridConfig;

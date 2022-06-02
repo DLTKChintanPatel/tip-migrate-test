@@ -28,6 +28,7 @@ export class PartCriticalityCodeDomain extends EventQueueService<PartCriticality
     businessUnit: string;
     mapSource: DataSource;
     dataGrid: GridComponent;
+    partCriticalityGridState: any;
     constructor () {
         super();
         this.clear();
@@ -67,6 +68,46 @@ export class PartCriticalityCodeDomain extends EventQueueService<PartCriticality
 
     dumpToLog () {
         $log.info( 'partCriticalityCodeDomain ', AP.get( this ) );
+    }
+
+    public getCurrentSelectedRecord(): any {
+        return this.currentSelectedRecord;
+    }
+
+    public setCurrentSelectedRecord(currentSelectedRecord: any): void {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    public getOriginalGridData(): any {
+        return this.originalGridData;
+    }
+
+    public setOriginalGridData(originalGridData: any): void {
+        this.originalGridData = originalGridData;
+    }
+
+    public getOriginalGridDataResults(): any {
+        return this.originalGridDataResults;
+    }
+
+    public setOriginalGridDataResults(originalGridDataResults: any): void {
+        this.originalGridDataResults = originalGridDataResults;
+    }
+
+    public getCurrentRecordIndex(): number {
+        return this.currentRecordIndex;
+    }
+
+    public setCurrentRecordIndex(currentRecordIndex: number): void {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    public getPartCriticalityGridState(): any {
+        return this.partCriticalityGridState;
+    }
+
+    public setPartCriticalityGridState(partCriticalityGridState: any): void {
+        this.partCriticalityGridState = partCriticalityGridState;
     }
 
 }

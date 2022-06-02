@@ -26,6 +26,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
+    gridSettings: any;
 
     constructor () {
         super();
@@ -53,4 +54,45 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.currentCountryCodeGridResults = [];
         this.firstLoad = false;
     }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+
+    getCurrentCountryCodeGridResults() {
+        return this.currentCountryCodeGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: GCountryCode[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentCountryCodeGridResults(currentCountryCodeGridResults: GCountryCode[]) {
+        this.currentCountryCodeGridResults = currentCountryCodeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: GCountryCode) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
+
 }
