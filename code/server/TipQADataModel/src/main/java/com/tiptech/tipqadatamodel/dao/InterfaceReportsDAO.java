@@ -1,4 +1,4 @@
-// LINT_TAG A345E9B97953FDD4638ACDD65521FEA2110DCC9A297C9FB4F8E3223E05D6135B
+// LINT_TAG 22D95B93A348E70A945D12B9D44DF046439D524221A6EA46C2B05134129D68F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -240,6 +240,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
     }
 
     private List<Object[]> getPartDetailsForRiWarning(GBusinessUnit businessUnit) {
+    public List<Object[]> getPartDetailsForRiWarning(GBusinessUnit businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT im.part_number, im.part_group, im.part_desc, im.model_number, im.date_modified, im.COMM_REF_NUM, im.business_unit, im.part_revision ");
         sql.append(" from G_ITEM_MASTER im ");
