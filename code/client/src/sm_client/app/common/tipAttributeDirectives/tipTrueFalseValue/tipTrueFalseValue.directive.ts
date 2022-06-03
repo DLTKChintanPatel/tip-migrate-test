@@ -13,16 +13,16 @@ import {
   } from '@angular/forms';
   
   @Directive({
-    selector: 'input[type=checkbox][trueFalseValue]',
+    selector: 'input[type=checkbox][tipTrueFalseValue]',
     providers: [
       {
         provide: NG_VALUE_ACCESSOR,
-        useExisting: forwardRef(() => TrueFalseValueDirective),
+        useExisting: forwardRef(() => TipTrueFalseValueDirective),
         multi: true
       }
     ]
   })
-  export class TrueFalseValueDirective implements ControlValueAccessor {
+  export class TipTrueFalseValueDirective implements ControlValueAccessor {
     private propagateChange = (_: any) => {};
     @Input() trueValue = true;
     @Input() falseValue = false;
