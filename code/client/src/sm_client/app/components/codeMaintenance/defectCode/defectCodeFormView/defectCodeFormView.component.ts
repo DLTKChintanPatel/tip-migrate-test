@@ -26,7 +26,6 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     newDefectCodeRecord: any;
     record: any;
     vari: any[];
-    readOnly: boolean;
     dateToFrmtDateDetailedWithoutAmPm: any;
 
     constructor(defectCodeFormViewService: DefectCodeFormViewService, dataService: DataService,
@@ -71,10 +70,10 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
@@ -86,10 +85,9 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
             }
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-            this.record = [];
             this.record = {
                 "businessUnit":             this.userData.businessUnit,
                 "appliesToSpr":             "F",
@@ -114,6 +112,10 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    changeRecordTo(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
     }
 
     saveData(record) {

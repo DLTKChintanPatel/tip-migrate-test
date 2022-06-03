@@ -115,7 +115,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     causeCode.name,
     correctiveActionCode.name,
     designAuthority.name,
-    // defectCode.name,
     dispositionCode.name,
     defectLocation.name,
     standardClosure.name,
