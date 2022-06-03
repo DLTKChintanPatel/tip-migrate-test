@@ -1,4 +1,4 @@
-// LINT_TAG A9F8AEC66D1CA3F751271E7C999CE7F26D81FA1ED3B0A85979F102E3B77C7154
+// LINT_TAG D51F207A4934DD776010B638C0314141F4A69536AD2B33B7F0DE7E97719DB2C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1519,8 +1519,8 @@ public class RiskManagementService extends BaseDAO {
     private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan) {
         if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
             taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
-        } else if(!isNull(taskPlan.getPreviousTaskPlanMtsn()) && taskPlan.getPreviousTaskPlanMtsn() > 0) {
-            memosDAO.updateMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanMtsn(), taskPlan.getPreviousTaskPlanMtsn());
+        } else if(!isNull(taskPlan.getTaskPlanMtsnToDelete())) {
+            memosDAO.handleCancelledMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanMtsn(), taskPlan.getTaskPlanMtsnToDelete());
         }
 //        if ("T".equals(taskPlan.getIsResultTextRevised())) {
 //            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
