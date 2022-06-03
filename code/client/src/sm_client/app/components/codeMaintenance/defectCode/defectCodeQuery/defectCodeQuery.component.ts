@@ -8,7 +8,7 @@ import { DefectCodeQueryService } from './defectCodeQuery.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { dateToFrmtDateDetailed } from '../../../../../../sm_client/app/utils/dateUtils'; 
+import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 // import { DefectCodeQueryResponseDTO } from '../../../../common/dataservice/dto/defectCodeQueryResponseDTO.model';
@@ -107,5 +107,9 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
         return !this.isNullOrUndefined(dataSource[fieldName]) 
         ? (dataSource[fieldName] == true ? "T" : "F") 
         : null
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

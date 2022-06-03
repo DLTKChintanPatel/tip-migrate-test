@@ -7,6 +7,7 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ActionDomain } from '../action.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
+import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
 	selector: 'action-query',
@@ -64,5 +65,9 @@ export class ActionQuery extends ActionCommonController implements OnInit, OnDes
                     this.uiRouter.stateService.go('app.codemaintenance.action.actionlist');
                 }
             } );
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }
