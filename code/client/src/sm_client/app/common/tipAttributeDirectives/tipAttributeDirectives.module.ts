@@ -2,14 +2,16 @@ import { NgModule } from "@angular/core";
 
 import { BrowserModule } from '@angular/platform-browser';
 import { CapitalizeDirective } from "./capitalize/capitalize.directive";
+import { TrueFalseValueDirective } from "./trueFalseValue/trueFalseValue.directive";
 
 @NgModule({
     imports: [
         BrowserModule
     ],
-    declarations: [CapitalizeDirective],
+    declarations: [CapitalizeDirective, TrueFalseValueDirective],
     exports: [
-        CapitalizeDirective
+        CapitalizeDirective,
+        TrueFalseValueDirective
     ]
 })
 class TipAttributeDirectivesModule { }
