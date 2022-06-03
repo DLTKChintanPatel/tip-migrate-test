@@ -1,4 +1,4 @@
-// LINT_TAG CDF6D58323A2618177996D97C880198D841C048B2B941376B703B0B16B389AC3
+// LINT_TAG 4D5E4313349AC9B5A2B6548C7866631FC0C0F8070D4C6FC7FD2887575A485E93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,8 +26,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import org.apache.commons.lang3.exception.ExceptionUtils;
-import org.apache.commons.lang3.StringUtils;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -56,14 +55,10 @@ import org.springframework.stereotype.Service;
 import javax.annotation.PostConstruct;
 import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
-import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
-import javax.mail.SendFailedException;
 import javax.mail.Session;
 import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
@@ -71,6 +66,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -110,6 +106,9 @@ public class NotificationService {
     
     @Autowired
     private ConnectionStats connectionStats;
+    
+    @Autowired
+    private ThreadExecutorService executorService;
     
     public final long RETRY_LIMIT = 3;
     
@@ -207,13 +206,11 @@ public class NotificationService {
                     && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
-            NotificationService.sendHTMLEmail(NotificationService.createEmailSession(emailOptions.smtpServer,
-                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                    emailOptions.smtpUserName,
-                    emailOptions.decryptPassword(emailOptions.smtpPwd),
-                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                    Boolean.parseBoolean(emailOptions.smtpUseTLS)),
-                    emailOptions.smtpUserName, emailOptions.smtpUserName, toEmail, "", emailSubject, emailBody, dateUtils.getCurrentUTCDate());
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailOptions, toEmail, emailOptions.smtpUserName, emailOptions.smtpUserName, emailSubject,
+                    emailBody, "", dateUtils.getCurrentUTCDate(), true, false, true);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            ExecutorService executor = executorService.getInstance();
+            executor.submit(emailSendingService);
         } catch (Exception e) {
             throw e;
         }
@@ -326,21 +323,13 @@ public class NotificationService {
         return response;
     }
     
-    private static void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
-        try {
-            MimeMessage msg = new MimeMessage(session);
-            msg.addHeader("format", "flowed");
-            msg.addHeader("Content-Transfer-Encoding", "8bit");
-            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
-            msg.setFrom(new InternetAddress(fromEmail, userName));
-            msg.setSubject(subject, "UTF-8");
-            msg.setText(body);
-            msg.setSentDate(sentDate);
-            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-            Transport.send(msg);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
+//        msg.addHeader("Content-Transfer-Encoding", "8bit");
+        SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(null, toEmail, fromEmail, userName, subject, body, null, sentDate, false, 
+                false, true);
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
+        ExecutorService executor = executorService.getInstance();
+        executor.submit(emailSendingService);
     }
 
     public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
@@ -404,38 +393,8 @@ public class NotificationService {
      * @param sentDate date of sending email
      * @throws Exception when error occurred
      */
-    public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String htmlBody, Date sentDate) throws Exception {
-        try {
-            
-            MimeMessage msg = new MimeMessage(session);
-            msg.addHeader("format", "flowed");
 
-            fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
-            msg.setFrom(new InternetAddress(fromEmail));
-            msg.setSubject(subject, "UTF-8");
-            msg.setContent(
-                  htmlBody,
-                 "text/html");
-            msg.setSentDate(sentDate);
-            if(toEmail != null && toEmail.trim().length() > 0) {
-                msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-                if (StringUtils.isNotBlank(ccEmail)) {
-                    msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
-                }
-                Transport.send(msg);
-            }
-
-        } catch (SendFailedException ex) {
-            ex.printStackTrace();
-            logger.error(ex);
-            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                throw new Exception("INVALID_EMAIL_ADDRESS : "+ExceptionUtils.getRootCauseMessage(ex));
-            }
-            throw ex;
-        }
-    }
-
-    private static String getUpdatedFromEmail(String fromEmail) {
+    public static String getUpdatedFromEmail(String fromEmail) {
         EmailValidator emailValidator = EmailValidator.getInstance();
         if(!emailValidator.isValid(fromEmail)) {
             fromEmail = defaultFrom;

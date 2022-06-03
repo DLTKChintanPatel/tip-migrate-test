@@ -24,7 +24,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.inject.Singleton;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -39,7 +38,6 @@ import static java.util.Objects.isNull;
  * @author rjw
  */
 @Service( value = "SerialNumberRangeService" )
-@Singleton
 public class SerialNumberRangeService {
 
     @Autowired
