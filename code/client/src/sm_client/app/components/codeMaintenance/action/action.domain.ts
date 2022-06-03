@@ -23,6 +23,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     isScreenReadOnly: boolean;
     mapSource?: DataSource;
     currentRecordIndex: number;
+    actionGridState: any;
     dataGrid: GridComponent;
 
     constructor () {
@@ -60,6 +61,47 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
             "paginate": false
         });
     }
+
+    public getActionGridState(): any {
+        return this.actionGridState;
+    }
+
+    public setActionGridState(actionGridState: any): void {
+        this.actionGridState = actionGridState;
+    }
+
+    public getCurrentSelectedRecord(): GActionCodes {
+        return this.currentSelectedRecord;
+    }
+
+    public setCurrentSelectedRecord(currentSelectedRecord: GActionCodes): void {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    public getOriginalGridData(): GActionCodes[] {
+        return this.originalGridData;
+    }
+
+    public setOriginalGridData(originalGridData: GActionCodes[]): void {
+        this.originalGridData = originalGridData;
+    }
+
+    public getOriginalGridDataResults(): GActionCodes[] {
+        return this.originalGridDataResults;
+    }
+
+    public setOriginalGridDataResults(originalGridDataResults: GActionCodes[]): void {
+        this.originalGridDataResults = originalGridDataResults;
+    }
+
+    public getCurrentRecordIndex(): number {
+        return this.currentRecordIndex;
+    }
+
+    public setCurrentRecordIndex(currentRecordIndex: number): void {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
 }
 
 interface Query {

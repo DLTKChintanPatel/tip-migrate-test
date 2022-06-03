@@ -1,6 +1,6 @@
 import { DxDataGridComponent } from "devextreme-angular";
 import { DxoColumnChooserComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, ContextMenuPreparingEvent, ExportingEvent, RowClickEvent } from "devextreme/ui/data_grid"
+import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, ContextMenuPreparingEvent, ExportingEvent, RowClickEvent, SelectionChangedEvent } from "devextreme/ui/data_grid"
 
 export type TipGridColumn = DxDataGridComponent['columns'][0]
 
@@ -66,18 +66,19 @@ export type TipGridConfig<TRowData> = {
     columns?: DxDataGridComponent["columns"];
     allowColumnReordering?: DxDataGridComponent["allowColumnReordering"];
     allowColumnResizing?: DxDataGridComponent["allowColumnResizing"];
-    columnResizingMode?: DxDataGridComponent["columnResizingMode"];
-    columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
-    rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
-    height?: DxDataGridComponent["height"];
-    wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     cacheEnabled?: DxDataGridComponent["cacheEnabled"];
-	onContentReady?: ($event: ContentReadyEvent) => any;
-    onCellClick?: ($event: CellClickEvent) => any; 
+    columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
+    columnResizingMode?: DxDataGridComponent["columnResizingMode"];
     customizeColumns?: (columns: Array<DxGridColumn<TRowData>>) => any;
-    onExporting?: ($event: ExportingEvent) => any; 
+    height?: DxDataGridComponent["height"];
+    rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
+    wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
+    onCellClick?: ($event: CellClickEvent) => any; 
+	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
+    onExporting?: ($event: ExportingEvent) => any; 
     onRowClick?: ($event: RowClickEvent) => any;
+    onSelectionChanged?: ($event: SelectionChangedEvent) => any;
     
     // Other types
     columnChooser?: ColumnChooser,

@@ -4,7 +4,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].COUNTRY_CODE}}</label>
-                <input type="text" maxlength="3" [disabled]="readOnly || record.rstatus == 'I' || record.gcountryCodePk" class="form-control input-sm"
+                <input type="text" maxlength="3" [disabled]="!domain.newRecord || record.rstatus == 'I'" class="form-control input-sm"
                 [(ngModel)]="record.countryCode" (change)="valueChanged()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:0')"/>
             </div>

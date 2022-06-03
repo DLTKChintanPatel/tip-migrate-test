@@ -1,12 +1,23 @@
 <!-- --ignore-html-conversion -->
-<dx-data-grid [id]="gridContainer" [dataSource]="results" [columns]="gridConfig.columns"
-    [allowColumnReordering]="gridConfig.allowColumnReordering" [allowColumnResizing]="gridConfig.allowColumnResizing"
-    [columnResizingMode]="gridConfig.columnResizingMode" [columnAutoWidth]="gridConfig.columnAutoWidth"
-    [rowAlternationEnabled]="gridConfig.rowAlternationEnabled" [height]="gridConfig.height"
-    [wordWrapEnabled]="gridConfig.wordWrapEnabled" [cacheEnabled]="gridConfig.cacheEnabled"
-    (onContentReady)="gridConfig.onContentReady($event)" (onCellClick)="gridConfig.onCellClick($event)"
-    (onExporting)="gridConfig.onExporting($event)" (onContextMenuPreparing)="gridConfig.onContextMenuPreparing($event)"
-    (onRowClick)="gridConfig.onRowClick($event)" [customizeColumns]="gridConfig.customizeColumns">
+<dx-data-grid 
+    [id]="gridContainer" 
+    [dataSource]="results"
+    [columns]="gridConfig.columns"
+    [allowColumnReordering]="gridConfig.allowColumnReordering"
+    [allowColumnResizing]="gridConfig.allowColumnResizing"
+    [cacheEnabled]="gridConfig.cacheEnabled"
+    [columnAutoWidth]="gridConfig.columnAutoWidth"
+    [columnResizingMode]="gridConfig.columnResizingMode"
+    [customizeColumns]="gridConfig.customizeColumns"
+    [height]="gridConfig.height"
+    [rowAlternationEnabled]="gridConfig.rowAlternationEnabled"
+    [wordWrapEnabled]="gridConfig.wordWrapEnabled"
+    (onCellClick)="gridConfig.onCellClick && gridConfig.onCellClick($event)"
+    (onContextMenuPreparing)="gridConfig.onContextMenuPreparing && gridConfig.onContextMenuPreparing($event)"
+    (onContentReady)="gridConfig.onContentReady && gridConfig.onContentReady($event)"
+    (onExporting)="gridConfig.onExporting && gridConfig.onExporting($event)"
+    (onRowClick)="gridConfig.onRowClick && gridConfig.onRowClick($event)"
+    (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)">
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"

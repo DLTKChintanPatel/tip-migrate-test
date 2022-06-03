@@ -11,4 +11,13 @@ export class MachineCodeCommonController extends BaseComponentController {
 
         this.domain = machineCodeDomain;
     }
+
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+    }
+
+    dataModified() {
+        this.domain.recordEdited = true;
+    }
 }

@@ -1,6 +1,5 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-import DataSource from 'devextreme/data/data_source';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
@@ -10,13 +9,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
-import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import $log from 'hlog';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'country-code-list',
@@ -27,13 +26,12 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
     countryCodeGridData: any[];
-    mapSource: DataSource;
+    countryCodeGridDataSource: TipGridDataSource<any>;
     domain: CountryCodeDomain;
     countryCodeGridConfig: TipGridConfig<any>;
     countryCodeGridHelper: GridHelper;
     dataService: DataService;
     uiRouter: UIRouter;
-    countryCodeRowData: any;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -53,10 +51,6 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         this.dataService = dataService;
 
         this.vari = this.dataService.languageObject;
-        this.mapSource = new DataSource({
-            "store":    this.domain.originalGridData.slice(),
-            "paginate": false
-        });
     }
     
     ngOnInit(): void {
@@ -69,6 +63,15 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.countryCodeGridHelper = new GridHelper(this.dataService, this.countryCodeGridContainer, this.countryCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.countryCodeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentCountryCodeGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentCountryCodeGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
         this.loadData();
     }
 
@@ -89,6 +92,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
     }
 
     getListGridConfig() {
@@ -103,7 +107,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
             "allowExportSelectedData": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite',
+            "mode": 'virtual',
             "showScrollbar":   "always",
             "useNative":       false,
             "scrollByContent": true,
@@ -113,58 +117,21 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
              $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
-
-            if (this.domain.originalGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                let lastSelectedRow = this.domain.currentSelectedRecord;
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && (objectIsEmpty(lastSelectedRow))) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.countryCodeRowData = e.component.getSelectedRowsData()[0];
-                    if (this.countryCodeRowData) {
-                        this.domain.currentSelectedRecord = this.countryCodeRowData;
-                    }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
-                }
-
-                this.mapSource.filter(filter ? filter : null);
-                this.mapSource.sort(sortOptions ? sortOptions : null);
-
-                this.domain.currentCountryCodeGridResults = (this.mapSource.store() as any)._array;
-
-                if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then( (items) => {
-                            $log.info('My filtered datasource', items);
-                            this.domain.currentCountryCodeGridResults = items;
-                            if (!this.domain.firstLoad) {
-                                const newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
-                                if (newCurrentRecordIndex === -1) {
-                                    this.domain.currentRecordIndex = 0;
-
-                                    this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-
-                                    this.domain.currentSelectedRecord = this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex];
-                                    this.changeSelectedRow();
-                                } else {
-                                    this.domain.currentRecordIndex = newCurrentRecordIndex;
-                                }
-                            } else {
-                                this.domain.firstLoad = false;
-                            }
-                        });
-                }
-            }
+            this.countryCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.countryCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.countryCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
         };
 
-        gridConfig.stateStoring = this.countryCodeGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.countryCodeGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.countryCodeGridHelper.getToolBarConfig(gridConfig.columns);
-
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {

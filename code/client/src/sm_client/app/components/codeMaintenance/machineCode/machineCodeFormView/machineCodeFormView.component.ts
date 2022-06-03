@@ -1,15 +1,37 @@
 // LINT_TAG 21F75F901AB51B82B32CFEACB1FB8F571E410D21C1F4204BA15D082B44C8C94B
 'use strict';
+import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
 import $log from 'hlog';
-import MachineCodeController from '../machineCode.controller';
+import lodash from 'lodash';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import MachineCodeDomain from '../machineCode.domain';
+import { MachineCodeCommonController } from '../machineCodeCommon.controller';
+import { MachineCodeFormViewService } from './machineCodeFormView.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 
-class MachineCodeFormViewController extends MachineCodeController {
-    constructor(machineCodeFormViewService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $location, $timeout, machineCodeService, messageDialogBoxService) {
-        super("machineCodeFormView", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
+@Component({
+    selector: 'machine-code-form-view',
+    templateUrl: './machineCodeFormView.html',
+})
+
+export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
+    machineCodeFormViewService: MachineCodeFormViewService;
+    dataService: DataService;
+    domain: MachineCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: any;
+    vari: any[];
+    constructor(machineCodeFormViewService: MachineCodeFormViewService, dataService: DataService,
+        machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('machineCodeFormView', dataService, uiRouter, machineCodeDomain, rootScope);
+        
         this.machineCodeFormViewService = machineCodeFormViewService;
-        let self = this;
+        this.domain = machineCodeDomain;
+        this.dataService = dataService;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewMachineCodeRecord());
@@ -17,7 +39,15 @@ class MachineCodeFormViewController extends MachineCodeController {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
-        $scope.$on('MACHINE_CODE_RECORD_CHANGED', (event, arg) => {
+        this.vari = this.dataService.languageObject;
+        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    ngOnInit() : void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, 'MACHINE_CODE_RECORD_CHANGED', () => {
             if (this.domain.newRecord) {
                 this.changeRecordTo(this.getNewMachineCodeRecord());
             } else {
@@ -25,9 +55,13 @@ class MachineCodeFormViewController extends MachineCodeController {
             }
         });
 
-        $scope.$on('SAVE_MACHINE_CODE_CHANGES', (event) => {
+        this.subscribeToEventQueueService(this.domain, 'SAVE_MACHINE_CODE_CHANGES', () => {
             this.saveData();
         });
+    }
+
+    ngOnDestroy() : void {
+        super.onDestroy();
     }
 
     getNewMachineCodeRecord() {
@@ -37,8 +71,8 @@ class MachineCodeFormViewController extends MachineCodeController {
     }
 
     changeRecordTo(record) {
-        this.timeout(() => {
-            this.record = angular.copy(record);
+        setTimeout(() => {
+            this.record = lodash.cloneDeep(record);
             if (this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rstatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
@@ -51,7 +85,7 @@ class MachineCodeFormViewController extends MachineCodeController {
         let isValid = true;
         if (!this.record.machine) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING';
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             isValid = false;
         }
         return isValid;
@@ -62,19 +96,17 @@ class MachineCodeFormViewController extends MachineCodeController {
             return;
         }
         let params = {
-            "spcMachine": {
-                ...this.record,
-            },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.record.businessUnit
+            spcMachine: { ...this.record },
+            isNew:        this.domain.newRecord,
+            businessUnit: this.record.businessUnit
         };
 
-        this.machineCodeFormViewService.saveOrUpdateSpcMachine(params).then(data => {
+        this.machineCodeFormViewService.saveOrUpdateSpcMachine(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.spcMachine) {
                 this.domain.currentSelectedRecord = data.spcMachine;
                 let index = this.domain.originalGridData.findIndex(item => item.spcMachinesPk == this.domain.currentSelectedRecord.spcMachinesPk);
@@ -93,28 +125,28 @@ class MachineCodeFormViewController extends MachineCodeController {
 
                 this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);
-                this.clearFlags();
+                this.clearFlags(); // PARENT
             }
         });
     }
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
+                // $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.recordEdited) {
-                    event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
+                break;
+            case 'unloadHandler':
+            case 'tip:logout':
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 }
-
-export default MachineCodeFormViewController;

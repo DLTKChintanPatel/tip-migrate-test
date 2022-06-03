@@ -11,8 +11,8 @@ import lodash from 'lodash';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import $log from 'hlog';
-import { SaveCountryCodeResponseDTO } from '../../../../common/dataservice/dto/saveCountryCodeResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'country-code-form-view',
@@ -80,6 +80,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
     }
 
     valueChanged() {

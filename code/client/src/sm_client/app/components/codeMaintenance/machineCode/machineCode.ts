@@ -9,21 +9,23 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 // import machineCodeQuery from './machineCodeQuery/machineCodeQuery';
-import machineCodeList from './machineCodeList/machineCodeList';
-import machineCodeFormView from './machineCodeFormView/machineCodeFormView';
+// import machineCodeList from './machineCodeList/machineCodeList';
+// import machineCodeFormView from './machineCodeFormView/machineCodeFormView';
 import machineCodeService from './machineCode.svc';
 import machineCodeDomain from './machineCode.domain';
 
 import 'angular-ui-sortable';
 import {downgradeComponent} from '@angular/upgrade/static';
 import { MachineCodeQuery } from './machineCodeQuery/machineCodeQuery.component';
+import { MachineCodeFormView } from './machineCodeFormView/machineCodeFormView.component';
+import { MachineCodeList } from './machineCodeList/machineCodeList.component';
 
 let machineCode = angular.module('machineCode', [
     'ui.router',
     'ui.bootstrap',
     // machineCodeQuery.name,
-    machineCodeList.name,
-    machineCodeFormView.name
+    // machineCodeList.name,
+    // machineCodeFormView.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -37,6 +39,8 @@ let machineCode = angular.module('machineCode', [
     })
 .directive('machinecode', machineCodeComponent)
 .directive('machinecodequery', downgradeComponent({component: MachineCodeQuery}))
+.directive('machinecodeformview', downgradeComponent({component: MachineCodeFormView}))
+.directive('machinecodelist', downgradeComponent({component: MachineCodeList}))
 .factory('machineCodeDomain', machineCodeDomain.factory)
 .factory('machineCodeService', machineCodeService.factory)
 
