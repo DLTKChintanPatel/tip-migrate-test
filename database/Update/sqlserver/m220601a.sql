@@ -36,7 +36,7 @@ Begin
 		  
 	BEGIN
 		SET @profileName = '';
-		set @businessUnit = '';
+		SET @timeZoneID = '';
 	
 		SET @PROFILE_NAMES = CURSOR FOR
 			SELECT gip.PROFILE_NAME, gbuext.TIME_ZONE_ID
