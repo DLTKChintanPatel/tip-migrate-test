@@ -40,7 +40,6 @@ export type TipQaUiElement = {
     cssClass?: string;
     helpdoc_key?: string;
     validationType?: string;
-    dataSourceName?: string; // for testing
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 
