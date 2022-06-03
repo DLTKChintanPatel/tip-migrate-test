@@ -9,7 +9,8 @@
 */
 
 DECLARE @filename NVARCHAR(10);
-DECLARE @profileName NVARCHAR(21);
+DECLARE @profileName NVARCHAR(20);
+DECLARE @timeZoneID NVARCHAR(35);
 DECLARE @res int;
 DECLARE @PROFILE_NAMES CURSOR;
 
@@ -27,28 +28,42 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+	
+	BEGIN
+		UPDATE G_INTERFACE_PROFILE SET TIME_ZONE_ID = 'UTC'
+		WHERE MRP_TYPE = 'TIPQA' AND TIME_ZONE_ID = '';
+	END
 		  
 	BEGIN
 		SET @profileName = '';
+		SET @timeZoneID = '';
 	
 		SET @PROFILE_NAMES = CURSOR FOR
-			 SELECT PROFILE_NAME FROM G_INTERFACE_PROFILE WHERE MRP_TYPE = 'TIPQA' AND TIME_ZONE_ID = 'UTC';
+			SELECT gip.PROFILE_NAME, gbuext.TIME_ZONE_ID
+			FROM G_INTERFACE_PROFILE gip 
+				INNER JOIN G_INTERFACE_PROFILE_BU gipb ON gip.PROFILE_NAME = gipb.PROFILE_NAME
+				INNER JOIN G_BUSINESS_UNIT_EXT gbuext ON gipb.BUSINESS_UNIT = gbuext.BUSINESS_UNIT
+			WHERE gip.MRP_TYPE = 'TIPQA' 
+				AND gip.TIME_ZONE_ID = 'UTC'
+				AND gbuext.BUSINESS_UNIT_REV = (SELECT MAX(buext2.BUSINESS_UNIT_REV) 
+												FROM G_BUSINESS_UNIT_EXT buext2 
+												WHERE buext2.BUSINESS_UNIT = gbuext.BUSINESS_UNIT);
 
 		OPEN @PROFILE_NAMES 
 			FETCH NEXT FROM @PROFILE_NAMES 
-			INTO @profileName
+			INTO @profileName, @timeZoneID 
 			
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
-                UPDATE G_INTERFACE_PROFILE SET TIME_ZONE_ID = (
-					SELECT buext.TIME_ZONE_ID FROM G_BUSINESS_UNIT_EXT buext
-					WHERE buext.BUSINESS_UNIT_REV = (SELECT MAX(buext2.BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT_EXT buext2 WHERE buext2.BUSINESS_UNIT = buext.BUSINESS_UNIT)
-					and buext.BUSINESS_UNIT = (SELECT BUSINESS_UNIT FROM G_INTERFACE_PROFILE_BU WHERE PROFILE_NAME = @profileName)
-				)
-				WHERE PROFILE_NAME = @profileName;
+			
+				BEGIN
+					UPDATE G_INTERFACE_PROFILE SET TIME_ZONE_ID = @timeZoneID
+					WHERE PROFILE_NAME = @profileName;
+				END
                 
 				FETCH NEXT FROM @PROFILE_NAMES 
-				INTO @profileName
+				INTO @profileName, @timeZoneID
+				
 			END
 		CLOSE @PROFILE_NAMES ;
 		DEALLOCATE @PROFILE_NAMES;

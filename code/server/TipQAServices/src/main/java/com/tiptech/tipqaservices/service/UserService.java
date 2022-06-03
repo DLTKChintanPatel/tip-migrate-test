@@ -1212,7 +1212,7 @@ public class UserService {
                     }
                 }
                 List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(
-                        req.getOperationCode(), req.getBusinessUnit(), req.getLoginid(),
+                        req.getOperationCode(), businessUnitList, req.getLoginid(),
                         planNumber, planRevision);
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }

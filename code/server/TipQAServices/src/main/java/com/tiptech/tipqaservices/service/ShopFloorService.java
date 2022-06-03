@@ -3754,6 +3754,13 @@ public class ShopFloorService {
 //            request.getWorkOrderOperationStep().setOperationStatus("S");
             response.setMessage(String.join("\n", wocvResponse.getResults()));
         } else {
+            //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
+            try {
+                this.updateSnTransToSpecificInstructionRelation(request);
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
+            } catch(Exception e) {
+                logger.error("SFE Operation Completion Error: ",e);
+            }
             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
             SfeBatchRecords batchRecord = null;
             long minStepSn = 0;
@@ -3869,8 +3876,6 @@ public class ShopFloorService {
                 shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
             }
 
-            this.updateSnTransToSpecificInstructionRelation(request);
-            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
             response = performCompletionUpdates(request, response);
         }
         return response;
@@ -3906,6 +3911,13 @@ public class ShopFloorService {
 //            request.getWorkOrderOperationStep().setOperationStatus("S");
             response.setMessage(String.join("\n", wocvResponse.getResults()));
         } else {
+            //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
+            try {
+                this.updateSnTransToSpecificInstructionRelation(request);
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
+            } catch(Exception e) {
+                logger.error("SFE Operation Completion Error: ",e);
+            }
             SnTransHist snTransHistRecord = new SnTransHist();
             Long snTransHistSn = null;
             Date now = dateUtils.getCurrentUTCDate();
@@ -3992,8 +4004,6 @@ public class ShopFloorService {
                 groupsToUpdate.add(workOrderGroupRecord);
                 shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
             }
-            this.updateSnTransToSpecificInstructionRelation(request);
-            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
             response = performCompletionUpdates(request, response);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG BD10CF52F399A380463F79ADCDF23BCDD1B8D17419759C2A4B41FC5AF698EAA4
+// LINT_TAG F425B7218DED521AC79C49465497122DF1A456705006A953422580822BB6D87A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,6 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -83,6 +82,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
@@ -139,6 +139,7 @@ import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
 import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
 import com.tiptech.tipqaservices.dto.SaveAgentGridMaintenanceDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
@@ -182,6 +183,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 import java.util.stream.Collectors;
 
 import static org.springframework.ldap.query.LdapQueryBuilder.query;
@@ -239,6 +242,9 @@ public class InterfaceService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private ThreadExecutorService executorService;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
@@ -683,7 +689,7 @@ public class InterfaceService {
         return response;
     }
 
-    public EmailMsgResponseDTO resendErroredEmail(ResendErroredEmailRequest request) throws SQLException, IOException {
+    public EmailMsgResponseDTO resendErroredEmail(ResendErroredEmailRequest request) throws Exception {
         EmailMsgResponseDTO response = new EmailMsgResponseDTO();
         List<GEmailMsgWeb> emailMsgList = emailMsgWebDAO.getEmailMsgWebs(request.getMsgId(), request.getBusinessUnit());
         GEmailMsgWeb emailMsg = null;
@@ -720,42 +726,14 @@ public class InterfaceService {
         
             String successMessage = "Successfully Sent" + commonMessage.replace("Error Processing", "");
             String errorMsgHeader = commonMessage;
-            try {
-                TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
-                NotificationService.sendHTMLEmail(
-                        NotificationService.createEmailSession(
-                                emailConfig.smtpServer,
-                                emailConfig.smtpPort != null ? Long.toString(emailConfig.smtpPort): "",
-                                emailConfig.smtpUserName,
-                                emailConfig.decryptPassword(emailConfig.smtpPwd),
-                                Boolean.parseBoolean(emailConfig.smtpUserAuth),
-                                Boolean.parseBoolean(emailConfig.smtpUseTLS)
-                        ),
-                        emailMsg.getFromEmail(),
-                        emailConfig.smtpUserName,
-                        emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().replace(";", ",") : "",
-                        ccList,
-                        emailMsg.getSubject(),
-                        emailMsg.getContent(),
-                        today);
-                emailMsg.setrStatus("D");
-                emailMsg.setSentDate(today);
-                emailMsg.setBothMessageText(successMessage);
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                emailMsg.setrStatus("E");
-                emailMsg.setSentDate(today);
-                String errorMessage = "";
-                if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
-                    errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", emailMsg.getRecipientCode() == null ? "": emailMsg.getRecipientCode());
-                } else {
-                    errorMessage = ex.getMessage();
-                }
-                emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
-            }
-            emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+            TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
+            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false, true);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            ExecutorService executor = executorService.getInstance();
+            Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+            emailSendingFuture.get();
             List<GEmailMsgWeb> updatedMsgs = new ArrayList<>();
-            updatedMsgs.add(emailMsg);
+            updatedMsgs.add(emailInfoDTO.getEmailMsgWeb());
             response.setgEmailMsg(emailMsgList);
         }
         return response;
