@@ -16,7 +16,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // MD > Action
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
-  ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName"
+  ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
+
+  // MD > Defect Code
+  MD_DEFECT_CODE_LIST_GRID_CONTAINER = "mdDefectCodeGridContainer",
+  MD_DEFECT_CODE_LIST_GENERIC_NAME = "mdDefectCodeGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

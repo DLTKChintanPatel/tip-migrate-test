@@ -1,35 +1,76 @@
 // LINT_TAG 12A9AE175BF5F1A0DA728B43145739FE847A09B419CF8136B31D9BD5FB9C0398
 'use strict';
 import $log from 'hlog';
-import DefectCodeController from '../defectCode.controller';
-import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, gridDoubleClick } from './../../../grid/grid.controller';
+import DataSource from 'devextreme/data/data_source';
+import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { DefectCodeListService } from './defectCodeList.service';
+import {DefectCodeDomain} from '../defectCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import {gridDoubleClick, getAllSortOptions} from '../../../tipBasicComponents/grid/grid.component'
+import {UIRouter} from '@uirouter/angular';
+import { DefectCodeCommonController } from '../defectCodeCommon.controller';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig, TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class DefectCodeListController extends DefectCodeController {
-    constructor(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, $location, $timeout, defectcodeservice, messageDialogBoxService) {
-        super(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.fromState = $stateParams.fromState;
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
+
+@Component({
+	selector: 'defect-code-list',
+	templateUrl: './defectCodeList.html'
+  })
+export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy {
+    defectCodeListService: DefectCodeListService;
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridDataResults: any[];
+    mapSource: DataSource;
+    domain: DefectCodeDomain;
+    gridListConfig: TipGridConfig<any>;
+    dataService: DataService;
+    uiRouter: UIRouter;
+    defectCodeRowData: any;
+    vari: any[];
+    defectCodeGridHelper: GridHelper;
+    filter: any;
+    sortOptions: any;
+    firstLoad: boolean;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+
+    constructor(defectCodeListService: DefectCodeListService, dataService: DataService,
+        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("defectCodeList", dataService, uiRouter, defectCodeDomain, rootScope);
+        
         this.defectCodeListService = defectCodeListService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.defectCodeService = defectcodeservice;
-        this.domain = defectcodedomain;
-        this.gridListGenericName = this.enums.MD_DEFECT_CODE_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.MD_DEFECT_CODE_LIST_GRID_CONTAINER;
+        this.domain = defectCodeDomain;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_DEFECT_CODE_LIST_GENERIC_NAME;
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_DEFECT_CODE_LIST_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfigs(this);
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.updateGridRow();
-        } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-            self.createMapSource();
-            self.updateGridRow();
-        } );
 
         this.activate();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.updateGridRow();
+        });
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+            this.createMapSource();
+            this.updateGridRow();
+        });
+    }
+
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.defectCodeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     activate() {
@@ -41,33 +82,31 @@ class DefectCodeListController extends DefectCodeController {
     }
 
     createMapSource() {
-        this.domain.mapSource = new DevExpress.data.DataSource({
+        this.domain.mapSource = new DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
+        this.domain.gridDataResults = this.domain.originalGridData;
         this.sortOptions = null;
         this.filter = null;
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-        });
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
     }
 
     getListGridConfigs (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.paging = {
-            "pageSize": 8
-        };
+        // gridConfig.editing = {
+        //     "mode": 'row'
+        // };
+        // gridConfig.paging = {
+        //     "pageSize": 8
+        // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -105,13 +144,13 @@ class DefectCodeListController extends DefectCodeController {
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData.length > 0) {
-                self.domain.currentSelectedRecord = e.selectedRowsData[0];
-                self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
-            }
-        };
+        // gridConfig.onSelectionChanged = ( e ) => {
+        //     $log.info( 'onSelectionChanged', e );
+        //     if (e.selectedRowsData.length > 0) {
+        //         self.domain.currentSelectedRecord = e.selectedRowsData[0];
+        //         self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+        //     }
+        // };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -123,17 +162,16 @@ class DefectCodeListController extends DefectCodeController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
-        };
+        // gridConfig.stateStoring = this.defectCodeGridHelper.initGridStateStoring();
+        // gridConfig.toolbar = this.defectCodeGridHelper.getToolBarConfig(gridConfig.columns);
+
         return gridConfig;
     }
 
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = this.domain.dataGrid.getGridInstance()
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
@@ -154,7 +192,7 @@ class DefectCodeListController extends DefectCodeController {
     }
 
     getListGridColumns(lang) {
-        let columns = [
+        let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
@@ -349,11 +387,9 @@ class DefectCodeListController extends DefectCodeController {
             }
         ];
         if (!this.userData.licenseInfo.fleetManagement) {
-            let index = columns.findIndex(column => column.dataField == 'appliesToMtbfReporting');
-            columns.splice(index, 1);
+            // let index = columns.findIndex(column => column.dataField == 'appliesToMtbfReporting');
+            // columns.splice(index, 1);
         }
         return columns;
     }
 }
-
-export default DefectCodeListController;

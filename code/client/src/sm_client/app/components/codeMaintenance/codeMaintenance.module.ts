@@ -5,6 +5,7 @@ import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
 import { ActionModule } from "./action/action.module";
+import { DefectCodeModule } from "./defectCode/defectCode.module";
 
 @NgModule({
   imports: [
@@ -12,7 +13,8 @@ import { ActionModule } from "./action/action.module";
     MachineCodeModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
-    ActionModule
+    ActionModule,
+    DefectCodeModule,
   ],
   entryComponents: []
 })

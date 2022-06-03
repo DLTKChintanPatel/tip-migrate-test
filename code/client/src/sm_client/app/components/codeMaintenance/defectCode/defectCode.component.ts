@@ -1,114 +1,114 @@
 // LINT_TAG B7E29A92042C148F7F3714D1E528D807057D909100E6AE1F8F4C7D365103EB8B
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
 
-class DefectCodeController extends CodeMaintenanceController {
-    constructor(defectcodeservice, dataService, $state, defectcodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('defectCode', dataService, defectcodedomain, $state, $stateParams, $q, $scope);
-        this.domain = defectcodedomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+import {UIRouter} from '@uirouter/angular';
+import {DefectCodeService} from './defectCode.service';
+import {DefectCodeDomain} from './defectCode.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { DefectCodeCommonController } from './defectCodeCommon.controller';
+import { showModal } from '../../../utils/htmlComponentUtils';
+import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
+// import { SaveDefectCodeResponseDTO } from '../../../common/dataservice/dto/saveDefectCodeResponseDTO.model';
+// import { SaveDefectCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDefectCodeRequestDTO.model';
+
+@Component({
+	selector: 'defect-code',
+    templateUrl: './defectCode.html',
+    providers: [dataServiceProvider]
+  })
+export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
+    domain : DefectCodeDomain;
+    dataService : DataService;
+    defectCodeService : DefectCodeService;
+    vari : any[];
+    messageDialogBoxService : MessageDialogBoxService;
+    uiRouter : UIRouter;
+    rootScope: any;
+
+    constructor(defectCodeService: DefectCodeService, dataService: DataService,
+        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("defectCode", dataService, uiRouter, defectCodeDomain, rootScope);
+        this.domain = defectCodeDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.defectCodeService = defectcodeservice;
+        this.defectCodeService = defectCodeService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.rootScope = rootScope;
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
+        // if ( !this.vari ) {
+        //     this.initLanguage( $timeout );
+        // }
 
         this.validateUnAuthorizedAccess("MDfrmDefect953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
+        // if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+        //     this.domain.viewOnly = false;
+        // } else {
+        //     this.domain.viewOnly = true;
+        // }
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+        // let self = this;
+        // $scope.$on('UPDATE_LANG', function (event, arg) {
+        //     self.vari = self.dataService.returnLanguage();
+        // });
+        // $scope.$on('tip:logout', (event) => {
+        //     $log.info("OperationCodeController tip:logout");
+        //     this.removeOrAddListeners(false);
+        //     var doLogout = this.cleanup("tip:logout");
+        //     if ( angular.isUndefined(doLogout) ) {
+        //         doLogout = true;
+        //     }
+        //     if (doLogout) {
+        //         this.logout(true);
+        //     } else {
+        //         this.springlogout();
+        //     }
+        // });
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('SAVE_DATA');
     }
 
-    saveData(record) {
-        let params = {
-            "isNew":          this.domain.newRecord,
-            "defectRecord":   record,
-            "businessUnit":   this.userData.businessUnit,
-            "isReactivating": false
-        };
-
-        this.dataService.saveUpdateDefectCode( params )
-            .then( data => {
-                $log.info( 'saveUpdateDefectCode: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.getVariMessage(data.data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    let defectRecord = data.data.defectRecord;
-                    if (this.domain.newRecord) {
-                        this.domain.originalGridData.push(defectRecord);
-                        this.domain.gridDataResults.push(defectRecord);
-                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
-                    } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                        if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, defectRecord);
-                        }
-                        this.domain.gridDataResults[this.domain.currentRecordIndex] = defectRecord;
-                    }
-                    this.domain.currentSelectedRecord = defectRecord;
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
-    }
+    
 
     cancelData() {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        showModal("#cmWarningDelete");
     }
 
     deleteSegment() {
@@ -127,8 +127,8 @@ class DefectCodeController extends CodeMaintenanceController {
                     params.defectRecord.RStatus = "A";
                     let warningMessage = this.getVariMessage(data.data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                    this.rootScope.$broadcast("SET_WARNING_MESS", warningMessage);
+                    showModal("#warningMess");
                 } else {
                     this.removeFromGrid();
                 }
@@ -156,8 +156,8 @@ class DefectCodeController extends CodeMaintenanceController {
                                 params.defectRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.data.message);
                                 warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                                angular.element('#warningMess').modal('show');
+                                this.rootScope.$broadcast("SET_WARNING_MESS", warningMessage);
+                                showModal("#warningMess");
                             } else {
                                 this.removeFromGrid();
                             }
@@ -178,7 +178,7 @@ class DefectCodeController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -207,11 +207,6 @@ class DefectCodeController extends CodeMaintenanceController {
         this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
-    }
-
     allowPrev () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
@@ -219,18 +214,4 @@ class DefectCodeController extends CodeMaintenanceController {
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-
-    navToListTab() {
-        this.$state.go('app.codemaintenance.defectcode.defectcodelist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.defectcode.defectcodequery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.defectcode.defectcodeformview');
-    }
 }
-
-export default DefectCodeController;
