@@ -1,4 +1,4 @@
-// LINT_TAG 1373B301ABCCE914C40BE57927E2CF6941AFA471564D5934486D6E8973EE5525
+// LINT_TAG 44D9205D2B262057097F1592FBE3B2A2BF1B38647D1E0E331ECE9CEDC3307E94
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
@@ -63,6 +63,8 @@ public class FmeListResultDTO extends FmeRecord {
     private String riskPriorityMedColor;
     private String riskPriorityHighColor;
     private String riskPriorityExtrColor;
+    
+    private String fmeProjectDesc;
 
 
     private List<CustomDataDTO> additionalFields;
@@ -184,6 +186,7 @@ public class FmeListResultDTO extends FmeRecord {
         this.setRiskPriorityMedColor((String) item[index++]);
         this.setRiskPriorityHighColor((String) item[index++]);
         this.setRiskPriorityExtrColor((String) item[index++]);
+        this.setFmeProjectDesc((String) item[index++]);
 
         if ( selects.size() > 0 ) {
             this.additionalFields = new ArrayList<>();
@@ -603,5 +606,13 @@ public class FmeListResultDTO extends FmeRecord {
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
+    }
+
+    public String getFmeProjectDesc() {
+        return fmeProjectDesc;
+    }
+
+    public void setFmeProjectDesc(String fmeProjectDesc) {
+        this.fmeProjectDesc = fmeProjectDesc;
     }
 }

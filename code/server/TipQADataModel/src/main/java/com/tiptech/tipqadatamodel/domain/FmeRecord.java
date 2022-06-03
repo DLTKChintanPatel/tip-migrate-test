@@ -1,4 +1,4 @@
-// LINT_TAG FCB62E17B51570409463DCC94ABF4D39A056A092E0C19BD9B2842D3F8B9FF04B
+// LINT_TAG 87A6D5C8CA3ED88A729CCDF5F698EFF06CE6494FD557DF838DAF6DE35947821D
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -107,6 +107,7 @@ public class FmeRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long fmeRecordPk;
+    private String fmeProjectDesc; //Non-DB field
 
   public long getFmesn() {
     return fmesn;
@@ -714,5 +715,13 @@ public class FmeRecord extends DomainBase {
 
   public void setFmeRecordPk(long fmeRecordPk) {
     this.fmeRecordPk = fmeRecordPk;
+  }
+
+  public String getFmeProjectDesc() {
+    return fmeProjectDesc;
+  }
+
+  public void setFmeProjectDesc(String fmeProjectDesc) {
+    this.fmeProjectDesc = fmeProjectDesc;
   }
 }
