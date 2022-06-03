@@ -1,4 +1,4 @@
-// LINT_TAG C931C3F76190DFA89784E8976ED94254D599A9EF20FC2429C33DB8121CADF56B
+// LINT_TAG 87AD6DA37045D2ACC91B3ABC1F7DE8C38E81199E11AB0F75554BAC1B74BAF397
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -732,9 +732,7 @@ public class TemperatureControlledMaterialService {
                     }
 
                     saveObjectList.add(transactionRecord);
-                    if(isNull(record.getTransactionIn()) || record.getTransactionIn()) {
-                        saveObjectList.add(transactionOutRecord);
-                    }
+                    saveObjectList.add(transactionOutRecord);
                     temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (StringHelper.isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
 
@@ -855,8 +853,8 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
 
                 TcmTransaction newTransactionOut = new TcmTransaction();
-                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut);
-                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut);
+                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut, "transactionSn");
+                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut, "transactionSn");
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                 newTransactionOut.setTransactionSn(zNextIdTransactionSn.getNextId());
                 newInventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());

@@ -1,4 +1,4 @@
-// LINT_TAG 1DE5230766C14118FCFB314F0B28C295EF2170D8B8E3DA7792B2B10CCA48D654
+// LINT_TAG 590CA60E23F23241A36210BCF05B37D206BC4D8586D197FE8A1BB9CDC65A3C37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -333,6 +333,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -602,6 +603,9 @@ public class ShopFloorService {
 
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -3750,6 +3754,13 @@ public class ShopFloorService {
 //            request.getWorkOrderOperationStep().setOperationStatus("S");
             response.setMessage(String.join("\n", wocvResponse.getResults()));
         } else {
+            //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
+            try {
+                this.updateSnTransToSpecificInstructionRelation(request);
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
+            } catch(Exception e) {
+                logger.error("SFE Operation Completion Error: ",e);
+            }
             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
             SfeBatchRecords batchRecord = null;
             long minStepSn = 0;
@@ -3865,8 +3876,6 @@ public class ShopFloorService {
                 shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
             }
 
-            this.updateSnTransToSpecificInstructionRelation(request);
-            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
             response = performCompletionUpdates(request, response);
         }
         return response;
@@ -3902,6 +3911,13 @@ public class ShopFloorService {
 //            request.getWorkOrderOperationStep().setOperationStatus("S");
             response.setMessage(String.join("\n", wocvResponse.getResults()));
         } else {
+            //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
+            try {
+                this.updateSnTransToSpecificInstructionRelation(request);
+                updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
+            } catch(Exception e) {
+                logger.error("SFE Operation Completion Error: ",e);
+            }
             SnTransHist snTransHistRecord = new SnTransHist();
             Long snTransHistSn = null;
             Date now = dateUtils.getCurrentUTCDate();
@@ -3988,8 +4004,6 @@ public class ShopFloorService {
                 groupsToUpdate.add(workOrderGroupRecord);
                 shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
             }
-            this.updateSnTransToSpecificInstructionRelation(request);
-            updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
             response = performCompletionUpdates(request, response);
         }
         return response;
@@ -4448,6 +4462,9 @@ public class ShopFloorService {
         ghostTransRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
         ghostTransRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
         ghostTransRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getCurrentWoOperationStep().getHostMrpType())) {
+            timeZoneConvertService.convertTimeZoneForGHostTrans(ghostTransRecord);
+        }
         inspectionDAO.saveGHostTrans(ghostTransRecord);
     }
 
@@ -5768,6 +5785,9 @@ public class ShopFloorService {
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 hostTrans.setInspBy(userInfo.getLoginId());
+                if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
+                    timeZoneConvertService.convertTimeZoneForGHostTrans(hostTrans);
+                }
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
                 // project requires no gHost trans disp
                 GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
@@ -5784,6 +5804,9 @@ public class ShopFloorService {
                     hostTransDisp.setLotCode(material.getLotNumber());
                     hostTransDisp.setSerialNum(material.getSerialnum());
                     hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
+                    if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(request.getHostMrpType())) {
+                        timeZoneConvertService.convertTimeZoneForGHostTransDisp(hostTransDisp);
+                    }
                     inspectionDAO.saveGHostTransDisp(hostTransDisp);
                 }
             }

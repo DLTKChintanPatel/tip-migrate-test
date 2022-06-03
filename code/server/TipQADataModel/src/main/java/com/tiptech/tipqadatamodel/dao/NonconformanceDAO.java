@@ -1,4 +1,4 @@
-// LINT_TAG CCA62D8AA5F8ADDAABB83AB99500D414AC1A4209B58F6CCABB0C9E7F642E4CA4
+// LINT_TAG BCCE915167E21DE54AFF2D3DBCA83540070B5EA0915FB888AFBD6B0806977BBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -166,6 +166,9 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private RiSerialsDAO riSerialsDAO;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
 
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
@@ -1976,6 +1979,7 @@ public class NonconformanceDAO extends BaseDAO {
         String opControlInspection = "F";
         String opControlManufacturing = "F";
         String opControlOsp = "F";
+        String mrpTypeForTimeZoneConversion = null;
 
         if(!isNull(steps)) {
             if(!isNull(steps.getHostOrganization()) && !steps.getHostOrganization().isEmpty()) {
@@ -1993,6 +1997,12 @@ public class NonconformanceDAO extends BaseDAO {
             if(!isNull(steps.getOpControlOsp()) && !steps.getOpControlOsp().isEmpty()) {
                 opControlOsp = steps.getOpControlOsp();
             }
+
+            mrpTypeForTimeZoneConversion = steps.getHostMrpType();
+        }
+        String timeZoneId = null;
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
+            timeZoneId = interfaceDAO.getTimeZoneFromInterfaceProfile(aNonconformance.getBusinessUnit(), session);
         }
 
         StringBuilder sql = new StringBuilder(2048);
@@ -2036,8 +2046,14 @@ public class NonconformanceDAO extends BaseDAO {
         if (outboundType != null) {
             query.setParameter("QTY_MRB", aNonconformance.getNcQtyNc());
         }
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        Date ncDateCls = aNonconformance.getNcDateCls();
+        if (!StringHelper.isNullorEmpty(timeZoneId)) {
+            ncDateCls = dateUtils.convertToBuTimeZone(ncDateCls, timeZoneId);
+            currentDate = dateUtils.convertToBuTimeZone(currentDate, timeZoneId);
+        }
         if(aNonconformance.getNcDateCls() != null) {
-            query.setParameter("DATE_COMPLETED", aNonconformance.getNcDateCls());
+            query.setParameter("DATE_COMPLETED", ncDateCls);
         }
         query.setParameter("LOCATION", aNonconformance.getNcLocation() == null ? "" : aNonconformance.getNcLocation());
         query.setParameter("TRANSTAT", "R");
@@ -2102,7 +2118,6 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);
         query.setParameter("HOLD_STATUS", holdStatus);  //JPC 12/27/15
-        Date currentDate = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", currentDate);  //JPC 12/27/15
 
         query.executeUpdate();
@@ -2118,6 +2133,11 @@ public class NonconformanceDAO extends BaseDAO {
         long recordCount;
         String TraceableSubSelect;
         String fromTable;
+
+        String timeZoneId = null;
+        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(aNonconformance.getHostMrpType())) {
+            timeZoneId = interfaceDAO.getTimeZoneFromInterfaceProfile(aNonconformance.getBusinessUnit(), session);
+        }
 
         //JPC Get the current status of the NC and use that to determine what table to query for serials
         if(aNonconformance.getNcStatus().equalsIgnoreCase("NEW")) {
@@ -2187,7 +2207,11 @@ public class NonconformanceDAO extends BaseDAO {
         }
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCNUMBER", aNonconformance.getNcnumber());
-        query.setParameter("DATE_MODIFIED", dateUtils.getCurrentSQLDate());  //JPC 12/27/15
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        if (!StringHelper.isNullorEmpty(timeZoneId)) {
+            currentDate = dateUtils.convertToBuTimeZone(currentDate, timeZoneId);
+        }
+        query.setParameter("DATE_MODIFIED", currentDate);  //JPC 12/27/15
         query.setParameter("G_HOST_TRANS_PK", gHostTransPk);  //JPC 12/27/15
 
         query.executeUpdate();

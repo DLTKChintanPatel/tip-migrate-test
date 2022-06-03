@@ -1,4 +1,4 @@
-// LINT_TAG 32DB332749C3F6486B32CBA36024A5CFCF18E9FE497BEEDF15C41847D1C1B7D0
+// LINT_TAG 5DBC25CDC6077594FC644809B1CFCD60D725B6226D7A7EAF0BAD67D766E75CB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,7 @@ import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.TIPException;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -300,6 +301,9 @@ public class TCMInventoryMasterService {
     @Autowired
     private UserDAO userDAO;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -353,7 +357,7 @@ public class TCMInventoryMasterService {
             lotCode = workOrder;
         }
         inventory.setLotCode(lotCode);
-        inventory.setContainer(String.valueOf(tcmInventoryDAO.getNextContainerVal(lotCode, businessUnit) + 1));
+        inventory.setContainer(String.valueOf(tcmInventoryDAO.getNextContainerVal(lotCode, businessUnit, partNumber) + 1));
         inventory.setInventoryItemNumber(inventory.getLotCode() + "/" + inventory.getContainer());
     }
 
@@ -843,8 +847,8 @@ public class TCMInventoryMasterService {
         tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventory, false);
     }
 
-    public long getMaxContainerVal(String lotCode) {
-        long response = tcmInventoryDAO.getNextContainerVal(lotCode, userInfo.getBusinessUnit());
+    public long getMaxContainerVal(String lotCode, String partNumber) {
+        long response = tcmInventoryDAO.getNextContainerVal(lotCode, userInfo.getBusinessUnit(), partNumber);
         return response;
     }
 
@@ -1221,6 +1225,9 @@ public class TCMInventoryMasterService {
                     gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                     gHostTrans.setInvAbbrev(gLotTransResponse.gLotTransactions.getInvAbbr());
                     gHostTrans.setInspBy(userInfo.getLoginId());
+                    if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(gLotTransResponse.gLotTransactions.getHostMrpType())) {
+                        timeZoneConvertService.convertTimeZoneForGHostTrans(gHostTrans);
+                    }
                     gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
 
                     GHostTransDisp gHostTransDisp = new GHostTransDisp();
@@ -1236,6 +1243,9 @@ public class TCMInventoryMasterService {
                     gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
                     //gHostTransDisp.setSerialNum();
                     gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());
+                    if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(gLotTransResponse.gLotTransactions.getHostMrpType())) {
+                        timeZoneConvertService.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+                    }
                     gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
                 }
             }

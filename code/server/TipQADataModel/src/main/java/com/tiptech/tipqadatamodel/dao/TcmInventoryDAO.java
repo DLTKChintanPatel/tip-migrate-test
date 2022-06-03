@@ -423,12 +423,13 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public long getNextContainerVal(String lotCode, String businessUnit) {
+    public long getNextContainerVal(String lotCode, String businessUnit, String partNumber) {
         StringBuilder sql = new StringBuilder(200);
-        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND BUSINESS_UNIT = :businessUnit");
+        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND PART_NUMBER = :partNumber AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("lotCode", lotCode);
+        query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
         long response = -1;
         try{
@@ -1279,7 +1280,7 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory response = null;
         RiTransact riTransact = getRiTransact(riTransactPk);
         if(riTransact != null) {
-            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.getInventoryItemNumber(), businessUnitList);
+            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.getInventoryItemNumber(), riTransact.getPartNumber(), businessUnitList);
             if(inventoryList != null && !inventoryList.isEmpty()) {
                 response = inventoryList.get(0);
             }
@@ -1295,18 +1296,19 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, List<String> businessUnitList) {
+    public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, String partNumber, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        return getAssociatedInventoryForTransact(session, inventoryNumber, businessUnitList);
+        return getAssociatedInventoryForTransact(session, inventoryNumber, partNumber, businessUnitList);
     }
     
     @Transactional
-    public List<TcmInventory> getAssociatedInventoryForTransact(Session session, String inventoryNumber, List<String> businessUnitList) {
+    public List<TcmInventory> getAssociatedInventoryForTransact(Session session, String inventoryNumber, String partNumber,List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
         Root<TcmInventory> root = criteria.from(TcmInventory.class);
         final List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("inventoryItemNumber"), inventoryNumber));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = session.createQuery(criteria).getResultList();

@@ -79,7 +79,7 @@ and open the template in the editor.
       </column>
     </property>
     <property name="taskApprovalRequired" type="string">
-      <column length="1" name="TASK_APPROVAL_REQUIRED" default="'F'">
+      <column length="1" name="TASK_APPROVAL_REQUIRED" default="'F'" not-null="true">
         <comment>One character field indicating if approval is required for the record.</comment>
       </column>
     </property>

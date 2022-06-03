@@ -11422,3 +11422,4 @@ INVENTORY_IN_STATUS = Inventory In Status
 INVENTORY_OUT_STATUS = Inventory Out Status
 PLEASE_SELECT_AN_INVENTORY_OUT_STATUS = Please select a valid Inventory Out Status Code before continuing
 SLD_NEW_PROJECT_DESC = New - Project Description
+COPY_PRN_TO_NEW_RECORD = Include Pre Release Number in Copy
