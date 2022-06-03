@@ -1,4 +1,4 @@
-// LINT_TAG 67C6E9122743359D50C15D96F9DBFE4BE974AB39EBF5455F1799658F91F69C6D
+// LINT_TAG BA363BAF89F12137BEB2F65E6C05A1E3C8B32DDAB3F04EB8B394F292DCF195C2
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -875,12 +875,12 @@ class RskTaskPlanController extends RiskManagementController {
             let foundItem = this.originalRskTaskPlanGridData.find(item1 => item1.rskTaskPlanPk == item.rskTaskPlanPk);
             if (foundItem) {
                 foundItem.revision = item.revision;
-                foundItem.previousTaskPlanMtsn = foundItem.taskPlanMtsn != item.taskPlanMtsn ? item.taskPlanMtsn : 0;
+                foundItem.taskPlanMtsnToDelete = foundItem.taskPlanMtsn != item.taskPlanMtsn ? item.taskPlanMtsn : null;
             }
         });
         this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length, ...angular.copy(this.originalRskTaskPlanGridData));
         this.saveTaskPlans().then((data) => {
-            this.rskTaskPlanGridData.forEach(row => row.previousTaskPlanMtsn = 0);
+            this.rskTaskPlanGridData.forEach(row => row.taskPlanMtsnToDelete = null);
             this.navBackToRskProcessing();
         });
     }
@@ -917,7 +917,7 @@ class RskTaskPlanController extends RiskManagementController {
             "taskPlanMtsn":          null,
             "taskPlanText":          null,
             "isTaskPlanTextRevised": "F",
-            "previousTaskPlanMtsn":  0
+            "taskPlanMtsnToDelete":  null
         };
 
         nullFields.forEach(field => {
