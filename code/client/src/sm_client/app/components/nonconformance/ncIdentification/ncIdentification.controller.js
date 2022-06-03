@@ -1,4 +1,4 @@
-// LINT_TAG 141CDECD2B2A2FF84BFAFE3FF30C1B86FEA09B76FDD0867E4756CDA9616CA674
+// LINT_TAG D739FC6CF359382D4EE39BD0F25C912A9CAE689768188B495252288E4EBCCDE1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -122,7 +122,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.scope = $scope;
         this.partInfo = {};
         this.currentWorkflow = {};
@@ -1094,9 +1094,9 @@ class NcIdentificationController extends NonconformanceController {
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
                     if (data.data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if (data.data.contactList[1]) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
