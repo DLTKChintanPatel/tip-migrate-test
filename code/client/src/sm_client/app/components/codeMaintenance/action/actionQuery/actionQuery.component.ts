@@ -45,7 +45,7 @@ export class ActionQuery extends ActionCommonController implements OnInit, OnDes
         let params = {
             "actionCode":          this.domain.query.actionCode,
             "actionCodeDesc":      this.domain.query.actionCodeDesc,
-            "isReplacementAction": this.domain.query.isReplacementAction ? 'T' : !this.domain.query.isReplacementAction ? 'F' : null,
+            "isReplacementAction": this.domain.query.isReplacementAction ? 'T' : !this.isNullOrUndefined(this.domain.query.isReplacementAction) ? 'F' : null,
             "rstatus":             this.domain.query.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
             "queryLbu":            this.domain.query.usingChildren
