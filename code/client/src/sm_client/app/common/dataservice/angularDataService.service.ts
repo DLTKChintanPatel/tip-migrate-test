@@ -30,6 +30,10 @@ import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO
 import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model';
 import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
 import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
+import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
+import { DesignAuthorityUpdateResponseDTO } from './dto/designAuthorityUpdateResponseDTO.model';
+import { DesignAuthorityListRequestDTO } from './dto/designAuthorityListRequestDTO.model';
+import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -163,6 +167,14 @@ export class AngularDataService {
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
+    }
+
+    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+    }
+
+    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
     }
  
     getMemo(memoRequestDto : MemoRequestDTO) {
