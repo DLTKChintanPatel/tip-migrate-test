@@ -47,7 +47,8 @@
 <div *ngIf="element.elementType == 'input' && !element.embeddedHtml" [hidden]="!element.isVisible">
 	<div class="row has-feedback tipui-has-feedback">
 		<div class="col-sm-12">
-			<tipqa-ui-label [(element)]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tip-qa-ui-label [(element)]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<!-- <div style="float: right;" *ngIf="element.typeCodeSetup" [ngClass]="{'div-not-active': element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div> -->
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
 				[disabled]="element.disableMachineEvent && element.disableMachineEvent($event, element)" 
@@ -56,7 +57,7 @@
 				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang.ACCEPT }}</button>
 			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
-				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" capitalize="true" 
+				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" capitalize="{{element.isReadOnly}}" 
 				(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
@@ -69,7 +70,7 @@
 				(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)"></span>
 			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" 
-				[ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && !element.showSearch}">
+				[ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || !element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && element.showSearch}">
 				<i class="fa fa-external-link"></i>
 			</span>
 		</div>

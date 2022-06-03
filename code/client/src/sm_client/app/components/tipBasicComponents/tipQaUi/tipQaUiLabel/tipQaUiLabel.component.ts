@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import lodash from 'lodash';
-import { TipQaUiElement } from '../tipQaUi/tipqaUi.types';
+import { TipQaUiElement } from '../tipqaUi.types';
 
 @Component({
-  selector: 'tipQa-ui-label',
+  selector: 'tip-qa-ui-label',
   templateUrl: './tipQaUiLabel.html'
 })
 
@@ -41,7 +41,6 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
             this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
             this.setDisplayLabelId();
         }
-        this.elementChange.emit(this.element);
     }
 
     initialize() {

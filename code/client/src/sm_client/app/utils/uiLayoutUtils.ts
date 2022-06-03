@@ -428,35 +428,6 @@ class UiLayoutUtils {
             }
         });
     }
-
-    // bind the desired method to the tip qa ui element event, passing nothing to the method.
-    bindEventNoArg(scope: object, method : string) {
-        return (event: Event, element: TipQaUiElement) => {
-            scope[method]();
-        };
-    }
-
-    // bind the desired method to the tip qa ui element event, passing the event to the method.
-    bindEventWithEventArg(scope: object, method : string) {
-        return (event: Event, element: TipQaUiElement) => {
-            scope[method](event);
-        };
-    }
-
-    // bind the desired method to the tip qa ui element event, passing the event and element to the method.    
-    bindEventWithEventAndElementArg(scope: object, method : string) {
-        return (event: Event, element: TipQaUiElement) => {
-            scope[method](event, element);
-        };
-    }
-
-    // bind the desired method to the tip qa ui element event, passing element to the method.    
-    bindEventWithElementArg(scope: object, method : string) {
-        return (event: Event, element: TipQaUiElement) => {
-            scope[method](element);
-        };
-    }
-
 }
 
 export const uiLayoutUtils = new UiLayoutUtils();

@@ -1,5 +1,7 @@
 import LocalizationService from "src/sm_client/app/common/localizationService/localizationService";
 
+export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
+
 export type TipQaUiElement = {
     id?: number | string;
     elementType?: string;
@@ -23,20 +25,34 @@ export type TipQaUiElement = {
     canDelete?: boolean;
     isDownload?: boolean;
     showSearch?: boolean;
+    isLocked?: boolean;
+    isValidationIconDisabled?: boolean;
+    forceRequired?: boolean;
+    canFlowOver?: boolean;
+    isFlowOverIconDisabled?: boolean;
+    appliesToSi?: boolean; 
+    isAppliesToSiIconVisible?: boolean; 
+    isViewOnlyUser?: boolean; 
+    typeCodeSetup?: boolean; 
     maxlength?: number;
     dataSource?: object;
     bindValue?: string;
     cssClass?: string;
     helpdoc_key?: string;
-    ngClickEvent?: (event?: Event, element?: TipQaUiElement) => void;
-    ngEnterEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    machineEvent?: (event?: Event, element?: TipQaUiElement) => void; 
-    disableMachineEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    acceptPolingValueEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    ngChangeEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    ngBlurEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    drilldownClickEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    ngDownloadEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    deleteClickEvent?: (event?: Event, element?: TipQaUiElement) => void;   
-    externalLinkEvent?: (event?: Event, element?: TipQaUiElement) => void;   
+    validationType?: string;
+    dataSourceName?: string; // for testing
+    ngClickEvent?: TipQaUiEvent;
+    ngEnterEvent?: TipQaUiEvent;   
+    machineEvent?: TipQaUiEvent; 
+    disableMachineEvent?: TipQaUiEvent;   
+    acceptPolingValueEvent?: TipQaUiEvent;   
+    ngChangeEvent?: TipQaUiEvent;   
+    ngBlurEvent?: TipQaUiEvent;   
+    drilldownClickEvent?: TipQaUiEvent;   
+    ngDownloadEvent?: TipQaUiEvent;   
+    deleteClickEvent?: TipQaUiEvent;   
+    externalLinkEvent?: TipQaUiEvent;   
+    labelMouseEnterEvent?: TipQaUiEvent;   
+    labelMouseLeaveEvent?: TipQaUiEvent;   
+    typeCodeChangeEvent?: TipQaUiEvent;   
 }

@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<label (mouseover)="element.labelMouseEnterEvent()" (mouseout)="element.labelMouseLeaveEvent()" 
+<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" (mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)" 
     *ngIf="!element.labelEditEnabled" class="{{fontClass ? fontClass: ''}}">{{lang[displayLabelId] || element.label}}
 </label>
 <!-- <label (dblclick)="startLabelEdit($event)" *ngIf="!editable && element.labelEditEnabled" class="{{fontClass ? fontClass: ''}}">

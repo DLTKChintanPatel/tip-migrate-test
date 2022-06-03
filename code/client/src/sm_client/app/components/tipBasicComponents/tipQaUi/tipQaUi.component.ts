@@ -12,9 +12,9 @@ var currentElement = "";      //Used in helpModalListener() to hold the current 
   templateUrl: './tipQaUi.html'
 })
 
-export class TipQaUiComponent implements OnChanges {
+export class TipQaUiComponent {
     @Input() element: TipQaUiElement;
-    @Output() elementChange = new EventEmitter();
+    // @Output() elementChange = new EventEmitter();
     @Input() lang: any;
     @Input() pageScope: any;
     name: string;
@@ -23,10 +23,6 @@ export class TipQaUiComponent implements OnChanges {
     constructor(@Inject('$rootScope') rootScope: any) {
         this.name = 'tipQaUi';
         this.rootScope = rootScope;
-    }
-
-    ngOnChanges(changes: SimpleChanges): void {
-        this.elementChange.emit(this.element);
     }
 
     // checkBoxToggled (e) {
