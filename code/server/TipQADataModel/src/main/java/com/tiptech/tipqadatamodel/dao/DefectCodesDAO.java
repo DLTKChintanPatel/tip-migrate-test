@@ -1,4 +1,4 @@
-// LINT_TAG DF2E07370361368F8B9CBB010FF792BA2CCD9C26F0DCE76066711C2CA4D7781C
+// LINT_TAG 25CD6722A419C88FD93EF43C6A0A3F53FBF266148FDAA3D8A047DF5E97D4FF25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -325,8 +325,8 @@ public class DefectCodesDAO extends BaseDAO {
             cr.add(Restrictions.eq("useForExcessiveDelidding", request.getUseForExcessiveDelidding()));
         }
         
-        if(!isNullorEmpty(request.getUseForEscessiveRework())){
-            cr.add(Restrictions.eq("useForEscessiveRework", request.getUseForEscessiveRework()));
+        if(!isNullorEmpty(request.getUseForExcessiveRework())){
+            cr.add(Restrictions.eq("useForExcessiveRework", request.getUseForExcessiveRework()));
         }
         
         if(!isNullorEmpty(request.getForceCompDetails())){
