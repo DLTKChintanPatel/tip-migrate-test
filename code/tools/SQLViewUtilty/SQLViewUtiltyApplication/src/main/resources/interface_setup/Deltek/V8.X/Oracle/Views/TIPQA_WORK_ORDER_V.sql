@@ -78,5 +78,5 @@ FROM
     AND MOH.BUILD_PART_ID=HDR_RT.PART_ID
     AND MOH.BUILD_PART_RVSN_ID=HDR_RT.PART_RVSN_ID
     AND MOH.ROUT_NO=HDR_RT.ROUT_NO
-    AND MOH.S_MO_STATUS_CD <> 'F';
-WHERE MOH.S_MO_STATUS_CD NOT IN ('F', 'P') -- FIlters out unsupported statuses
+    AND MOH.S_MO_STATUS_CD <> 'F'
+WHERE MOH.S_MO_STATUS_CD NOT IN ('F', 'P'); -- FIlters out unsupported statuses
