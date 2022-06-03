@@ -45,40 +45,4 @@ export class DefectCodeCommonController extends BaseComponentController {
     navToFormViewTab() {
         this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodeformview');
     }
-
-    saveData(record) {
-        let params = {
-            "isNew":          this.domain.newRecord,
-            "defectRecord":   record,
-            "businessUnit":   this.userData.businessUnit,
-            "isReactivating": false
-        };
-
-        this.dataService.saveUpdateDefectCode( params )
-            .then( data => {
-                // $log.info( 'saveUpdateDefectCode: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.getVariMessage(data.data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-                    this.rootScope.$broadcast("SET_WARNING_MESS", warningMessage);
-                    showModal("#warningMess");
-                } else {
-                    let defectRecord = data.data.defectRecord;
-                    if (this.domain.newRecord) {
-                        this.domain.originalGridData.push(defectRecord);
-                        this.domain.gridDataResults.push(defectRecord);
-                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
-                    } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                        if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, defectRecord);
-                        }
-                        this.domain.gridDataResults[this.domain.currentRecordIndex] = defectRecord;
-                    }
-                    this.domain.currentSelectedRecord = defectRecord;
-                    this.domain.saveCancel();
-                    this.rootScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
-    }
 }

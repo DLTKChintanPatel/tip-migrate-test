@@ -8,11 +8,10 @@ import {UIRouter} from '@uirouter/angular';
 import {DefectCodeService} from './defectCode.service';
 import {DefectCodeDomain} from './defectCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { DefectCodeCommonController } from './defectCodeCommon.controller';
-import { showModal } from '../../../utils/htmlComponentUtils';
 import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
-// import { SaveDefectCodeResponseDTO } from '../../../common/dataservice/dto/saveDefectCodeResponseDTO.model';
-// import { SaveDefectCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDefectCodeRequestDTO.model';
+import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'defect-code',
@@ -26,7 +25,6 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
     uiRouter : UIRouter;
-    rootScope: any;
 
     constructor(defectCodeService: DefectCodeService, dataService: DataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -34,41 +32,13 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         super("defectCode", dataService, uiRouter, defectCodeDomain, rootScope);
         this.domain = defectCodeDomain;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
         this.defectCodeService = defectCodeService;
+        this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
-
-        // if ( !this.vari ) {
-        //     this.initLanguage( $timeout );
-        // }
 
         this.validateUnAuthorizedAccess("MDfrmDefect953", "NOT_AUTHORIZED");
-        // if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-        //     this.domain.viewOnly = false;
-        // } else {
-        //     this.domain.viewOnly = true;
-        // }
-
-        // let self = this;
-        // $scope.$on('UPDATE_LANG', function (event, arg) {
-        //     self.vari = self.dataService.returnLanguage();
-        // });
-        // $scope.$on('tip:logout', (event) => {
-        //     $log.info("OperationCodeController tip:logout");
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if ( angular.isUndefined(doLogout) ) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
     }
 
     ngOnInit(): void {
@@ -107,12 +77,14 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        showModal("#cmWarningDelete");
+        this.messageDialogBoxService.show(
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.OK).then(()=>{
+                this.deleteSegment();
+            });
     }
 
     deleteSegment() {
-        let params = {
+        let params : DefectCodeUpdateRequestDTO = {
             "isNew":          false,
             "defectRecord":   this.domain.currentSelectedRecord,
             "businessUnit":   this.userData.businessUnit,
@@ -120,15 +92,14 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         };
         params.defectRecord.RStatus = "I";
 
-        this.dataService.saveUpdateDefectCode( params )
-            .then( data => {
+        this.defectCodeService.saveUpdateDefectCode( params )
+            .subscribe(data => {
                 $log.info( 'saveUpdateDefectCode: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     params.defectRecord.RStatus = "A";
-                    let warningMessage = this.getVariMessage(data.data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-                    this.rootScope.$broadcast("SET_WARNING_MESS", warningMessage);
-                    showModal("#warningMess");
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -141,7 +112,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params : DefectCodeUpdateRequestDTO = {
                         "isNew":          false,
                         "defectRecord":   this.domain.currentSelectedRecord,
                         "businessUnit":   this.userData.businessUnit,
@@ -149,15 +120,14 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
                     };
                     params.defectRecord.RStatus = "A";
 
-                    this.dataService.saveUpdateDefectCode( params )
-                        .then( data => {
+                    this.defectCodeService.saveUpdateDefectCode( params )
+                        .subscribe(data => {
                             $log.info( 'saveUpdateDefectCode: ', data );
-                            if ( data.data.message ) {
+                            if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
-                                let warningMessage = this.getVariMessage(data.data.message);
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-                                this.rootScope.$broadcast("SET_WARNING_MESS", warningMessage);
-                                showModal("#warningMess");
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }

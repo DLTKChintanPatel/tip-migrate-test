@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import DataSource from 'devextreme/data/data_source';
-import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { DefectCodeListService } from './defectCodeList.service';
 import {DefectCodeDomain} from '../defectCode.domain';
@@ -13,14 +13,13 @@ import {UIRouter} from '@uirouter/angular';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig, TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 
 @Component({
 	selector: 'defect-code-list',
 	templateUrl: './defectCodeList.html'
   })
-export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy {
+export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectCodeListService: DefectCodeListService;
     gridListContainer: string;
     gridListGenericName: string;
@@ -86,7 +85,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.domain.gridDataResults = this.domain.originalGridData;
+        this.domain.gridDataResults = this.domain.originalGridData.slice();
         this.sortOptions = null;
         this.filter = null;
     }
@@ -98,15 +97,12 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.defectCodeListService.getListGridColumns( this.vari[0], this );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.editing = {
-        //     "mode": 'row'
-        // };
-        // gridConfig.paging = {
-        //     "pageSize": 8
-        // };
+        gridConfig.paging = {
+            "pageSize": 8
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -144,13 +140,13 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
-        // gridConfig.onSelectionChanged = ( e ) => {
-        //     $log.info( 'onSelectionChanged', e );
-        //     if (e.selectedRowsData.length > 0) {
-        //         self.domain.currentSelectedRecord = e.selectedRowsData[0];
-        //         self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
-        //     }
-        // };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+            }
+        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -162,9 +158,8 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
                 }
             }
         };
-        // gridConfig.stateStoring = this.defectCodeGridHelper.initGridStateStoring();
-        // gridConfig.toolbar = this.defectCodeGridHelper.getToolBarConfig(gridConfig.columns);
-
+        // gridConfig.stateStoring = self.defectCodeGridHelper.initGridStateStoring();
+        // gridConfig.toolbar = self.defectCodeGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -189,207 +184,5 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             }
         }
         this.updateGridRow();
-    }
-
-    getListGridColumns(lang) {
-        let columns : Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'defectCode',
-                "caption":   lang.DEFECT_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'defLongDesc',
-                "caption":   lang.DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToSn',
-                "caption":            lang.APPLIES_TO_SN,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            // {
-            //     "alignment":          'center',
-            //     "dataField":          'appliesToSpr',
-            //     "caption":            lang.APPLIES_TO_SPR,
-            //     "dataType":           'boolean',
-            //     "calculateCellValue": function (data) {
-            //         let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
-            //         return cellvalue;
-            //     },
-            // },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToCh',
-                "caption":            lang.APPLIES_TO_CH,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToNc',
-                "caption":            lang.APPLIES_TO_NC,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToFracas',
-                "caption":            lang.APPLIES_TO_CA,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToIp',
-                "caption":            lang.APPLIES_TO_IP,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToMtbfReporting',
-                "caption":            lang.APPLIES_TO_MTBF_REPORTING,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToMtbfReporting == 'T' || data.appliesToMtbfReporting == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'excludeFromDpm',
-                "caption":            lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.excludeFromDpm == 'T' || data.excludeFromDpm == true) ? true : false;
-                    return cellvalue;
-                },
-                "width": 168,
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'forceFailChain',
-                "caption":            lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true) ? true : false;
-                    return cellvalue;
-                },
-                "width": 183,
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'forceNcCreation',
-                "caption":            lang.FORCE_NC_CREATION,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.forceNcCreation == 'T' || data.forceNcCreation == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'useForExcessiveDelidding',
-                "caption":            lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.useForExcessiveDelidding == 'T' || data.useForExcessiveDelidding == true) ? true : false;
-                    return cellvalue;
-                },
-                "width": 227,
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'useForEscessiveRework',
-                "caption":            lang.DEFECT_TOWARDS_EXCESSIVE_REWORK,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.useForEscessiveRework == 'T' || data.useForEscessiveRework == true) ? true : false;
-                    return cellvalue;
-                },
-                "width": 228,
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'forceCompDetails',
-                "caption":            lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.forceCompDetails == 'T' || data.forceCompDetails == true) ? true : false;
-                    return cellvalue;
-                },
-                "width": 308,
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'componentDefect',
-                "caption":            lang.COMPONENT,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.componentDefect == 'T' || data.componentDefect == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'assembly',
-                "caption":            lang.ASSEMBLY,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.assembly == 'T' || data.assembly == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'operErrorDefect',
-                "caption":            lang.OPERATOR,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.operErrorDefect == 'T' || data.operErrorDefect == true) ? true : false;
-                    return cellvalue;
-                },
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataType":  'date',
-                "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED
-            }
-        ];
-        if (!this.userData.licenseInfo.fleetManagement) {
-            // let index = columns.findIndex(column => column.dataField == 'appliesToMtbfReporting');
-            // columns.splice(index, 1);
-        }
-        return columns;
     }
 }

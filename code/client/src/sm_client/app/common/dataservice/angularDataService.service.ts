@@ -26,6 +26,10 @@ import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.m
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
+import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
+import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model';
+import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -176,5 +180,13 @@ export class AngularDataService {
         }
 
         return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
+    }
+
+    getDefectCodesList(params: DefectCodeFindFormRequestDTO) {
+        return this.doPut<DefectCodeListResponseDTO>('find/getDefectCodesList', params);
+    }
+
+    saveUpdateDefectCode(params: DefectCodeUpdateRequestDTO) {
+        return this.doPut<DefectCodeUpdateResponseDTO>('cm/updateSaveDefectCode', params);
     }
 }
