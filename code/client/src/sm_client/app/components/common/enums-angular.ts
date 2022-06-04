@@ -21,6 +21,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Defect Code
   MD_DEFECT_CODE_LIST_GRID_CONTAINER = "mdDefectCodeGridContainer",
   MD_DEFECT_CODE_LIST_GENERIC_NAME = "mdDefectCodeGridGenericName",
+
+  // MD > Complaint Code
+  MD_COMPLAINT_CODE_LIST_GRID_CONTAINER = "mdComplaintCodeGridContainer",
+  MD_COMPLAINT_CODE_LIST_GENERIC_NAME = "mdComplaintCodeGridGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
