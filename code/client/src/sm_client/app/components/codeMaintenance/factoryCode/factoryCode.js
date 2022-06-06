@@ -6,16 +6,18 @@ import 'angular-ui-router';
 import factoryCodeComponent from './factoryCode.component';
 import 'angular-sanitize';
 import factoryCodeService from './factoryCode.svc';
-import factoryCodeQuery from './factoryCodeQuery/factoryCodeQuery';
+// import factoryCodeQuery from './factoryCodeQuery/factoryCodeQuery';
 import factoryCodeList from './factoryCodeList/factoryCodeList';
 import factoryCodeFormView from './factoryCodeFormView/factoryCodeFormView';
 import factoryCodeDomain from './factoryCode.domain';
 import 'angular-ui-sortable';
+import { FactoryCodeQuery } from './factoryCodeQuery/factoryCodeQuery.component';
+import { downgradeComponent } from '@angular/upgrade/static';
 
 let factoryCode = angular.module('factorycode', [
     'ui.router',
     'ui.bootstrap',
-    factoryCodeQuery.name,
+    // factoryCodeQuery.name,
     factoryCodeList.name,
     factoryCodeFormView.name
 ])
@@ -32,6 +34,7 @@ let factoryCode = angular.module('factorycode', [
             });
     })
 .directive('factorycode', factoryCodeComponent)
+.directive('factorycodequery', downgradeComponent({component: FactoryCodeQuery}))
 .factory('factorycodedomain', factoryCodeDomain.factory)
 .factory('factorycodeservice', factoryCodeService.factory)
 export default factoryCode;
