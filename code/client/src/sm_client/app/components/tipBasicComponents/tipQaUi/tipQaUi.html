@@ -5,7 +5,7 @@
 <div *ngIf="element.elementType == 'sectionHeader'" [hidden]="!element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
-			<h4 style="font-weight: 900;" (click)="element.ngClickEvent && element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
+			<h4 style="font-weight: 900;" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
 		</div>
 		<div class="col-sm-12">
 			<hr style="border-width: 2px; margin-top: 0px; margin-bottom: 0px; border-color: black;"/>
@@ -19,7 +19,7 @@
 <div *ngIf="element.elementType == 'label'" [hidden]="!element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
-			<h4 style="font-weight: 900;" (click)="element.ngClickEvent && element.ngClickEvent(element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
+			<h4 style="font-weight: 900;" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</h4>
 		</div>
 	</div>
 </div>
@@ -30,7 +30,7 @@
 		</div>
 	</div>
 </div>
-<!-- input: Text input field
+<!-- input: Text input field (Uppercase if not readonly)
 	Extra button/icons:
 		ValidationSetup - UI Config
 		Machine, Accept - Data Segment
@@ -47,9 +47,8 @@
 <div *ngIf="element.elementType == 'input' && !element.embeddedHtml" [hidden]="!element.isVisible">
 	<div class="row has-feedback tipui-has-feedback">
 		<div class="col-sm-12">
-			<tip-qa-ui-label [(element)]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<!-- <div style="float: right;" *ngIf="element.typeCodeSetup" [ngClass]="{'div-not-active': element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div> -->
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
 				[disabled]="element.disableMachineEvent && element.disableMachineEvent($event, element)" 
 				(click)="element.machineEvent && element.machineEvent($event, element)"> {{ lang.MACHINE }}</button>
@@ -58,16 +57,19 @@
 			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
 				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" capitalize="{{element.isReadOnly}}" 
-				(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
 				autocomplete="off" name="{{element.id}}"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" 
-				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i>
+			</span>
 			<span [hidden]="!element.isDownload" (click)="element.ngDownloadEvent && element.ngDownloadEvent($event, element)" 
-				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i>
+			</span>
 			<span [hidden]="!element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
-				(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)"></span>
+				(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)">
+			</span>
 			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" 
 				[ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || !element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && element.showSearch}">
@@ -76,3 +78,278 @@
 		</div>
 	</div>
 </div>
+<!-- input: Text input field (lowercase)
+	Extra button/icons:
+		ValidationSetup - UI Config
+		drillDownInfo
+		Download Icon
+	Available events (Except the button/icons above): 
+		ngClickEvent
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'lowercaseinput'" [hidden]="!element.isVisible">
+	<div class="row has-feedback tipui-has-feedback">
+		<div class="col-sm-12">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
+				toLowerCase="true" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" autocomplete="off"  name="{{element.id}}"/>
+			<span [hidden]="!element.isDownload" (click)="element.ngDownloadEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i>
+			</span>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+		</div>
+	</div>
+</div>
+<!-- input: Text input field (mixed case)
+	Extra button/icons:
+		ValidationSetup - UI Config
+		drillDownInfo
+		Download Icon
+	Available events (Except the button/icons above): 
+		ngClickEvent
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'mixedcaseinput'" [hidden]="!element.isVisible">
+	<div class="row has-feedback tipui-has-feedback">
+		<div class="col-sm-12">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
+				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+				autocomplete="off"  name="{{element.id}}"/>
+			<span [hidden]="!element.isDownload" (click)="element.ngDownloadEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i>
+			</span>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+		</div>
+	</div>
+</div>
+<!-- input: Text input field (with dropdown options)
+	Extra button/icons:
+		ValidationSetup - UI Config
+		drillDownInfo
+	Available events (Except the button/icons above): 
+		ngClickEvent
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'inputWithOption'" [hidden]="!element.isVisible">
+	<div class="row has-feedback tipui-has-feedback">
+		<div class="col-sm-12">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
+				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" autocomplete="off"  name="{{element.id}}" 
+				list = "listOfAvailableData"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+			<datalist id="listOfAvailableData">
+				<option *ngFor="let listData of element.dataSource[element.optionValues]; let i = index" value="{{listData}}"></option>
+			</datalist>
+		</div>
+	</div>
+</div>
+
+<!-- Query Builder elements, start -->
+
+<div *ngIf="element.elementType == 'QBinput'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none"/>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBinputUpper'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none" capitalize="true"/>
+		</div>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'QBfindtext'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none"/>
+			<span (click)="!element.isReadOnly && element.ngClickEvent2 && element.ngClickEvent2($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>
+			</span>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBfindtextUpper'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none" capitalize="true"/>
+			<span (click)="!element.isReadOnly && element.ngClickEvent2 && element.ngClickEvent2($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>
+			</span>
+		</div>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'QBinputDate'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBinputDoubledate'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue2]" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBinputNumber'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBinputDoublenumber'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
+				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBchoice'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<select [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)">
+				<optgroup [attr.label]="group.name" *ngFor="let group of element.groupedSelectionOptions">
+					<option *ngFor="let temp of group.values" [value]="temp.id">
+					  {{temp.name}}
+					</option>
+				</optgroup>
+			</select>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBchoicemulti'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
+			<select [(ngModel)]="element.dataSource[element.bindValue]" multiple class="form-control" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [disabled]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)">
+				<optgroup [attr.label]="group.name" *ngFor="let group of element.groupedSelectionOptions">
+					<option *ngFor="let temp of group.values" [value]="temp.id">
+					  {{temp.name}}
+					</option>
+				</optgroup>
+			</select>
+		</div>
+	</div>
+	<div [hidden]="!element.showCheckbox" class="row">
+		<div class="col-xs-12">
+			<label>
+				<dx-check-box id="{{element.id}}" [(value)]="element.bindCheckboxValue" (onValueChanged)="checkBoxToggled($event)" 
+					text={{lang[element.displayCheckBoxLabelID]}}>
+				</dx-check-box>
+			</label>
+		</div>
+	</div>
+</div>
+
+<div *ngIf="element.elementType == 'QBdropdown'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [disabled]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)">
+				<option *ngFor="let temp of element.dataSource[element.dropdownselection]" [value]="temp.id">
+				  {{temp.name}}
+				</option>
+			</select>
+		</div>
+	</div>
+</div>
+<div *ngIf="element.elementType == 'QBdropdownOper'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [disabled]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)">
+				<optgroup [attr.label]="group.name" *ngFor="let group of element.groupedSelectionOptions">
+					<option *ngFor="let temp of group.values" [value]="temp.id">
+					  {{temp.name}}
+					</option>
+				</optgroup>
+			</select>
+		</div>
+	</div>
+</div>
+
+<!-- Query Builder elements, end -->

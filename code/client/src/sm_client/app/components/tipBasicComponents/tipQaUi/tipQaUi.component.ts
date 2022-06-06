@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { showHelpForm } from '../../common/modalHelpDoc/helpForm.controller';
-import { TipQaUiElement } from './tipQaUi.types';
+import { TipQaDropDownSelectOptions, TipQaUiElement } from './tipQaUi.types';
+import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils'; 
 
 
 
@@ -12,7 +13,7 @@ var currentElement = "";      //Used in helpModalListener() to hold the current 
   templateUrl: './tipQaUi.html'
 })
 
-export class TipQaUiComponent {
+export class TipQaUiComponent implements OnInit{
     @Input() element: TipQaUiElement;
     // @Output() elementChange = new EventEmitter();
     @Input() lang: any;
@@ -25,38 +26,19 @@ export class TipQaUiComponent {
         this.rootScope = rootScope;
     }
 
-    // checkBoxToggled (e) {
-    //     log.info(e);
-    //     if (e.value == undefined || !e.event) {
-    //         /**
-    //          * Return - in this case, else we get into a loop
-    //          *  and go out of stack.
-    //          */
-    //         return;
-    //     }
-    //     if (e.previousValue) {
-    //         /** Handles the case when the previous value is true */
-    //         $("#" + e.element.context.id).dxCheckBox({
-    //             "value": false
-    //         });
-    //     } else {
-    //         if (e.previousValue === false) {
-    //             /** Handles the case when the previous value is defined and is false */
-    //             $("#" + e.element.context.id).dxCheckBox({
-    //                 "value": undefined
-    //             });
-    //         } else {
-    //             /** Handles the case when the previous value is undefined */
-    //             $("#" + e.element.context.id).dxCheckBox({
-    //                 "value": true
-    //             });
-    //         }
-    //     }
-    //     let element = this.$parent.vm.element;
-    //     if (element.ngChangeEvent) {
-    //         element.ngChangeEvent(element.bindValue, element.id);
-    //     }
-    // }
+    ngOnInit(): void {
+        if (this.element.dropdownselection && this.element.dataSource[this.element.dropdownselection] 
+                && this.element.dataSource[this.element.dropdownselection].length > 0) {
+            this.prepareGroupedByDropDownList(); 
+        }
+    }
+
+    checkBoxToggled (event: Event) {
+        triStateCheckBoxToggled(event);
+        if (this.element.ngChangeEvent) {
+            this.element.ngChangeEvent(event, this.element);
+        }
+    }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name, helpPage, element) {
@@ -117,6 +99,16 @@ export class TipQaUiComponent {
 
     dateToFrmtDateDetailedCorrectHours(dateObj) {
         dateToFrmtDateDetailed(dateObj);
+    }
+
+    prepareGroupedByDropDownList() {
+        if ('group' in this.element.dataSource[this.element.dropdownselection][0]) {
+            this.element.uniqueGroups = [...new Set((this.element.dataSource[this.element.dropdownselection] as TipQaDropDownSelectOptions[]).map(item => item.group))];
+            this.element.groupedSelectionOptions =  this.element.uniqueGroups.map(group => ({
+                name: group,
+                values: this.element.dataSource[this.element.dropdownselection].filter(d => d.group === group)
+            }));
+        }
     }
     
 }

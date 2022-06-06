@@ -34,12 +34,20 @@ export type TipQaUiElement = {
     isAppliesToSiIconVisible?: boolean; 
     isViewOnlyUser?: boolean; 
     typeCodeSetup?: boolean; 
+    showLabel?: boolean; 
+    showCheckbox?: boolean; 
     maxlength?: number;
     dataSource?: object;
     bindValue?: string;
+    optionValues?: string;
     cssClass?: string;
     helpdoc_key?: string;
     validationType?: string;
+    bindCheckboxValue?: boolean;
+    dropdownselection?: string; 
+    displayCheckBoxLabelID?: string; 
+    uniqueGroups?: string[]; 
+    groupedSelectionOptions?: GroupedSelectionOptions[]; 
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 
@@ -54,4 +62,19 @@ export type TipQaUiElement = {
     labelMouseEnterEvent?: TipQaUiEvent;   
     labelMouseLeaveEvent?: TipQaUiEvent;   
     typeCodeChangeEvent?: TipQaUiEvent;   
+    ngClickEvent2?: TipQaUiEvent;  
+    ngChangeCheckboxEvent?: TipQaUiEvent;  
 }
+
+export type TipQaDropDownSelectOptions = {
+    id?: string|number;
+    name?: string;
+    disabled?: boolean;
+    group?: string;
+    [key: string]: any;
+};
+
+export type GroupedSelectionOptions = {
+    groupName?: string;
+    values?: TipQaDropDownSelectOptions[]; 
+};

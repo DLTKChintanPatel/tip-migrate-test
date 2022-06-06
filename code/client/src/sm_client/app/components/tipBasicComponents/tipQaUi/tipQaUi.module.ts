@@ -5,7 +5,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { TipQaUiComponent } from "./tipQaUi.component";
 import { TipQaUiLabelModule } from "./tipQaUiLabel/tipQaUiLabel.module";
 import { ValidationSetupModule } from "./validationSetup/validationSetup.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
@@ -14,7 +15,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         BrowserModule,
         TipQaUiLabelModule,
         TipAttributeDirectivesModule,
-        ValidationSetupModule
+        ValidationSetupModule,
+        DxCheckBoxModule
     ],
     declarations: [TipQaUiComponent],
     exports: [
