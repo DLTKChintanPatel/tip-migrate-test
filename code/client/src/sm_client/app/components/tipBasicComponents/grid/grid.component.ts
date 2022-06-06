@@ -403,3 +403,22 @@ export function isGridInGroupMode (dataGrid) {
 export function getGridInstance ( containerName ) {
     return (<any>$("#" + containerName)).dxDataGrid( 'instance' );
 }
+
+export function getAllSortOptions(dataGrid) {
+    let sortOptions = [];
+    if (dataGrid) {
+        const dataSource = dataGrid.getDataSource();
+        let groupOptions = dataSource ? dataSource.group() : [];
+        let currentSortOptions = dataSource ? dataSource.sort() : [];
+        if (groupOptions) {
+            sortOptions.push(...groupOptions);
+        }
+        if (currentSortOptions) {
+            sortOptions.push(...currentSortOptions);
+        }
+    }
+    if (sortOptions.length == 0) {
+        sortOptions = null;
+    }
+    return sortOptions;
+}

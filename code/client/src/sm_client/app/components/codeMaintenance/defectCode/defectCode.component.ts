@@ -1,0 +1,187 @@
+// LINT_TAG B7E29A92042C148F7F3714D1E528D807057D909100E6AE1F8F4C7D365103EB8B
+'use strict';
+import $log from 'hlog';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {DefectCodeService} from './defectCode.service';
+import {DefectCodeDomain} from './defectCode.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
+import { DefectCodeCommonController } from './defectCodeCommon.controller';
+import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
+import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
+
+@Component({
+	selector: 'defect-code',
+    templateUrl: './defectCode.html',
+    providers: [dataServiceProvider]
+  })
+export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
+    domain : DefectCodeDomain;
+    dataService : DataService;
+    defectCodeService : DefectCodeService;
+    vari : any[];
+    messageDialogBoxService : MessageDialogBoxService;
+    uiRouter : UIRouter;
+
+    constructor(defectCodeService: DefectCodeService, dataService: DataService,
+        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("defectCode", dataService, uiRouter, defectCodeDomain, rootScope);
+        this.domain = defectCodeDomain;
+        this.dataService = dataService;
+        this.defectCodeService = defectCodeService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+
+        this.validateUnAuthorizedAccess("MDfrmDefect953", "NOT_AUTHORIZED");
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    triggerSave() {
+        this.domain.dispatchEvent('SAVE_DATA');
+    }
+
+    
+
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
+                this.domain.saveCancel();
+                this.domain.dispatchEvent('CANCEL_DATA');
+            } else {
+                this.domain.saveCancel();
+                this.navToQueryTab();
+            }
+        } else {
+            this.domain.saveCancel();
+            this.domain.dispatchEvent('CANCEL_DATA');
+        }
+    }
+
+    createNewSegment() {
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.domain.dispatchEvent('CREATE_DATA');
+    }
+
+    triggerDelete() {
+        this.messageDialogBoxService.show(
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.OK).then(()=>{
+                this.deleteSegment();
+            });
+    }
+
+    deleteSegment() {
+        let params : DefectCodeUpdateRequestDTO = {
+            "isNew":          false,
+            "defectRecord":   this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
+        };
+        params.defectRecord.RStatus = "I";
+
+        this.defectCodeService.saveUpdateDefectCode( params )
+            .subscribe(data => {
+                $log.info( 'saveUpdateDefectCode: ', data );
+                if ( data.message ) {
+                    params.defectRecord.RStatus = "A";
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.removeFromGrid();
+                }
+            } );
+    }
+
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params : DefectCodeUpdateRequestDTO = {
+                        "isNew":          false,
+                        "defectRecord":   this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
+                    };
+                    params.defectRecord.RStatus = "A";
+
+                    this.defectCodeService.saveUpdateDefectCode( params )
+                        .subscribe(data => {
+                            $log.info( 'saveUpdateDefectCode: ', data );
+                            if ( data.message ) {
+                                params.defectRecord.RStatus = "I";
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.removeFromGrid();
+                            }
+                        } );
+                }
+            });
+    }
+
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.gridDataResults.length > 0) {
+            this.domain.gridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.domain.dispatchEvent('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+    }
+
+    nextRecord() {
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+    }
+
+    firstRecord() {
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+    }
+
+    lastRecord() {
+        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+    }
+
+    allowPrev () {
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext () {
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
+    }
+}

@@ -26,7 +26,14 @@ import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.m
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
-
+import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
+import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model';
+import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
+import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.model";
+import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
+import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
+import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
 @Injectable({
     providedIn: 'root',
 })
@@ -160,7 +167,15 @@ export class AngularDataService {
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
     }
- 
+
+    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+    }
+
+    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
+        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    }
+
     getMemo(memoRequestDto : MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -176,5 +191,13 @@ export class AngularDataService {
         }
 
         return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
+    }
+
+    getDefectCodesList(params: DefectCodeFindFormRequestDTO) {
+        return this.doPut<DefectCodeListResponseDTO>('find/getDefectCodesList', params);
+    }
+
+    saveUpdateDefectCode(params: DefectCodeUpdateRequestDTO) {
+        return this.doPut<DefectCodeUpdateResponseDTO>('cm/updateSaveDefectCode', params);
     }
 }
