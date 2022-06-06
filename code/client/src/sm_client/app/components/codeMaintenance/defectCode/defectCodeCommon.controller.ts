@@ -1,0 +1,48 @@
+
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {DefectCodeDomain} from './defectCode.domain';
+import BaseComponentController from '../../baseComponent.controller';
+import { showModal } from '../../../utils/htmlComponentUtils';
+
+
+export class DefectCodeCommonController extends BaseComponentController {
+    domain: DefectCodeDomain;
+    uiRouter: UIRouter;
+
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, defectCodeDomain: DefectCodeDomain, rootScope: any) {
+        super(name, dataService, uiRouter, defectCodeDomain, rootScope);
+
+        this.domain = defectCodeDomain;
+        this.uiRouter = uiRouter;
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent("RECORD_CHANGED");
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodelist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodequery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodeformview');
+    }
+}

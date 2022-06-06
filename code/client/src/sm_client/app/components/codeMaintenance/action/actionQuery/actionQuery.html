@@ -18,7 +18,7 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <dx-check-box id="isReplacementAction" name="isReplacementAction" [(value)]="domain.query.isReplacementAction" text={{vari[0].REPLACEMENT_ACTION}}
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="isReplacementAction" name="isReplacementAction" [(value)]="domain.query.isReplacementAction" text={{vari[0].REPLACEMENT_ACTION}}
                         class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></dx-check-box>
                 </div>
             </div>

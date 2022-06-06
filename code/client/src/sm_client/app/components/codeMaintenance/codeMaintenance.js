@@ -1,4 +1,4 @@
-// LINT_TAG 74B3B80BAB6A14D205AEDC49AB995B31676A91366665E16962C5EBE51FDD0DD1
+// LINT_TAG 8FADA2D48F227A411F1DBE4778C863EEA264D7ACFBD4AAD7EDCDD2F5E1E10013
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,14 +20,11 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
-import designAuthority from './designAuthority/designAuthority';
-import defectCode from './defectCode/defectCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import complaintCode from './complaintCode/complaintCode';
 import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
@@ -88,7 +85,7 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
-import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
+//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
@@ -96,7 +93,7 @@ import changeDisposition from './changeDisposition/changeDisposition';
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
-import {downgradeComponent} from '@angular/upgrade/static';
+import { downgradeComponent } from '@angular/upgrade/static';
 // import {CountryCode} from './countryCode/countryCode.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -113,14 +110,11 @@ let codemaintenance = angular.module('app.codemaintenance', [
     binLocation.name,
     causeCode.name,
     correctiveActionCode.name,
-    designAuthority.name,
-    defectCode.name,
     dispositionCode.name,
     defectLocation.name,
     standardClosure.name,
     standardDisposition.name,
     taskCode.name,
-    complaintCode.name,
     customerMaster.name,
     workCenter.name,
     workOrderType.name,
@@ -176,7 +170,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     fracas.name,
     endUsePartModel.name,
-    mdCategoryCode.name,
+    //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,

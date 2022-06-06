@@ -1,0 +1,26 @@
+
+export class GDefectCodes {
+    GDefectCodesPk: number;
+    defectCode: string;
+    defLongDesc: string;
+    RStatus: string;
+    excludeFromDpm: string;
+    businessUnit: string;
+    appliesToFracas: string;
+    appliesToNc: string;
+    appliesToSn: string;
+    forceFailChain: string;
+    componentDefect: string;
+    assembly: string;
+    operErrorDefect: string;
+    forceNcCreation: string;
+    appliesToSpr: string;
+    useForExcessiveRework: string;
+    useForExcessiveDelidding: string;
+    appliesToIp: string;
+    forceCompDetails: string;
+    appliesToCh: string;
+    revisedBy: string;
+    dateRevised: Date;
+    appliesToMtbfReporting: string;
+}

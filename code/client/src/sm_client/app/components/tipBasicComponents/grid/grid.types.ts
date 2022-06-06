@@ -41,6 +41,7 @@ export type SelectionConfig = {
 }
 export type PagingConfig = {
     enabled?: DxoPagingComponent["enabled"]
+    pageSize?: DxoPagingComponent["pageSize"]
 }
 export type ScrollingConfig = {
     mode?: DxoScrollingComponent["mode"];

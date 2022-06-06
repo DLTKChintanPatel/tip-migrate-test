@@ -5,6 +5,10 @@ import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
 import { ActionModule } from "./action/action.module";
+import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
+import { DefectCodeModule } from "./defectCode/defectCode.module";
+import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
+import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 
 @NgModule({
   imports: [
@@ -12,7 +16,11 @@ import { ActionModule } from "./action/action.module";
     MachineCodeModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
-    ActionModule
+    ActionModule,
+    MDCategoryCodeModule,
+    DefectCodeModule,
+    ComplaintCodeModule,
+    DesignAuthorityModule,
   ],
   entryComponents: []
 })

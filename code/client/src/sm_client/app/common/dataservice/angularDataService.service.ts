@@ -24,9 +24,24 @@ import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
+import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestDTO.model';
+import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
+import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
+import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
-import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
+import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
+import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model';
+import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
+import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.model";
+import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
+import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
+import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
+import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
+import { DesignAuthorityUpdateResponseDTO } from './dto/designAuthorityUpdateResponseDTO.model';
+import { DesignAuthorityListRequestDTO } from './dto/designAuthorityListRequestDTO.model';
+import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -161,11 +176,23 @@ export class AngularDataService {
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
     }
-    
-    deleteOrReactivateSpcMachine(params: SpcMachineDeleteOrReactivateRequestDTO ) {
-        return this.doPut<BaseDTO>('spc/deleteOrReactivateSpcMachine', params);
+
+    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
     }
- 
+
+    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
+        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    }
+
+    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+    }
+
+    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
+    }
+
     getMemo(memoRequestDto : MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -181,5 +208,18 @@ export class AngularDataService {
         }
 
         return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
+    }
+    getGCategoryList(params: MDCategoryCodeQueryRequestDTO) {
+        return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params);
+    }
+    saveUpdateGCategory(params: GCategorySaveUpdateRequestDTO) {
+        return this.doPut<GCategorySaveUpdateResponseDTO>("cm/saveUpdateGCategory", params);
+    }
+    getDefectCodesList(params: DefectCodeFindFormRequestDTO) {
+        return this.doPut<DefectCodeListResponseDTO>('find/getDefectCodesList', params);
+    }
+
+    saveUpdateDefectCode(params: DefectCodeUpdateRequestDTO) {
+        return this.doPut<DefectCodeUpdateResponseDTO>('cm/updateSaveDefectCode', params);
     }
 }
