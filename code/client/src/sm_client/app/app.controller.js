@@ -122,6 +122,7 @@ class AppController extends ComponentController {
 
         this.tipQaVersion = "";
         this.tipQaBuildDate = "";
+        this.tipQAServerName = "";
         this.userService = userService;
         this.loginId;
         this.password;
@@ -1298,6 +1299,9 @@ class AppController extends ComponentController {
                 let li = this.userData.licenseInfo;
                 if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
                     this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.data.ciBuildNumber, ']');
+                }
+                if (data.data.canonicalHostName) {
+                    this.tipQAServerName = data.data.canonicalHostName;
                 }
                 this.tipQaBuildDate = data.data.buildDate;
                 angular.element("#aboutTipQA").modal("show");
