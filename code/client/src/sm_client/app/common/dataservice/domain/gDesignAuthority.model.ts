@@ -1,5 +1,5 @@
 export class GDesignAuthority {
-    GDesignAuthorityPk?: number;
+    gdesignAuthorityPk?: number;
     designAuthority?: string;
     description?: string;
     RStatus?: string;

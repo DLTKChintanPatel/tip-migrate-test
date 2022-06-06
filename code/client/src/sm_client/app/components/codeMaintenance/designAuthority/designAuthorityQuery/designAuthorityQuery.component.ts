@@ -32,10 +32,6 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         this.uiRouter = uiRouter;
         this.rootScope = rootScope;
         this.vari = this.dataService.languageObject;
-
-        // this.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        //     $log.info( 'recordChanged' );
-        // } );
     }
 
     ngOnInit(): void {

@@ -13,6 +13,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'design-authority-form-view',
@@ -27,6 +28,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     rootScope: any;
     vari: any[];
     record: GDesignAuthority;
+    newRecord: GDesignAuthority;
+    readOnly: boolean;
 
     constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super('designAuthorityFormView', dataService, uiRouter, designAuthorityDomain, rootScope);
@@ -39,14 +42,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         this.rootScope = rootScope;
         this.vari = this.dataService.languageObject;
 
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.setRecord(this.domain.currentSelectedRecord);
-        }
-
-        if (this.domain.recordEdited) {
-            this.record = {};
-            this.record.businessUnit = this.userData.businessUnit;
-        }
+        this.setCurrentRecord();
     }
 
     ngOnInit(): void {
@@ -70,10 +66,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", (event) => {
-            this.record = {};
-            this.record = {
-                businessUnit: this.userData.businessUnit,
-            };
+            this.setCurrentRecord();
         });
 
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", (event) => {
@@ -83,6 +76,19 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
  
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    setCurrentRecord() {
+        this.newRecord = {
+            designAuthority: null,
+            description: null,
+            businessUnit: this.userData.businessUnit,
+        };
+        if (this.domain.newRecord) {
+            this.setRecord(this.newRecord);
+        } else {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
     }
 
     saveData(record) {
@@ -124,6 +130,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     setRecord(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
         this.record.dateRevised = dateToFrmtDateDetailed(this.record.dateRevised);
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
     }
 
     cleanup(eventType, transitionInfo?) {

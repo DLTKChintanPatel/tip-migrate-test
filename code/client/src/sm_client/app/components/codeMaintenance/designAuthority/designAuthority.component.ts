@@ -38,20 +38,6 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
         this.userData = this.dataService.getUser().getUserData();
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmDesignAuthority953.accessType == 'E' ? false : true;
-
-        // $scope.$on('tip:logout', (event) => {
-        //     $log.info("OperationCodeController tip:logout");
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if ( angular.isUndefined(doLogout) ) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
     }
 
     ngOnInit(): void {
@@ -212,9 +198,5 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
     navToQueryTab() {
         this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthorityquery');
-    }
-
-    navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthorityformview');
     }
 }

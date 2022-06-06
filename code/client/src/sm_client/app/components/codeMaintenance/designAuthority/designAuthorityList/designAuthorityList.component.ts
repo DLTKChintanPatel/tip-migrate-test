@@ -15,6 +15,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import DevExpress from 'devextreme';
+import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 
 @Component({
     selector: 'design-authority-list',
@@ -32,9 +33,9 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     gridListGenericName: string;
     gridListContainer: string;
     designAuthorityGridHelper: GridHelper;
-    gridListConfig: TipGridConfig<any>;
-    designAuthorityGridDataSource: TipGridDataSource<any>;
-    designAuthorityGridData: any [];
+    gridListConfig: TipGridConfig<GDesignAuthority>;
+    designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
+    designAuthorityGridData: GDesignAuthority [];
 
     constructor(designAuthorityListService: DesignAuthorityListService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super('designAuthorityList', dataService, uiRouter, designAuthorityDomain, rootScope);
@@ -49,15 +50,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         this.gridListGenericName = this.enums.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
         this.gridListContainer = this.enums.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
         this.designAuthorityGridData = [];
-        
-        // this.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        //     self.updateGridRow();
-        // } );
-        // this.rootScope.$on( 'DELETE_DATA', function ( event, arg ) {
-        //     self.createMapSource();
-        //     self.updateGridRow();
-        // } );
-
         this.activate();
     }
 
@@ -89,7 +81,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
         )
-
         this.loadData();
     }
 
@@ -99,8 +90,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         } else {
             this.designAuthorityGridData = [];
         }
-
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.gridListConfig = this.getListGridConfigs();
     }
 
 
@@ -110,23 +100,19 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         }
     }
 
-
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
     }
 
-    getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
+    getListGridConfigs () {
+        let gridConfig = GridComponent.getGridDefaultConfig<GDesignAuthority>(this.gridListContainer);
         gridConfig.columns = this.designAuthorityListService.getListGridColumns( this.vari[0] );
         gridConfig.stateStoring = this.designAuthorityGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.designAuthorityGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling = {
-            "mode": 'standard'
-        };
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',
@@ -134,9 +120,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             "scrollByContent": true,
             "scrollByThumb": true
         };
-        // gridConfig.editing = {
-        //     "mode": 'row'
-        // };
         gridConfig.paging = {
             "pageSize": 8
         };
@@ -146,8 +129,8 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             e.component.beginUpdate();
             superOnContentReady(e);
             this.designAuthorityGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
-                changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             this.designAuthorityGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this)
@@ -159,19 +142,19 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
-                self.domain.currentSelectedRecord = e.selectedRowsData[0];
-                self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+                this.domain.currentSelectedRecord = e.selectedRowsData[0];
+                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab();
+                    this.navToFormViewTab();
                 } else {
-                    self.domain.currentSelectedRecord = e.data;
-                    self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.data);
-                    self.changeSelectedRow();
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
                 }
             }
         };

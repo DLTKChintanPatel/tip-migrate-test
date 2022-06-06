@@ -16,4 +16,8 @@ export class DesignAuthorityCommonController extends BaseComponentController {
     navToListTab() {
         this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthoritylist');
     }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthorityformview');
+    }
 }

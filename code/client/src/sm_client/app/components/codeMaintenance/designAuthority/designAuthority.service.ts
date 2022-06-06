@@ -10,14 +10,14 @@ import { DesignAuthorityUpdateRequestDTO } from './../../../common/dataservice/d
 })
 export class DesignAuthorityService {
     angularDataService: AngularDataService;
+    
+    constructor ( angularDataService: AngularDataService ) {
+        this.angularDataService = angularDataService;
+    }
 
     saveUpdateDesignAuthority(params: DesignAuthorityUpdateRequestDTO) {
         return this.angularDataService.saveUpdateDesignAuthority(params).pipe(
           map(response => response.body)
         );
-    }
-    
-    constructor ( angularDataService: AngularDataService ) {
-        this.angularDataService = angularDataService;
     }
 }

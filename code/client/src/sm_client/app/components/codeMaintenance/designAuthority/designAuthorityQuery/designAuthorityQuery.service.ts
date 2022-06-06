@@ -9,15 +9,15 @@ import { DesignAuthorityListRequestDTO } from './../../../../common/dataservice/
     providedIn: 'root',
   })
 export class DesignAuthorityQueryService {
-    angularDataService: AngularDataService;
-
-    getDesignAuthorityList(params: DesignAuthorityListRequestDTO) {
-        return this.angularDataService.getDesignAuthorityList(params).pipe(
-          map(response => response.body)
-        );
-      }    
+    angularDataService: AngularDataService;  
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;
+    }
+
+    getDesignAuthorityList(params: DesignAuthorityListRequestDTO) {
+      return this.angularDataService.getDesignAuthorityList(params).pipe(
+        map(response => response.body)
+      );
     }
 }
