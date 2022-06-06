@@ -1,4 +1,4 @@
-// LINT_TAG FFD444AF8712F122FC6CE3103E1E10A113BDC5D5403E7DD362CACEB38655BD10
+// LINT_TAG 1E0A6F49B1A4D8BD6D722E3162059F5CC5637E7C52F77697ADE5368470CBE29B
 /**
  * Base controller class
  */
@@ -158,6 +158,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
@@ -166,6 +169,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal2').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal3').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
@@ -173,6 +179,9 @@ class ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('div.modal3').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

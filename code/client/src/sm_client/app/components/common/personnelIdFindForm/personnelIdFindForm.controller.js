@@ -1,4 +1,4 @@
-// LINT_TAG 83AB4AF40B45C44568E067138299628020CAE0BCB6744E82BB8782437BBECA61
+// LINT_TAG 649D09B37A4B1F6BC8ECF617FE92E6A524FEA021AE45BA1A4731F5EF67E84920
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class PersonnelIdFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#personnelIdQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.personnelIdListGridConfig = this.getPersonnelIdListGridConfig();
         this.personnelIdListGridData = [];

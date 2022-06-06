@@ -1,4 +1,4 @@
-// LINT_TAG 89A03BBA4314095E7321CAA556B08969E843BE33565A722532BDAC94CE23E96D
+// LINT_TAG 87CC30D43230B18A68A8EABA91C2A8E1611A3E0A0FC74C2570A52AF2501A008D
 
 'use strict';
 import $log from 'hlog';
@@ -24,6 +24,9 @@ class ExportClassificationFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#exportClassificationQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.exportClassificationListGridData = [];
         this.findForm = {};

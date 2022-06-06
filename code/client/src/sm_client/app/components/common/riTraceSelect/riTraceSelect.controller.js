@@ -1,4 +1,4 @@
-// LINT_TAG 46AF8E07324865B75FCF5C917CDD7C612F4112DBD21E0CB9D818D9618B1AFDFB
+// LINT_TAG 137FD6C4135D08277DC52F785B012665F5DA7571D33C225B3704F14C042AB037
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,6 +33,9 @@ class RiTraceSelectController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#riTraceSelect').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.riTraceListGridConfig = this.getRiTraceListGridConfig();
         this.riTraceListGridData = [];

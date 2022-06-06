@@ -1,4 +1,4 @@
-// LINT_TAG BB010CDEAEE533F794364B26ABDA6626AB81946B86F37D8901C5564F02E821E9
+// LINT_TAG E51E3BF384E22092740A49C0E3DAE7F6920FD3FBAAA816AB318FF8551BBE52D0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -34,6 +34,9 @@ class LoginIdFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#loginIdQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.loginIdListGridConfig = this.getLoginIdListGridConfig();
         this.loginIdListGridData = [];

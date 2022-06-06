@@ -1,4 +1,4 @@
-// LINT_TAG F909AD4CE60C55C8CE9BBDDF9BCD2D40ADD11D324BDE341FBC7F441BAAB46DF4
+// LINT_TAG 58228289C0E80C97A91AF0218FB39BEEC150148AE3EDCC0D850F01315CB2D673
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,9 @@ class FailureModeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#failureModeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.failureModeListGridConfig = this.getFailureModeListGridConfig(this);
         this.failureModeListGridData = [];
