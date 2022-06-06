@@ -1,4 +1,4 @@
-// LINT_TAG 47E1171DC51D61FE27B39DACB48548DD1F32BE7D55469D7BFBC29A87B62DF415
+// LINT_TAG 8FADA2D48F227A411F1DBE4778C863EEA264D7ACFBD4AAD7EDCDD2F5E1E10013
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,7 +25,6 @@ import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import complaintCode from './complaintCode/complaintCode';
 import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
@@ -88,7 +87,7 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
-import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
+//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
@@ -118,7 +117,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     standardClosure.name,
     standardDisposition.name,
     taskCode.name,
-    complaintCode.name,
     customerMaster.name,
     workCenter.name,
     workOrderType.name,
@@ -176,7 +174,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     fracas.name,
     endUsePartModel.name,
-    mdCategoryCode.name,
+    //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,

@@ -5,7 +5,9 @@ import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
 import { ActionModule } from "./action/action.module";
+import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
 import { DefectCodeModule } from "./defectCode/defectCode.module";
+import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 
 @NgModule({
@@ -15,7 +17,9 @@ import { DesignAuthorityModule } from "./designAuthority/designAuthority.module"
     CountryCodeModule,
     PartCriticalityCodeModule,
     ActionModule,
+    MDCategoryCodeModule,
     DefectCodeModule,
+    ComplaintCodeModule,
     DesignAuthorityModule,
   ],
   entryComponents: []
