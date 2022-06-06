@@ -1,4 +1,4 @@
-// LINT_TAG BCCE915167E21DE54AFF2D3DBCA83540070B5EA0915FB888AFBD6B0806977BBD
+// LINT_TAG CBEA693FDC8D0B1FB4C74E401D7B2CD89BE0E4FFE5C475F90A9E75ADD02A6E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2129,13 +2129,13 @@ public class NonconformanceDAO extends BaseDAO {
     private void updateGHostTransDisp(Nonconform aNonconformance, long transId, String masterBusinessUnit) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
-
+        GWorkOrderOperationSteps steps = getUploadSteps(session, aNonconformance);
         long recordCount;
         String TraceableSubSelect;
         String fromTable;
 
         String timeZoneId = null;
-        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(aNonconformance.getHostMrpType())) {
+        if (steps != null && EnumTypes.MRP_TYPE.TIPQA.getValue().equals(steps.getHostMrpType())) {
             timeZoneId = interfaceDAO.getTimeZoneFromInterfaceProfile(aNonconformance.getBusinessUnit(), session);
         }
 
