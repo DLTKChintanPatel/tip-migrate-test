@@ -1,4 +1,4 @@
-// LINT_TAG 5AF0C321271B5935A36DE63103A2E051FDC65236F7F68BF59ED09AC05FBED943
+// LINT_TAG FAAC2E4F034ABCEACC061385B352B3B9FAD7B1F13A2973DDCBEE241CBD2FB329
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1631,7 +1631,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             return true;
         }
         operationMap.put(operationKey, true);
-        boolean isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+        boolean isOperationAlreadyExist = false;
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(operation.getBusinessUnit());
+        if (!isNullorEmpty(gBusinessUnit.getParentBu()) && !gBusinessUnit.getParentBu().equals(gBusinessUnit.getBusinessUnit())) {
+           isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
+                   operation.getOperationDesc(), operation.getHostMrpType(), gBusinessUnit.getParentBu());
+           if (isOperationAlreadyExist) {
+               return true;
+           }
+        }
+        isOperationAlreadyExist = stgOperationDAO.isOperationAlreadyExist(operation.getOperationCode(),
                 operation.getOperationDesc(), operation.getHostMrpType(), operation.getBusinessUnit());
         if(isOperationAlreadyExist) {
             return true;
