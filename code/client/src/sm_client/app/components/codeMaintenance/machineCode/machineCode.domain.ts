@@ -4,17 +4,24 @@ import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { Injectable } from '@angular/core';
+import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
+
 
 const AP = new WeakMap();
 
 export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_MACHINE_CODE_CHANGES';
 
-class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
+@Injectable({
+    providedIn: 'root',
+})
+
+export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
-    currentSelectedRecord: any;
-    originalGridData: any[];
-    originalGridDataResults: any[];
+    currentSelectedRecord: SpcMachines;
+    originalGridData: SpcMachines[];
+    originalGridDataResults: (SpcMachines)[];
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
@@ -101,10 +108,4 @@ class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, an
     public setMachineCodeGridState(machineCodeGridState: any): void {
         this.machineCodeGridState = machineCodeGridState;
     }
-
-    static factory () {
-        return new MachineCodeDomain();
-    }
 }
-
-export default MachineCodeDomain;

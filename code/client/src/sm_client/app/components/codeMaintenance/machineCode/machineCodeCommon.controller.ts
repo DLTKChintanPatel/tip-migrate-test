@@ -2,7 +2,7 @@ import DataService from "../../../common/dataservice/dataService";
 import BaseComponentController from '../../baseComponent.controller';
 
 import { UIRouter } from "@uirouter/core";
-import MachineCodeDomain from './machineCode.domain'
+import { MachineCodeDomain } from './machineCode.domain'
 
 export class MachineCodeCommonController extends BaseComponentController {
     domain: MachineCodeDomain;
@@ -19,5 +19,14 @@ export class MachineCodeCommonController extends BaseComponentController {
 
     dataModified() {
         this.domain.recordEdited = true;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmMachineCode953", "NOT_AUTHORIZED");
+        if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
     }
 }

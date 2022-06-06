@@ -26,6 +26,7 @@ import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.m
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
+import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -159,6 +160,10 @@ export class AngularDataService {
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
+    }
+    
+    deleteOrReactivateSpcMachine(params: SpcMachineDeleteOrReactivateRequestDTO ) {
+        return this.doPut<BaseDTO>('spc/deleteOrReactivateSpcMachine', params);
     }
  
     getMemo(memoRequestDto : MemoRequestDTO) {

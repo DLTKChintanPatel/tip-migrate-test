@@ -1,53 +1,49 @@
 // LINT_TAG 1103D02AD93C15716A7329673C35B4DE7F60E23C7B2A3F9AED6E8CCE0066BF51
 'use strict';
+import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { UIRouter } from '@uirouter/angular'; 
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import DataService from '../../../common/dataservice/dataService';
+import { MachineCodeDomain } from './machineCode.domain';
+import { MachineCodeService } from './machineCode.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { MachineCodeCommonController } from './machineCodeCommon.controller';
 
-class MachineCodeController extends CodeMaintenanceController {
-    constructor(name, machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, machineCodeService, $state, $stateParams, $q, $scope, $timeout);
-        this.machineCodeService = machineCodeService;
-        this.dataService = dataService;
-        this.$state = $state;
-        this.domain = machineCodeDomain;
-        this.Scope = $scope;
-        this.timeout = $timeout;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        console.log("MachineCode:", this);
-        if (!this.vari) {
-            this.initLanguage(timeout);
-        }
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
+@Component({
+    selector: 'machine-code',
+    templateUrl: './machineCode.html',
+})
 
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
+    machineCodeService: MachineCodeService;
+    dataService: DataService;
+    domain: MachineCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(machineCodeService: MachineCodeService, dataService: DataService,
+        machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+            super('machineCode', dataService, uiRouter, machineCodeDomain, rootScope);
+            
+            this.machineCodeService = machineCodeService;
+            this.dataService = dataService;
+            this.domain = machineCodeDomain;
+            this.userData = this.dataService.getUser().getUserData();
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
 
-        this.setAccess();
+            this.setAccess();
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
     }
 
-    setAccess() {
-        this.validateUnAuthorizedAccess("MDfrmMachineCode953", "NOT_AUTHORIZED");
-        if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.isScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-        }
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     prevRecord() {
@@ -81,7 +77,7 @@ class MachineCodeController extends CodeMaintenanceController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.setAccess();
-        this.Scope.$broadcast('MACHINE_CODE_RECORD_CHANGED');
+        this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
@@ -111,7 +107,7 @@ class MachineCodeController extends CodeMaintenanceController {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.machineCodeService.deleteOrReactivateSpcMachine(params).then(data => {
+        this.machineCodeService.deleteOrReactivateSpcMachine(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message];
@@ -119,13 +115,14 @@ class MachineCodeController extends CodeMaintenanceController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
+                this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodelist', {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'});
             }
         });
     }
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => item !== this.domain.currentSelectedRecord);
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
@@ -136,19 +133,19 @@ class MachineCodeController extends CodeMaintenanceController {
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
         this.domain.createMapSource();
-        this.Scope.$broadcast('MACHINE_CODE_RECORD_CHANGED');
+        this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
     }
 
     createNewMachineCode() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('MACHINE_CODE_RECORD_CHANGED');
-        this.$state.go('app.codemaintenance.machinecode.machinecodeformview');
+        this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
+        this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodeformview');
     }
 
     cancelChanges() {
         this.clearFlags();
-        this.Scope.$broadcast('MACHINE_CODE_RECORD_CHANGED');
+        this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
     }
 
     clearFlags() {
@@ -157,7 +154,7 @@ class MachineCodeController extends CodeMaintenanceController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_MACHINE_CODE_CHANGES');
+        this.domain.dispatchEvent('SAVE_MACHINE_CODE_CHANGES');
     }
 
     dataModified() {
@@ -165,4 +162,3 @@ class MachineCodeController extends CodeMaintenanceController {
     }
 }
 
-export default MachineCodeController;

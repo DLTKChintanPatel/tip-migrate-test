@@ -91,7 +91,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
