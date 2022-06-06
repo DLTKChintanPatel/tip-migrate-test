@@ -1,4 +1,4 @@
-// LINT_TAG A5436824AF527ADF82FEBCEE1F57F1DD4340BD393CF94B4BF87B359D6C371950
+// LINT_TAG 8FADA2D48F227A411F1DBE4778C863EEA264D7ACFBD4AAD7EDCDD2F5E1E10013
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -88,7 +88,7 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
-import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
+//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
@@ -96,7 +96,7 @@ import changeDisposition from './changeDisposition/changeDisposition';
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
-import {downgradeComponent} from '@angular/upgrade/static';
+import { downgradeComponent } from '@angular/upgrade/static';
 // import {CountryCode} from './countryCode/countryCode.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -176,7 +176,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     fracas.name,
     endUsePartModel.name,
-    mdCategoryCode.name,
+    //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,

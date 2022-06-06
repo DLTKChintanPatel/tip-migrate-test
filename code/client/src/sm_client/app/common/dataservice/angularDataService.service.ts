@@ -24,6 +24,10 @@ import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
+import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestDTO.model';
+import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
+import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
+import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
 import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
@@ -192,7 +196,12 @@ export class AngularDataService {
 
         return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
     }
-
+    getGCategoryList(params: MDCategoryCodeQueryRequestDTO) {
+        return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params);
+    }
+    saveUpdateGCategory(params: GCategorySaveUpdateRequestDTO) {
+        return this.doPut<GCategorySaveUpdateResponseDTO>("cm/saveUpdateGCategory", params);
+    }
     getDefectCodesList(params: DefectCodeFindFormRequestDTO) {
         return this.doPut<DefectCodeListResponseDTO>('find/getDefectCodesList', params);
     }

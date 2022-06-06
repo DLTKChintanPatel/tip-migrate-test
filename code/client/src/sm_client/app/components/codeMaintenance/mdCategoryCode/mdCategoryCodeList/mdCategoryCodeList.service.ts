@@ -1,79 +1,74 @@
-// LINT_TAG E29F4C44FEEE081816E12A3375ACA0BAEB81347B87DF94290BB58B6C558ECD7
-'use strict';
+import { Injectable } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class MDCategoryCodeListService {
-    constructor (dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+  })
+  export class MDCategoryCodeListService {
+ 
+    constructor() {
     }
-
-    getListGridColumns(lang) {
-        let columns = [
+  
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   lang.CATEGORY_CODE
+                "caption":   lang["CATEGORY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'categoryDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCa',
-                "caption":   lang.APPLIES_TO_CA
+                "caption":   lang["APPLIES_TO_CA"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToApq',
-                "caption":   lang.APPLIES_TO_APQ
+                "caption":   lang["APPLIES_TO_APQ"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFme',
-                "caption":   lang.APPLIES_TO_FME
+                "caption":   lang["APPLIES_TO_FME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToRsk',
-                "caption":   lang.APPLIES_TO_RSK
+                "caption":   lang["APPLIES_TO_RSK"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCm',
-                "caption":   lang.APPLIES_TO_CM
+                "caption":   lang["APPLIES_TO_CM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToSfe',
-                "caption":   lang.APPLIES_TO_SFE
+                "caption":   lang["APPLIES_TO_SFE"]
             },
             {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang["DATE_REVISED"]
             }
         ];
         return columns;
     }
-
-    static factory(dataService) {
-        return new MDCategoryCodeListService(dataService);
-    }
 }
-
-MDCategoryCodeListService.factory.$inject = [ 'dataService' ];
-
-export default MDCategoryCodeListService;

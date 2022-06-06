@@ -1,85 +1,86 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-readonly="vm.domain.screenIsViewOnly || !vm.domain.isNew" ng-model="vm.segmentRecord.category"
-                    maxlength="5" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >
+                <label>{{vari[0].CATEGORY_CODE}}</label>
+                <input type="text" class="form-control" [disabled]="domain.screenIsViewOnly || !domain.isNew" [(ngModel)]="segmentRecord.category"
+                    maxlength="5" capitalize="true" (ngModelChange)="dataModified();" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.categoryDesc" ng-readonly="vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit" maxlength="40"
-                    ng-change="vm.dataModified();" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:1')" >
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="segmentRecord.categoryDesc" [disabled]="viewOnly || segmentRecord.businessUnit != userData.businessUnit" maxlength="40"
+                    (ngModelChange)="dataModified();" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:1')" >
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.businessUnit" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.revisedBy" readonly name="none"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
+                        <label>{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control input-sm" [(ngModel)]="segmentRecord.revisedBy" readonly name="none"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.dateRevised" readonly name="none"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
+                        <label>{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control input-sm" [(ngModel)]="segmentRecord.dateRevised" readonly name="none"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToCaViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToCa" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')"></div>&nbsp;
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
+                        <label> {{vari[0].APPLIES_TO_CA}} </label>
+                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToCaViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToCa"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToApqViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToApq" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')"></div>&nbsp;
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+                        <label> {{vari[0].APPLIES_TO_APQ}} </label>
+                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToApqViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToApq"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToFmeViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToFme" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')"></div>&nbsp;
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_FME}}</label>
+                        <label> {{vari[0].APPLIES_TO_FME}} </label>
+                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToFmeViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToFme"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToRskViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToRsk" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:8')"></div>&nbsp;
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_RISK_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_RSK}}</label>
+                        <label> {{vari[0].APPLIES_TO_RSK}} </label>
+                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToRskViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToRsk"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:8')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToCmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToCm" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')"></div>&nbsp;
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
+                        <label> {{vari[0].APPLIES_TO_CM}} </label>
+                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToCmViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToCm"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToSfeViewer" dx-check-box="{value: false,bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToSfe" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')"></div>&nbsp;
-                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].APPLIES_TO_SFE}}</label>
+                        <label> {{vari[0].APPLIES_TO_SFE}} </label>
+                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToSfeViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToSfe"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')">
                     </div>
                 </div>
             </div>
