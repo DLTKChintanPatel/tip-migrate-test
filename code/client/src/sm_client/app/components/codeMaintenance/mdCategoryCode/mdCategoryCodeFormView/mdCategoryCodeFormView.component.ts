@@ -135,15 +135,6 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
     }
-    checkBoxValueChanged(checkBoxEvent: any) {
-        if (checkBoxEvent.previousValue == 'T' || checkBoxEvent.previousValue == true) {
-            if (checkBoxEvent.value == 'T' || checkBoxEvent.value == true) return false;
-            else return true;
-        } else {
-            if (checkBoxEvent.value == 'T' || checkBoxEvent.value == true) return true;
-            else return false;
-        }
-    }
 
     cancelChanges() {
         if (this.domain.isNew) {
