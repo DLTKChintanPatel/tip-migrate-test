@@ -31,7 +31,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.rootScope = rootScope;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.dataService.languageObject;
 
         // this.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
         //     $log.info( 'recordChanged' );

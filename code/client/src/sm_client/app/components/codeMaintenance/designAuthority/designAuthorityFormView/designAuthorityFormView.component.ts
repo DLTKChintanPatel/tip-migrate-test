@@ -37,13 +37,14 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.rootScope = rootScope;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.dataService.languageObject;
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.setRecord(this.domain.currentSelectedRecord);
         }
 
         if (this.domain.recordEdited) {
+            this.record = {};
             this.record.businessUnit = this.userData.businessUnit;
         }
     }

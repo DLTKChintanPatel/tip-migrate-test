@@ -44,7 +44,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.rootScope = rootScope;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.dataService.languageObject;
     
         this.gridListGenericName = this.enums.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
         this.gridListContainer = this.enums.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
@@ -113,6 +113,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
     }
 

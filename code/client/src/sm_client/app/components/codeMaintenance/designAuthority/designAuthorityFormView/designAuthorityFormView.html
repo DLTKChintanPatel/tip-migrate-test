@@ -4,7 +4,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DESIGN_AUTHORITY}}</label>
-                <input type="text" maxlength="10" [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true"
+                <input type="text" maxlength="10" [disabled]="domain?.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || domain?.newRecord != true"
                 class="form-control uppercase" [(ngModel)]="record.designAuthority" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESIGN_AUTHORITY, 'Design_Authority', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:0')" >
             </div>
@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                <input type="text" maxlength="30" [disabled]="domain?.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record?.businessUnit != userData.businessUnit"
                 class="form-control" [(ngModel)]="record.description" (change)="domain.recordIsEdited()" autocomplete="off"  name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:1')" />
             </div>

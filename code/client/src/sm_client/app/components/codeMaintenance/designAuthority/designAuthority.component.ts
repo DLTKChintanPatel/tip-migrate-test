@@ -104,8 +104,8 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
             "designRecord":  this.domain.currentSelectedRecord,
             "businessUnit":  this.userData.businessUnit,
             "isReacivating": false,
-            "rStatus":       "I"
         };
+        params.designRecord.RStatus = "I";
 
         this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise()
             .then( data => {
@@ -132,8 +132,8 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
                         "designRecord":  this.domain.currentSelectedRecord,
                         "businessUnit":  this.userData.businessUnit,
                         "isReacivating": true,
-                        "rStatus":       "A",
                     };
+                    params.designRecord.RStatus = "A";
 
                     this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise()
                         .then( data => {
