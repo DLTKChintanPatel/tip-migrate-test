@@ -36,7 +36,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		BEGIN
 		Execute Immediate
-		'alter table AC_ID_SUPPLIER_REL add LOGINID_2 varchar2(8 char) NOT NULL';  
+		'alter table AC_ID_SUPPLIER_REL add LOGINID_2 varchar2(8 char)';
 	    EXCEPTION
 		WHEN column_exists THEN
 			NULL;
@@ -44,6 +44,14 @@ BEGIN
 		
 		EXECUTE IMMEDIATE
 		'UPDATE AC_ID_SUPPLIER_REL SET LOGINID_2 = LOGINID';
+
+        BEGIN
+        Execute Immediate
+            'alter table AC_ID_SUPPLIER_REL modify LOGINID_2 varchar2(8 char) NOT NULL';
+        EXCEPTION
+                WHEN column_not_exists THEN
+                    NULL;
+        END;
 		
 		BEGIN
 		  Execute Immediate 'ALTER TABLE AC_ID_SUPPLIER_REL DROP COLUMN LOGINID';
@@ -70,7 +78,7 @@ BEGIN
 		
 		BEGIN
 		Execute Immediate
-		'alter table AC_ID_SUPPLIER_REL_AUDIT add LOGINID_2 varchar2(8 char) NOT NULL';  
+		'alter table AC_ID_SUPPLIER_REL_AUDIT add LOGINID_2 varchar2(8 char)';
 	    EXCEPTION
 		WHEN column_exists THEN
 			NULL;
@@ -78,6 +86,14 @@ BEGIN
 		
 		EXECUTE IMMEDIATE
 		'UPDATE AC_ID_SUPPLIER_REL_AUDIT SET LOGINID_2 = LOGINID';
+
+        BEGIN
+        Execute Immediate
+            'alter table AC_ID_SUPPLIER_REL_AUDIT modify LOGINID_2 varchar2(8 char) NOT NULL';
+        EXCEPTION
+                WHEN column_not_exists THEN
+                    NULL;
+        END;
 		
 		BEGIN
 		  Execute Immediate 'ALTER TABLE AC_ID_SUPPLIER_REL_AUDIT DROP COLUMN LOGINID';
