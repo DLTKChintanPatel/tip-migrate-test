@@ -8,6 +8,7 @@ import { ActionModule } from "./action/action.module";
 import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
 import { DefectCodeModule } from "./defectCode/defectCode.module";
 import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
+import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 
 @NgModule({
   imports: [
@@ -17,8 +18,9 @@ import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
     PartCriticalityCodeModule,
     ActionModule,
     MDCategoryCodeModule,
-DefectCodeModule,
-ComplaintCodeModule,
+    DefectCodeModule,
+    ComplaintCodeModule,
+    DesignAuthorityModule,
   ],
   entryComponents: []
 })

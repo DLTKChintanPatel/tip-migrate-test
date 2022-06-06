@@ -1,0 +1,155 @@
+// LINT_TAG 74D39E253B322189B31824752FE32B250074B19D117A4DD60D57E2BFA59E2192
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { UIRouter } from "@uirouter/angular";
+import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { DesignAuthorityDomain } from '../designAuthority.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
+import lodash from 'lodash';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+
+@Component({
+    selector: 'design-authority-form-view',
+    templateUrl: './designAuthorityFormView.html'
+})
+export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
+    designAuthorityFormViewService: DesignAuthorityFormViewService;
+    dataService: DataService;
+    domain: DesignAuthorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    rootScope: any;
+    vari: any[];
+    record: GDesignAuthority;
+    newRecord: GDesignAuthority;
+    readOnly: boolean;
+
+    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('designAuthorityFormView', dataService, uiRouter, designAuthorityDomain, rootScope);
+
+        this.designAuthorityFormViewService = designAuthorityFormViewService;
+        this.dataService = dataService;
+        this.domain = designAuthorityDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.rootScope = rootScope;
+        this.vari = this.dataService.languageObject;
+
+        this.setCurrentRecord();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (event) => {
+            if (this.record.designAuthority && this.record.designAuthority != "") {
+                this.saveData(this.record);
+            } else {
+                let warningMessage = this.getVariMessage(this.vari[0].ENTER_DESIGN_AUTHORITY);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", (event) => {
+            this.setCurrentRecord();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+    }
+ 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    setCurrentRecord() {
+        this.newRecord = {
+            designAuthority: null,
+            description: null,
+            businessUnit: this.userData.businessUnit,
+        };
+        if (this.domain.newRecord) {
+            this.setRecord(this.newRecord);
+        } else {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    saveData(record) {
+        let params = {
+            "isNew":         this.domain.newRecord,
+            "designRecord":  record,
+            "businessUnit":  this.userData.businessUnit,
+            "isReacivating": false
+        };
+
+        this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise()
+            .then( data => {
+                $log.info( 'saveUpdateDesignAuthority: ', data );
+                if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let designRecord = data.designRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(designRecord);
+                        this.domain.gridDataResults.push(designRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, designRecord);
+                        }
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = designRecord;
+                    }
+                    this.domain.currentSelectedRecord = designRecord;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+
+    setRecord(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.record.dateRevised = dateToFrmtDateDetailed(this.record.dateRevised);
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

@@ -38,6 +38,11 @@ import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.m
 import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
 import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
 import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
+import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
+import { DesignAuthorityUpdateResponseDTO } from './dto/designAuthorityUpdateResponseDTO.model';
+import { DesignAuthorityListRequestDTO } from './dto/designAuthorityListRequestDTO.model';
+import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -178,6 +183,14 @@ export class AngularDataService {
 
     saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
         return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    }
+
+    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+    }
+
+    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
     }
 
     getMemo(memoRequestDto : MemoRequestDTO) {
