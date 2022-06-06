@@ -1,4 +1,4 @@
-// LINT_TAG 49D7F93B0B4B83316A5D1234DE92E4F62CC7874BBF0F3BA8303156E6934AD9F0
+// LINT_TAG ABAA016EC0DEE8B2D9FAEE77F9A4AB082C2C151B724D72D50CCBE0E63C115FBB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,6 +29,9 @@ class ProcessCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#processCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.processCodeListGridData = [];
         this.findForm = {};

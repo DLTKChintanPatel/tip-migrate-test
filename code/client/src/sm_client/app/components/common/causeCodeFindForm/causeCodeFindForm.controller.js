@@ -1,4 +1,4 @@
-// LINT_TAG 9914D40FD1B31ABB9D5E6FE1E3FDA8DF6D32B68E4E1770E7D1E737CAAC20511F
+// LINT_TAG A536F81371C0EB0D0C43638A145385D5507C873BCE296A1B5645ED08A8F88239
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class CauseCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#causeCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.causeCodeListGridConfig = this.getCauseCodeListGridConfig();
         this.causeCodeListGridData = [];

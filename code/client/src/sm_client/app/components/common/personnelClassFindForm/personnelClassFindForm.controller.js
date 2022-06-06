@@ -1,4 +1,4 @@
-// LINT_TAG 6A27B960907C1953C26CD0216299EA48D0D1012DAD1D3F62FE3BE2BFE02DAFE4
+// LINT_TAG 41CC74E1DB54F173B46C9CA6BA6A93339DD3059407FAB5AD1D446C404A521D4D
 -'use strict';
 import $log from 'hlog';
 import GridController, { gridEditCell } from '../../grid/grid.controller';
@@ -23,6 +23,9 @@ class PersonnelClassFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#personnelClassQueryModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.personnelClassFindFormGridConfig = this.getPersonnelClassFindFormGridConfig();
         this.personnelClassFindFormGridData = [];

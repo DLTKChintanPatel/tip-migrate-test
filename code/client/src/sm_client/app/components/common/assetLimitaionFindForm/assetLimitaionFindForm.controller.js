@@ -1,4 +1,4 @@
-// LINT_TAG BCD2B6714CB87CC4B139CCAF937344C14043A267F84228F916CCBA8C5E3A851D
+// LINT_TAG 3D342AB227C2F954564BB9A8CB59EF5C126C41452FF03861AFC57165178BF026
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,9 @@ class AssetLimitaionFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#assetLimitaionQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.assetLimitaionListGridConfig = this.getAssetLimitaionListGridConfig();
         this.assetLimitaionListGridData = [];

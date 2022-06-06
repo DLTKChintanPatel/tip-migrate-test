@@ -1,4 +1,4 @@
-// LINT_TAG 25A03574614A305F6E91938D288694B2DED9D851B8B6A756E5C5758A3B7FBEE6
+// LINT_TAG 7E459C3FA19376D5CDA05D1553E4C93853914CAAB2355734265F4C4C1553185E
 'use strict';
 import $log from 'hlog';
 import ComponentController, { registerEventToFocusBackModalOnceFrontModalHide } from '../../components.controller';
@@ -45,6 +45,9 @@ class WorkOrderFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#WorkOrderFind').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.lang = this.vari[0];
         this.workOrderListGridConfig = this.getWorkOrderListGridConfig();
