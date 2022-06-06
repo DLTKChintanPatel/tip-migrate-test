@@ -1,4 +1,4 @@
-// LINT_TAG FF8CBE72563C51944939F56747B84D628D7FE23BF99931E7AFAC323BAF6F41FC
+// LINT_TAG 58FD81B6F355151499EEB6B3BBC0830AE341D662E96507993E6891923F27A257
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpAbbreviatedCriteriaDTO;
@@ -292,7 +293,7 @@ public class IpInspectionReportService {
                         false);
                 if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
                     inspectorRemarks = memoResponseDTO.getText();
-                    ipRecord.setLotResultText(inspectorRemarks);
+                    ipRecord.setLotResultText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(inspectorRemarks)));
                 }
             }
 
@@ -320,7 +321,7 @@ public class IpInspectionReportService {
                     memoTxt = ipCriteria.getInstructions();
                 }
                 if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = "<html><body>" + memoTxt + "</body></html>";
+                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
                     ipCriteriaRecord.setInstructions(memoTxt);
                 }
                 // Results
@@ -330,7 +331,7 @@ public class IpInspectionReportService {
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
                 memoTxt = ipCriteria.getResult();
                 if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = "<html><body>" + memoTxt + "</body></html>";
+                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
                     ipCriteriaRecord.setResult(memoTxt);
                 }
                 // num results
