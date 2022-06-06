@@ -1,4 +1,4 @@
-// LINT_TAG 36B4C8BB13EBD9B9E7EEC4B6871195D9EC2B390B098C97B90D075D605FDCF11D
+// LINT_TAG 53148252A13F1E15AF73200E616718667F5BC47E9A0BBFDA744A3D2437ABB013
 'use strict';
 
 import $log from 'hlog';
@@ -33,6 +33,9 @@ class ConsumableInventoryFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#consumableInventoryQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.consumableInventoryListGridConfig = this.getConsumableInventoryListGridConfig();
         this.consumableInventoryListGridData = [];

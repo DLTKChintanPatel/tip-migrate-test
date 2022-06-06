@@ -1,4 +1,4 @@
-// LINT_TAG 7EC0BDC34475DD6DB1B0E422E9BCABAC7941BAE5FBC2E52781140CF2CB9EEEEA
+// LINT_TAG E54FF2C9730C08545D0C85AEDBC86B8A14B44BEB438C859D4F511048CF87C1F3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -89,6 +89,9 @@ class GaApprovalsController extends ComponentController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         super.activate();

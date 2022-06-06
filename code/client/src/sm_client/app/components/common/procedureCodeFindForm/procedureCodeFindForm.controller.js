@@ -1,4 +1,4 @@
-// LINT_TAG 73FF1E9C9CDFA485FAB4101EF2F80B7C968AC3DABFD85C9FDBE0ADA5554DE376
+// LINT_TAG 4576CD88C8A224D55F2EC0FACCC73F13B240782068200038062A0BC5DD83D6DD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -34,6 +34,9 @@ class ProcedureCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#ProcedureCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         //this.loginIdListGridConfig = this.getLoginIdListGridConfig();
         this.procedureCodeListGridConfig = this.getProcedureCodeListGridConfig();
