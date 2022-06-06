@@ -1,4 +1,4 @@
-// LINT_TAG 358A333774B6DEDAD23DDC7B33DE995FA6AB7AFF7D9AD59B2DFCED204823634B
+// LINT_TAG D6424A1A8AF330B82B1E32BB555F0DD43FA9CBA6D0A19D121CDBA1C8C59125C5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class ProductSubGroupFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#productSubGroupQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.productSubGroupListGridConfig = this.getProductSubGroupListGridConfig();
         this.productSubGroupListGridData = [];

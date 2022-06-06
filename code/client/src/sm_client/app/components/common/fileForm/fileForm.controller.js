@@ -1,4 +1,4 @@
-// LINT_TAG 2D389565B9B725AB4D4329A6CC658EC3676DE76BBFCA4C684B9721C731AE0B6C
+// LINT_TAG BE933B12E0D19928F7FCA41B3E6E430F11295D673057B89278B21721B3EFADD9
 'use strict';
 import $log from 'hlog';
 import Enums from '../enums';
@@ -24,6 +24,9 @@ class FileFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#fileForm').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         ffc = this;
     }

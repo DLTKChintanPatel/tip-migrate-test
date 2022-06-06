@@ -1,4 +1,4 @@
-// LINT_TAG 7AAD70B4DE08812DD05C5980FD7B7CE92F733068E2741FD821704EA3DB1E4D0
+// LINT_TAG 7AB66E20E8A8F565B585D5EAED92E7FD8EA1C74D108945F294EA46E98A23FE0C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class SupplierFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('.modal2').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];

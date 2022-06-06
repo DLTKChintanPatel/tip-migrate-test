@@ -13046,12 +13046,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     prepareTempInventoryItemDataOnBlur(llPartNumber) {
-        llPartNumber =  llPartNumber ? llPartNumber : this.currentLowerRecord.partNumber;
+        llPartNumber =  llPartNumber ? llPartNumber : this.currentLowerRecord.llPartNumber;
         this.clearInventoryItemNumberdata();
         if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
             let params = {
                 "inventoryItemNumber": this.selectedInventoryItemNumber,
-                "partNumber":llPartNumber
+                "partNumber":          llPartNumber
             };
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
                 if (data.inventoryLists && data.inventoryLists.length > 0) {

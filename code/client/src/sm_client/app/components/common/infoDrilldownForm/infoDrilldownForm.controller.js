@@ -1,4 +1,4 @@
-// LINT_TAG C04D7CA849F43A7A6A19C66C0D17882F0D4CBBE7E6EE9EA3F81E7AC17D26E17A
+// LINT_TAG A8DE1F7A5AC20274A582A28D5DCCA34100C6C75C7CBBFC3DDA948BC3A60ADE6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -72,6 +72,12 @@ export function showInfoDrilldown(pageScope, caption, params, id) {
         $(this).find('.modal-body').css({
             'max-height': '100%'
         });
+    });
+    $(actualId).on('shown.bs.modal', function () {
+        $(document).off('focusin.modal');
+    });
+    $(actualId).on('shown.bs.modal', function () {
+        $(document).off('focusin.modal');
     });
 
     return pageScope.dataService.getInfoDrilldownData(params).then(data =>{

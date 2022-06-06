@@ -1,4 +1,4 @@
-// LINT_TAG 59528BAB9188B7F0D009EAA02334BBD9B2830A595093EE3016ADB95ED865C44E
+// LINT_TAG 25DD78BDD94E4D62DD3E06A6AE85ADAF8C4B6BF23463A87000C9A449C73F6DBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,6 +37,9 @@ class OperationFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#OperationFind').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 
