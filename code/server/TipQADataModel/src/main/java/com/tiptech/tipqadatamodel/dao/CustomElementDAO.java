@@ -93,6 +93,8 @@ public class CustomElementDAO extends BaseDAO {
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("snsn", snsn));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("rStatus", "A"));
         if(!isNullorEmpty(serialNum)) {
             maxRevisionQuery.add(Restrictions.eq("serialNum", serialNum));
         }
@@ -123,6 +125,7 @@ public class CustomElementDAO extends BaseDAO {
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("batchNumber", batchNumber));
+        cr.add(Restrictions.eq("rStatus", "A"));
         if (pieceSequence != null) {
             cr.add(Restrictions.eq("pieceSequence", pieceSequence));
         } else {

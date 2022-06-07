@@ -1,4 +1,4 @@
-// LINT_TAG 590CA60E23F23241A36210BCF05B37D206BC4D8586D197FE8A1BB9CDC65A3C37
+// LINT_TAG 1BA0AC2347D038C1638475BAF142C168204CE28F2CFE2F67FEF2EA8EDB335245
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6889,8 +6889,7 @@ public class ShopFloorService {
     public GetOpStepsInfoListForGroupCreationResponseDTO verifyOpAndGetStepsListForGroupCreation(GetOpStepsInfoListForGroupCreationRequestDTO req) throws Exception {
         GetOpStepsInfoListForGroupCreationResponseDTO response = new GetOpStepsInfoListForGroupCreationResponseDTO();
         if(req.getOperationCode() != null) {
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(req.getBusinessUnit());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
             if(operationRecord == null || operationRecord.getAllowGroupOpCompletion() == null || !"T".equals(operationRecord.getAllowGroupOpCompletion())) {
                 response.setMessage("PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION");
