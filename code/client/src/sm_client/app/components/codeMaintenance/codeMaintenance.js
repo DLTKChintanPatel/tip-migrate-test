@@ -1,4 +1,4 @@
-// LINT_TAG 8FADA2D48F227A411F1DBE4778C863EEA264D7ACFBD4AAD7EDCDD2F5E1E10013
+// LINT_TAG DFEA2542A70336B81EFB3CC707BD3C821005CBF7814E323D2C982FC3982D24DB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,7 +25,6 @@ import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -116,7 +115,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     standardDisposition.name,
     taskCode.name,
     customerMaster.name,
-    workCenter.name,
     workOrderType.name,
     processCode.name,
     programCode.name,

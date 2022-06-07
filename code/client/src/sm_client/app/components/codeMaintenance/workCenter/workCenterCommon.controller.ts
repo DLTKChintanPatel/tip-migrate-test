@@ -1,0 +1,20 @@
+import DataService from '../../../common/dataservice/dataService';
+ import {UIRouter} from '@uirouter/angular';
+import { WorkCenterDomain } from './workCenter.domain';
+import BaseComponentController from '../../baseComponent.controller';
+ 
+ 
+export class WorkCenterCommonController extends BaseComponentController {
+ 
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, workCenterDomain: WorkCenterDomain, rootScope: any) {
+        super(name, dataService, uiRouter, workCenterDomain, rootScope);
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.workcenter.workcenterlist');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.workcenter.workcenterformview');
+    }
+}

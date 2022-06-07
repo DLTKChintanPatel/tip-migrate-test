@@ -1,0 +1,146 @@
+// LINT_TAG 8474C01591D56F5E18F5ACB50DD7E45D305ED33D8EF8EB5F0819EA844D577F7F
+'use strict';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { WorkCenterDomain } from '../workCenter.domain';
+import { WorkCenterCommonController } from '../workCenterCommon.controller';
+import { gridDoubleClick } from './../../../grid/grid.controller';
+import { WorkCenterListService } from './workCenterList.service';
+
+@Component({
+    selector: 'work-center-list',
+    templateUrl: './workCenterList.html'
+})
+export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    workCenterListService: WorkCenterListService;
+    dataSerice: DataService;
+    domain: WorkCenterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    rootScope: any;
+    vari: any[];
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    workCenterGridHelper: GridHelper;
+    workCenterGridConfig: TipGridConfig<GWorkCenter>
+    workCenterGridDataSource: TipGridDataSource<GWorkCenter>;
+    gridListGenericName: string;
+    gridListContainer: string;
+    workCenterGridData: GWorkCenter [];
+
+    constructor(workCenterListService: WorkCenterListService, dataService: DataService, workCenterDomain: WorkCenterDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('workCenterList', dataService, uiRouter, workCenterDomain, rootScope);
+        this.workCenterListService = workCenterListService;
+        this.dataService = dataService;
+        this.domain = workCenterDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.rootScope = rootScope;
+        this.vari = this.dataService.languageObject;
+        this.gridListGenericName = this.enums.WORK_CENTER_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.WORK_CENTER_LIST_GRID_CONTAINER;
+    }
+
+    ngAfterViewInit(): void {
+        this.domain.dataGrid = this.dataGrid;
+        this.workCenterGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.workCenterGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentWorkCenterGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentWorkCenterGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
+
+        this.loadData();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            this.changeSelectedRow();
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", (event) => {
+            this.changeSelectedRow();
+        });
+    }
+ 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.workCenterGridData = this.domain.originalGridData;
+        } else {
+            this.workCenterGridData = [];
+        }
+        this.workCenterGridConfig = this.getListGridConfigs();
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
+    }
+
+    getListGridConfigs () {
+        let gridConfig = GridComponent.getGridDefaultConfig<GWorkCenter>(this.gridListContainer);
+        gridConfig.columns = this.workCenterListService.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.workCenterGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.workCenterGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.workCenterGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+        };
+        
+        gridConfig.stateStoring = this.workCenterGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.workCenterGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                this.domain.currentSelectedRecord = e.selectedRowsData[0];
+                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                }
+            }
+        };
+        return gridConfig;
+    }
+}

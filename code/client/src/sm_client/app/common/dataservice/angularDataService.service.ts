@@ -45,6 +45,10 @@ import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListRespons
 import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
 import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
 import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
+import { WorkCenterListRequestDTO } from './dto/workCenterListRequestDTO.model';
+import { WorkCenterListResponseDTO } from './dto/workCenterListResponseDTO.model';
+import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.model';
+import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -232,5 +236,13 @@ export class AngularDataService {
     
     listFactoryCodes(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
+    }
+
+    findWorkCenterList(params: WorkCenterListRequestDTO) {
+        return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params);
+    }
+
+    saveUpdateWorkCenter(params: WorkCenterUpdateRequestDTO) {
+        return this.doPut<WorkCenterUpdateResponseDTO>('cm/updateSaveWorkCenter', params);
     }
 }
