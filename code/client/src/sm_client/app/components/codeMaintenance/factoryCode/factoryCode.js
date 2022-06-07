@@ -1,4 +1,4 @@
-// LINT_TAG C3B7D1C8FFF32B9CA367A1814829BA64C6194CEA60E926BCE688ABD21ED0EB72
+// LINT_TAG CD761539261AD870E67153B43CB00D293328B9C9F16C418196818C1E4EC6AC82
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,17 +26,17 @@ let factoryCode = angular.module('factorycode', [
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.codemaintenance.factorycode', {
-                abstract: false,
-                url: '/factorycode',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/factorycode',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<factorycode></factorycode>'
+                "template": '<factorycode></factorycode>'
             });
     })
-.directive('factorycode', factoryCodeComponent)
-.directive('factorycodequery', downgradeComponent({component: FactoryCodeQuery}))
-.directive('factorycodeformview', downgradeComponent({component: FactoryCodeFormView}))
-.factory('factorycodedomain', factoryCodeDomain.factory)
-.factory('factorycodeservice', factoryCodeService.factory)
+    .directive('factorycode', factoryCodeComponent)
+    .directive('factorycodequery', downgradeComponent({ "component": FactoryCodeQuery }))
+    .directive('factorycodeformview', downgradeComponent({ "component": FactoryCodeFormView }))
+    .factory('factorycodedomain', factoryCodeDomain.factory)
+    .factory('factorycodeservice', factoryCodeService.factory);
 export default factoryCode;

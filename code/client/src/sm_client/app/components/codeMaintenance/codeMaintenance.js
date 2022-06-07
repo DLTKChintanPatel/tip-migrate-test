@@ -1,4 +1,4 @@
-// LINT_TAG 9EB6E3AA519C752B9BA8C43BEB03551F45F71F2D5501185CB0CDD884BB95ECD9
+// LINT_TAG 3A42555917AFA299D007D7334CA0C4BC557B9A2FFCC6E0E8A14509E9D8FAFA5D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,7 +17,7 @@ import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
-import binLocation from './binLocation/binLocation';
+// import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
@@ -106,7 +106,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     supplierType.name,
     surveyApproval.name,
     specificInstruction.name,
-    binLocation.name,
+    // binLocation.name,
     causeCode.name,
     correctiveActionCode.name,
     dispositionCode.name,
@@ -163,7 +163,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sourceCode.name,
     repairOrder.name,
     mdTaskCode.name,
-    productGroup.name,
+    // productGroup.name,
     productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,

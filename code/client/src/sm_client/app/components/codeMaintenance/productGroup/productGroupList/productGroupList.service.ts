@@ -1,0 +1,50 @@
+// LINT_TAG B6D076ECCE8E795E705A8EC01ED133EACCDED76588566B9E271C1C4684158CFA
+'use strict';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+
+
+@Injectable({
+    providedIn: 'root',
+})
+export class ProductGroupListService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "caption":   lang.PRODUCT_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productGroupDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
+            }
+        ];
+        return columns;
+    }
+}
+

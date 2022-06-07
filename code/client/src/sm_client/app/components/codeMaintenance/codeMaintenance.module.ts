@@ -5,13 +5,15 @@ import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
 import { ActionModule } from "./action/action.module";
-import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
 import { DefectCodeModule } from "./defectCode/defectCode.module";
+import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
 import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
 import {FracasModule} from "./fracas/fracas.module";
+import { BinLocationModule } from "./binLocation/binLocation.module";
+import { ProductGroupModule} from "./productGroup/productGroup.module"
 
 
 @NgModule({
@@ -21,13 +23,15 @@ import {FracasModule} from "./fracas/fracas.module";
     CountryCodeModule,
     PartCriticalityCodeModule,
     ActionModule,
-    MDCategoryCodeModule,
     DefectCodeModule,
-    ComplaintCodeModule,
+ MDCategoryCodeModule,
+ComplaintCodeModule,
     FindingCodeModule,
     DesignAuthorityModule,
     FactoryCodeModule,
     FracasModule,
+ BinLocationModule,
+ ProductGroupModule,
   ],
   entryComponents: []
 })
