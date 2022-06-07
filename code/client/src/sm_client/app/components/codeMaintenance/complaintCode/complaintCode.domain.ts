@@ -1,19 +1,16 @@
 'use strict';
 
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import DataSource from 'devextreme/data/data_source';
 import {GComplaintCode} from "../../../common/dataservice/domain/gComplaintCode.model";
-
-const AP = new WeakMap();
 
 export type ComplaintCodeDomainEventTypes =
     'RECORD_CHANGED' |
     'DELETE_DATA' |
     'CREATE_DATA' |
     'CANCEL_DATA' |
+    'VALIDATE_SAVE_DATA' |
     'SAVE_DATA';
 
 @Injectable({
@@ -21,7 +18,6 @@ export type ComplaintCodeDomainEventTypes =
 })
 
 export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEventTypes, any> implements DomainInterface {
-    mapSource: DataSource;
     currentRecordIndex: number;
     gridDataResults: (GComplaintCode) [];
     recordEdited: boolean;
@@ -38,22 +34,7 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     viewOnly: boolean;
     constructor () {
         super();
-        AP.set( this, {} );
-        this.mapSource = undefined;
-        this.active = true;
-        this.queryData = {
-            "usingChildren": false,
-            "complaintCode": "",
-            "complaintDesc": "",
-        };
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.gridDataResults = [];
-        this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
-        this.viewOnly = false;
+        this.clear();
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -82,50 +63,59 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     }
 
     clear () {
-        AP.set( this, {} );
+        this.active = true;
+        this.queryData = {
+            "usingChildren": false,
+            "complaintCode": "",
+            "complaintDesc": "",
+        };
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        this.viewOnly = false;
     }
 
-    dumpToLog () {
-        $log.info( 'complaintCodeDomain ', AP.get( this ) );
-    }
-
-    public getCurrentSelectedRecord(): any {
+    getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;
     }
 
-    public setCurrentSelectedRecord(currentSelectedRecord: any): void {
+    setCurrentSelectedRecord(currentSelectedRecord: any): void {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
-    public getOriginalGridData(): any {
+    getOriginalGridData(): any {
         return this.originalGridData;
     }
 
-    public setOriginalGridData(originalGridData: any): void {
+    setOriginalGridData(originalGridData: any): void {
         this.originalGridData = originalGridData;
     }
 
-    public getOriginalGridDataResults(): any {
+    getOriginalGridDataResults(): any {
         return this.gridDataResults;
     }
 
-    public setOriginalGridDataResults(gridDataResults: any): void {
+    setOriginalGridDataResults(gridDataResults: any): void {
         this.gridDataResults = gridDataResults;
     }
 
-    public getCurrentRecordIndex(): number {
+    getCurrentRecordIndex(): number {
         return this.currentRecordIndex;
     }
 
-    public setCurrentRecordIndex(currentRecordIndex: number): void {
+    setCurrentRecordIndex(currentRecordIndex: number): void {
         this.currentRecordIndex = currentRecordIndex;
     }
 
-    public getComplaintCodeGridState(): any {
+    getComplaintCodeGridState(): any {
         return this.complaintCodeGridState;
     }
 
-    public setComplaintCodeGridState(complaintCodeGridState: any): void {
+    setComplaintCodeGridState(complaintCodeGridState: any): void {
         this.complaintCodeGridState = complaintCodeGridState;
     }
 }

@@ -9,7 +9,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {UIRouter} from "@uirouter/angular";
 import {ComplaintCodeFormViewService} from "./complaintCodeFormView.service";
 import lodash from "lodash";
-import {ComplaintCodeService} from "../complaintCode.service";
+
 @Component({
     selector: 'complaint-code-form-view',
     templateUrl: './complaintCodeFormView.html',
@@ -23,9 +23,9 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(complaintCodeService: ComplaintCodeService, complaintCodeFormViewService: ComplaintCodeFormViewService, dataService: DataService,uiRouter : UIRouter,
+    constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, dataService: DataService,uiRouter : UIRouter,
                 @Inject('$rootScope') rootScope: any, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super(complaintCodeService, dataService, uiRouter, complaintCodeDomain, rootScope, messageDialogBoxService);
+        super("complaintCodeFormView", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
         this.complaintCodeFormViewService = complaintCodeFormViewService;
         this.domain = complaintCodeDomain;
         this.dataService = dataService;
@@ -50,11 +50,11 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         })
 
-        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
+        this.subscribeToEventQueueService(this.domain, 'VALIDATE_SAVE_DATA', () => {
             if (this.record.complaintCode && this.record.complaintCode != "") {
-                this.saveData(this.record);
+                this.domain.dispatchEvent("SAVE_DATA", {record: this.record});
             } else {
-                let warningMessage = this.vari[0].ENTER_COMPLAINT_CODE;
+                let warningMessage = this.getVariMessage("ENTER_COMPLAINT_CODE");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         })
@@ -86,7 +86,7 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

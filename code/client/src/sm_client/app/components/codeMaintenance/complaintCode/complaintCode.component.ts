@@ -25,7 +25,7 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     vari: any[];
     constructor(complaintCodeService: ComplaintCodeService, dataService: DataService,  complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super(complaintCodeService, dataService, uiRouter, complaintCodeDomain,rootScope, messageDialogBoxService);
+        super("complaintCode", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
         this.domain = complaintCodeDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -33,18 +33,17 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
-        this.setAccess();
-        super.activate();
     }
 
     ngOnInit(): void {
         super.onInit();
-
+        super.activate();
+        this.setAccess();
         this.domain.onBusinessUnitUpdated(this.userData);
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.dataService.returnLanguage();
-        });
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', (event: any) => {
+            this.saveData(event.payload.record);
+        })
     }
 
     ngOnDestroy(): void {
@@ -52,7 +51,7 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     }
 
     triggerSave() {
-        this.domain.dispatchEvent('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     cancelData() {
@@ -86,6 +85,42 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
             });
     }
 
+    saveData(record) {
+        let params: ComplaintCodeUpdateRequestDTO = {
+            "isNew":           this.domain.newRecord,
+            "complaintRecord": record,
+            "businessUnit":    this.userData.businessUnit,
+            "isReactivating":  false
+        };
+
+        this.complaintCodeService.saveUpdateComplaintCode( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdateComplaintCode: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let complaintRecord = data.complaintRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(complaintRecord);
+                        this.domain.gridDataResults.push(complaintRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, complaintRecord);
+                        }
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = complaintRecord;
+                    }
+                    this.domain.currentSelectedRecord = complaintRecord;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+
+
     deleteSegment() {
         let params: ComplaintCodeUpdateRequestDTO = {
             "isNew":           false,
@@ -99,8 +134,8 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
             .subscribe( data => {
                 $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].COMPLAINT_CODE);
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -109,8 +144,8 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COMPLAINT_CODE);
+        let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -127,8 +162,8 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
                             $log.info( 'saveUpdateComplaintCode: ', data );
                             if ( data.message ) {
                                 params.complaintRecord.RStatus = "I";
-                                let warningMessage = this.vari[0][data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].COMPLAINT_CODE);
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
                                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
