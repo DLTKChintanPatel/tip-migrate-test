@@ -58,7 +58,7 @@ import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDelete
 import { FracasIdentifierListResponseDTO } from "./dto/fracasIdentifierListResponseDTO.model";
 import { FracasIdentifierListRequestDTO } from "./dto/fracasIdentifierListRequestDTO.model";
 import { FracasIdentifierResponseDTO } from "./dto/FracasIdentifierResponseDTO.model";
-import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.mode
+import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.model";
 import { BinLocationListResponseDTO } from './dto/binLocationListResponseDTO.model';
 import { BinLocationListRequestDTO } from './dto/binLocationListRequestDTO.model';
 import { BinLocationUpdateRequestDTO } from './dto/binLocationUpdateRequestDTO.model';
@@ -275,4 +275,19 @@ export class AngularDataService {
     saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
         return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
     }
+
+
+        getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+            return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+        }
+    
+            saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
+                return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+            }
+            saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+                return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+            }
+                getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+                    return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
+                }
 }
