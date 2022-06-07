@@ -377,6 +377,8 @@ export class GridHelper {
             let pageIndex = Math.floor( rowIndex / pgSize );
             if ( pageIndex !== dataGrid.pageIndex() ) {
                 dataGrid.pageIndex( pageIndex );
+            } else {
+                this.scrollToSelectedListRowStandard(dataGrid);
             }
         }
     }

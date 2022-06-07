@@ -23,10 +23,11 @@
                     <dx-check-box [(value)]='true' text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>    
                 </span> -->
                 <label>
-                    <div dx-check-box='{value: true, text: vari[0].ACTIVE}' [(ngModel)]="domain.queryData.active" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: true, text: vari[0].ACTIVE}' [(ngModel)]="domain.queryData.active" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -24,16 +24,50 @@ import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
+import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestDTO.model';
+import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
+import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
+import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
+
+
+
+
+
+import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
+import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
+import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
+import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model';
+import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
+import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.model";
+import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
+import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
+import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
+import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
+import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
+import { FindingCodeListRequestDTO } from './dto/findingCodeListRequestDTO.model';
+import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
+import { DesignAuthorityUpdateResponseDTO } from './dto/designAuthorityUpdateResponseDTO.model';
+import { DesignAuthorityListRequestDTO } from './dto/designAuthorityListRequestDTO.model';
+import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListResponseDTO.model';
+import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
+import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
+import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
+import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
+import { FracasIdentifierListResponseDTO } from "./dto/fracasIdentifierListResponseDTO.model";
+import { FracasIdentifierListRequestDTO } from "./dto/fracasIdentifierListRequestDTO.model";
+import { FracasIdentifierResponseDTO } from "./dto/FracasIdentifierResponseDTO.model";
+import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.mode
 import { BinLocationListResponseDTO } from './dto/binLocationListResponseDTO.model';
 import { BinLocationListRequestDTO } from './dto/binLocationListRequestDTO.model';
 import { BinLocationUpdateRequestDTO } from './dto/binLocationUpdateRequestDTO.model';
 import { BinLocationUpdateResponseDTO } from './dto/binLocationUpdateResponseDTO.model';
-import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
-import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
 import { ProductGroupListResponseDTO } from './dto/productGroupListResponseDTO.model';
 import { ProductGroupListRequestDTO } from './dto/productGroupListReqeustDTO.model';
 import { ProductGroupUpdateRequestDTO } from './dto/productGroupUpdateRequestDTO.model';
 import { ProductGroupUpdateResponseDTO } from './dto/productGroupUpdateResponseDTO.model';
+
 
 
 @Injectable({
@@ -178,16 +212,13 @@ export class AngularDataService {
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
     }
-
-    getProductGroupList(params: ProductGroupListRequestDTO) {
+  getProductGroupList(params: ProductGroupListRequestDTO) {
         return this.doPut<ProductGroupListResponseDTO>('ch/getProductGroupList', params);
     }
 
     saveUpdateProductGroup(params: ProductGroupUpdateRequestDTO) {
         return this.doPut<ProductGroupUpdateResponseDTO>('ch/saveUpdateProductGroup', params);
     }
- 
- 
     getMemo(memoRequestDto : MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -203,5 +234,45 @@ export class AngularDataService {
         }
 
         return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
+    }
+    getGCategoryList(params: MDCategoryCodeQueryRequestDTO) {
+        return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params);
+    }
+    saveUpdateGCategory(params: GCategorySaveUpdateRequestDTO) {
+        return this.doPut<GCategorySaveUpdateResponseDTO>("cm/saveUpdateGCategory", params);
+    }
+    getDefectCodesList(params: DefectCodeFindFormRequestDTO) {
+        return this.doPut<DefectCodeListResponseDTO>('find/getDefectCodesList', params);
+    }
+
+    saveUpdateDefectCode(params: DefectCodeUpdateRequestDTO) {
+        return this.doPut<DefectCodeUpdateResponseDTO>('cm/updateSaveDefectCode', params);
+    }
+
+    getFindingCodeList(params: FindingCodeListRequestDTO) {
+        return this.doPut<FindingCodeListResponseDTO>('cm/listFindingCodes', params);
+    }
+
+    saveOrUpdateFindingCode(params: FindingCodeUpdateRequestDTO) {
+        return this.doPut<FindingCodeUpdateResponseDTO>('cm/updateSaveFindingCode', params);
+    }
+    
+    deleteOrReactivateFindingCode(params: FindingCodeDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateFindingCode', params);
+    }
+    deleteOrReactivateSpcMachine(params: SpcMachineDeleteOrReactivateRequestDTO ) {
+        return this.doPut<BaseDTO>('spc/deleteOrReactivateSpcMachine', params);
+    }
+    
+    listFactoryCodes(params: FactoryCodeListRequestDTO) {
+        return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
+    }
+
+    getgFracasIdentifierList(params: FracasIdentifierListRequestDTO) {
+        return this.doPut<FracasIdentifierListResponseDTO>('fracas/getFracasIdentifierList', params);
+    }
+
+    saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
+        return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
     }
 }

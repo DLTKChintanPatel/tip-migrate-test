@@ -1,4 +1,4 @@
-// LINT_TAG 9BF6070DE1A72A168AE8B4E76D4C50E381EA202B2C8240042532981B52655FC3
+// LINT_TAG 3A42555917AFA299D007D7334CA0C4BC557B9A2FFCC6E0E8A14509E9D8FAFA5D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,13 +20,11 @@ import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
-import designAuthority from './designAuthority/designAuthority';
 import dispositionCode from './dispositionCode/dispositionCode';
 import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import complaintCode from './complaintCode/complaintCode';
 import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
@@ -64,9 +62,7 @@ import procedureCode from './procedureCode/procedureCode';
 import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
-import findingCode from './findingCode/findingCode';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
-import machineCode from './machineCode/machineCode';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 import criteriaStatus from './criteriaStatus/criteriaStatus';
@@ -89,12 +85,11 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
-import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
+//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
-import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
 import { downgradeComponent } from '@angular/upgrade/static';
@@ -114,14 +109,11 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // binLocation.name,
     causeCode.name,
     correctiveActionCode.name,
-    designAuthority.name,
-    // defectCode.name,
     dispositionCode.name,
     defectLocation.name,
     standardClosure.name,
     standardDisposition.name,
     taskCode.name,
-    complaintCode.name,
     customerMaster.name,
     workCenter.name,
     workOrderType.name,
@@ -153,9 +145,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoom.name,
     stockRoomLocation.name,
     repair.name,
-    findingCode.name,
     // partCriticalityCode.name,
-    machineCode.name,
     manufacturer.name,
     criteriaClassification.name,
     criteriaStatus.name,
@@ -177,9 +167,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    fracas.name,
     endUsePartModel.name,
-    mdCategoryCode.name,
+    //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,

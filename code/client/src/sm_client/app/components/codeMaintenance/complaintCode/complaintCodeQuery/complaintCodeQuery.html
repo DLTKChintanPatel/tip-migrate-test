@@ -1,31 +1,31 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:0')"></div>
-                <label>{{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <dx-check-box [(value)]="domain.active" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status',
+                'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:0')"></dx-check-box>
+                <label>{{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-2">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
-                <input type="text" maxlength="6" class="form-control uppercase" ng-model="vm.domain.queryData.complaintCode" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_CODE, 'Complaint_Code', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:1')" >
+                <label class="wrap-lablel">{{vari[0].COMPLAINT_CODE}}</label>
+                <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.complaintCode" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].COMPLAINT_CODE, 'Complaint_Code', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.complaintDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:2')"/>
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.complaintDesc"  autocomplete="off" name="none"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:2')"/>
             </div>
         </div>
     </div>

@@ -1,92 +1,101 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <!-- <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <div dx-check-box='{value: true}' [(ngModel)]="domain.active"
+                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:0')" ></div> -->
+                <label>    
+                    <dx-check-box [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.factoryCode"
-                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:1')" >
+                <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
+                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.factoryCode"
+                    capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.factoryDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:2')" >
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12 col-sm-6 col-md-4">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                <legend class="scheduler-border">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12  col-md-12">
                         <div class="row equal-margin">
-                            <div class="col-md-1 col-sm-1" ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">
+                            <div class="col-md-1 col-sm-1">
                                 <label>AM</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
-                                <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"
-                                ng-focus="vm.helpModalListener('AM', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:3')" ></div>
+                                <!-- <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToAm"
+                                (focus)="helpModalListener('AM', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:3')" ></div> -->
+                                <dx-check-box id="dxCheckBoxAppliesToAm" [(value)]="domain.queryData.appliesToAm" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-md-1 col-sm-1" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">
+                            <div class="col-md-1 col-sm-1">
                                 <label>CA</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
-                                <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"
-                                ng-focus="vm.helpModalListener('CA', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:4')" ></div>
+                                <!-- <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToCa"
+                                (focus)="helpModalListener('CA', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:4')" ></div> -->
+                                <dx-check-box id="dxCheckBoxAppliesToCa" [(value)]="domain.queryData.appliesToCa" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-md-1 col-sm-1" ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">
+                            <div class="col-md-1 col-sm-1">
                                 <label>DM</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
-                                <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"
-                                ng-focus="vm.helpModalListener('DM', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:5')" ></div>
+                                <!-- <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToDm"
+                                (focus)="helpModalListener('DM', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:5')" ></div> -->
+                                <dx-check-box id="dxCheckBoxAppliesToDm" [(value)]="domain.queryData.appliesToDm" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-md-1 col-sm-1" ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >
+                            <div class="col-md-1 col-sm-1">
                                 <label>IP</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
-                                <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"
-                                ng-focus="vm.helpModalListener('IP', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:6')" ></div>
+                                <!-- <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToIp"
+                                (focus)="helpModalListener('IP', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:6')" ></div> -->
+                                <dx-check-box id="dxCheckBoxAppliesToIp" [(value)]="domain.queryData.appliesToIp" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-md-1 col-sm-1" ng-attr-title="{{vm.vari[0].NC}}">
+                            <div class="col-md-1 col-sm-1">
                                 <label>NC</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
-                                <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"
-                                ng-focus="vm.helpModalListener('NC', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:7')" ></div>
+                                <!-- <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToNc"
+                                (focus)="helpModalListener('NC', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:7')" ></div> -->
+                                <dx-check-box id="dxCheckBoxAppliesToNc" [(value)]="domain.queryData.appliesToNc" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-md-1 col-sm-1" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">
+                            <div class="col-md-1 col-sm-1">
                                 <label>RI</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
-                                <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToRi"
-                                ng-focus="vm.helpModalListener('RI', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:8')" ></div>
+                                <!-- <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToRi"
+                                (focus)="helpModalListener('RI', 'Applies_to', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:8')" ></div> -->
+                                <dx-check-box id="dxCheckBoxAppliesToRi" [(value)]="domain.queryData.appliesToRi" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
                     </div>
@@ -100,10 +109,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

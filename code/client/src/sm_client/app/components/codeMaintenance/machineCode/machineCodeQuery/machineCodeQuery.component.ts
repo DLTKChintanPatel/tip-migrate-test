@@ -7,7 +7,7 @@ import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
 import { SpcMachineListRequestDTO } from '../../../../common/dataservice/dto/spcMachineListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import MachineCodeQueryDomain from '../machineCode.domain';
+import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 import $log from 'hlog';
@@ -15,18 +15,18 @@ import DataService from '../../../../common/dataservice/dataService';
 
 @Component({
     selector: 'machine-code-query',
-    templateUrl: '/machineCodeQuery.html',
+    templateUrl: './machineCodeQuery.html',
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeQueryService: MachineCodeQueryService;
     dataService: DataService;
-    domain: MachineCodeQueryDomain;
+    domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, dataService: DataService,
-        machineCodeQueryDomain: MachineCodeQueryDomain, messageDialogBoxService: MessageDialogBoxService,
+        machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
         super('machineCodeQuery', dataService, uiRouter, machineCodeQueryDomain, rootScope);
 

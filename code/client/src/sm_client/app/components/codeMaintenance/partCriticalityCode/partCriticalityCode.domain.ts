@@ -53,8 +53,8 @@ export class PartCriticalityCodeDomain extends EventQueueService<PartCriticality
         this.query = {
             "active":        true,
             "usingChildren": false,
-            "partCriticalityCode": "",
-            "partCriticalityDesc": "",
+            "partCriticalityCode": null,
+            "partCriticalityDesc": null,
         };
         this.mapSource = undefined;
     }

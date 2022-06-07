@@ -6,6 +6,8 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
+import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model.js';
+
 
 export type DefectCodeDomainEventTypes = 'RECORD_CHANGED' 
     | 'DELETE_DATA' 
@@ -89,5 +91,45 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
 
     dumpToLog () {
         $log.info( 'DefectCodeDomain ', this);
+    }
+
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+
+    getCurrentDefectCodeGridResults() {
+        return this.gridDataResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: GDefectCodes[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentDefectCodeGridResults(currentDefectCodeGridResults: GDefectCodes[]) {
+        this.gridDataResults = currentDefectCodeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: GDefectCodes) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }

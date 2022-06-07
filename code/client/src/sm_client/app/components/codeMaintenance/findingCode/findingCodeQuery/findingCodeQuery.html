@@ -1,43 +1,46 @@
-<div id="reporting" class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].FINDING_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].FINDING_CODE, 'Finding_Code', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:0')"/>
+                    <label>{{vari[0].FINDING_CODE}}</label>
+                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].FINDING_CODE, 'Finding_Code', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:0')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.queryData.findingCodeDesc" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:1')"/>
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.findingCodeDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:1')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].REPLACEMENT_FINDING}}</label>
-                    <div id="replacementFindingCheckbox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isReplacementFinding"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:2')" ></div>
+                    <label>{{vari[0].REPLACEMENT_FINDING}}</label>
+                    <dx-check-box  id="replacementFindingCheckbox" (onValueChanged)="checkBoxToggled($event)" [(value)]= "domain.queryData.isReplacementFinding"
+                    (focus)="helpModalListener(vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:2')" ></dx-check-box>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
-                    <div id="defaultMandatoryReplacementCheckBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isDfltReplacementFinding"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:3')" ></div>
+                    <label>{{vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
+                    <dx-check-box  id="defaultMandatoryReplacementCheckBox" (onValueChanged)="checkBoxToggled($event)" [(value)] = "domain.queryData.isDfltReplacementFinding" 
+                    (focus)="helpModalListener(vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', 'b2461118f81c7edd1647ae8e6f67e5af273b98890a261b9974ee774073bdceb6:3')" ></dx-check-box >
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.includeChild" class="dx-check-box-font-fix"></div></span>
-                <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                <label style="margin-right: 10px;">
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.includeChild" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <label>
+                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}} class="dx-check-box-font-fix"></dx-check-box>
+                </label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

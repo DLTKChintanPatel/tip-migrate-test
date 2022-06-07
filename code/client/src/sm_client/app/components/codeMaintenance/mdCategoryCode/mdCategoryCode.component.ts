@@ -1,0 +1,55 @@
+// LINT_TAG 716598364DE26F2692FB500AC94E6D8FD74825BAE35A65E025D31BE2EAA38600
+'use strict';
+
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { MDCategoryCodeDomain } from './mdCategoryCode.domain';
+import {MDCategoryCodeService} from './mdCategoryCode.service';
+import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controller';
+
+@Component({
+	selector: 'md-category-code',
+    templateUrl: './mdCategoryCode.html'
+  })
+  export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
+    mdCategoryCodeService: MDCategoryCodeService;
+    dataService: DataService;
+    vari: any[];
+    domain: MDCategoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    readOnly: boolean;
+    constructor(mdCategoryCodeService: MDCategoryCodeService, dataService: DataService,
+        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("mdCategoryCode", mdCategoryCodeService,dataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, rootScope);
+        this.domain = mdCategoryCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.mdCategoryCodeService = mdCategoryCodeService;
+        this.vari = this.dataService.returnLanguage();
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = true;
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+    }
+
+    getLoginIdRelationByModule(allRelations, module) {
+        let relationForModule = allRelations.filter(relation => {
+            return relation.appliesToModule == module;
+        });
+        return relationForModule;
+    }
+}

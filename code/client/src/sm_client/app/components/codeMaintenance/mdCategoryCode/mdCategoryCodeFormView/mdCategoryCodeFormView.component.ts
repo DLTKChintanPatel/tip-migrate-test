@@ -1,0 +1,197 @@
+// LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { MDCategoryCodeFormViewService } from './mdCategoryCodeFormView.service';
+import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
+import $log from 'hlog';
+import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+
+@Component({
+	selector: 'md-category-code-form-view',
+	templateUrl: './mdCategoryCodeFormView.html'
+  })
+export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
+    mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
+    dataService: DataService;
+    domain: MDCategoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    segmentRecord: any;
+    viewOnly: boolean;
+    dataChanged: boolean;
+    
+    constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, dataService: DataService,
+        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, rootScope);
+        this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
+        this.dataService = dataService;
+        this.domain = mdCategoryCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.loadData();
+        this.setAccess();
+        this.setUserAccess();
+
+        if (this.domain.isNew) {
+            this.initNew();
+        }
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.rootScope.$on('LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.loadData();
+            this.setUserAccess();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            if (!this.segmentRecord.category || this.segmentRecord.category === '') {
+                this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.saveFormData();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.cancelChanges();
+        });
+        this.subscribeToEventQueueService(this.domain, "CREATE_RECORD", () => {
+            this.initNew();
+        });
+    }
+
+    setUserAccess() {
+        this.viewOnly = false;
+        if (this.segmentRecord && !isNullOrEmpty(this.segmentRecord.category)) {
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
+            this.viewOnly = (this.segmentRecord.rstatus == 'I' || this.domain.screenIsViewOnly);
+        } else {
+            this.domain.deleteDisable = true;
+            if (this.domain.isNew) {
+                this.domain.createNewDisable = true;
+            } else {
+                this.domain.createNewDisable = this.domain.active && !this.domain.screenIsViewOnly ? false : true;
+                this.viewOnly = true;
+            }
+        }
+    }
+
+    loadData() {
+        if (this.domain.currentSelectedRecord) {
+            this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else {
+            this.segmentRecord = null;
+        }
+        this.domain.saveDataDisable = true;
+        this.dataChanged = false;
+    }
+
+    initNew() {
+        this.segmentRecord = {};
+        this.segmentRecord.businessUnit = this.userData.businessUnit;
+        this.segmentRecord.RStatus = "A";
+        this.segmentRecord.revisedBy = this.userData.loginId;
+        this.segmentRecord.appliesToCa = 'F';
+        this.segmentRecord.appliesToApq = 'F';
+        this.segmentRecord.appliesToFme = 'F';
+        this.segmentRecord.appliesToRsk = 'F';
+        this.segmentRecord.appliesToCm = 'F';
+        this.segmentRecord.appliesToSfe = 'F';
+        this.setAppliesToCheckBox();
+        this.domain.isNew = true;
+        this.domain.saveDataDisable = false;
+        this.setUserAccess();
+    }
+
+    saveFormData() {
+        if (isNullOrEmpty(this.segmentRecord.category)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY_CODE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.segmentRecord.dateRevised = dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
+            this.updateRecord(this.segmentRecord, "A", null);
+        }
+    }
+
+    dataModified() {
+        this.dataChanged = true;
+        this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+    }
+
+    cancelChanges() {
+        if (this.domain.isNew) {
+            this.domain.isNew = false;
+        }
+        this.loadData();
+        this.setUserAccess();
+        this.dataChanged = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    setAppliesToCheckBox() {
+        switch (this.domain.module) {
+            case "CA":
+                this.segmentRecord.appliesToCa = 'T';
+                break;
+            case "APQ":
+                this.segmentRecord.appliesToApq  = 'T';
+                break;
+            case "FME":
+                this.segmentRecord.appliesToFme  = 'T';
+                break;
+            case "RSK":
+                this.segmentRecord.appliesToRsk  = 'T';
+                break;
+            case "CM":
+                this.segmentRecord.appliesToCm  = 'T';
+                break;
+            case "SFE":
+                this.segmentRecord.appliesToSfe = 'T';
+                break;
+        }
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+}
+
+
