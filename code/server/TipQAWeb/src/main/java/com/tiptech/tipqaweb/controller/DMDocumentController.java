@@ -1,4 +1,4 @@
-// LINT_TAG 5D15DE24A9D09A531607C343FD2F1AADD05269C62461EE0D394D6B9CF8D41A67
+// LINT_TAG 82086A72AD07B817872696D61B2532054A09F19C0650DF4698B404785FC46389
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMViewerBUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprovalsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.DmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.DmChildListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
@@ -904,6 +906,22 @@ public class DMDocumentController {
         }
         return response;
     }
+    @RequestMapping(value = "dm/ApprovalsList", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO getNcApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
+        DmApprovalsListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDmApprovalsList(req);
+            }
+        } catch (Exception e) {
+           // response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     
  @RequestMapping(value = "/dm/queryDmDocList", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentListResultDTO queryDmDocList(@RequestBody QueryRequestDTO req) {

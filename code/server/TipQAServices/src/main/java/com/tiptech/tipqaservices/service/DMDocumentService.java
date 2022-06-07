@@ -1,4 +1,4 @@
-// LINT_TAG 5D1F198AB11CC697B0685FDFD9F7BB37A1A2B2F86E8D0FC79786B9A2BE11C628
+// LINT_TAG 890789BD46F56B8408C5A7F431DCB3674F1B4ECE79AA65A34188E7C2CC7E308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMViewerBUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprovalsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
@@ -143,6 +144,7 @@ import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.DmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.DmChildListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
@@ -2870,7 +2872,14 @@ public class DMDocumentService {
         }
         return response;
     }
-    
+
+    public DmApprovalsListResponseDTO getDmApprovalsList(DmApprovalsListRequestDTO request) throws Exception{
+        DmApprovalsListResponseDTO response = new DmApprovalsListResponseDTO();
+        List<DmAppr> approvalGroups = dmDocumentDAO.getDmApprovals(request.getdmsn(), request.getBusinessUnit());
+        response.setApprovalsResponseDTO(approvalGroups);
+        return response;
+    }
+
     public GetDmEscalationListResponseDTO getDmEscalationList(
             GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
