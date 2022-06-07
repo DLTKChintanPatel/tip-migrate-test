@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { tap, catchError } from 'rxjs/operators';
+import { tap, catchError, debounceTime } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
@@ -24,8 +24,17 @@ import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
+import { BinLocationListResponseDTO } from './dto/binLocationListResponseDTO.model';
+import { BinLocationListRequestDTO } from './dto/binLocationListRequestDTO.model';
+import { BinLocationUpdateRequestDTO } from './dto/binLocationUpdateRequestDTO.model';
+import { BinLocationUpdateResponseDTO } from './dto/binLocationUpdateResponseDTO.model';
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
+import { ProductGroupListResponseDTO } from './dto/productGroupListResponseDTO.model';
+import { ProductGroupListRequestDTO } from './dto/productGroupListReqeustDTO.model';
+import { ProductGroupUpdateRequestDTO } from './dto/productGroupUpdateRequestDTO.model';
+import { ProductGroupUpdateResponseDTO } from './dto/productGroupUpdateResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -90,7 +99,7 @@ export class AngularDataService {
                     }
                     this.updateResponses(hideLoadPanel);
                     return throwError(response);
-                })
+                }),
             );
         });
     }
@@ -156,10 +165,28 @@ export class AngularDataService {
     saveOrUpdateActionCode(params : ActionCodeUpdateRequestDTO) {
         return this.doPut<ActionCodeUpdateResponseDTO>('cm/updateSaveActionCode', params);
     }
+ 
+    getBinLocationList(params: BinLocationListRequestDTO) {
+        return this.doPut<BinLocationListResponseDTO>('cm/getBinLocationList', params);
+    }
+
+    saveUpdateBinLocation(params: BinLocationUpdateRequestDTO) {
+        return this.doPut<BinLocationUpdateResponseDTO>('cm/updateSaveBinLocation', params);
+    }
+
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
     }
+
+    getProductGroupList(params: ProductGroupListRequestDTO) {
+        return this.doPut<ProductGroupListResponseDTO>('ch/getProductGroupList', params);
+    }
+
+    saveUpdateProductGroup(params: ProductGroupUpdateRequestDTO) {
+        return this.doPut<ProductGroupUpdateResponseDTO>('ch/saveUpdateProductGroup', params);
+    }
+ 
  
     getMemo(memoRequestDto : MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {

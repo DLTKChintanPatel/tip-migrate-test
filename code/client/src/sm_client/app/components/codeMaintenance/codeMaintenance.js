@@ -1,4 +1,4 @@
-// LINT_TAG 74B3B80BAB6A14D205AEDC49AB995B31676A91366665E16962C5EBE51FDD0DD1
+// LINT_TAG 9BF6070DE1A72A168AE8B4E76D4C50E381EA202B2C8240042532981B52655FC3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,7 +17,7 @@ import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
-import binLocation from './binLocation/binLocation';
+// import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import designAuthority from './designAuthority/designAuthority';
@@ -97,7 +97,7 @@ import changeDisposition from './changeDisposition/changeDisposition';
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
-import {downgradeComponent} from '@angular/upgrade/static';
+import { downgradeComponent } from '@angular/upgrade/static';
 // import {CountryCode} from './countryCode/countryCode.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -111,7 +111,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     supplierType.name,
     surveyApproval.name,
     specificInstruction.name,
-    binLocation.name,
+    // binLocation.name,
     causeCode.name,
     correctiveActionCode.name,
     designAuthority.name,
@@ -173,7 +173,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sourceCode.name,
     repairOrder.name,
     mdTaskCode.name,
-    productGroup.name,
+    // productGroup.name,
     productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
