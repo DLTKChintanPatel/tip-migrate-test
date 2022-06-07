@@ -1,4 +1,4 @@
-// LINT_TAG 6A6F6F144523BF2454A72AD9D62215BFD20C4702735BFD45BD435404B3698D30
+// LINT_TAG BA572B85E9879B9D74A86D8A33FE31D909CF823AE10EB15B14469088B615E410
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -594,7 +594,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.OWNER, \n");
             sql.append("NONCONFORM.NC_QTY_INSP, \n");
             sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
-            sql.append("G_PROJECT.PROJECT_DESC \n");
+            sql.append("G_PROJECT.PROJECT_DESC, \n");
+            sql.append("NC_END_ITEM_SN, \n" );
+            sql.append("NC_MODEL_NUMBER \n" );
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -762,10 +764,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcQtyInsp((BigDecimal) item[80]);
                 ncRecord.setSrCauseCodeUsedFromTab((String) item[81]);
                 ncRecord.setNcProjectDesc((String) item[82]);
+                ncRecord.setNcEndItemSn((String) item[83]);
+                ncRecord.setNcModelNumber((String) item[84]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 82;
+                    int i = 84;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
