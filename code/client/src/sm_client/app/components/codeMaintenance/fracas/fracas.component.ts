@@ -1,56 +1,63 @@
 // LINT_TAG 48242B530A2603C8ABD2BCDD4B21BD2BC9F88606F3503CCC569A2FE651271C8A
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import DataService from "../../../common/dataservice/dataService";
+import {FracasDomain} from "./fracas.domain";
+import {FracasService} from "./fracas.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {FracasCommonController} from "./fracasCommon.controller";
+import {MESSAGE_DIALOG_BOX} from "../../common/enums-angular";
+import {FracasIdentifierRequestDTO} from "../../../common/dataservice/dto/fracasIdentifierRequestDTO.model";
 
-class FracasController extends CodeMaintenanceController {
-    constructor(fracasservice, dataService, $state, fracasdomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('fracas', dataService, fracasdomain, $state, $stateParams, $q, $scope);
-        this.domain = fracasdomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+@Component({
+    selector: 'fracas',
+    templateUrl: './fracas.html',
+})
+
+export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
+    fracasService: FracasService;
+    dataService: DataService;
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(fracasService: FracasService, dataService: DataService, fracasDomain: FracasDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("fracas", dataService, uiRouter, fracasDomain, messageDialogBoxService, rootScope);
+        this.domain = fracasDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.fracasService = fracasservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.fracasService = fracasService;
 
         if ( !this.vari ) {
-            this.initLanguage( $timeout );
+            this.initLanguage();
         }
+    }
 
-        this.validateUnAuthorizedAccess("MDfrmFracasIdentifier953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
+    ngOnInit(): void {
+        super.onInit();
+        this.setAccess();
+        this.domain.onBusinessUnitUpdated(this.userData);
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (event: any) => {
+            this.saveData(event.payload.record);
         });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     saveData(record) {
-        let params = {
+        let params : FracasIdentifierRequestDTO = {
             // "isNew":        this.domain.newRecord,
             "gFracasIdentifierPk": record.gfracasIdentifierPk,
             "fracasIdentifier":    record.fracasIdentifier,
@@ -60,17 +67,16 @@ class FracasController extends CodeMaintenanceController {
             "reactivating":        false
         };
 
-        this.dataService.saveFracasIdentifier( params )
-            .then( data => {
+        this.fracasService.saveUpdateFracasIdentifier(params)
+            .subscribe( data => {
                 $log.info( 'saveFracasIdentifier: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let gFracasIdentier = data.data.gFracasIdentier;
+                    let gFracasIdentier = data.gFracasIdentier;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(gFracasIdentier);
                         this.domain.gridDataResults.push(gFracasIdentier);
@@ -84,7 +90,7 @@ class FracasController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = gFracasIdentier;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -93,30 +99,35 @@ class FracasController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSegment();
+                }
+            });
     }
 
     deleteSegment() {
-        let params = {
+        let params : FracasIdentifierRequestDTO = {
             //"isNew":        false,
             "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
             "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
@@ -127,15 +138,14 @@ class FracasController extends CodeMaintenanceController {
         };
         params.rStatus = "I";
 
-        this.dataService.saveFracasIdentifier( params )
-            .then( data => {
+        this.fracasService.saveUpdateFracasIdentifier( params )
+            .subscribe( data => {
                 $log.info( 'saveFracasIdentifier: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -143,12 +153,12 @@ class FracasController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
+        let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params : FracasIdentifierRequestDTO = {
                         //           "isNew":        false,
                         "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
                         "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
@@ -159,15 +169,14 @@ class FracasController extends CodeMaintenanceController {
                     };
                     params.rStatus = "A";
 
-                    this.dataService.saveFracasIdentifier( params )
-                        .then( data => {
+                    this.fracasService.saveUpdateFracasIdentifier( params )
+                        .subscribe( data => {
                             $log.info( 'saveFracasIdentifier: ', data );
-                            if ( data.data.message ) {
+                            if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
-                                let warningMessage = this.vari[0][data.data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
-                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                                angular.element('#warningMess').modal('show');
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }
@@ -188,7 +197,7 @@ class FracasController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -219,7 +228,7 @@ class FracasController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -230,17 +239,4 @@ class FracasController extends CodeMaintenanceController {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
-    navToListTab() {
-        this.$state.go('app.codemaintenance.fracas.fracaslist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.fracas.fracasquery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.fracas.fracasformview');
-    }
 }
-
-export default FracasController;

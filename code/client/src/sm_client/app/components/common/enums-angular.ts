@@ -25,13 +25,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //MD Category Code
   MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer",
   MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName",
-// MD > Complaint Code
+
+  // MD > Complaint Code
   MD_COMPLAINT_CODE_LIST_GRID_CONTAINER = "mdComplaintCodeGridContainer",
   MD_COMPLAINT_CODE_LIST_GENERIC_NAME = "mdComplaintCodeGridGenericName",
 
   // MD > Finding Code
   FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer",
   FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName",
+
+  // MD Fracas
+  MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
+  MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

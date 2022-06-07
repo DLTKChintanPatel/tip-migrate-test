@@ -35,9 +35,9 @@ import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model
 import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
 import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
 import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.model";
-import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
-import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
-import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
+import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
+import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
+import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
 import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
 import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
@@ -50,6 +50,11 @@ import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOr
 import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
 import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
 import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
+import { FracasIdentifierListResponseDTO } from "./dto/fracasIdentifierListResponseDTO.model";
+import { FracasIdentifierListRequestDTO } from "./dto/fracasIdentifierListRequestDTO.model";
+import { FracasIdentifierResponseDTO } from "./dto/FracasIdentifierResponseDTO.model";
+import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.model";
+
 @Injectable({
     providedIn: 'root',
 })
@@ -247,5 +252,13 @@ export class AngularDataService {
     
     listFactoryCodes(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
+    }
+
+    getgFracasIdentifierList(params: FracasIdentifierListRequestDTO) {
+        return this.doPut<FracasIdentifierListResponseDTO>('fracas/getFracasIdentifierList', params);
+    }
+
+    saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
+        return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
     }
 }

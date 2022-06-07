@@ -11,6 +11,7 @@ import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
+import {FracasModule} from "./fracas/fracas.module";
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
     FindingCodeModule,
     DesignAuthorityModule,
     FactoryCodeModule,
+    FracasModule,
   ],
   entryComponents: []
 })

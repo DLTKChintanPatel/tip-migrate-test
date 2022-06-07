@@ -1,4 +1,4 @@
-// LINT_TAG E860F9A8406A39114B3F6BF5BB40B30FC6E23A329D88E42B0EB7F1192C90A882
+// LINT_TAG 9EB6E3AA519C752B9BA8C43BEB03551F45F71F2D5501185CB0CDD884BB95ECD9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -90,7 +90,6 @@ import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
-import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
 import { downgradeComponent } from '@angular/upgrade/static';
@@ -168,7 +167,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    fracas.name,
     endUsePartModel.name,
     //mdCategoryCode.name,
     apprReject.name,
