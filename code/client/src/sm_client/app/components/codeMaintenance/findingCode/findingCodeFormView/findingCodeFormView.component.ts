@@ -1,31 +1,60 @@
 // LINT_TAG F2C5CEE489BCF77FA65AEB2484F4860C64EFF99EF9147371CC4033B0C23C48B9
 'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { FindingCodeFormViewService } from './findingCodeFormView.service';
+import { FindingCodeDomain } from '../findingCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import $log from 'hlog';
-import FindingCodeController from '../findingCode.controller';
+import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+@Component({
+	selector: 'finding-code-form-view',
+	templateUrl: './findingCodeFormView.html'
+  })
+export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
+    findingCodeFormViewService: FindingCodeFormViewService;
+    dataService: DataService;
+    domain: FindingCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    segmentRecord: any;
+    viewOnly: boolean;
+    dataChanged: boolean;
+    constructor(findingCodeFormViewService: FindingCodeFormViewService, dataService: DataService,
+        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("findingCodeFormView",findingCodeFormViewService, dataService, messageDialogBoxService,uiRouter, findingCodeDomain, rootScope);
 
-class FindingCodeFormViewController extends FindingCodeController {
-    constructor(findingCodeFormViewService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $location, $timeout, findingCodeService, messageDialogBoxService) {
-        super("findingCodeFormView", findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
+        this.dataService = dataService;
+        this.domain = findingCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.findingCodeFormViewService = findingCodeFormViewService;
-        let self = this;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewFindingCodeRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-
-        $scope.$on('FINDING_CODE_RECORD_CHANGED', function (event, arg) {
-            if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewFindingCodeRecord());
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "FINDING_CODE_RECORD_CHANGED", () => {
+            if (this.domain.newRecord) {
+                this.changeRecordTo(this.getNewFindingCodeRecord());
             } else {
-                self.changeRecordTo(self.domain.currentSelectedRecord);
+                this.changeRecordTo(this.domain.currentSelectedRecord);
             }
         });
-
-        $scope.$on('SAVE_FINDING_CODE_CHANGES', (event) => {
+        this.subscribeToEventQueueService(this.domain, "SAVE_FINDING_CODE_CHANGES", () => {
             this.saveData();
         });
     }
@@ -40,14 +69,12 @@ class FindingCodeFormViewController extends FindingCodeController {
     }
 
     changeRecordTo(record) {
-        this.timeout(() => {
-            this.record = angular.copy(record);
-            if (this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.RStatus != "I") {
-                this.domain.isScreenReadOnly = false;
-            } else {
-                this.domain.isScreenReadOnly = true;
-            }
-        }, 0);
+        this.record = lodash.cloneDeep(record);
+        if (this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.RStatus != "I") {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
     }
 
     validationCheck() {
@@ -79,7 +106,7 @@ class FindingCodeFormViewController extends FindingCodeController {
         }
 
         this.convertDataForServer(this.record);
-        let params = {
+        let params: FindingCodeUpdateRequestDTO = {
             "findingCode": {
                 ...this.record
             },
@@ -87,7 +114,7 @@ class FindingCodeFormViewController extends FindingCodeController {
             "isNew":        this.domain.newRecord
         };
 
-        this.findingCodeFormViewService.saveOrUpdateFindingCode(params).then(data => {
+        this.findingCodeFormViewService.saveOrUpdateFindingCode(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -97,14 +124,14 @@ class FindingCodeFormViewController extends FindingCodeController {
             } else if (data.findingCode) {
                 this.domain.currentSelectedRecord = data.findingCode;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
-                let index = this.domain.originalGridData.findIndex(item => item.gfindingCodesPk == this.domain.currentSelectedRecord.gfindingCodesPk);
+                let index = this.domain.originalGridData.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
                 if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
-                index = this.domain.originalGridDataResults.findIndex(item => item.gfindingCodesPk == this.domain.currentSelectedRecord.gfindingCodesPk);
+                index = this.domain.originalGridDataResults.findIndex(item => item.GFindingCodesPk == this.domain.currentSelectedRecord.GFindingCodesPk);
                 if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
@@ -125,23 +152,23 @@ class FindingCodeFormViewController extends FindingCodeController {
         this.dataModified();
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.domain.recordEdited) {
-                    event.preventDefault();
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 }
-
-export default FindingCodeFormViewController;

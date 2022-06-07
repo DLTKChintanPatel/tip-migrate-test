@@ -8,14 +8,12 @@ import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import DataSource from "devextreme/data/data_source";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {ComplaintCodeService} from "../complaintCode.service";
 
 @Component({
     selector: 'complaint-code-list',
@@ -37,9 +35,9 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridHelper: GridHelper;
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
-    constructor(complaintCodeService: ComplaintCodeService, complaintCodeListService: ComplaintCodeListService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
+    constructor(complaintCodeListService: ComplaintCodeListService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any,) {
-        super( complaintCodeService, dataService, uiRouter, complaintCodeDomain,rootScope , messageDialogBoxService);
+        super("complaintCodeList", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
         this.complaintCodeListService = complaintCodeListService;
         this.dataService = dataService;
         this.domain = complaintCodeDomain;
@@ -49,7 +47,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GRID_CONTAINER;
-
 
     }
 
@@ -61,7 +58,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         });
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.createMapSource();
             this.updateGridRow();
         });
     }
@@ -89,15 +85,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             this.domain.originalGridData = [];
         }
         this.gridListConfig = this.getListGridConfigs(this);
-        this.createMapSource();
-    }
-
-    createMapSource() {
-        this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData.slice(),
-            "paginate": false
-        });
-        this.domain.gridDataResults = (this.domain.mapSource.store() as any)._array.slice();
     }
 
     updateGridRow() {

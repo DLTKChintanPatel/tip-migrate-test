@@ -1,0 +1,88 @@
+// LINT_TAG 405C2250167D7BC74ED7731E632558ABADA66AD416D7A61F46699253DBC8D916
+'use strict';
+import { FindingCodeListRequestDTO } from '../../../../common/dataservice/dto/findingCodeListRequestDTO.model';
+import { FindingCodeQueryService } from './findingCodeQuery.service';
+import {MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import { FindingCodeCommonController } from '../findingCodeCommon.controller';
+import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { FindingCodeDomain } from '../findingCode.domain';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import $log from 'hlog'; 
+
+@Component({
+	selector: 'finding-code-query',
+	templateUrl: './findingCodeQuery.html'
+  })
+export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
+    findingCodeQueryService: FindingCodeQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: FindingCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    constructor(findingCodeQueryService: FindingCodeQueryService, dataService: DataService, 
+        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+            super("findingCodeQuery",findingCodeQueryService, dataService,messageDialogBoxService, uiRouter, findingCodeDomain, rootScope);
+            this.findingCodeQueryService = findingCodeQueryService;
+            this.dataService = dataService;
+            this.domain = findingCodeDomain;
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
+            this.setAccess();
+    }
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            "includeChild": false,
+            "active":       true
+        };
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params: FindingCodeListRequestDTO = {
+            "findingCode":              this.domain.queryData.findingCode,
+            "findingCodeDesc":          this.domain.queryData.findingCodeDesc,
+            "isReplacementFinding":     this.domain.queryData.isReplacementFinding == null ? null : (this.domain.queryData.isReplacementFinding == true ? "T" : "F"),
+            "isDfltReplacementFinding": this.domain.queryData.isDfltReplacementFinding == null ? null : (this.domain.queryData.isDfltReplacementFinding == true ? "T" : "F"),
+            "RStatus":                  this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
+            "queryLbu":                 this.domain.queryData.includeChild
+        };
+        this.findingCodeQueryService.getFindingCodeList( params )
+            .subscribe( data => {
+                $log.info( 'findingCodeList: ', data );
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = [];
+                    if (data.findingCodeList != null) {
+                        modifiedData = data.findingCodeList.map(row => {
+                            this.convertDataForUI(row);
+                            return row;
+                        });
+                    }
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.createMapSource();
+                    this.uiRouter.stateService.go('app.codemaintenance.findingcode.findingcodelist');
+                }
+            } );
+    }
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+}

@@ -92,18 +92,18 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
-        index = this.domain.originalGridData.findIndex(item => {
+        index = this.domain.currentMDCategoryCodeGridResults.findIndex(item => {
             return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
         });
         if (index != -1) {
-            this.domain.originalGridData.splice(index, 1);
+            this.domain.currentMDCategoryCodeGridResults.splice(index, 1);
         }
         this.domain.createMapSource();
-        if (this.domain.originalGridData.length > 0) {
-            if (this.domain.originalGridData.length == this.domain.currentRecordIndex) {
+        if (this.domain.currentMDCategoryCodeGridResults.length > 0) {
+            if (this.domain.currentMDCategoryCodeGridResults.length == this.domain.currentRecordIndex) {
                 this.domain.currentRecordIndex--;
             }
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentMDCategoryCodeGridResults[this.domain.currentRecordIndex]);
         } else {
             this.domain.currentRecordIndex = 0;
             this.setRecord(null);

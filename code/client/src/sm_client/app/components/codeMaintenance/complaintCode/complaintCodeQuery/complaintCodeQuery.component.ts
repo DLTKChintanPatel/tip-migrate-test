@@ -10,7 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ComplaintCodeCommonController } from '../complaintCodeCommon.controller';
 import {ComplaintCodeListRequestDTO} from "../../../../common/dataservice/dto/complaintCodeListRequestDTO.model";
-import {ComplaintCodeService} from "../complaintCode.service";
 
 @Component({
     selector: 'complaint-code-query',
@@ -23,18 +22,15 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(complaintCodeService: ComplaintCodeService, complaintCodeQueryService: ComplaintCodeQueryService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
+    constructor( complaintCodeQueryService: ComplaintCodeQueryService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
                 uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, messageDialogBoxService: MessageDialogBoxService) {
-        super(complaintCodeService, dataService, uiRouter, complaintCodeDomain, rootScope, messageDialogBoxService);
+        super("complaintCodeQuery", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
         this.complaintCodeQueryService = complaintCodeQueryService;
         this.dataService = dataService;
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject
-
-
-
     }
 
     ngOnInit(): void {
@@ -72,13 +68,12 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
             .subscribe( data => {
                 $log.info( 'getComplaintCodeList: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.complaintRecordList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
-                    //this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

@@ -15,7 +15,7 @@ import DataService from '../../../../common/dataservice/dataService';
 
 @Component({
     selector: 'machine-code-query',
-    templateUrl: '/machineCodeQuery.html',
+    templateUrl: './machineCodeQuery.html',
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{

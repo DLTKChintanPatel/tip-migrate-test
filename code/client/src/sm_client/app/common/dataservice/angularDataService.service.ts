@@ -38,6 +38,10 @@ import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.m
 import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
 import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
 import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
+import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
+import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
+import { FindingCodeListRequestDTO } from './dto/findingCodeListRequestDTO.model';
 import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
 import { DesignAuthorityUpdateResponseDTO } from './dto/designAuthorityUpdateResponseDTO.model';
 import { DesignAuthorityListRequestDTO } from './dto/designAuthorityListRequestDTO.model';
@@ -45,7 +49,7 @@ import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListRespons
 import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
 import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
 import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
-
+import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -225,7 +229,18 @@ export class AngularDataService {
     saveUpdateDefectCode(params: DefectCodeUpdateRequestDTO) {
         return this.doPut<DefectCodeUpdateResponseDTO>('cm/updateSaveDefectCode', params);
     }
+
+    getFindingCodeList(params: FindingCodeListRequestDTO) {
+        return this.doPut<FindingCodeListResponseDTO>('cm/listFindingCodes', params);
+    }
+
+    saveOrUpdateFindingCode(params: FindingCodeUpdateRequestDTO) {
+        return this.doPut<FindingCodeUpdateResponseDTO>('cm/updateSaveFindingCode', params);
+    }
     
+    deleteOrReactivateFindingCode(params: FindingCodeDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateFindingCode', params);
+    }
     deleteOrReactivateSpcMachine(params: SpcMachineDeleteOrReactivateRequestDTO ) {
         return this.doPut<BaseDTO>('spc/deleteOrReactivateSpcMachine', params);
     }
