@@ -36,7 +36,7 @@ import titleOccupation from './titleOccupation/titleOccupation';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
-import factoryCode from './factoryCode/factoryCode';
+// import factoryCode from './factoryCode/factoryCode';
 import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
@@ -126,7 +126,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     workShift.name,
     recordLock.name,
     warehouse.name,
-    factoryCode.name,
+    // factoryCode.name,
     commodityCode.name,
     locationCode.name,
     partGroup.name,

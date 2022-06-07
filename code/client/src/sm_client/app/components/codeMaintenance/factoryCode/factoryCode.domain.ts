@@ -2,24 +2,32 @@
 'use strict';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
+import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GFactoryCode } from '../../../common/dataservice/domain/gFactoryCode.model';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 const AP = new WeakMap();
 
 export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_FACTORY_CODE_CHANGES' | 'CANCEL_FACTORY_CODE_CHANGES' | 'CREATE_FACTORY_CODE_RECORD' | 'DELETE_FACTORY_CODE_RECORD';
 
-class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
+@Injectable({
+    providedIn: 'root',
+})
+
+export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
     mapSource: DataSource;
     active: boolean;
-    originalGridData: any;
+    originalGridData: (GFactoryCode) [];
     gridSettings: any;
     gridDataResults: any[]
     currentRecordIndex: number;
-    currentSelectedRecord: any;
+    currentSelectedRecord: GFactoryCode;
     viewOnly: boolean;
+    
     queryData: {
         factoryCode: string,
         factoryDesc: string,
@@ -32,6 +40,7 @@ class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, a
         usingChildren: boolean
     };
     businessUnit: string;
+    dataGrid: GridComponent;
     constructor () {
         super();
         this.clear();
@@ -90,10 +99,44 @@ class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, a
     dumpToLog () {
         $log.info( 'FactoryCodeDomain ', AP.get( this ) );
     }
+    
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
 
-    static factory () {
-        return new FactoryCodeDomain();
+    getCurrentFactoryCodeGridResults() {
+        return this.gridDataResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: GFactoryCode[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentFactoryCodeGridResults(currentFactoryCodeGridResults: GFactoryCode[]) {
+        this.gridDataResults = currentFactoryCodeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: GFactoryCode) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
-
-export default FactoryCodeDomain;

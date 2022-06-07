@@ -49,6 +49,8 @@ import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListRespons
 import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
 import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
 import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
+import { FactoryCodeUpdateRequestDTO } from './dto/factoryCodeUpdateRequestDTO.model';
+import { FactoryCodeUpdateResponseDTO } from './dto/factoryCodeUpdateResponseDTO.model';
 import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
 @Injectable({
     providedIn: 'root',
@@ -247,5 +249,9 @@ export class AngularDataService {
     
     listFactoryCodes(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
+    }
+
+    saveUpdateFactoryCode(params: FactoryCodeUpdateRequestDTO) {
+        return this.doPut<FactoryCodeUpdateResponseDTO>('cm/updateSaveFactoryCode', params);
     }
 }

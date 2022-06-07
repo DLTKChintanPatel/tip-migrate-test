@@ -4,14 +4,14 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
-                <span class="red-color" ng-hide="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="factoryCode" [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true"
+                <span class="red-color" ng-hide="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true">*</span>
+                <input type="text" maxlength="10" id="factoryCode" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
                 class="form-control" [(ngModel)]="record.factoryCode" (change)="domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:0')" >
             </div>
         </div>
     </div>
-    <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit">
+    <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
@@ -41,7 +41,7 @@
                                     <label>AM</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToAm"
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToAm"
                                     (focus)="helpModalListener('AM', 'Applies_to', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:3')" />
                                 </div>
                             </div>
@@ -50,7 +50,7 @@
                                     <label>CA</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCa"
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCa"
                                     (focus)="helpModalListener('CA', 'Applies_to', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:4')" />
                                 </div>
                             </div>
@@ -59,7 +59,7 @@
                                     <label>DM</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToDm"
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToDm"
                                     (focus)="helpModalListener('DM', 'Applies_to', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:5')" />
                                 </div>
                             </div>
@@ -68,7 +68,7 @@
                                     <label>IP</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
                                     (focus)="helpModalListener('IP', 'Applies_to', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:6')" />
                                 </div>
                             </div>
@@ -77,7 +77,7 @@
                                     <label>NC</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
                                     (focus)="helpModalListener('NC', 'Applies_to', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:7')" />
                                 </div>
                             </div>
@@ -86,7 +86,7 @@
                                     <label>RI</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToRi"
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToRi"
                                     (focus)="helpModalListener('RI', 'Applies_to', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:8')" />
                                 </div>
                             </div>

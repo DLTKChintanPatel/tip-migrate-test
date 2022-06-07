@@ -32,6 +32,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Finding Code
   FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer",
   FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName",
+
+  // MD > Factory Code
+  FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
+  FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
