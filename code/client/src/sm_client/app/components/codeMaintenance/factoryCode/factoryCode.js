@@ -8,10 +8,11 @@ import 'angular-sanitize';
 import factoryCodeService from './factoryCode.svc';
 // import factoryCodeQuery from './factoryCodeQuery/factoryCodeQuery';
 import factoryCodeList from './factoryCodeList/factoryCodeList';
-import factoryCodeFormView from './factoryCodeFormView/factoryCodeFormView';
+// import factoryCodeFormView from './factoryCodeFormView/factoryCodeFormView';
 import factoryCodeDomain from './factoryCode.domain';
 import 'angular-ui-sortable';
 import { FactoryCodeQuery } from './factoryCodeQuery/factoryCodeQuery.component';
+import { FactoryCodeFormView } from './factoryCodeFormView/factoryCodeFormView.component';
 import { downgradeComponent } from '@angular/upgrade/static';
 
 let factoryCode = angular.module('factorycode', [
@@ -19,7 +20,7 @@ let factoryCode = angular.module('factorycode', [
     'ui.bootstrap',
     // factoryCodeQuery.name,
     factoryCodeList.name,
-    factoryCodeFormView.name
+    // factoryCodeFormView.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -35,6 +36,7 @@ let factoryCode = angular.module('factorycode', [
     })
 .directive('factorycode', factoryCodeComponent)
 .directive('factorycodequery', downgradeComponent({component: FactoryCodeQuery}))
+.directive('factorycodeformview', downgradeComponent({component: FactoryCodeFormView}))
 .factory('factorycodedomain', factoryCodeDomain.factory)
 .factory('factorycodeservice', factoryCodeService.factory)
 export default factoryCode;

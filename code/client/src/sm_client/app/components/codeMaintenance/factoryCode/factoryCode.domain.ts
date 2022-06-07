@@ -6,7 +6,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();
 
-export type FactoryCodeDomainEventTypes = '';
+export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_FACTORY_CODE_CHANGES' | 'CANCEL_FACTORY_CODE_CHANGES' | 'CREATE_FACTORY_CODE_RECORD' | 'DELETE_FACTORY_CODE_RECORD';
 
 class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
     recordEdited: boolean;
@@ -19,6 +19,7 @@ class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, a
     gridDataResults: any[]
     currentRecordIndex: number;
     currentSelectedRecord: any;
+    viewOnly: boolean;
     queryData: {
         factoryCode: string,
         factoryDesc: string,

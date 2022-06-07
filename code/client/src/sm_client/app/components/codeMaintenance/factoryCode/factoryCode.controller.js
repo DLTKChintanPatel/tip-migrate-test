@@ -46,7 +46,7 @@ class FactoryCodeController extends CodeMaintenanceController {
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.segmentScope.$broadcast('SAVE_FACTORY_CODE_CHANGES');
     }
 
     saveData(record) {
@@ -81,7 +81,7 @@ class FactoryCodeController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = factoryRecord;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.segmentScope.$broadcast('FACTORY_CODE_RECORD_CHANGED');
                 }
             } );
     }
@@ -90,21 +90,21 @@ class FactoryCodeController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.segmentScope.$broadcast('CANCEL_FACTORY_CODE_CHANGES');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.segmentScope.$broadcast('CANCEL_FACTORY_CODE_CHANGES');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.segmentScope.$broadcast('CREATE_FACTORY_CODE_RECORD');
     }
 
     triggerDelete() {
@@ -180,7 +180,7 @@ class FactoryCodeController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.segmentScope.$broadcast('DELETE_FACTORY_CODE_RECORD');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -211,7 +211,7 @@ class FactoryCodeController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.segmentScope.$broadcast('FACTORY_CODE_RECORD_CHANGED');
     }
 
     allowPrev () {
