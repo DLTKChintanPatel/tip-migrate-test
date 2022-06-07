@@ -25,8 +25,6 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     workCenterGridHelper: GridHelper;
     workCenterGridConfig: TipGridConfig<GWorkCenter>
@@ -43,8 +41,6 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
-        this.vari = this.dataService.languageObject;
         this.gridListGenericName = this.enums.WORK_CENTER_LIST_GENERIC_NAME;
         this.gridListContainer = this.enums.WORK_CENTER_LIST_GRID_CONTAINER;
     }
@@ -120,7 +116,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
             this.workCenterGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         
-        gridConfig.stateStoring = this.workCenterGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.workCenterGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.workCenterGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {

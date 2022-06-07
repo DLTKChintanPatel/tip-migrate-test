@@ -22,8 +22,6 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
-    vari: any[];
     workCenterMRUValues: any;
     record: GWorkCenter;
     newRecord: GWorkCenter;
@@ -37,8 +35,6 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
-        this.vari = this.dataService.languageObject;
 
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.setCurrentRecord();

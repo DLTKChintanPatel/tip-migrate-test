@@ -19,9 +19,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
-    vari: any[];
-    userData: any;
     
     constructor(workCenterService: WorkCenterService, dataService: DataService, workCenterDomain: WorkCenterDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -31,9 +28,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmWorkCenter953.accessType == 'E' ? false : true;
     }

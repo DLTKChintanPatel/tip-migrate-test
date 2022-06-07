@@ -19,8 +19,6 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
-    vari: any[];
     workCenterMRUValues: any;
 
     constructor(workCenterQueryService: WorkCenterQueryService, dataService: DataService, workCenterDomain: WorkCenterDomain,
@@ -31,8 +29,6 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
-        this.vari = this.dataService.languageObject;
 
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
     }

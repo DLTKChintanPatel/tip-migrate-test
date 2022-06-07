@@ -19,11 +19,11 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     active: boolean;
     queryData: {usingChildren: boolean, workCenter: string, wcDesc: string};
     viewOnly: boolean;
-    originalGridData: any[];
+    originalGridData: GWorkCenter [];
     gridSettings: {};
-    gridDataResults: any[];
+    gridDataResults: GWorkCenter [];
     currentRecordIndex: number;
-    currentSelectedRecord: any;
+    currentSelectedRecord: GWorkCenter;
     dataGrid: GridComponent;
     
     constructor () {
