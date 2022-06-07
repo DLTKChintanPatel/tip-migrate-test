@@ -1,4 +1,4 @@
-// LINT_TAG 783EA054C0DC6836F7F3FC16C6DC414175FFF63AB2656384798B341F1CA0E8D9
+// LINT_TAG AE819977E8F63656601FBF5C31F3DB6D79BF40B799BE4C12BEBDA4E7D02A4BC6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4040,6 +4040,14 @@ class DataService {
 
     getDmDocument(params) {
         return this.doPut('sm/getDmDocument', params);
+    }
+
+    sortDmApprovals(params) {
+        return this.doPut('dm/sortDmApprovals', params);
+    }
+
+    getDMApprovals(params) {
+        return this.doPut('dm/ApprovalsList', params);
     }
 
     addDmDocument(params) {

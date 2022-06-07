@@ -1,4 +1,4 @@
-// LINT_TAG 914E853B607CA2786E7FF1D688067994826EB358D40283DE24B1309206AEA9F6
+// LINT_TAG BBC5E5B7EE22D730BF6948A45A90F7643F8F73E34B36E1E083A3362FB522CECB
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,14 @@ class dmApprovalsService {
 
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    sortApprovals(request) {
+        return this.dataService.sortDmApprovals(request).then(result => result.data);
+    }
+
+    getDMApprovalsData(param) {
+        return this.dataService.getDMApprovals(param).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8C504188367D6BFB19F6FEF65FA4842C8F078A60BF5EB1354E4A6BF93259322E
+// LINT_TAG B659F2207D0B08A62ACE952CECA8B6E5F4C8D06773383EE582E207FCD9C19516
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -166,6 +166,9 @@ class DmApprovalsController extends dmProcessController {
                     e.component.selectRowsByIndexes(this.selectedRowIndex);
                     this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
                 }
+            }
+            if ( this.domain.pwAdmin.alwApprGroupAdd == "T" ) {
+                this.initDragging( e.element, this );
             }
         };
         gridConfig.forceIsoDateParsing = false;
@@ -720,6 +723,105 @@ class DmApprovalsController extends dmProcessController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    initDragging ( $gridElement, self ) {
+        $gridElement.find( '.myRow' ).draggable( {
+            "cursor": "move",
+            "helper": 'clone',
+            "start":  function ( event, ui ) {
+                let $originalRow = $( this ),
+                    $clonedRow = ui.helper;
+                let $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                    $( $clonedRowCells.get ( i ) ).width ( $( $originalRowCells.get ( i ) ).width() );
+                }
+                $clonedRow
+                    .width( $originalRow.width() )
+                    .addClass( 'drag-helper' );
+            }
+        } );
+        $gridElement.find( '.myRow' ).droppable( {
+            "drop": function ( event, ui ) {
+                let draggingRowKey = ui.draggable.data( "keyValue" );
+                let targetRowKey = $( event.target ).data( "keyValue" );
+                let draggingIndex = null;
+                let targetIndex = null;
+                if ( ( draggingRowKey.revision == self.curruntRevision ) && ( targetRowKey.revision == self.curruntRevision ) ) {
+                    draggingIndex = self.domain.dmData.approvals.indexOf( draggingRowKey );
+                    targetIndex = self.domain.dmData.approvals.indexOf( targetRowKey );
+                    let draggingSequence = null;
+                    let targetSequence = null;
+                    draggingSequence = draggingRowKey.asmntOrder;
+                    targetSequence = targetRowKey.asmntOrder;
+                    let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+                    let moveTo = angular.copy( self.domain.dmData.approvals[targetIndex] );
+                    for ( let dataIndex = 0; dataIndex < self.domain.dmData.approvals.length; dataIndex++ ) {
+                        if ( ( self.domain.dmData.approvals[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( self.domain.dmData.approvals[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
+                            self.domain.dmData.approvals[dataIndex].asmntOrder += draggingDirection;
+                        }
+                    }
+                    self.domain.dmData.approvals[targetIndex].asmntOrder += draggingDirection;
+                    self.domain.dmData.approvals[draggingIndex].asmntOrder = moveTo.asmntOrder;
+                    $gridElement.dxDataGrid( "instance" ).refresh();
+                    $gridElement.dxDataGrid( "instance" ).repaint();
+                    self.sortApprovals();
+                }
+            }
+        } );
+    }
+
+    sortApprovals () {
+        let self = this;
+        let sortApprovalsReqDto = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit,
+            "dmApprList":   this.domain.dmData.approvals
+        };
+        this.dmApprovalsService.sortApprovals( sortApprovalsReqDto )
+            .then( function () {
+                self.loadDMApprovalsGrid();
+            } );
+    }
+
+    loadDMApprovalsGrid () {
+        let param = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dmApprovalsService.getDMApprovalsData( param )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.dmData.approvals = data.approvalsResponseDTO;
+                    this.getCurruntRevision( this.domain.dmData.approvals);
+                    this.changeSelection( this.domain.dmData.approvals );
+                }
+            } );
+    }
+
+    getCurruntRevision ( data ) {
+        let revisions = [];
+        for ( let i = 0; i < data.length; i++ ) {
+            revisions.push( data[i].revision );
+        }
+        revisions.sort();
+        let result = revisions[revisions.length - 1];
+        this.curruntRevision = result;
+    }
+
+    changeSelection(dmApprovalsGridData) {
+        for (let record of dmApprovalsGridData) {
+            if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
+                let dataGrid = getGridInstance(this.dmApprovalsGridContainer);
+                dataGrid.selectRows(record, false);
+                dataGrid.refresh();
+                break;
+            }
+        }
     }
 
     saveCommentAttachments (attachmentGrp) {
