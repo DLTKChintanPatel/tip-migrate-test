@@ -18,14 +18,19 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
 
+ // MD > Bin Location
+  BIN_LOCATION_LIST_GRID_CONTAINER = "binLocationGridContainer",
+  BIN_LOCATION_LIST_GRID_GENERIC_NAME = "binLocationListGenericName",
+
   // MD > Defect Code
   MD_DEFECT_CODE_LIST_GRID_CONTAINER = "mdDefectCodeGridContainer",
   MD_DEFECT_CODE_LIST_GENERIC_NAME = "mdDefectCodeGridGenericName",
 
-  //MD Category Code
+ //MD Category Code
   MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer",
   MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName",
-// MD > Complaint Code
+
+  // MD > Complaint Code
   MD_COMPLAINT_CODE_LIST_GRID_CONTAINER = "mdComplaintCodeGridContainer",
   MD_COMPLAINT_CODE_LIST_GENERIC_NAME = "mdComplaintCodeGridGenericName",
 
@@ -33,7 +38,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer",
   FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName",
 
-  // MD > Factory Code
+  // MD Fracas
+  MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
+  MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
+
+ //MD > Product Code
+  PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
+  PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
+  
+ // MD > Factory Code
   FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
   FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
 }

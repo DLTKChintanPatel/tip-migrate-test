@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { tap, catchError } from 'rxjs/operators';
+import { tap, catchError, debounceTime } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
@@ -28,6 +28,11 @@ import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestD
 import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
 import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
 import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
+
+
+
+
+
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
 import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
@@ -35,9 +40,9 @@ import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model
 import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
 import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
 import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.model";
-import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
-import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
-import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
+import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
+import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
+import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
 import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
 import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
@@ -52,6 +57,21 @@ import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.mod
 import { FactoryCodeUpdateRequestDTO } from './dto/factoryCodeUpdateRequestDTO.model';
 import { FactoryCodeUpdateResponseDTO } from './dto/factoryCodeUpdateResponseDTO.model';
 import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
+import { FracasIdentifierListResponseDTO } from "./dto/fracasIdentifierListResponseDTO.model";
+import { FracasIdentifierListRequestDTO } from "./dto/fracasIdentifierListRequestDTO.model";
+import { FracasIdentifierResponseDTO } from "./dto/FracasIdentifierResponseDTO.model";
+import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.model";
+import { BinLocationListResponseDTO } from './dto/binLocationListResponseDTO.model';
+import { BinLocationListRequestDTO } from './dto/binLocationListRequestDTO.model';
+import { BinLocationUpdateRequestDTO } from './dto/binLocationUpdateRequestDTO.model';
+import { BinLocationUpdateResponseDTO } from './dto/binLocationUpdateResponseDTO.model';
+import { ProductGroupListResponseDTO } from './dto/productGroupListResponseDTO.model';
+import { ProductGroupListRequestDTO } from './dto/productGroupListReqeustDTO.model';
+import { ProductGroupUpdateRequestDTO } from './dto/productGroupUpdateRequestDTO.model';
+import { ProductGroupUpdateResponseDTO } from './dto/productGroupUpdateResponseDTO.model';
+
+
+
 @Injectable({
     providedIn: 'root',
 })
@@ -115,7 +135,7 @@ export class AngularDataService {
                     }
                     this.updateResponses(hideLoadPanel);
                     return throwError(response);
-                })
+                }),
             );
         });
     }
@@ -181,27 +201,26 @@ export class AngularDataService {
     saveOrUpdateActionCode(params : ActionCodeUpdateRequestDTO) {
         return this.doPut<ActionCodeUpdateResponseDTO>('cm/updateSaveActionCode', params);
     }
+ 
+    getBinLocationList(params: BinLocationListRequestDTO) {
+        return this.doPut<BinLocationListResponseDTO>('cm/getBinLocationList', params);
+    }
+
+    saveUpdateBinLocation(params: BinLocationUpdateRequestDTO) {
+        return this.doPut<BinLocationUpdateResponseDTO>('cm/updateSaveBinLocation', params);
+    }
+
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
     }
-
-    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
-        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+  getProductGroupList(params: ProductGroupListRequestDTO) {
+        return this.doPut<ProductGroupListResponseDTO>('ch/getProductGroupList', params);
     }
 
-    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
-        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    saveUpdateProductGroup(params: ProductGroupUpdateRequestDTO) {
+        return this.doPut<ProductGroupUpdateResponseDTO>('ch/saveUpdateProductGroup', params);
     }
-
-    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
-        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
-    }
-
-    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
-        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
-    }
-
     getMemo(memoRequestDto : MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -254,4 +273,31 @@ export class AngularDataService {
     saveUpdateFactoryCode(params: FactoryCodeUpdateRequestDTO) {
         return this.doPut<FactoryCodeUpdateResponseDTO>('cm/updateSaveFactoryCode', params);
     }
+
+
+    getgFracasIdentifierList(params: FracasIdentifierListRequestDTO) {
+        return this.doPut<FracasIdentifierListResponseDTO>('fracas/getFracasIdentifierList', params);
+    }
+
+    saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
+        return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
+    }
+
+
+    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+    }
+
+    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
+        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    }
+
+    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+    }
+
+    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
+    }
 }
+

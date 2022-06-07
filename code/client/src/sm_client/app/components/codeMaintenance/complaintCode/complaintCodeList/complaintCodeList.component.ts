@@ -90,24 +90,18 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     updateGridRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
 
     }
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.complaintCodeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {
+            "enabled": true,
             "pageSize": 8
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard',
-            "showScrollbar": 'always',
-            "useNative": false,
-            "scrollByContent": true,
-            "scrollByThumb": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -150,36 +144,4 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         return gridConfig;
     }
 
-    getListGridColumns(lang: Map<string, string>) {
-        let columns : Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'complaintCode',
-                "caption":   lang['COMPLAINT_CODE']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'complaintDesc',
-                "caption":   lang['DESCRIPTION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
-            },
-            {
-                "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
-                "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-            }
-        ];
-        return columns;
-    }
 }
