@@ -1,53 +1,31 @@
-// LINT_TAG 9D13AE2E4054CB66730407AFB73BDFBB6558F63B4F46D63E9149DB345EFEC0C2
-'use strict';
-import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import DataService from '../../../common/dataservice/dataService';
 
-class FindingCodeController extends CodeMaintenanceController {
-    constructor(name, findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, findingCodeDomain, $state, $stateParams, $q, $scope);
-        this.findingCodeService = findingCodeService;
-        this.dataService = dataService;
-        this.$state = $state;
+import {UIRouter} from '@uirouter/angular';
+import {FindingCodeDomain} from './findingCode.domain';
+import BaseComponentController from '../../baseComponent.controller';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+ 
+ 
+export class FindingCodeCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    findingCodeService: any;
+    domain: FindingCodeDomain;
+ 
+    constructor(name: string,findingCodeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, findingCodeDomain: FindingCodeDomain, rootScope: any) {
+        super(name, dataService, uiRouter, findingCodeDomain, rootScope);
         this.domain = findingCodeDomain;
-        this.Scope = $scope;
-        this.timeout = $timeout;
+        this.findingCodeService = findingCodeService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        if (!this.$state.previousState.name.includes("app.codemaintenance.findingcode")) {
-            this.domain.clear();
-        }
-        console.log("FindingCode:", this);
-        if (!this.vari) {
-            this.initLanguage(timeout);
-        }
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-
-        this.setAccess();
     }
-
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmFinding953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
-            this.domain.isScreenReadOnly = false;
+        if (this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' ) {
+            if (!isNullOrEmpty(this.domain.currentSelectedRecord) && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
+                this.domain.isScreenReadOnly = true;
+            } else {
+                this.domain.isScreenReadOnly = false;
+            }
         } else {
             this.domain.isScreenReadOnly = true;
         }
@@ -84,7 +62,7 @@ class FindingCodeController extends CodeMaintenanceController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.setAccess();
-        this.Scope.$broadcast('FINDING_CODE_RECORD_CHANGED');
+        this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
@@ -114,7 +92,7 @@ class FindingCodeController extends CodeMaintenanceController {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.findingCodeService.deleteOrReactivateFindingCode(params).then(data => {
+        this.findingCodeService.deleteOrReactivateFindingCode(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -127,31 +105,40 @@ class FindingCodeController extends CodeMaintenanceController {
     }
 
     removeFromGrid() {
-        this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
-        if (this.domain.originalGridDataResults.length == 0) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = {};
-        } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
-        } else {
-            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        let index = this.domain.originalGridData.findIndex(item => {
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+        });
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        index = this.domain.originalGridDataResults.findIndex(item => {
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+        });
+        if (index != -1) {
+            this.domain.originalGridDataResults.splice(index, 1);
         }
         this.domain.createMapSource();
-        this.Scope.$broadcast('FINDING_CODE_RECORD_CHANGED');
+        if (this.domain.originalGridDataResults.length > 0) {
+            if (this.domain.originalGridDataResults.length == this.domain.currentRecordIndex) {
+                this.domain.currentRecordIndex--;
+            }
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        } else {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(null);
+        }
     }
 
     createNewFindingCode() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('FINDING_CODE_RECORD_CHANGED');
-        this.$state.go('app.codemaintenance.findingcode.findingcodeformview');
+        this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
+        this.uiRouter.stateService.go('app.codemaintenance.findingcode.findingcodeformview');
     }
 
     cancelChanges() {
         this.clearFlags();
-        this.Scope.$broadcast('FINDING_CODE_RECORD_CHANGED');
+        this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
     }
 
     clearFlags() {
@@ -160,7 +147,7 @@ class FindingCodeController extends CodeMaintenanceController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_FINDING_CODE_CHANGES');
+        this.domain.dispatchEvent('SAVE_FINDING_CODE_CHANGES');
     }
 
     dataModified() {
@@ -176,6 +163,5 @@ class FindingCodeController extends CodeMaintenanceController {
         item.isReplacementFinding = item.isReplacementFindingValue == true ? 'T' : 'F';
         item.isDfltReplacementFinding = item.isDfltReplacementFindingValue == true ? 'T' : 'F';
     }
+   
 }
-
-export default FindingCodeController;
