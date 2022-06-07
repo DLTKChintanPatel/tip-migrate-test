@@ -80,7 +80,9 @@ public class UserDAO extends BaseDAO {
 
         sql.append("SELECT * \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
-        sql.append("WHERE (LOGINID = :loginId) \n");
+        sql.append("WHERE ((LOGINID = :loginId) \n");
+        //TCS-2095 - When a personnel is made and relations are made we save via pisn only. after a login id is added to a personnel the previous rows are not updated
+        sql.append(" OR (PISN = (SELECT PISN FROM TM_PERSONNEL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit))) \n");
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
