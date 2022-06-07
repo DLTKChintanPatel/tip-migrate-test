@@ -45,6 +45,10 @@ import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListRespons
 import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
 import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
 import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
+import { EndUsePartModelUpdateRequestDTO } from './dto/endUsePartModelUpdateRequestDTO.model';
+import { EndUsePartModelUpdateResponseDTO } from './dto/endUsePartModelUpdateResponseDTO.model';
+import { EndUsePartModelListRequestDTO } from './dto/endUsePartModelListRequestDTO.model';
+import { EndUsePartModelListResponseDTO } from './dto/endUsePartModelListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -232,5 +236,13 @@ export class AngularDataService {
     
     listFactoryCodes(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
+    }
+    
+    updateSaveEndUsePartModel(params: EndUsePartModelUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelUpdateResponseDTO>("cm/updateSaveEndUsePartModel", params);
+    }
+
+    getEndUsePartModelList(params : EndUsePartModelListRequestDTO) {
+        return this.doPut<EndUsePartModelListResponseDTO>('cm/getEndUsePartModelList', params);
     }
 }
