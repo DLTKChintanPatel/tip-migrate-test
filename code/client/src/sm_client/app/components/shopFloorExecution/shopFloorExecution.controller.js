@@ -1,4 +1,4 @@
-// LINT_TAG CC5CBE574711E226FBAEC8E13F268231E009C23F59BA0B0EF7D0D97F127E5B5
+// LINT_TAG C5BAF3E0FBB673606902F06F4CC310945C1EE7348F0640FD0EC42677BD217B89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11020,7 +11020,6 @@ class ShopFloorExecutionController extends ComponentController {
             opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
             this.operationFindFormSelect = 'TCC';
         }
-        angular.element( '#OperationFind' ).modal( 'show' );
         openOperationFindForm ( this, opFindParams );
     }
 
