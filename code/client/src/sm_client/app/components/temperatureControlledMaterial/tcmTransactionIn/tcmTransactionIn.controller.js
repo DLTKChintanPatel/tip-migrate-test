@@ -255,7 +255,7 @@ class TcmTransactionInController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.paging = {
             "enabled":  false,

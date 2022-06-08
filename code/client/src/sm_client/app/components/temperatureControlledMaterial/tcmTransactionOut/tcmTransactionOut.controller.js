@@ -464,7 +464,7 @@ class TcmTransactionOutController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 550;
 
