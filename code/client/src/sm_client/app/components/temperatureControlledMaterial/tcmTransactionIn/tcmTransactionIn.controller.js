@@ -261,7 +261,7 @@ class TcmTransactionInController extends ComponentController {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.height = 450;
+        gridConfig.height = 550;
         gridConfig.columnFixing = {
             "enabled": true,
         };
