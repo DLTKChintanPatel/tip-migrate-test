@@ -1,0 +1,46 @@
+// LINT_TAG 9D13AE2E4054CB66730407AFB73BDFBB6558F63B4F46D63E9149DB345EFEC0C2
+'use strict';
+
+
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { FindingCodeDomain } from './findingCode.domain';
+import {FindingCodeService} from './findingCode.service';
+import { FindingCodeCommonController } from './findingCodeCommon.controller';
+
+@Component({
+	selector: 'finding-code',
+    templateUrl: './findingCode.html'
+  })
+export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
+    findingCodeService: FindingCodeService;
+    dataService: DataService;
+    vari: any[];
+    domain: FindingCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    readOnly: boolean;
+    constructor(findingCodeService: FindingCodeService, dataService: DataService,
+        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("findingCode", findingCodeService,dataService,messageDialogBoxService, uiRouter, findingCodeDomain, rootScope);
+        this.findingCodeService = findingCodeService;
+        this.dataService = dataService;
+        this.domain = findingCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.setAccess();
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+    }
+}

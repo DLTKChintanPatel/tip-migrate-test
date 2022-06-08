@@ -1,4 +1,4 @@
-// LINT_TAG 8FADA2D48F227A411F1DBE4778C863EEA264D7ACFBD4AAD7EDCDD2F5E1E10013
+// LINT_TAG 3A42555917AFA299D007D7334CA0C4BC557B9A2FFCC6E0E8A14509E9D8FAFA5D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,7 +17,7 @@ import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
-import binLocation from './binLocation/binLocation';
+// import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
@@ -25,7 +25,6 @@ import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -36,7 +35,7 @@ import titleOccupation from './titleOccupation/titleOccupation';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
-import factoryCode from './factoryCode/factoryCode';
+// import factoryCode from './factoryCode/factoryCode';
 import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
@@ -62,7 +61,7 @@ import procedureCode from './procedureCode/procedureCode';
 import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
-import findingCode from './findingCode/findingCode';
+// import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 import criteriaStatus from './criteriaStatus/criteriaStatus';
@@ -89,7 +88,6 @@ import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
-import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
 import { downgradeComponent } from '@angular/upgrade/static';
@@ -106,7 +104,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     supplierType.name,
     surveyApproval.name,
     specificInstruction.name,
-    binLocation.name,
+    // binLocation.name,
     causeCode.name,
     correctiveActionCode.name,
     dispositionCode.name,
@@ -115,7 +113,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     standardDisposition.name,
     taskCode.name,
     customerMaster.name,
-    workCenter.name,
     workOrderType.name,
     processCode.name,
     programCode.name,
@@ -125,7 +122,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     workShift.name,
     recordLock.name,
     warehouse.name,
-    factoryCode.name,
+    // factoryCode.name,
     commodityCode.name,
     locationCode.name,
     partGroup.name,
@@ -145,7 +142,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoom.name,
     stockRoomLocation.name,
     repair.name,
-    findingCode.name,
+    // partCriticalityCode.name,
     manufacturer.name,
     criteriaClassification.name,
     criteriaStatus.name,
@@ -163,11 +160,12 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sourceCode.name,
     repairOrder.name,
     mdTaskCode.name,
-    productGroup.name,
+    // productGroup.name,
     productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
     fracas.name,
+    endUsePartModel.name,
     //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,

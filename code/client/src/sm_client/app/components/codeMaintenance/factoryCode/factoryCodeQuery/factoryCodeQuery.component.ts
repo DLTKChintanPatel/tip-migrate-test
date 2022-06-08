@@ -5,7 +5,7 @@ import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/core';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
-import FactoryCodeDomain from '../factoryCode.domain';
+import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
@@ -18,20 +18,6 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    // constructor(factoryCodeQueryService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice, messageDialogBoxService) {
-    //     super(factoryCodeQueryService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
-    //     this.scope = $scope;
-    //     this.location = $location;
-    //     this.$state = $state;
-    //     this.fromState = $stateParams.fromState;
-    //     this.factoryCodeQueryService = factoryCodeQueryService;
-    //     this.parentScope = $scope.$parent.$parent.vm;
-    //     this.factoryCodeService = factorycodeservice;
-    //     this.domain = factorycodedomain;
-    //     $scope.$on('RECORD_CHANGED', function () {
-    //         $log.info('recordChanged');
-    //     });
-    // }
     factoryCodeQueryService: FactoryCodeQueryService;
     dataService: DataService;
     domain: FactoryCodeDomain;
@@ -81,17 +67,17 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     queryData() {
         $log.info('queryData');
         let params: FactoryCodeListRequestDTO = {
-            "factoryCode":  this.domain.queryData.factoryCode,
-            "factoryDesc":  this.domain.queryData.factoryDesc,
-            "RStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit,
-            "appliesToAm":  this.convertCheckbox(this.domain.queryData.appliesToAm),
-            "appliesToIp":  this.convertCheckbox(this.domain.queryData.appliesToIp),
-            "appliesToRi":  this.convertCheckbox(this.domain.queryData.appliesToRi),
-            "appliesToNc":  this.convertCheckbox(this.domain.queryData.appliesToNc),
-            "appliesToCa":  this.convertCheckbox(this.domain.queryData.appliesToCa),
-            "appliesToDm":  this.convertCheckbox(this.domain.queryData.appliesToDm),
-            "queryLbu":     this.domain.queryData.usingChildren
+            factoryCode:  this.domain.queryData.factoryCode,
+            factoryDesc:  this.domain.queryData.factoryDesc,
+            RStatus:      this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+            appliesToAm:  this.convertCheckbox(this.domain.queryData.appliesToAm),
+            appliesToIp:  this.convertCheckbox(this.domain.queryData.appliesToIp),
+            appliesToRi:  this.convertCheckbox(this.domain.queryData.appliesToRi),
+            appliesToNc:  this.convertCheckbox(this.domain.queryData.appliesToNc),
+            appliesToCa:  this.convertCheckbox(this.domain.queryData.appliesToCa),
+            appliesToDm:  this.convertCheckbox(this.domain.queryData.appliesToDm),
+            queryLbu:     this.domain.queryData.usingChildren
         };
         this.factoryCodeQueryService.listFactoryCodes(params)
             .subscribe(data => {

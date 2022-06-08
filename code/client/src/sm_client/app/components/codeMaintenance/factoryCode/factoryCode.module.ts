@@ -1,13 +1,26 @@
 import { CommonModule } from '@angular/common';
+import { UIRouterModule } from '@uirouter/angular';
 import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
+
 import { FactoryCodeQueryModule } from './factoryCodeQuery/factoryCodeQuery.module';
+import { FactoryCodeFormViewModule } from './factoryCodeFormView/factoryCodeFormView.module';
+import { FactoryCodeListModule } from './factoryCodeList/factoryCodeList.module';
+import { FactoryCode } from './factoryCode.component';
+import { factoryCodeState } from './factoryCode.state';
 
 @NgModule({
     imports: [
-        BrowserModule,
+        CommonModule,
+        UIRouterModule.forChild({
+            states: [
+                factoryCodeState
+            ]
+        }),
         FactoryCodeQueryModule,
+        FactoryCodeFormViewModule,
+        FactoryCodeListModule
     ],
+    declarations: [FactoryCode],
     entryComponents: [],
 })
 

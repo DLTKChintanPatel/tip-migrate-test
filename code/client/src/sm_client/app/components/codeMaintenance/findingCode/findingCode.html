@@ -1,22 +1,23 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].FINDING_CODE}}</h4>
+            <h4>{{ vari[0].FINDING_CODE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmFinding953 && vm.userData.menuAccessMap.MDfrmFinding953.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.createNewFindingCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmFinding953 && userData.menuAccessMap.MDfrmFinding953.accessType == 'E')" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewFindingCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I') || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmFinding953 && vm.userData.menuAccessMap.MDfrmFinding953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.openReactiveConfirmModal()">{{ vm.vari[0].REACTIVATE }}</i></button>               
+                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="!(userData.menuAccessMap.MDfrmFinding953 && userData.menuAccessMap.MDfrmFinding953.accessType == 'E') || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>               
             </div>
         </div>
     </div>
@@ -24,22 +25,22 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.findingcode.findingcodequery" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_query" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.findingcode.findingcodequery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.findingcode.findingcodelist" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_list" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.findingcode.findingcodelist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_form_view" ng-attr-title="{{vm.vari[0].FINDING_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.findingcode.findingcodeformview" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_form_view" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.findingcode.findingcodeformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].FINDING_CODE}}
+                    {{vari[0].FINDING_CODE}}
                 </a>
             </li>
         </ul>

@@ -1,0 +1,24 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { findingCodeFormViewState } from './findingCodeFormView.state';
+import {FindingCodeFormView } from './findingCodeFormView.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+
+@NgModule({
+  imports: [
+    FormsModule,
+    DxCheckBoxModule,
+    TipAttributeDirectivesModule,
+    UIRouterModule.forChild({
+      states: [
+        findingCodeFormViewState
+      ]
+    }),
+  ],
+  declarations: [FindingCodeFormView]
+})
+class FindingCodeFormViewModule { }
+
+export {FindingCodeFormViewModule };

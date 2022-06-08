@@ -78,9 +78,10 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     triggerDelete() {
         this.messageDialogBoxService.show(
-            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.OK).then(()=>{
-                this.deleteSegment();
-            });
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
+                });
     }
 
     deleteSegment() {

@@ -1,0 +1,79 @@
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import BaseComponentController from '../../baseComponent.controller';
+import { BinLocationDomain } from './binLocation.domain'
+
+export class BinLocationCommonController extends BaseComponentController {
+
+    domain: BinLocationDomain
+
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, binLocationDomain: BinLocationDomain, rootScope: any) {
+        super(name, dataService, uiRouter, binLocationDomain, rootScope);
+        this.domain = binLocationDomain;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
+    }
+
+    prevRecord() {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.setAccess();
+        this.domain.dispatchEvent('RECORD_CHANGED');
+    }
+
+    allowPrev () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationlist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationquery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationformview');
+    }
+
+}
