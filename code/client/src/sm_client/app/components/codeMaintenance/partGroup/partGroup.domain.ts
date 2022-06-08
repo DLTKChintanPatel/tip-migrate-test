@@ -5,7 +5,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();
 
-export type PartGroupDomainEventTypes = 'RECORD_CHANGED';
+export type PartGroupDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA';
 
 class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface {
     mapSource: any[];
@@ -25,6 +25,7 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
     currentRecordIndex: number;
     currentSelectedRecord: any;
     businessUnit: string;
+    viewOnly: boolean;
     constructor () {
         super();
         this.clear();

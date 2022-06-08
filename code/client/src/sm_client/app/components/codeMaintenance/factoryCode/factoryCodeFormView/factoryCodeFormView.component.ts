@@ -10,7 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils'
 import { FactoryCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
 import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode.model';
 
@@ -140,13 +139,6 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    /** This module is all kinds of screwed up, needed to add this to compile this module during conversion to Angular 13.
-     * Will remove after completing full migration and refactoring of module.
-     */
-    getDate(date: string): string {
-        return dateToFrmtDateDetailedWithoutAmPm(date)
     }
 
     warningMessOkClick() {
