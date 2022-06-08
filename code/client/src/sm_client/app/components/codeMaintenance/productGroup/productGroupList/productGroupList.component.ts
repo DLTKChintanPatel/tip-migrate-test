@@ -8,7 +8,7 @@ import DataService from '../../../../common/dataservice/dataService';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
-import { ChProductGroup } from '../../../../common/dataservice/domain/chProductGroup';
+import { ChProductGroup } from '../../../../common/dataservice/domain/chProductGroup.model';
 import lodash from "lodash"
 import angular from 'angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';

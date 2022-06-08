@@ -1,15 +1,18 @@
 // LINT_TAG C737BA7431D63B89DD93F8981E1FD1876B58535A697306CC4CA997EE14E861A0
 'use strict';
+import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryCodeFormViewService } from './factoryCodeFormView.service';
-import FactoryCodeDomain from '../factoryCode.domain';
+import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils'
+import { FactoryCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
+import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode.model';
 
 @Component({
     selector: 'factory-code-form-view',
@@ -45,13 +48,13 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
         if (this.domain.recordEdited) {
             this.record = {
-                "businessUnit": this.userData.businessUnit,
-                "appliesToAm":  'T',
-                "appliesToIp":  'T',
-                "appliesToRi":  'T',
-                "appliesToNc":  'T',
-                "appliesToCa":  'T',
-                "appliesToDm":  'T'
+                businessUnit: this.userData.businessUnit,
+                appliesToAm:  'F',
+                appliesToIp:  'F',
+                appliesToRi:  'F',
+                appliesToNc:  'F',
+                appliesToCa:  'F',
+                appliesToDm:  'F'
             };
         }
     }
@@ -65,7 +68,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_FACTORY_CODE_CHANGES', () => {
             if (this.record.factoryCode && this.record.factoryCode != "") {
-                // this.saveData(this.record); IN PARENT
+                this.saveData(this.record);
             } else {
                 this.warningMessage = this.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
@@ -84,19 +87,55 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'CREATE_FACTORY_CODE_RECORD', () => {
             this.record = [];
             this.record = {
-                "businessUnit": this.userData.businessUnit,
-                "appliesToAm":  'T',
-                "appliesToIp":  'T',
-                "appliesToRi":  'T',
-                "appliesToNc":  'T',
-                "appliesToCa":  'T',
-                "appliesToDm":  'T'
+                businessUnit: this.userData.businessUnit,
+                appliesToAm:  'T',
+                appliesToIp:  'T',
+                appliesToRi:  'T',
+                appliesToNc:  'T',
+                appliesToCa:  'T',
+                appliesToDm:  'T'
             };
         })
         
         this.subscribeToEventQueueService(this.domain, 'DELETE_FACTORY_CODE_RECORD', () => {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         })
+    }
+
+    saveData(record) {
+        let params: FactoryCodeUpdateRequestDTO = {
+            isNew:          this.domain.newRecord,
+            factoryRecord:  record,
+            businessUnit:   this.userData.businessUnit,
+            isReactivating: false
+        };
+
+        this.factoryCodeFormViewService.saveUpdateFactoryCode( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdateFactoryCode: ', data );
+                if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    let factoryRecord = data.factoryRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(factoryRecord);
+                        this.domain.gridDataResults.push(factoryRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, factoryRecord);
+                        }
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = factoryRecord;
+                    }
+                    this.domain.currentSelectedRecord = factoryRecord;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('FACTORY_CODE_RECORD_CHANGED');
+                }
+            } );
     }
     
     ngOnDestroy(): void {

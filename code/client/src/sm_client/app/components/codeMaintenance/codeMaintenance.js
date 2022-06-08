@@ -25,7 +25,6 @@ import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -36,7 +35,7 @@ import titleOccupation from './titleOccupation/titleOccupation';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
-import factoryCode from './factoryCode/factoryCode';
+// import factoryCode from './factoryCode/factoryCode';
 import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
@@ -115,7 +114,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     standardDisposition.name,
     taskCode.name,
     customerMaster.name,
-    workCenter.name,
     workOrderType.name,
     processCode.name,
     programCode.name,
@@ -125,7 +123,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     workShift.name,
     recordLock.name,
     warehouse.name,
-    factoryCode.name,
+    // factoryCode.name,
     commodityCode.name,
     locationCode.name,
     partGroup.name,

@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup';
+import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
 
 

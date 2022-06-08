@@ -45,9 +45,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  //MD > Product Code
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
-
-
-
+  
+ // MD > Factory Code
+  FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
+  FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

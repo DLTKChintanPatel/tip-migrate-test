@@ -9,7 +9,7 @@ import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import {UIRouter} from '@uirouter/angular';
-import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup';
+import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import lodash from "lodash"
 
 

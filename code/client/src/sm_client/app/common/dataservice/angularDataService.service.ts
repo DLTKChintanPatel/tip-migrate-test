@@ -54,11 +54,13 @@ import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListRespons
 import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
 import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
 import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
+import { FactoryCodeUpdateRequestDTO } from './dto/factoryCodeUpdateRequestDTO.model';
+import { FactoryCodeUpdateResponseDTO } from './dto/factoryCodeUpdateResponseDTO.model';
 import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
 import { FracasIdentifierListResponseDTO } from "./dto/fracasIdentifierListResponseDTO.model";
 import { FracasIdentifierListRequestDTO } from "./dto/fracasIdentifierListRequestDTO.model";
 import { FracasIdentifierResponseDTO } from "./dto/FracasIdentifierResponseDTO.model";
-import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.mode
+import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.model";
 import { BinLocationListResponseDTO } from './dto/binLocationListResponseDTO.model';
 import { BinLocationListRequestDTO } from './dto/binLocationListRequestDTO.model';
 import { BinLocationUpdateRequestDTO } from './dto/binLocationUpdateRequestDTO.model';
@@ -67,8 +69,10 @@ import { ProductGroupListResponseDTO } from './dto/productGroupListResponseDTO.m
 import { ProductGroupListRequestDTO } from './dto/productGroupListReqeustDTO.model';
 import { ProductGroupUpdateRequestDTO } from './dto/productGroupUpdateRequestDTO.model';
 import { ProductGroupUpdateResponseDTO } from './dto/productGroupUpdateResponseDTO.model';
-
-
+import { WorkCenterListRequestDTO } from './dto/workCenterListRequestDTO.model';
+import { WorkCenterListResponseDTO } from './dto/workCenterListResponseDTO.model';
+import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.model';
+import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -268,6 +272,11 @@ export class AngularDataService {
         return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
     }
 
+    saveUpdateFactoryCode(params: FactoryCodeUpdateRequestDTO) {
+        return this.doPut<FactoryCodeUpdateResponseDTO>('cm/updateSaveFactoryCode', params);
+    }
+
+
     getgFracasIdentifierList(params: FracasIdentifierListRequestDTO) {
         return this.doPut<FracasIdentifierListResponseDTO>('fracas/getFracasIdentifierList', params);
     }
@@ -275,4 +284,30 @@ export class AngularDataService {
     saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
         return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
     }
+
+
+    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+    }
+
+    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
+        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    }
+
+    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+    }
+
+    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
+    }
+
+    findWorkCenterList(params: WorkCenterListRequestDTO) {
+        return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params);
+    }
+
+    saveUpdateWorkCenter(params: WorkCenterUpdateRequestDTO) {
+        return this.doPut<WorkCenterUpdateResponseDTO>('cm/updateSaveWorkCenter', params);
+    }
 }
+
