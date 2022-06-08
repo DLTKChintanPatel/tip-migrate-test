@@ -31,6 +31,7 @@ export class EndUsePartModelCommonController extends BaseComponentController {
         //     this.clearDomainFlags();
         //     this.domain.dispatchEvent('SAVE_END_USE_PART_MODEL_CHANGES');
         // });
+        this.clearDomainFlags();
         this.domain.dispatchEvent('CANCEL_END_USE_PART_MODEL_CHANGES');
     }
 
@@ -54,5 +55,14 @@ export class EndUsePartModelCommonController extends BaseComponentController {
 
     showWarningMessage(msgKey, modalMode) {
         return this.messageDialogBoxService.show(this.getVariMessage(msgKey), modalMode);
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmGModelNumber953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmGModelNumber953 && this.userData.menuAccessMap.MDfrmGModelNumber953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.screenReadOnly = false;
+        } else {
+            this.domain.screenReadOnly = true;
+        }
     }
 }

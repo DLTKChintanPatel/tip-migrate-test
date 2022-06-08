@@ -15,6 +15,6 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
   ],
   declarations: [EndUsePartModelList]
 })
-class ActionListModule { }
+class EndUsePartModelListModule { }
 
-export { ActionListModule };
+export { EndUsePartModelListModule };

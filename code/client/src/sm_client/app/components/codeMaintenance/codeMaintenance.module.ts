@@ -10,6 +10,7 @@ import { DefectCodeModule } from "./defectCode/defectCode.module";
 import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
+import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
     ComplaintCodeModule,
     DesignAuthorityModule,
     FactoryCodeModule,
+    EndUsePartModelModule
   ],
   entryComponents: []
 })

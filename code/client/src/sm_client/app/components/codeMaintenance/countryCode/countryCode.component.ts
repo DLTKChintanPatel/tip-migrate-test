@@ -37,9 +37,9 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        // if (!this.uiRouter.stateService.previousState.name.includes("app.codemaintenance.countrycode")) {
-        //     this.domain.clear();
-        // }
+        if (!rootScope.previousState.name.includes("app.codemaintenance.countrycode")) {
+            this.domain.clear();
+        }
 
         this.readOnly = this.userData.menuAccessMap.ACfrmAcCountryCode330.accessType == 'E' ? false : true;
     }

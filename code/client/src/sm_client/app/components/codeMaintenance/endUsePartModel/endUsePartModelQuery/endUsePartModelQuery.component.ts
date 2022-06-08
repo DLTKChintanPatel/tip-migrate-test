@@ -19,12 +19,12 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
 
     constructor(endUsePartModelQueryService: endUsePartModelQueryService, dataService: DataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("actionQuery", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        super("endUsePartModelQuery", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
-        // if (this.uiRouter.stateService. .name.includes("app.codemaintenance.endusepartmodel")) {
-        //     this.domain.clear();
-        // }
+        if (!rootScope.previousState.name.includes("app.codemaintenance.endusepartmodel")) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit(): void {
@@ -59,7 +59,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                 } else {
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
                 }
             });

@@ -1,0 +1,272 @@
+'use strict';
+import $log from 'hlog';
+import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { EndUsePartModelDomain } from '../endUsePartModel.domain';
+import { EndUsePartModelService } from '../endUsePartModel.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import lodash from "lodash";
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+
+@Component({
+	selector: 'end-use-part-model-form-view',
+	templateUrl: './endUsePartModelFormView.html'
+})
+export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy {
+    endUsePartModelFormViewService: EndUsePartModelFormViewService;
+    domain: EndUsePartModelDomain;
+    record: GModelNumber;
+    messageDialogBoxService: MessageDialogBoxService;
+    commentEdited: boolean;
+    commentsText: string;
+    endUsePartModelService: EndUsePartModelService;
+
+    constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, dataService: DataService, 
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("endUsePartModelFormView", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        
+        this.endUsePartModelFormViewService = endUsePartModelFormViewService;
+        this.domain = endUsePartModelDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        this.endUsePartModelFormViewService = endUsePartModelFormViewService;
+        this.endUsePartModelService = endUsePartModelService;
+        this.record = {};
+
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.commentEdited = false;
+            this.changeRecordTo(this.getNewEndUsePartModelRecord());
+            this.setMemoAndAttachment();
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "END_USE_PART_MODEL_RECORD_CHANGED", () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        });
+        this.subscribeToEventQueueService(this.domain, "CANCEL_END_USE_PART_MODEL_CHANGES", () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        });
+        this.subscribeToEventQueueService(this.domain, "CREATE_END_USE_PART_MODEL_RECORD", () => {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.commentEdited = false;
+            this.changeRecordTo(this.getNewEndUsePartModelRecord());
+            this.setMemoAndAttachment();
+        });
+        this.subscribeToEventQueueService(this.domain, "DELETE_END_USE_PART_MODEL_RECORD", () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        });
+        this.subscribeToEventQueueService(this.domain, "SAVE_END_USE_PART_MODEL_CHANGES", () => {
+            this.saveData();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+
+    setMemoAndAttachment() {
+        this.getCommentsMemoText();
+        this.getAttachmentSettings();
+    }
+
+    getAttachmentSettings() {
+        // this.commentsAttachSettings = {
+        //     "isViewOnly":          this.isFieldReadOnly(),
+        //     "moduleType":          "G",
+        //     "canInsertAttachment": false,
+        //     "maxAttachmentSize":   0,
+        //     "allowProprietary":    false,
+        //     "canShowProprietary":  false,
+        //     "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+        //     "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
+        //     "viewingDoc":          false,
+        // };
+        // this.setupAttachBars(this.commentsAttachSettings);
+        // this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.record.attachmentGrp = grp;
+        this.valueChanged();
+    }
+
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly ||
+            (this.domain.newRecord == false &&
+                (objectIsEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
+                )
+            );
+    }
+
+    getEditorConfig() {
+        // let self = this;
+        // let editorConfig = this.getDefaultHtmlEditorConfig();
+        // editorConfig.height = 350;
+        // editorConfig.onContentReady = (e) => {
+        //     let instance = e.component;
+        //     let quillInstane = instance.getQuillInstance();
+        //     quillInstane.on('text-change', function(delta, oldDelta, source) {
+        //         if (source == 'user') {
+        //             if (!self.memoLoading) {
+        //                 self.commentsUpdated();
+        //             }
+        //         }
+        //     });
+        // };
+        // editorConfig.readOnly = 'vm.isFieldReadOnly()';
+        // editorConfig.bindingOptions = {
+        //     "value":    'vm.commentsText',
+        //     "readOnly": 'vm.isFieldReadOnly()',
+        //     "disabled": 'false'
+        // };
+        // return editorConfig;
+    }
+
+    setCommentsElement(memoHtml) {
+        this.commentsText = memoHtml;
+    }
+
+    commentsUpdated() {
+        this.commentEdited = true;
+        this.valueChanged();
+    }
+
+    getCommentsMemoText() {
+        let memoTextRequestDTO = {
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         lodash.get(this.record, 'modelNumberMtsn', 0),
+            "businessUnit": lodash.get(this.record, 'businessUnit', '')
+        };
+
+        if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
+            this.endUsePartModelFormViewService.getMemoText(memoTextRequestDTO).subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.setCommentsElement(data.memoHtml);
+                }
+            });
+        } else {
+            this.setCommentsElement('');
+        }
+    }
+
+    changeRecordTo(record) {
+        this.record = lodash.cloneDeep(record);
+    }
+
+    valueChanged() {
+        super.recordIsEdited();
+    }
+
+    validationCheck() {
+        if (isNullOrEmpty(this.record.modelNumber)) {
+            this.showWarningMessage('PLEASE_ENTER_A_END_USE_PART_MODEL_BEFORE_CONTINUING', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            "endUsePartModel": {
+                ...this.record,
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus,
+            },
+            "isNew":          this.domain.newRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "commentEdited":  this.commentEdited,
+            "commentText":    this.commentEdited ? this.commentsText : '',
+            "isReactivating": false
+        };
+
+        this.endUsePartModelService.saveOrUpdateRecord(params).subscribe(data => {
+            if (data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
+                this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.endUsePartModel) {
+                let clonedRecord = lodash.cloneDeep(data.endUsePartModel);
+                if (!params.isNew) {
+                    let endUsePartModel = lodash.cloneDeep(data.endUsePartModel);
+                    let index = this.domain.originalGridData.findIndex(row => lodash.isEqual(row, this.domain.currentSelectedRecord));
+                    if (index != -1) {
+                        this.domain.originalGridData[index] = endUsePartModel;
+                    }
+                    if (lodash.isEqual(this.domain.originalGridDataResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
+                        this.domain.originalGridDataResults[this.domain.currentRecordIndex] = endUsePartModel;
+                    }
+                    this.domain.currentSelectedRecord = endUsePartModel;
+                    this.record = data.endUsePartModel;
+                } else {
+                    this.record = data.endUsePartModel;
+                    this.domain.originalGridData.push(clonedRecord);
+                    this.domain.originalGridDataResults.push(clonedRecord);
+                    this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+                    this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+                }
+                this.commentEdited = false;
+                this.clearDomainFlags();
+                this.setMemoAndAttachment();
+            }
+        });
+    }
+
+    formatDate(date) {
+        dateToFrmtDateDetailed(date);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    getNewEndUsePartModelRecord() {
+        return {
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      'A',
+            "revisedBy":    '',
+            "dateRevised":  ''
+        };
+    }
+}

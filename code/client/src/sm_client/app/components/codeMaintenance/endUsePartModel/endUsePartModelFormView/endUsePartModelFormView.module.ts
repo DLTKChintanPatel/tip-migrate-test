@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { ActionFormViewState } from './actionFormView.state';
-import { ActionFormView } from './actionFormView.component';
+import { EndUsePartModelFormViewState } from './endUsePartModelFormView.state';
+import { EndUsePartModelFormView } from './endUsePartModelFormView.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -13,12 +13,12 @@ import { FormsModule } from "@angular/forms";
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
-        ActionFormViewState
+        EndUsePartModelFormViewState
       ]
     }),
   ],
-  declarations: [ActionFormView]
+  declarations: [EndUsePartModelFormView]
 })
-class ActionFormViewModule { }
+class EndUsePartModelFormViewModule { }
 
-export { ActionFormViewModule };
+export { EndUsePartModelFormViewModule };

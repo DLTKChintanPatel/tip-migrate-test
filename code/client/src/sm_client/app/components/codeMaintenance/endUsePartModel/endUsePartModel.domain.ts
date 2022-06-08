@@ -26,7 +26,7 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
     screenReadOnly: boolean;
     mapSource?: DataSource;
     currentRecordIndex: number;
-    actionGridState: any;
+    endUsePartModelGridState: any;
     dataGrid: GridComponent;
     saveDataDisable: boolean;
     allAttachmentBarSettings : any;
@@ -68,12 +68,12 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
         });
     }
 
-    public getActionGridState(): any {
-        return this.actionGridState;
+    public getEndUsePartModelGridState(): any {
+        return this.endUsePartModelGridState;
     }
 
-    public setActionGridState(actionGridState: any): void {
-        this.actionGridState = actionGridState;
+    public setEndUsePartModelGridState(endUsePartModelGridState: any): void {
+        this.endUsePartModelGridState = endUsePartModelGridState;
     }
 
     public getCurrentSelectedRecord(): GModelNumber {

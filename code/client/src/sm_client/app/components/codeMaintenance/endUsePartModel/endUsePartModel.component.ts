@@ -24,7 +24,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     constructor(endUsePartModelService: EndUsePartModelService, dataService: DataService,
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("action", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        super("endUsePartModel", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
         this.domain = endUsePartModelDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -162,7 +162,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
         this.domain.originalGridData = this.domain.originalGridData.filter(record => !lodash.isEqual(record, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
+            this.domain.currentSelectedRecord = {};
         } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
