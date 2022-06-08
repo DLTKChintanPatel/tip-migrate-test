@@ -1,0 +1,147 @@
+// LINT_TAG D85274360E7E7DF2A0D3FC0F010E8C29FC1B165A9397F6EA0F42288AACA8BFF7
+'use strict';
+import $log from 'hlog';
+import { gridDoubleClick } from '../../../grid/grid.controller';
+import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
+import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import DataService from "../../../../common/dataservice/dataService";
+import {ProductSubgroupDomain} from "../productSubgroup.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {UIRouter} from "@uirouter/angular";
+import {ProductSubgroupListService} from "./productSubgroupList.service";
+import {AfterViewInit} from "../../../../../../../jspm_packages/npm/@angular/core@11.2.14";
+import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+
+@Component({
+    selector: 'product-subgroup-list',
+    templateUrl: './productSubgroupList.html',
+})
+
+export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {
+    productSubgroupListService: ProductSubgroupListService;
+    dataService: DataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+
+    gridListGenericName: string;
+    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    productSubgroupGridHelper: GridHelper;
+    productSubgroupGridDataSource: TipGridDataSource<any>;
+    constructor(productSubgroupListService: ProductSubgroupListService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('productSubgroupList', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, rootScope);
+
+        this.productSubgroupListService = productSubgroupListService;
+        this.dataService = dataService;
+        this.domain = productSubgroupDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GENERIC_NAME;
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GRID_CONTAINER;
+
+
+
+    }
+
+    ngOnInit() {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.updateGridRow();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            this.updateGridRow();
+        });
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.productSubgroupGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.productSubgroupGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getOriginalGridDataResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setOriginalGridDataResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
+        this.activate();
+    }
+
+    activate() {
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.gridListConfig = this.getListGridConfigs(this);
+    }
+
+    updateGridRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    getListGridConfigs (self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
+        gridConfig.columns = this.productSubgroupListService.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.paging = {
+            "enabled": true,
+            "pageSize": 8
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.productSubgroupGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.updateGridRow.bind(this)
+            });
+            this.productSubgroupGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.updateGridRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.productSubgroupGridDataSource.storeState(e.component, this.domain.setProductSubgroupGridState.bind(this.domain));
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.data);
+                    this.updateGridRow();
+                }
+            }
+        };
+        gridConfig.stateStoring = this.productSubgroupGridHelper.initGridStateStoring(this.domain.getProductSubgroupGridState());
+        gridConfig.toolbar = this.productSubgroupGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+}

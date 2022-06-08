@@ -1,4 +1,4 @@
-// LINT_TAG 3A42555917AFA299D007D7334CA0C4BC557B9A2FFCC6E0E8A14509E9D8FAFA5D
+// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -78,7 +78,6 @@ import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
 import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
-import productSubgroup from './productSubgroup/productSubgroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
@@ -160,7 +159,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     repairOrder.name,
     mdTaskCode.name,
     // productGroup.name,
-    productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
     endUsePartModel.name,

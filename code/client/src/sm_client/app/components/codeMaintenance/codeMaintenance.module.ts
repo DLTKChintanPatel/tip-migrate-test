@@ -16,6 +16,7 @@ import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
+import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 
 @NgModule({
   imports: [
@@ -25,16 +26,17 @@ import { DefectLocationModule} from "./defectLocation/defectLocation.module";
     PartCriticalityCodeModule,
     ActionModule,
     DefectCodeModule,
- MDCategoryCodeModule,
-ComplaintCodeModule,
+    MDCategoryCodeModule,
+    ComplaintCodeModule,
     FindingCodeModule,
     DesignAuthorityModule,
     FactoryCodeModule,
     FracasModule,
- BinLocationModule,
- ProductGroupModule,
+    BinLocationModule,
+    ProductGroupModule,
     WorkCenterModule,
     DefectLocationModule,
+    ProductSubgroupModule,
   ],
   entryComponents: []
 })

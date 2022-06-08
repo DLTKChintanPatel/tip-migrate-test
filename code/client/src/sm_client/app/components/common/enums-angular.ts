@@ -53,6 +53,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Defect Location
   MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer",
   MD_DEFECT_LOCATION_GENERIC_NAME = "mdDefectLocationGridGenericName",
+
+  // MD Product Subgroup
+  MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer",
+  MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

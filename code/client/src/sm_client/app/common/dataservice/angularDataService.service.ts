@@ -77,6 +77,10 @@ import { DefectLocationListRequestDTO } from './dto/defectLocationListRequestDTO
 import { DefectLocationListResponseDTO } from './dto/defectLocationListResponseDTO.model';
 import { DefectLocationUpdateRequestDTO } from './dto/DefectLocationUpdateRequestDTO.model';
 import { DefectLocationUpdateResponseDTO } from './dto/DefectLocationUpdateResponseDTO.model';
+import { ProductSubgroupUpdateRequestDTO } from "./dto/productSubgroupUpdateRequestDTO.model";
+import { ProductSubgroupListRequestDTO } from "./dto/productSubgroupListRequestDTO.model";
+import { ProductSubgroupUpdateResponseDTO } from "./dto/productSubgroupUpdateResponseDTO.model";
+import { ProductSubgroupListResponseDTO } from "./dto/productSubgroupListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -320,6 +324,14 @@ export class AngularDataService {
 
     saveUpdateDefectLocation(params: DefectLocationUpdateRequestDTO) {
         return this.doPut<DefectLocationUpdateResponseDTO>('cm/updateSaveDefectLocation', params);
+    }
+
+    getProductSubgroupList(params: ProductSubgroupListRequestDTO) {
+        return this.doPut<ProductSubgroupListResponseDTO>("ch/getProductSubgroupList", params);
+    }
+
+    saveUpdateProductSubgroup(params: ProductSubgroupUpdateRequestDTO) {
+        return this.doPut<ProductSubgroupUpdateResponseDTO>("ch/saveUpdateProductSubgroup", params);
     }
 }
 

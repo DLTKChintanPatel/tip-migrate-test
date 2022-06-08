@@ -1,72 +1,78 @@
 // LINT_TAG 5BE30DE3831C1155925F87A59B45226AA921206523C9E42EEB7AD420E7F969C8
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import DataService from "../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {ProductSubgroupDomain} from "./productSubgroup.domain";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import {ProductSubgroupService} from "./productSubgroup.service";
+import {ProductSubgroupUpdateRequestDTO} from "../../../common/dataservice/dto/productSubgroupUpdateRequestDTO.model";
 
-class ProductSubgroupController extends CodeMaintenanceController {
-    constructor(name, productsubgroupservice, dataService, $state, productsubgroupdomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super(name, dataService, productsubgroupdomain, $state, $stateParams, $q, $scope);
-        this.domain = productsubgroupdomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+@Component({
+    selector: 'product-subgroup',
+    templateUrl: './productSubgroup.html',
+})
+
+export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{
+    productSubgroupService: ProductSubgroupService;
+    dataService: DataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(productSubgroupService: ProductSubgroupService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('productSubgroupQuery', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, rootScope);
+        this.domain = productSubgroupDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.productSubgroupService = productsubgroupservice;
+        this.productSubgroupService = productSubgroupService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
-            this.initLanguage( $timeout );
+            this.initLanguage( );
         }
+    }
 
-        this.validateUnAuthorizedAccess("MDfrmProductSubGroup953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
+    ngOnInit() {
+        super.onInit();
+        this.setAccess();
+        this.domain.onBusinessUnitUpdated(this.userData);
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', (event: any) => {
+            this.saveData(event.payload.record);
+        })
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     saveData(record) {
-        let params = {
+        let params : ProductSubgroupUpdateRequestDTO = {
             "isNew":                 this.domain.newRecord,
             "productSubgroupRecord": record,
             "businessUnit":          this.userData.businessUnit,
             "isReactivating":        false
         };
 
-        this.dataService.saveUpdateProductSubgroup( params )
-            .then( data => {
+        this.productSubgroupService.saveUpdateProductSubgroup( params )
+            .subscribe( data => {
                 $log.info( 'productSubgroup: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.getVariMessage(data.data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let productSubgroupRecord = data.data.productSubgroupRecord;
+                    let productSubgroupRecord = data.productSubgroupRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(productSubgroupRecord);
                         this.domain.gridDataResults.push(productSubgroupRecord);
@@ -80,7 +86,7 @@ class ProductSubgroupController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = productSubgroupRecord;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -89,33 +95,35 @@ class ProductSubgroupController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
-            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteSegment();
-            }
-        });
+        this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSegment();
+                }
+            });
     }
 
     deleteSegment() {
-        let params = {
+        let params : ProductSubgroupUpdateRequestDTO = {
             "isNew":                 false,
             "productSubgroupRecord": this.domain.currentSelectedRecord,
             "businessUnit":          this.userData.businessUnit,
@@ -123,13 +131,13 @@ class ProductSubgroupController extends CodeMaintenanceController {
         };
         params.productSubgroupRecord.rstatus = "I";
 
-        this.dataService.saveUpdateProductSubgroup( params )
-            .then( data => {
+        this.productSubgroupService.saveUpdateProductSubgroup( params )
+            .subscribe( data => {
                 $log.info( 'productSubgroup: ', data );
-                if ( data.data.message ) {
+                if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.getVariMessage(data.data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -138,12 +146,12 @@ class ProductSubgroupController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+        let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params : ProductSubgroupUpdateRequestDTO = {
                         "isNew":                 false,
                         "productSubgroupRecord": this.domain.currentSelectedRecord,
                         "businessUnit":          this.userData.businessUnit,
@@ -151,14 +159,14 @@ class ProductSubgroupController extends CodeMaintenanceController {
                     };
                     params.productSubgroupRecord.rstatus = "A";
 
-                    this.dataService.saveUpdateProductSubgroup( params )
-                        .then( data => {
+                    this.productSubgroupService.saveUpdateProductSubgroup( params )
+                        .subscribe( data => {
                             $log.info( 'productSubgroup: ', data );
-                            if ( data.data.message ) {
+                            if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
-                                let warningMessage = this.getVariMessage(data.data.message);
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
@@ -180,7 +188,7 @@ class ProductSubgroupController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -211,7 +219,7 @@ class ProductSubgroupController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -222,17 +230,4 @@ class ProductSubgroupController extends CodeMaintenanceController {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
-    navToListTab() {
-        this.$state.go('app.codemaintenance.productsubgroup.productsubgrouplist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.productsubgroup.productsubgroupquery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.productsubgroup.productsubgroupformview');
-    }
 }
-
-export default ProductSubgroupController;

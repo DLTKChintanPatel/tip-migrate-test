@@ -1,0 +1,104 @@
+// LINT_TAG 449ACBDD62492911E5AFAB5323E8847E2840CF3CE63EF29C9385168D3BB865D8
+'use strict';
+import $log from 'hlog';
+import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
+import DataService from "../../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {ProductSubgroupDomain} from "../productSubgroup.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {ProductSubgroupFormViewService} from "./productSubgroupFormView.service";
+import lodash from "lodash";
+
+@Component({
+    selector: 'product-subgroup-form-view',
+    templateUrl: './productSubgroupFormView.html',
+})
+
+export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{
+    productSubgroupFormViewService: ProductSubgroupFormViewService;
+    dataService: DataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    record: any;
+    constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('productSubgroupFormView', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, rootScope);
+
+        this.productSubgroupFormViewService = productSubgroupFormViewService;
+        this.domain = productSubgroupDomain;
+        this.dataService = dataService;
+        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
+        this.record = {};
+
+    }
+
+    ngOnInit() {
+        super.onInit();
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+        if (this.domain.recordEdited) {
+            this.record.rstatus = "A";
+            this.record.businessUnit = this.userData.businessUnit;
+        }
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'VALIDATE_SAVE_DATA', () => {
+            if (this.record.productSubgroup && this.record.productSubgroup != "") {
+                this.domain.dispatchEvent("SAVE_DATA", {record: this.record});
+            } else {
+                let warningMessage = this.getVariMessage("ENTER_PRODUCT_SUBGROUP");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
+            this.record = [];
+            this.record = {
+                "rstatus":      "A",
+                "businessUnit": this.userData.businessUnit,
+            };
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}
