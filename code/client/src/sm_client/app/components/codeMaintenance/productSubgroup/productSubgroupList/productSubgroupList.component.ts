@@ -3,13 +3,12 @@
 import $log from 'hlog';
 import { gridDoubleClick } from '../../../grid/grid.controller';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
-import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import DataService from "../../../../common/dataservice/dataService";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import {ProductSubgroupListService} from "./productSubgroupList.service";
-import {AfterViewInit} from "../../../../../../../jspm_packages/npm/@angular/core@11.2.14";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
