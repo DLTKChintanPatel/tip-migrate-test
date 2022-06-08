@@ -1,4 +1,4 @@
-// LINT_TAG 8E55EF02C434EF464897D4B1BA85A6B50F76BAC962BDD942D44874A0CFB96628
+// LINT_TAG D17E716B1ACC0DB81830D5946BF863039B66EBB28B6C7D7E10DB8B37F4C66955
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1906,9 +1906,6 @@ class NcIdentificationController extends NonconformanceController {
     isDuplicateSerialExistInOtherNC() {
         this.ncSerialListGridConfig = this.getNcSerialListGridConfigs(this.ncSerialListGridContainer);
         let serialList = [];
-        // for (let i = 0;i < this.traceBySerialGridData.length;i++) {
-        //     serialList.push(this.traceBySerialGridData[i].serialNumber);
-        // }
         serialList = this.traceBySerialGridData.map(item => item.serialNumber);
         let params = {
             "partNumber":   this.ncRecord.ncPn,
@@ -1928,10 +1925,6 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             });
-    }
-
-    checkAssignedSerialOrCreatedSerial() {
-        this.processNextFromSerialModel();
     }
 
     twoPaneDone(autoAssign, confirm) {
