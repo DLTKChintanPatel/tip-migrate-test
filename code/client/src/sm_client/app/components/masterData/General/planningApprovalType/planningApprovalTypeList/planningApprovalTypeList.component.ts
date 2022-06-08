@@ -1,0 +1,124 @@
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import dxDataGrid from "devextreme/ui/data_grid";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { PlanningApprovalTypeDomain } from "../planningApprovalType.domain";
+import { PlanningApprovalTypeCommonController } from "../planningApprovalTypeCommon.controller";
+import { PlanningApprovalTypeListService } from "./planningApprovalTypeList.service";
+
+@Component({
+	selector: "planning-approval-list",
+	templateUrl: "./planningApprovalTypeList.html"
+})
+export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit  {
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+	planningApprovalTypeGridContainer: string;
+	planningApprovalTypeGridGenericName: string;
+	planningApprovalTypeGridHelper: GridHelper;
+	planningApprovalTypeGridDataSource: TipGridDataSource<GPlanningApprovalType>;
+	planningApprovalTypeGridConfig: TipGridConfig<GPlanningApprovalType>;
+
+    constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService,
+        dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("planningApprovalTypeList", dataService, uiRouter, planningApprovalTypeDomain, rootScope);
+        this.planningApprovalTypeGridContainer =  this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
+        this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
+    }
+
+	ngOnInit(): void {
+		super.onInit();
+	}
+    
+    ngAfterViewInit() {
+        this.planningApprovalTypeGridHelper = new GridHelper(this.dataService, this.planningApprovalTypeGridContainer, this.planningApprovalTypeGridGenericName, this.getGridInstance());
+        this.planningApprovalTypeGridDataSource = new TipGridDataSource(
+            this.domain.getGridData.bind(this.domain),
+            this.domain.getVisibleItems.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setVisibleItems.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
+        this.subscribeToEvents();
+        this.planningApprovalTypeGridConfig = this.getListGridConfig();
+    }
+
+	getGridInstance(): dxDataGrid {
+		return this.dataGrid.getGridInstance();
+	}
+
+	subscribeToEvents() {
+		
+        this.subscribeToEventQueueService(this.domain, 'APPROVAL_TYPE_RECORD_CHANGED', () => {
+            this.updateFocusedRow();
+        });
+
+        //Record Deleted
+        this.subscribeToEventQueueService(this.domain, 'APPROVAL_TYPE_DELETED', () => {
+            this.updateFocusedRow(this.domain.currentSelectedRecord);
+        });
+	}
+
+	ngOnDestroy(): void {
+        super.onDestroy()
+	}
+
+    updateFocusedRow(row?: GPlanningApprovalType) {
+		if(row) {
+			this.domain.currentSelectedRecord = row;
+			this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(row);
+		}
+        let dataGrid = this.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        this.domain.setBrowseModeBtnState();
+        this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+    }
+
+    getListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig<GPlanningApprovalType>(this.planningApprovalTypeGridContainer);
+        gridConfig.columns = this.planningApprovalTypeListService.getPlanningApprovalTypeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 450;
+
+        gridConfig.stateStoring = this.planningApprovalTypeGridHelper.initGridStateStoring(this.domain.getGridSettings());
+        gridConfig.toolbar = this.planningApprovalTypeGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.updateFocusedRow(e.data);
+
+                if (gridDoubleClick(e)) {
+                    this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypeformview');
+                }
+            }
+        };
+
+        //Focus row in the grid, when visiting the tab
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.planningApprovalTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.updateFocusedRow.bind(this)
+            });
+            this.planningApprovalTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.updateFocusedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.planningApprovalTypeGridDataSource.storeState(e.component, this.domain.setGridSettings.bind(this.domain))
+            this.domain.setBrowseModeBtnState();
+        };
+
+        return gridConfig;
+    }
+}

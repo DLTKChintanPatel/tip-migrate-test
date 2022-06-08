@@ -1,54 +1,30 @@
-// LINT_TAG 637EC995ACBC1DF5C04476B829729A995AD0DE8ED731DA6B13FB066CB70C33F4
-'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
-import ComponentController from '../../../components.controller';
+import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
+import { PlanningApprovalTypeService } from "./planningApprovalType.service";
+import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeCommon.controller";
 
-class PlanningApprovalTypeController extends ComponentController {
-    constructor(name, planningApprovalTypeService, dataService, $state, planningApprovalTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
-        this.domain = planningApprovalTypeDomain;
-        this.planningApprovalTypeService = planningApprovalTypeService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.Scope = $scope;
-        this.$stateParams = $stateParams;
-        this.$timeout = $timeout;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+@Component({
+	selector: "planning-approval-type",
+	templateUrl: "./planningApprovalType.html"
+})
+export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
+    constructor(private planningApprovalTypeService: PlanningApprovalTypeService,
+        dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, @Inject('$rootScope') rootScope: any) {	
+		super("planningApprovalType", dataService, uiRouter, planningApprovalTypeDomain, rootScope);
 
+        this.domain.resetDomain();
         this.domain.setUserData(this.userData);
-
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
-        let self = this;
-
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-
-        this.validateUnAuthorizedAccess("MDfrmPlanningApprovalType953", "NOT_AUTHORIZED");
-        if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" ) {
-            this.domain.screenIsViewOnly = true;
-        } else {
-            this.domain.screenIsViewOnly = false;
-        }
     }
+	ngOnInit(): void {
+		super.onInit()
+	}
+	ngOnDestroy(): void {
+		super.onDestroy()
+	}
 
     firstRecord() {
         this.domain.currentRecordIndex = 0;
@@ -80,8 +56,8 @@ class PlanningApprovalTypeController extends ComponentController {
     newRecord() {
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.FROM_MODE_NEW;
-        this.scope.$broadcast('APPROVAL_TYPE_ADD');
-        this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
+        this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
+        this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypeformview');
     }
 
     deleteOrReactiveRecord(btnName) {
@@ -101,7 +77,7 @@ class PlanningApprovalTypeController extends ComponentController {
                     };
 
                     this.planningApprovalTypeService
-                        .deleteOrReactivateApprovalType(params).then(response2 => {
+                        .deleteOrReactivateApprovalType(params).subscribe(response2 => {
                             if (response2.message) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 let warningMessage = this.vari[0][response2.message];
@@ -110,7 +86,7 @@ class PlanningApprovalTypeController extends ComponentController {
                                     this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.recordDeleted();
-                                this.scope.$broadcast('APPROVAL_TYPE_DELETED');
+                                this.domain.dispatchEvent('APPROVAL_TYPE_DELETED');
                             }
                         });
                 }
@@ -118,15 +94,14 @@ class PlanningApprovalTypeController extends ComponentController {
     }
 
     acceptChange() {
-        this.scope.$broadcast('APPROVAL_TYPE_ACCEPT');
+        this.domain.dispatchEvent('APPROVAL_TYPE_ACCEPT');
     }
     cancelChange() {
-        this.scope.$broadcast('APPROVAL_TYPE_CANCEL');
+        this.domain.dispatchEvent('APPROVAL_TYPE_CANCEL');
     }
 
     updateBtnStateAndSendBroadCast() {
         this.domain.setBrowseModeBtnState();
-        this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
+        this.domain.dispatchEvent('APPROVAL_TYPE_RECORD_CHANGED');
     }
 }
-export default PlanningApprovalTypeController;
