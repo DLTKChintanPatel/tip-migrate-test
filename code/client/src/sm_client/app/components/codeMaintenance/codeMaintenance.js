@@ -25,7 +25,6 @@ import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -115,7 +114,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     standardDisposition.name,
     taskCode.name,
     customerMaster.name,
-    workCenter.name,
     workOrderType.name,
     processCode.name,
     programCode.name,

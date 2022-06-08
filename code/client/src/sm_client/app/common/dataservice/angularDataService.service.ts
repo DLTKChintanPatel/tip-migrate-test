@@ -69,8 +69,10 @@ import { ProductGroupListResponseDTO } from './dto/productGroupListResponseDTO.m
 import { ProductGroupListRequestDTO } from './dto/productGroupListReqeustDTO.model';
 import { ProductGroupUpdateRequestDTO } from './dto/productGroupUpdateRequestDTO.model';
 import { ProductGroupUpdateResponseDTO } from './dto/productGroupUpdateResponseDTO.model';
-
-
+import { WorkCenterListRequestDTO } from './dto/workCenterListRequestDTO.model';
+import { WorkCenterListResponseDTO } from './dto/workCenterListResponseDTO.model';
+import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.model';
+import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -298,6 +300,14 @@ export class AngularDataService {
 
     getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
         return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
+    }
+
+    findWorkCenterList(params: WorkCenterListRequestDTO) {
+        return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params);
+    }
+
+    saveUpdateWorkCenter(params: WorkCenterUpdateRequestDTO) {
+        return this.doPut<WorkCenterUpdateResponseDTO>('cm/updateSaveWorkCenter', params);
     }
 }
 
