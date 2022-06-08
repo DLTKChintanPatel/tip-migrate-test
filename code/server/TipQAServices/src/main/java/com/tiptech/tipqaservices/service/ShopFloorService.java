@@ -3746,6 +3746,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        logger.debug("QARBON start serializedWoCompletionUpdate");
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getRouteRev(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
@@ -3756,11 +3757,15 @@ public class ShopFloorService {
         } else {
             //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
             try {
+                logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
                 this.updateSnTransToSpecificInstructionRelation(request);
+                logger.debug("QARBON end updateSnTransToSpecificInstructionRelation start updateMaterialAllocationOnOpcompletion");
                 updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, true);
+                logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
             } catch(Exception e) {
                 logger.error("SFE Operation Completion Error: ",e);
             }
+            logger.debug("QARBON end 2026 catch block");
             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
             SfeBatchRecords batchRecord = null;
             long minStepSn = 0;
@@ -3784,6 +3789,8 @@ public class ShopFloorService {
                 batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(), minStepSn,
                         request.getCurrentWoOperationStep().getBusinessUnit());
             }
+
+            logger.debug("QARBON start sntransCurrUpdate");
             for (int i = 0; i < request.getSerialNumbers().size(); i++) {
                 //            SnTransHist  snTransHistRecord = new SnTransHist();
                 //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
@@ -3830,7 +3837,9 @@ public class ShopFloorService {
                     }
                 }
             }
+            logger.debug("QARBON end sntransCurrUpdate");
             Date now = dateUtils.getCurrentUTCDate();
+            logger.debug("QARBON start batch update");
             if (request.getBatchNumber() != null) {
                 //Partial completion, update batch status
                 batchRecord.setStatus("C");
@@ -3862,6 +3871,7 @@ public class ShopFloorService {
                     }
                 }
             }
+            logger.debug("QARBON end batch update");
 
             //Completion from group management, update group status and revision
             if (workOrderGroupRecord != null) {
@@ -3903,6 +3913,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request, List<SnAssetCustomData> assetCustomDataList) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        logger.debug("QARBON start serializedWoCompletionUpdate");
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getRouteRev(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
@@ -3913,11 +3924,15 @@ public class ShopFloorService {
         } else {
             //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
             try {
+                logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
                 this.updateSnTransToSpecificInstructionRelation(request);
+                logger.debug("QARBON end updateSnTransToSpecificInstructionRelation start updateMaterialAllocationOnOpcompletion");
                 updateMaterialAllocationOnOpcompletion(request, assetCustomDataList, false);
+                logger.debug("QARBON end updateMaterialAllocationOnOpcompletion");
             } catch(Exception e) {
                 logger.error("SFE Operation Completion Error: ",e);
             }
+            logger.debug("QARBON end 2026 catch block");
             SnTransHist snTransHistRecord = new SnTransHist();
             Long snTransHistSn = null;
             Date now = dateUtils.getCurrentUTCDate();
@@ -3937,6 +3952,7 @@ public class ShopFloorService {
             SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(request.getBatchNumber(),
                     workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0,
                     workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0);
+            logger.debug("QARBON start batch update");
             if (request.getBatchNumber() != null) {
                 snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
                 //Update SnCustomData
@@ -3992,6 +4008,8 @@ public class ShopFloorService {
                 }
             }
 
+            logger.debug("QARBON end batch update");
+
             if (workOrderGroupRecord != null) {
                 //Completion from group management, update group status and revision
                 workOrderGroupRecord.setRevision(workOrderGroupRecord.getRevision() + 1);
@@ -4010,7 +4028,9 @@ public class ShopFloorService {
     }
 
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
+        logger.debug("QARBON start update mfg qty and status");
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
+        logger.debug("QARBON end update mfg qty and status");
         UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep());
         boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
