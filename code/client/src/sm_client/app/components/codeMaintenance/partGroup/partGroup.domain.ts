@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 const AP = new WeakMap();
 
@@ -26,6 +27,7 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
     currentSelectedRecord: any;
     businessUnit: string;
     viewOnly: boolean;
+    dataGrid: GridComponent;
     constructor () {
         super();
         this.clear();
@@ -74,7 +76,45 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
 
+    getCurrentCodeGridResults() {
+        return this.gridDataResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: any[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentCodeGridResults(currentFactoryCodeGridResults: any[]) {
+        this.gridDataResults = currentFactoryCodeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: any) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
     dumpToLog () {
         $log.info( 'PartGroupDomain ', AP.get( this ) );
     }
