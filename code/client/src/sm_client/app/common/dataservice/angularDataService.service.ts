@@ -73,6 +73,10 @@ import { WorkCenterListRequestDTO } from './dto/workCenterListRequestDTO.model';
 import { WorkCenterListResponseDTO } from './dto/workCenterListResponseDTO.model';
 import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.model';
 import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
+import { DefectLocationListRequestDTO } from './dto/defectLocationListRequestDTO.model';
+import { DefectLocationListResponseDTO } from './dto/defectLocationListResponseDTO.model';
+import { DefectLocationUpdateRequestDTO } from './dto/DefectLocationUpdateRequestDTO.model';
+import { DefectLocationUpdateResponseDTO } from './dto/DefectLocationUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -308,6 +312,14 @@ export class AngularDataService {
 
     saveUpdateWorkCenter(params: WorkCenterUpdateRequestDTO) {
         return this.doPut<WorkCenterUpdateResponseDTO>('cm/updateSaveWorkCenter', params);
+    }
+
+    getDefectLocationList(params: DefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationListResponseDTO>('cm/getDefectLocationList', params);
+    }
+
+    saveUpdateDefectLocation(params: DefectLocationUpdateRequestDTO) {
+        return this.doPut<DefectLocationUpdateResponseDTO>('cm/updateSaveDefectLocation', params);
     }
 }
 

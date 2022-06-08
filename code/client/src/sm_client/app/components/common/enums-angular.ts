@@ -49,6 +49,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  // MD > Factory Code
   FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
   FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
+
+  // MD > Defect Location
+  MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer",
+  MD_DEFECT_LOCATION_GENERIC_NAME = "mdDefectLocationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

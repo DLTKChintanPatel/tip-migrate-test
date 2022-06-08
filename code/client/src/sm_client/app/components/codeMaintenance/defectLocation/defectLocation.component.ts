@@ -1,72 +1,79 @@
 // LINT_TAG FF346D369478105374AF51DC8B727E80AF893DFF78C5DC9A70DA73FA75664A4D
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
+import DataService from '../../../common/dataservice/dataService';
 
-class DefectLocationController extends CodeMaintenanceController {
-    constructor(defectlocationservice, dataService, $state, defectlocationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('defectLocation', dataService, defectlocationdomain, $state, $stateParams, $q, $scope);
-        this.domain = defectlocationdomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+import { DefectLocationService } from './defectLocation.service';
+import { DefectLocationDomain } from './defectLocation.domain';
+import { DefectLocationCommonController } from './defectLocationCommon.controller';
+import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationUpdateRequestDTO.model';
+
+@Component({
+	selector: 'defect-location',
+    templateUrl: './defectLocation.html'
+  })
+  export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
+    defectLocationService: DefectLocationService;
+    dataService: DataService;
+    vari: any[];
+    domain: DefectLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    readOnly: boolean;
+
+    constructor(defectLocationService: DefectLocationService, dataService: DataService,
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("defectLocation", dataService, uiRouter, defectLocationDomain, rootScope);
+        this.domain = defectLocationDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.defectLocationService = defectlocationservice;
+        this.defectLocationService = defectLocationService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+    }
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
+    ngOnInit(): void {
+        super.onInit();
+        let menuItem = "MDfrmDefectLocation953";
+        this.validateUnAuthorizedAccess(menuItem, "NOT_AUTHORIZED");
+        this.domain.viewOnly = !(this.userData?.menuAccessMap[menuItem].accessType == "E");
 
-        this.validateUnAuthorizedAccess("MDfrmDefectLocation953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (data: any) => {
+            this.saveData(data.payload);
         });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     saveData(record) {
-        let params = {
+        let params: DefectLocationUpdateRequestDTO = {
             "isNew":          this.domain.newRecord,
             "defectRecord":   record,
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.dataService.saveUpdateDefectLocation( params )
-            .then( data => {
+        this.defectLocationService.saveUpdateDefectLocation( params )
+            .subscribe( data => {
                 $log.info( 'saveUpdateDefectLocation: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 } else {
-                    let defectRecord = data.data.defectRecord;
+                    let defectRecord = data.defectRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(defectRecord);
                         this.domain.gridDataResults.push(defectRecord);
@@ -80,7 +87,7 @@ class DefectLocationController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = defectRecord;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -89,30 +96,33 @@ class DefectLocationController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
+                });
     }
 
     deleteSegment() {
-        let params = {
+        let params: DefectLocationUpdateRequestDTO = {
             "isNew":          false,
             "defectRecord":   this.domain.currentSelectedRecord,
             "businessUnit":   this.userData.businessUnit,
@@ -120,14 +130,13 @@ class DefectLocationController extends CodeMaintenanceController {
         };
         params.defectRecord.RStatus = "I";
 
-        this.dataService.saveUpdateDefectLocation( params )
-            .then( data => {
+        this.defectLocationService.saveUpdateDefectLocation( params )
+            .subscribe( data => {
                 $log.info( 'saveUpdateDefectLocation: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.vari[0][data.data.message];
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 } else {
                     this.removeFromGrid();
                 }
@@ -135,12 +144,12 @@ class DefectLocationController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        let warningMessage = this.getVariMessage(this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE);
         warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params: DefectLocationUpdateRequestDTO = {
                         "isNew":          false,
                         "defectRecord":   this.domain.currentSelectedRecord,
                         "businessUnit":   this.userData.businessUnit,
@@ -148,15 +157,14 @@ class DefectLocationController extends CodeMaintenanceController {
                     };
                     params.defectRecord.RStatus = "A";
 
-                    this.dataService.saveUpdateDefectLocation( params )
-                        .then( data => {
+                    this.defectLocationService.saveUpdateDefectLocation( params )
+                        .subscribe(data => {
                             $log.info( 'saveUpdateDefectLocation: ', data );
-                            if ( data.data.message ) {
+                            if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
-                                let warningMessage = this.vari[0][data.data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
-                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                                angular.element('#warningMess').modal('show');
+                                let warningMessage = this.vari[0][data.message];
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                             } else {
                                 this.removeFromGrid();
                             }
@@ -177,7 +185,7 @@ class DefectLocationController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('RECORD_CHANGED');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -208,7 +216,7 @@ class DefectLocationController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -218,18 +226,4 @@ class DefectLocationController extends CodeMaintenanceController {
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-
-    navToListTab() {
-        this.$state.go('app.codemaintenance.defectlocation.defectlocationlist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.defectlocation.defectlocationquery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.defectlocation.defectlocationformview');
-    }
 }
-
-export default DefectLocationController;

@@ -21,7 +21,6 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
-import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
@@ -109,7 +108,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     causeCode.name,
     correctiveActionCode.name,
     dispositionCode.name,
-    defectLocation.name,
     standardClosure.name,
     standardDisposition.name,
     taskCode.name,

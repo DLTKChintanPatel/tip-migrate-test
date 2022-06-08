@@ -15,6 +15,7 @@ import {FracasModule} from "./fracas/fracas.module";
 import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
+import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 
 @NgModule({
   imports: [
@@ -33,6 +34,7 @@ ComplaintCodeModule,
  BinLocationModule,
  ProductGroupModule,
     WorkCenterModule,
+    DefectLocationModule,
   ],
   entryComponents: []
 })
