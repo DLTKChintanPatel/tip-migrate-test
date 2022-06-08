@@ -1,0 +1,108 @@
+// LINT_TAG 90C0EA08A700B0DF4ACBD5748CCBD34CF32CD66D6D509FA13E01FA63FE974659
+'use strict';
+import $log from 'hlog';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { DefectLocationFormViewService } from './defectLocationFormView.service';
+import { DefectLocationDomain } from '../defectLocation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import lodash from 'lodash';
+import { DefectLocationCommonController } from '../defectLocationCommon.controller';
+// import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationUpdateRequestDTO.model';
+
+@Component({
+    selector: 'defect-location-form-view',
+    templateUrl: './defectLocationFormView.html'
+})
+export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
+    defectLocationFormViewService: DefectLocationFormViewService;
+    dataService: DataService;
+    domain: DefectLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newDefectLocationRecord: any;
+    record: any;
+    vari: any[];
+
+    constructor(defectLocationFormViewService: DefectLocationFormViewService, dataService: DataService,
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+
+        super("defectLocationFormView", dataService, uiRouter, defectLocationDomain, rootScope)
+        
+        this.defectLocationFormViewService = defectLocationFormViewService;
+        this.domain = defectLocationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        
+        this.record = {};
+        this.newDefectLocationRecord = {
+            "businessUnit": this.userData.businessUnit,
+            "appliesToCa":  "F",
+            "appliesToIp":  "F",
+            "appliesToNc":  "F",
+            "appliesToRi":  "F",
+            "appliesToSfe": "F",
+        }
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+
+        if (this.domain.recordEdited) {
+            this.record = lodash.cloneDeep(this.newDefectLocationRecord);
+        }
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "VALIDATE_SAVE_DATA", () => {
+            if (this.record.defectLocation && this.record.defectLocation != "") {
+                this.domain.dispatchEvent('SAVE_DATA', this.record);
+            } else {
+                this.messageDialogBoxService.show(
+                    this.getVariMessage(this.vari[0].ENTER_DEFECT_CODE), MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
+            this.record = lodash.cloneDeep(this.newDefectLocationRecord);
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    changeRecordTo(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

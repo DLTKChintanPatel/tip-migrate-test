@@ -73,6 +73,23 @@ import { WorkCenterListRequestDTO } from './dto/workCenterListRequestDTO.model';
 import { WorkCenterListResponseDTO } from './dto/workCenterListResponseDTO.model';
 import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.model';
 import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
+import { DefectLocationListRequestDTO } from './dto/defectLocationListRequestDTO.model';
+import { DefectLocationListResponseDTO } from './dto/defectLocationListResponseDTO.model';
+import { DefectLocationUpdateRequestDTO } from './dto/DefectLocationUpdateRequestDTO.model';
+import { DefectLocationUpdateResponseDTO } from './dto/DefectLocationUpdateResponseDTO.model';
+import { ProductSubgroupUpdateRequestDTO } from "./dto/productSubgroupUpdateRequestDTO.model";
+import { ProductSubgroupListRequestDTO } from "./dto/productSubgroupListRequestDTO.model";
+import { ProductSubgroupUpdateResponseDTO } from "./dto/productSubgroupUpdateResponseDTO.model";
+import { ProductSubgroupListResponseDTO } from "./dto/productSubgroupListResponseDTO.model";
+import { GPlanningApprovalTypeListRequestDTO } from './dto/gPlanningApprovalTypeListRequestDTO.model';
+import { GPlanningApprovalTypeListResponseDTO } from './dto/gPlanningApprovalTypeListResponseDTO.model';
+import { SaveUpdateGPlanningApprovalTypeRequestDTO } from './dto/saveUpdateGPlanningApprovalTypeRequestDTO.model';
+import { SaveUpdateGPlanningApprovalTypeResponseDTO } from './dto/saveUpdateGPlanningApprovalTypeResponseDTO.model';
+import { DeleteOrReactivatePlannApprTypeRequestDTO } from './dto/deleteOrReactivatePlannApprTypeRequestDTO.model';
+import { GPlanApprTypeApprGrpListRequestDTO } from './dto/gPlanApprTypeApprGrpListRequestDTO.model';
+import { GPlanApprTypeApprGrpListResponseDTO } from './dto/gPlanApprTypeApprGrpListResponseDTO.model';
+import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanApprTypeApprGrpRequestDTO.model';
+import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
 import { EndUsePartModelUpdateRequestDTO } from './dto/endUsePartModelUpdateRequestDTO.model';
 import { EndUsePartModelUpdateResponseDTO } from './dto/endUsePartModelUpdateResponseDTO.model';
 import { EndUsePartModelListRequestDTO } from './dto/endUsePartModelListRequestDTO.model';
@@ -320,6 +337,46 @@ export class AngularDataService {
 
     saveUpdateWorkCenter(params: WorkCenterUpdateRequestDTO) {
         return this.doPut<WorkCenterUpdateResponseDTO>('cm/updateSaveWorkCenter', params);
+    }
+
+    getDefectLocationList(params: DefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationListResponseDTO>('cm/getDefectLocationList', params);
+    }
+
+    saveUpdateDefectLocation(params: DefectLocationUpdateRequestDTO) {
+        return this.doPut<DefectLocationUpdateResponseDTO>('cm/updateSaveDefectLocation', params);
+    }
+
+    getProductSubgroupList(params: ProductSubgroupListRequestDTO) {
+        return this.doPut<ProductSubgroupListResponseDTO>("ch/getProductSubgroupList", params);
+    }
+
+    saveUpdateProductSubgroup(params: ProductSubgroupUpdateRequestDTO) {
+        return this.doPut<ProductSubgroupUpdateResponseDTO>("ch/saveUpdateProductSubgroup", params);
+    }
+
+    getPlanningApprovalTypeList(params: GPlanningApprovalTypeListRequestDTO) {
+        return this.doPut<GPlanningApprovalTypeListResponseDTO>("cm/getPlanningApprovalTypeList", params);
+    }
+
+    deleteOrReactivateGPlanningApprovalType(params: DeleteOrReactivatePlannApprTypeRequestDTO) {
+        return this.doPut<BaseDTO>("cm/deleteOrReactivateGPlanningApprovalType", params);
+    }
+
+    saveUpdateGPlanningApprovalType(params: SaveUpdateGPlanningApprovalTypeRequestDTO) {
+        return this.doPut<SaveUpdateGPlanningApprovalTypeResponseDTO>("cm/saveUpdateGPlanningApprovalType", params);
+    }
+
+    deleteGPlanApprovalGroup(params: DeleteGPlanApprTypeApprGrpRequestDTO) {
+        return this.doPut<BaseDTO>("cm/deleteGPlanApprovalGroup", params);
+    }
+
+    saveUpdateGPlanApprovalGroup(params: SaveUpdateGPlanApprTypeApprGrpRequestDTO) {
+        return this.doPut<SaveUpdateGPlanningApprovalTypeRequestDTO>("cm/saveUpdateGPlanApprovalGroup", params);
+    }
+
+    getGPlanApprovalGroupList(params: GPlanApprTypeApprGrpListRequestDTO) {
+        return this.doPut<GPlanApprTypeApprGrpListResponseDTO>("cm/getGPlanApprovalGroupList", params);
     }
     
     updateSaveEndUsePartModel(params: EndUsePartModelUpdateRequestDTO) {

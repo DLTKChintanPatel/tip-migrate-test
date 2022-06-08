@@ -1,4 +1,5 @@
 import $log from 'hlog';
+import { isNullOrUndefined } from '../objectUtils';
 
 /**
          * Based on DevExtreme example to handle Tristate Checkbox from
@@ -21,4 +22,16 @@ import $log from 'hlog';
       if (e.value == false) {
         e.component.setUndefinedNextTime = true;
     }
+}
+
+/** 
+ * Prepares tristate checkbox values to 
+ * "T" if true, 
+ * "F" is false,
+ * null if undefined
+ */
+export function prepareCheckboxParams(dataSource: any, fieldName: string): string | null {
+  return !isNullOrUndefined(dataSource[fieldName]) 
+  ? (dataSource[fieldName] == true ? "T" : "F") 
+  : null
 }

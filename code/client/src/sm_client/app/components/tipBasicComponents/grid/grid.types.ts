@@ -1,6 +1,6 @@
 import { DxDataGridComponent } from "devextreme-angular";
-import { DxoColumnChooserComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, ContextMenuPreparingEvent, ExportingEvent, RowClickEvent, SelectionChangedEvent } from "devextreme/ui/data_grid"
+import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
+import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, ExportingEvent, InitNewRowEvent, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, SelectionChangedEvent } from "devextreme/ui/data_grid"
 
 export type TipGridColumn = DxDataGridComponent['columns'][0]
 
@@ -10,6 +10,11 @@ export type ColumnChooser = {
     width?: DxoColumnChooserComponent["width"];
     mode?: DxoColumnChooserComponent["mode"];
     emptyPanelText?: DxoColumnChooserComponent["emptyPanelText"];
+}
+
+export type EditingConfig = {
+    mode?: DxoEditingComponent["mode"]
+    allowUpdating?: DxoEditingComponent["allowUpdating"]
 }
 
 export type ExportConfig = {
@@ -71,19 +76,27 @@ export type TipGridConfig<TRowData> = {
     columnAutoWidth?: DxDataGridComponent["columnAutoWidth"];
     columnResizingMode?: DxDataGridComponent["columnResizingMode"];
     customizeColumns?: (columns: Array<DxGridColumn<TRowData>>) => any;
+	focusedRowEnabled?: DxDataGridComponent["focusedRowEnabled"];
     height?: DxDataGridComponent["height"];
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
+    onEditorPreparing?: ($event: EditorPreparingEvent) => any;
+	onEditingStart?: ($event: EditingStartEvent) => any;
     onExporting?: ($event: ExportingEvent) => any; 
+	onInitNewRow?: ($event: InitNewRowEvent) => any;
     onRowClick?: ($event: RowClickEvent) => any;
+	onRowInserted?: ($event: RowInsertedEvent) => any;
+	onRowInserting?: ($event: RowInsertingEvent) => any;
+	onRowRemoved?: ($event: RowRemovedEvent) => any;
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
     
     // Other types
     columnChooser?: ColumnChooser,
     export?: ExportConfig,
+    editing?: EditingConfig,
     grouping?: GroupingConfig,
     groupPanel?: GroupPanelConfig,
     filterRow?: FilterRowConfig,

@@ -50,6 +50,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
   FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
 
+  // MD > Defect Location
+  MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer",
+  MD_DEFECT_LOCATION_GENERIC_NAME = "mdDefectLocationGridGenericName",
+
+  // MD Product Subgroup
+  MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer",
+  MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName",
+
   // MD > End Use Part/Model
   END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
   END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",
@@ -57,6 +65,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //END USE PART MODEL LOGINID LIST GRID
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+
 
 }
 

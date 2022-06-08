@@ -1,37 +1,38 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
-            <input type="text" id="planningApprovalType" maxlength="50" class="form-control" ng-model="vm.record.planningApprovalType" ng-disabled="vm.disabledState.approvalType" ng-change="vm.valueChanged()" capitalize="true"
-            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_TYPE,'Planning_Approval_Type', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:0')" >
+            <label class="wrap-lablel" title="{{vari[0].APPROVAL_TYPE}}">{{vari[0].APPROVAL_TYPE}}</label>
+            <input type="text" id="planningApprovalType" maxlength="50" class="form-control" [(ngModel)]="record.planningApprovalType" [disabled]="disabledState.approvalType" (change)="valueChanged()" capitalize="true"
+            (focus)="helpModalListener(vari[0].APPROVAL_TYPE,'Planning_Approval_Type', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:0')" >
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" maxlength="240" ng-model="vm.record.planningApprovalDesc" ng-disabled="vm.disabledState.approvalDesc" ng-change="vm.valueChanged()"
-            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:1')" >
+            <label class="wrap-lablel" title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" maxlength="240" [(ngModel)]="record.planningApprovalDesc" [disabled]="disabledState.approvalDesc" (change)="valueChanged()"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:1')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:2')" >
+            <label class="wrap-lablel" title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]="true"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:2')" >
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled="true"
-            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:3')" >
+            <label class="wrap-lablel" title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.whoModified" [disabled]="true"
+            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:3')" >
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" ng-disabled="true"
-            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:4')" >
+            <label class="wrap-lablel" title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" value="{{record.dateModified | date:'MM/dd/yyyy hh:mm a'}}" [disabled]="true"
+            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:4')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-12 equal-margin">
-            <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.record.requireCompleteCm" class="dx-check-box-font-fix" ng-change="vm.valueChanged()"></div>
-            <label>{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
+            <dx-check-box [(value)]="record.requireCompleteCm" class="dx-check-box-font-fix" (change)="valueChanged()" [disabled]="readOnly || !record || record.businessUnit != userData.businessUnit"></dx-check-box>
+            <label>{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
         </div>
     </div>
 </div>
@@ -42,38 +43,47 @@
         <div class="col-md-4"></div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.disableBtn.New || vm.isReadOnlyAppr(vm.currentSelectedRecord)"
-                    ng-click="vm.newRecord()">
+                <button class="btn" title="{{vari[0].NEW}}" [disabled]="disableBtn.New"
+                    (click)="newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableBtn.Delete || vm.isReadOnlyAppr(vm.currentSelectedRecord)"
-                    ng-click="vm.deleteRecord()">
+                <button class="btn" title="{{vari[0].DELETE}}" [disabled]="disableBtn.Delete || isReadOnlyAppr(currentSelectedRecord)"
+                    (click)="deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.disableBtn.Accept"
-                    ng-click="vm.acceptChange()">
+                <button class="btn" title="{{vari[0].SAVE}}" [disabled]="disableBtn.Accept"
+                    (click)="acceptChange()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.disableBtn.Cancel"
-                    ng-mousedown="vm.cancelChange()">
+                <button class="btn" title="{{vari[0].CANCEL}}" [disabled]="disableBtn.Cancel"
+                    (click)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
         </div>
     </div>
     <div id="approval-group-relation">
-        <tipgrid gridcontainer="vm.gridParameters.containerName"
-            gridconfig="vm.gridParameters.gridConfig"
-            results="vm.gridData",
-            stategenericname="vm.gridParameters.stateGenericName"
-            selectedgridlayoutconfig="vm.gridParameters.selectedgridlayoutconfig"
-            lang="vm.gridParameters.lang"
-            securitygroups="vm.gridParameters.securityGroups"
-            savestate="vm.gridParameters.savestate"
-            deletestate="vm.gridParameters.deletestate"
-            gridcanedit= "!vm.domain.screenIsViewOnly && this.record && this.record.businessUnit && this.record.businessUnit == this.userData.businessUnit"
-            pagescope="vm">
-        </tipgrid>
+        <tip-grid-angular 
+            [gridContainer]="gridListContainer"
+            [gridConfig]="gridConfig"
+            [results]="gridData"
+            [templates]="[
+                {templateName: 'approvalGroupViewTemplate', template: approvalGroupViewTemplate},
+                {templateName: 'approvalGroupEditTemplate', template: approvalGroupEditTemplate},
+            ]"
+            [lang]="vari[0]">
+        </tip-grid-angular>
     </div>
 </div>
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<ng-template #approvalGroupViewTemplate let-options="options">
+    {{options.value}}
+    <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+</ng-template>
+
+<ng-template #approvalGroupEditTemplate let-options="options">
+    <dx-text-box [value]="customEditField.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalValueChanged($event)" [inputAttr]="{'style': 'text-transform: uppercase'}">
+    </dx-text-box>
+    <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+</ng-template>
+<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm'></tipreassigneefindform> -->
