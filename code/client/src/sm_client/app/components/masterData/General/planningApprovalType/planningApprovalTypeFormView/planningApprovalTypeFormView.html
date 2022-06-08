@@ -25,7 +25,7 @@
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" [ngModel]="record.dateModified" [disabled]="true"
+            <input type="text" class="form-control" value="{{record.dateModified | date:'MM/dd/yyyy hh:mm a'}}" [disabled]="true"
             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:4')" >
         </div>
     </div>

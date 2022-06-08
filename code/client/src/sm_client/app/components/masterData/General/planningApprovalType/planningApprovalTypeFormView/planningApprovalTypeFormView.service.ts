@@ -72,7 +72,8 @@ export class PlanningApprovalTypeFormViewService {
                 "caption": lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass": 'readonly',
-                'dataType': 'datetime'
+                'dataType': 'datetime',
+                "format": 'MM/dd/yyyy hh:mm a',
             },
             {
                 "alignment": 'center',

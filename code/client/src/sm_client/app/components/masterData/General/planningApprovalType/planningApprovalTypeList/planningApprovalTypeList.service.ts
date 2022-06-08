@@ -38,7 +38,7 @@ export class PlanningApprovalTypeListService {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption": lang.DATE_REVISED,
-                "format": 'MM/dd/yyyy hh:mm',
+                "format": 'MM/dd/yyyy hh:mm a',
                 "dataType": 'date'
             },
             {

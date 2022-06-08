@@ -176,7 +176,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	setFormEditMode() {
 		this.domain.setEditModeBtnState();
 		this.domain.formMode = this.enums.FROM_MODE_EDIT;
-		//@TODO: Disable Tabs
 	}
 
 	setFormNewMode() {
@@ -281,9 +280,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		gridConfig.export = {
 			"enabled": true
 		};
-		gridConfig.scrolling = {
-			"mode": 'infinite'
-		};
+		gridConfig.scrolling.mode = "standard"
 		gridConfig.height = 500;
 
 		//***Editing Start
@@ -514,11 +511,10 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		const data2 = await this.planningApprovalTypeFormViewService.saveUpdateApprovalGroup(saveParam).toPromise();
 		if (data2.message) {
 			let warningMessage = data2.message;
-			const response = await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 			this.focusGridApprovalGroupField();
 			throw this.getVariMessage(warningMessage);
 		} else {
-			// TODO: test
 			this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
 			this.domain.currentSelectedRecord.dateModified = data2.approvalType.dateModified;
 			this.setApprovalsBrowseModeBtnState();
@@ -621,7 +617,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		if (data && data.businessUnit != this.userData.businessUnit) {
 			return true;
 		}
-		return this.readOnly;
+		return this.readOnly || !this.record || this.record.rStatus === "I";
 	}
 	/* Button States*/
 	setApprovalsBrowseModeBtnState() {
