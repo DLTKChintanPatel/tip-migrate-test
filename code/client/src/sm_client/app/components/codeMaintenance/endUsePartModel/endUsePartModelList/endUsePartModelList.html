@@ -1,6 +1,15 @@
 <!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
+        <div class="col-md-2"></div>
+        <div class="col-md-2"></div>
+        <div class="col-md-3">
+            <button type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled] ="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-2"></div>
+    </div>
+    <div class="row">
         <div class='col-xs-12'>
             <tip-grid-angular 
                 [gridContainer]="endUsePartModelGridContainer"
@@ -10,6 +19,62 @@
                 [gridHelper]="endUsePartModelGridHelper"
                 [lang]="vari[0]">
             </tip-grid-angular>
+        </div>
+    </div>
+</div>
+
+<!--Mass Update Modal-->
+<div class="modal" id="endUsePartModelMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].MASS_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="pull-left">{{vari[0].UPDATE_SELECTED_RECORDS_FROM}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="col-md-4 col-sm-4">
+                            <label class="pull-right" >{{ vari[0].LOGIN_ID }}</label>
+                        </div>
+                        <div class="col-md-8 col-sm-8 has-feedback">
+                            <input type="text" class="form-control" maxlength="8"  [(ngModel)]="massUpLoginIdFrm" name="none" autocomplete="off"><span
+                                (click)="openLoginIdFindForm('loginIdFrom')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="padding-top: 20px;">
+                    <div class="col-md-6">
+                        <label class="pull-left">{{vari[0].UPDATE_SELECTED_RECORDS_TO}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="col-md-4 col-sm-4">
+                            <label class="pull-right" >{{ vari[0].LOGIN_ID }}</label>
+                        </div>
+                        <div class="col-md-8 col-sm-8 has-feedback">
+                            <input type="text" class="form-control" maxlength="8"  [(ngModel)]="massUpLoginIdTo" name="none" autocomplete="off"><span
+                                (click)="openLoginIdFindForm('loginIdTo')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                    (click)="massUpdateClickOk(false, null)">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
         </div>
     </div>
 </div>

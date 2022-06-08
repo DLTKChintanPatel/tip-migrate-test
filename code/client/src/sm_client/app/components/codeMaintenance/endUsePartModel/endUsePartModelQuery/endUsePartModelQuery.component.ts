@@ -3,11 +3,11 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
-import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import lodash from 'lodash';
 
 @Component({
 	selector: 'end-use-part-model-query',
@@ -57,7 +57,11 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.endUsePartModelList;
+                    let temp = data.endUsePartModelList;
+                    for (let i = 0; i < 20; i++) {
+                        temp.forEach(row => row.modelDesc = row.modelDesc+i);
+                        this.domain.originalGridData.push(...lodash.cloneDeep(temp))
+                    }
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');

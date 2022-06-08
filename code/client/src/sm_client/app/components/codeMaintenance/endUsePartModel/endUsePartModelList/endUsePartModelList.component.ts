@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelListService } from './endUsePartModelList.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -13,6 +13,7 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'end-use-part-model-list',
@@ -25,9 +26,12 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     endUsePartModelListData: GModelNumber[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     endUsePartModelGridConfig: TipGridConfig<any>;
-    $state: any;
     endUsePartModelGridHelper: GridHelper;
     endUsePartModelGridDataSource: any;
+    massUpdateLoginIdFind : string;
+    modelNumbers: string[];
+    massUpLoginIdFrm: string;
+    massUpLoginIdTo: string;
 
     constructor(endUsePartModelListService: EndUsePartModelListService, dataService: DataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -75,7 +79,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
     }
 
     getListGridConfig() {
@@ -83,16 +87,8 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.columns = this.endUsePartModelListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard',
-            "showScrollbar": 'always',
-            "useNative": false,
-            "scrollByContent": true,
-            "scrollByThumb": true
-        };
+        gridConfig.scrolling.mode = 'infinite';
+        gridConfig.selection = { "mode": 'multiple' };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -127,5 +123,59 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.toolbar = this.endUsePartModelGridHelper.getToolBarConfig(gridConfig.columns)
 
         return gridConfig;
+    }
+
+    openLoginIdFindForm(massUpdateField) {
+        this.massUpdateLoginIdFind = massUpdateField;
+        // TODO: after login id find form is migrated
+        // angular.element("#loginIdQuery").modal("show");
+        // openLoginIdFindForm(this);
+    }
+
+    // loginIdFindFormGridClickOK(selectedRow) {
+    //     angular.element('#loginIdQuery').modal('hide');
+    //     if (selectedRow && selectedRow[0].loginId) {
+    //         if (this.massUpdateLoginIdFind == "loginIdFrom") {
+    //             this.massUpLoginIdFrm = selectedRow[0].loginId;
+    //         } else {
+    //             this.massUpLoginIdTo = selectedRow[0].loginId;
+    //         }
+    //     }
+    // }
+
+    massUpdateClickOk(markConfirmed, recordsToBeSaved) {
+        var dataGrid = this.domain.dataGrid.getGridInstance();
+        this.modelNumbers = dataGrid.getSelectedRowsData().map(row => row.modelNumber);
+        let params = {
+            "modelNumbers":       this.modelNumbers,
+            "loginIdFrm":         this.massUpLoginIdFrm,
+            "loginIdTo":          this.massUpLoginIdTo,
+            "businessUnit":       this.userData.businessUnit,
+            "markConfirmed":      markConfirmed,
+            "relationsToBeSaved": recordsToBeSaved
+        };
+        this.endUsePartModelListService.massUpdateEndUsePartModelLoginIdRel(params).subscribe(data => {
+            if (data.message) {
+                if (data.message == "YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE") {
+                    let message = this.vari[0][data.message];
+                    message = message.replace("%1%", data.numberOfRecordsToBeAffected);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.massUpdateClickOk(true, data.realationsToBeSaved);
+                        }
+                    });
+                } else {
+                    let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+            hideModal('#endUsePartModelMassUpdateModal');
+        });
+    }
+
+    openMassUpdate() {
+        this.massUpLoginIdFrm = "";
+        this.massUpLoginIdTo = "";
+        showModal('#endUsePartModelMassUpdateModal');
     }
 }

@@ -164,8 +164,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    fracas.name,
-    endUsePartModel.name,
     //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,

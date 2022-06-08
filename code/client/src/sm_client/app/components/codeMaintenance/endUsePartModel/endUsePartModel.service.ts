@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { EndUsePartModelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelUpdateRequestDTO.model';
+import { EndUsePartModelUpdateRequestDTO } from '../../../common/dataservice/dto/endUsePartModelUpdateRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

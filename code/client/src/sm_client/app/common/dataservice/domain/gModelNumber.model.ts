@@ -2,7 +2,7 @@ import { BaseInterface } from "./baseInterface.model";
 
 export class GModelNumber implements BaseInterface{
     gModelNumberPk?: number;
-    modelNumber?: number;
+    modelNumber?: string;
     businessUnit?: string;
     rstatus?: string;
     modelDesc?: string;

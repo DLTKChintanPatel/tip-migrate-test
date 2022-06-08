@@ -3,13 +3,13 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import lodash from "lodash";
-import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
 import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
@@ -30,7 +30,6 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
         super("endUsePartModelFormView", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
         
-        this.endUsePartModelFormViewService = endUsePartModelFormViewService;
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -87,6 +86,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     }
 
     getAttachmentSettings() {
+        // TODO: after attachmentbar is migrated
         // this.commentsAttachSettings = {
         //     "isViewOnly":          this.isFieldReadOnly(),
         //     "moduleType":          "G",
@@ -118,6 +118,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     }
 
     getEditorConfig() {
+        // TODO: after dx-html-editor is migrated in a directive
         // let self = this;
         // let editorConfig = this.getDefaultHtmlEditorConfig();
         // editorConfig.height = 350;

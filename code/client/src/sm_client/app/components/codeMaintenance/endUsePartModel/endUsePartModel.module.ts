@@ -7,6 +7,7 @@ import { endUsePartModelState } from './endUsePartModel.state';
 import { EndUsePartModelQueryModule } from './endUsePartModelQuery/endUsePartModelQuery.module';
 import { EndUsePartModelListModule } from './endUsePartModelList/endUsePartModelList.module';
 import { EndUsePartModelFormViewModule } from './endUsePartModelFormView/endUsePartModelFormView.module';
+import { EndUsePartModelLoginIdRelationModule } from './endUsePartModelLoginIdRelation/endUsePartModelLoginIdRelation.module';
 @NgModule({
   imports: [
     CommonModule,
@@ -17,7 +18,8 @@ import { EndUsePartModelFormViewModule } from './endUsePartModelFormView/endUseP
     }),
     EndUsePartModelQueryModule,
     EndUsePartModelListModule,
-    EndUsePartModelFormViewModule
+    EndUsePartModelFormViewModule,
+    EndUsePartModelLoginIdRelationModule
   ],
   declarations: [ EndUsePartModel ],
   entryComponents: []

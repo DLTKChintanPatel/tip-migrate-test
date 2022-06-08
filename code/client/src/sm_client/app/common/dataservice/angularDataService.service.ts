@@ -77,6 +77,14 @@ import { EndUsePartModelUpdateRequestDTO } from './dto/endUsePartModelUpdateRequ
 import { EndUsePartModelUpdateResponseDTO } from './dto/endUsePartModelUpdateResponseDTO.model';
 import { EndUsePartModelListRequestDTO } from './dto/endUsePartModelListRequestDTO.model';
 import { EndUsePartModelListResponseDTO } from './dto/endUsePartModelListResponseDTO.model';
+import { MassUpdateEndUsePartModelLoginRelRequestDTO } from './dto/massUpdateEndUsePartModelLoginRelRequestDTO.model';
+import { MassUpdateEndUsePartModelLoginIdRelResponseDTO } from './dto/massUpdateEndUsePartModelLoginIdRelResponseDTO.model';
+import { EndUsePartModelLoginIdRelationListingRequestDTO } from './dto/endUsePartModelLoginIdRelationListingRequestDTO.model';
+import { EndUsePartModelLoginIdRelationListResponseDTO } from './dto/endUsePartModelLoginIdRelationListResponseDTO.model';
+import { FindFormLoginIdRequestDTO } from './dto/findFormLoginIdRequestDTO.model';
+import { FindFormLoginIdResponseDTO } from './dto/findFormLoginIdResponseDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from './dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateResponseDTO } from './dto/endUsePartModelLoginIdRelationUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -320,6 +328,22 @@ export class AngularDataService {
 
     getEndUsePartModelList(params : EndUsePartModelListRequestDTO) {
         return this.doPut<EndUsePartModelListResponseDTO>('cm/getEndUsePartModelList', params);
+    }
+
+    massUpdateEndUsePartModelLoginIdRel(params : MassUpdateEndUsePartModelLoginRelRequestDTO) {
+        return this.doPut<MassUpdateEndUsePartModelLoginIdRelResponseDTO>('cm/massUdpateEndUsePartModelLoginIdRel', params);
+    }
+
+    getEndUsePartModelLoginIdRelationList(params : EndUsePartModelLoginIdRelationListingRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationListResponseDTO>('cm/listEndUsePartModelLoginIdRelations', params);
+    }
+
+    getLoginIdList(params : FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdList', params);
+    }
+
+    saveEndUsePartModelLoginIdRelation(params: EndUsePartModelLoginIdRelationUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationUpdateResponseDTO>('cm/updateSaveEndUsePartModelLoginIdRelation', params);
     }
 }
 
