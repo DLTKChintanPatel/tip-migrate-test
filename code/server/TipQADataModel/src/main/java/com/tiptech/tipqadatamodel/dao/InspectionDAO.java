@@ -1,4 +1,4 @@
-// LINT_TAG 4F54BFA67C70D691B7F7677A092FD3A2607D31E23BF196AB8F93ABF3E11D64F2
+// LINT_TAG BA463814DD3F13C05ADCA66E24551EB42506AF3E486A945520A0EC62CFCCC019
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -2300,26 +2301,28 @@ public class InspectionDAO extends BaseDAO {
         return ( ipTransactList.size() > 0 );
     }
 
-    public IpTransact getLastIpTransact ( List<String> buList, List<String> partList, String serialNum ) {
-        return getLastIpTransact( sessionFactory.getCurrentSession(), buList, partList, serialNum );
-    }
-
-    public IpTransact getLastIpTransact ( Session session, List<String> buList, List<String> partList, String serialNum ) {
+    public IpTransact getLastIpTransact ( Session session, List<String> buList, String partNumber, String serialNum , boolean allPartFilter) {
         StringBuilder sb = new StringBuilder( 256 );
 
-        List<String> partsWithQuote = new ArrayList<>();
-        for (String partNumber : partList) {
-            partsWithQuote.add(StringHelper.stringToSQLString(partNumber));
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("SELECT \n");
+        }else{
+            sb.append("SELECT TOP 1 \n");
         }
-
-        sb.append( "SELECT * \n" );
-        sb.append( "FROM IP_TRANSACT \n" );
-        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND\n" );
-//        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
-        sb.append(getInClause("PART_NUMBER", partsWithQuote));
-        sb.append( "AND SERIAL_NUM = :serialNum \n" );
-        sb.append( "AND R_STATUS = 'A' \n" );
-        sb.append( "ORDER BY DATE_TRANSACT DESC \n" );
+        sb.append( " TRANS.* FROM IP_TRANSACT TRANS \n" );
+        if(allPartFilter) {
+            sb.append(getPartNumberInnerJoinSQL("TRANS.PART_NUMBER"));
+        }
+        sb.append( "WHERE TRANS.BUSINESS_UNIT IN ( :buList ) \n" );
+        sb.append( "AND TRANS.SERIAL_NUM = :serialNum \n" );
+        sb.append( "AND TRANS.R_STATUS = 'A' \n" );
+        if(!allPartFilter)  {
+            sb.append(" AND TRANS.PART_NUMBER = :partNumber \n");
+        }
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" AND ROWNUM = 1 \n");
+        }
+        sb.append( "ORDER BY TRANS.DATE_TRANSACT DESC \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( IpTransact.class );
@@ -2327,6 +2330,9 @@ public class InspectionDAO extends BaseDAO {
         query.setParameterList( "buList", buList );
 //        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
+        if(!allPartFilter) {
+            query.setParameter( "partNumber", partNumber );
+        }
 
         List<IpTransact> qlist = query.list();
         IpTransact response = null;
