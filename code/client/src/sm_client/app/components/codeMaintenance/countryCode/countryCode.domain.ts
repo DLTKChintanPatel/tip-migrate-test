@@ -2,9 +2,9 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model.js';
+import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 
 export type CountryCodeDomainEventTypes = 'COUNTRY_CODE_RECORD_CHANGED' |
     'CREATE_COUNTRY_CODE_RECORD' |
