@@ -5,11 +5,13 @@ import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirec
 import {UIRouterModule} from "@uirouter/angular";
 import {productSubgroupQueryState} from "./productSubgroupQuery.state";
 import {ProductSubgroupQuery} from "./productSubgroupQuery.component";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
         FormsModule,
         DxCheckBoxModule,
+        CommonModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [

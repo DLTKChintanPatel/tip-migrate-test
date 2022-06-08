@@ -67,7 +67,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
             .subscribe( data => {
                 $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
-                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -135,7 +134,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
             .subscribe( data => {
                 $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
-                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -164,7 +162,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
                             $log.info( 'productSubgroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
-                                //DUPLICATE_RECORD_IN_OTHER_BU
                                 let warningMessage = this.getVariMessage(data.message);
                                 warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

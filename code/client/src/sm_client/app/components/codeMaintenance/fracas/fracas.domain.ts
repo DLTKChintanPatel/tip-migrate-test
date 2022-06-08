@@ -79,10 +79,6 @@ export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any>
         this.currentSelectedRecord = null;
     }
 
-    static factory () {
-        return new FracasDomain();
-    }
-
     getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;
     }
