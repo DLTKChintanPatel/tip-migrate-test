@@ -5,11 +5,13 @@ import {DxCheckBoxModule} from "devextreme-angular";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {fracasQueryState} from "./fracasQuery.state";
 import {FracasQuery} from "./fracasQuery.component";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
         FormsModule,
         DxCheckBoxModule,
+        CommonModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [

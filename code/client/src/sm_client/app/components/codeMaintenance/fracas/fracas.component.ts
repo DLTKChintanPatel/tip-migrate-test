@@ -58,7 +58,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
     saveData(record) {
         let params : FracasIdentifierRequestDTO = {
-            // "isNew":        this.domain.newRecord,
             "gFracasIdentifierPk": record.gfracasIdentifierPk,
             "fracasIdentifier":    record.fracasIdentifier,
             "businessUnit":        this.userData.businessUnit,
@@ -71,7 +70,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
             .subscribe( data => {
                 $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
-                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -128,11 +126,9 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
     deleteSegment() {
         let params : FracasIdentifierRequestDTO = {
-            //"isNew":        false,
             "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
             "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
             "businessUnit":        this.userData.businessUnit,
-            //"rStatus":             this.domain.currentSelectedRecord.rStatus,
             "description":         this.domain.currentSelectedRecord.description,
             "reactivating":        false
         };
@@ -142,7 +138,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
             .subscribe( data => {
                 $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
-                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -159,11 +154,9 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : FracasIdentifierRequestDTO = {
-                        //           "isNew":        false,
                         "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
                         "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
                         "businessUnit":        this.userData.businessUnit,
-                        //"rStatus":             this.domain.currentSelectedRecord.rStatus,
                         "description":         this.domain.currentSelectedRecord.description,
                         "reactivating":        true
                     };
