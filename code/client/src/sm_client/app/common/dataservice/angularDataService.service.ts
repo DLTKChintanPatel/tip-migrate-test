@@ -90,6 +90,8 @@ import { GPlanApprTypeApprGrpListRequestDTO } from './dto/gPlanApprTypeApprGrpLi
 import { GPlanApprTypeApprGrpListResponseDTO } from './dto/gPlanApprTypeApprGrpListResponseDTO.model';
 import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanApprTypeApprGrpRequestDTO.model';
 import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
+import { PartGroupListRequestDTO } from './dto/partGroupListRequestDTO.model';
+import { PartGroupListResponseDTO } from './dto/partGroupListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -365,6 +367,10 @@ export class AngularDataService {
 
     getGPlanApprovalGroupList(params: GPlanApprTypeApprGrpListRequestDTO) {
         return this.doPut<GPlanApprTypeApprGrpListResponseDTO>("cm/getGPlanApprovalGroupList", params);
+    }
+
+    listPartGroups(params: PartGroupListRequestDTO) {
+        return this.doPut<PartGroupListResponseDTO>('cm/listPartGroups', params);
     }
 }
 

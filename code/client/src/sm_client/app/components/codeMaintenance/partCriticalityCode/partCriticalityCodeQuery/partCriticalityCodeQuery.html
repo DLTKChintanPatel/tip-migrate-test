@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion --->
 <div id="reporting" class="white-bk" style="padding:20px">
-    <div class="row" ng-keyup="$event.keyCode == 13 && query()">
+    <div class="row" (keyup)="$event.keyCode == 13 && query()">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">

@@ -17,6 +17,7 @@ import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
+import { PartGroupModule } from "./partGroup/partGroup.module";
 
 @NgModule({
   imports: [
@@ -37,6 +38,7 @@ import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module"
     WorkCenterModule,
     DefectLocationModule,
     ProductSubgroupModule,
+    PartGroupModule,
   ],
   entryComponents: []
 })
