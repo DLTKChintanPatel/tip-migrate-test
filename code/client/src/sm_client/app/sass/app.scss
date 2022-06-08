@@ -5191,3 +5191,13 @@ a.title, a > span.title {
   border-color: #f44336;
   border-width: medium;
 }
+
+.absolute-icon-middle-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5em 1.0em 0.5em 0.5em;
+  pointer-events: auto;
+  cursor: pointer;
+}

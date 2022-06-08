@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfig } from './grid.types';
@@ -7,11 +7,15 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ShownEvent } from 'devextreme/ui/popup';
 import dxDateBox from 'devextreme/ui/date_box';
 
+export type TipGridDxTemplates = {
+    templateName: string,
+    template: TemplateRef<any>
+}
+
 @Component({
   selector: 'tip-grid-angular',
   templateUrl: './grid.html'
 })
-
 export class GridComponent implements OnInit{
   @Input() results: DxDataGridComponent["dataSource"];
   @Input() gridConfig: TipGridConfig<any>;
@@ -19,6 +23,7 @@ export class GridComponent implements OnInit{
   @Input() stateGenericName: string;
   @Input() lang: any;
   @Input() gridHelper?: GridHelper;
+  @Input() templates?: TipGridDxTemplates[]
   @ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
   warningMessage: string;
   
