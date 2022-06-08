@@ -5316,7 +5316,9 @@ class ShopFloorExecutionController extends ComponentController {
             "allocationToCure":       this.failedMatAllocs,
             "groupNumber":            groupNumber
         };
+        console.log("updating completion QTY");
         this.dataService.updateCompletionQuantities(params).then(data => {
+            console.log("qty completion response:" + data);
             if (data.data.message == "NOT_SAVED") {
                 this.warningMessage = "NOT_SAVED";
                 angular.element("#warningModalParent").modal("show");
