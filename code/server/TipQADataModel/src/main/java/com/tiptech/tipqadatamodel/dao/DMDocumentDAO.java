@@ -1,4 +1,4 @@
-// LINT_TAG 12F92243C7F2604784BB7366BA24869C5C59DE6B840CAEDC67D165BE73494682
+// LINT_TAG 8A134181BB3AA76873D1F25D38A23503D581C42F903B984295C3D16593C84A24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3084,7 +3084,7 @@ public class DMDocumentDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("dmsn"), dmsn));
 
         criteria.select(root).orderBy(
-               // builder.desc(root.get("revision")),
+                builder.desc(root.get("docRev")),
                 builder.asc(root.get("asmntOrder"))
         );
 

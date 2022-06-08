@@ -1,4 +1,4 @@
-// LINT_TAG 82086A72AD07B817872696D61B2532054A09F19C0650DF4698B404785FC46389
+// LINT_TAG 73ABC5F926678B1D2357BB5A000972D8472B332D6DC9A2EFA5B9E05AE0320D1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -899,25 +899,25 @@ public class DMDocumentController {
             if (req != null && req.getDmApprList() != null) {
                 response = dmDocumentService.sortDmApprovals(req);
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             response = new BaseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
     @RequestMapping(value = "dm/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO getNcApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
+    BaseDTO getDmApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
         DmApprovalsListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.getDmApprovalsList(req);
             }
-        } catch (Exception e) {
-           // response = new BaseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+        } catch (Exception ex) {
+           response = new DmApprovalsListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

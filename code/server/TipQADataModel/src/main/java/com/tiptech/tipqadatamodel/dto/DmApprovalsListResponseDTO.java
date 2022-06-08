@@ -1,14 +1,9 @@
-// LINT_TAG E86255B0EF7EBA220A41EFA3F8DB6DE89E66F6FF468D170310ADFBC99DF9E3A9
+// LINT_TAG 66BEA7865C2FCDF6381C83071C724E734013E25DDDED6C54328C94EF1EFB0154
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 
 import java.util.List;
-
-/**
- *
- * @author Anand
- */
 public class DmApprovalsListResponseDTO extends BaseDTO{
 
     private List<DmAppr> ApprovalsResponseDTO;

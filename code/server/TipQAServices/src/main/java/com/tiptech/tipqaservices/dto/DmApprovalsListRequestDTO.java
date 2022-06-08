@@ -1,4 +1,4 @@
-// LINT_TAG 944C5B0E34F1DDACB3A7F54F907152C045B82F6C04D0E5D30DEB396521D93981
+// LINT_TAG D21637CE4652BDADC0A60A7FA6BA355FF5F9362F6F2BCF6D76EC191D1AAC774C
 package com.tiptech.tipqaservices.dto;
 
 public class DmApprovalsListRequestDTO {
@@ -22,9 +22,9 @@ public class DmApprovalsListRequestDTO {
     }
 
     public boolean validate() throws Exception {
-        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        boolean result;
         if (this.getBusinessUnit() == null) {
-            String message = "NC Approvals List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            String message = "DM Approvals List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }
         result = true;
