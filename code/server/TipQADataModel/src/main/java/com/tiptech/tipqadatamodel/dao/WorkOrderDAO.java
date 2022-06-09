@@ -1,4 +1,4 @@
-// LINT_TAG 83AF839628468332BA008343E5CD6F42BCFC8CF06490C4E4C946D221981627D6
+// LINT_TAG 92C5759FBF8CF9D50E076AACBFC21A50952954150C031B9A0A363FD936CAC1AE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.*;
@@ -1153,7 +1153,23 @@ public class WorkOrderDAO extends BaseDAO {
                 planRevision,
                 stepOrder, showBatchOp, null);
     }
+
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
+            String workOrder,
+            String businessUnit,
+            List<String> businessUnitList,
+            long routeRev,
+            boolean allowQueryLbu,
+            long planNumber,
+            long planRevision,
+            long stepOrder,
+            String showBatchOp,
+            Long changeEventNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, planNumber, planRevision, stepOrder, showBatchOp, changeEventNumber);
+    }
+
+        public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems( Session session,
             String workOrder,
             String businessUnit,
             List<String> businessUnitList,
@@ -1356,7 +1372,6 @@ public class WorkOrderDAO extends BaseDAO {
 
         //logger.debug(sql);
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -1544,9 +1559,12 @@ public class WorkOrderDAO extends BaseDAO {
         return success;
     }
 
-    public boolean updateMfgQtyForWOCompletion(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
+    public boolean updateMfgQtyForWOCompletion(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         boolean success = false;
-        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, null);
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
         return success;
     }
 

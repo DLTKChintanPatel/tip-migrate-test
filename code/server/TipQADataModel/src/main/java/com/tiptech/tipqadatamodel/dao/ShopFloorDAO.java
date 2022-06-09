@@ -1,4 +1,4 @@
-// LINT_TAG 11B1018EF903C13C4AC7AC6ABA8F9E5B344EB8B17764620F06BFBEB6E9D9E73E
+// LINT_TAG 19EDABC1CCF3D3315AA53B81846C476397E463B7D254FF13B4823DFD917D8BF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1654,8 +1654,13 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
+    
+    public long getMinStepSn(String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getMinStepSn(session, workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
+    }
 
-    public long getMinStepSn ( String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit ) {
+    public long getMinStepSn (Session session, String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT MIN(STEP_SN)\n"
                 + "FROM G_WORK_ORDER_OPERATION_STEPS\n"
@@ -1664,7 +1669,6 @@ public class ShopFloorDAO extends BaseDAO {
                 + "AND STEP_ORDER       = :stepOrder\n"
                 + "AND STEP_ORDER_SUB   = :subStepOrder\n"
                 + "AND BUSINESS_UNIT    = :businessUnit" );
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery( sql.toString() );
         query.setParameter( "workOrder", workOrder );
         query.setParameter( "operationCode", operationCode );
@@ -2375,6 +2379,11 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums, String loginId, String personnelId) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        mrbUpload(session, operationStep, masterBusinessUnit, serialNums, loginId, personnelId);
+    }
+
+    public void mrbUpload(Session session, UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums, String loginId, String personnelId) throws Exception {
         if(isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
             return;
 }
@@ -2905,13 +2914,23 @@ public class ShopFloorDAO extends BaseDAO {
 
     public SfeBatchRecordsHist getMaxSfeBatchRecordsHistByRevision(long snsn, String businessUnit, String batchNumber) {
         Session session = sessionFactory.getCurrentSession();
+        return getMaxSfeBatchRecordsHistByRevision(session, snsn, businessUnit, batchNumber);
+    }
+
+    public SfeBatchRecordsHist getMaxSfeBatchRecordsHistByRevision(Session session, long snsn, String businessUnit, String batchNumber) {
+        
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
-        List<SfeBatchRecordsHist> sfeBatchRecordsHistList = queryList(SfeBatchRecordsHist.class, conditions, orders, 1);
+        List<SfeBatchRecordsHist> sfeBatchRecordsHistList;
+        if(session != null) {
+            sfeBatchRecordsHistList = queryList(SfeBatchRecordsHist.class, conditions, orders, session, 1);
+        } else {
+            sfeBatchRecordsHistList = queryList(SfeBatchRecordsHist.class, conditions, orders, 1);
+        }
         return (sfeBatchRecordsHistList.isEmpty() || sfeBatchRecordsHistList.get(0) == null ? null: sfeBatchRecordsHistList.get(0));
     }
 
@@ -3013,7 +3032,12 @@ public class ShopFloorDAO extends BaseDAO {
         return querySingle(session, OpTimeLapseBatchRel.class, conditions);
     }
     
-    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn (long gSerialAssignPk, long snsn, String businessUnit) {
+    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn(long gSerialAssignPk, long snsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getBatchRecordBySerialPkAndSnsn(session, gSerialAssignPk, snsn, businessUnit);
+    }
+    
+    public SfeBatchRecords getBatchRecordBySerialPkAndSnsn (Session session, long gSerialAssignPk, long snsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("Select A.*\n");
         sql.append("FROM SFE_BATCH_RECORDS A\n");
@@ -3025,7 +3049,6 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("AND B.R_STATUS = 'A' \n");
         
         
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("gSerialAssignPk", gSerialAssignPk);
         query.setParameter("snsn", snsn);
@@ -3035,8 +3058,13 @@ public class ShopFloorDAO extends BaseDAO {
         return (SfeBatchRecords) query.uniqueResult();
     }
     
-    public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn (String batchNumber, long snsn, String businessUnit) {
+    public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn(String batchNumber, long snsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getBatchRecordByBatchNumberAndSnsn(session, batchNumber, snsn, businessUnit);
+    }
+    
+    public SfeBatchRecords getBatchRecordByBatchNumberAndSnsn (Session session, String batchNumber, long snsn, String businessUnit) {
+        
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
@@ -3224,9 +3252,18 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPk(long snCustomDataPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSnAssetCustomDataBySnCustomDataPk(session, snCustomDataPk);
+    }
+    
+    public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPk(Session session, long snCustomDataPk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
-        return queryList(SnAssetCustomData.class, conditions);
+        if(session != null) {
+            return queryList(SnAssetCustomData.class, conditions, session);
+        } else {
+            return queryList(SnAssetCustomData.class, conditions);
+        }
     }
 
     public List<SnAssetCustomData> getSnAssetCustomDataListBySnCustomPkList(List<Long> snCustomDataPkList) {

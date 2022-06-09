@@ -1,4 +1,4 @@
-// LINT_TAG 8E15CFF40E6E1EFB11D8A29BDF6AB89D1B850D5607995639F1B10541BA3847DD
+// LINT_TAG 6D70689E1836BDB1023BF373341DC051548629883BB0980DEDDE120751B14CB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -215,6 +215,11 @@ public class InterfaceDAO {
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getInterfaceProfiles(session, businessUnit);
+    }
+
+    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(Session session, String businessUnit) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -235,7 +240,6 @@ public class InterfaceDAO {
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
 		
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
