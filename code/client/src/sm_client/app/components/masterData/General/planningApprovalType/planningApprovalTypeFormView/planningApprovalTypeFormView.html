@@ -31,7 +31,7 @@
     </div>
     <div class="row">
         <div class="col-md-12 equal-margin">
-            <dx-check-box [(value)]="record.requireCompleteCm" class="dx-check-box-font-fix" (change)="valueChanged()" [disabled]="readOnly || !record || record.businessUnit != userData.businessUnit"></dx-check-box>
+            <dx-check-box [(value)]="record.requireCompleteCm" class="dx-check-box-font-fix" (change)="valueChanged()" [disabled]="readOnly || !record || record.rStatus == 'I' || record.businessUnit != userData.businessUnit"></dx-check-box>
             <label>{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
         </div>
     </div>
@@ -78,12 +78,12 @@
 
 <ng-template #approvalGroupViewTemplate let-options="options">
     {{options.value}}
-    <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+    <i *ngIf="record.rStatus != 'I' && !readOnly && (!options.data || options.data.businessUnit == userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
 </ng-template>
 
 <ng-template #approvalGroupEditTemplate let-options="options">
     <dx-text-box [value]="customEditField.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalValueChanged($event)" [inputAttr]="{'style': 'text-transform: uppercase'}">
     </dx-text-box>
-    <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+    <i *ngIf="record.rStatus != 'I' && !readOnly && (!options.data || options.data.businessUnit == userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
 </ng-template>
 <!-- <tipreassigneefindform lang='vari[0]' pagescope='vm'></tipreassigneefindform> -->

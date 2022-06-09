@@ -131,12 +131,14 @@ export class PlanningApprovalTypeDomain extends EventQueueService<PlanningApprov
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
+                    || (!this.currentSelectedRecord)
                     || (this.currentSelectedRecord.rStatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
 
                 "Accept": true,
                 "Cancel": true,
                 "Reactive": (this.currentRecordIndex == -1)
+                    || (!this.currentSelectedRecord)
                     || (this.currentSelectedRecord.rStatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
             };
@@ -151,12 +153,14 @@ export class PlanningApprovalTypeDomain extends EventQueueService<PlanningApprov
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
+                    || (!this.currentSelectedRecord)
                     || (this.currentSelectedRecord.rStatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
                 "Accept": true,
                 "Cancel": true,
                 "Reactive": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
+                    || (!this.currentSelectedRecord)
                     || (this.currentSelectedRecord.rStatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
             };
@@ -199,7 +203,7 @@ export class PlanningApprovalTypeDomain extends EventQueueService<PlanningApprov
         this.gridData.push(row);
         this.visibleItems.push(row);
         this.currentSelectedRecord = row;
-        this.currentRecordIndex = this.visibleItems.length;
+        this.currentRecordIndex = this.visibleItems.length - 1;
     }
 
     recordDeleted() {
