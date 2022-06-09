@@ -92,6 +92,10 @@ import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanA
 import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
 import { PartGroupListRequestDTO } from './dto/partGroupListRequestDTO.model';
 import { PartGroupListResponseDTO } from './dto/partGroupListResponseDTO.model';
+import { GPlanningTypeUpdateRequestDTO } from './dto/gPlanningTypeUpdateRequestDTO.model';
+import { GPlanningTypeResponseDTO } from './dto/gPlanningTypeResponseDTO.model';
+import { GPlanningTypeRequestDTO } from './dto/gPlanningTypeRequestDTO.model';
+import { GPlanningTypeResponseListDTO } from './dto/gPlanningTypeResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -371,6 +375,14 @@ export class AngularDataService {
 
     listPartGroups(params: PartGroupListRequestDTO) {
         return this.doPut<PartGroupListResponseDTO>('cm/listPartGroups', params);
+    }
+
+    saveOrUpdatePlanningType(params: GPlanningTypeUpdateRequestDTO) {
+        return this.doPut<GPlanningTypeResponseDTO>("gd/saveOrUpdateGPlanningType", params);
+    }
+
+    listPlanningTypes(params: GPlanningTypeRequestDTO) {
+        return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
     }
 }
 
