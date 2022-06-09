@@ -1,4 +1,4 @@
-// LINT_TAG CFA2F07825873D0F3FCA679C1B1A94B7742FDC24BEFA5EF632CACB645E99FD1C
+// LINT_TAG 64E9C6F0BF17EBEA9D514F5F7D11DA78383AE18685A0B8CA2381DEBF5828DBB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,21 +20,21 @@ import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
 import mdProgramToPlanApprovalRelationModule from './General/programToPlanApprovalRelation/programToPlanApprovalRelation';
 import projectToPlanApprovalRelation from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation';
 
-import planningType from './General/planningType/planningType';
+//import planningType from './General/planningType/planningType';
 import 'angular-ui-sortable';
 
 let masterData = angular.module('app.masterdata', [
     'ui.router',
     'ui.bootstrap',
-     mdWorkOrder.name,
-     mdRouting.name,
-     mdRoutingList.name,
-     workOrder.name,
-     woQuery.name,
-     mdManufacturingPlan.name,
-     mdProgramToPlanApprovalRelationModule.name,
-     projectToPlanApprovalRelation.name,
-     planningType.name
+    mdWorkOrder.name,
+    mdRouting.name,
+    mdRoutingList.name,
+    workOrder.name,
+    woQuery.name,
+    mdManufacturingPlan.name,
+    mdProgramToPlanApprovalRelationModule.name,
+    projectToPlanApprovalRelation.name,
+    // planningType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -42,11 +42,11 @@ let masterData = angular.module('app.masterdata', [
         $stateProvider
             .state('app.masterdata', {
                 //abstract: true,
-                url: '/masterdata',
-                template: '<masterdata></masterdata>'
+                "url":      '/masterdata',
+                "template": '<masterdata></masterdata>'
             });
     })
-.directive('masterdata', masterDataComponent)
-.factory('masterdatadomain', masterDataDomain.factory)
-.factory('masterdataservice', masterDataService.factory);
+    .directive('masterdata', masterDataComponent)
+    .factory('masterdatadomain', masterDataDomain.factory)
+    .factory('masterdataservice', masterDataService.factory);
 export default masterData;

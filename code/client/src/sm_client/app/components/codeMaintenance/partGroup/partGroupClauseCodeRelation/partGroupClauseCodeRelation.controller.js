@@ -27,6 +27,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         this.clauseCode = null;
         this.clickOkAction = null;
         console.log(`$compile ${JSON.stringify($compile)}`);
+        //test
 
         this.loadData();
         let self_ = this;

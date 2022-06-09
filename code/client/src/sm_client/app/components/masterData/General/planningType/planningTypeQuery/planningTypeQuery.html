@@ -1,30 +1,31 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
-  <div class="row">
-      <div class="col-sm-6">
-          <div class="row equal-margin">
-              <div class="col-ms-6 col-sm-12">
-                  <label>{{vm.vari[0].PLANNING_TYPE}}</label>
-                  <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.planningType" capitalize="true"
-                  ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_TYPE, 'PLANNING_TYPE', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:0')"/>
-              </div>
-          </div>
-          <div class="row equal-margin">
-              <div class="col-ms-6 col-sm-12">
-                  <label>{{vm.vari[0].DESCRIPTION}}</label>
-                  <input type="text" maxlength="240" class="form-control" ng-model="vm.domain.query.planningDesc"
-                  ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:1')"/>
-              </div>
-          </div>
-      </div>
-      <div class="col-sm-6">
-          <div class="pull-right">
-            <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.query.usingChildren" class="dx-check-box-font-fix"></div></span>
-              <label>
-                  <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.query.active" class="dx-check-box-font-fix"></div>
-              </label>
-              <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-              <button class="btn btn-md btn-primary" ng-click="vm.query()">{{vm.vari[0].OK}}</button>
-          </div>
-      </div>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].PLANNING_TYPE}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.query.planningType" capitalize="true"
+                    (focus)="helpModalListener(vari[0].PLANNING_TYPE, 'PLANNING_TYPE', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:0')"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="240" class="form-control" [(ngModel)]="domain.query.planningDesc"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'de6d28651ce87d87845f37fffe4621464d5091f6c64926ac80480970ed22f702:1')"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="pull-right">
+              <span *ngIf="showChildBUCheckBox()"><dx-check-box text={{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.query.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                <dx-check-box  [(value)]="domain.query.active" class="dx-check-box-font-fix" ></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="query()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
   </div>
-</div>
+  

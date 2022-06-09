@@ -92,7 +92,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
     getListGridConfig() {

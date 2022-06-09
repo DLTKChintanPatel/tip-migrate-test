@@ -1,67 +1,56 @@
 <div class=" white-bk" style="padding:20px">
-        <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].END_USE_PART_MODEL}}</label>
-                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.modelNumber" ng-disabled='vm.isFieldReadOnly() || !vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength = '50' ng-focus="vm.helpModalListener(vm.vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
-            </div>
-        </div>
-    </div>
     <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.modelDesc" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength = '80' ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" value="{{vm.record.businessUnit}}" readonly ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" value="{{vm.record.revisedBy}}" readonly ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" value="{{vm.displayedStringForDateRevised()}}" readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <label>{{vm.vari[0].COMMENTS}}</label>
-            <div id="endPartModelTextContainer" dx-html-editor="vm.getEditorConfig()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS_GLOBAL 'Comments_Global')" ></div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12" style="height:24px;">
-            <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
-            </attachmentbar>
+    <div class="col-md-6 col-sm-12">
+        <div class="equal-margin has-feedback">
+            <label>{{vari[0].END_USE_PART_MODEL}}</label>
+            <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.modelNumber" [disabled]='isFieldReadOnly() || !domain.newRecord' (ngModelChange)="valueChanged()" maxlength = '50' (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_NUMBER')" />
         </div>
     </div>
 </div>
-
-<div class="modal" id="warningEndUsePartModelForm" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningModalClickOK()">{{vm.vari[0].OK}}</button>
-            </div>
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <div class="equal-margin has-feedback">
+            <label>{{vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.modelDesc" [disabled]='isFieldReadOnly()' (ngModelChange)="valueChanged()" maxlength = '80' (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
         </div>
     </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <div class="equal-margin has-feedback">
+            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" [value]="record.businessUnit ? record.businessUnit : ''" readonly (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" />
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <div class="equal-margin has-feedback">
+            <label>{{vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" [value]="record.revisedBy ? record.revisedBy : ''" readonly (focus)="helpModalListener(vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" />
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <div class="equal-margin has-feedback">
+            <label>{{vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" [value]="formatDate(record.dateRevised)" readonly (focus)="helpModalListener(vari[0].DATE_REVISED_OR_DATE_REVIEWED, 'Date_Revised_Or_Date_Reviewed')" />
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <label>{{vari[0].COMMENTS}}</label>
+        <!-- TODO: After dx-html-editor is migrated -->
+        <!-- <div id="endPartModelTextContainer" dx-html-editor="getEditorConfig()" (focus)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')" ></div> -->
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12" style="height:24px;">
+        <!-- TODO: After attachmentbar is migrated -->
+        <!-- <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
+        </attachmentbar> -->
+    </div>
+</div>
 </div>
