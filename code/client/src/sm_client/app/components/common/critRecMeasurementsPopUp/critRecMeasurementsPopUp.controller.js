@@ -1,4 +1,4 @@
-// LINT_TAG 8B11C3558DFBA2EE2DA864EE3E61F099413722320D6747D9F2CF4516DDEF275E
+// LINT_TAG 51984756CB49E545C16B72298E09829DEE58F356B51A6DF4527BAE306026DFFF
 'use strict';
 import ComponentController from '../../components.controller';
 var parentScope = {};
@@ -24,6 +24,9 @@ class CritRecMeasurementPopUpController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#critRecMeasurementPopUp').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

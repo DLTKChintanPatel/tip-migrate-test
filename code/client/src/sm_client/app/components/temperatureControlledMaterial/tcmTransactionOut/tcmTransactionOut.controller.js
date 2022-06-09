@@ -464,9 +464,9 @@ class TcmTransactionOutController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
-        gridConfig.height = 450;
+        gridConfig.height = 550;
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

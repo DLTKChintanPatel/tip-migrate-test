@@ -1,4 +1,4 @@
-// LINT_TAG C63313AA3793A78DA60158DE62D61BA541FAEEE0278529432BB15ABF58D56761
+// LINT_TAG 7E8E101C02EA77ACF7CE3D26265A515F5611EA8A1F978C4707F8AEA01C8E41E2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -84,6 +84,9 @@ class DmTaskCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#dmTaskCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.taskCodeListGridData = [];
         this.findForm = {};

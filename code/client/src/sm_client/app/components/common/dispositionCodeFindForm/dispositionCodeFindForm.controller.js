@@ -1,4 +1,4 @@
-// LINT_TAG 9AFA78A99D66526E3C6E6A57C27EBBADA7AEFECDEA48B77CF3601F701F1B57F6
+// LINT_TAG E29CE0290841FCF4C5E8CD9DDA095B5555D4CCDCA1B6FD1D964A3317226480BF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,9 @@ class DispositionCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#dispositionCodeQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.dispositionCodeListGridConfig = this.getDispositionCodeListGridConfig();
         this.dispositionCodeListGridData = [];

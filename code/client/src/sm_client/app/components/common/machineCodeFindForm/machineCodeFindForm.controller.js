@@ -1,4 +1,4 @@
-// LINT_TAG 779E9670E547856DBAC94095FDBB4C11C636808AD2160304ADCF7941D6B7B8DD
+// LINT_TAG E0F89D51E6387889625321F1DEAAC1FC90DDD7B8764709CFC6F01E4074D0DA9A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,6 +29,9 @@ class MachineCodeFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#machineQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 
