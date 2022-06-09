@@ -92,6 +92,12 @@ import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanA
 import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
 import { PartGroupListRequestDTO } from './dto/partGroupListRequestDTO.model';
 import { PartGroupListResponseDTO } from './dto/partGroupListResponseDTO.model';
+import { PartGroupClauseCodeRelationListRequestDTO } from './dto/partGroupClauseCodeRelationListRequestDTO.model';
+import { PartGroupClauseCodeRelationListResponseDTO } from './dto/partGroupClauseCodeRelationListResponseDTO.model';
+import { PartGroupClauseCodeRelationUpdateRequestDTO } from './dto/partGroupClauseCodeRelationUpdateRequestDTO.model';
+import { PartGroupClauseCodeRelationUpdateResponseDTO } from './dto/partGroupClauseCodeRelationUpdateResponseDTO.model';
+import { ClauseCodeListRequestDTO } from './dto/clauseCodeListRequestDTO.model';
+import { ClauseCodeListResponseDTO } from './dto/clauseCodeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -371,6 +377,18 @@ export class AngularDataService {
 
     listPartGroups(params: PartGroupListRequestDTO) {
         return this.doPut<PartGroupListResponseDTO>('cm/listPartGroups', params);
+    }
+
+    listPartGroupClauseCodeRelations(params: PartGroupClauseCodeRelationListRequestDTO) {
+        return this.doPut<PartGroupClauseCodeRelationListResponseDTO>('cm/listPartGroupClauseCodeRelations', params);
+    }
+
+    saveUpdatePartGroupClauseCodeRelation(params: PartGroupClauseCodeRelationUpdateRequestDTO) {
+        return this.doPut<PartGroupClauseCodeRelationUpdateResponseDTO>('cm/updateSavePartGroupClauseCodeRelation', params);
+    }
+
+    listClauseCodes(params: ClauseCodeListRequestDTO) {
+        return this.doPut<ClauseCodeListResponseDTO>('cm/listClauseCodes', params);
     }
 }
 

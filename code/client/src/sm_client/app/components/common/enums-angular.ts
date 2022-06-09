@@ -61,6 +61,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Part Group
   PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
   PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_CONTAINER = 'partGroupClauseCodeRelationGridContainer',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_GENERIC_NAME = 'partGroupClauseCodeRelationGridGenericName'
+
 
 }
 
