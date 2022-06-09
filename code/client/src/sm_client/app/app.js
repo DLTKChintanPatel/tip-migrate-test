@@ -218,6 +218,7 @@ let appModule = angular.module( 'app', [
         $rootScope.$on( '$stateChangeSuccess', function ( event, toState, toParams, fromState, fromParams, error ) {
             event.preventDefault();
             $state.previousState = fromState;
+            $rootScope.previousState = fromState;
             $log.info( 'Calling LAYOUT set link' );
             Layout.setAngularJsSidebarMenuActiveLink( 'match', null, $state ); // activate selected link in the sidebar menu
             //scroll to top.

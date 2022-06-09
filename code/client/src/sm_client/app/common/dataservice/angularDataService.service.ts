@@ -96,6 +96,22 @@ import { GPlanningTypeUpdateRequestDTO } from './dto/gPlanningTypeUpdateRequestD
 import { GPlanningTypeResponseDTO } from './dto/gPlanningTypeResponseDTO.model';
 import { GPlanningTypeRequestDTO } from './dto/gPlanningTypeRequestDTO.model';
 import { GPlanningTypeResponseListDTO } from './dto/gPlanningTypeResponseListDTO.model';
+import { EndUsePartModelUpdateRequestDTO } from './dto/endUsePartModelUpdateRequestDTO.model';
+import { EndUsePartModelUpdateResponseDTO } from './dto/endUsePartModelUpdateResponseDTO.model';
+import { EndUsePartModelListRequestDTO } from './dto/endUsePartModelListRequestDTO.model';
+import { EndUsePartModelListResponseDTO } from './dto/endUsePartModelListResponseDTO.model';
+import { MassUpdateEndUsePartModelLoginRelRequestDTO } from './dto/massUpdateEndUsePartModelLoginRelRequestDTO.model';
+import { MassUpdateEndUsePartModelLoginIdRelResponseDTO } from './dto/massUpdateEndUsePartModelLoginIdRelResponseDTO.model';
+import { EndUsePartModelLoginIdRelationListingRequestDTO } from './dto/endUsePartModelLoginIdRelationListingRequestDTO.model';
+import { EndUsePartModelLoginIdRelationListResponseDTO } from './dto/endUsePartModelLoginIdRelationListResponseDTO.model';
+import { FindFormLoginIdRequestDTO } from './dto/findFormLoginIdRequestDTO.model';
+import { FindFormLoginIdResponseDTO } from './dto/findFormLoginIdResponseDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from './dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateResponseDTO } from './dto/endUsePartModelLoginIdRelationUpdateResponseDTO.model';
+import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUpdateRequestDTO.model';
+import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
+import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
+import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
 import { CorrectiveActionCodeUpdateRequestDTO } from './dto/correctiveActionCodeUpdateRequestDTO.model';
 import { CorrectiveActionCodeUpdateResponseDTO } from './dto/correctiveActionCodeUpdateResponseDTO.model';
 import { CorrectiveActionCodeListRequestDTO } from './dto/correctiveActionCodeListRequestDTO.model';
@@ -387,6 +403,38 @@ export class AngularDataService {
 
     listPlanningTypes(params: GPlanningTypeRequestDTO) {
         return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
+    }
+    
+    updateSaveEndUsePartModel(params: EndUsePartModelUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelUpdateResponseDTO>("cm/updateSaveEndUsePartModel", params);
+    }
+
+    getEndUsePartModelList(params : EndUsePartModelListRequestDTO) {
+        return this.doPut<EndUsePartModelListResponseDTO>('cm/getEndUsePartModelList', params);
+    }
+
+    massUpdateEndUsePartModelLoginIdRel(params : MassUpdateEndUsePartModelLoginRelRequestDTO) {
+        return this.doPut<MassUpdateEndUsePartModelLoginIdRelResponseDTO>('cm/massUdpateEndUsePartModelLoginIdRel', params);
+    }
+
+    getEndUsePartModelLoginIdRelationList(params : EndUsePartModelLoginIdRelationListingRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationListResponseDTO>('cm/listEndUsePartModelLoginIdRelations', params);
+    }
+
+    getLoginIdList(params : FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdList', params);
+    }
+
+    saveEndUsePartModelLoginIdRelation(params: EndUsePartModelLoginIdRelationUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationUpdateResponseDTO>('cm/updateSaveEndUsePartModelLoginIdRelation', params);
+    }
+
+    saveRiskAssessmentLevelData(params: RiskAssessmentLevelUpdateRequestDTO) {
+        return this.doPut<RiskAssessmentLevelUpdateResponseDTO>('ca/updateRiskAssessmentLevel', params);
+    }
+
+    getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
+        return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
 
     saveUpdateCorrectiveActionCode(params: CorrectiveActionCodeUpdateRequestDTO) {

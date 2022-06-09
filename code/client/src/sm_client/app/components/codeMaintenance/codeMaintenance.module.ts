@@ -19,6 +19,8 @@ import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
+import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
 import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
 
 @NgModule({
@@ -42,6 +44,8 @@ import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveAct
     ProductSubgroupModule,
     PartGroupModule,
     PlanningTypeModule,
+    EndUsePartModelModule,
+    RiskAssessmentLevelModule,
     CorrectiveActionCodeModule,
   ],
   entryComponents: []
