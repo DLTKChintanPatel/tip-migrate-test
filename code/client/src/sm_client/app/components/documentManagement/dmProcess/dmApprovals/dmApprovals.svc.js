@@ -1,4 +1,4 @@
-// LINT_TAG BBC5E5B7EE22D730BF6948A45A90F7643F8F73E34B36E1E083A3362FB522CECB
+// LINT_TAG B7B9BFD0F1B84B0E22C5824B752314340770A23C0F5A5AB9C2D6260D0579B743
 'use strict';
 import $log from 'hlog';
 
@@ -20,7 +20,7 @@ class dmApprovalsService {
     }
 
     getDMApprovalsData(param) {
-        return this.dataService.getDMApprovals(param).then(result => result.data);
+        return this.dataService.getDmApprovals(param).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {

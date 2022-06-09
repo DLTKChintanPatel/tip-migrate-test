@@ -1,4 +1,4 @@
-// LINT_TAG 6044975A66501EAFE9AFC077B3EAC7CB935F4F8901E3B385BDE3E41E88CF5D6D
+// LINT_TAG FD09054569F2A558D00857B180F3A8A0E55CE97FAFC87FD7EE5904CC080172D0
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -293,9 +293,7 @@ class DmApprovalsController extends dmProcessController {
                 }
             } else {
                 this.domain.dmData.approvals = data.data.dmApprGroup;
-                if (data.data.dmDocument) {
-                    this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
-                }
+                this.loadDMApprovalsGrid();
                 //reset domain copy
                 this.domain.makeDmCopy();
                 let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
@@ -605,7 +603,7 @@ class DmApprovalsController extends dmProcessController {
         }
         if (this.domain.dmData) {
             this.assignOrder();
-            this.loadDMApprovalsGrid();
+            this.sortApprovals();
         }
     }
     assignOrder() {
@@ -818,13 +816,15 @@ class DmApprovalsController extends dmProcessController {
     }
 
     getCurruntRevision ( data ) {
-        let revisions = [];
-        for ( let i = 0; i < data.length; i++ ) {
-            revisions.push( data[i].docRev );
+        if (data.length != 0 ) {
+            let max_rev = data[0].docRev;
+            for (let i = 1; i < data.length; i++) {
+                if (data[i].docRev > max_rev) {
+                    max_rev = data[i].docRev;
+                }
+            }
+            this.curruntRevision = max_rev;
         }
-        revisions.sort();
-        let result = revisions[revisions.length - 1];
-        this.curruntRevision = result;
     }
 
     changeSelection(dmApprovalsGridData) {
