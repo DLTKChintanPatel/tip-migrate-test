@@ -1,4 +1,4 @@
-// LINT_TAG C43034709112F58ADADDF9B24C6F619859271C2B3A79CF79BB90EA1F2830F054
+// LINT_TAG AB05BD296363ECB7818A526FB648EE5479B38E119ECD36FFE94518F91BE81C7B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,6 +27,9 @@ class MfgPlanFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#mfgPlanQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

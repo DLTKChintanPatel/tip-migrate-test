@@ -255,13 +255,13 @@ class TcmTransactionInController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.height = 450;
+        gridConfig.height = 550;
         gridConfig.columnFixing = {
             "enabled": true,
         };

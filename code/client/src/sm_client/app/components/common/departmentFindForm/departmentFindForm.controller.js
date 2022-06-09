@@ -1,4 +1,4 @@
-// LINT_TAG DC1DE9904EA19F67608642C16319818ABB33E3726A0524BD7B70636AC397F4D0
+// LINT_TAG 949794D0B93DC0C347C1CA714F6466B5F6ADB0CEE9654B22EB2BD39FE289A582
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,6 +23,9 @@ class DepartmentFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#departmentQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];

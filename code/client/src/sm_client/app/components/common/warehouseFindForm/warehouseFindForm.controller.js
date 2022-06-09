@@ -1,4 +1,4 @@
-// LINT_TAG 75D3E86FFD74B3CC5C05016A420A21D3D4B11FC65AEE3190E102A52E07D7997F
+// LINT_TAG 50A83F896847D7B5E1C65948B8D76E9DCEAAA037B250E8D6399D333837F0C61B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,9 @@ class WarehouseFindFormController {
         this.warehouseListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
+        $('#warehouseQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
     }
 
     isNullOrEmpty(field) {

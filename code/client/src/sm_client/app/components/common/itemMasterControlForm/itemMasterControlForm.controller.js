@@ -1,4 +1,4 @@
-// LINT_TAG 4556FBD86AFC2C7B5AE3D01C3EDD826DD4629361F3706A5E16697BA5278B38C4
+// LINT_TAG 5BEBDA2F2695A2B3E51DDDA607092F37D608626BC1E8C62EAFB65AFA7D3FF62C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,9 @@ class ItemMasterControlFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#itemMasterControlModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

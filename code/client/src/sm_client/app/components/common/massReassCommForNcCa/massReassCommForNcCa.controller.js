@@ -1,4 +1,4 @@
-// LINT_TAG 7AD01FEB9BE5F4EBCC22E3B22AE2AF702347920B8626C86834F6EEB0DF4FEE0E
+// LINT_TAG 540795D4A23185D382FD780EA330788B70D10E4E597448A24953F1FE42CDDAFB
 
 'use strict';
 import $log from 'hlog';
@@ -34,6 +34,9 @@ class MassReassCommForNcCaController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 282E4CFEE41C817CA8B518610EEB74DED9CDA39CECE46356C4F4A64517A4104B
+// LINT_TAG A0312B4AC2B6120169647ADC4D07C1D7D9F9DAD898E3A9A009E45D136919730D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,9 @@ class SkillPersonnelFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#skillPersonnelQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.skillPersonnelListGridConfig = this.getSkillPersonnelListGridConfig();
         this.skillPersonnelListGridData = [];

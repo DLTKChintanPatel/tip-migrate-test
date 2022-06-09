@@ -1,4 +1,4 @@
-// LINT_TAG 86A7FA7A86C850F6B70C055C1916D8B01CD61CF236D5A462E1B0CD2BD77F3868
+// LINT_TAG E2687333C62E969F16DA8DBA132C1A6D18B827587AFD1140ADB072638704BE7E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -48,6 +48,9 @@ class DmDocumentFindFormController extends ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#dmDocumentFindFormModal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 

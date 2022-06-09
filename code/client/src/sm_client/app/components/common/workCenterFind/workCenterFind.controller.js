@@ -1,4 +1,4 @@
-// LINT_TAG 79B52DCB45150995F64F28E24193C3391C9C1B8B482E74B28501082C67FCF55C
+// LINT_TAG 6A45C9FFED9622755A16945F282C0A8C9A1A282FDAE2BAFB7E292AD9C851D72
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,9 @@ class WorkCenterFindController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#workCenterQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.workCenterListGridConfig = this.getWorkCenterListGridConfig();
         this.workCenterListGridData = [];
