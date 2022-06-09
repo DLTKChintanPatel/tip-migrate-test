@@ -18,6 +18,7 @@ import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
+import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
 
 @NgModule({
   imports: [
@@ -39,6 +40,7 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
     DefectLocationModule,
     ProductSubgroupModule,
     PartGroupModule,
+    RiskAssessmentLevelModule,
   ],
   entryComponents: []
 })

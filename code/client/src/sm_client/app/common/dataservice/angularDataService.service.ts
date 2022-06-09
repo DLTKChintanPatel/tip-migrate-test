@@ -92,6 +92,10 @@ import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanA
 import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
 import { PartGroupListRequestDTO } from './dto/partGroupListRequestDTO.model';
 import { PartGroupListResponseDTO } from './dto/partGroupListResponseDTO.model';
+import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUpdateRequestDTO.model';
+import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
+import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
+import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -371,6 +375,14 @@ export class AngularDataService {
 
     listPartGroups(params: PartGroupListRequestDTO) {
         return this.doPut<PartGroupListResponseDTO>('cm/listPartGroups', params);
+    }
+
+    saveRiskAssessmentLevelData(params: RiskAssessmentLevelUpdateRequestDTO) {
+        return this.doPut<RiskAssessmentLevelUpdateResponseDTO>('ca/updateRiskAssessmentLevel', params);
+    }
+
+    getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
+        return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
 }
 

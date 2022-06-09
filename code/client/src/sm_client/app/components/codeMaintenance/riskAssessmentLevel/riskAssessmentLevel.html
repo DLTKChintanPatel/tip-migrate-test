@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].RISK_ASSESSMENT_LEVEL }}</h4>
+        </div>
+        <div class="col-md-1 col-sm-1">
+            <span *ngIf="!domain.viewOnly && domain?.currentSelectedRecord?.RStatus == 'I'">
+                <button class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+            </span>
+        </div>
+        <div class="col-md-7 col-sm-7 ">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.createNewDisable || domain.viewOnly || !domain.activeQuery" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.viewOnly || !domain.activeQuery" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="caQuery" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.riskassessmentlevel.riskassessmentlevelquery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.riskassessmentlevel.riskassessmentlevellist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li id="caFormView" role="presentation" uiSrefActive="active">
+                <a id="tab_2" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.riskassessmentlevel.riskassessmentlevelformview" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].RISK_ASSESSMENT_LEVEL}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

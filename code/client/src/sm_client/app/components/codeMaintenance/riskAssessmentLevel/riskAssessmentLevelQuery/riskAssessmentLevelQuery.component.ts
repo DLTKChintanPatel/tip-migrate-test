@@ -1,0 +1,79 @@
+// LINT_TAG FC0CDE89133F7BBABF2928F80B51E7621404F680C86DB226F890CB5A910DD6E5
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
+import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
+import { RiskAssessmentLevelQueryService } from './riskAssessmentLevelQuery.service';
+
+@Component({
+    selector: 'risk-assessment-level-query',
+    templateUrl: './riskAssessmentLevelQuery.html'
+  })
+export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
+    riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
+    dataSerice: DataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('riskAssessmentLevelQuery', dataService, uiRouter, riskAssessmentLevelDomain, rootScope);
+        this.riskAssessmentLevelQueryService = riskAssessmentLevelQueryService;
+        this.dataService = dataService;
+        this.domain = riskAssessmentLevelDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.initializeVariables();
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    initializeVariables() {
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    performQuery() {
+        let params = {
+            "riskAssessmentLevel":       this.domain.queryData.riskAssessmentLevel,
+            "riskAssessmentDescription": this.domain.queryData.riskAssessmentDescription,
+            "businessUnit":              this.userData.businessUnit,
+            "RStatus":                   this.domain.active == true ? "A" : "I",
+            "queryLbu":                  this.domain.queryData.usingChildren
+        };
+        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params).toPromise()
+        .then(data =>{
+            $log.info("getRiskAssessmentLevelListByQuery: ", data);
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.riskAssessmentLevelList) {
+                    this.domain.originalGridData = data.riskAssessmentLevelList;
+                } else {
+                    this.domain.originalGridData = [];
+                }
+                this.domain.currentSelectedRecord = {};
+                this.domain.activeQuery = this.domain.active;
+                this.uiRouter.stateService.go("app.codemaintenance.riskassessmentlevel.riskassessmentlevellist");
+            }
+        });
+    }
+
+    clear() {
+        this.domain.active = true;
+        this.domain.clearQueryData();
+    }
+}
