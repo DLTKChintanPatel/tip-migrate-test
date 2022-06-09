@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 1653AC3D55AACC49CB92F05DDC1F87CFEFFEE769BAACD1A31D7B3AC5760D67E
 'use strict';
 
 class Enums {
@@ -2192,6 +2192,10 @@ class Enums {
         // AC Ttile Occupation List
         this.TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer";
         this.TITLE_OCCUPATION_GRID_GENERIC_NAME = "titleOccupationGridGenericName";
+
+        // MD Risk Assessment Level grid
+        this.RISK_ASSESSMENT_GRID_CONTAINER = "riskAssessmentGridContainer";
+        this.RISK_ASSESSMENT_GRID_GENERIC_NAME = "riskAssessmentGridGenericName";
     }
 }
 

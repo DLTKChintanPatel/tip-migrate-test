@@ -108,6 +108,10 @@ import { FindFormLoginIdRequestDTO } from './dto/findFormLoginIdRequestDTO.model
 import { FindFormLoginIdResponseDTO } from './dto/findFormLoginIdResponseDTO.model';
 import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from './dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
 import { EndUsePartModelLoginIdRelationUpdateResponseDTO } from './dto/endUsePartModelLoginIdRelationUpdateResponseDTO.model';
+import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUpdateRequestDTO.model';
+import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
+import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
+import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -419,6 +423,14 @@ export class AngularDataService {
 
     saveEndUsePartModelLoginIdRelation(params: EndUsePartModelLoginIdRelationUpdateRequestDTO) {
         return this.doPut<EndUsePartModelLoginIdRelationUpdateResponseDTO>('cm/updateSaveEndUsePartModelLoginIdRelation', params);
+    }
+
+    saveRiskAssessmentLevelData(params: RiskAssessmentLevelUpdateRequestDTO) {
+        return this.doPut<RiskAssessmentLevelUpdateResponseDTO>('ca/updateRiskAssessmentLevel', params);
+    }
+
+    getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
+        return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
 }
 
