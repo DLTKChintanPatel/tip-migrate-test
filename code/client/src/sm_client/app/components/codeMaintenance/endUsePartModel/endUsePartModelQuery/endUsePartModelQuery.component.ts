@@ -57,11 +57,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let temp = data.endUsePartModelList;
-                    for (let i = 0; i < 20; i++) {
-                        temp.forEach(row => row.modelDesc = row.modelDesc+i);
-                        this.domain.originalGridData.push(...lodash.cloneDeep(temp))
-                    }
+                    this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');

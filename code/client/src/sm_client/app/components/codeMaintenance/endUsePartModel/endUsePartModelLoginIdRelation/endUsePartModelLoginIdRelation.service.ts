@@ -42,7 +42,9 @@ export class EndUsePartModelLoginIdRelationService {
               "allowEditing": true,
               "alignment":    'center',
               "dataField":    'loginId',
-              "caption":      lang.LOGIN_ID
+              "caption":      lang.LOGIN_ID,
+              "cellTemplate": "loginIdViewTemplate",
+              "editCellTemplate": "loginIdEditTemplate",
           },
           {
               "alignment":          'center',

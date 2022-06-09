@@ -19,7 +19,7 @@
     <div class="col-md-6 col-sm-12">
         <div class="equal-margin has-feedback">
             <label>{{vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" [value]="record.businessUnit" readonly (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" />
+            <input type="text" class="form-control" [value]="record.businessUnit ? record.businessUnit : ''" readonly (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" />
         </div>
     </div>
 </div>
@@ -27,7 +27,7 @@
     <div class="col-md-6 col-sm-12">
         <div class="equal-margin has-feedback">
             <label>{{vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" [value]="record.revisedBy" readonly (focus)="helpModalListener(vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" />
+            <input type="text" class="form-control" [value]="record.revisedBy ? record.revisedBy : ''" readonly (focus)="helpModalListener(vari[0].REVISED_BY_OR_REVIEWED_BY, 'Revised_By_Or_Reviewed_By')" />
         </div>
     </div>
 </div>

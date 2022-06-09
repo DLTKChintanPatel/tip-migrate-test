@@ -4,10 +4,18 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="createNewRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="triggerDelete()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="triggerSaveRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="cancelRelationData()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -19,12 +27,34 @@
                 [results]="endUsePartModelLoginIdRelationListData"
                 [stateGenericName]="endUsePartModelLoginIdRelationListGridGenericName"
                 [gridHelper]="endUsePartModelLoginIdRelationGridHelper"
+                [templates]="[
+                    {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                    {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
+                ]"
                 [lang]="vari[0]">
             </tip-grid-angular>
 
         </div>
     </div>
 </div>
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelationKey.loginId" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+    </div>
+    
+</ng-template>
 
 <!-- TODO: After loginid findform is implemented -->
 <!-- <tiploginidfindform lang='vari[0]' pagescope='vm'></tiploginidfindform> -->

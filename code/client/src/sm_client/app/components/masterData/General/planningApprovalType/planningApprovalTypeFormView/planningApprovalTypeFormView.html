@@ -77,13 +77,17 @@
 </div>
 
 <ng-template #approvalGroupViewTemplate let-options="options">
-    {{options.value}}
-    <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+    </div>
 </ng-template>
 
 <ng-template #approvalGroupEditTemplate let-options="options">
-    <dx-text-box [value]="customEditField.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalValueChanged($event)" [inputAttr]="{'style': 'text-transform: uppercase'}">
-    </dx-text-box>
-    <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="customEditField.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalValueChanged($event)" [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
+    </div>
 </ng-template>
 <!-- <tipreassigneefindform lang='vari[0]' pagescope='vm'></tipreassigneefindform> -->

@@ -5,7 +5,6 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
-import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import lodash from "lodash";
@@ -13,10 +12,10 @@ import { GModelToLoginidRel } from '../../../../common/dataservice/domain/gModel
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { EndUsePartModelLoginRelationDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelLoginRelationDTO.model';
 import { isNullOrEmpty } from '../../../../utils/objectUtils'
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
 	selector: 'end-use-part-model-login-id-relation',
@@ -26,7 +25,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;
     domain: EndUsePartModelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    endUsePartModelService: EndUsePartModelService;
     endUsePartModelLoginRelationListGridContainer: string;
     endUsePartModelLoginIdRelationListGridGenericName: string;
     endUsePartModelLoginIdRelationListData: EndUsePartModelLoginRelationDTO[];
@@ -34,11 +32,10 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     newRelation: boolean;
     selectedRelationKey: EndUsePartModelLoginRelationDTO;
     clickOkAction: any;
-    gridcanedit: boolean;
+    gridCanEdit: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<any>;
     endUsePartModelLoginIdRelationGridHelper: GridHelper;
-    endUsePartModelLoginIdRelationGridDataSource: any;
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, dataService: DataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -76,24 +73,15 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadEndUsePartModelLoginIdRelationList();
         this.endUsePartModelLoginIdRelationGridHelper = new GridHelper(this.dataService, this.endUsePartModelLoginRelationListGridContainer, 
                 this.endUsePartModelLoginIdRelationListGridGenericName, this.dataGrid.getGridInstance());
-        this.endUsePartModelLoginIdRelationGridDataSource = new TipGridDataSource(
-            this.getEndUsePartModelLoginIdRelationListData.bind(this),
-            this.getEndUsePartModelLoginIdRelationListData.bind(this),
-            this.getCurrentSelectedRecord.bind(this),
-            null,
-            this.setEndUsePartModelLoginIdRelationListData.bind(this),
-            this.setCurrentSelectedRecord.bind(this),
-            null
-        );
         this.loadData();
     }
 
     loadData () {
-        this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.endUsePartModelLoginIdRelationListGridConfig = this.getEndUsePartModelLoginIdRelationGridConfig();
         this.loadEndUsePartModelLoginIdRelationList();
     }
@@ -103,9 +91,10 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         gridConfig.columns = this.endUsePartModelLoginIdRelationService.getEndUsePartModelLoginIdRelationGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.editing = {
-        //     "mode": 'cell'
-        // };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
+        };
         gridConfig.export = {
             "enabled": true
         };
@@ -123,85 +112,60 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             let selectedRows = e.component.getSelectedRowsData();
-            if (selectedRows && selectedRows.length > 0) {
+            if (this.newRelation) {
+                e.component.selectRows([this.endUsePartModelLoginIdRelationListData[-1]], false);
+            } else if (selectedRows && selectedRows.length > 0) {
                 e.component.selectRows(selectedRows[0], false);
             } else {
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        // let superCustomizeColumns = gridConfig.customizeColumns;
         
-        // gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-        //     superCustomizeColumns( columns );
-        //     if ( refreshColumnOnly ) {
-        //         return;
-        //     }
-        //     $.each( columns, ( index, col ) => {
-        //         if (col.dataField === 'loginId') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.loginId) {
-        //                     container.append(`${options.data.loginId} `);
-        //                 } else {
-        //                     container.append(` `);
-        //                 }
-        //                 let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-        //                 if (!(this.domain.screenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
-        //                     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="this.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.$scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.loginid,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: lowercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value ? e.value.toLowerCase() : '');
-        //                         }
-        //                     });
-        //                 let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-        //                 if (!(this.domain.screenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex) || !this.newRelation)) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="this.openLoginIdFindForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(self.$compile(template)(self.$scope));
-        //                 }
-        //             };
-        //         }
-        //     } );
-        // };
-        // gridConfig.onEditingStart = (e) => {
-        //     $log.info('onEditingStart', e);
-        //     if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || (self.selectedRelationKey && self.selectedRelationKey.businessUnit != self.userData.businessUnit)) {
-        //         e.cancel = true;
-        //     }
-        // };
-
-        // gridConfig.onRowUpdating = (e) => {
-        //     self.selectedRelationKey = e.key;
-        //     self.recordIsEdited();
-        // };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if ((this.domain.recordEdited && e.key != this.selectedRelationKey) 
+                || (this.selectedRelationKey && this.selectedRelationKey.businessUnit != this.userData.businessUnit) 
+                || (e.column.dataField == "loginId" && !this.newRelation)) {
+                e.cancel = true;
+            }
+        };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && (e.data.businessUnit != this.userData.businessUnit || this.domain.screenReadOnly || !this.newRelation)) {
-                e.component.columnOption("loginId", "allowEditing", false);
-            } else {
-                e.component.columnOption("loginId", "allowEditing", true);
+			if (e.rowType !== "data" || this.domain.recordEdited) {
+                return;
             }
-            $log.info('onCellClick', e);
+            this.setCurrentSelectedRecord(e.row.data);
             e.component.selectRowsByIndexes([e.rowIndex]);
-            GridHelper.scrollToSelectedListRowStandard(e.component);
-        };
+		};
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (!this.domain.recordEdited) {
-                let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
-                this.setCurrentSelectedRecord(key)
+            let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
+            if (!this.domain.recordEdited && key) {
+                this.setCurrentSelectedRecord(key);
+            } else if (key && !lodash.isEqual(key, this.selectedRelationKey)) {
+				e.component.deselectRows(key);
             }
         };
+
+        gridConfig.onEditorPreparing = (e) => {
+            if (e.dataField == "emailRecipient") {
+                e.editorOptions.onValueChanged = (args) => {
+                    if (!this.domain.recordEdited || lodash.isEqual(e.row.data, this.selectedRelationKey)) {
+                        e.row.data.emailRecipient = args.value ? "T" : "F";
+                        this.recordIsEdited();
+                        if (!lodash.isEqual(e.row.data, this.selectedRelationKey)) {
+                            this.setCurrentSelectedRecord(e.row.data);
+                            e.component.selectRowsByIndexes([e.row.rowIndex]);
+                        }
+                    } else {
+                        e.cancel;
+                        // e.row.data.emailRecipient = args.previousValue ? "T" : "F";
+                    }
+                };
+            }
+        };
+        
         gridConfig.stateStoring = this.endUsePartModelLoginIdRelationGridHelper.initGridStateStoring(this.domain.getEndUsePartModelGridState());
         gridConfig.toolbar = this.endUsePartModelLoginIdRelationGridHelper.getToolBarConfig(gridConfig.columns)
         return gridConfig;
@@ -222,7 +186,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
                 } else {
                     if ( data.relationList ) {
                         this.endUsePartModelLoginIdRelationListData = data.relationList;
-                        let dataGrid = this.domain.dataGrid.getGridInstance();
+                        let dataGrid = this.dataGrid.getGridInstance();
                         dataGrid.selectRowsByIndexes([0]);
                     } else {
                         this.endUsePartModelLoginIdRelationListData = [];
@@ -235,7 +199,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 
     openLoginIdFindForm(rowIndex) {
         // TODO: After login id findform is migrated
-        // let dataGrid = this.domain.dataGrid.getGridInstance();
+        // let dataGrid = this.dataGrid.getGridInstance();
         // let loginIdKey = dataGrid.getKeyByRowIndex(rowIndex);
         // if (!this.domain.recordEdited || loginIdKey == this.selectedRelationKey) {
         //     this.loginIdKey = loginIdKey;
@@ -272,12 +236,13 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
             this.selectedRelationKey = entry;
             this.newRelation = true;
             this.recordIsEdited();
+            // this.dataGrid.getGridInstance().selectRows([this.selectedRelationKey], false);
         }
     }
 
     triggerSaveRelation () {
         if ( this.domain.recordEdited ) {
-            let dataGrid = this.domain.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let loginIdRecords = this.endUsePartModelLoginIdRelationListData.filter(record => record.loginId == keyData.loginId);
                 if (loginIdRecords && loginIdRecords.length > 1) {
@@ -312,7 +277,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 
     saveData () {
         if ( this.domain.recordEdited ) {
-            let dataGrid = this.domain.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
                     "newRelation":          this.newRelation,
@@ -332,10 +297,9 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
                             keyData[field] = data.relation[field];
                         }
                         this.originalLoginIdRelationData = lodash.cloneDeep(this.endUsePartModelLoginIdRelationListData);
-                        this.domain.recordEdited = false;
-                        this.domain.saveDataDisable = true;
-                        this.selectedRelationKey = null;
+                        this.clearDomainFlags();
                         this.newRelation = false;
+                        this.dataGrid.getGridInstance().refresh();
                     }
                 });
             });
@@ -352,7 +316,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     }
 
     triggerDeleteRelation () {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber ) {
             let index = this.endUsePartModelLoginIdRelationListData.findIndex(record => record.loginId == selectedRows[0].loginId);
@@ -395,7 +359,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         this.domain.saveDataDisable = true;
         this.selectedRelationKey = null;
         this.newRelation = false;
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.refresh();
     }
 
@@ -440,4 +404,9 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         || this.domain.screenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' 
         || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
+
+    onLoginIdValueChanged(e: ValueChangedEvent) {
+		this.selectedRelationKey.loginId = e.value.toLowerCase();
+        this.recordIsEdited();
+	}
 }

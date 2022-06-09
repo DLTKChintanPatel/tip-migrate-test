@@ -239,7 +239,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     }
 
     formatDate(date) {
-        dateToFrmtDateDetailed(date);
+        return date ? dateToFrmtDateDetailed(date) : "";
     }
 
     cleanup(eventType, transitionInfo?) {

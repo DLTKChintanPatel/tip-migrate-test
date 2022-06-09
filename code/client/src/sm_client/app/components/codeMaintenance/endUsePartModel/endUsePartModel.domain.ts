@@ -81,7 +81,7 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
     }
 
     public setCurrentSelectedRecord(currentSelectedRecord: GModelNumber): void {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord = currentSelectedRecord == null ? {} : currentSelectedRecord;
     }
 
     public getOriginalGridData(): GModelNumber[] {
