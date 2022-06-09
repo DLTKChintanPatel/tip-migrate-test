@@ -1,4 +1,4 @@
-// LINT_TAG BE933B12E0D19928F7FCA41B3E6E430F11295D673057B89278B21721B3EFADD9
+// LINT_TAG C212B22136180C536CB2E35FB4AAC6EA03FFF92E75C49F60466D1E91EC07EC94
 'use strict';
 import $log from 'hlog';
 import Enums from '../enums';
@@ -49,10 +49,21 @@ class FileFormController {
 
         if (fileParams.nameMatch) {
             dzp.accept = function(file, done) {
-                if (file.name !== fileParams.nameMatch) {
-                    ffc.messageDialogBoxService.show(fileParams.nameError, ffc.enums.MESSAGE_DIALOG_BOX.OK);
-                    ffc.myFileDrop.removeFile(file);
-                    done(fileParams.nameError);
+                if (file.name !== fileParams.nameMatch ) {
+                    let split = fileParams.nameMatch.split('.');
+                    let filename = split[0];
+                    let extension = split[1];
+                    let newFileParams;
+                    if (extension == extension.toUpperCase()) {
+                        newFileParams = filename + '.' + extension.toLowerCase();
+                    } else {
+                        newFileParams = filename + '.' + extension.toUpperCase();
+                    }
+                    if (file.name !== newFileParams) {
+                        ffc.messageDialogBoxService.show(fileParams.nameError, ffc.enums.MESSAGE_DIALOG_BOX.OK);
+                        ffc.myFileDrop.removeFile(file);
+                        done(fileParams.nameError);
+                    }
                 }
             };
         }
