@@ -1,4 +1,4 @@
-// LINT_TAG D739FC6CF359382D4EE39BD0F25C912A9CAE689768188B495252288E4EBCCDE1
+// LINT_TAG D17E716B1ACC0DB81830D5946BF863039B66EBB28B6C7D7E10DB8B37F4C66955
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1868,62 +1868,63 @@ class NcIdentificationController extends NonconformanceController {
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
             angular.element('#warningMessYesNoSerialNumber').modal('show');
         } else {
-            if (!this.isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
-                this.ncSerialListGridConfig = this.getNcSerialListGridConfigs(this.ncSerialListGridContainer);
-                let serialList = [];
-                for (let i = 0;i < this.traceBySerialGridData.length;i++) {
-                    serialList.push(this.traceBySerialGridData[i].serialNumber);
-                }
-                let params = {
-                    "partNumber":   this.ncRecord.ncPn,
-                    "serialList":   serialList,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.ncIdentificationService.getNcSerialList(params)
-                    .then(data => {
-                        if (data.message) {
-                            this.messageDialogBoxService.show(this.getVariMessage( data.message ), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (data.serialList.length !== 0) {
-                                this.ncSerialListGridData = data.serialList;
-                                angular.element('#NcSerialList').modal('show');
-                            } else {
-                                this.traceBySerial( this.disableValidateSerial );
-                            }
-                        }
-                    });
+            //validation
+            if (!this.disSerial) {
+                this.domain.isNcUpdating = true;
+                this.isNcUpdating = true;
+            }
+            $log.info('traceBySerialOk');
+            if (!disableValidateSerial) {
+                this.validateTraceBySerial().then(success => {
+                    if (success) {
+                        angular.element('#traceBySerial').modal('hide');
+                        this.isShowAlertMessageForDuplicateSerialNumber();
+                    }
+                });
             } else {
-                this.traceBySerial( this.disableValidateSerial );
+                if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+                    this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
+                    angular.element('#traceBySerial').modal('hide');
+                    angular.element('#warningMessForSerial').modal('show');
+                } else {
+                    if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                        this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                    }
+                    this.processNextFromSerialModel();
+                }
             }
         }
     }
-
-    traceBySerial( disableValidateSerial) {
-        //validation
-        if (!this.disSerial) {
-            this.domain.isNcUpdating = true;
-            this.isNcUpdating = true;
+    isShowAlertMessageForDuplicateSerialNumber() {
+        if (!this.isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0
+            && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+            this.isDuplicateSerialExistInOtherNC();
+        } else {
+            this.processNextFromSerialModel();
         }
-        $log.info('traceBySerialOk');
-        if (!disableValidateSerial) {
-            this.validateTraceBySerial().then(success => {
-                if (success) {
-                    angular.element('#traceBySerial').modal('hide');
-                    this.processNextFromSerialModel();
+    }
+    isDuplicateSerialExistInOtherNC() {
+        this.ncSerialListGridConfig = this.getNcSerialListGridConfigs(this.ncSerialListGridContainer);
+        let serialList = [];
+        serialList = this.traceBySerialGridData.map(item => item.serialNumber);
+        let params = {
+            "partNumber":   this.ncRecord.ncPn,
+            "serialList":   serialList,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ncIdentificationService.getNcSerialList(params)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage( data.message ), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.serialList.length !== 0) {
+                        this.ncSerialListGridData = data.serialList;
+                        angular.element('#NcSerialList').modal('show');
+                    } else {
+                        this.processNextFromSerialModel();
+                    }
                 }
             });
-        } else {
-            if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
-                this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
-                angular.element('#traceBySerial').modal('hide');
-                angular.element('#warningMessForSerial').modal('show');
-            } else {
-                if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
-                    this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
-                }
-                this.processNextFromSerialModel();
-            }
-        }
     }
 
     twoPaneDone(autoAssign, confirm) {
@@ -1973,7 +1974,12 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.isNcUpdating = true;
             this.isNcUpdating = true;
         }
-        this.processNextFromSerialModel();
+        if (!this.isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0
+            && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+            this.isDuplicateSerialExistInOtherNC();
+        } else {
+            this.processNextFromSerialModel();
+        }
         //}
     }
 
