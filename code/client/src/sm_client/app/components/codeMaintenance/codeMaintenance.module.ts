@@ -18,6 +18,7 @@ import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
+import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 
 @NgModule({
@@ -40,6 +41,7 @@ import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module"
     DefectLocationModule,
     ProductSubgroupModule,
     PartGroupModule,
+    PlanningTypeModule,
     EndUsePartModelModule
   ],
   entryComponents: []

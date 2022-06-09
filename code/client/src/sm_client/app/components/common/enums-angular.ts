@@ -62,6 +62,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
   PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
 
+  // MD Planning Type
+  PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
+  PLANNING_TYPE_GRID_GENERIC_NAME =  "planningTypeGridGenericName",
+
   // MD > End Use Part/Model
   END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
   END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",

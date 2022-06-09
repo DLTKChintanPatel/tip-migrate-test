@@ -41,7 +41,7 @@
 <ng-template #loginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" 
+        <i *ngIf="showFindFormEllipsis()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -50,10 +50,9 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="selectedRelationKey.loginId" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
         </dx-text-box>
-        <i *ngIf="!readOnly || (options.data.businessUnit && options.data.businessUnit != userData.businessUnit)" 
+        <i *ngIf="showFindFormEllipsis()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
-    
 </ng-template>
 
 <!-- TODO: After loginid findform is implemented -->

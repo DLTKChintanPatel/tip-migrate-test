@@ -409,4 +409,9 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 		this.selectedRelationKey.loginId = e.value.toLowerCase();
         this.recordIsEdited();
 	}
+
+    showFindFormEllipsis() {
+        return !(this.domain.screenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' 
+            || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit);
+    }
 }
