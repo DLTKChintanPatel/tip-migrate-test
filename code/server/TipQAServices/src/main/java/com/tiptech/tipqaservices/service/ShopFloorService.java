@@ -1,4 +1,4 @@
-// LINT_TAG 1BA0AC2347D038C1638475BAF142C168204CE28F2CFE2F67FEF2EA8EDB335245
+// LINT_TAG 253177F5E42D4079BCAA445E4735E92F27568E7829E377F93F5823AB291DA9DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7019,6 +7019,7 @@ public class ShopFloorService {
         if(woGroups != null && woGroups.size() > 0) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(req.getBusinessUnit());
+            List<String> businessUnitListWithParentBu = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
             Map<String, GWorkOrders> workOrderFetchd = new HashMap<>();
             Map<String, GItemMaster> partDetailFetched = new HashMap<>();
@@ -7043,8 +7044,8 @@ public class ShopFloorService {
                         }
                         if(specificWo != null) {
                             if(partDetailFetched.get(specificWo.getPartNumber()) == null && specificWo.getPartNumber() != null) {
-                                specificPart = itemDAO.getItemMaster(specificWo.getPartNumber(), specificWo.getBusinessUnit());
-                                partDetailFetched.put(specificPart.getPartNumber(), specificPart);
+                                specificPart = itemDAO.getItemMasterActiveInactive(specificWo.getPartNumber(), businessUnitListWithParentBu);
+                                partDetailFetched.put(specificWo.getPartNumber(), specificPart);
                             } else {
                                 specificPart = partDetailFetched.get(specificWo.getPartNumber());
                             }
@@ -7064,7 +7065,7 @@ public class ShopFloorService {
                 }
                 if(specificStep != null) {
                     BeanUtils.copyProperties(specificStep, singleGroupRecord);
-                    GOperation operationData = operationDAO.getOperationByRev(specificStep.getOperationCode(), businessUnitList, specificStep.getOpcodeRevision());
+                    GOperation operationData = operationDAO.getOperationByRev(specificStep.getOperationCode(), businessUnitListWithParentBu, specificStep.getOpcodeRevision());
                     singleGroupRecord.setOperationDesc(operationData != null ? operationData.getOperationDesc() : null);
                 }
                 BeanUtils.copyProperties(woGroup, singleGroupRecord);
