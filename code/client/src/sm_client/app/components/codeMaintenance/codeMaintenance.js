@@ -1,4 +1,4 @@
-// LINT_TAG 3A42555917AFA299D007D7334CA0C4BC557B9A2FFCC6E0E8A14509E9D8FAFA5D
+// LINT_TAG B81091622E8C010E0DB985350A5042BB43A5A220D49164C74CDD4C8D53123BEB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -145,7 +145,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     repair.name,
     // partCriticalityCode.name,
     manufacturer.name,
-    criteriaClassification.name,
+    // criteriaClassification.name,
     criteriaStatus.name,
     project.name,
     standardText.name,

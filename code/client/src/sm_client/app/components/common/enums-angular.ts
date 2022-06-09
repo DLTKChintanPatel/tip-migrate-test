@@ -42,13 +42,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
   MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
 
- //MD > Product Code
+ //MD > Product Group
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
   
  // MD > Factory Code
   FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
   FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
+
+  //MD > Criteria Classification
+  CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
+  CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

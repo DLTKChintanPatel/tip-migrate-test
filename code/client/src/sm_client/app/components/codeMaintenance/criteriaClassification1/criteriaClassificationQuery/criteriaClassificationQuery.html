@@ -1,0 +1,46 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row" (keyup)="$event.keyCode == 13 && queryData()">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].CLASSIFICATION_CODE}}</label>
+                    <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.classification" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:0')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.description" autocomplete="off"  name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:1')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].CRITICALITY_CODE}}</label>
+                    <!-- <select class="form-control" [(ngModel)]="domain.queryData.classCriticalityCode" *ngFor="x for x in ['', 'Minor', 'Major', 'Critical']"
+                        (focus)="helpModalListener(vari[0].CRITICALITY_CODE, 'Criticality_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:2')">
+                    </select> -->
+
+                    <select [(ngModel)]="domain.queryData.classCriticalityCode" class="form-control"
+                    (focus)="helpModalListener(vari[0].CRITICALITY_CODE, 'Criticality_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:2')"                              >
+                        <option *ngFor="let criticalityCode of criticalityCodeList">{{criticalityCode}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="pull-right">
+                <label style="margin-right: 10px;">
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                </label>
+                <label>
+                    <dx-check-box [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

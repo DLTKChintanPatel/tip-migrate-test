@@ -5,7 +5,6 @@ import { map } from 'rxjs/operators';
 import { ProductGroupListRequestDTO } from '../../../../common/dataservice/dto/productGroupListReqeustDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-
 @Injectable({
     providedIn: 'root',
 })
