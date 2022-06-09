@@ -1,4 +1,4 @@
-// LINT_TAG C5BAF3E0FBB673606902F06F4CC310945C1EE7348F0640FD0EC42677BD217B89
+// LINT_TAG 6CE02BD31E1FFE335B1AB5ABE309C734F4EBE0B6C19BCFB6C04655156538C15D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18087,6 +18087,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#createGroupModal').modal('hide');
         this.initializeOrResetSerializedGroupcreationValues();
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig(this);
+        this.domain.rowIdentifierForGroupCreationRow = 0;
         angular.element('#createGroupBySelectSerialModal').modal('show');
     }
 
@@ -18172,15 +18173,18 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":    "",
             "serialNumber": "",
             "stepOrder":    "",
-            "stepOrderSub": ""
+            "stepOrderSub": "",
+            "identifier":   this.domain.rowIdentifierForGroupCreationRow
         };
         this.domain.sfeSerialListingForGroupCreationGridData.push(emptyRow);
+        this.domain.rowIdentifierForGroupCreationRow += 1;
         this.domain.currentSelectedSerailListingForGroupCreationIdx = this.domain.sfeSerialListingForGroupCreationGridData.length - 1;
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
         this.domain.focusWorkOrderCell = true;
         this.domain.newRowWoCellFocusCount = 0;
         let dataGrid = getGridInstance(this.domain.sfeSerialListingForGroupCreationGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSerialListingForGroupCreationRow, false);
+        dataGrid.refresh();
     }
 
     deleteSerializedGroupCreationRow(datagrid, rowKeys, gridInfoObj) {
