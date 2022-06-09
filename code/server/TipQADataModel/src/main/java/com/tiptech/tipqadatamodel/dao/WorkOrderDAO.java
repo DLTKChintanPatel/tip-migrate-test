@@ -1476,7 +1476,7 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
 
-    private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
+    private synchronized boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         //TODO change to use StringBuffer for sql creation
         String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
         switch (updateField) {

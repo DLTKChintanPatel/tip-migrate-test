@@ -1,4 +1,4 @@
-// LINT_TAG BED5F108C18F54A8913332750A34A3E551BCD25FA4F5EAB2066EF8D6514CE7A6
+// LINT_TAG C21148AF43BDEDCD87C713C04AC483F1027D0CBE2D732E90584A14DB979858F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -390,7 +390,7 @@ public final class StringHelper {
     }
 
     public static String replaceUnsupportedHtmlTagsInJasper(String html) {
-        return html
+        return isNullorEmpty(html) ? "" : html
                 .replace("<s ","<font style=\"text-decoration: line-through\"><font ")
                 .replace("<s>","<font style=\"text-decoration: line-through\"><font>")
                 .replace("</s>","</font></font>")

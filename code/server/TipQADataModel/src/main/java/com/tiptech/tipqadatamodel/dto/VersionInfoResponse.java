@@ -14,6 +14,7 @@ public class VersionInfoResponse extends BaseDTO{
     private String buildJDK;
     private String clientGitHash;
     private String ciBuildNumber;
+    private String canonicalHostName;
 
     public String getManifestVersion() {
         return manifestVersion;
@@ -93,5 +94,13 @@ public class VersionInfoResponse extends BaseDTO{
 
     public void setCiBuildNumber(String ciBuildNumber) {
         this.ciBuildNumber = ciBuildNumber;
+    }
+
+    public String getCanonicalHostName() {
+        return canonicalHostName;
+    }
+
+    public void setCanonicalHostName(String canonicalHostName) {
+        this.canonicalHostName = canonicalHostName;
     }
 }

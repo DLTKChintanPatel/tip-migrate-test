@@ -675,6 +675,7 @@ public class TemperatureControlledMaterialService {
                     }
 
                     TcmTransaction transactionOutRecord = new TcmTransaction();
+                    BeanUtils.copyProperties(inventoryRecord, transactionOutRecord, "transactionSn");
                     if(req.isFromAPI()) {
                         transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
                                 ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L), buList);
@@ -713,8 +714,12 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setRemainingRoomMinutes(record.getRemainingRoomMinutes());
                         transactionRecord.setRemainingRoomMinutes(record.getRemainingRoomMinutes());
                     } else {
-                        Long outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
-                        Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0 : inventoryRecord.getRemainingRoomMinutes();
+                        Long outTime = 0L;
+
+                        if (transactionOutRecord.getOutDate() != null && transactionRecord.getInDate()!= null) {
+                            outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
+                        }
+                        Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0L : inventoryRecord.getRemainingRoomMinutes();
                         remainingRoomMinutes = remainingRoomMinutes - outTime;
                         if (remainingRoomMinutes < 0L) {
                             remainingRoomMinutes = 0L;

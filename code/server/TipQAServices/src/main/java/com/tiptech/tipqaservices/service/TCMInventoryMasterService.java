@@ -672,18 +672,19 @@ public class TCMInventoryMasterService {
                         response.setLname(acIds.getLastname());
                     }
                 }
-            }
-            if(StringHelper.isNullorEmpty(response.getMessage())){
-                List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
-                BigDecimal transQty = BigDecimal.ZERO;
-                for(RiTransact trans : transList) {
-                    transQty = transQty.add(trans.getQtySn());
+                if(StringHelper.isNullorEmpty(response.getMessage())){
+                    List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
+                    BigDecimal transQty = BigDecimal.ZERO;
+                    for(RiTransact trans : transList) {
+                        transQty = transQty.add(trans.getQtySn());
+                    }
+                    List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
+                    if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && (isNull(rTrans) || rTrans.isEmpty())){
+                        response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
+                    }
                 }
-                List<RiTransact> rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
-                if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && (isNull(rTrans) || rTrans.isEmpty())){
-                    response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
-                }
             }
+
         }
     }
     

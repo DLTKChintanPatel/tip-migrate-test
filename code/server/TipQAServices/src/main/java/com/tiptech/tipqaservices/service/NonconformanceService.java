@@ -2962,65 +2962,67 @@ public class NonconformanceService {
     }
     
     private BigDecimal getNcrQtyToUpdate(List<TraceableElementDTO> serialMaster, Nonconform ncRecord, boolean isCreating, boolean isUpdating, List<NcSerialMaster> ncSerialMasterBeforeSave) {
-        List<String> serials = serialMaster.stream().map(serialR -> serialR.getSerialNumber()).collect(Collectors.toList());
         Long ncrQtyToUpdate = 0L;
-        if(isCreating && !isUpdating) {
-            Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
-            Long serialWithoutOpenNc = serials.size() - serialWithOpenNc;
-            ncrQtyToUpdate = ncrQtyToUpdate + serialWithoutOpenNc;
-        }
-
-        //Handle Adding on NC update
-        List<String> addedSerials = new ArrayList<>();
-        if(!serialMaster.isEmpty() && !isCreating && isUpdating) {
-            for (TraceableElementDTO element: serialMaster) {
-                if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
-                    boolean isNew = false;
-                    NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
-                    if (isNull(serialRecord) || element.getTransactSn() == 0) {
-                        isNew = true;
-                    }
-                    if(isNew) {
-                        addedSerials.add(element.getSerialNumber());
-                    }
-                }
-            }   
-            Long addedSerialWithOpenNc = this.getSerialWithOpenNc(addedSerials, ncRecord);
-            Long addedSerialWithoutOpenNc = addedSerials.size() - addedSerialWithOpenNc;
-            if(addedSerialWithoutOpenNc != 0) {
-                ncrQtyToUpdate = ncrQtyToUpdate + addedSerialWithoutOpenNc;
+        if (serialMaster != null) {
+            List<String> serials = serialMaster.stream().map(serialR -> serialR.getSerialNumber()).collect(Collectors.toList());
+            if (isCreating && !isUpdating) {
+                Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
+                Long serialWithoutOpenNc = serials.size() - serialWithOpenNc;
+                ncrQtyToUpdate = ncrQtyToUpdate + serialWithoutOpenNc;
             }
-        }
-        
-        //Handle deleting serial on NC update
-        List<String> deletedSerials = new ArrayList<>();
-        if(!isCreating && isUpdating) {
-            boolean serialIsExits = false;
 
-            for (NcSerialMaster ncSerialMaster : ncSerialMasterBeforeSave) {
-                if(serialMaster != null && !serialMaster.isEmpty()) {
-                    for (int i = 0; i < serialMaster.size(); i++) {
-                        if (serialMaster.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn() || addedSerials.contains(ncSerialMaster.getSn())) {
-                            serialIsExits = true;
-                            break;
-                        } else {
-                            serialIsExits = false;
+            //Handle Adding on NC update
+            List<String> addedSerials = new ArrayList<>();
+            if (!serialMaster.isEmpty() && !isCreating && isUpdating) {
+                for (TraceableElementDTO element : serialMaster) {
+                    if (!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())) {
+                        boolean isNew = false;
+                        NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+                        if (isNull(serialRecord) || element.getTransactSn() == 0) {
+                            isNew = true;
+                        }
+                        if (isNew) {
+                            addedSerials.add(element.getSerialNumber());
                         }
                     }
-                    if (!serialIsExits) {
-                        deletedSerials.add(ncSerialMaster.getSn());
-                    }
-                } else {
-                    //All serials have been deleted
-                    deletedSerials.add(ncSerialMaster.getSn());
+                }
+                Long addedSerialWithOpenNc = this.getSerialWithOpenNc(addedSerials, ncRecord);
+                Long addedSerialWithoutOpenNc = addedSerials.size() - addedSerialWithOpenNc;
+                if (addedSerialWithoutOpenNc != 0) {
+                    ncrQtyToUpdate = ncrQtyToUpdate + addedSerialWithoutOpenNc;
                 }
             }
-            Long deletedSerialWithOpenNc = this.getSerialWithOpenNc(deletedSerials, ncRecord);
-            Long deletedSerialWithoutOpenNc = deletedSerials.size() - deletedSerialWithOpenNc;
-            if(deletedSerialWithoutOpenNc != 0) {
-                ncrQtyToUpdate = ncrQtyToUpdate - deletedSerialWithoutOpenNc;
+
+            //Handle deleting serial on NC update
+            List<String> deletedSerials = new ArrayList<>();
+            if (!isCreating && isUpdating) {
+                boolean serialIsExits = false;
+
+                for (NcSerialMaster ncSerialMaster : ncSerialMasterBeforeSave) {
+                    if (serialMaster != null && !serialMaster.isEmpty()) {
+                        for (int i = 0; i < serialMaster.size(); i++) {
+                            if (serialMaster.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn() || addedSerials.contains(ncSerialMaster.getSn())) {
+                                serialIsExits = true;
+                                break;
+                            } else {
+                                serialIsExits = false;
+                            }
+                        }
+                        if (!serialIsExits) {
+                            deletedSerials.add(ncSerialMaster.getSn());
+                        }
+                    } else {
+                        //All serials have been deleted
+                        deletedSerials.add(ncSerialMaster.getSn());
+                    }
+                }
+                Long deletedSerialWithOpenNc = this.getSerialWithOpenNc(deletedSerials, ncRecord);
+                Long deletedSerialWithoutOpenNc = deletedSerials.size() - deletedSerialWithOpenNc;
+                if (deletedSerialWithoutOpenNc != 0) {
+                    ncrQtyToUpdate = ncrQtyToUpdate - deletedSerialWithoutOpenNc;
+                }
             }
-        }   
+        }
         return new BigDecimal(ncrQtyToUpdate);
     }
     
