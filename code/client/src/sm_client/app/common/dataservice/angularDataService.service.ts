@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { tap, catchError } from 'rxjs/operators';
+import { tap, catchError, debounceTime } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
@@ -24,6 +24,15 @@ import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
 import { ActionCodeUpdateRequestDTO } from './dto/actionCodeUpdateRequestDTO.model';
+import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestDTO.model';
+import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
+import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
+import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
+
+
+
+
+
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
 import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
@@ -31,9 +40,79 @@ import { DefectCodeListResponseDTO } from './dto/defectCodeListResponseDTO.model
 import { DefectCodeUpdateRequestDTO } from './dto/defectCodeUpdateRequestDTO.model';
 import { DefectCodeUpdateResponseDTO } from './dto/defectCodeUpdateResponseDTO.model';
 import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.model";
-import {ComplaintCodeUpdateRequestDTO} from "./dto/complaintCodeUpdateRequestDTO.model";
-import {ComplaintCodeListResponseDTO} from "./dto/complaintCodeListResponseDTO.model";
-import {ComplaintCodeUpdateResponseDTO} from "./dto/complaintCodeUpdateResponseDTO.model";
+import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
+import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
+import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
+import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
+import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
+import { FindingCodeListRequestDTO } from './dto/findingCodeListRequestDTO.model';
+import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
+import { DesignAuthorityUpdateResponseDTO } from './dto/designAuthorityUpdateResponseDTO.model';
+import { DesignAuthorityListRequestDTO } from './dto/designAuthorityListRequestDTO.model';
+import { DesignAuthorityListResponseDTO } from './dto/designAuthorityListResponseDTO.model';
+import { SpcMachineDeleteOrReactivateRequestDTO } from './dto/spcMachineDeleteOrReactivateRequestDTO.model';
+import { FactoryCodeListRequestDTO } from './dto/factoryCodeListRequestDTO.model';
+import { FactoryCodeListResponseDTO } from './dto/factoryCodeListResponseDTO.model';
+import { FactoryCodeUpdateRequestDTO } from './dto/factoryCodeUpdateRequestDTO.model';
+import { FactoryCodeUpdateResponseDTO } from './dto/factoryCodeUpdateResponseDTO.model';
+import { FindingCodeDeleteOrReactivateRequestDTO } from './dto/findingCodeDeleteOrReactivateRequestDTO.model';
+import { FracasIdentifierListResponseDTO } from "./dto/fracasIdentifierListResponseDTO.model";
+import { FracasIdentifierListRequestDTO } from "./dto/fracasIdentifierListRequestDTO.model";
+import { FracasIdentifierResponseDTO } from "./dto/FracasIdentifierResponseDTO.model";
+import { FracasIdentifierRequestDTO } from "./dto/fracasIdentifierRequestDTO.model";
+import { BinLocationListResponseDTO } from './dto/binLocationListResponseDTO.model';
+import { BinLocationListRequestDTO } from './dto/binLocationListRequestDTO.model';
+import { BinLocationUpdateRequestDTO } from './dto/binLocationUpdateRequestDTO.model';
+import { BinLocationUpdateResponseDTO } from './dto/binLocationUpdateResponseDTO.model';
+import { ProductGroupListResponseDTO } from './dto/productGroupListResponseDTO.model';
+import { ProductGroupListRequestDTO } from './dto/productGroupListReqeustDTO.model';
+import { ProductGroupUpdateRequestDTO } from './dto/productGroupUpdateRequestDTO.model';
+import { ProductGroupUpdateResponseDTO } from './dto/productGroupUpdateResponseDTO.model';
+import { WorkCenterListRequestDTO } from './dto/workCenterListRequestDTO.model';
+import { WorkCenterListResponseDTO } from './dto/workCenterListResponseDTO.model';
+import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.model';
+import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
+import { DefectLocationListRequestDTO } from './dto/defectLocationListRequestDTO.model';
+import { DefectLocationListResponseDTO } from './dto/defectLocationListResponseDTO.model';
+import { DefectLocationUpdateRequestDTO } from './dto/DefectLocationUpdateRequestDTO.model';
+import { DefectLocationUpdateResponseDTO } from './dto/DefectLocationUpdateResponseDTO.model';
+import { ProductSubgroupUpdateRequestDTO } from "./dto/productSubgroupUpdateRequestDTO.model";
+import { ProductSubgroupListRequestDTO } from "./dto/productSubgroupListRequestDTO.model";
+import { ProductSubgroupUpdateResponseDTO } from "./dto/productSubgroupUpdateResponseDTO.model";
+import { ProductSubgroupListResponseDTO } from "./dto/productSubgroupListResponseDTO.model";
+import { GPlanningApprovalTypeListRequestDTO } from './dto/gPlanningApprovalTypeListRequestDTO.model';
+import { GPlanningApprovalTypeListResponseDTO } from './dto/gPlanningApprovalTypeListResponseDTO.model';
+import { SaveUpdateGPlanningApprovalTypeRequestDTO } from './dto/saveUpdateGPlanningApprovalTypeRequestDTO.model';
+import { SaveUpdateGPlanningApprovalTypeResponseDTO } from './dto/saveUpdateGPlanningApprovalTypeResponseDTO.model';
+import { DeleteOrReactivatePlannApprTypeRequestDTO } from './dto/deleteOrReactivatePlannApprTypeRequestDTO.model';
+import { GPlanApprTypeApprGrpListRequestDTO } from './dto/gPlanApprTypeApprGrpListRequestDTO.model';
+import { GPlanApprTypeApprGrpListResponseDTO } from './dto/gPlanApprTypeApprGrpListResponseDTO.model';
+import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanApprTypeApprGrpRequestDTO.model';
+import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
+import { PartGroupListRequestDTO } from './dto/partGroupListRequestDTO.model';
+import { PartGroupListResponseDTO } from './dto/partGroupListResponseDTO.model';
+import { GPlanningTypeUpdateRequestDTO } from './dto/gPlanningTypeUpdateRequestDTO.model';
+import { GPlanningTypeResponseDTO } from './dto/gPlanningTypeResponseDTO.model';
+import { GPlanningTypeRequestDTO } from './dto/gPlanningTypeRequestDTO.model';
+import { GPlanningTypeResponseListDTO } from './dto/gPlanningTypeResponseListDTO.model';
+import { EndUsePartModelUpdateRequestDTO } from './dto/endUsePartModelUpdateRequestDTO.model';
+import { EndUsePartModelUpdateResponseDTO } from './dto/endUsePartModelUpdateResponseDTO.model';
+import { EndUsePartModelListRequestDTO } from './dto/endUsePartModelListRequestDTO.model';
+import { EndUsePartModelListResponseDTO } from './dto/endUsePartModelListResponseDTO.model';
+import { MassUpdateEndUsePartModelLoginRelRequestDTO } from './dto/massUpdateEndUsePartModelLoginRelRequestDTO.model';
+import { MassUpdateEndUsePartModelLoginIdRelResponseDTO } from './dto/massUpdateEndUsePartModelLoginIdRelResponseDTO.model';
+import { EndUsePartModelLoginIdRelationListingRequestDTO } from './dto/endUsePartModelLoginIdRelationListingRequestDTO.model';
+import { EndUsePartModelLoginIdRelationListResponseDTO } from './dto/endUsePartModelLoginIdRelationListResponseDTO.model';
+import { FindFormLoginIdRequestDTO } from './dto/findFormLoginIdRequestDTO.model';
+import { FindFormLoginIdResponseDTO } from './dto/findFormLoginIdResponseDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from './dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateResponseDTO } from './dto/endUsePartModelLoginIdRelationUpdateResponseDTO.model';
+import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUpdateRequestDTO.model';
+import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
+import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
+import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -97,7 +176,7 @@ export class AngularDataService {
                     }
                     this.updateResponses(hideLoadPanel);
                     return throwError(response);
-                })
+                }),
             );
         });
     }
@@ -163,19 +242,26 @@ export class AngularDataService {
     saveOrUpdateActionCode(params : ActionCodeUpdateRequestDTO) {
         return this.doPut<ActionCodeUpdateResponseDTO>('cm/updateSaveActionCode', params);
     }
+ 
+    getBinLocationList(params: BinLocationListRequestDTO) {
+        return this.doPut<BinLocationListResponseDTO>('cm/getBinLocationList', params);
+    }
+
+    saveUpdateBinLocation(params: BinLocationUpdateRequestDTO) {
+        return this.doPut<BinLocationUpdateResponseDTO>('cm/updateSaveBinLocation', params);
+    }
+
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
     }
-
-    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
-        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+  getProductGroupList(params: ProductGroupListRequestDTO) {
+        return this.doPut<ProductGroupListResponseDTO>('ch/getProductGroupList', params);
     }
 
-    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
-        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    saveUpdateProductGroup(params: ProductGroupUpdateRequestDTO) {
+        return this.doPut<ProductGroupUpdateResponseDTO>('ch/saveUpdateProductGroup', params);
     }
-
     getMemo(memoRequestDto : MemoRequestDTO) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
@@ -192,7 +278,12 @@ export class AngularDataService {
 
         return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
     }
-
+    getGCategoryList(params: MDCategoryCodeQueryRequestDTO) {
+        return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params);
+    }
+    saveUpdateGCategory(params: GCategorySaveUpdateRequestDTO) {
+        return this.doPut<GCategorySaveUpdateResponseDTO>("cm/saveUpdateGCategory", params);
+    }
     getDefectCodesList(params: DefectCodeFindFormRequestDTO) {
         return this.doPut<DefectCodeListResponseDTO>('find/getDefectCodesList', params);
     }
@@ -200,4 +291,146 @@ export class AngularDataService {
     saveUpdateDefectCode(params: DefectCodeUpdateRequestDTO) {
         return this.doPut<DefectCodeUpdateResponseDTO>('cm/updateSaveDefectCode', params);
     }
+
+    getFindingCodeList(params: FindingCodeListRequestDTO) {
+        return this.doPut<FindingCodeListResponseDTO>('cm/listFindingCodes', params);
+    }
+
+    saveOrUpdateFindingCode(params: FindingCodeUpdateRequestDTO) {
+        return this.doPut<FindingCodeUpdateResponseDTO>('cm/updateSaveFindingCode', params);
+    }
+    
+    deleteOrReactivateFindingCode(params: FindingCodeDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateFindingCode', params);
+    }
+    deleteOrReactivateSpcMachine(params: SpcMachineDeleteOrReactivateRequestDTO ) {
+        return this.doPut<BaseDTO>('spc/deleteOrReactivateSpcMachine', params);
+    }
+    
+    listFactoryCodes(params: FactoryCodeListRequestDTO) {
+        return this.doPut<FactoryCodeListResponseDTO>("cm/listFactoryCodes", params);
+    }
+
+    saveUpdateFactoryCode(params: FactoryCodeUpdateRequestDTO) {
+        return this.doPut<FactoryCodeUpdateResponseDTO>('cm/updateSaveFactoryCode', params);
+    }
+
+
+    getgFracasIdentifierList(params: FracasIdentifierListRequestDTO) {
+        return this.doPut<FracasIdentifierListResponseDTO>('fracas/getFracasIdentifierList', params);
+    }
+
+    saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
+        return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
+    }
+
+
+    getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
+    }
+
+    saveUpdateComplaintCode(params: ComplaintCodeUpdateRequestDTO) {
+        return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
+    }
+
+    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+        return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
+    }
+
+    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+        return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
+    }
+
+    findWorkCenterList(params: WorkCenterListRequestDTO) {
+        return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params);
+    }
+
+    saveUpdateWorkCenter(params: WorkCenterUpdateRequestDTO) {
+        return this.doPut<WorkCenterUpdateResponseDTO>('cm/updateSaveWorkCenter', params);
+    }
+
+    getDefectLocationList(params: DefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationListResponseDTO>('cm/getDefectLocationList', params);
+    }
+
+    saveUpdateDefectLocation(params: DefectLocationUpdateRequestDTO) {
+        return this.doPut<DefectLocationUpdateResponseDTO>('cm/updateSaveDefectLocation', params);
+    }
+
+    getProductSubgroupList(params: ProductSubgroupListRequestDTO) {
+        return this.doPut<ProductSubgroupListResponseDTO>("ch/getProductSubgroupList", params);
+    }
+
+    saveUpdateProductSubgroup(params: ProductSubgroupUpdateRequestDTO) {
+        return this.doPut<ProductSubgroupUpdateResponseDTO>("ch/saveUpdateProductSubgroup", params);
+    }
+
+    getPlanningApprovalTypeList(params: GPlanningApprovalTypeListRequestDTO) {
+        return this.doPut<GPlanningApprovalTypeListResponseDTO>("cm/getPlanningApprovalTypeList", params);
+    }
+
+    deleteOrReactivateGPlanningApprovalType(params: DeleteOrReactivatePlannApprTypeRequestDTO) {
+        return this.doPut<BaseDTO>("cm/deleteOrReactivateGPlanningApprovalType", params);
+    }
+
+    saveUpdateGPlanningApprovalType(params: SaveUpdateGPlanningApprovalTypeRequestDTO) {
+        return this.doPut<SaveUpdateGPlanningApprovalTypeResponseDTO>("cm/saveUpdateGPlanningApprovalType", params);
+    }
+
+    deleteGPlanApprovalGroup(params: DeleteGPlanApprTypeApprGrpRequestDTO) {
+        return this.doPut<BaseDTO>("cm/deleteGPlanApprovalGroup", params);
+    }
+
+    saveUpdateGPlanApprovalGroup(params: SaveUpdateGPlanApprTypeApprGrpRequestDTO) {
+        return this.doPut<SaveUpdateGPlanningApprovalTypeRequestDTO>("cm/saveUpdateGPlanApprovalGroup", params);
+    }
+
+    getGPlanApprovalGroupList(params: GPlanApprTypeApprGrpListRequestDTO) {
+        return this.doPut<GPlanApprTypeApprGrpListResponseDTO>("cm/getGPlanApprovalGroupList", params);
+    }
+
+    listPartGroups(params: PartGroupListRequestDTO) {
+        return this.doPut<PartGroupListResponseDTO>('cm/listPartGroups', params);
+    }
+
+    saveOrUpdatePlanningType(params: GPlanningTypeUpdateRequestDTO) {
+        return this.doPut<GPlanningTypeResponseDTO>("gd/saveOrUpdateGPlanningType", params);
+    }
+
+    listPlanningTypes(params: GPlanningTypeRequestDTO) {
+        return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
+    }
+    
+    updateSaveEndUsePartModel(params: EndUsePartModelUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelUpdateResponseDTO>("cm/updateSaveEndUsePartModel", params);
+    }
+
+    getEndUsePartModelList(params : EndUsePartModelListRequestDTO) {
+        return this.doPut<EndUsePartModelListResponseDTO>('cm/getEndUsePartModelList', params);
+    }
+
+    massUpdateEndUsePartModelLoginIdRel(params : MassUpdateEndUsePartModelLoginRelRequestDTO) {
+        return this.doPut<MassUpdateEndUsePartModelLoginIdRelResponseDTO>('cm/massUdpateEndUsePartModelLoginIdRel', params);
+    }
+
+    getEndUsePartModelLoginIdRelationList(params : EndUsePartModelLoginIdRelationListingRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationListResponseDTO>('cm/listEndUsePartModelLoginIdRelations', params);
+    }
+
+    getLoginIdList(params : FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdList', params);
+    }
+
+    saveEndUsePartModelLoginIdRelation(params: EndUsePartModelLoginIdRelationUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationUpdateResponseDTO>('cm/updateSaveEndUsePartModelLoginIdRelation', params);
+    }
+
+    saveRiskAssessmentLevelData(params: RiskAssessmentLevelUpdateRequestDTO) {
+        return this.doPut<RiskAssessmentLevelUpdateResponseDTO>('ca/updateRiskAssessmentLevel', params);
+    }
+
+    getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
+        return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
+    }
 }
+

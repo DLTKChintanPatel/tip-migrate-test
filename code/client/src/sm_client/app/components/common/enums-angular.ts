@@ -18,13 +18,62 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
 
+ // MD > Bin Location
+  BIN_LOCATION_LIST_GRID_CONTAINER = "binLocationGridContainer",
+  BIN_LOCATION_LIST_GRID_GENERIC_NAME = "binLocationListGenericName",
+
   // MD > Defect Code
   MD_DEFECT_CODE_LIST_GRID_CONTAINER = "mdDefectCodeGridContainer",
   MD_DEFECT_CODE_LIST_GENERIC_NAME = "mdDefectCodeGridGenericName",
 
+ //MD Category Code
+  MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer",
+  MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName",
+
   // MD > Complaint Code
   MD_COMPLAINT_CODE_LIST_GRID_CONTAINER = "mdComplaintCodeGridContainer",
   MD_COMPLAINT_CODE_LIST_GENERIC_NAME = "mdComplaintCodeGridGenericName",
+
+  // MD > Finding Code
+  FINDING_CODE_GRID_CONTAINER = "findingCodeGridContainer",
+  FINDING_CODE_GRID_GENERIC_NAME = "findingCodeGridGenericName",
+
+  // MD Fracas
+  MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
+  MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
+
+ //MD > Product Code
+  PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
+  PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
+  
+ // MD > Factory Code
+  FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
+  FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
+
+  // MD > Defect Location
+  MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer",
+  MD_DEFECT_LOCATION_GENERIC_NAME = "mdDefectLocationGridGenericName",
+
+  // MD Product Subgroup
+  MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer",
+  MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName",
+
+  // MD Part Group
+  PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
+  PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+
+  // MD Planning Type
+  PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
+  PLANNING_TYPE_GRID_GENERIC_NAME =  "planningTypeGridGenericName",
+
+  // MD > End Use Part/Model
+  END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
+  END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",
+
+  //END USE PART MODEL LOGINID LIST GRID
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+
 
 }
 

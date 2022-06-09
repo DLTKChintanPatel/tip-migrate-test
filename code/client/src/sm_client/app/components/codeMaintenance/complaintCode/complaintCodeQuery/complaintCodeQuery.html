@@ -15,7 +15,7 @@
         <div class="col-sm-2">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].COMPLAINT_CODE}}</label>
-                <input type="text" maxlength="6" class="form-control uppercase" [(ngModel)]="domain.queryData.complaintCode" name="none" autocomplete="off"
+                <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.complaintCode" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].COMPLAINT_CODE, 'Complaint_Code', 'f593ad3945356010d0c9ead1a146ea65f2ff031c0b26b71f5dab8504db044557:1')" >
             </div>
         </div>

@@ -55,6 +55,7 @@ class BaseComponentController {
     lang: any;
     deregisterTransitionOnStart?: Function;
     deregisterLogOutListener?: Function;
+    deregisterLanguageListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[]
@@ -132,6 +133,7 @@ class BaseComponentController {
         this.registerDefaultTransitionStart();
         this.initModal();
         this.addLogoutEventListener();
+        this.updateLanguageListener();
     }
 
     onDestroy(): void {
@@ -150,7 +152,7 @@ class BaseComponentController {
     }
 
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart, this.deregisterLogOutListener]
+        const deregisterFunctions = [this.deregisterTransitionOnStart, this.deregisterLogOutListener, this.deregisterLanguageListener]
         deregisterFunctions
             .filter(func => Boolean(func))
             .forEach(func => func());
@@ -1252,6 +1254,12 @@ class BaseComponentController {
      */
     fillUpFromToDatesIfNull(record, fromField, toField) {
         fillUpFromToDatesIfNull(record, fromField, toField)
+    }
+
+    updateLanguageListener() {
+        this.deregisterLanguageListener = this.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
     }
 }
 

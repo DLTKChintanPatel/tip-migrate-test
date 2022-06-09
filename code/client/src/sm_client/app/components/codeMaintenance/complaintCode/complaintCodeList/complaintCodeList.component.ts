@@ -8,14 +8,12 @@ import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import DataSource from "devextreme/data/data_source";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {ComplaintCodeService} from "../complaintCode.service";
 
 @Component({
     selector: 'complaint-code-list',
@@ -37,9 +35,9 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridHelper: GridHelper;
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
-    constructor(complaintCodeService: ComplaintCodeService, complaintCodeListService: ComplaintCodeListService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
+    constructor(complaintCodeListService: ComplaintCodeListService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any,) {
-        super( complaintCodeService, dataService, uiRouter, complaintCodeDomain,rootScope , messageDialogBoxService);
+        super("complaintCodeList", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
         this.complaintCodeListService = complaintCodeListService;
         this.dataService = dataService;
         this.domain = complaintCodeDomain;
@@ -49,7 +47,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GRID_CONTAINER;
-
 
     }
 
@@ -61,7 +58,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         });
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.createMapSource();
             this.updateGridRow();
         });
     }
@@ -89,38 +85,23 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             this.domain.originalGridData = [];
         }
         this.gridListConfig = this.getListGridConfigs(this);
-        this.createMapSource();
-    }
-
-    createMapSource() {
-        this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData.slice(),
-            "paginate": false
-        });
-        this.domain.gridDataResults = (this.domain.mapSource.store() as any)._array.slice();
     }
 
     updateGridRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
 
     }
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.complaintCodeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {
+            "enabled": true,
             "pageSize": 8
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard',
-            "showScrollbar": 'always',
-            "useNative": false,
-            "scrollByContent": true,
-            "scrollByThumb": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -163,36 +144,4 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         return gridConfig;
     }
 
-    getListGridColumns(lang: Map<string, string>) {
-        let columns : Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'complaintCode',
-                "caption":   lang['COMPLAINT_CODE']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'complaintDesc',
-                "caption":   lang['DESCRIPTION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
-            },
-            {
-                "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
-                "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-            }
-        ];
-        return columns;
-    }
 }

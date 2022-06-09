@@ -1,0 +1,166 @@
+// LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
+'use strict';
+import $log from 'hlog';
+import { ProductGroupCommonController } from '../ProductGroupCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ProductGroupFormViewService } from './productGroupFormView.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { ProductGroupDomain } from '../productGroup.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import {UIRouter} from '@uirouter/angular';
+import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+import lodash from "lodash"
+
+
+@Component({
+	selector: 'product-group-form-view',
+	templateUrl: './productGroupFormView.html'
+})
+
+export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {
+
+    productGroupFormViewService: ProductGroupFormViewService;
+    domain: ProductGroupDomain;
+    record: ChProductGroup;
+    rootScope: any;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    constructor(productGroupFormViewService: ProductGroupFormViewService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('productGroupFormView', dataService, uiRouter, productGroupDomain, rootScope);
+
+        this.productGroupFormViewService = productGroupFormViewService;
+        this.domain = productGroupDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else if (this.domain.newRecord && !this.record) {
+            this.record = lodash.cloneDeep(this.getNewProductGroupRecord());
+            this.isViewOnly();
+        }
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.isViewOnly();
+
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            if (this.record.productGroup && this.record.productGroup != "") {
+                this.saveData(this.record);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].ENTER_PRODUCT_GROUP, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.isViewOnly();
+
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
+            this.record = lodash.cloneDeep(this.getNewProductGroupRecord());
+            this.isViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.isViewOnly();
+        });
+
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+        
+    }
+
+    isViewOnly(): void {
+        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
+    }
+
+    getNewProductGroupRecord() {
+        return {
+            businessUnit: this.userData.businessUnit,
+            rstatus: 'A',
+            productGroup: "",
+            productGroupDesc: ""
+        }
+    }
+
+
+
+    saveData(record) {
+        let params = {
+            "isNew":              this.domain.newRecord,
+            "productGroupRecord": record,
+            "businessUnit":       this.userData.businessUnit,
+            "isReactivating":     false
+        };
+
+        this.productGroupFormViewService.saveUpdateProductGroup( params )
+            .subscribe( data => {
+                $log.info( 'productGroup: ', data );
+                if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let productGroupRecord = data.productGroupRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(productGroupRecord);
+                        this.domain.currentGridDataResults.push(productGroupRecord);
+                        this.domain.currentRecordIndex = this.domain.currentGridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, productGroupRecord);
+                        }
+                        this.domain.currentGridDataResults[this.domain.currentRecordIndex] = productGroupRecord;
+                    }
+                    this.domain.currentSelectedRecord = productGroupRecord;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm(date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+
+
+}
+

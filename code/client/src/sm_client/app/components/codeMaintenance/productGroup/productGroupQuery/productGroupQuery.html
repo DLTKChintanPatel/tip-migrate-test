@@ -1,31 +1,34 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <label style="margin-right: 10px;">
+                    <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                </label>
+                <label>
+                    <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                <input type="text" maxlength="16" class="form-control uppercase" ng-model="vm.domain.queryData.productGroup" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].PRODUCT_GROUP, 'Product_Group', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:1')" >
+                <label class="wrap-lablel" >{{vari[0].PRODUCT_GROUP}}</label>
+                <input type="text" maxlength="16" class="form-control uppercase" [(ngModel)]="domain.queryData.productGroup" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.productGroupDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:2')" >
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.productGroupDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6c3879dfefb1973530cb8af547727caff2e57f44b487431ec7b038b0fb186cc6:2')" >
             </div>
         </div>
     </div>

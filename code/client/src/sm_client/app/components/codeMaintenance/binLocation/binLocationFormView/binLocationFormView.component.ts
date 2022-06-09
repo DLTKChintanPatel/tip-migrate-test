@@ -1,0 +1,167 @@
+// LINT_TAG 9E03A16A9226A997F0A2CB3D97B181D5654DFC3582988B49CD1556E31DB9BCD5
+'use strict';
+import $log from 'hlog';
+import { BinLocationCommonController } from '../binLocationCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { BinLocationFormViewService } from './binLocationFormView.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { BinLocationDomain } from '../binLocation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import lodash from "lodash"
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+
+
+@Component({
+	selector: 'bin-location-form-view',
+	templateUrl: './binLocationFormView.html'
+})
+
+export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
+
+    binLocationFormViewService: BinLocationFormViewService;
+    domain: BinLocationDomain;
+    record: GBinLocationCodes;
+    rootScope: any;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    constructor(binLocationFormViewService: BinLocationFormViewService, dataService: DataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("binLocationFormView", dataService, uiRouter, binLocationDomain, rootScope);
+     
+        this.binLocationFormViewService = binLocationFormViewService;
+        this.domain = binLocationDomain;
+        this.rootScope = rootScope;
+        this.messageDialogBoxService =  messageDialogBoxService;
+          
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else if (this.domain.newRecord && !this.record) {
+            this.record = lodash.cloneDeep(this.getNewBinLocationRecord());
+            this.isViewOnly();
+        }
+
+        if (this.domain.recordEdited) {
+            this.record.businessUnit = this.userData.businessUnit;
+        }
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.isViewOnly();
+
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            if (this.record.binLocationCode && this.record.binLocationCode != "") {
+                this.saveData(this.record);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].ENTER_BIN_LOCATION,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.isViewOnly();
+
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
+              this.record = lodash.clone(this.getNewBinLocationRecord());
+              this.isViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.isViewOnly();
+      });
+
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+        
+    }
+
+    isViewOnly(): void {
+        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm(date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+
+    getNewBinLocationRecord() {
+        return {
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A',
+            binLocationCode: "",
+            binLocationCodeDesc: ""
+        }
+    }
+
+    saveData(record) {
+        let params = {
+            "isNew":          this.domain.newRecord,
+            "binRecord":      record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
+        };
+
+        this.binLocationFormViewService.saveUpdateBinLocation( params )
+            .subscribe( data => {
+                // $log.info( 'binLocation: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);   
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
+                } else {
+                    this.domain.currentSelectedRecord = data.binRecord;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( data.binRecord );
+                        this.domain.originalGridDataResults.push(data.binRecord);
+                        this.domain.currentRecordIndex = ( this.domain.originalGridDataResults.length - 1 );
+                    } else {
+                        this.domain.originalGridDataResults[this.domain.currentRecordIndex] = data.binRecord;
+                        this.domain.currentSelectedRecord = data.binRecord;
+                        let index = this.domain.originalGridData.findIndex(binRecord => binRecord.binLocationCode == this.domain.currentSelectedRecord.binLocationCode);
+                        this.domain.originalGridData[index] = data.binRecord;
+                    }
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+   
+}
+

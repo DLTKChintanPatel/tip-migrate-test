@@ -1,18 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
-  <div class="row">
-      <div class='col-sm-12'>
-          <tipgrid 
-              gridcontainer="vm.planningTypeGridContainer"
-              gridconfig="vm.planningTypeGridConfig"
-              results="vm.domain.originalGridData"
-              stategenericname="vm.planningTypeGridGenericName"
-              selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.planningTypeGridContainer]"
-              lang="vm.vari[0]"
-              securitygroups= "vm.securityGroups"
-              savestate="vm.saveGridConfigOkClick"
-              deletestate="vm.onGridConfigDeleteClick"
-              pagescope="vm">
-          </tipgrid>
-      </div>
+    <div class="row">
+        <div class='col-sm-12'>
+            <tip-grid-angular
+            [gridContainer]="planningTypeListGridContainer"
+            [gridConfig]="planningTypeListGridConfig"
+            [results]="originalGridData"
+            [stateGenericName]="planningTypeListGenericName"
+            [gridHelper]="planningTypeGridHelper"
+            [lang]="vari[0]">
+        </tip-grid-angular>
+        </div>
+    </div>
   </div>
-</div>

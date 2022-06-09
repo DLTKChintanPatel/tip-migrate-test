@@ -8,7 +8,7 @@ import { MachineCodeListService } from './machineCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import MachineCodeDomain from '../machineCode.domain';
+import { MachineCodeDomain } from '../machineCode.domain';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -88,7 +88,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
@@ -124,7 +124,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
             });
             e.component.endUpdate();
             this.machineCodeGridDataSource.storeState(e.component, this.domain.setMachineCodeGridState.bind(this.domain));
-            // this.setAccess();
+            this.setAccess();
         };
 
         gridConfig.onRowClick = (e) => {
@@ -133,7 +133,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
                     this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodeformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    // this.setAccess();
+                    this.setAccess();
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                     this.changeSelectedRow();
                 }

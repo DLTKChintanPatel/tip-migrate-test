@@ -8,7 +8,7 @@ import { DefectCodeQueryService } from './defectCodeQuery.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto/defectCodeFindFormRequestDTO.model';
@@ -58,21 +58,21 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
             "defLongDesc":              this.domain.queryData.defLongDesc,
             "businessUnit":             this.userData.businessUnit,
             "appliesToSpr":             null,
-            "appliesToIp":              this.prepareCheckboxParams (this.domain.queryData, "appliesToIp"),
-            "appliesToCh":              this.prepareCheckboxParams (this.domain.queryData, "appliesToCh"),
-            "appliesToNc":              this.prepareCheckboxParams (this.domain.queryData, "appliesToNc"),
-            "appliesToFracas":          this.prepareCheckboxParams (this.domain.queryData, "appliesToFracas"),
-            "excludeFromDpm":           this.prepareCheckboxParams (this.domain.queryData, "excludeFromDpm"),
-            "appliesToSn":              this.prepareCheckboxParams (this.domain.queryData, "appliesToSn"),
-            "forceFailChain":           this.prepareCheckboxParams (this.domain.queryData, "forceFailChain"),
-            "forceNcCreation":          this.prepareCheckboxParams (this.domain.queryData, "forceNcCreation"),
-            "useForExcessiveDelidding": this.prepareCheckboxParams (this.domain.queryData, "useForExcessiveDelidding"),
-            "useForExcessiveRework":    this.prepareCheckboxParams (this.domain.queryData, "useForExcessiveRework"),
-            "forceCompDetails":         this.prepareCheckboxParams (this.domain.queryData, "forceCompDetails"),
-            "componentDefect":          this.prepareCheckboxParams (this.domain.queryData, "componentDefect"),
-            "assembly":                 this.prepareCheckboxParams (this.domain.queryData, "assembly"),
-            "operErrorDefect":          this.prepareCheckboxParams (this.domain.queryData, "operErrorDefect"),
-            "appliesToMtbfReporting":   this.prepareCheckboxParams (this.domain.queryData, "appliesToMtbfReporting"),
+            "appliesToIp":              prepareCheckboxParams(this.domain.queryData, "appliesToIp"),
+            "appliesToCh":              prepareCheckboxParams(this.domain.queryData, "appliesToCh"),
+            "appliesToNc":              prepareCheckboxParams(this.domain.queryData, "appliesToNc"),
+            "appliesToFracas":          prepareCheckboxParams(this.domain.queryData, "appliesToFracas"),
+            "excludeFromDpm":           prepareCheckboxParams(this.domain.queryData, "excludeFromDpm"),
+            "appliesToSn":              prepareCheckboxParams(this.domain.queryData, "appliesToSn"),
+            "forceFailChain":           prepareCheckboxParams(this.domain.queryData, "forceFailChain"),
+            "forceNcCreation":          prepareCheckboxParams(this.domain.queryData, "forceNcCreation"),
+            "useForExcessiveDelidding": prepareCheckboxParams(this.domain.queryData, "useForExcessiveDelidding"),
+            "useForExcessiveRework":    prepareCheckboxParams(this.domain.queryData, "useForExcessiveRework"),
+            "forceCompDetails":         prepareCheckboxParams(this.domain.queryData, "forceCompDetails"),
+            "componentDefect":          prepareCheckboxParams(this.domain.queryData, "componentDefect"),
+            "assembly":                 prepareCheckboxParams(this.domain.queryData, "assembly"),
+            "operErrorDefect":          prepareCheckboxParams(this.domain.queryData, "operErrorDefect"),
+            "appliesToMtbfReporting":   prepareCheckboxParams(this.domain.queryData, "appliesToMtbfReporting"),
             "queryLbu":                 this.domain.queryData.usingChildren
         };
         this.defectCodeQueryService.getDefectCodesList( params )
@@ -93,12 +93,6 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
                     this.navToListTab();
                 }
             } );
-    }
-
-    prepareCheckboxParams(dataSource: any, fieldName: string): string | null {
-        return !this.isNullOrUndefined(dataSource[fieldName]) 
-        ? (dataSource[fieldName] == true ? "T" : "F") 
-        : null
     }
 
     checkBoxToggled(event: any): void {

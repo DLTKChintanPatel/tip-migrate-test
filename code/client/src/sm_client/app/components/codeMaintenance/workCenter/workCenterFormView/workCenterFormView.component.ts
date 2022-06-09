@@ -1,0 +1,153 @@
+// LINT_TAG 44C7765DB32E732C81D23300566ECC9EB8E40B139358F6166740109C4C9D167F
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { WorkCenterDomain } from '../workCenter.domain';
+import { WorkCenterCommonController } from '../workCenterCommon.controller';
+import { WorkCenterFormViewService } from './workCenterFormView.service';
+
+@Component({
+    selector: 'work-center-form-view',
+    templateUrl: './workCenterFormView.html'
+  })
+export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
+    workCenterFormViewService: WorkCenterFormViewService;
+    dataSerice: DataService;
+    domain: WorkCenterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    workCenterMRUValues: any;
+    record: GWorkCenter;
+    newRecord: GWorkCenter;
+    readOnly: boolean;
+
+    constructor(workCenterFormViewService: WorkCenterFormViewService, dataService: DataService, workCenterDomain: WorkCenterDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('workCenterFormView', dataService, uiRouter, workCenterDomain, rootScope);
+        this.workCenterFormViewService = workCenterFormViewService;
+        this.dataService = dataService;
+        this.domain = workCenterDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.setCurrentRecord();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (event) => {
+            if (this.record.workCenter && this.record.workCenter != "") {
+                this.saveData(this.record);
+            } else {
+                let warningMessage = this.getVariMessage(this.vari[0].ENTER_WORK_CENTER);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", (event) => {
+            this.setCurrentRecord();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+    }
+ 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    setCurrentRecord() {
+        this.newRecord = {
+            workCenter: null,
+            wcDesc: null,
+            businessUnit: this.userData.businessUnit,
+        };
+        if (this.domain.newRecord) {
+            this.setRecord(this.newRecord);
+        } else {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    setRecord(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
+    }
+
+    saveData(record) {
+        let params = {
+            "isNew":        this.domain.newRecord,
+            "workRecord":   record,
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": false
+        };
+
+        if (this.domain.newRecord && record.workCenter) {
+            this.dataService.addMRUEntry('workCenterMRU', record.workCenter);
+        }
+
+        this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise()
+            .then( data => {
+                $log.info( 'saveUpdateWorkCenter: ', data );
+                if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let workRecord = data.workRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(workRecord);
+                        this.domain.gridDataResults.push(workRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, workRecord);
+                        }
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = workRecord;
+                    }
+                    this.domain.currentSelectedRecord = workRecord;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

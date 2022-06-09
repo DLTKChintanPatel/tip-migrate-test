@@ -1,4 +1,4 @@
-// LINT_TAG A5436824AF527ADF82FEBCEE1F57F1DD4340BD393CF94B4BF87B359D6C371950
+// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,16 +17,13 @@ import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
-import binLocation from './binLocation/binLocation';
+// import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
-import designAuthority from './designAuthority/designAuthority';
 import dispositionCode from './dispositionCode/dispositionCode';
-import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -37,7 +34,7 @@ import titleOccupation from './titleOccupation/titleOccupation';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
-import factoryCode from './factoryCode/factoryCode';
+// import factoryCode from './factoryCode/factoryCode';
 import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
@@ -63,9 +60,7 @@ import procedureCode from './procedureCode/procedureCode';
 import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
-import findingCode from './findingCode/findingCode';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
-import machineCode from './machineCode/machineCode';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 import criteriaStatus from './criteriaStatus/criteriaStatus';
@@ -83,20 +78,17 @@ import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
 import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
-import productSubgroup from './productSubgroup/productSubgroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-import endUsePartModel from './endUsePartModel/endUsePartModel';
-import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
+//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
-import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
-import {downgradeComponent} from '@angular/upgrade/static';
+import { downgradeComponent } from '@angular/upgrade/static';
 // import {CountryCode} from './countryCode/countryCode.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -110,17 +102,14 @@ let codemaintenance = angular.module('app.codemaintenance', [
     supplierType.name,
     surveyApproval.name,
     specificInstruction.name,
-    binLocation.name,
+    // binLocation.name,
     causeCode.name,
     correctiveActionCode.name,
-    designAuthority.name,
     dispositionCode.name,
-    defectLocation.name,
     standardClosure.name,
     standardDisposition.name,
     taskCode.name,
     customerMaster.name,
-    workCenter.name,
     workOrderType.name,
     processCode.name,
     programCode.name,
@@ -130,7 +119,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     workShift.name,
     recordLock.name,
     warehouse.name,
-    factoryCode.name,
+    // factoryCode.name,
     commodityCode.name,
     locationCode.name,
     partGroup.name,
@@ -150,9 +139,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoom.name,
     stockRoomLocation.name,
     repair.name,
-    findingCode.name,
     // partCriticalityCode.name,
-    machineCode.name,
     manufacturer.name,
     criteriaClassification.name,
     criteriaStatus.name,
@@ -170,13 +157,10 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sourceCode.name,
     repairOrder.name,
     mdTaskCode.name,
-    productGroup.name,
-    productSubgroup.name,
+    // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    fracas.name,
-    endUsePartModel.name,
-    mdCategoryCode.name,
+    //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,

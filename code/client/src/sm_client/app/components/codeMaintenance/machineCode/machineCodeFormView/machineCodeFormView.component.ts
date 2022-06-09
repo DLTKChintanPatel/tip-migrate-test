@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import MachineCodeDomain from '../machineCode.domain';
+import { MachineCodeDomain } from '../machineCode.domain';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeFormViewService } from './machineCodeFormView.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';

@@ -1,0 +1,77 @@
+// LINT_TAG 22962819B112037E0575157B985C7314D86457E418CF82DBD82D8C562605123E
+'use strict';
+import $log from 'hlog';
+import DataService from "../../../../common/dataservice/dataService";
+import {FracasDomain} from "../fracas.domain";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {FracasQueryService} from "./fracasQuery.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {FracasCommonController} from "../fracasCommon.controller";
+import {FracasIdentifierListRequestDTO} from "../../../../common/dataservice/dto/fracasIdentifierListRequestDTO.model";
+import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+
+@Component({
+    selector: 'fracas-query',
+    templateUrl: './fracasQuery.html',
+})
+export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
+    fracasQueryService: FracasQueryService;
+    dataService: DataService;
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(fracasQueryService: FracasQueryService, dataService: DataService, fracasDomain: FracasDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("fracasQuery", dataService, uiRouter, fracasDomain, messageDialogBoxService, rootScope);
+        this.fracasQueryService = fracasQueryService;
+        this.domain = fracasDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            $log.info( 'recordChanged' );
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            fracasIdentifier: "",
+            description: "",
+            usingChildren: false
+        };
+        this.domain.active = true;
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params : FracasIdentifierListRequestDTO= {
+            "fracasIdentifier": this.domain.queryData.fracasIdentifier,
+            "description":      this.domain.queryData.description,
+            "rStatus":          this.domain.active == true ? "A" : "I",
+            "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
+        };
+        this.fracasQueryService.getFracasIdentifierList( params )
+            .subscribe( data => {
+                $log.info( 'getFracasList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gFracasIdentifierList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+}
