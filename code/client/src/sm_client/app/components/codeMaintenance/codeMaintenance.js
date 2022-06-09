@@ -1,4 +1,4 @@
-// LINT_TAG B81091622E8C010E0DB985350A5042BB43A5A220D49164C74CDD4C8D53123BEB
+// LINT_TAG 9617B19559464A69F15181B699BFB1BFE6DC30E74C556CFA720EDA8BF7C77A76
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -85,7 +85,6 @@ import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
 //import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
-import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -167,7 +166,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     endUsePartModel.name,
     //mdCategoryCode.name,
-    apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,

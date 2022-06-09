@@ -1,0 +1,85 @@
+// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
+'use strict';
+import $log from 'hlog';
+import { ApprRejectCommonController } from '../apprRejectCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import {  ApprRejectQueryService } from './apprRejectQuery.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { ApprRejectDomain } from '../apprReject.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+
+@Component({
+	selector: 'appr-reject-query',
+	templateUrl: './apprRejectQuery.html'
+})
+
+export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
+
+    apprRejectQueryService:  ApprRejectQueryService;
+    domain: ApprRejectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    constructor(apprRejectQueryService:  ApprRejectQueryService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('apprRejectQuery', dataService, uiRouter, apprRejectDomain, rootScope);
+
+        this.apprRejectQueryService = apprRejectQueryService;
+        this.domain = apprRejectDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+
+        rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            $log.info( 'recordChanged' );
+        } );
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {};
+        this.domain.queryData.usingChildren = false;
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params = {
+            "apprRejectQuery": {
+                "apprRejectReason": this.domain.queryData.apprRejectReason,
+                "apprRejectDesc":   this.domain.queryData.apprRejectDesc,
+                "appliesToCa":      this.domain.queryData.appliesToCa,
+                "appliesToCh":      this.domain.queryData.appliesToCh,
+                "appliesToDm":      this.domain.queryData.appliesToDm,
+                "appliesToNc":      this.domain.queryData.appliesToNc 
+            },
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.apprRejectQueryService.getApprRejectList( params )
+            .subscribe( data => {
+                $log.info( 'apprRejectList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.apprRejectList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+}
+

@@ -15,7 +15,8 @@ import {FracasModule} from "./fracas/fracas.module";
 import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
-import { CriteriaClassificationModule} from "./criteriaClassification1/criteriaClassification.module"
+import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
+import { ApprRejectModule } from "./apprReject/apprReject.module"
 
 @NgModule({
   imports: [
@@ -35,6 +36,7 @@ ComplaintCodeModule,
  ProductGroupModule,
     WorkCenterModule,
     CriteriaClassificationModule,
+    ApprRejectModule,
   ],
   entryComponents: []
 })

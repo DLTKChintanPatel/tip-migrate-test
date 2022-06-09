@@ -8,7 +8,7 @@ export class GApprReject implements BaseInterface{
     appliesToCh?: string;
     appliesToDm?: string;
     appliesToNc?: string;
-    RStatus?: string;
+    rStatus?: string;
     businessUnit?: string;
     revisedBy?: string;
     dateRevised? : Date

@@ -1,0 +1,154 @@
+// LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
+'use strict';
+import $log from 'hlog';
+import { ApprRejectCommonController } from '../apprRejectCommon.controller';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ApprRejectListService } from './apprRejectList.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { ApprRejectDomain } from '../apprReject.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.model';
+import lodash from "lodash"
+import angular from 'angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+
+
+@Component({
+	selector: 'appr-reject-list',
+	templateUrl: './apprRejectList.html'
+})
+export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
+
+    apprRejectListService: ApprRejectListService;
+    apprRejectGridContainer: string;
+    apprRejectListGridGenericName: string;
+    apprRejectListGridData: GApprReject[];
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    apprRejectGridConfig: TipGridConfig<any>;
+    $state: any;
+    apprRejectGridHelper: GridHelper;
+    domain: ApprRejectDomain;
+    apprRejectGridDataSource: any;
+    firstLoad: boolean;
+    
+    
+
+    constructor(apprRejectListService: ApprRejectListService, dataService: DataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any ) {
+        
+        super('apprRejectList', dataService, uiRouter, apprRejectdomain, rootScope);
+        
+        this.apprRejectListService = apprRejectListService;
+
+        this.domain = apprRejectdomain;
+        this.apprRejectListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PRODUCT_GROUP_LIST_GRID_CONTAINER;
+        this.apprRejectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PRODUCT_GROUP_LIST_GRID_GENERIC_NAME;
+        
+        this.activate();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+       });
+
+       this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+           this.changeSelectedRow();
+      });
+            
+    }
+
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.apprRejectGridHelper = new GridHelper(this.dataService, this.apprRejectGridContainer, this.apprRejectListGridGenericName, this.dataGrid.getGridInstance());
+        this.apprRejectGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentGridDataResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridDataResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
+        this.loadData();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadData() {
+        this.apprRejectGridConfig = this.getListGridConfig(this);
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+    }
+
+    activate() {
+        this.firstLoad = true;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.domain.createMapSource();
+    }
+
+    getListGridConfig(self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.apprRejectGridContainer);
+        gridConfig.columns = self.apprRejectListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.apprRejectGridDataSource.initializeSelectionOnContentReady(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this),
+                forceSelection: true
+            });
+            this.apprRejectGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.apprRejectGridDataSource.storeState(e.component, this.domain.setApprRejectGridState.bind(this.domain));
+            this.setAccess();
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.uiRouter.stateService.go('app.codemaintenance.apprreject.apprrejectformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.currentGridDataResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
+
+        gridConfig.stateStoring = this.apprRejectGridHelper.initGridStateStoring()
+        gridConfig.toolbar = this.apprRejectGridHelper.getToolBarConfig(gridConfig.columns)
+
+        return gridConfig;
+    }
+    
+}
