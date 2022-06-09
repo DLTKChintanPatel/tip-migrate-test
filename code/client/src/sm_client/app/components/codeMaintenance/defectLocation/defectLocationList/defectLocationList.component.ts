@@ -135,7 +135,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.clearDomainFlags();
-                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodeformview");
+                    this.uiRouter.stateService.go("app.codemaintenance.defectlocation.defectlocationformview");
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
