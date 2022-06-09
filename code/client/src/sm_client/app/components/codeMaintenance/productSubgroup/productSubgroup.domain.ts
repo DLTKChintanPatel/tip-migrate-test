@@ -86,10 +86,6 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         this.currentSelectedRecord = null;
     }
 
-    static factory () {
-        return new ProductSubgroupDomain();
-    }
-
     getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;
     }

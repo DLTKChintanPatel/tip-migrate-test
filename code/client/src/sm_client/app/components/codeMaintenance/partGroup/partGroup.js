@@ -6,20 +6,25 @@ import 'angular-ui-router';
 import partGroupComponent from './partGroup.component';
 import 'angular-sanitize';
 import partGroupService from './partGroup.svc';
-import partGroupQuery from './partGroupQuery/partGroupQuery';
-import partGroupList from './partGroupList/partGroupList';
-import partGroupFormView from './partGroupFormView/partGroupFormView';
+// import partGroupQuery from './partGroupQuery/partGroupQuery';
+// import partGroupList from './partGroupList/partGroupList';
+// import partGroupFormView from './partGroupFormView/partGroupFormView';
 import partGroupClauseCodeRelation from './partGroupClauseCodeRelation/partGroupClauseCodeRelation';
 import partGroupDomain from './partGroup.domain';
 
+import { downgradeComponent } from '@angular/upgrade/static';
+import { PartGroupQuery } from './partGroupQuery/partGroupQuery.component';
+import { PartGroupFormView } from './partGroupFormView/partGroupFormView.component';
+
 import 'angular-ui-sortable';
+import { PartGroupList } from './partGroupList/partGroupList.component';
 
 let partGroup = angular.module('partgroup', [
     'ui.router',
     'ui.bootstrap',
-    partGroupQuery.name,
-    partGroupList.name,
-    partGroupFormView.name,
+    // partGroupQuery.name,
+    // partGroupList.name,
+    // partGroupFormView.name,
     partGroupClauseCodeRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -36,6 +41,9 @@ let partGroup = angular.module('partgroup', [
             });
     })
 .directive('partgroup', partGroupComponent)
+.directive('partgroupquery', downgradeComponent({component: PartGroupQuery}))
+.directive('partgroupquery', downgradeComponent({component: PartGroupFormView}))
+.directive('partgroupquery', downgradeComponent({component: PartGroupList}))
 .factory('partgroupdomain', partGroupDomain.factory)
 .factory('partgroupservice', partGroupService.factory)
 export default partGroup;

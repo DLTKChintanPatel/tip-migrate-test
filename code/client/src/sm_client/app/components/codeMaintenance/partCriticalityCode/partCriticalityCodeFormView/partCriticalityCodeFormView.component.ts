@@ -12,7 +12,6 @@ import DataService from '../../../../common/dataservice/dataService';
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityUpdateRequestDTO } from '../../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
-import { PartCriticalityUpdateResponseDTO } from '../../../../common/dataservice/dto/partCriticalityUpdateResponseDTO.model';
 
 @Component({
     selector: 'part-criticality-code-form-view',

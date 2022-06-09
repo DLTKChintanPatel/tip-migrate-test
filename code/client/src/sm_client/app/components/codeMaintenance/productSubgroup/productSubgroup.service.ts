@@ -2,7 +2,6 @@
 'use strict';
 
 import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {PartCriticalityUpdateRequestDTO} from "../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model";
 import {map} from "rxjs/operators";
 import {Injectable} from "@angular/core";
 import {ProductSubgroupUpdateRequestDTO} from "../../../common/dataservice/dto/productSubgroupUpdateRequestDTO.model";

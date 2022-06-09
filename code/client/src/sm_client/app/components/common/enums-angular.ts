@@ -58,6 +58,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer",
   MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName",
 
+  // MD Part Group
+  PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
+  PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+
   // MD > End Use Part/Model
   END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
   END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",

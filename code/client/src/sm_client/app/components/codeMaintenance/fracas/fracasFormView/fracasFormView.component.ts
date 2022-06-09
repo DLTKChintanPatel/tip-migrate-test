@@ -8,7 +8,6 @@ import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasFormViewService} from "./fracasFormView.service";
 import {FracasDomain} from "../fracas.domain";
-import {FracasService} from "../fracas.service";
 import lodash from "lodash";
 
 @Component({

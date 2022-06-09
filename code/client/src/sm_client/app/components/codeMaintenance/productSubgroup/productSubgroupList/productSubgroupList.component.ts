@@ -48,8 +48,6 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GRID_CONTAINER;
 
-
-
     }
 
     ngOnInit() {
