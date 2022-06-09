@@ -134,59 +134,6 @@ class EndUsePartModelListController extends EndUsePartModelController {
 
         return gridConfig;
     }
-
-    openLoginIdFindForm(massUpdateField) {
-        this.massUpdateLoginIdFind = massUpdateField;
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this);
-    }
-
-    loginIdFindFormGridClickOK(selectedRow) {
-        angular.element('#loginIdQuery').modal('hide');
-        if (selectedRow && selectedRow[0].loginId) {
-            if (this.massUpdateLoginIdFind == "loginIdFrom") {
-                this.massUpLoginIdFrm = selectedRow[0].loginId;
-            } else {
-                this.massUpLoginIdTo = selectedRow[0].loginId;
-            }
-        }
-    }
-
-    massUpdateClickOk(markConfirmed, recordsToBeSaved) {
-        var dataGrid = getGridInstance(this.endUsePartModelGridContainer);
-        this.modelNumbers = dataGrid.getSelectedRowsData().map(row => row.modelNumber);
-        let params = {
-            "modelNumbers":       this.modelNumbers,
-            "loginIdFrm":         this.massUpLoginIdFrm,
-            "loginIdTo":          this.massUpLoginIdTo,
-            "businessUnit":       this.userData.businessUnit,
-            "markConfirmed":      markConfirmed,
-            "relationsToBeSaved": recordsToBeSaved
-        };
-        this.dataService.massUpdateEndUsePartModelLoginIdRel(params).then(data => {
-            if (data.data.message) {
-                if (data.data.message == "YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE") {
-                    let message = this.vari[0][data.data.message];
-                    message = message.replace("%1%", data.data.numberOfRecordsToBeAffected);
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.massUpdateClickOk(true, data.data.realationsToBeSaved);
-                        }
-                    });
-                } else {
-                    let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }
-            angular.element('#endUsePartModelMassUpdateModal').modal('hide');
-        });
-    }
-
-    openMassUpdate() {
-        this.massUpLoginIdFrm = "";
-        this.massUpLoginIdTo = "";
-        angular.element('#endUsePartModelMassUpdateModal').modal('show');
-    }
 }
 
 export default EndUsePartModelListController;

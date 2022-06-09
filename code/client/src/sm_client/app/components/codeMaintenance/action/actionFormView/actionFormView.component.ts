@@ -154,8 +154,4 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
         }
         return true;
     }
-
-    formatDate() {
-
-    }
 }
