@@ -1,4 +1,4 @@
-// LINT_TAG 92D5AC0DB1B41B26609D2DF50BC79C7849B163A1E98849EB4C7C5A60E537CA0
+// LINT_TAG B012D85B15C1BB10C2490035456A7CA81961A239EDFD6123C9EBFE1E9811A61D
 /**
  * Base controller class
  */
@@ -3053,6 +3053,180 @@ class ComponentController {
         supplierParamObj.includeInternalContact = includeInternalContact;
         supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
         return supplierParamObj;
+    }
+
+    compareNumericIgnoringNull(value1, value2) {
+        if (value1 === null) {
+            return 1;
+        }
+
+        if (value2 === null) {
+            return -1;
+        }
+
+        if (value1 === value2) {
+            return 0;
+        }
+
+        return value1 < value2 ? -1 : 1;
+    }
+
+    getSFEUrlFromSFEMenuItem(menuItem) {
+        for (let item of menuItem) {
+            if (item.menuName != this.vari[0].SET_UP) {
+                sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
+                if (!this.isNullOrEmpty(sfeLoadUrl)) {
+                    break;
+                }
+            }
+        }
+        return sfeLoadUrl;
+    }
+
+    // Finding the first accessible shop floor menu item to redirect
+    findAndSetSFELoadURL(list, sfeLoadUrl) {
+        if (list) {
+            list.forEach(item => {
+                if (this.isNullOrEmpty(sfeLoadUrl)) {
+                    if (item.li) {
+                        sfeLoadUrl = this.findAndSetSFELoadURL(item.li, sfeLoadUrl);
+                    } else if (item.ul) { // we may not need this
+                        sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, sfeLoadUrl);
+                    } else if (item.url && item.isVisible) {
+                        sfeLoadUrl = item.url;
+                    }
+                }
+            });
+        }
+        return sfeLoadUrl;
+    }
+
+    navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
+        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
+            document.title = "TIPQA";
+            this.$state.go('app.dashboard');
+            return;
+        }
+        if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
+            document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
+            this.$state.go('app.shopfloorexecution.sfelist');
+            return;
+        }
+        if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
+            this.$state.go('app.auditprocess.auditlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CAfrmCaProcess1 ) {
+            this.$state.go('app.correctiveaction.calist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
+            this.$state.go('app.complainthandling.chlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
+            this.$state.go('app.documentmanagement.dmprocess.dmlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
+            this.$state.go('app.ipinspect.ipinspectlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.NCfrmNcProcess65 ) {
+            this.$state.go('app.nonconformance.nclist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
+            this.$state.go('app.receivinginspection.receivinginspectionlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
+            this.$state.go('app.suppliermaster.supplierquery');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+            this.$state.go('app.suppliermanagement.letterdistribution');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmCalcRating3 ) {
+            this.$state.go('app.processmonthlyresults.receivingdelivery');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
+            this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
+            this.$state.go('app.suppliermanagement.supplierrecovery');
+            return;
+        }
+        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
+            this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+            return;
+        }
+        if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
+            this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
+            this.$state.go('app.inventorymaster.inventorymasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
+            this.$state.go('app.riskmanagement.rsklist');
+            return;
+        }
+        if (workFlowTab == this.enums.MODULE_NAME.SFE) {
+            if (!this.isNullOrEmpty(sfeLoadUrl)) {
+                this.$state.go(sfeLoadUrl);
+            } else {
+                this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+            }
+        } else {
+            this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+        }
+    }
+
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages = [];
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            this.showWarningForOpStepList(warningMessages);
+            return false;
+        }
+        return true;
+    }
+
+    showWarningForOpStepList(warningMessages) {
+        let warningMessage = warningMessages[0];
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+            warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
+        }
+        this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
