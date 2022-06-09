@@ -19,6 +19,7 @@ import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
 
 @NgModule({
   imports: [
@@ -40,7 +41,8 @@ import {PlanningTypeModule} from '../masterData/General/planningType/planningTyp
     DefectLocationModule,
     ProductSubgroupModule,
     PartGroupModule,
-    PlanningTypeModule
+    PlanningTypeModule,
+    CorrectiveActionCodeModule,
   ],
   entryComponents: []
 })

@@ -1,4 +1,4 @@
-// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
+// LINT_TAG FAC050722E6F1E43A7CFB9F6CB82CEF96FE0A288140C36731540681B06F735AF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,6 @@ import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
-import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
@@ -105,7 +104,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     specificInstruction.name,
     // binLocation.name,
     causeCode.name,
-    correctiveActionCode.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,

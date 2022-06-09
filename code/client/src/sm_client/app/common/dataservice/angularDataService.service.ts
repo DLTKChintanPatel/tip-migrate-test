@@ -96,6 +96,10 @@ import { GPlanningTypeUpdateRequestDTO } from './dto/gPlanningTypeUpdateRequestD
 import { GPlanningTypeResponseDTO } from './dto/gPlanningTypeResponseDTO.model';
 import { GPlanningTypeRequestDTO } from './dto/gPlanningTypeRequestDTO.model';
 import { GPlanningTypeResponseListDTO } from './dto/gPlanningTypeResponseListDTO.model';
+import { CorrectiveActionCodeUpdateRequestDTO } from './dto/correctiveActionCodeUpdateRequestDTO.model';
+import { CorrectiveActionCodeUpdateResponseDTO } from './dto/correctiveActionCodeUpdateResponseDTO.model';
+import { CorrectiveActionCodeListRequestDTO } from './dto/correctiveActionCodeListRequestDTO.model';
+import { CorrectiveActionCodeListResponseDTO } from './dto/correctiveActionCodeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -383,6 +387,14 @@ export class AngularDataService {
 
     listPlanningTypes(params: GPlanningTypeRequestDTO) {
         return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
+    }
+
+    saveUpdateCorrectiveActionCode(params: CorrectiveActionCodeUpdateRequestDTO) {
+        return this.doPut<CorrectiveActionCodeUpdateResponseDTO>('cm/updateSaveCorrectiveActionCode', params);
+    }
+
+    getCorrectiveActionCodeList(params: CorrectiveActionCodeListRequestDTO) {
+        return this.doPut<CorrectiveActionCodeListResponseDTO>('cm/getCorrectiveActionCodeList', params);
     }
 }
 
