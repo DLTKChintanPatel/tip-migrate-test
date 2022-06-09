@@ -371,12 +371,14 @@ export class GridHelper {
         });
     }
 
-    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number ) {
+    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, selectedRow: any) {
         if ( rowIndex >= 0 ) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor( rowIndex / pgSize );
             if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+                dataGrid.pageIndex( pageIndex ).then(() => {
+                    this.scrollToSelectedListRowStandard(dataGrid, selectedRow);
+                })
             } else {
                 this.scrollToSelectedListRowStandard(dataGrid);
             }
