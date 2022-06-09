@@ -57,27 +57,27 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
         let params = lodash.cloneDeep(record);
         params.RStatus = newStatus;
         params.reactivating = newStatus == "A" ? true : false;
-        this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params).toPromise()
-        .then( data => {
-            $log.info("saveRiskAssessmentLevelData:", data);
-            if (data.message) {
-                //DUPLICATE_RECORD_IN_OTHER_BU
-                this.warningMessage = this.getVariMessage(data.message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if ( idx >= 0 ) {
-                    this.domain.originalGridData.splice(idx, 1);
-                    if (this.domain.gridDataResults.length > 0) {
-                        this.domain.currentRecordIndex = 0;
-                        this.setRecord(this.domain.gridDataResults[0]);
-                    } else {
-                        this.domain.currentRecordIndex = -1;
-                        this.domain.currentSelectedRecord = {};
+        this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params)
+            .subscribe( data => {
+                $log.info("saveRiskAssessmentLevelData:", data);
+                if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if ( idx >= 0 ) {
+                        this.domain.originalGridData.splice(idx, 1);
+                        if (this.domain.gridDataResults.length > 0) {
+                            this.domain.currentRecordIndex = 0;
+                            this.setRecord(this.domain.gridDataResults[0]);
+                        } else {
+                            this.domain.currentRecordIndex = -1;
+                            this.domain.currentSelectedRecord = {};
+                        }
                     }
                 }
-            }
-        });
+            });
     }
 
     // save data

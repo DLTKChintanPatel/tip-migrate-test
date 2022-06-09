@@ -53,23 +53,23 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
             "RStatus":                   this.domain.active == true ? "A" : "I",
             "queryLbu":                  this.domain.queryData.usingChildren
         };
-        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params).toPromise()
-        .then(data =>{
-            $log.info("getRiskAssessmentLevelListByQuery: ", data);
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.riskAssessmentLevelList) {
-                    this.domain.originalGridData = data.riskAssessmentLevelList;
+        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params)
+            .subscribe(data =>{
+                $log.info("getRiskAssessmentLevelListByQuery: ", data);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = [];
+                    if (data.riskAssessmentLevelList) {
+                        this.domain.originalGridData = data.riskAssessmentLevelList;
+                    } else {
+                        this.domain.originalGridData = [];
+                    }
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.activeQuery = this.domain.active;
+                    this.uiRouter.stateService.go("app.codemaintenance.riskassessmentlevel.riskassessmentlevellist");
                 }
-                this.domain.currentSelectedRecord = {};
-                this.domain.activeQuery = this.domain.active;
-                this.uiRouter.stateService.go("app.codemaintenance.riskassessmentlevel.riskassessmentlevellist");
-            }
-        });
+            });
     }
 
     clear() {

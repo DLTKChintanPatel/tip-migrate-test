@@ -6,26 +6,26 @@
             <div class="equal-margin form-group">
                 <label class="wrap-lablel">{{vari[0].RISK_ASSESSMENT_LEVEL}}<span class="red-color">*</span></label>
                 <input type="text" class="form-control" [readonly]="screenIsViewOnly || !isNew" [(ngModel)]="segmentRecord.riskAssessmentLevel"
-                    maxlength="20" capitalize="true" (change)="dataModified();" name="none" autocomplete="off"
+                    maxlength="20" capitalize="true" (ngModelChange)="dataModified();" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:0')" >
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" [readonly]="screenIsViewOnly" [(ngModel)]="segmentRecord.riskAssessmentDescription" maxlength="60"
-                    (change)="dataModified();" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:1')" >
+                    (ngModelChange)="dataModified();" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:1')" >
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel">{{vari[0].DISPLAY_ORDER}}</label>
                     <input type="text" validate-number maxlength="10" min="0" max="9999999999" class="form-control" [readonly]="screenIsViewOnly"
-                    [(ngModel)]="segmentRecord.displayOrder" (change)="dataModified();"
+                    [(ngModel)]="segmentRecord.displayOrder" (ngModelChange)="dataModified();"
                     (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:2')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="segmentRecord.businessUnit" readonly name="none" autocomplete="off"
+                    <input type="text" class="form-control" [ngModel]="segmentRecord.businessUnit" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:3')" >
                 </div>
             </div>
@@ -33,7 +33,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="segmentRecord.revisedBy" readonly name="none"
+                        <input type="text" class="form-control input-sm" [ngModel]="segmentRecord.revisedBy" readonly name="none"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:4')" />
                     </div>
                 </div>
@@ -42,7 +42,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
                         <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control input-sm" [(ngModel)]="segmentRecord.dateRevised" readonly name="none"
+                        <input type="text" class="form-control input-sm" [ngModel]="segmentRecord.dateRevised" readonly name="none"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:5')" />
                     </div>
                 </div>

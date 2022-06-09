@@ -117,33 +117,34 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         let params = lodash.cloneDeep(record);
         params.isDeleted = false;
         params.reactivating = false;
-        return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params).toPromise()
-        .then( data => {
-            $log.info("saveRiskAssessmentLevelData:", data);
-            if (data.message) {
-                //DUPLICATE_RECORD_IN_OTHER_BU
-                let warningMessage = this.getVariMessage(data.message);
-                warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let updatedRecord = lodash.cloneDeep(data);
-                delete updatedRecord.message;
-                delete updatedRecord.messageType;
-                this.isNew = false;
-                if (idx < 0) {
-                    this.domain.originalGridData.push(updatedRecord);
-                    this.domain.gridDataResults.push(updatedRecord);
-                    this.domain.currentSelectedRecord = updatedRecord;
-                    this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params)
+            .toPromise()
+            .then( data => {
+                $log.info("saveRiskAssessmentLevelData:", data);
+                if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecord = updatedRecord;
-                    this.domain.originalGridData.splice(idx, 1, updatedRecord);
-                    this.domain.currentRecordIndex = idx;
-                    this.domain.gridDataResults[this.domain.currentRecordIndex] = updatedRecord;
+                    let updatedRecord = lodash.cloneDeep(data);
+                    delete updatedRecord.message;
+                    delete updatedRecord.messageType;
+                    this.isNew = false;
+                    if (idx < 0) {
+                        this.domain.originalGridData.push(updatedRecord);
+                        this.domain.gridDataResults.push(updatedRecord);
+                        this.domain.currentSelectedRecord = updatedRecord;
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+                    } else {
+                        this.domain.currentSelectedRecord = updatedRecord;
+                        this.domain.originalGridData.splice(idx, 1, updatedRecord);
+                        this.domain.currentRecordIndex = idx;
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = updatedRecord;
+                    }
+                    this.domain.saveCancel();
                 }
-                this.domain.saveCancel();
-            }
-        });
+            });
     }
 
     loadData () {
