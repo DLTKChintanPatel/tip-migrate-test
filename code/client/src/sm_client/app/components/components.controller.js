@@ -1,4 +1,4 @@
-// LINT_TAG 1E0A6F49B1A4D8BD6D722E3162059F5CC5637E7C52F77697ADE5368470CBE29B
+// LINT_TAG B012D85B15C1BB10C2490035456A7CA81961A239EDFD6123C9EBFE1E9811A61D
 /**
  * Base controller class
  */
@@ -3081,6 +3081,7 @@ class ComponentController {
     }
 
     getSFEUrlFromSFEMenuItem(menuItem) {
+        let sfeLoadUrl = "";
         for (let item of menuItem) {
             if (item.menuName != this.vari[0].SET_UP) {
                 sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
