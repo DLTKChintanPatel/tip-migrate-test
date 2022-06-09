@@ -1,4 +1,4 @@
-// LINT_TAG DF1AA060FC8F89D182E18C9BD0FD6E2012A9F832497AEB89640A5934D7573725
+// LINT_TAG 36ADA731BED7B9880652EF394A87F6FCB10002487B1A3764908791A61599DEF7
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -15,7 +15,7 @@ public class GPlanningType extends DomainBase{
     private String planningType;
     private String planningDesc;
     private String isDefault;
-    @JsonProperty("rStatus")
+    @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
     private String whoModified;

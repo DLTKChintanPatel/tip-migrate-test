@@ -1,4 +1,4 @@
-// LINT_TAG 8ACC2E7052C900D16F06FB59154E451E1D93860985FF335D60A6ACDE3B86449B
+// LINT_TAG 3A94B1D246B6C7E26F06690267ECA672D16F34FCA29408BD3364BBFB24E962E7
 
 package com.tiptech.tipqaservices.dto;
 
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 
 public class GPlanningTypeUpdateRequestDTO extends BaseRequestDTO{
+    @JsonProperty("gPlanningType")
     private GPlanningType gPlanningType;
     private boolean isNew;
     @JsonProperty("isReactivating")
