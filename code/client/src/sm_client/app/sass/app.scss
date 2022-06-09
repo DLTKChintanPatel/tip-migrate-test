@@ -5201,3 +5201,7 @@ a.title, a > span.title {
   pointer-events: auto;
   cursor: pointer;
 }
+
+[hidden] {
+  display: none !important;
+}

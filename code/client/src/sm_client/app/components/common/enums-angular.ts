@@ -66,6 +66,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
   PLANNING_TYPE_GRID_GENERIC_NAME =  "planningTypeGridGenericName",
 
+  // MD > End Use Part/Model
+  END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
+  END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",
+
+  //END USE PART MODEL LOGINID LIST GRID
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
