@@ -1,4 +1,4 @@
-// LINT_TAG 6CE02BD31E1FFE335B1AB5ABE309C734F4EBE0B6C19BCFB6C04655156538C15D
+// LINT_TAG 8F47F9379A4802FDAA12ABC7C660F3FAB7629F9381B3F50C09834222DB83FB21
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18099,6 +18099,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig(this);
         this.domain.rowIdentifierForGroupCreationRow = 0;
         angular.element('#createGroupBySelectSerialModal').modal('show');
+        this.verifyAndPrePopulateOpCodeOnSerialGroupCreatePrompt();
+    }
+
+    verifyAndPrePopulateOpCodeOnSerialGroupCreatePrompt() {
+        let operationCode = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord.operationCode", null);
+        if (!this.isNullOrEmpty(operationCode)) {
+            this.domain.opCodeForGroup = operationCode;
+            this.verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, false, true);
+        }
     }
 
     initializeOrResetSerializedGroupcreationValues() {
@@ -18125,7 +18134,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, notForVerify) {
+    verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, notForVerify, skipSwowingInvalidMessage) {
         let deferred = this.$q.defer();
 
         if (this.domain.serializedGroupOpVerified) {
@@ -18144,14 +18153,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService.verifyOpAndGetStepsListForGroupCreation(params).then(data => {
             let message = data.data.message;
             if (message) {
-                this.domain.serializedGroupOpVerified = false;
-                this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    if (message == "PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION") {
-                        this.domain.opCodeForGroup = "";
-                        angular.element('#createGroupBySerialOpCode').focus();
-                    }
-                    deferred.resolve();
-                });
+                this.manageValidationFailureForGroupManagementCreationOpCode(message, skipSwowingInvalidMessage, deferred);
             } else if (data.data.stepsInfoList && data.data.stepsInfoList.length > 0) {
                 this.domain.selectedOperationRecordForGroupCreation = data.data.operationRecord;
                 this.domain.groupCreationStepsCandidateDetailInfo = data.data.stepsInfoList;
@@ -18164,6 +18166,32 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
         return deferred.promise;
+    }
+
+    manageValidationFailureForGroupManagementCreationOpCode(warningMessage, skipShowingInvalidMessage, deferred) {
+        this.domain.serializedGroupOpVerified = false;
+        if (warningMessage == "PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION") {
+            if (skipShowingInvalidMessage) {
+                //If the flag is on, we are not gonna show the message but take necessary action
+                this.takeActionForInvalidGroupManagementCreationOpCode();
+                deferred.resolve();
+            } else {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.takeActionForInvalidGroupManagementCreationOpCode();
+                    deferred.resolve();
+                });
+            }
+        } else {
+            //For any other failure or exception
+            this.domain.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                deferred.resolve();
+            });
+        }
+    }
+
+    takeActionForInvalidGroupManagementCreationOpCode() {
+        this.domain.opCodeForGroup = "";
+        angular.element('#createGroupBySerialOpCode').focus();
     }
 
     opCodeForGroupCreationChange() {
