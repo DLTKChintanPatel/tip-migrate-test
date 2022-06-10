@@ -82,19 +82,24 @@ import lodash from "lodash"
     triggerDelete() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteSegment();
+                this.deleteOrReactivateSegment("I");
             }
         });
     }
 
-    deleteSegment() {
+    reactivateSegment() {
+        this.deleteOrReactivateSegment("A");
+    }
+
+ 
+    deleteOrReactivateSegment(rStatus: string) {
         let params = {
             "isNew":          false,
             "apprReject":     this.domain.currentSelectedRecord,
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
-        params.apprReject.rStatus = "I";
+        params.apprReject.rStatus = rStatus;
 
         this.dataService.updateSaveApprReject( params )
             .then( data => {
@@ -119,7 +124,7 @@ import lodash from "lodash"
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -127,53 +132,7 @@ import lodash from "lodash"
             } );
     }
 
-    reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
-                        "isNew":          false,
-                        "apprReject":     this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
-                        "isReactivating": true
-                    };
-                    params.apprReject.rStatus = "A";
-
-                    this.dataService.updateSaveApprReject( params )
-                        .then( data => {
-                            $log.info( 'apprReject: ', data );
-                            if ( data.data.message ) {
-                                let warningMessage = this.getVariMessage(data.data.message);
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                this.domain.currentSelectedRecord.rStatus = "I";
-                            } else {
-                                let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                                if (index > -1) {
-                                    this.domain.originalGridData.splice(index, 1);
-                                }
-                                this.domain.currentGridDataResults.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.originalGridData.length > 0) {
-                                    if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.currentGridDataResults[this.domain.currentRecordIndex];
-                                    } else {
-                                        this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.currentGridDataResults[this.domain.currentRecordIndex];
-                                    }
-                                    this.domain.saveCancel();
-                                    this.domain.dispatchEvent('DELETE_DATA');
-                                } else {
-                                    this.domain.currentSelectedRecord = null;
-                                    this.domain.saveCancel();
-                                    this.navToQueryTab();
-                                }
-                            }
-                        } );
-                }
-            });
-    }
+  
 
     isRecordInactive() {
         return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus == 'I');
