@@ -1,4 +1,4 @@
-// LINT_TAG 3F8F878588FE293FDCB1ABA00CA299E536BBB5F133835C07F6E703288EDC8D06
+// LINT_TAG 59605D4FB4391C7C6571AECBE30019173871D87C11758F09F08CED7A1AAC9808
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3500,7 +3500,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         }
                                         self.caLinkedDocumentModified = true;
                                         self.caLinkedDocumentModifiedRow = cellInfo.row.data;
-                                        this.dataModified();
+                                        self.dataModified();
                                     },
                                 })
                                 .appendTo(cellElement);
