@@ -1,4 +1,4 @@
-// LINT_TAG 9147E9B65653A8BFAF59DD28BE7715F49EF126CDD022B0F1C889F75C11AF9535
+// LINT_TAG E7B028BDAA148154F1275B1EE636067D935312728F48BDC7F88A78A150B5B10E
 /**
  * Base controller class
  */
@@ -11,7 +11,7 @@ import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
-import {environment} from "../../../environments/environment";
+import { environment } from "../../../environments/environment";
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -118,11 +118,11 @@ class ComponentController {
             if (event.data === 'iframe_close') {
                 $log.info("CAPTURED iframe_close.");
                 if (this.cleanup("unloadHandler")) {
-                    if(environment.production) {
+                    if (environment.production) {
                         this.logout(true);
                     }
                 } else {
-                    if(environment.production) {
+                    if (environment.production) {
                         this.logout(false);
                     }
                 }
@@ -133,7 +133,7 @@ class ComponentController {
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
-                if(environment.production) {
+                if (environment.production) {
                     this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 }
             }
@@ -1033,7 +1033,7 @@ class ComponentController {
         }
         let visibleColumns = dataGrid.getVisibleColumns();
         const customizeColumns = dataGrid.option().customizeColumns;
-        if(customizeColumns){
+        if (customizeColumns) {
             customizeColumns(visibleColumns);
         }
         dataGrid.option("columns", visibleColumns);

@@ -1,0 +1,109 @@
+// LINT_TAG E6D2B1CAF721EC93027B9EC2988F2EAE4E19EFEC032A9E44B7739254F1E04EBF
+'use strict';
+
+import {ProgramCodeCommonController} from "../programCodeCommon.controller";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import DataService from "../../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {ProgramCodeDomain} from "../programCode.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {ProgramCodeFormViewService} from "./programCodeFormView.service";
+import lodash from "lodash";
+import $log from "hlog";
+
+@Component({
+    selector: 'program-code-form-view',
+    templateUrl: './programCodeFormView.html',
+})
+
+export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{
+    programCodeFormViewService: ProgramCodeFormViewService;
+    dataService: DataService;
+    domain: ProgramCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    record: any;
+    constructor(programCodeFormViewService : ProgramCodeFormViewService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("programCodeFormView", dataService, uiRouter, programCodeDomain, messageDialogBoxService, rootScope);
+        this.programCodeFormViewService = programCodeFormViewService;
+        this.domain = programCodeDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit() {
+        super.onInit();
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+        if (this.domain.recordEdited) {
+            this.record = {
+                "businessUnit":        this.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+            };
+        }
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'VALIDATE_SAVE_DATA', () => {
+            if (this.record.programCode && this.record.programCode != "") {
+                this.domain.dispatchEvent("SAVE_DATA", {record: this.record});
+            } else {
+                let warningMessage = this.getVariMessage("ENTER_PROGRAM_CODE");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
+            this.record = [];
+            this.record = {
+                "businessUnit":        this.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+            };
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

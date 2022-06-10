@@ -1,0 +1,314 @@
+// LINT_TAG 8F92A74C707F7D2F0EB709B2AC0D0A065E172828AE695057AE1E9081CA956899
+'use strict';
+import $log from 'hlog';
+import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { CriteriaStatusFormViewService } from './criteriaStatusFormView.service';
+import { CriteriaStatusService } from '../criteriaStatus.service';
+import { CriteriaStatusDomain } from '../criteriaStatus.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
+import { CriteriaStatusUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
+import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+
+@Component({
+    selector: 'defect-code-form-view',
+    templateUrl: './criteriaStatusFormView.html'
+})
+export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
+    criteriaStatusFormViewService: CriteriaStatusFormViewService;
+    criteriaStatusService: CriteriaStatusService;
+    dataService: DataService;
+    domain: CriteriaStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newCriteriaStatusRecord: any;
+    record: GOperationStatus;
+    vari: any[];
+
+    criteriaStatusAuditTrailGridContainer: string;
+    criteriaStatusAuditTrailGridGenericName: string;
+    criteriaStatusAuditTrailGridData: any[];
+    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>;
+    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>;
+    criteriaStatusAuditTrailGridHelper: GridHelper;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+
+    constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, dataService: DataService,
+        criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+
+        super("criteriaStatusFormView", dataService, uiRouter, criteriaStatusDomain, rootScope)
+        
+        this.criteriaStatusFormViewService = criteriaStatusFormViewService;
+        this.criteriaStatusService = criteriaStatusService;
+        this.domain = criteriaStatusDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        this.record = {};
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+        this.criteriaStatusAuditTrailGridContainer = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER;
+        this.criteriaStatusAuditTrailGridGenericName = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME;
+
+        if (this.domain.newRecord) {
+            this.changeRecordTo(this.getNewCriteriaStatusRecord());
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.setAccess();
+        this.subscribeToEventQueueService(this.domain, "CRITERIA_STATUS_RECORD_CHANGED", () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            if (this.domain.newRecord) {
+                this.changeRecordTo(this.getNewCriteriaStatusRecord());
+            } else {
+                this.changeRecordTo(this.domain.currentSelectedRecord);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_CRITERIA_STATUS_CHANGES", () => {
+            this.saveData();
+        });
+    }
+
+    ngAfterViewInit() {
+        this.domain.criteriaStatusAuditTrailDataGrid = this.dataGrid;
+        this.criteriaStatusAuditTrailGridHelper = new GridHelper(this.dataService, this.criteriaStatusAuditTrailGridContainer, this.criteriaStatusAuditTrailGridGenericName, this.dataGrid.getGridInstance());
+        this.criteriaStatusAuditTrailGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalCriteriaStatusAuditTrailGridData.bind(this.domain),
+            this.domain.getCurrentCriteriaStatusAuditTrailGridResults.bind(this.domain),
+            this.domain.getCurrentelSectedCriteriaStatusAuditTrailSRecord.bind(this.domain),
+            this.domain.getCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain),
+            this.domain.setCurrentCriteriaStatusAuditTrailGridResults.bind(this.domain),
+            this.domain.setCurrentCriteriaStatusAuditTrailSelectedRecord.bind(this.domain),
+            this.domain.setCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain)
+        )
+        this.loadData();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadData() {
+        if (this.domain.originalCriteriaStatusAuditTrailGridData) {
+            this.criteriaStatusAuditTrailGridData = this.domain.originalCriteriaStatusAuditTrailGridData;
+        } else {
+            this.criteriaStatusAuditTrailGridData = [];
+        }
+
+        this.criteriaStatusAuditTrailGridConfig = this.getAuditTrailGridConfig();
+    }
+
+    
+
+    getNewCriteriaStatusRecord() {
+        return {
+            "businessUnit":                   this.userData.businessUnit,
+            "appliesToAmValue":               true,
+            "appliesToGtValue":               true,
+            "appliesToIpValue":               true,
+            "appliesToRiValue":               true,
+            "amCompleteValue":                false,
+            "gtCompleteValue":                false,
+            "ipCompleteValue":                false,
+            "riCompleteValue":                false,
+            "excludeCriteriaReportsAmValue":  false,
+            "excludeCriteriaReportsGtValue":  false,
+            "excludeCriteriaReportsIpValue":  false,
+            "excludeCriteriaReportsRiValue":  false,
+            "suppressCriteriaMeasureIpValue": false,
+            "suppressCriteriaMeasureRiValue": false,
+            "suppressCriteriaMeasureAmValue": false,
+            "suppressCriteriaMeasureGtValue": false
+        };
+    }
+
+    changeRecordTo(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+    }
+
+    setAccess() {
+        if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record["rStatus"] != "I") {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
+    }
+
+    validationCheck() {
+        let isValid = true;
+        if (!this.record.statusCode) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    saveData() {
+        if (!this.validationCheck()) {
+            return;
+        }
+
+        let params: CriteriaStatusUpdateRequestDTO = {
+            "criteriaStatus": this.record,
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.newRecord
+        };
+        params.criteriaStatus["rStatus"] = this.domain.newRecord ? 'A' : this.record["rStatus"];
+
+        this.criteriaStatusFormViewService.updateSaveCriteriaStatus(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_STATUS);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.criteriaStatus) {
+                this.domain.currentSelectedRecord = data.criteriaStatus;
+                let index = this.domain.originalGridData.findIndex(item => item.statusCode == this.domain.currentSelectedRecord.statusCode);
+                if (index != -1) {
+                    this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                }
+
+                index = this.domain.originalGridDataResults.findIndex(item => item.statusCode == this.domain.currentSelectedRecord.statusCode);
+                if (index != -1) {
+                    this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
+                }
+                this.changeRecordTo(this.domain.currentSelectedRecord);
+                this.clearFlags();
+            }
+        });
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.domain.criteriaStatusAuditTrailDataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedCriteriaStatusAuditTrailRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentCriteriaStatusAuditTrailRecordIndex, this.domain.currentSelectedRecord);
+    }
+
+    showAuditTrail() {
+        if (!this.domain.newRecord && this.domain.currentSelectedRecord != null 
+            && this.domain.currentSelectedRecord.statusCode) {
+            showModal("#criteriaStatusAuditTrailModal");
+            this.criteriaStatusAuditTrailGridData = [];
+            this.criteriaStatusAuditTrailGridConfig = this.getAuditTrailGridConfig();
+            let params = {
+                "statusCode":   this.domain.currentSelectedRecord.statusCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.criteriaStatusFormViewService.getCriteriaStatusHist(params).subscribe(data => {
+                $log.info( 'criteriaStatusAuditTrailList: ', data );
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(this.vari[0][data.message]);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.criteriaStatusHist != null) {
+                        this.criteriaStatusAuditTrailGridData = data.criteriaStatusHist;
+                    } else {
+                        this.criteriaStatusAuditTrailGridData = [];
+                    }
+                }
+            });
+        }
+    }
+
+    getAuditTrailGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.criteriaStatusAuditTrailGridContainer);
+        gridConfig.columns = this.criteriaStatusService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.export = {
+            "enabled": true,
+            "fileName": "DataFile",
+            "allowExportSelectedData": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual',
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+             $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.criteriaStatusAuditTrailGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.criteriaStatusAuditTrailGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.criteriaStatusAuditTrailGridDataSource.storeState(e.component, this.domain.setCriteriaStatusAuditTrailGridSetting.bind(this.domain))
+        };
+
+        gridConfig.stateStoring = this.criteriaStatusAuditTrailGridHelper.initGridStateStoring(this.domain.getCriteriaStatusAuditTrailGridSetting());
+        gridConfig.toolbar = this.criteriaStatusAuditTrailGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.currentSelectedCriteriaStatusAuditTrailRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        };
+
+        return gridConfig;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.record.whoModified) {
+            return;
+        }
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
+            };
+            // Info Drill Down is commented out until it is implemented for Angular
+            // showInfoDrilldown(this, caption, params);
+        }
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

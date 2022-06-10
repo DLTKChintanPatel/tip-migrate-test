@@ -5,6 +5,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.model';
 import DataSource from 'devextreme/data/data_source';
+import { isNull } from 'lodash';
 
 export type ActionDomainEventTypes = 'ACTION_RECORD_CHANGED' |
     'SAVE_ACTION_CHANGES';
@@ -75,6 +76,9 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     }
 
     public setCurrentSelectedRecord(currentSelectedRecord: GActionCodes): void {
+        if(isNull(currentSelectedRecord)) {
+            currentSelectedRecord = {};
+        }
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

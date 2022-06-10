@@ -16,7 +16,7 @@ export class ProductGroupService {
     }
 
     deleteOrReactivateProductGroup(params: ProductGroupUpdateRequestDTO) {
-        return this.angularDataService.getBinLocationList(params).pipe(
+        return this.angularDataService.saveUpdateProductGroup(params).pipe(
             map(response => response.body)
         )
     }

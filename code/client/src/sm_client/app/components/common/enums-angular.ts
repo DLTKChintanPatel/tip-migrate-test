@@ -42,7 +42,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
   MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
 
- //MD > Product Code
+ //MD > Product Group
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
   
@@ -80,6 +80,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Process Code
   PROCESS_CODE_GRID_CONTAINER = 'processCodeGridContainer',
   PROCESS_CODE_GRID_GENERIC_NAME = 'processCodeGridGenericName',
+  //MD > Criteria Classification
+  CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
+  CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
+
+  //MD > Approval Reject Reason
+  APPR_REJECT_LIST_GRID_CONTAINER = "apprRejectGridContainer",
+  APPR_REJECT_LIST_GRID_GENERIC_NAME = "apprRejectGridGenericName",
+
+  // MD Work Order Type
+  WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer",
+  WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName",
+
+  // MD Program Code
+  MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer",
+  MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

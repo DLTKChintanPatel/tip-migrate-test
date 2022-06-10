@@ -1,4 +1,4 @@
-// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
+// LINT_TAG C543F10877F431A9D7BF73407A274B127B17F19A4571F8C6E293767DE4415E8F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,8 +24,7 @@ import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
-import workOrderType from './workOrderType/workOrderType';
-import programCode from './programCode/programCode';
+// import processCode from './processCode/processCode';
 import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
@@ -62,7 +61,6 @@ import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
-import criteriaStatus from './criteriaStatus/criteriaStatus';
 import project from './project/project';
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
@@ -81,7 +79,6 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 //import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
-import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -109,8 +106,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     standardDisposition.name,
     taskCode.name,
     customerMaster.name,
-    workOrderType.name,
-    programCode.name,
+    // processCode.name,
     titleOccupation.name,
     department.name,
     subscriptionIdentifier.name,
@@ -139,8 +135,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     repair.name,
     // partCriticalityCode.name,
     manufacturer.name,
-    criteriaClassification.name,
-    criteriaStatus.name,
+    // criteriaClassification.name,
     project.name,
     standardText.name,
     inspectionLevel.name,
@@ -159,7 +154,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     popupCodeSetup.name,
     assetFamily.name,
     //mdCategoryCode.name,
-    apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,
