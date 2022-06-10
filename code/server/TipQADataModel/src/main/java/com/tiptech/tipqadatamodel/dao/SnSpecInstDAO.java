@@ -1,4 +1,4 @@
-// LINT_TAG 5D5FFC56E8BDB9C63FCD48568279E84F6995E76CE95548A7D476A65E800D37B2
+// LINT_TAG BFBFBAA5EF77FFF0A10631B3B8D12A36BB5814746BD59E4535C30CE6EEA49245
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -401,10 +401,17 @@ public class SnSpecInstDAO extends BaseDAO {
     }
 
     public Long maxRevisionOfASpecificInstruction(long specInstSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return maxRevisionOfASpecificInstruction(session, specInstSn, businessUnit);
+    }
+
+    public Long maxRevisionOfASpecificInstruction(Session session, long specInstSn, String businessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT MAX(SPEC_INST_REV) AS MAXREV FROM SN_SPEC_INSTRUCTIONS WHERE SPEC_INST_SN = :specInstSn AND BUSINESS_UNIT = :bu ");
 
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);

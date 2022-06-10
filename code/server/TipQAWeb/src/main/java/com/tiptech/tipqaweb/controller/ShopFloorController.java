@@ -1,4 +1,4 @@
-// LINT_TAG 2D8D537AA4060C4BEB94A7BC45444B487DAFEE1992056F4FDDCE2756C967BD39
+// LINT_TAG 2F406BB802A95655C265C4EE2ECB9A64A1AF3ACBD41CB61A79EC111A9A672007
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -466,7 +466,7 @@ public class ShopFloorController {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = shopFloorService.getInstructionData(req);
+                response = shopFloorService.getInstructionData(req, null);
                 response.setInstructionsList(new ArrayList<>());
             }
         } catch (Exception e) {

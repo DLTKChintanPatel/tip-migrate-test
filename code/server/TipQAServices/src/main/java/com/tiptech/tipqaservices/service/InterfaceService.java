@@ -1,4 +1,4 @@
-// LINT_TAG 6DDB8704998AA7C318943F4CE86B0DC4D88304ADFED8587C96E6C7D93DC32158
+// LINT_TAG 912D446B60FED4241AE1D4B0562F9DF648EDF8D4BCD7B22253E8AB6926786284
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -254,7 +254,9 @@ public class InterfaceService {
     public InterfaceProfileListResponseDTO getInterfaceProfiles(Session session, String businessUnit) throws SQLException {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(session, businessUnit);
+        List<InterfaceProfileToBuDTO> interfaceProfiles = session != null ?
+                interfaceDAO.getInterfaceProfiles(session, businessUnit)
+                : interfaceDAO.getInterfaceProfiles(businessUnit);
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;

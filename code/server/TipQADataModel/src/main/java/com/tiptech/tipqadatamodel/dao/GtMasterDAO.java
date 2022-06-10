@@ -1,4 +1,4 @@
-// LINT_TAG CEDED1F46DA923EDC61198E955C47E623B649059EB71F3FBD6E4AD6089744F36
+// LINT_TAG 2811604BFB0AC2A7C5725726DE9CD18961261713590FA31C3DEE95274CF30B6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1579,9 +1579,16 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> gtMaster = cr.list();
         return gtMaster;
      }
-     
-     public List<GtMaster> getGtMasterByToolNumList(List<String> toolNumbers, String businessUnit){
+
+    public List<GtMaster> getGtMasterByToolNumList(List<String> toolNumbers, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGtMasterByToolNumList(session, toolNumbers, businessUnit);
+    }
+     
+     public List<GtMaster> getGtMasterByToolNumList(Session session, List<String> toolNumbers, String businessUnit){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GtMaster.class);
         cr.add(Restrictions.in("toolNum", toolNumbers));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
