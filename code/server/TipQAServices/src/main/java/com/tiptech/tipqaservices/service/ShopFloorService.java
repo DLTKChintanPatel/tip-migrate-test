@@ -1,4 +1,4 @@
-// LINT_TAG F20AAF611C3FEC268420653A6E25E5F9ADCFD9874CF748A8B9EF81F536BAAA0A
+// LINT_TAG E5CB7E1832D1F234998B4B5653C12145AB9A22648919693AA8311F097F83945
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -374,7 +374,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1793,7 +1792,9 @@ public class ShopFloorService {
             response.setMessage("WORK_ORDER_NOT_APPROVED");
         }
         //looks for existing history to determine memo notes at started instance
-        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist(session, req );
+        List<SnTransHist> transHist = session != null ? 
+                shopFloorDAO.getSnIdentHist(session, req )
+                : shopFloorDAO.getSnIdentHist(req ) ;
         List<SnSpecInstructions> instructions = new ArrayList<>();
         if ( transHist.size() > 0 && !req.isIgnoreTransHistRelation()) {
             // Work Order, Step Order and Step Order Sub is enough to get Specific Instructions. Hence removing the usage of work order's plan number and plan revision.
@@ -3861,7 +3862,8 @@ public class ShopFloorService {
     
     public long findMinStepSnByStepSn(Session session, long stepSn, String businessUnit) {
         long minStepSn = 0;
-        GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(session, stepSn, businessUnit);
+        GWorkOrderOperationSteps operationSteps = session != null ?  shopFloorDAO.getOperationSteps(session, stepSn, businessUnit)
+                : shopFloorDAO.getOperationSteps(stepSn, businessUnit);
         if (operationSteps != null) {
             minStepSn = session != null ? 
                 shopFloorDAO.getMinStepSn(session, operationSteps.getWorkOrder(), operationSteps.getOperationCode(), operationSteps.getStepOrder(), operationSteps.getStepOrderSub(),businessUnit)
@@ -4146,8 +4148,12 @@ public class ShopFloorService {
         logger.debug("QARBON end update mfg qty and status");
         UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep(), session);
         boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList, 
+        List<String> businessUnitList = session != null ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = session != null ? 
+                workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList, 
+                request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F", null)
+                : workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList,
                 request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F", null);
         boolean lastSubStep = isLastSubStepForReqStepOrder(request.getWorkOrderOperationStep().getStepOrder(),
                 request.getWorkOrderOperationStep().getStepOrderSub(), operationList);
