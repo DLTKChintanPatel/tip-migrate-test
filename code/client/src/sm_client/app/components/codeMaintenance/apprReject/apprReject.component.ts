@@ -39,7 +39,7 @@ import lodash from "lodash"
         super.setAccess();
 
        
-        rootScope.$on('UPDATE_LANG', function (event, arg) {
+        rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }
