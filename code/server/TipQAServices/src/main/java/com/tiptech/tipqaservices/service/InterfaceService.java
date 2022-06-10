@@ -1,4 +1,4 @@
-// LINT_TAG F425B7218DED521AC79C49465497122DF1A456705006A953422580822BB6D87A
+// LINT_TAG 3AADC27F708845B4FB28A2F90657535F00737F0E4817A78AF1DA9C56E345781
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -520,7 +520,7 @@ public class InterfaceService {
             }
             
             if(isChangeStatus){
-                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, userInfo.getTimeZoneInfo().getTimeZone());
+                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, businessUnitDAO.getBuTimeZone(request.getBusinessUnit()));
             }          
         }
 
