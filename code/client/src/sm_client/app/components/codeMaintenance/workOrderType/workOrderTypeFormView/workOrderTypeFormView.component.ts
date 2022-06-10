@@ -9,21 +9,22 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import lodash from "lodash";
 import $log from "hlog";
+import {WorkOrderTypeFormViewService} from "./workOrderTypeFormView.service";
 
 @Component({
-    selector: 'work-ordertype-form-view',
+    selector: 'work-order-type-form-view',
     templateUrl: './workOrderTypeFormView.html',
 })
 
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeFormViewService: WorkOrderTypeCommonController;
+    workOrderTypeFormViewService: WorkOrderTypeFormViewService;
     dataService: DataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(workOrderTypeFormViewService: WorkOrderTypeCommonController, dataService: DataService, uiRouter : UIRouter,
+    constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, dataService: DataService, uiRouter : UIRouter,
                 @Inject('$rootScope') rootScope: any, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("workOrderTypeFormView", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, rootScope)
 
@@ -56,7 +57,7 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         })
 
         this.subscribeToEventQueueService(this.domain, 'VALIDATE_SAVE_DATA', () => {
-            if (this.record.productSubgroup && this.record.productSubgroup != "") {
+            if (this.record.workOrderType && this.record.workOrderType != "") {
                 this.domain.dispatchEvent("SAVE_DATA", this.record);
             } else {
                 let warningMessage = this.getVariMessage("ENTER_WORK_ORDER_TYPE");
