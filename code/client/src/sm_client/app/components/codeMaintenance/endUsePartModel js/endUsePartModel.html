@@ -1,0 +1,91 @@
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-2 col-sm-2">
+            <h4>{{ vm.vari[0].END_USE_PART_MODEL}}</h4>
+        </div>
+        <div class="col-md-3">
+            <input type="text" class="form-control" readonly value="{{vm.domain.currentSelectedRecord.modelNumber}}"/>
+        </div>
+        <div class="col-md-7 col-sm-7">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                
+                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.createNewEndUsePartModel()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                    ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'"
+                    ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_endusepartmodel_query" ng-attr-title="{{vm.vari[0].SM_QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.endusepartmodel.endusepartmodelquery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].SM_QUERY}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_endusepartmodel_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.endusepartmodel.endusepartmodellist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_endusepartmodel_form" ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.endusepartmodel.endusepartmodelformview" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].END_USE_PART_MODEL}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_endusepartmodel_form" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.endusepartmodel.endusepartmodelloginidrelation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LOGIN_ID_RELATION}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>
+
+
+<!-- CM Delete Warning -->
+<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSelectedRecord()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Warning -->
+<div class="modal" id="warningEndUsePartModel" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

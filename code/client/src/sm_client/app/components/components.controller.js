@@ -272,10 +272,10 @@ class ComponentController {
     }
 
     updateLang() {
-        MYSCOPE.get(this).$broadcast('UPDATE_LANG');
+        MYSCOPE.get(this).$root.$broadcast('UPDATE_LANG'); // firing from root scope
     }
     languageReady() {
-        MYSCOPE.get(this).$broadcast('LANGUAGE_READY');
+        MYSCOPE.get(this).$root.$broadcast('LANGUAGE_READY'); // firing from root scope
     }
 
     /**

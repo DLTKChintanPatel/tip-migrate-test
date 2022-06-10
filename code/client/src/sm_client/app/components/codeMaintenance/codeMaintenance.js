@@ -80,7 +80,6 @@ import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-import endUsePartModel from './endUsePartModel/endUsePartModel';
 //import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
@@ -159,7 +158,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    endUsePartModel.name,
     //mdCategoryCode.name,
     apprReject.name,
     potentialAreasOfImpact.name,

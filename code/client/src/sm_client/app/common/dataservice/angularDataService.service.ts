@@ -92,10 +92,32 @@ import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from './dto/saveUpdateGPlanA
 import { DeleteGPlanApprTypeApprGrpRequestDTO } from './dto/deleteGPlanApprTypeApprGrpRequestDTO.model';
 import { PartGroupListRequestDTO } from './dto/partGroupListRequestDTO.model';
 import { PartGroupListResponseDTO } from './dto/partGroupListResponseDTO.model';
+import { PartGroupClauseCodeRelationListRequestDTO } from './dto/partGroupClauseCodeRelationListRequestDTO.model';
+import { PartGroupClauseCodeRelationListResponseDTO } from './dto/partGroupClauseCodeRelationListResponseDTO.model';
+import { PartGroupClauseCodeRelationUpdateRequestDTO } from './dto/partGroupClauseCodeRelationUpdateRequestDTO.model';
+import { PartGroupClauseCodeRelationUpdateResponseDTO } from './dto/partGroupClauseCodeRelationUpdateResponseDTO.model';
+import { ClauseCodeListRequestDTO } from './dto/clauseCodeListRequestDTO.model';
+import { ClauseCodeListResponseDTO } from './dto/clauseCodeListResponseDTO.model';
 import { GPlanningTypeUpdateRequestDTO } from './dto/gPlanningTypeUpdateRequestDTO.model';
 import { GPlanningTypeResponseDTO } from './dto/gPlanningTypeResponseDTO.model';
 import { GPlanningTypeRequestDTO } from './dto/gPlanningTypeRequestDTO.model';
 import { GPlanningTypeResponseListDTO } from './dto/gPlanningTypeResponseListDTO.model';
+import { EndUsePartModelUpdateRequestDTO } from './dto/endUsePartModelUpdateRequestDTO.model';
+import { EndUsePartModelUpdateResponseDTO } from './dto/endUsePartModelUpdateResponseDTO.model';
+import { EndUsePartModelListRequestDTO } from './dto/endUsePartModelListRequestDTO.model';
+import { EndUsePartModelListResponseDTO } from './dto/endUsePartModelListResponseDTO.model';
+import { MassUpdateEndUsePartModelLoginRelRequestDTO } from './dto/massUpdateEndUsePartModelLoginRelRequestDTO.model';
+import { MassUpdateEndUsePartModelLoginIdRelResponseDTO } from './dto/massUpdateEndUsePartModelLoginIdRelResponseDTO.model';
+import { EndUsePartModelLoginIdRelationListingRequestDTO } from './dto/endUsePartModelLoginIdRelationListingRequestDTO.model';
+import { EndUsePartModelLoginIdRelationListResponseDTO } from './dto/endUsePartModelLoginIdRelationListResponseDTO.model';
+import { FindFormLoginIdRequestDTO } from './dto/findFormLoginIdRequestDTO.model';
+import { FindFormLoginIdResponseDTO } from './dto/findFormLoginIdResponseDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from './dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateResponseDTO } from './dto/endUsePartModelLoginIdRelationUpdateResponseDTO.model';
+import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUpdateRequestDTO.model';
+import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
+import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
+import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
 import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
 import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
 import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
@@ -381,6 +403,18 @@ export class AngularDataService {
         return this.doPut<PartGroupListResponseDTO>('cm/listPartGroups', params);
     }
 
+    listPartGroupClauseCodeRelations(params: PartGroupClauseCodeRelationListRequestDTO) {
+        return this.doPut<PartGroupClauseCodeRelationListResponseDTO>('cm/listPartGroupClauseCodeRelations', params);
+    }
+
+    saveUpdatePartGroupClauseCodeRelation(params: PartGroupClauseCodeRelationUpdateRequestDTO) {
+        return this.doPut<PartGroupClauseCodeRelationUpdateResponseDTO>('cm/updateSavePartGroupClauseCodeRelation', params);
+    }
+
+    listClauseCodes(params: ClauseCodeListRequestDTO) {
+        return this.doPut<ClauseCodeListResponseDTO>('cm/listClauseCodes', params);
+    }
+
     saveOrUpdatePlanningType(params: GPlanningTypeUpdateRequestDTO) {
         return this.doPut<GPlanningTypeResponseDTO>("gd/saveOrUpdateGPlanningType", params);
     }
@@ -388,7 +422,38 @@ export class AngularDataService {
     listPlanningTypes(params: GPlanningTypeRequestDTO) {
         return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
     }
+    
+    updateSaveEndUsePartModel(params: EndUsePartModelUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelUpdateResponseDTO>("cm/updateSaveEndUsePartModel", params);
+    }
 
+    getEndUsePartModelList(params : EndUsePartModelListRequestDTO) {
+        return this.doPut<EndUsePartModelListResponseDTO>('cm/getEndUsePartModelList', params);
+    }
+
+    massUpdateEndUsePartModelLoginIdRel(params : MassUpdateEndUsePartModelLoginRelRequestDTO) {
+        return this.doPut<MassUpdateEndUsePartModelLoginIdRelResponseDTO>('cm/massUdpateEndUsePartModelLoginIdRel', params);
+    }
+
+    getEndUsePartModelLoginIdRelationList(params : EndUsePartModelLoginIdRelationListingRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationListResponseDTO>('cm/listEndUsePartModelLoginIdRelations', params);
+    }
+
+    getLoginIdList(params : FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdList', params);
+    }
+
+    saveEndUsePartModelLoginIdRelation(params: EndUsePartModelLoginIdRelationUpdateRequestDTO) {
+        return this.doPut<EndUsePartModelLoginIdRelationUpdateResponseDTO>('cm/updateSaveEndUsePartModelLoginIdRelation', params);
+    }
+
+    saveRiskAssessmentLevelData(params: RiskAssessmentLevelUpdateRequestDTO) {
+        return this.doPut<RiskAssessmentLevelUpdateResponseDTO>('ca/updateRiskAssessmentLevel', params);
+    }
+
+    getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
+        return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
+    }
     saveOrUpdateProject(params: ProjectUpdateRequestDTO) {
         return this.doPut<ProjectUpdateResponseDTO>("cm/updateSaveProject", params);
     }

@@ -1,0 +1,182 @@
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import $log from 'hlog';
+import { EndUsePartModelService } from './endUsePartModel.service'
+import { EndUsePartModelCommonController } from './endUsePartModelCommon.controller';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import { EndUsePartModelDomain } from './endUsePartModel.domain';
+import lodash from "lodash";
+import { objectIsEmpty } from '../../../utils/objectUtils'
+
+
+@Component({
+	selector: 'end-use-part-model',
+    templateUrl: './endUsePartModel.html'
+  })
+export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy {
+    endUsePartModelService: EndUsePartModelService;
+    dataService: DataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    constructor(endUsePartModelService: EndUsePartModelService, dataService: DataService,
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("endUsePartModel", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        this.domain = endUsePartModelDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.endUsePartModelService = endUsePartModelService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
+        
+        rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.domain.screenReadOnly = true;
+        if (this.userData.menuAccessMap["MDfrmGModelNumber953"].accessType == 'E') {
+            this.domain.screenReadOnly = false;
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    prevRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 
+                && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridDataResults.length - 1;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent('END_USE_PART_MODEL_RECORD_CHANGED');
+    }
+
+    canAdd() {
+        return !this.domain.screenReadOnly && this.domain.saveDataDisable;
+    }
+
+    canDelete() {
+        return !this.domain.screenReadOnly && !objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+    }
+
+    canReactivate() {
+        return !this.domain.screenReadOnly && !objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+    }
+
+    canSaveOrCancel() {
+        return !this.domain.screenReadOnly && !this.domain.saveDataDisable;
+    }
+
+    allowNext() {
+        return this.domain.saveDataDisable && this.domain.originalGridDataResults.length && this.domain.currentRecordIndex != this.domain.originalGridDataResults.length - 1;
+    }
+
+    allowPrev() {
+        return this.domain.saveDataDisable && this.domain.originalGridDataResults.length && this.domain.currentRecordIndex;
+    }
+
+    openDeleteConfirmModal() {
+        this.showWarningMessage("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord(false);
+                }
+            });
+    }
+
+    reactivateSelectedRecord() {
+        this.deleteSelectedRecord(true);
+    }
+
+    deleteSelectedRecord(reactivate: boolean) {
+        let params = {
+            "endUsePartModel": {
+                ...this.domain.currentSelectedRecord,
+
+                "rstatus": reactivate ? 'A' : 'I',
+            },
+            "isNew":          false,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": reactivate == true
+        };
+
+        this.endUsePartModelService.saveOrUpdateRecord(params).subscribe(data => {
+            if (data.message) {
+                this.domain.currentSelectedRecord.rstatus = reactivate ? "I" : "A";
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                let message = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
+                this.showWarningMessage(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
+    }
+
+    removeFromGrid() {
+        this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !lodash.isEqual(record, this.domain.currentSelectedRecord));
+        if (this.domain.originalGridDataResults.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = {};
+        } else if (this.domain.currentRecordIndex == this.domain.originalGridDataResults.length) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        } else {
+            this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
+        }
+        this.domain.dispatchEvent('DELETE_END_USE_PART_MODEL_RECORD');
+    }
+
+    checkNavigationValidity() {
+        if (this.domain.recordEdited) {
+            this.showWarningMessage("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK)
+            return true;
+        }
+        return false;
+    }
+}

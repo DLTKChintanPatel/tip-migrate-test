@@ -19,6 +19,8 @@ import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
+import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
 import { ProjectModule } from "./project/project.module";
 
 @NgModule({
@@ -42,7 +44,9 @@ import { ProjectModule } from "./project/project.module";
     ProductSubgroupModule,
     PartGroupModule,
     PlanningTypeModule,
-    ProjectModule
+    EndUsePartModelModule,
+    RiskAssessmentLevelModule,
+ProjectModule
   ],
   entryComponents: []
 })

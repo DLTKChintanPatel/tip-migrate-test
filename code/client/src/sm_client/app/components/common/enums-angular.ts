@@ -61,14 +61,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Part Group
   PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
   PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_CONTAINER = 'partGroupClauseCodeRelationGridContainer',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_GENERIC_NAME = 'partGroupClauseCodeRelationGridGenericName',
+
 
   // MD Planning Type
   PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
   PLANNING_TYPE_GRID_GENERIC_NAME =  "planningTypeGridGenericName",
 
-    // MD Project
+  // MD > End Use Part/Model
+  END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
+  END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",
+
+  //END USE PART MODEL LOGINID LIST GRID
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+  // MD Project
   PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer",
   PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME =  "projectCodeMaintenanceGridGenericName",
+
 
 }
 

@@ -1,0 +1,136 @@
+// LINT_TAG 569F89F6DA74112729616C876854B6E30B573E86337649C4C919E39F1C8B1BCC
+'use strict';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
+import { gridDoubleClick } from '../../../grid/grid.controller';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
+import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
+import { RiskAssessmentLevelListService } from './riskAssessmentLevelList.service';
+
+@Component({
+    selector: 'risk-assessment-level-list',
+    templateUrl: './riskAssessmentLevelList.html'
+})
+export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
+    riskAssessmentLevelListService: RiskAssessmentLevelListService;
+    dataSerice: DataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    riskAssessmentLevelGridHelper: GridHelper;
+    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>
+    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>;
+    mdRiskAssessmentLevelListGenericName: string;
+    mdRiskAssessmentLevelListGridContainer: string;
+    mdRiskAssessmentLevelGridData: GRiskAssessmentLevel [];
+
+    constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('riskAssessmentLevelList', dataService, uiRouter, riskAssessmentLevelDomain, rootScope);
+        this.riskAssessmentLevelListService = riskAssessmentLevelListService;
+        this.dataService = dataService;
+        this.domain = riskAssessmentLevelDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.mdRiskAssessmentLevelListGenericName = this.enums.RISK_ASSESSMENT_GRID_GENERIC_NAME;
+        this.mdRiskAssessmentLevelListGridContainer = this.enums.RISK_ASSESSMENT_GRID_CONTAINER;
+    }
+
+    ngAfterViewInit(): void {
+        this.domain.dataGrid = this.dataGrid;
+        this.riskAssessmentLevelGridHelper = new GridHelper(this.dataService, this.mdRiskAssessmentLevelListGridContainer, this.mdRiskAssessmentLevelListGenericName, this.dataGrid.getGridInstance());
+        this.riskAssessmentLevelGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentRiskAssessmentLevelGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentRiskAssessmentLevelGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
+        this.loadData();
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            this.changeSelectedRow();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadData() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
+            this.mdRiskAssessmentLevelGridData = this.domain.originalGridData;
+        } else {
+            this.mdRiskAssessmentLevelGridData = [];
+        }
+        this.riskAssessmentLevelGridConfig = this.listGetGridConfig();
+    }
+
+    listGetGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig<GRiskAssessmentLevel>(this.mdRiskAssessmentLevelListGridContainer);
+        gridConfig.columns = this.riskAssessmentLevelListService.getListGridColumns(this.vari[0]);
+        gridConfig.scrolling = {
+            "mode": 'standard',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
+
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+             $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.riskAssessmentLevelGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.riskAssessmentLevelGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.riskAssessmentLevelGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+        };
+
+        gridConfig.stateStoring = this.riskAssessmentLevelGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.riskAssessmentLevelGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.uiRouter.stateService.go("app.codemaintenance.riskassessmentlevel.riskassessmentlevelformview");
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                    this.domain.deleteDisable = this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit;
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
+        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
+}

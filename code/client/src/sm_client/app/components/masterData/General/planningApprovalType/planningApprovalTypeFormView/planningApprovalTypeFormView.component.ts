@@ -638,7 +638,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			};
 		} else {
 			this.disableBtn = {
-				"New": this.isReadOnly(this.currentSelectedRecord) || (this.domain.formMode == this.enums.FROM_MODE_NEW) || !this.currentSelectedRecord || Boolean(this.currentSelectedRecord.planningApprovalType),
+				"New": this.isReadOnly(this.currentSelectedRecord) || (this.domain.formMode == this.enums.FROM_MODE_NEW) || !this.currentSelectedRecord || !Boolean(this.currentSelectedRecord.planningApprovalType),
 				"Delete": (this.visibleItems.length == 0)
 					|| (this.currentRecordIndex == -1)
 					|| this.isReadOnly(this.currentSelectedRecord),

@@ -1,0 +1,32 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-12 col-sm-12">
+            <div class="pull-right flex-box">
+                <!-- <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryData?.usingChildren" text="{{ vari[0].INCLUDE_CHILD_BU }}" class="dx-check-box-font-fix"></dx-check-box>
+                </span> -->
+                <label>
+                    <dx-check-box [(value)]="domain.active" text="{{ vari[0].ACTIVE }}"
+                    (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:0')" ></dx-check-box>
+                </label>
+                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].RISK_ASSESSMENT_LEVEL}}</label>
+                <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.riskAssessmentLevel" capitalize="true" (keydown.enter)="performQuery()"
+                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:1')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.riskAssessmentDescription" maxlength="40" (keydown.enter)="performQuery()"
+                name="none1" autocomplete="off"  (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ec9c50f1dbd439c8cfff48b4622fa19f54b141ca7a165871d93adf9063370126:2')" >
+            </div>
+        </div>
+    </div>
+</div>

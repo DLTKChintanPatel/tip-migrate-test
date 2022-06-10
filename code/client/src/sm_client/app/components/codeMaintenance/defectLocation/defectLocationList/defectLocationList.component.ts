@@ -91,7 +91,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
     getListGridConfig() {
@@ -135,7 +135,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.clearDomainFlags();
-                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodeformview");
+                    this.uiRouter.stateService.go("app.codemaintenance.defectlocation.defectlocationformview");
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
