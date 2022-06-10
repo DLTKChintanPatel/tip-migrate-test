@@ -1192,9 +1192,9 @@ public class TCMInventoryMasterService {
                     }
                     
                     gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
-                            transactionQuantity, "G_LOT_TRANSACTIONS");
+                            transactionQuantity, "G_LOT_TRANSACTIONS", snLowerLevel.getLlPartNumber(), snLowerLevel.getLlCustCode());
                     gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
-                            transactionQuantity, "G_SN_TRANSACTIONS");
+                            transactionQuantity, "G_SN_TRANSACTIONS", snLowerLevel.getLlPartNumber(), snLowerLevel.getLlCustCode());
 
                 }
                 if (allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) <= 0) {

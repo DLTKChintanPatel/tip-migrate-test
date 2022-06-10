@@ -464,7 +464,9 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
                 "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
                 "                    <TRN_QTY>%qty%</TRN_QTY>";
-                if(gHostTransDisp != null) {
+                if(gHostTransDisp != null &&
+                        (!StringHelper.isNullorEmpty(gHostTransDisp.getLotCode()) ||
+                        !StringHelper.isNullorEmpty(gHostTransDisp.getSerialNum()))) {
                     xml = xml +
                             "                   <MMMSRLT tranType='INSERT'>" +
                             "                       <LOT_ID>%lotID%</LOT_ID>" +

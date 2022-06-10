@@ -1,4 +1,4 @@
-// LINT_TAG E117CB6C86B0CB3E806EC29442EF90982CF2B935FC8BDE7AE17D8E6D4E7E4607
+// LINT_TAG 35687B5DF57BDCD8DC65B50D8DA8F71AA1A3CAD14B64995FA81FA7ED521A93D1
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -382,7 +382,8 @@ public class OperationCodeService {
             opCodeSkillRelationListFormDb.forEach((opCodeSkillRelRecordFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < request.getOpeartionCodeToSkillLevelList().size() && !found; i++) {
-                    found = request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getSkillLevel());
+                    found = request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getSkillLevel())
+                            && request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getBusinessUnit().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getBusinessUnit());
                 }
                 if (!found) {
                     operationDAO.deleteOpCodeToSkillLevelRecord(opCodeSkillRelRecordFromDb.getgOperationToSkill());

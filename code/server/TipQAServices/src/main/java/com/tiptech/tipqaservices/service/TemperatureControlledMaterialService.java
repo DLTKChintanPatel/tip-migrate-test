@@ -838,6 +838,9 @@ public class TemperatureControlledMaterialService {
                 response.setMessage("Entered Inventory Number is invalid.");
                 return response;
             }
+            if(isNull(req.getInventory().getTcmTransaction()) || isNullorEmpty(req.getInventory().getTcmTransaction().getInventoryItemNumber())) {
+                BeanUtils.copyProperties(req.getInventory(), transactionOutRecord);
+            }
             //BeanUtils.copyProperties(req.getInventory(), inventoryRecord);
             if (req.getInventory().getTcmTransaction() != null) {
                 BeanUtils.copyProperties(req.getInventory().getTcmTransaction(), transactionOutRecord);
