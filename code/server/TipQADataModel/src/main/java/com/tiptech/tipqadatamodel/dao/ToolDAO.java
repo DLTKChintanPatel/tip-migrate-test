@@ -1,4 +1,4 @@
-// LINT_TAG 79A7DEAF5EA78E9D747A844814FF72C5589017642DB128BB85F1C989C46FE78C
+// LINT_TAG 2C906DEAF2444A0AC2D03AC7520FD4F72B753DF19DFF4FF38CD46B023ECCFF26
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -91,9 +91,13 @@ public class ToolDAO extends BaseDAO {
 
         return queryList(GtType.class, conditions);
     }
-
+    
     public GtMaster getGtMaster(String toolNum, String businessUnit, String toolType, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
+        return getGtMaster(session, toolNum, businessUnit, toolType, stockRoom);
+    }
+
+    public GtMaster getGtMaster(Session session, String toolNum, String businessUnit, String toolType, String stockRoom) {
 	Criteria cr = session.createCriteria(GtMaster.class);
 	cr.add(Restrictions.eq("businessUnit", businessUnit));
 	cr.add(Restrictions.eq("toolNum", toolNum));
@@ -133,11 +137,15 @@ public class ToolDAO extends BaseDAO {
         }
         return resList;
     }
-                
+
     public GtPreventMaintenance getGtPM(String toolNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGtPM(session, toolNum, businessUnit);
+    }
+                
+    public GtPreventMaintenance getGtPM(Session session, String toolNum, String businessUnit) {
         String PMTYPE = "Uses";
 
-        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtPreventMaintenance.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
@@ -166,30 +174,36 @@ public class ToolDAO extends BaseDAO {
         }
     }
     
-    public void saveGtMasterUsage(GtMasterUsage gtMasterUsage) throws Exception {
-        ZNextId zNextId = null;
-        
-        if (gtMasterUsage.getGtUsageSn()== 0) {
-            zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
-            gtMasterUsage.setGtUsageSn(zNextId.getNextId());
-        }         
+    public void saveGtMasterUsage(GtMasterUsage gtMasterUsage) throws  Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            session.saveOrUpdate(gtMasterUsage);
+            saveGtMasterUsage(session, gtMasterUsage);
             tx.commit();
             session.close();
-            
+
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
             }
             session.close();
             throw e;
-        }        
+        }
+    }
+    
+    public void saveGtMasterUsage(Session session, GtMasterUsage gtMasterUsage) throws Exception {
+        ZNextId zNextId = null;
+        
+        if (gtMasterUsage.getGtUsageSn()== 0) {
+            zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
+            gtMasterUsage.setGtUsageSn(zNextId.getNextId());
+        }
+
+        session.saveOrUpdate(gtMasterUsage);
+       
     } 
     
     public void saveGtMaster(GtMaster gtMaster) throws Exception {
@@ -198,11 +212,7 @@ public class ToolDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
-            GtMasterHist gtMasterHist = new GtMasterHist();
-            BeanUtils.copyProperties(gtMasterHist, gtMaster);
-            session.saveOrUpdate(gtMaster);
-            session.save(gtMasterHist);
+            saveGtMaster(session, gtMaster);
             tx.commit();
         } catch (Exception e) {
             if (tx != null) {
@@ -212,7 +222,14 @@ public class ToolDAO extends BaseDAO {
         } finally {
             session.close();
         }
-    } 
+    }
+
+    public void saveGtMaster(Session session, GtMaster gtMaster) throws Exception {
+        GtMasterHist gtMasterHist = new GtMasterHist();
+        BeanUtils.copyProperties(gtMasterHist, gtMaster);
+        session.saveOrUpdate(gtMaster);
+        session.save(gtMasterHist);
+    }
     
     public void saveGtPM(GtPreventMaintenance gtPM) throws Exception {
         Transaction tx = null;

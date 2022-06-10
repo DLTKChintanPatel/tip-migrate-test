@@ -1,4 +1,4 @@
-// LINT_TAG C87F1DAD3ED8EB8B9DAB5B68F0A41D295C8F0EDF74AB355D9DD9BCF453764560
+// LINT_TAG E36DCBE21C5B7247B019D45B1D9CB33B0DE2AAD870C7C479772DD91070E5EA53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -177,7 +177,7 @@ public class BusinessUnitService {
 
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
         
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit, session);
         if(gBusinessUnit == null) {
             throw new IllegalArgumentException("The provided business unit : "+childBusinessUnit +" does not exist in the system and is invalid.");
         }

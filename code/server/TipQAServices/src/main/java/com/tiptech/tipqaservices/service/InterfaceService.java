@@ -1,4 +1,4 @@
-// LINT_TAG 3AADC27F708845B4FB28A2F90657535F00737F0E4817A78AF1DA9C56E345781
+// LINT_TAG 912D446B60FED4241AE1D4B0562F9DF648EDF8D4BCD7B22253E8AB6926786284
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,10 +251,12 @@ public class InterfaceService {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
     }
     
-    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) throws SQLException {
+    public InterfaceProfileListResponseDTO getInterfaceProfiles(Session session, String businessUnit) throws SQLException {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
+        List<InterfaceProfileToBuDTO> interfaceProfiles = session != null ?
+                interfaceDAO.getInterfaceProfiles(session, businessUnit)
+                : interfaceDAO.getInterfaceProfiles(businessUnit);
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;
@@ -3412,8 +3414,8 @@ public class InterfaceService {
         return response;
     }
 
-    public boolean isMrpTypePresent(String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
-        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(businessUnit);
+    public boolean isMrpTypePresent(Session session, String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
+        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(session, businessUnit);
         return interfaceProfiles.getInterfaceProfileToBuDTO()
                 .stream()
                 .anyMatch(profile -> profile.getMrpType().equals(mrpType.getValue()));
