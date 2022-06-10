@@ -95,6 +95,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Program Code
   MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer",
   MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName",
+
+  // MD Manufacturer
+  MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
+  MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

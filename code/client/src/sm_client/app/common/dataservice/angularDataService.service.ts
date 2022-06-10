@@ -145,6 +145,10 @@ import { CriteriaStatusUpdateResponseDTO } from './dto/criteriaStatusUpdateRespo
 import { CriteriaStatusDeleteOrReactivateRequestDTO } from './dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 import { CriteriaStatusHistRequestDTO } from './dto/criteriaStatusHistRequestDTO.model';
 import { CriteriaStatusHistResponseDTO } from './dto/criteriaStatusHistResponseDTO.model';
+import { ManufacturerListResponseDTO } from './dto/manufacturerListResponseDTO.model';
+import { FindFormManufacturerRequestDTO } from './dto/findFormManufacturerRequestDTO.model';
+import { ManufacturerUpdateRequestDTO } from './dto/manufacturerUpdateRequestDTO.model';
+import { ManufacturerUpdateResponseDTO } from './dto/manufacturerUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -533,6 +537,14 @@ export class AngularDataService {
 
     saveUpdateProcessCode(params: ProcessCodeUpdateRequestDTO) {
         return this.doPut<ProcessCodeUpdateResponseDTO>('cm/updateSaveProcessCode', params);
+    }
+    
+    getManufacturerListForCodeMaintenance(params: FindFormManufacturerRequestDTO) {
+        return this.doPut<ManufacturerListResponseDTO>('cm/getManufacturerList', params);
+    }
+
+    saveOrUpdateManufacturer(params: ManufacturerUpdateRequestDTO ) {
+        return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
     }
 }
 

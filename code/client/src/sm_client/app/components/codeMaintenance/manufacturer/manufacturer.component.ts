@@ -1,48 +1,53 @@
 // LINT_TAG 9D53E193B1708C3EEB140E23D909F56EDDE8794D8A49EBA0BF85FB18FC273B51
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
 
-class ManufacturerController extends ComponentController {
-    constructor(name, manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
-        this.domain = manufacturerDomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.manufacturerService = manufacturerService;
-        this.vari = this.dataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
+import lodash from 'lodash';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { ManufacturerCommonController } from './manufacturerCommon.controller';
+import { ManufacturerService } from './manufacturer.service';
+import { ManufacturerDomain } from './manufacturer.domain';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { toJson } from 'angular';
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
+@Component({
+    selector: 'manufacturer',
+    templateUrl: './manufacturer.html',
+})
 
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-        if (!this.$state.previousState.name.includes("app.codemaintenance.manufacturer")) {
-            this.domain.clear();
-        }
-        this.domain.screenReadOnly = true;
-        this.validateUnAuthorizedAccess("MDfrmManufacturer953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap["MDfrmManufacturer953"].accessType == 'E') {
-            this.domain.screenReadOnly = false;
-        }
-        this.issuingAgencyCodeOptions = [ '', 'D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
+export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {
+    manufacturerService: ManufacturerService;
+    dataService: DataService;
+    domain: ManufacturerDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    confirmDelete: any;
+    constructor(manufacturerService: ManufacturerService, dataService: DataService,
+        manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+            super('manufacturer', dataService, uiRouter, manufacturerDomain, rootScope);
+
+            this.manufacturerService = manufacturerService;
+            this.dataService = dataService;
+            this.domain = manufacturerDomain;
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
+
+            this.validateUnAuthorizedAccess("MDfrmManufacturer953", "NOT_AUTHORIZED");
+            this.domain.screenReadOnly = this.userData.menuAccessMap.MDfrmManufacturer953.accessType == 'E' ? false : true;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     prevRecord() {
@@ -83,7 +88,7 @@ class ManufacturerController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('MANUFACTURER_RECORD_CHANGED');
+        this.domain.dispatchEvent('MANUFACTURER_RECORD_CHANGED');
     }
 
     canAdd() {
@@ -91,11 +96,11 @@ class ManufacturerController extends ComponentController {
     }
 
     canDelete() {
-        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
     canReactivate() {
-        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
     canSaveOrCancel() {
@@ -113,14 +118,24 @@ class ManufacturerController extends ComponentController {
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.confirmDelete = this.deleteSelectedRecord;
-        angular.element("#cmWarningDelete").modal('show');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord(false);
+                }
+        });
     }
     openReactiveConfirmModel() {
         let message = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         message = message.replace("%1%", this.vari[0].MANUFACTURER);
         this.warningMessage = message;
         this.confirmDelete = this.reactivateSelectedRecord;
-        angular.element("#cmWarningDelete").modal('show');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSelectedRecord();
+                }
+            });
     }
     reactivateSelectedRecord() {
         this.deleteSelectedRecord(true);
@@ -128,19 +143,19 @@ class ManufacturerController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            "manufacturer": {
+            manufacturer: {
                 ...this.domain.currentSelectedRecord,
-                "RStatus": reactivate ? 'A' : 'I'
+                RStatus: reactivate ? 'A' : 'I'
             },
-            "businessUnit": this.userData.businessUnit,
-            "isNew":        false
+            businessUnit: this.userData.businessUnit,
+            isNew:        false
         };
 
-        this.manufacturerService.saveOrUpdateRecord(params).then(data => {
-            if (data.message) {
+        this.manufacturerService.saveOrUpdateRecord(params).subscribe(data => {
+            if (data?.message) {
                 let message = data.message;
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningManufacturer').modal('show');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -149,28 +164,28 @@ class ManufacturerController extends ComponentController {
 
     removeFromGrid() {
         this.domain.currentManufacturerGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !lodash.isEqual(record, this.domain.currentSelectedRecord));
         if (this.domain.currentManufacturerGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
+            this.domain.currentSelectedRecord = {};
         } else if (this.domain.currentRecordIndex == this.domain.currentManufacturerGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentManufacturerGridResults[this.domain.currentRecordIndex]);
         }
-        this.segmentScope.$broadcast('DELETE_MANUFACTURER_RECORD');
+        this.domain.dispatchEvent('DELETE_MANUFACTURER_RECORD');
     }
 
     createNewManufacturer() {
         this.domain.newRecord = true;
-        this.$state.go('app.codemaintenance.manufacturer.manufacturerformview');
-        this.segmentScope.$broadcast('CREATE_MANUFACTURER_RECORD');
+        this.navToFormView();
+        this.domain.dispatchEvent('CREATE_MANUFACTURER_RECORD');
     }
 
     cancelChanges() {
         this.clearDomainFlags();
-        this.segmentScope.$broadcast('CANCEL_MANUFACTURER_CHANGES');
+        this.domain.dispatchEvent('CANCEL_MANUFACTURER_CHANGES');
     }
 
     clearDomainFlags() {
@@ -180,13 +195,14 @@ class ManufacturerController extends ComponentController {
     }
 
     saveChanges() {
-        this.segmentScope.$broadcast('SAVE_MANUFACTURER_CHANGES');
+        this.domain.dispatchEvent('SAVE_MANUFACTURER_CHANGES');
     }
 
     recordIsEdited() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
+
     checkNavigationValidity() {
         if (this.domain.recordEdited) {
             this.openSaveCancelWarningModal();
@@ -197,38 +213,31 @@ class ManufacturerController extends ComponentController {
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        angular.element('#warningManufacturer').modal('show');
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
     }
 
-    cleanup(eventType, event) {
+    cleanup(eventType, transitionInfo) {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningDepartment').modal('show');
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
-
                 break;
             case "tip:download":
-                doLogout = false;
+                return false;
                 break;
-            case "unloadHandler": {
+            case "unloadHandler":
                 super.cleanup("unloadHandler");
                 break;
-            }
             case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 }
-
-export default ManufacturerController;

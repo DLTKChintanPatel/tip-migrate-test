@@ -38,25 +38,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
             this.validateUnAuthorizedAccess("MDfrmProcess953", "NOT_AUTHORIZED");
             this.domain.viewOnly = this.userData.menuAccessMap.MDfrmProcess953.accessType == 'E' ? false : true;
     }
-
-    //     let self = this;
-    //     $scope.$on('UPDATE_LANG', function ( ) {
-    //         self.vari = self.dataService.returnLanguage();
-    //     });
-    //     $scope.$on('tip:logout', ( ) => {
-    //         $log.info("ProcessCodeController tip:logout");
-    //         this.removeOrAddListeners(false);
-    //         var doLogout = this.cleanup("tip:logout");
-    //         if ( angular.isUndefined(doLogout) ) {
-    //             doLogout = true;
-    //         }
-    //         if (doLogout) {
-    //             this.logout(true);
-    //         } else {
-    //             this.springlogout();
-    //         }
-    //     });
-    // }
     
     ngOnInit(): void {
         super.onInit();    

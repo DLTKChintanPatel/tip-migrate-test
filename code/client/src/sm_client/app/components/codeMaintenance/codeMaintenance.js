@@ -59,7 +59,7 @@ import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
-import manufacturer from './manufacturer/manufacturer';
+// import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 import project from './project/project';
 import standardText from './standardText/standardText';
@@ -134,7 +134,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
-    manufacturer.name,
+    // manufacturer.name,
     // criteriaClassification.name,
     project.name,
     standardText.name,
