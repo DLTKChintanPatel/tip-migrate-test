@@ -96,6 +96,10 @@ import { GPlanningTypeUpdateRequestDTO } from './dto/gPlanningTypeUpdateRequestD
 import { GPlanningTypeResponseDTO } from './dto/gPlanningTypeResponseDTO.model';
 import { GPlanningTypeRequestDTO } from './dto/gPlanningTypeRequestDTO.model';
 import { GPlanningTypeResponseListDTO } from './dto/gPlanningTypeResponseListDTO.model';
+import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
+import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
+import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
+import { GetContractListRequestDTO } from './dto/getContractListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -383,6 +387,14 @@ export class AngularDataService {
 
     listPlanningTypes(params: GPlanningTypeRequestDTO) {
         return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
+    }
+
+    saveOrUpdateProject(params: ProjectUpdateRequestDTO) {
+        return this.doPut<ProjectUpdateResponseDTO>("cm/updateSaveProject", params);
+    }
+
+    getProjectListForCodeMaintenance(params: GetContractRequestDTO ) {
+        return this.doPut<GetContractListRequestDTO>('find/contract', params);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
+// LINT_TAG CC00B7F5A5744BB159C4F55E352DC8B91829038DB758C1BC45015151891A26D0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -64,7 +64,6 @@ import repair from './repair/repair';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 import criteriaStatus from './criteriaStatus/criteriaStatus';
-import project from './project/project';
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
@@ -144,7 +143,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     manufacturer.name,
     criteriaClassification.name,
     criteriaStatus.name,
-    project.name,
     standardText.name,
     inspectionLevel.name,
     sampleAdjust.name,

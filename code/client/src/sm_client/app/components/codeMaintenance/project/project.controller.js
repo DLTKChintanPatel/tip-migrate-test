@@ -1,4 +1,4 @@
-// LINT_TAG F9B2A055E96A8FB3BA25669921C9FEB40EB4BF04D4FA7FB96E7C83F74EF5D63D
+// LINT_TAG 2CD0C968F1BA3C60120E29E75E120DA27AF5261F9A0E184E140C34306C01A47C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -82,7 +82,7 @@ class ProjectController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('PROJECT_RECORD_CHANGED');
+        this.domain.dispatchEvent('PROJECT_RECORD_CHANGED');
     }
 
     canAdd() {
@@ -158,23 +158,23 @@ class ProjectController extends ComponentController {
                 this.domain.currentRecordIndex--;
             }
             this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];
-            this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
+            this.domain.dispatchEvent('DELETE_PROJECT_RECORD');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.$state.go('app.codemaintenance.project.projectquery');
+            this.uiRouter.stateService.go('app.codemaintenance.project.projectquery');
         }
     }
 
     createNewProject() {
         this.domain.newRecord = true;
-        this.$state.go('app.codemaintenance.project.projectformview');
-        this.segmentScope.$broadcast('CREATE_PROJECT_RECORD');
+        this.uiRouter.stateService.go('app.codemaintenance.project.projectformview');
+        this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
     }
 
     cancelChanges() {
         this.clearDomainFlags();
-        this.segmentScope.$broadcast('CANCEL_PROJECT_CHANGES');
+        this.domain.dispatchEvent('CANCEL_PROJECT_CHANGES');
     }
 
     clearDomainFlags() {
@@ -184,7 +184,7 @@ class ProjectController extends ComponentController {
     }
 
     saveChanges() {
-        this.segmentScope.$broadcast('SAVE_PROJECT_CHANGES');
+        this.domain.dispatchEvent('SAVE_PROJECT_CHANGES');
     }
 
     recordIsEdited() {

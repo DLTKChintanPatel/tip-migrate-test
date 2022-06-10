@@ -1,4 +1,4 @@
-// LINT_TAG 55D64DD3012C4C04D007548D159EFE616909F9B52120E3866C086F0425C66629
+// LINT_TAG DCB2413F76767FF8041786166A42031D7EA8C1A82C1E37C86BC3C993A3F34ADE
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -37,7 +37,7 @@ class ProjectQueryController extends ProjectController {
             "priorityRating":  this.domain.queryData.priorityRating,
             "contractType":    this.domain.queryData.contractType,
             "appliesToFracas": this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
-            "RStatus":         this.domain.active == true ? "A" : "I",
+            "rStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
             "loginId":         this.userData.loginId,
             "queryLbu":        this.domain.queryData.usingChildren
@@ -60,7 +60,7 @@ class ProjectQueryController extends ProjectController {
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.$state.go('app.codemaintenance.project.projectlist');
+                    this.uiRouter.stateService.go('app.codemaintenance.project.projectlist');
                 }
             });
     }

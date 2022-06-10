@@ -1,4 +1,4 @@
-// LINT_TAG CCE2DFB8ACE27161D92D467062F570206BC7AD2DD69F803F9AE1E356607B7F52
+// LINT_TAG 358DC1D0A66A31DCAA180BB04386D1357867460D574DC2C8F8227ABAF329F1A1
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -120,7 +120,7 @@ class ProjectListController extends ProjectController {
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.$state.go('app.codemaintenance.project.projectformview');
+                    this.uiRouter.stateService.go('app.codemaintenance.project.projectformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.currentProjectGridResults.indexOf(e.data);

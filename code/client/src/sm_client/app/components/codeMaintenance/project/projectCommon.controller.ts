@@ -1,0 +1,41 @@
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ProjectDomain} from './Project.domain';
+import BaseComponentController from '../../baseComponent.controller';
+import lodash from 'lodash';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import $log from 'hlog';
+ 
+ 
+export class ProjectCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    projectService: any;
+    domain: ProjectDomain;
+ 
+    constructor(name: string,ProjectService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ProjectDomain: ProjectDomain, rootScope: any) {
+        super(name, dataService, uiRouter, ProjectDomain, rootScope);
+        this.domain = ProjectDomain;
+        this.projectService = ProjectService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent('PROJECT_RECORD_CHANGED');
+    }
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+        this.domain.saveDataDisable = true;
+    }
+    saveChanges() {
+        this.domain.dispatchEvent('SAVE_PROJECT_CHANGES');
+    }
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+    valueChanged() {
+        this.recordIsEdited();
+    }
+}

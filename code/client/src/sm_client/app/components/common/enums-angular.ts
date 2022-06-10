@@ -66,6 +66,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
   PLANNING_TYPE_GRID_GENERIC_NAME =  "planningTypeGridGenericName",
 
+    // MD Project
+  PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer",
+  PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME =  "projectCodeMaintenanceGridGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
