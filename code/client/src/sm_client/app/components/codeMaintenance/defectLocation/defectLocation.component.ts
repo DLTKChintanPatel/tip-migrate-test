@@ -214,11 +214,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent('RECORD_CHANGED');
-    }
-
     allowPrev () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
