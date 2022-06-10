@@ -1,4 +1,4 @@
-// LINT_TAG C212B22136180C536CB2E35FB4AAC6EA03FFF92E75C49F60466D1E91EC07EC94
+// LINT_TAG 54CDE2C280C94A66088361F4678191337C4E560A6F98E809AD65A6FA3BC8ABAD
 'use strict';
 import $log from 'hlog';
 import Enums from '../enums';
@@ -50,9 +50,9 @@ class FileFormController {
         if (fileParams.nameMatch) {
             dzp.accept = function(file, done) {
                 if (file.name !== fileParams.nameMatch ) {
-                    let split = fileParams.nameMatch.split('.');
-                    let filename = split[0];
-                    let extension = split[1];
+                    let indexOfExtension =  fileParams.nameMatch.lastIndexOf('.');
+                    let filename = fileParams.nameMatch.substring(0, indexOfExtension);
+                    let extension = fileParams.nameMatch.substring(indexOfExtension + 1);
                     let newFileParams;
                     if (extension == extension.toUpperCase()) {
                         newFileParams = filename + '.' + extension.toLowerCase();

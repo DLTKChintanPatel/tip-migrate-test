@@ -1,4 +1,4 @@
-// LINT_TAG A157373BA996E53E798E409F94AFBE402B55260AA2B01F95375F820FC1393466
+// LINT_TAG 5CD3E9EDE303F0AD0A21B289BC6495417C635003AF1B22784BEB6589FE96D117
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -265,7 +265,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         && (record.workOrder == header.workOrder))
         && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
         && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        ) && self.isEditableBasedOnHoldStep()
+        )
         && self.isEditableBasedOnOpStep();
     }
 
