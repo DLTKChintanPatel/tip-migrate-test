@@ -11,7 +11,7 @@ import {UIRouter} from '@uirouter/angular';
 import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.model';
 import lodash from "lodash"
 import angular from 'angular';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -45,8 +45,8 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         this.apprRejectListService = apprRejectListService;
 
         this.domain = apprRejectdomain;
-        this.apprRejectListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PRODUCT_GROUP_LIST_GRID_CONTAINER;
-        this.apprRejectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PRODUCT_GROUP_LIST_GRID_GENERIC_NAME;
+        this.apprRejectListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_CONTAINER;
+        this.apprRejectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_GENERIC_NAME;
         
         this.activate();
     }

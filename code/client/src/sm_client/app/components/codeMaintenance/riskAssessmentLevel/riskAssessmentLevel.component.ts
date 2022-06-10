@@ -1,0 +1,163 @@
+// LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { RiskAssessmentLevelDomain } from './riskAssessmentLevel.domain';
+import { RiskAssessmentLevelService } from './riskAssessmentLevel.service';
+import { RiskAssessmentLevelCommonController } from './riskAssessmentLevelCommon.controller';
+
+@Component({
+    selector: 'risk-assessment-level',
+    templateUrl: './riskAssessmentLevel.html'
+  })
+export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
+    riskAssessmentLevelService: RiskAssessmentLevelService;
+    dataSerice: DataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('riskAssessmentLevel', dataService, uiRouter, riskAssessmentLevelDomain, rootScope);
+        this.riskAssessmentLevelService = riskAssessmentLevelService;
+        this.dataService = dataService;
+        this.domain = riskAssessmentLevelDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+
+        this.domain.viewOnly = this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType == 'E' ? false : true;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getLoginIdRelationByModule( allRelations, module ) {
+        let relationForModule = allRelations.filter( relation => {
+            return relation.appliesToModule == module;
+        });
+        return relationForModule;
+    }
+
+    updateRecord(record, newStatus) {
+        let idx = this.domain.gridDataResults.findIndex( function(elem) {
+            return (elem.riskAssessmentLevel == record.riskAssessmentLevel && elem.businessUnit == record.businessUnit);
+        });
+
+        let done = false;
+        let params = lodash.cloneDeep(record);
+        params.RStatus = newStatus;
+        params.reactivating = newStatus == "A" ? true : false;
+        this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params)
+            .subscribe( data => {
+                $log.info("saveRiskAssessmentLevelData:", data);
+                if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if ( idx >= 0 ) {
+                        this.domain.originalGridData.splice(idx, 1);
+                        if (this.domain.gridDataResults.length > 0) {
+                            this.domain.currentRecordIndex = 0;
+                            this.setRecord(this.domain.gridDataResults[0]);
+                        } else {
+                            this.domain.currentRecordIndex = -1;
+                            this.domain.currentSelectedRecord = {};
+                        }
+                    }
+                }
+            });
+    }
+
+    // save data
+    saveData() {
+        this.domain.dispatchEvent('SAVE_DATA');
+    }
+
+    cancelData() {
+        this.domain.saveCancel();
+        this.domain.dispatchEvent('CANCEL_DATA');
+    }
+
+    createRecord() {
+        $log.info("createRecord");
+        this.domain.createRecord();
+        this.uiRouter.stateService.go('app.codemaintenance.riskassessmentlevel.riskassessmentlevelformview');
+        this.domain.dispatchEvent('CREATE_RECORD');
+    }
+
+    deleteRecord() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "I");
+                }
+            });
+            this.domain.dispatchEvent('DELETE_RECORD');
+    }
+
+    reactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                    // this.domain.dispatchEvent('REACTIVATE_RECORD');
+                }
+            });
+    }
+
+    prevRecord() {
+        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.gridDataResults && this.domain.gridDataResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+            this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent('RECORD_CHANGED');
+    }
+
+    allowPrev () {
+        return ( this.domain.gridDataResults && this.domain.gridDataResults.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.gridDataResults && this.domain.gridDataResults.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.gridDataResults.length - 1 ) ) ? true : false;
+    }
+}

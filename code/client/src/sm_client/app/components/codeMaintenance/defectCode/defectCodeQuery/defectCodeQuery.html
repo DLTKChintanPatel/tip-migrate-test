@@ -3,7 +3,6 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <!-- <span ng-if="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span> -->
                 <span *ngIf="showChildBUCheckBox()">
                     <dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>

@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfig } from './grid.types';
@@ -6,12 +6,19 @@ import { GridHelper } from './gridHelper.util';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ShownEvent } from 'devextreme/ui/popup';
 import dxDateBox from 'devextreme/ui/date_box';
+import { Workbook } from 'exceljs';
+import { saveAs } from 'file-saver';
+import { exportDataGrid } from 'devextreme/excel_exporter';
+
+export type TipGridDxTemplates = {
+    templateName: string,
+    template: TemplateRef<any>
+}
 
 @Component({
   selector: 'tip-grid-angular',
   templateUrl: './grid.html'
 })
-
 export class GridComponent implements OnInit{
   @Input() results: DxDataGridComponent["dataSource"];
   @Input() gridConfig: TipGridConfig<any>;
@@ -19,6 +26,7 @@ export class GridComponent implements OnInit{
   @Input() stateGenericName: string;
   @Input() lang: any;
   @Input() gridHelper?: GridHelper;
+  @Input() templates?: TipGridDxTemplates[]
   @ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
   warningMessage: string;
   
@@ -162,27 +170,22 @@ export class GridComponent implements OnInit{
         },
         "onExporting": function(e) {
             console.info( 'onExporting super' );
-            e.component.getDataSource().items()
-            let gridData = lodash.get(e, 'component._options.dataSource', []);
-            try {
-                if (gridData.length <= 0) {
-                    gridData = e.component.getDataSource().items();
-                }
-            } catch (ex) {
-                gridData = [];
+            let fileName: string = e.component.option('export.fileName');
+            if(!fileName) {
+                fileName = "DataFile";
             }
-
-            for ( let idx = 0; idx < gridData.length; idx++) {
-                let columnList = Object.keys(gridData[idx]);
-
-                for (let i = 0; i < columnList.length; i++) {
-                //Removing null character from string data only
-                    if (typeof gridData[idx][columnList[i]] === "string") {
-                        gridData[idx][columnList[i]] = gridData[idx][columnList[i]].toString().replace('\0', "");
-                    }
-                }
-            }
-            e.component.option("dataSource", gridData);
+            const workbook = new Workbook();
+            const worksheet = workbook.addWorksheet(fileName);
+            exportDataGrid({
+                component: e.component,
+                worksheet,
+                autoFilterEnabled: true,
+            }).then(() => {
+                workbook.xlsx.writeBuffer().then((buffer) => {
+                    saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
+                });
+            });
+            e.cancel = true;
         },
         "onContextMenuPreparing": function(e) {
             let dataGrid = e.component;

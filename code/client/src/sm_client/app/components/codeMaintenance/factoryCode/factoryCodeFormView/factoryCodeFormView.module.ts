@@ -4,11 +4,13 @@ import { UIRouterModule } from '@uirouter/angular';
 import { factoryCodeFormViewState } from './factoryCodeFormView.state';
 import { FactoryCodeFormView } from './factoryCodeFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
     imports: [
         FormsModule,
         TipAttributeDirectivesModule,
+        CommonModule,
         UIRouterModule.forChild({
             states: [
                 factoryCodeFormViewState

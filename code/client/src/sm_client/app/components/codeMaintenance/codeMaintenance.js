@@ -1,4 +1,4 @@
-// LINT_TAG 9617B19559464A69F15181B699BFB1BFE6DC30E74C556CFA720EDA8BF7C77A76
+// LINT_TAG 7481D44694B8C19AD411EC39886CD896B8077724AE13DA30223B6BDE674C8D7D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,7 +21,6 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
-import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
@@ -79,11 +78,9 @@ import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
 import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
-import productSubgroup from './productSubgroup/productSubgroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-import endUsePartModel from './endUsePartModel/endUsePartModel';
 //import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
@@ -108,7 +105,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     causeCode.name,
     correctiveActionCode.name,
     dispositionCode.name,
-    defectLocation.name,
     standardClosure.name,
     standardDisposition.name,
     taskCode.name,
@@ -161,10 +157,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     repairOrder.name,
     mdTaskCode.name,
     // productGroup.name,
-    productSubgroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    endUsePartModel.name,
     //mdCategoryCode.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,

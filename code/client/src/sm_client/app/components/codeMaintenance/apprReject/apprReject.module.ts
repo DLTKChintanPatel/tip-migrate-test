@@ -3,9 +3,9 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { ApprReject } from "./apprReject.component";
 import { ApprRejectState} from './apprReject.state';
-import { ApprRejectFormViewModule } from "../apprReject/apprRejectFormView/apprRejectFormView.module";
-import { ApprRejectListModule } from "../apprReject/apprRejectList/apprRejectList.module";
-import { ApprRejectQueryModule } from "../apprReject/apprRejectQuery/apprRejectQuery.module";
+import { ApprRejectFormViewModule } from "./apprRejectFormView/apprRejectFormView.module";
+import { ApprRejectListModule } from "./apprRejectList/apprRejectList.module";
+import { ApprRejectQueryModule } from "./apprRejectQuery/apprRejectQuery.module";
 @NgModule({
   imports: [
     CommonModule,

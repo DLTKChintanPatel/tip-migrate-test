@@ -1,4 +1,4 @@
-// LINT_TAG 417022D201855AA98E7A4A753E4F99783F1C6AA1E85C2D4242D589CADCF5FAF6
+// LINT_TAG BC7A8FF4E8CD0B11A65732C556D1892CE35D127326CEFBA0ADD09C0FB91A606
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -218,6 +218,7 @@ let appModule = angular.module( 'app', [
         $rootScope.$on( '$stateChangeSuccess', function ( event, toState, toParams, fromState, fromParams, error ) {
             event.preventDefault();
             $state.previousState = fromState;
+            $rootScope.previousState = fromState;
             $log.info( 'Calling LAYOUT set link' );
             Layout.setAngularJsSidebarMenuActiveLink( 'match', null, $state ); // activate selected link in the sidebar menu
             //scroll to top.

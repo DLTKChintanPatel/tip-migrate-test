@@ -1,22 +1,22 @@
 <div class="white-bk">
   <div class="row margin-btn-rows">
       <div class="col-md-4 col-sm-4">
-          <h4>{{ vm.vari[0].PLANNING_TYPE}}</h4>
+          <h4>{{ vari[0].PLANNING_TYPE}}</h4>
       </div>
       <div class="col-md-8 col-sm-8">
           <div class="pull-right">
-              <button class="btn" title="Beginning" ng-disabled="vm.disablePrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-              <button class="btn" title="Back" ng-disabled="vm.disablePrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-              <button class="btn" title="Forward" ng-disabled="vm.disableNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-              <button class="btn" title="End" ng-disabled="vm.disableNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+              <button class="btn" title="Beginning" [disabled]="disablePrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+              <button class="btn" title="Back" [disabled]="disablePrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+              <button class="btn" title="Forward" [disabled]="disableNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+              <button class="btn" title="End" [disabled]="disableNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-              <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmPlanningType953 && vm.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.createNewPlanningType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-              <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+              <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmPlanningType953 && userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E')" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewPlanningType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+              <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+              <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+              <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
               
-              <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-              <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-              
-              <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPlanningType953 && vm.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.reactivatePlanningType()">{{ vm.vari[0].REACTIVATE }}</i></button>               
+              <button *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" [disabled]="domain.isScreenReadOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivatePlanningType()">{{vari[0].REACTIVATE}}</button>             
           </div>
       </div>
   </div>
@@ -24,22 +24,22 @@
 <div id="print-view-container">
   <div class="Header-drawable-wrapper">
       <ul class="nav nav-tabs" role="tablist">
-          <li role="presentation" ui-sref-active="active">
-              <a id="tab_7_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.planningtype.planningtypequery" aria-controls="tab_disposition"
+          <li role="presentation" uiSrefActive="active">
+              <a id="tab_7_query" class="inner_tab wrap-lablel" uiSref="app.masterdata.planningtype.planningtypequery" aria-controls="tab_disposition"
                   role="tab">
-                  {{vm.vari[0].QUERY}}
+                  {{vari[0].QUERY}}
               </a>
           </li>
-          <li role="presentation" ui-sref-active="active">
-              <a id="tab_7_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.planningtype.planningtypelist" aria-controls="tab_disposition"
+          <li role="presentation" uiSrefActive="active">
+              <a id="tab_7_list" class="inner_tab wrap-lablel" uiSref="app.masterdata.planningtype.planningtypelist" aria-controls="tab_disposition"
                   role="tab">
-                  {{vm.vari[0].LIST}}
+                  {{vari[0].LIST}}
               </a>
           </li>
-          <li role="presentation" ui-sref-active="active">
-              <a id="tab_7_form_view" ng-attr-title="{{vm.vari[0].PLANNING_TYPE}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.planningtype.planningtypeformview" aria-controls="tab_disposition"
+          <li role="presentation" uiSrefActive="active">
+              <a id="tab_7_form_view" class="inner_tab wrap-lablel" uiSref="app.masterdata.planningtype.planningtypeformview" aria-controls="tab_disposition"
                   role="tab">
-                  {{vm.vari[0].PLANNING_TYPE}}
+                  {{vari[0].PLANNING_TYPE}}
               </a>
           </li>
       </ul>

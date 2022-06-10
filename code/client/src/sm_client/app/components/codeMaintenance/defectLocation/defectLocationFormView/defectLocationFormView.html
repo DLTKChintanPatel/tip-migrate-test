@@ -2,88 +2,88 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
-                <input type="text" maxlength="25" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" ng-model="vm.record.defectLocation" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:0')" >
-            </div><!--This was here for some reason "Query_Grid_Manager"-->
+                <label class="wrap-lablel">{{vari[0].DEFECT_LOCATION}}</label>
+                <input type="text" maxlength="25" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
+                class="form-control" [(ngModel)]="record.defectLocation" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:0')" >
+            </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
-                class="form-control" ng-model="vm.record.defectLocDesc" ng-change="vm.domain.recordIsEdited()" autocomplete="off"  name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:1')" />
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="40" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                class="form-control" [(ngModel)]="record.defectLocDesc" (change)="domain.recordIsEdited()" autocomplete="off"  name="none"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:1')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'BUSINESS_UNIT', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:2')" >
+                <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'BUSINESS_UNIT', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:3')" >
+                <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:3')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:4')" >
+                <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:4')" >
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit">
         <div class="row">
             <div class="col-lg-6 col-md-10 col-sm-12">
                 <div class="tipitem margin-betn-divs">
                     <div class="row">
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:5')" />
+                                <label>{{vari[0].APPLIES_TO_CA}}</label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCa"
+                                (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:5')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE}}">{{vm.vari[0].APPLIES_TO_NC_NAME}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_NAME, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:6')" />
+                                <label>{{vari[0].APPLIES_TO_NC_NAME}}</label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
+                                (focus)="helpModalListener(vari[0].APPLIES_TO_NC_NAME, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:6')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].APPLIES_TO_SFE}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToSfe"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SFE, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:7')" />
+                                <label>{{vari[0].APPLIES_TO_SFE}}</label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSfe"
+                                (focus)="helpModalListener(vari[0].APPLIES_TO_SFE, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:7')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}">{{vm.vari[0].APPLIES_TO_IP}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:8')" />
+                                <label>{{vari[0].APPLIES_TO_IP}}</label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
+                                (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:8')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_RECEIVING_INSPECTION}}">{{vm.vari[0].APPLIES_TO_RI}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToRi"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_RI, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:9')"/>
+                                <label>{{vari[0].APPLIES_TO_RI}}</label>
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToRi"
+                                (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:9')"/>
                             </div>
                         </div>
                     </div>

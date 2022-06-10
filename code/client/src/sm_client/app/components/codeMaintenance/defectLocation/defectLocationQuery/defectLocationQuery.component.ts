@@ -1,0 +1,89 @@
+// LINT_TAG 6606E838657D2536F04A462B8A7A899D4FF59F2C2426849B70B3AB726CC0EF66
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { DefectLocationQueryService } from './defectLocationQuery.service';
+import { DefectLocationDomain } from '../defectLocation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import { DefectLocationCommonController } from '../defectLocationCommon.controller';
+import { DefectLocationListRequestDTO } from '../../../../common/dataservice/dto/defectLocationListRequestDTO.model';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+
+@Component({
+	selector: 'defect-location-query',
+	templateUrl: './defectLocationQuery.html'
+  })
+export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
+    defectLocationQueryService: DefectLocationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: DefectLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    constructor(defectLocationQueryService: DefectLocationQueryService, dataService: DataService, 
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("defectLocationQuery", dataService, uiRouter, defectLocationDomain, rootScope);
+        
+        this.defectLocationQueryService = defectLocationQueryService;
+        this.dataService = dataService;
+        this.domain = defectLocationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.active = true;
+        this.domain.queryData = {
+            usingChildren: false
+        };
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params: DefectLocationListRequestDTO = {
+            "rStatus":        this.domain.active == true ? "A" : "I",
+            "businessUnit":   this.userData.businessUnit,
+            "defectLocation": {
+                "appliesToCa":    prepareCheckboxParams(this.domain.queryData, "appliesToCa"),
+                "appliesToIp":    prepareCheckboxParams(this.domain.queryData, "appliesToIp"),
+                "appliesToNc":    prepareCheckboxParams(this.domain.queryData, "appliesToNc"),
+                "appliesToRi":    prepareCheckboxParams(this.domain.queryData, "appliesToRi"),
+                "appliesToSfe":   prepareCheckboxParams(this.domain.queryData, "appliesToSfe"),
+                "defectLocation": this.domain.queryData.defectLocation,
+                "defectLocDesc":  this.domain.queryData.defectLocDesc,
+            },
+            "queryLbu": this.domain.queryData.usingChildren
+        };
+        this.defectLocationQueryService.getDefectLocationList( params )
+            .subscribe(data => {
+                $log.info( 'getDefectLocationList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.defectRecordList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.navToListTab();
+                }
+            } );
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+}

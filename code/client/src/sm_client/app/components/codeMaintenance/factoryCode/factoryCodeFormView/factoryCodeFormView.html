@@ -4,7 +4,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
-                <span class="red-color" ng-hide="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true">*</span>
+                <span class="red-color" [hidden]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true">*</span>
                 <input type="text" maxlength="10" id="factoryCode" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
                 class="form-control" [(ngModel)]="record.factoryCode" (change)="domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:0')" >
@@ -108,7 +108,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" [value]="getDate(record.dateRevised)" readonly name="none"
+                    <input type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
                         autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:10')" >
                 </div>
             </div>

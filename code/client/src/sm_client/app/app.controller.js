@@ -1,4 +1,4 @@
-// LINT_TAG C652082653F319729D1AC3FAD381C474344DB47211DDF88DDEECFE78A0DE0546
+// LINT_TAG D0C46853A984579F389B19E646352F32B0C6274B2BB800A63A5DDFCF457D0BEE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5686,8 +5686,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
                                         "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-                                        "parentName": "app.mdriskassessmentlevel",
+                                        "url":        "app.codemaintenance.riskassessmentlevel.riskassessmentlevelquery",
+                                        "parentName": "app.codemaintenance.riskassessmentlevel",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
                                         "module":     "MD"
                                     },

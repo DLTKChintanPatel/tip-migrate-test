@@ -13,3 +13,7 @@ export function objectIsEmpty(obj: any) {
 export function isNullOrEmptyZeroAsNotNull(field: any) {
     return field == undefined || field == null || field === "";
 }
+
+ export function isNullOrUndefined(field) {
+    return (field == null || field == undefined);
+}

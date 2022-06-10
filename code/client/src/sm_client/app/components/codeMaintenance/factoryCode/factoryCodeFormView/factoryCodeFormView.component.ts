@@ -10,7 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils'
 import { FactoryCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
 import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode.model';
 
@@ -142,18 +141,31 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
         super.onDestroy();
     }
 
-    /** This module is all kinds of screwed up, needed to add this to compile this module during conversion to Angular 13.
-     * Will remove after completing full migration and refactoring of module.
-     */
-    getDate(date: string): string {
-        return dateToFrmtDateDetailedWithoutAmPm(date)
-    }
-
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
         if (action) {
             action();
         }
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

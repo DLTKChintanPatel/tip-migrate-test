@@ -15,8 +15,15 @@ import {FracasModule} from "./fracas/fracas.module";
 import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
+import { DefectLocationModule} from "./defectLocation/defectLocation.module";
+import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
+import { PartGroupModule } from "./partGroup/partGroup.module";
+import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
+import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
 import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
 import { ApprRejectModule } from "./apprReject/apprReject.module"
+
 
 @NgModule({
   imports: [
@@ -26,16 +33,22 @@ import { ApprRejectModule } from "./apprReject/apprReject.module"
     PartCriticalityCodeModule,
     ActionModule,
     DefectCodeModule,
- MDCategoryCodeModule,
-ComplaintCodeModule,
+    MDCategoryCodeModule,
+    ComplaintCodeModule,
     FindingCodeModule,
     DesignAuthorityModule,
     FactoryCodeModule,
     FracasModule,
- BinLocationModule,
- ProductGroupModule,
+    BinLocationModule,
+    ProductGroupModule,
     WorkCenterModule,
-    CriteriaClassificationModule,
+    DefectLocationModule,
+    ProductSubgroupModule,
+    PartGroupModule,
+    PlanningTypeModule,
+    EndUsePartModelModule,
+    RiskAssessmentLevelModule,
+ CriteriaClassificationModule,
     ApprRejectModule,
   ],
   entryComponents: []

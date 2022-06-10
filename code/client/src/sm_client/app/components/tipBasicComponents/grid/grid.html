@@ -9,20 +9,30 @@
     [columnAutoWidth]="gridConfig.columnAutoWidth"
     [columnResizingMode]="gridConfig.columnResizingMode"
     [customizeColumns]="gridConfig.customizeColumns"
+    [focusedRowEnabled]="gridConfig.focusedRowEnabled"
     [height]="gridConfig.height"
     [rowAlternationEnabled]="gridConfig.rowAlternationEnabled"
     [wordWrapEnabled]="gridConfig.wordWrapEnabled"
     (onCellClick)="gridConfig.onCellClick && gridConfig.onCellClick($event)"
     (onContextMenuPreparing)="gridConfig.onContextMenuPreparing && gridConfig.onContextMenuPreparing($event)"
     (onContentReady)="gridConfig.onContentReady && gridConfig.onContentReady($event)"
+    (onEditorPreparing)="gridConfig.onEditorPreparing && gridConfig.onEditorPreparing($event)"
+    (onEditingStart)="gridConfig.onEditingStart && gridConfig.onEditingStart($event)"
     (onExporting)="gridConfig.onExporting && gridConfig.onExporting($event)"
+    (onInitNewRow)="gridConfig.onInitNewRow && gridConfig.onInitNewRow($event)"
     (onRowClick)="gridConfig.onRowClick && gridConfig.onRowClick($event)"
+    (onRowInserted)="gridConfig.onRowInserted && gridConfig.onRowInserted($event)"
+    (onRowInserting)="gridConfig.onRowInserting && gridConfig.onRowInserting($event)"
+    (onRowRemoved)="gridConfig.onRowRemoved && gridConfig.onRowRemoved($event)"
     (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)">
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
         [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
     </dxo-column-chooser>
+    
+    <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating">
+    </dxo-editing>
 
     <dxo-export *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.export.enabled"
         [fileName]="gridConfig.export.fileName" [allowExportSelectedData]="gridConfig.export.allowExportSelectedData">
@@ -62,6 +72,18 @@
     <dxo-toolbar *ngIf="gridConfig.toolbar" [items]="gridConfig.toolbar.items"></dxo-toolbar>
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
+    <ng-content></ng-content>
+    
+    <ng-container *ngIf="templates">
+        <ng-container *ngFor="let template of templates">
+            <div *dxTemplate="let options of template.templateName">
+                <ng-template
+                    [ngTemplateOutlet]="template.template"
+                    [ngTemplateOutletContext]="{options: options}">
+                </ng-template>
+            </div>
+        </ng-container>
+    </ng-container>
 </dx-data-grid>
 
 <div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">

@@ -9,7 +9,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
 import $log from 'hlog';
 
@@ -26,7 +25,6 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     newDefectCodeRecord: any;
     record: any;
     vari: any[];
-    dateToFrmtDateDetailedWithoutAmPm: any;
 
     constructor(defectCodeFormViewService: DefectCodeFormViewService, dataService: DataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -36,7 +34,6 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
         
         this.defectCodeFormViewService = defectCodeFormViewService;
         this.domain = defectCodeDomain;
-        this.dateToFrmtDateDetailedWithoutAmPm = dateToFrmtDateDetailedWithoutAmPm;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.record = {};

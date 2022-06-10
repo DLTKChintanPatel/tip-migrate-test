@@ -1,10 +1,9 @@
 // LINT_TAG F15A096EFC12706D08673D61EAFDC708841B22B5B3DCB7B4C95BD2EE7B71E5E5
 'use strict';
 import $log from 'hlog';
-import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, getAllSortOptions, gridDoubleClick } from './../../../grid/grid.controller';
+import { gridDoubleClick } from './../../../grid/grid.controller';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FactoryCodeListService } from './factoryCodeList.service';
 import DataService from '../../../../common/dataservice/dataService';
@@ -15,7 +14,6 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode.model';
 
 @Component({
     selector: 'factory-code-list',
@@ -94,7 +92,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     updateGridRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
     getListGridConfigs () {

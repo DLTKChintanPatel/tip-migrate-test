@@ -52,7 +52,8 @@ export class TipGridDataSource<T> {
                 this.setResultantList(resultantList);
                 if (!objectIsEmpty(resultantList)) {
                     currentSelectedIndex = this.getNewSelectedIndexIfNothingSelected();
-                    this.setCurrentSelectedRecord(resultantList[currentSelectedIndex]);
+                    currentSelectedRecord = resultantList[currentSelectedIndex];
+                    this.setCurrentSelectedRecord(currentSelectedRecord);
                 } else {
                     currentSelectedIndex = -1;
                 }

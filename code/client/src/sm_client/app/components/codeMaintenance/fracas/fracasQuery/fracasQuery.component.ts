@@ -6,7 +6,6 @@ import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {FracasQueryService} from "./fracasQuery.service";
-import {FracasService} from "../fracas.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasCommonController} from "../fracasCommon.controller";
 import {FracasIdentifierListRequestDTO} from "../../../../common/dataservice/dto/fracasIdentifierListRequestDTO.model";

@@ -50,9 +50,42 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
   FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
 
-  //MD > Criteria Classification
+  // MD > Defect Location
+  MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer",
+  MD_DEFECT_LOCATION_GENERIC_NAME = "mdDefectLocationGridGenericName",
+
+  // MD Product Subgroup
+  MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer",
+  MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName",
+
+  // MD Part Group
+  PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
+  PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_CONTAINER = 'partGroupClauseCodeRelationGridContainer',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_GENERIC_NAME = 'partGroupClauseCodeRelationGridGenericName',
+
+
+  // MD Planning Type
+  PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
+  PLANNING_TYPE_GRID_GENERIC_NAME =  "planningTypeGridGenericName",
+
+  // MD > End Use Part/Model
+  END_USE_PART_MODEL_LIST_GRID_CONTAINER = "endUsePartModelGridContainer",
+  END_USE_PART_MODEL_LIST_GRID_GENERIC_NAME = "endUsePartModelListGridGenericName",
+
+  //END USE PART MODEL LOGINID LIST GRID
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
+  END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+
+//MD > Criteria Classification
   CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
   CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
+
+  //MD > Approval Reject Reason
+  APPR_REJECT_LIST_GRID_CONTAINER = "apprRejectGridContainer",
+  APPR_REJECT_LIST_GRID_GENERIC_NAME = "apprRejectGridGenericName",
+
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
