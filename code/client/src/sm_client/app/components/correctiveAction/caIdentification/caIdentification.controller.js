@@ -1,4 +1,4 @@
-// LINT_TAG 59605D4FB4391C7C6571AECBE30019173871D87C11758F09F08CED7A1AAC9808
+// LINT_TAG D5DD5AC1ED22025F0DDD5056DBFCEAFFA99AFD889C93B0EDFDFBA4E8601A2D47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4122,6 +4122,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 data.modLinkSn = modLinkNum;
             }
         });
+        this.dataModified();
     }
 
     openCaTypeChangeModal( confirm ) {
