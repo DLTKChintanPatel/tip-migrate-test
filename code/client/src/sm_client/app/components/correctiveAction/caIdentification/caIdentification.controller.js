@@ -1,4 +1,4 @@
-// LINT_TAG 3F8F878588FE293FDCB1ABA00CA299E536BBB5F133835C07F6E703288EDC8D06
+// LINT_TAG D5DD5AC1ED22025F0DDD5056DBFCEAFFA99AFD889C93B0EDFDFBA4E8601A2D47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3500,7 +3500,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         }
                                         self.caLinkedDocumentModified = true;
                                         self.caLinkedDocumentModifiedRow = cellInfo.row.data;
-                                        this.dataModified();
+                                        self.dataModified();
                                     },
                                 })
                                 .appendTo(cellElement);
@@ -4122,6 +4122,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 data.modLinkSn = modLinkNum;
             }
         });
+        this.dataModified();
     }
 
     openCaTypeChangeModal( confirm ) {
