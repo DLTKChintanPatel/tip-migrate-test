@@ -130,6 +130,10 @@ import {WorkOrderTypeListRequestDTO} from "./dto/workOrderTypeListRequestDTO.mod
 import {WorkOrderTypeListResponseDTO} from "./dto/workOrderTypeListResponseDTO.model";
 import {WorkOrderTypeUpdateRequestDTO} from "./dto/workOrderTypeUpdateRequestDTO.model";
 import {WorkOrderTypeUpdateResponseDTO} from "./dto/workOrderTypeUpdateResponseDTO.model";
+import {ProgramCodeUpdateRequestDTO} from "./dto/programCodeUpdateRequestDTO.model";
+import {ProgramCodeUpdateResponseDTO} from "./dto/programCodeUpdateResponseDTO.model";
+import {ProgramCodeListRequestDTO} from "./dto/programCodeListRequestDTO.model";
+import {ProgramCodeListResponseDTO} from "./dto/programCodeListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -488,6 +492,13 @@ export class AngularDataService {
         return this.doPut<WorkOrderTypeUpdateResponseDTO>('cm/updateSaveWorkOrderType', params);
     }
 
+    saveUpdateProgramCode(params: ProgramCodeUpdateRequestDTO) {
+        return this.doPut<ProgramCodeUpdateResponseDTO>('cm/updateSaveProgramCode', params);
+    }
+
+    getProgramCodeList(params: ProgramCodeListRequestDTO) {
+        return this.doPut<ProgramCodeListResponseDTO>('cm/getProgramCodeList', params);
+    }
 }
 
  

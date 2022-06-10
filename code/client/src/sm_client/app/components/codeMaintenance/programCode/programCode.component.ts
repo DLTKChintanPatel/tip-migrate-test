@@ -1,73 +1,72 @@
 // LINT_TAG 951C14430D46A56A5AFFDF6E829B3C6C371389972176C9E95B98900BA3BFF280
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import {ProgramCodeCommonController} from "./programCodeCommon.controller";
+import DataService from "../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import {ProgramCodeDomain} from "./programCode.domain";
+import {ProgramCodeService} from "./programCode.service";
+import {ProgramCodeUpdateRequestDTO} from "../../../common/dataservice/dto/programCodeUpdateRequestDTO.model";
 
-class ProgramCodeController extends CodeMaintenanceController {
-    constructor(programcodeservice, dataService, $state, programcodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('programCode', dataService, programcodedomain, $state, $stateParams, $q, $scope);
-        this.domain = programcodedomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+@Component({
+    selector: 'program-code',
+    templateUrl: './programCode.html',
+})
+
+export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
+    programCodeService: ProgramCodeService;
+    dataService: DataService;
+    domain: ProgramCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
+    constructor(programCodeService : ProgramCodeService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('programCode', dataService, uiRouter, programCodeDomain, messageDialogBoxService, rootScope);
+        this.programCodeService = programCodeService;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.programCodeService = programcodeservice;
+        this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+    }
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
+    ngOnInit() {
+        super.onInit();
+        this.setAccess();
+        this.domain.onBusinessUnitUpdated(this.userData);
 
-        this.validateUnAuthorizedAccess("MDfrmProgram953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', (event: any) => {
+            this.saveData(event.payload.record);
+        })
+    }
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function ( ) {
-            self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('tip:logout', ( ) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+    ngOnDestroy() {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     saveData(record) {
-        let params = {
+        let params : ProgramCodeUpdateRequestDTO = {
             "isNew":          this.domain.newRecord,
             "programRecord":  record,
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.dataService.saveUpdateProgramCode( params )
-            .then( data => {
+        this.programCodeService.saveUpdateProgramCode( params )
+            .subscribe( data => {
                 $log.info( 'saveUpdateProgramCode: ', data );
-                if ( data.data.message ) {
-                    //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let programRecord = data.data.programRecord;
+                    let programRecord = data.programRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(programRecord);
                         this.domain.gridDataResults.push(programRecord);
@@ -81,7 +80,7 @@ class ProgramCodeController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = programRecord;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -90,30 +89,35 @@ class ProgramCodeController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSegment();
+                }
+            });
     }
 
     deleteSegment() {
-        let params = {
+        let params : ProgramCodeUpdateRequestDTO = {
             "isNew":          false,
             "programRecord":  this.domain.currentSelectedRecord,
             "businessUnit":   this.userData.businessUnit,
@@ -121,15 +125,13 @@ class ProgramCodeController extends CodeMaintenanceController {
         };
         params.programRecord.RStatus = "I";
 
-        this.dataService.saveUpdateProgramCode( params )
-            .then( data => {
+        this.programCodeService.saveUpdateProgramCode( params )
+            .subscribe( data => {
                 $log.info( 'saveUpdateProgramCode: ', data );
-                if ( data.data.message ) {
-                    //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -137,12 +139,12 @@ class ProgramCodeController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
+        let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params : ProgramCodeUpdateRequestDTO = {
                         "isNew":          false,
                         "programRecord":  this.domain.currentSelectedRecord,
                         "businessUnit":   this.userData.businessUnit,
@@ -150,16 +152,14 @@ class ProgramCodeController extends CodeMaintenanceController {
                     };
                     params.programRecord.RStatus = "A";
 
-                    this.dataService.saveUpdateProgramCode( params )
-                        .then( data => {
+                    this.programCodeService.saveUpdateProgramCode( params )
+                        .subscribe( data => {
                             $log.info( 'saveUpdateProgramCode: ', data );
-                            if ( data.data.message ) {
-                                //DUPLICATE_RECORD_IN_OTHER_BU
+                            if ( data.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";
-                                let warningMessage = this.vari[0][data.data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
-                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                                angular.element('#warningMess').modal('show');
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }
@@ -180,7 +180,7 @@ class ProgramCodeController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -211,7 +211,7 @@ class ProgramCodeController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -221,18 +221,4 @@ class ProgramCodeController extends CodeMaintenanceController {
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-
-    navToListTab() {
-        this.$state.go('app.codemaintenance.programcode.programcodelist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.programcode.programcodequery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.programcode.programcodeformview');
-    }
 }
-
-export default ProgramCodeController;

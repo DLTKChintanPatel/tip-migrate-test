@@ -24,6 +24,7 @@ import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentL
 import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
 import { ApprRejectModule } from "./apprReject/apprReject.module"
 import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
+import { ProgramCodeModule } from "./programCode/programCode.module";
 
 
 @NgModule({
@@ -52,6 +53,7 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
     CriteriaClassificationModule,
     ApprRejectModule,
     WorkOrderTypeModule,
+    ProgramCodeModule,
   ],
   entryComponents: []
 })

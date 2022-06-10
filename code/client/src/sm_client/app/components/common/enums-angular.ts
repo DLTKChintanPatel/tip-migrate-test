@@ -88,6 +88,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Work Order Type
   WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer",
   WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName",
+
+  // MD Program Code
+  MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer",
+  MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

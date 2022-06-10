@@ -1,31 +1,34 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}} class="dx-check-box-font-fix"></dx-check-box>
+                </span>
+                <dx-check-box [(value)]="domain.active" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status',
+                 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:0')" ></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.programCode" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:1')" >
+                <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.programDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:2')" >
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.programDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:2')" >
             </div>
         </div>
     </div>
@@ -36,9 +39,10 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                                <div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"
-                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:3')" ></div>
+                                <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
+                                <dx-check-box id="appliesToFracas" [(value)]="domain.queryData.appliesToFracas" (onValueChanged)="checkBoxToggled($event)"
+                                              (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')">
+                                </dx-check-box>
                             </div>
                         </div>
                     </div>
@@ -47,9 +51,10 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
-                                <div id="useAutogenTraceInRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useAutogenTraceInRi"
-                                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Generated_TraceCodes', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:4')" ></div> 
+                                <label>{{vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
+                                <dx-check-box id="useAutogenTraceInRi" [(value)]="domain.queryData.useAutogenTraceInRi" (onValueChanged)="checkBoxToggled($event)"
+                                              (focus)="helpModalListener(vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')">
+                                </dx-check-box>
                             </div>
                         </div>
                     </div>
@@ -58,9 +63,10 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
-                                <div id="useProgramMrbAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useProgramMrbAppr"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Use_Program_to_NCR', 'f88ff3d195d4f40fc1302f7086edb2e93f3776a52f3a544b7e77a7417ffaca2c:5')" ></div>
+                                <label>{{vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
+                                <dx-check-box id="useProgramMrbAppr" [(value)]="domain.queryData.useProgramMrbAppr" (onValueChanged)="checkBoxToggled($event)"
+                                              (focus)="helpModalListener(vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')">
+                                </dx-check-box>
                             </div>
                         </div>
                     </div>
