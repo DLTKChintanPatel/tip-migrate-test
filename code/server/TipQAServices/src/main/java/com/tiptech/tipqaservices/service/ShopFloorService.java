@@ -1,4 +1,4 @@
-// LINT_TAG 958E3145124CAE7CFF3DAF861299B7B465C83E28AF27CF40390C3141875799CF
+// LINT_TAG D0AD5F325F0CB2FCC488E982C4B1149C76D5668F66643479605C19C52FF67761
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3846,6 +3846,7 @@ public class ShopFloorService {
                 }
     
                 response = performCompletionUpdates(session, request, response);
+                tx.commit();
             } catch(Exception ex) {
                 if(tx != null) {
                     tx.rollback();
@@ -4128,6 +4129,7 @@ public class ShopFloorService {
                     updateGroupRecordOnOperationCompletion(session, workOrderGroupRecord, now);
                 }
                 response = performCompletionUpdates(session, request, response);
+                tx.commit();
             } catch(Exception ex) {
                 if(tx != null) {
                     tx.rollback();
