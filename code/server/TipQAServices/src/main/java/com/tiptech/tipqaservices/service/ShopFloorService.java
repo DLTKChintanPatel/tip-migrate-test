@@ -1,4 +1,4 @@
-// LINT_TAG 7C72AF8E7474637A76E372A535E8A80B29B306F080FB30CB393B370A32D88E89
+// LINT_TAG F20AAF611C3FEC268420653A6E25E5F9ADCFD9874CF748A8B9EF81F536BAAA0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2452,7 +2452,7 @@ public class ShopFloorService {
 
         emailSend = notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
                 approvalGrp, templateDescription, operation.getBusinessUnit(), "OPERATION_CODE",
-                recordType, recordNumber, false);
+                recordType, recordNumber, false, session);
 
         return emailSend;
     }
@@ -3876,7 +3876,9 @@ public class ShopFloorService {
                                                              long minStepSn, long groupNoteMtsn, long groupNoteAttachGrp) throws Exception {
         String serialNumber = request.getSerialNumbers().get(serialIndex);
         SnTransCurr snTransCurrRecord = null;
-        snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit(), session);
+        snTransCurrRecord = session != null ?
+                            snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit(), session)
+                            :snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
         if (!isNull(snTransCurrRecord)) {
             populateSnTransCurRecordOnOpCompletion(snTransCurrRecord, request, acIdsBum);
             String batchNumber = null;
@@ -3886,8 +3888,10 @@ public class ShopFloorService {
                     : gSerialAssignDAO.getGSerialAssignRecord(serialNumber, request.getWorkOrderOperationStep().getPartNumber(),
                     request.getCurrentWoOperationStep().getBusinessUnit());
             if (serialRecord != null) {
-                batchRecord = request.getBatchNumber() != null ? batchRecord : shopFloorDAO.getBatchRecordBySerialPkAndSnsn(session, serialRecord.getGSerialAssignPk(),
-                        minStepSn, request.getCurrentWoOperationStep().getBusinessUnit());
+                batchRecord = request.getBatchNumber() != null ? batchRecord : (session != null ?shopFloorDAO.getBatchRecordBySerialPkAndSnsn(session, serialRecord.getGSerialAssignPk(),
+                        minStepSn, request.getCurrentWoOperationStep().getBusinessUnit())
+                        :shopFloorDAO.getBatchRecordBySerialPkAndSnsn( serialRecord.getGSerialAssignPk(),
+                        minStepSn, request.getCurrentWoOperationStep().getBusinessUnit()));
                 if (batchRecord != null) {
                     batchNumber = batchRecord.getBatchNumber();
                 }
@@ -3947,8 +3951,10 @@ public class ShopFloorService {
             }
         } else {
             //Complete all, update all batches in that particular step
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(session, request.getCurrentWoOperationStep().getBusinessUnit());
-            List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(session, minStepSn, businessUnits);
+            List<String> businessUnits = session != null ? businessUnitService.getBusinessUnitList(session, request.getCurrentWoOperationStep().getBusinessUnit())
+                    :businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit()) ;
+            List<SfeBatchRecords> batchRecords = session != null ? shopFloorDAO.getBatchRecordsBySnsn(session, minStepSn, businessUnits)
+                    :  shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnits);
             if (batchRecords != null && batchRecords.size() > 0) {
                 for (SfeBatchRecords record : batchRecords) {
                     record.setStatus("C");
@@ -4251,8 +4257,12 @@ public class ShopFloorService {
     }
 
     public UpdateWorkOrderOperationStepsRequestDTO checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws Exception {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getStepOrder(), "F", null);
+        List<String> businessUnitList = session != null ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = session != null ? workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
+                request.getRouteRev(), false, 0,0,request.getStepOrder(), "F", null)
+                : workOrderDAO.getWorkOrderOperationsItems( request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
+                request.getRouteRev(), false, 0,0,request.getStepOrder(), "F", null);
         operationList = getOpStepsSegmentBasedOnLaunchTypeAndHost(operationList, request.getStepOrder(), request.getStepOrderSub());
 
         boolean stepComplete = true;
