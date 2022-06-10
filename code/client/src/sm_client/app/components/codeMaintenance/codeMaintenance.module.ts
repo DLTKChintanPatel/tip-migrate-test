@@ -11,18 +11,19 @@ import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
-import {FracasModule} from "./fracas/fracas.module";
+import { FracasModule } from "./fracas/fracas.module";
 import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
-import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
 import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
 import { ApprRejectModule } from "./apprReject/apprReject.module"
+import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 
 
 @NgModule({
@@ -48,8 +49,9 @@ import { ApprRejectModule } from "./apprReject/apprReject.module"
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
- CriteriaClassificationModule,
+    CriteriaClassificationModule,
     ApprRejectModule,
+    WorkOrderTypeModule,
   ],
   entryComponents: []
 })

@@ -77,7 +77,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
 
-//MD > Criteria Classification
+  //MD > Criteria Classification
   CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
   CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
 
@@ -85,7 +85,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   APPR_REJECT_LIST_GRID_CONTAINER = "apprRejectGridContainer",
   APPR_REJECT_LIST_GRID_GENERIC_NAME = "apprRejectGridGenericName",
 
-
+  // MD Work Order Type
+  WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer",
+  WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

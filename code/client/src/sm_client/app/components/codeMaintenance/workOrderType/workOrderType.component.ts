@@ -1,74 +1,72 @@
 // LINT_TAG B023FA4577D5A4E513BF299B7BC847F5ECAF6F59F2950033E14787DC3939D894
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import DataService from "../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import {UIRouter} from "@uirouter/angular";
+import {WorkOrderTypeService} from "./workOrderType.service";
+import {WorkOrderTypeDomain} from "./workOrderType.domain";
+import {WorkOrderTypeUpdateRequestDTO} from "../../../common/dataservice/dto/workOrderTypeUpdateRequestDTO.model";
 
-class WorkOrderTypeController extends CodeMaintenanceController {
-    constructor(workordertypeservice, dataService, $state, workordertypedomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('workOrderType', dataService, workordertypedomain, $state, $stateParams, $q, $scope);
-        this.domain = workordertypedomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+@Component({
+    selector: 'work-order-type',
+    templateUrl: './workOrderType.html',
+})
+
+export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
+    workOrderTypeService: WorkOrderTypeService
+    dataService: DataService;
+    domain: WorkOrderTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(workOrderTypeService: WorkOrderTypeService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('workOrderType', dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, rootScope);
+        this.workOrderTypeService = workOrderTypeService;
         this.dataService = dataService;
+        this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.workOrderTypeService = workordertypeservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
+    }
 
-        this.validateUnAuthorizedAccess("MDfrmWorkOrderType953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
+    ngOnInit() {
+        super.onInit();
+        this.setAccess();
+        this.domain.onBusinessUnitUpdated(this.userData);
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function ( ) {
-            self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('tip:logout', ( ) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', (event: any) => {
+            this.saveData(event.payload);
+        })
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     saveData(record) {
-        let params = {
+        let params : WorkOrderTypeUpdateRequestDTO = {
             "isNew":        this.domain.newRecord,
             "workRecord":   record,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.saveUpdateWorkOrderType( params )
-            .then( data => {
+        this.workOrderTypeService.saveUpdateWorkOrderType( params )
+            .subscribe( data => {
                 $log.info( 'saveUpdateWorkOrderType: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_WORK_ORDER_TYPE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_WORK_ORDER_TYPE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let workRecord = data.data.workRecord;
+                    let workRecord = data.workRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(workRecord);
                         this.domain.gridDataResults.push(workRecord);
@@ -82,7 +80,7 @@ class WorkOrderTypeController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = workRecord;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -91,42 +89,47 @@ class WorkOrderTypeController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSegment();
+                }
+            });
     }
 
     deleteSegment() {
-        let params = {
+        let params : WorkOrderTypeUpdateRequestDTO = {
             "isNew":        false,
             "workRecord":   this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.workRecord.RStatus = "I";
 
-        this.dataService.saveUpdateWorkOrderType( params )
-            .then( data => {
+        this.workOrderTypeService.saveUpdateWorkOrderType( params )
+            .subscribe( data => {
                 $log.info( 'saveUpdateWorkOrderType: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -134,24 +137,24 @@ class WorkOrderTypeController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_ORDER_TYPE);
+        let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage('WORK_ORDER_TYPE'));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params : WorkOrderTypeUpdateRequestDTO = {
                         "isNew":        false,
                         "workRecord":   this.domain.currentSelectedRecord,
                         "businessUnit": this.userData.businessUnit
                     };
                     params.workRecord.RStatus = "A";
 
-                    this.dataService.saveUpdateWorkOrderType( params )
-                        .then( data => {
+                    this.workOrderTypeService.saveUpdateWorkOrderType( params )
+                        .subscribe( data => {
                             $log.info( 'saveUpdateWorkOrderType: ', data );
-                            if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                                angular.element('#warningMess').modal('show');
+                            if ( data.message ) {
+                                let warningMessage = this.getVariMessage(data.message);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }
@@ -172,7 +175,7 @@ class WorkOrderTypeController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -203,7 +206,7 @@ class WorkOrderTypeController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -213,18 +216,4 @@ class WorkOrderTypeController extends CodeMaintenanceController {
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-
-    navToListTab() {
-        this.$state.go('app.codemaintenance.workordertype.workordertypelist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.workordertype.workordertypequery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.workordertype.workordertypeformview');
-    }
 }
-
-export default WorkOrderTypeController;

@@ -126,9 +126,10 @@ import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
 import { ApprRejectListResponseDTO } from './dto/apprRejectListResponseDTO.model';
 import { ApprRejectUpdateRequestDTO } from './dto/apprRejectUpdateRequestDTO.model';
 import { ApprRejectUpdateResponseDTO } from './dto/apprRejectUpdateResponseDTO.model';
-
-
-
+import {WorkOrderTypeListRequestDTO} from "./dto/workOrderTypeListRequestDTO.model";
+import {WorkOrderTypeListResponseDTO} from "./dto/workOrderTypeListResponseDTO.model";
+import {WorkOrderTypeUpdateRequestDTO} from "./dto/workOrderTypeUpdateRequestDTO.model";
+import {WorkOrderTypeUpdateResponseDTO} from "./dto/workOrderTypeUpdateResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -478,6 +479,15 @@ export class AngularDataService {
     updateSaveApprReject(params: ApprRejectUpdateRequestDTO) {
         return this.doPut<ApprRejectUpdateResponseDTO>('cm/updateSaveApprReject', params);
     }
+
+    getWorkOrderTypeList(params: WorkOrderTypeListRequestDTO) {
+        return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params);
+    }
+
+    saveUpdateWorkOrderType(params: WorkOrderTypeUpdateRequestDTO) {
+        return this.doPut<WorkOrderTypeUpdateResponseDTO>('cm/updateSaveWorkOrderType', params);
+    }
+
 }
 
  

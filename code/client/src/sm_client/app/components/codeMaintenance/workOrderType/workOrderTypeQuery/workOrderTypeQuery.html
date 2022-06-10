@@ -1,58 +1,61 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}}} class="dx-check-box-font-fix"></dx-check-box>
+                </span>
+                <dx-check-box [(value)]="domain.active" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status',
+                 '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:0')" ></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_TYPE}}">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
-                <input type="text" maxlength="60" class="form-control uppercase" ng-model="vm.domain.queryData.workOrderType" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:1')" >
+                <label class="wrap-lablel">{{vari[0].WORK_ORDER_TYPE}}</label>
+                <input type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="domain.queryData.workOrderType" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.workOrderTypeDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:2')" >
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.workOrderTypeDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <div class="equal-margin has-feedback">
-                <div id="autoAssignSerialNumbers" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.autoAssignSerialNumbers"
-                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')"></div>
-                <label >{{vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS}}</label>
+                <dx-check-box id="autoAssignSerialNumbers" [(value)]="domain.queryData.autoAssignSerialNumbers" (onValueChanged)="checkBoxToggled($event)" text={{vari[0].AUTO_ASSIGN_SERIAL_NUMBERS}}
+                (focus)="helpModalListener(vari[0].AUTO_ASSIGN_SERIAL_NUMBERS, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')">
+                </dx-check-box>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <div class="equal-margin has-feedback">
-                <div id="suppressAutoCreateTc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.suppressAutoCreateTc"
-                ng-focus="vm.helpModalListener(vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE, 'Suppress_Auto_Creation_of', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:4')" ></div>
-                <label>{{vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}</label>
+                <dx-check-box id="suppressAutoCreateTc" [(value)]="domain.queryData.suppressAutoCreateTc" (onValueChanged)="checkBoxToggled($event)" text={{vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}
+                              (focus)="helpModalListener(vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')">
+                </dx-check-box>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <div class="equal-margin has-feedback">
-                <div id="updateUID" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateUidOnReassign"
-                ng-focus="vm.helpModalListener(vm.vari[0].UPDATE_UID_ON_REASSIGN, 'Reassign_Button', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:5')"></div>
-                <label>{{vm.vari[0].UPDATE_UID_ON_REASSIGN}}</label>
+                <dx-check-box id="updateUID" [(value)]="domain.queryData.updateUidOnReassign" (onValueChanged)="checkBoxToggled($event)" text={{vari[0].UPDATE_UID_ON_REASSIGN}}
+                              (focus)="helpModalListener(vari[0].UPDATE_UID_ON_REASSIGN, 'Auto_Assign_Serial_Numbers', '86df17aeb455751d22551d397c87ec15bf1792eedc556d686d0db3a1ea63b092:3')">
+                </dx-check-box>
             </div>
         </div>
     </div>
