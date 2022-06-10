@@ -19,10 +19,6 @@
             <div class="row equal-margin">
                 <div class="col-sm-12">
                     <label>{{vari[0].CRITICALITY_CODE}}</label>
-                    <!-- <select class="form-control" [(ngModel)]="domain.queryData.classCriticalityCode" *ngFor="x for x in ['', 'Minor', 'Major', 'Critical']"
-                        (focus)="helpModalListener(vari[0].CRITICALITY_CODE, 'Criticality_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:2')">
-                    </select> -->
-
                     <select [(ngModel)]="domain.queryData.classCriticalityCode" class="form-control"
                     (focus)="helpModalListener(vari[0].CRITICALITY_CODE, 'Criticality_Code', '9e350213cadaab9e636d2f152a213c770876371f7ab4fade1627dd789b042d73:2')"                              >
                         <option *ngFor="let criticalityCode of criticalityCodeList">{{criticalityCode}}</option>
