@@ -1,10 +1,10 @@
 <!-- --ignore-html-conversion -->
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}}} class="dx-check-box-font-fix"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}} class="dx-check-box-font-fix"></dx-check-box>
                 </span>
                 <dx-check-box [(value)]="domain.active" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status',
                  'dab171170fa102f85e25ae2faad0bdf8335a1b3b838ab5765cab0137b41c20f6:0')" ></dx-check-box>
