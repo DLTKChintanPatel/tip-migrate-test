@@ -1,13 +1,27 @@
 // LINT_TAG 8545C7AB4B6AA49CCA44920A22317DB3599CB766F46B54133EF758D99806470F
 'use strict';
 
-class CriteriaStatusService {
-    constructor ( dataService ) {
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import DataService from '../../../common/dataservice/dataService.js';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/CriteriaStatusDeleteOrReactivateRequestDTO.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class CriteriaStatusService {
+  angularDataService: AngularDataService;
+  dataService: DataService;
+
+    constructor(angularDataService: AngularDataService, dataService: DataService) {
+        this.angularDataService = angularDataService;
         this.dataService = dataService;
     }
 
     getListGridColumns(lang) {
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'statusCode',
@@ -114,19 +128,10 @@ class CriteriaStatusService {
         return columns;
     }
 
-    updateSaveCriteriaStatus(params) {
-        return this.dataService.updateSaveCriteriaStatus(params).then(result => result.data);
-    }
-
-    deleteOrReactivateCriteriaStatus(params) {
-        return this.dataService.deleteOrReactivateCriteriaStatus(params).then(result => result.data);
-    }
-
-    static factory ( dataService ) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new CriteriaStatusService( dataService );
+    deleteOrReactivateCriteriaStatus(params: CriteriaStatusDeleteOrReactivateRequestDTO) {
+        return this.angularDataService.deleteOrReactivateCriteriaStatus(params).pipe(
+            map(response => response.body)
+          );
     }
 }
 
-CriteriaStatusService.factory.$inject = [ 'dataService' ];
-export default CriteriaStatusService;

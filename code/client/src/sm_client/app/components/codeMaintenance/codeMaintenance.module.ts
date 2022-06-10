@@ -25,6 +25,7 @@ import { CriteriaClassificationModule} from "./criteriaClassification/criteriaCl
 import { ApprRejectModule } from "./apprReject/apprReject.module"
 import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 import { ProgramCodeModule } from "./programCode/programCode.module";
+import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 
 
 @NgModule({
@@ -54,6 +55,7 @@ import { ProgramCodeModule } from "./programCode/programCode.module";
     ApprRejectModule,
     WorkOrderTypeModule,
     ProgramCodeModule,
+    CriteriaStatusModule,
   ],
   entryComponents: []
 })

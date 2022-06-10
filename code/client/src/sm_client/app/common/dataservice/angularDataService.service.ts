@@ -134,6 +134,13 @@ import {ProgramCodeUpdateRequestDTO} from "./dto/programCodeUpdateRequestDTO.mod
 import {ProgramCodeUpdateResponseDTO} from "./dto/programCodeUpdateResponseDTO.model";
 import {ProgramCodeListRequestDTO} from "./dto/programCodeListRequestDTO.model";
 import {ProgramCodeListResponseDTO} from "./dto/programCodeListResponseDTO.model";
+import { CriteriaStatusListRequestDTO } from './dto/criteriaStatusListRequestDTO.model';
+import { CriteriaStatusListResponseDTO } from './dto/criteriaStatusListResponseDTO.model';
+import { CriteriaStatusUpdateRequestDTO } from './dto/criteriaStatusUpdateRequestDTO.model';
+import { CriteriaStatusUpdateResponseDTO } from './dto/criteriaStatusUpdateResponseDTO.model';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from './dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
+import { CriteriaStatusHistRequestDTO } from './dto/criteriaStatusHistRequestDTO.model';
+import { CriteriaStatusHistResponseDTO } from './dto/criteriaStatusHistResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -498,6 +505,22 @@ export class AngularDataService {
 
     getProgramCodeList(params: ProgramCodeListRequestDTO) {
         return this.doPut<ProgramCodeListResponseDTO>('cm/getProgramCodeList', params);
+    }
+
+    getCriteriaStatusList(params: CriteriaStatusListRequestDTO) {
+        return this.doPut<CriteriaStatusListResponseDTO>('cm/getCriteriaStatusList', params);
+    }
+
+    updateSaveCriteriaStatus(params: CriteriaStatusUpdateRequestDTO) {
+        return this.doPut<CriteriaStatusUpdateResponseDTO>('cm/updateSaveCriteriaStatus', params);
+    }
+
+    deleteOrReactivateCriteriaStatus(params: CriteriaStatusDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateCriteriaStatus', params);
+    }
+
+    getCriteriaStatusHist(params: CriteriaStatusHistRequestDTO) {
+        return this.doPut<CriteriaStatusHistResponseDTO>('cm/getCriteriaStatusHist', params);
     }
 }
 

@@ -61,7 +61,6 @@ import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
-import criteriaStatus from './criteriaStatus/criteriaStatus';
 import project from './project/project';
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
@@ -137,7 +136,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // partCriticalityCode.name,
     manufacturer.name,
     // criteriaClassification.name,
-    criteriaStatus.name,
     project.name,
     standardText.name,
     inspectionLevel.name,
