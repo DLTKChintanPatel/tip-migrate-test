@@ -21,6 +21,7 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
 import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
+import { ProcessCodeModule } from "./processCode/processCode.module";
 
 @NgModule({
   imports: [
@@ -45,6 +46,7 @@ import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentL
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
+    ProcessCodeModule,
   ],
   entryComponents: []
 })

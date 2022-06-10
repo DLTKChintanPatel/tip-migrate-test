@@ -25,7 +25,6 @@ import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
 import workOrderType from './workOrderType/workOrderType';
-import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
 import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
@@ -111,7 +110,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     taskCode.name,
     customerMaster.name,
     workOrderType.name,
-    processCode.name,
     programCode.name,
     titleOccupation.name,
     department.name,

@@ -92,11 +92,11 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
         this.factoryCodeService.saveUpdateFactoryCode( params )
             .subscribe( data => {
                 $log.info( 'saveUpdateFactoryCode: ', data );
-                if ( data.message ) {
+                if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -120,7 +120,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
                     this.factoryCodeService.saveUpdateFactoryCode( params )
                         .subscribe( data => {
                             $log.info( 'saveUpdateFactoryCode: ', data );
-                            if ( data.message ) {
+                            if ( data?.message ) {
                                 params.factoryRecord.RStatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -77,7 +77,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
 
-
+  // MD > Process Code
+  PROCESS_CODE_GRID_CONTAINER = 'processCodeGridContainer',
+  PROCESS_CODE_GRID_GENERIC_NAME = 'processCodeGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -118,6 +118,10 @@ import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUp
 import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
 import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
 import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
+import { ProcessCodeListRequestDTO } from './dto/processCodeListRequestDTO.model';
+import { ProcessCodeListResponseDTO } from './dto/processCodeListResponseDTO.model';
+import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.model';
+import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -449,6 +453,14 @@ export class AngularDataService {
 
     getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
         return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
+    }
+
+    getProcessCodeList(params: ProcessCodeListRequestDTO ) {
+        return this.doPut<ProcessCodeListResponseDTO>('cm/getProcessCodeList', params);
+    }
+
+    saveUpdateProcessCode(params: ProcessCodeUpdateRequestDTO) {
+        return this.doPut<ProcessCodeUpdateResponseDTO>('cm/updateSaveProcessCode', params);
     }
 }
 
