@@ -1,4 +1,4 @@
-// LINT_TAG E5CB7E1832D1F234998B4B5653C12145AB9A22648919693AA8311F097F83945
+// LINT_TAG 958E3145124CAE7CFF3DAF861299B7B465C83E28AF27CF40390C3141875799CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3964,9 +3964,9 @@ public class ShopFloorService {
                     record.setDateModified(now);
                     record.setRevision(record.getRevision() + 1);
                     //Check if SFE Batch Records Hist Exists for the new Revision record
-                    SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(session, batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
-                    if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
-                        batchRecord.setRevision(histRecord.getRevision()+1);
+                    SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(session, record.getSnsn(), record.getBusinessUnit(), record.getBatchNumber());
+                    if(histRecord != null && histRecord.getRevision() >= record.getRevision()) {
+                        record.setRevision(histRecord.getRevision()+1);
                     }
                     if(session != null) {
                         shopFloorDAO.updateOrSaveSfeBatchRecords(session, record, false, null, null);
@@ -4044,6 +4044,7 @@ public class ShopFloorService {
             Transaction tx = null;
             Session session = sessionFactory.openSession();
             try {
+                tx = session.beginTransaction();
                 //TCS-2026 moving both methods to before completion and batch close to prevent from batch to be completed and WO to stay open due to failure.
                 logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
                 this.updateSnTransToSpecificInstructionRelation(request, session);
