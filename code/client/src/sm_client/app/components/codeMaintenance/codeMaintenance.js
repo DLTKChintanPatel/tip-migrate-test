@@ -1,4 +1,4 @@
-// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
+// LINT_TAG 7481D44694B8C19AD411EC39886CD896B8077724AE13DA30223B6BDE674C8D7D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -82,7 +82,6 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 //import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
-import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -141,7 +140,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     repair.name,
     // partCriticalityCode.name,
     manufacturer.name,
-    criteriaClassification.name,
+    // criteriaClassification.name,
     criteriaStatus.name,
     project.name,
     standardText.name,
@@ -161,7 +160,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     popupCodeSetup.name,
     assetFamily.name,
     //mdCategoryCode.name,
-    apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,

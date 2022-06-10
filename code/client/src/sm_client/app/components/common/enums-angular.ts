@@ -42,7 +42,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
   MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
 
- //MD > Product Code
+ //MD > Product Group
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
   
@@ -76,6 +76,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //END USE PART MODEL LOGINID LIST GRID
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+
+//MD > Criteria Classification
+  CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
+  CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
+
+  //MD > Approval Reject Reason
+  APPR_REJECT_LIST_GRID_CONTAINER = "apprRejectGridContainer",
+  APPR_REJECT_LIST_GRID_GENERIC_NAME = "apprRejectGridGenericName",
 
 
 }

@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { ProductGroup } from "./productGroup.component";
-import { productGroupState} from './productGroup.state';
+import { ProductGroupState} from './productGroup.state';
 import { ProductGroupFormViewModule } from "../productGroup/productGroupFormView/productGroupFormView.module";
 import { ProductGroupListModule } from "../productGroup/productGroupList/productGroupList.module";
 import { ProductGroupQueryModule } from "../productGroup/productGroupQuery/productGroupQuery.module";
@@ -11,7 +11,7 @@ import { ProductGroupQueryModule } from "../productGroup/productGroupQuery/produ
     CommonModule,
     UIRouterModule.forChild({
       states: [
-        productGroupState
+        ProductGroupState
       ]
     }),
     ProductGroupFormViewModule,

@@ -118,6 +118,17 @@ import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUp
 import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
 import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
 import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
+import { ClassCodeListRequestDTO } from './dto/classCodeListReqeustDTO.model';
+import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
+import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
+import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';
+import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
+import { ApprRejectListResponseDTO } from './dto/apprRejectListResponseDTO.model';
+import { ApprRejectUpdateRequestDTO } from './dto/apprRejectUpdateRequestDTO.model';
+import { ApprRejectUpdateResponseDTO } from './dto/apprRejectUpdateResponseDTO.model';
+
+
+
 
 @Injectable({
     providedIn: 'root',
@@ -450,5 +461,24 @@ export class AngularDataService {
     getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
         return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
+
+    getClassCodeList(params: ClassCodeListRequestDTO) {
+        return this.doPut<ClassCodeListResponseDTO>('cm/getClassCodeList', params);
+ 
+    }
+
+    updateSaveClassCode(params: ClassCodeUpdateRequestDTO) {
+        return this.doPut<ClassCodeUpdateResponseDTO>('cm/updateSaveClassCode', params);
+    }
+
+    getApprRejectList(params:  ApprRejectListRequestDTO) {
+        return this.doPut<ApprRejectListResponseDTO>('cm/getApprRejectList', params );
+    }
+
+    updateSaveApprReject(params: ApprRejectUpdateRequestDTO) {
+        return this.doPut<ApprRejectUpdateResponseDTO>('cm/updateSaveApprReject', params);
+    }
 }
+
+ 
 
