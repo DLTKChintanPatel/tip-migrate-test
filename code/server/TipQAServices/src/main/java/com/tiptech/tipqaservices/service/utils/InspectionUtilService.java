@@ -1,4 +1,4 @@
-// LINT_TAG 1C5641DE62416EEB6D3034A353B40C394B265D4E03342D19FBAC202D847034A4
+// LINT_TAG E25DE3A74EFF185D9A62A55831BCAAB609F384647BD656659CE59F0D7E8FC687
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,7 +179,7 @@ public class InspectionUtilService {
             UpdateWorkOrderOperationStepsRequestDTO parentCheckRequest = new UpdateWorkOrderOperationStepsRequestDTO();
             BeanUtils.copyProperties(parentCheckRequest, gWorkOrderOperationSteps);
             parentCheckRequest.setMfgQty(gWorkOrderOperationSteps.getQtyAccepted().longValue());
-            shopFloorService.checkUpdateParentOperation(parentCheckRequest);
+            shopFloorService.checkUpdateParentOperation(parentCheckRequest, null);
         }
 
         return woCloseVerificationMsg;

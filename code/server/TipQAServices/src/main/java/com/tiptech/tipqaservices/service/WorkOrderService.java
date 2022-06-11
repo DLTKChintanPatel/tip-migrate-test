@@ -1,4 +1,4 @@
-// LINT_TAG 8E6E393F3935B783907D31E1558E1D2F26E3428EBDACCEF3D86A55A3B7229CB9
+// LINT_TAG 9C310B9C4C27366FBED49B400A86B0B5C987CA1C1B557BF1E60AC06CDE2D5D20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2536,7 +2536,7 @@ public class WorkOrderService {
         GWorkOrderOperationSteps operationStepsRecord = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(detailReport.getGworkOrderOperStepsPk());
         if (operationStepsRecord != null) {
             SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStepsRecord, workOrderRecord);
-            SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO);
+            SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
             if (isNullorEmpty(sfeInstructionData.getMessage())) {
                 travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData);
                 response.setInstructionData(sfeInstructionData.getInstructionData());
