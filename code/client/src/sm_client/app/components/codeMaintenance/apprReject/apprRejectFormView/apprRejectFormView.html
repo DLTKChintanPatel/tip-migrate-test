@@ -44,7 +44,7 @@
             </div>
         </div>
     </div>
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <div class="row">
@@ -69,5 +69,30 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
+
+        <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord.rStatus == 'I' || record.businessUnit != userData.businessUnit">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin">
+                        <div class="row">
+                            <label attr.title={{vari[0].APPLIES_TO_CORRECTIVE_ACTION}}>{{vari[0].APPLIES_TO_CA}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCa" (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_To', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:5')" />
+                        </div>
+                        <div class="row">
+                            <label attr.title={{vari[0].APPLIES_TO_COMPLAINT_HANDLING}}>{{vari[0].APPLIES_TO_CH}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCh" (focus)="helpModalListener(vari[0].APPLIES_TO_CH, 'Applies_To', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:6')" />
+                        </div>
+                        <div class="row">
+                            <label attr.title={{vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}>{{vari[0].APPLIES_TO_DM}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToDm" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_To', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:7')" />
+                        </div>
+                        <div class="row">
+                            <label attr.title={{vari[0].APPLIES_TO_NONCONFORMANCE}}>{{vari[0].APPLIES_TO_NC}}</label>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc" (focus)="helpModalListener(vari[0].APPLIES_TO_NC, 'Applies_To', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:8')" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
 </div>
