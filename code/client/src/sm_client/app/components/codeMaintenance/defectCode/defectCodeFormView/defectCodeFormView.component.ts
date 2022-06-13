@@ -42,30 +42,13 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
         }
 
         if (this.domain.recordEdited) {
-            this.record = {
-                "businessUnit":             this.userData.businessUnit,
-                "appliesToSpr":             "F",
-                "appliesToIp":              "F",
-                "appliesToCh":              "F",
-                "appliesToNc":              "F",
-                "appliesToFracas":          "F",
-                "excludeFromDpm":           "F",
-                "appliesToSn":              "F",
-                "forceFailChain":           "F",
-                "forceNcCreation":          "F",
-                "useForExcessiveRework":    "F",
-                "useForExcessiveDelidding": "F",
-                "forceCompDetails":         "F",
-                "componentDefect":          "F",
-                "assembly":                 "F",
-                "operErrorDefect":          "F",
-                "appliesToMtbfReporting":   "F"
-            };
+            this.record = this.getNewDefectCodeRecord();
         }
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.setAccess();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         });
@@ -73,9 +56,9 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
             this.changeRecordTo(this.domain.currentSelectedRecord);
         });
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+        this.subscribeToEventQueueService(this.domain, "VALIDATE_SAVE_DATA", () => {
             if (this.record.defectCode && this.record.defectCode != "") {
-                this.saveData(this.record);
+                this.domain.dispatchEvent('SAVE_DATA', this.record);
             } else {
                 this.messageDialogBoxService.show(
                     this.getVariMessage(this.vari[0].ENTER_DEFECT_CODE), MESSAGE_DIALOG_BOX.OK);
@@ -85,8 +68,17 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
             this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-            this.record = {
-                "businessUnit":             this.userData.businessUnit,
+            this.record = this.getNewDefectCodeRecord();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getNewDefectCodeRecord() {
+        return {
+            "businessUnit":             this.userData.businessUnit,
                 "appliesToSpr":             "F",
                 "appliesToIp":              "F",
                 "appliesToCh":              "F",
@@ -102,52 +94,12 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
                 "componentDefect":          "F",
                 "assembly":                 "F",
                 "operErrorDefect":          "F",
-                "appliesToMtbfReporting":   "F"
-            };
-        });
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
+                "appliesToMtbfReporting":   "F",
+        };
     }
 
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
-    }
-
-    saveData(record) {
-        let params : DefectCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "defectRecord":   record,
-            "businessUnit":   this.userData.businessUnit,
-            "isReactivating": false
-        };
-
-        this.defectCodeFormViewService.saveUpdateDefectCode( params )
-            .subscribe(data => {
-                $log.info( 'saveUpdateDefectCode: ', data );
-                if ( data.message ) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let defectRecord = data.defectRecord;
-                    if (this.domain.newRecord) {
-                        this.domain.originalGridData.push(defectRecord);
-                        this.domain.gridDataResults.push(defectRecord);
-                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
-                    } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                        if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, defectRecord);
-                        }
-                        this.domain.gridDataResults[this.domain.currentRecordIndex] = defectRecord;
-                    }
-                    this.domain.currentSelectedRecord = defectRecord;
-                    this.domain.saveCancel();
-                    this.domain.dispatchEvent('RECORD_CHANGED');
-                }
-            } );
     }
 
     cleanup(eventType, transitionInfo?) {

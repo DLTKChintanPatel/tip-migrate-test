@@ -3,17 +3,18 @@
 'use strict';
 import $log from 'hlog';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model.js';
+import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 
 
 export type DefectCodeDomainEventTypes = 'RECORD_CHANGED' 
     | 'DELETE_DATA' 
     | 'SAVE_DATA' 
     | 'CANCEL_DATA' 
-    | 'CREATE_DATA';
+    | 'CREATE_DATA'
+    | 'VALIDATE_SAVE_DATA';
 
 @Injectable({
   providedIn: 'root',
