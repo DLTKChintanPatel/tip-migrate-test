@@ -18,7 +18,6 @@ import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import causeCode from './causeCode/causeCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
@@ -97,7 +96,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     surveyApproval.name,
     specificInstruction.name,
     // binLocation.name,
-    causeCode.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,

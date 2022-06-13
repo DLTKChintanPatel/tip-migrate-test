@@ -1,76 +1,79 @@
 // LINT_TAG 78D57FBD34948B8BA1827B97BEEC649E6B2E97DCF1F3545F9DAE09A550C4B7E4
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
 
-class CauseCodeController extends CodeMaintenanceController {
-    constructor(causecodeservice, dataService, $state, causecodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('causeCode', dataService, causecodedomain, $state, $stateParams, $q, $scope);
-        this.domain = causecodedomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+import {UIRouter} from '@uirouter/angular';
+import {CauseCodeService} from './causeCode.service';
+import {CauseCodeDomain} from './causeCode.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { CauseCodeCommonController } from './causeCodeCommon.controller';
+import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
+import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeUpdateRequestDTO.model';
+import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
+
+@Component({
+	selector: 'cause-code',
+    templateUrl: './causeCode.html',
+    providers: [dataServiceProvider]
+  })
+export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
+    domain : CauseCodeDomain;
+    dataService : DataService;
+    causeCodeService : CauseCodeService;
+    vari : any[];
+    messageDialogBoxService : MessageDialogBoxService;
+    uiRouter : UIRouter;
+
+    constructor(causeCodeService: CauseCodeService, dataService: DataService,
+        causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("causeCode", dataService, uiRouter, causeCodeDomain, rootScope);
+        this.domain = causeCodeDomain;
         this.dataService = dataService;
+        this.causeCodeService = causeCodeService;
         this.userData = this.dataService.getUser().getUserData();
-        this.causeCodeService = causecodeservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+    }
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
-
+    ngOnInit(): void {
+        super.onInit();
+        this.setAccess();
         this.validateUnAuthorizedAccess("MDfrmCause953", "NOT_AUTHORIZED");
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
-        this.isDELTEKMrp = false;
-        this.getMrpTypeListoforCurrentBU();
-
-        super.activate();
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (data: any) => {
+            this.saveData(data.payload);
         });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('VALIDATE_SAVE_DATA');
     }
 
     saveData(record) {
-        let params = {
+        let params: CauseCodeUpdateRequestDTO = {
             "isNew":          this.domain.newRecord,
             "causeRecord":    record,
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.dataService.saveUpdateCauseCode( params )
-            .then( data => {
+        this.causeCodeService.saveUpdateCauseCode( params )
+            .subscribe( data => {
                 $log.info( 'causeCode: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let causeRecord = data.data.causeRecord;
+                    let causeRecord = data.causeRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(causeRecord);
                         this.domain.gridDataResults.push(causeRecord);
@@ -84,7 +87,7 @@ class CauseCodeController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord = causeRecord;
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -93,30 +96,34 @@ class CauseCodeController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        this.messageDialogBoxService.show(
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteSegment();
+                    }
+                });
     }
-
     deleteSegment() {
-        let params = {
+        let params: CauseCodeUpdateRequestDTO = {
             "isNew":          false,
             "causeRecord":    this.domain.currentSelectedRecord,
             "businessUnit":   this.userData.businessUnit,
@@ -124,14 +131,13 @@ class CauseCodeController extends CodeMaintenanceController {
         };
         params.causeRecord.RStatus = "I";
 
-        this.dataService.saveUpdateCauseCode( params )
-            .then( data => {
+        this.causeCodeService.saveUpdateCauseCode( params )
+            .subscribe( data => {
                 $log.info( 'causeCode: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.vari[0][data.data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
-                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                    angular.element('#warningMess').modal('show');
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -144,7 +150,7 @@ class CauseCodeController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                    let params: CauseCodeUpdateRequestDTO = {
                         "isNew":          false,
                         "causeRecord":    this.domain.currentSelectedRecord,
                         "businessUnit":   this.userData.businessUnit,
@@ -152,14 +158,13 @@ class CauseCodeController extends CodeMaintenanceController {
                     };
                     params.causeRecord.RStatus = "A";
 
-                    this.dataService.saveUpdateCauseCode( params )
-                        .then( data => {
+                    this.causeCodeService.saveUpdateCauseCode( params )
+                        .subscribe( data => {
                             $log.info( 'causeCode: ', data );
-                            if ( data.data.message ) {
-                                let warningMessage = this.vari[0][data.data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
-                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
-                                angular.element('#warningMess').modal('show');
+                            if ( data.message ) {
+                                let warningMessage = this.getVariMessage(data.message);
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }
@@ -180,7 +185,7 @@ class CauseCodeController extends CodeMaintenanceController {
             }
             this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('DELETE_DATA');
+            this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
@@ -211,7 +216,7 @@ class CauseCodeController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -222,31 +227,17 @@ class CauseCodeController extends CodeMaintenanceController {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
-    navToListTab() {
-        this.$state.go('app.codemaintenance.causecode.causecodelist');
-    }
-
-    navToQueryTab() {
-        this.$state.go('app.codemaintenance.causecode.causecodequery');
-    }
-
-    navToFormViewTab() {
-        this.$state.go('app.codemaintenance.causecode.causecodeformview');
-    }
-
     getMrpTypeListoforCurrentBU() {
-        let params = {
+        let params: InterfaceProfileRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getInterFaceProfile(params).then(result => {
-            if (result.data.message) {
+        this.causeCodeService.getInterFaceProfile(params).subscribe(data => {
+            if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.isDELTEKMrp = result.data.interfaceProfileToBuDTO.find(x => x.mrpType == 'DELTEK') ? true : false;
+                this.isDELTEKMrp = data.interfaceProfileToBuDTO.find(x => x.mrpType == 'DELTEK') ? true : false;
             }
         });
     }
 }
-
-export default CauseCodeController;

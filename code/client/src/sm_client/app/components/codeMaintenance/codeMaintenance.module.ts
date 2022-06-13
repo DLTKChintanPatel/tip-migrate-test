@@ -30,6 +30,8 @@ import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
 import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
+import { CauseCodeModule } from "./causeCode/causeCode.module";
+
 
 @NgModule({
   imports: [
@@ -63,6 +65,7 @@ import { ExportClassificationModule } from "./exportClassification/exportClassif
     ManufacturerModule,
     CorrectiveActionCodeModule,
     ExportClassificationModule,
+    CauseCodeModule,
   ],
   entryComponents: []
 })

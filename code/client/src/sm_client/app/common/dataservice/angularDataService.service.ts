@@ -28,11 +28,6 @@ import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestD
 import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
 import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
 import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
-
-
-
-
-
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
 import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
@@ -159,6 +154,12 @@ import { AcExportClassificationRequestDTO } from "./dto/acExportClassificationRe
 import { AcExportClassificationSaveRequestDTO } from "./dto/acExportClassificationSaveRequestDTO.model";
 import { AcExportClassificationResponseDTO } from "./dto/acExportClassificationResponseDTO.model";
 import { AcExportClassificationSaveResponeDTO } from "./dto/acExportClassificationSaveResponeDTO.model";
+import { CauseCodeListRequestDTO } from "./dto/causeCodeListRequestDTO.model";
+import { CauseCodeListResponseDTO } from "./dto/causeCodeListResponseDTO.model";
+import { CauseCodeUpdateRequestDTO } from "./dto/causeCodeUpdateRequestDTO.model";
+import { CauseCodeUpdateResponseDTO } from "./dto/causeCodeUpdateResponseDTO.model";
+import { InterfaceProfileRequestDTO } from "./dto/interfaceProfileRequestDTO.model";
+import { InterfaceProfileListResponseDTO } from "./dto/interfaceProfileListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -574,6 +575,18 @@ export class AngularDataService {
 
     saveOrUpdateExportClassificationForCodeMaintenance(params: AcExportClassificationSaveRequestDTO) {
         return this.doPut<AcExportClassificationSaveResponeDTO>('cm/saveOrUpdateExportClassificationForCodeMaintenance', params);
+    }
+
+    getCauseCodeList(params: CauseCodeListRequestDTO) {
+        return this.doPut<CauseCodeListResponseDTO>('cm/getCauseCodeList', params);
+    }
+
+    saveUpdateCauseCode(params: CauseCodeUpdateRequestDTO) {
+        return this.doPut<CauseCodeUpdateResponseDTO>('cm/updateSaveCauseCode', params);
+    }
+
+    getInterFaceProfile(params: InterfaceProfileRequestDTO) {
+        return this.doPut<InterfaceProfileListResponseDTO>('interface/getProfiles', params);
     }
 }
 
