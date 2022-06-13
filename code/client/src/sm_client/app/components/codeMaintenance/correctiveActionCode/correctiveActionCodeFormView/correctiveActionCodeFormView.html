@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
-    <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit">
+    <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record?.businessUnit != userData.businessUnit">
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">

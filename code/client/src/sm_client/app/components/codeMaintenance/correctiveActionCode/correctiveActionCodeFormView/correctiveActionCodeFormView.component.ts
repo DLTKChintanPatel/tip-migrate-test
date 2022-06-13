@@ -37,8 +37,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.setRecord(this.domain.currentSelectedRecord);
-        }
-        if (this.domain.recordEdited) {
+        } else {
             this.createNewRecord();
         }
     }
@@ -77,12 +76,17 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
     createNewRecord() {
         this.record = {
-            businessUnit:    this.userData.businessUnit,
+            businessUnit:    this.domain.newRecord ? this.userData.businessUnit : null,
             ncTrace:         "F",
             caTrace:         "F",
             chTrace:         "F",
             appliesToFracas: "F",
             appliesToSpr:    "F",
+            correctCode:     null,
+            correctLongDesc: null,
+            RStatus:         null,
+            revisedBy:       null,
+            dateRevised:     null,
         };
     }
 
@@ -124,5 +128,25 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
                     this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }
