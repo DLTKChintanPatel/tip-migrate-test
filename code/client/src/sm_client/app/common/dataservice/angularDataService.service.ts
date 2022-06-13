@@ -155,6 +155,10 @@ import { CorrectiveActionCodeListRequestDTO } from './dto/correctiveActionCodeLi
 import { CorrectiveActionCodeListResponseDTO } from './dto/correctiveActionCodeListResponseDTO.model';
 import { CaCategoryListRequestDTO } from './dto/caCategoryListRequestDTO.model';
 import { CaCategoryListResponseDTO } from './dto/caCategoryListResponseDTO.model';
+import { DayOfWeekRequestDTO } from './dto/dayOfWeekRequestDTO.model';
+import { DeleteDayOfWeekRequestDTO } from './dto/deleteDayOfWeekRequestDTO.model';
+import { SaveDayOfWeekRequestDTO } from './dto/saveDayOfWeekRequestDTO.model';
+import { DayOfWeekDataResponseDTO } from './dto/dayOfWeekDataResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -562,6 +566,18 @@ export class AngularDataService {
 
     getCorrectiveActionCodeList(params: CorrectiveActionCodeListRequestDTO) {
         return this.doPut<CorrectiveActionCodeListResponseDTO>('cm/getCorrectiveActionCodeList', params);
+    }
+
+    getDayOfWeekData(params: DayOfWeekRequestDTO) {
+        return this.doPut<DayOfWeekDataResponseDTO>('getDayOfWeekData', params);
+    }
+
+    deleteDayData(params: DeleteDayOfWeekRequestDTO) {
+        return this.doPut<DayOfWeekDataResponseDTO>('deleteDayData', params);
+    }
+
+    saveDayData(params: SaveDayOfWeekRequestDTO) {
+        return this.doPut<DayOfWeekDataResponseDTO>('saveDayData', params);
     }
 }
 

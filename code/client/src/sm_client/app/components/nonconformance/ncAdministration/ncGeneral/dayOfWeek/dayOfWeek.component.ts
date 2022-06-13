@@ -1,50 +1,83 @@
 // LINT_TAG 35EF68DED0CF285752C1C1403BC869F7314FBF9BF374965053FE2EE44969F687
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../../../components.controller';
+import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
 
-class DayOfWeekController extends ComponentController {
-    constructor(dataService, dayofweekservice, $state, $stateParams, $q, $scope, dayofweekdomain) {
-        super('dayofweek', dataService, $state, $q, $scope);
-        this.dayofweekservice = dayofweekservice;
-        this.domain = dayofweekdomain;
-        this.dataService = dataService;
-        this.ncscope = $scope;
-        this.Scope = $scope.vm;
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+import lodash from 'lodash';
+import DataService from '../../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { DayOfWeekService } from './dayOfWeek.service';
+import { DayOfWeekDomain } from './dayOfWeek.domain';
+import { DayOfWeekCommonController } from './dayOfWeekCommon.controller';
+import { GAgeHours } from '../../../../../common/dataservice/domain/gAgeHours.model';
+
+@Component({
+    selector: 'day-of-week',
+    templateUrl: 'dayOfWeek.html',
+})
+
+export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
+    dayOfWeekService: DayOfWeekService;
+    dataService: DataService;
+    domain: DayOfWeekDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    confirmDelete: any;
+
+    dayDataEdited: boolean;
+    recordEdited: boolean;
+    disabledNavigationBar: boolean;
+    screenIsViewOnly: boolean;
+    tempDayArray: number[];
+    selectedDayOfWeekIndex: number;
+    objectData: {
+        currentSelectedData: GAgeHours,
+        currentSelectedDay: { 
+            day?: string,
+            dow?: number,
+        },
+    };
+    dayOfWeekListData: any;
+    dayOfWeekListDataInDb: any;
+    currentSelectedDay: any;
+    copyCurrentSelectedDay: any;
+    copyDayOfWeekListData: any;
+    copyListOfDays: any;
+    listOfDays: any;
+    availableDays: any;
+    constructor(dayOfWeekService: DayOfWeekService, dataService: DataService,
+        dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+            super('dayOfWeek', dataService, uiRouter, dayOfWeekDomain, rootScope);
+
+            this.dayOfWeekService = dayOfWeekService;
+            this.dataService = dataService;
+            this.domain = dayOfWeekDomain;
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
+
+            this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");
+            this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == 'E' ? false : true;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         this.activate();
+    }
 
-        this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == "V") {
-            this.screenIsViewOnly = true;
-        }
-
-        var self = this;
-        $scope.$on('$stateChangeStart', function (event) {
-            if (self.disabledNavigationBar || self.dayDataEdited) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#dayOfWeekWarningModal').modal('show');
-            }
-        });
-        $scope.$on('tip:logout', () => {
-            $log.info("dayOfWeek tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     activate() {
-        this.objectData = {};
+        this.objectData = {
+            currentSelectedData: {},
+            currentSelectedDay: {},
+        };
         this.dayOfWeekListData = [];
         this.loadDayOfWeek();
     }
@@ -53,12 +86,12 @@ class DayOfWeekController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getDayOfWeekData(params)
-            .then(data => {
+        this.dayOfWeekService.getDayOfWeekData(params)
+            .subscribe(data => {
                 $log.info('dayOfWeekData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#dayOfWeekWarningModal').modal('show');
+                if (data?.message) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.storingDayList(data);
                     this.dayDataEdited = false;
@@ -67,10 +100,10 @@ class DayOfWeekController extends ComponentController {
     }
 
     addDayData() {
-        this.copyCurrentSelectedDay = angular.copy(this.objectData.currentSelectedDay);
-        this.copyListOfDays = angular.copy(this.listOfDays);
+        this.copyCurrentSelectedDay = lodash.cloneDeep(this.objectData.currentSelectedDay);
+        this.copyListOfDays = lodash.cloneDeep(this.listOfDays);
         this.objectData.currentSelectedData = {};
-        this.objectData.currentSelectedDay = "";
+        this.objectData.currentSelectedDay = {};
         this.listOfDays = [];
         this.dayDataEdited = true;
         this.disabledNavigationBar = true;
@@ -100,9 +133,9 @@ class DayOfWeekController extends ComponentController {
     }
 
     dayCancelChanges() {
-        this.listOfDays = angular.copy(this.copyListOfDays);
-        this.dayOfWeekListData = angular.copy(this.dayOfWeekListDataInDb);
-        this.currentSelectedDay = angular.copy(this.copyCurrentSelectedDay);
+        this.listOfDays = lodash.cloneDeep(this.copyListOfDays);
+        this.dayOfWeekListData = lodash.cloneDeep(this.dayOfWeekListDataInDb);
+        this.currentSelectedDay = lodash.cloneDeep(this.copyCurrentSelectedDay);
         this.copyCurrentSelectedDay = "";
         this.copyDayOfWeekListData = [];
         this.dayDataEdited = false;
@@ -121,12 +154,12 @@ class DayOfWeekController extends ComponentController {
                 "gAgeHours":    this.objectData.currentSelectedData,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.saveDayData(params)
-                .then(data => {
+            this.dayOfWeekService.saveDayData(params)
+                .subscribe(data => {
                     $log.info('deleteDayData: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#dayOfWeekWarningModal').modal('show');
+                    if (data?.message) {
+                        this.warningMessage = data.message;
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.storingDayList(data);
                         this.dayDataEdited = false;
@@ -135,7 +168,7 @@ class DayOfWeekController extends ComponentController {
                 });
         } else {
             this.warningMessage = this.vari[0].WARRING_SELECT_DAY_OF_WEEK;
-            angular.element('#dayOfWeekWarningModal').modal('show');
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -144,12 +177,12 @@ class DayOfWeekController extends ComponentController {
             "dow":          this.objectData.currentSelectedData.dow,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.deleteDayData(params)
-            .then(data => {
+        this.dayOfWeekService.deleteDayData(params)
+            .subscribe(data => {
                 $log.info('deleteDayData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#dayOfWeekWarningModal').modal('show');
+                if (data?.message) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.storingDayList(data);
                 }
@@ -165,7 +198,10 @@ class DayOfWeekController extends ComponentController {
         }
         if (this.dayOfWeekListData.length > 0) {
             this.dayChanged(this.listOfDays[0]);
-            this.objectData.currentSelectedDay = this.listOfDays[0];
+            this.objectData.currentSelectedDay = lodash.cloneDeep(this.listOfDays[0]);
+        } else {
+            this.objectData.currentSelectedDay = {};
+            this.objectData.currentSelectedData = {};
         }
     }
 
@@ -183,12 +219,13 @@ class DayOfWeekController extends ComponentController {
         } else {
             this.objectData.currentSelectedData = {};
         }
-        this.copyCurrentSelectedDay = angular.copy(this.objectData.currentSelectedDay);
-        this.copyListOfDays = angular.copy(this.listOfDays);
+        this.copyCurrentSelectedDay = lodash.cloneDeep(this.objectData.currentSelectedDay);
+        this.copyListOfDays = lodash.cloneDeep(this.listOfDays);
     }
 
     updateDay() {
         let data = this.objectData.currentSelectedDay;
+        this.setDow(data);
         this.dayChanged(data);
     }
 
@@ -197,8 +234,37 @@ class DayOfWeekController extends ComponentController {
         this.disabledNavigationBar = true;
     }
 
+    setDow(currentSelectedDay) {
+        switch(currentSelectedDay.day) {
+            case this.vari[0].SUNDAY:
+                currentSelectedDay.dow = 1;
+                break;
+            case this.vari[0].MONDAY:
+                currentSelectedDay.dow = 2;
+                break;
+            case this.vari[0].TUESDAY:
+                currentSelectedDay.dow = 3;
+                break;
+            case this.vari[0].WEDNESDAY:
+                currentSelectedDay.dow = 4;
+                break;
+            case this.vari[0].THURSDAY:
+                currentSelectedDay.dow = 5;
+                break;
+            case this.vari[0].FRIDAY:
+                currentSelectedDay.dow = 6;
+                break;
+            case this.vari[0].SATURDAY:
+                currentSelectedDay.dow = 7;
+                break;
+        }
+    }
+
     getWeekDay(dow) {
-        let data = {};
+        let data = {
+            day: null,
+            dow: null,
+        };
         switch (dow) {
             case 1:
                 data.day = this.vari[0].SUNDAY;
@@ -264,7 +330,7 @@ class DayOfWeekController extends ComponentController {
         this.objectData.currentSelectedData = this.dayOfWeekListData[selectedDayOfWeekIndex];
         let dayInfo = this.getWeekDay(this.objectData.currentSelectedData.dow);
         let index = this.listOfDays.findIndex(item => item.dow == dayInfo.dow);
-        this.objectData.currentSelectedDay = this.listOfDays[index];
+        this.objectData.currentSelectedDay = lodash.cloneDeep(this.listOfDays[index]);
     }
 
     allowFirst() {
@@ -306,9 +372,8 @@ class DayOfWeekController extends ComponentController {
     }
 
     storingDayList(data) {
-        this.dayOfWeekListDataInDb = angular.copy(data.data.dayOfWeekList);
-        this.dayOfWeekListData = angular.copy(data.data.dayOfWeekList);
+        this.dayOfWeekListDataInDb = lodash.cloneDeep(data.dayOfWeekList);
+        this.dayOfWeekListData = lodash.cloneDeep(data.dayOfWeekList);
         this.getWeekOffDays();
     }
 }
-export default DayOfWeekController;
