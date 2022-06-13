@@ -1,4 +1,4 @@
-// LINT_TAG 6E40F1D28540FC54E1EAF17EB02C392E8B2D519A74519493015B6D00E31202E1
+// LINT_TAG 8234E5C10C1922F3D796C6A18192BC4E2102421DB8F79ACF6823C0FD59D185A5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -272,6 +272,7 @@ public class TemperatureControlledMaterialService {
 
                     if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                         response.setMessage("ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED");
+                        response.setTakeConfirmation(false);
                     } else {
                         response.setTakeConfirmation(true);
                         response.setRemainingRoomMinutes(inventoryRecord.getRemainingRoomMinutes());
@@ -302,6 +303,7 @@ public class TemperatureControlledMaterialService {
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                         response.setMessage("ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED");
+                        response.setTakeConfirmation(false);
                     } else {
                         response.setTakeConfirmation(true);
                         response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
@@ -611,6 +613,7 @@ public class TemperatureControlledMaterialService {
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                         response.setMessage("ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED");
+                        response.setTakeConfirmation(false);
                     } else {
                         response.setTakeConfirmation(true);
                         response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
