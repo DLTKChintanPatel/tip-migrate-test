@@ -10,11 +10,11 @@
                 <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
+                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" [hidden]="domain.currentSelectedRecord && (domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I')" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn btn-primary" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'"  title="Reactivate" [disabled]="domain.viewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
             </div>
         </div>
     </div>
@@ -23,40 +23,24 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
         <li role="presentation" uiSrefActive="active">                                                  
-                <a id="tab_7"  class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmjobtype.tmjobtypequery" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmjobtype.tmjobtypequery" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
             <li role="presentation" uiSrefActive="active">
-                <a id="tab_7"  class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmjobtype.tmjobtypelist" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmjobtype.tmjobtypelist" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmjobtype.tmjobtypeformview" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title={{vari[0].JOB_CODE}} class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmjobtype.tmjobtypeformview" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].JOB_CODE}}
                 </a>
             </li>
         </ul>
         <ui-view></ui-view>
-    </div>
-</div>
-
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
-            </div>
-        </div>
     </div>
 </div>

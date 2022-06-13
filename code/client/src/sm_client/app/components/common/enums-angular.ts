@@ -80,7 +80,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer",
   PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME =  "projectCodeMaintenanceGridGenericName",
 
-   //MD Category Code
+   //MD Job Type
    TM_JOB_TYPE_LIST_GRID_CONTAINER = "tmJobTypeListGridContainer",
    TM_JOB_TYPE_LIST_GRID_GENERIC_NAME = "tmJobTypeListGridGenericName",
 

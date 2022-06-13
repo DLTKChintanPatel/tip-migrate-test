@@ -1,16 +1,14 @@
 // LINT_TAG 99C446E56153FC02B24F05D5BEAFD5628AFF5AA39CC8EAA54D0A1FA4CAE709A
 
 import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
-import {MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import DataService from '../../../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import $log from 'hlog';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+
 
 @Component({
 	selector: 'tm-job-type-query',
@@ -63,9 +61,11 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         };
         this.tmJobTypeQueryService.getTmJobTypeList( params )
             .subscribe( data => {
-                $log.info( 'getMDCategoryList: ', data );
+                $log.info( 'getTmJobTypeList: ', data );
                 if ( data.message ) {
-                    showModal('#warningMess');
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.jobCodeList;
                     this.domain.currentGridResults = data.jobCodeList;

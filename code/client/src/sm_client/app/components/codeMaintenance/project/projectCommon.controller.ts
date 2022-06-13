@@ -19,6 +19,11 @@ export class ProjectCommonController extends BaseComponentController {
         this.projectService = ProjectService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
+    createNewProject() {
+        this.domain.newRecord = true;
+        this.uiRouter.stateService.go('app.codemaintenance.project.projectformview');
+        this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
+    }
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.domain.dispatchEvent('PROJECT_RECORD_CHANGED');

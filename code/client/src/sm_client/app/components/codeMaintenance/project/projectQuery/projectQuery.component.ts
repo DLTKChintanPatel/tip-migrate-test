@@ -72,7 +72,9 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
             .subscribe(data => {
                 $log.info('projectList: ', data);
                 if (data.message) {
-                    showModal('#warningMess');
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.contractList.map(row => {
                         row.appliesToFracas = row.appliesToFracas == 'T' ? true : false;

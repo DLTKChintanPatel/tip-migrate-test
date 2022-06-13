@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-12">
@@ -14,7 +15,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vari[0].JOB_CODE}}" >{{vari[0].JOB_CODE}}</label>
+                <label class="wrap-lablel" >{{vari[0].JOB_CODE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.jobCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].JOB_CODE, 'Job_Code', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:1')">
             </div>
         </div>
@@ -22,7 +23,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vari[0].DESCRIPTION}}" >{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.jobCodeDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '033e6a690d7f0c9dec13b4f629969bc41c457ebee66ab4a11ae20f4ee2605906:2')">
             </div>
         </div>

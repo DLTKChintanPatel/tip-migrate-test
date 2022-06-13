@@ -8,11 +8,9 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
-import $log from 'hlog';
-import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
-import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheckboxUtils'; 
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+
+
 
 @Component({
 	selector: 'tm-job-type-form-view',
@@ -67,7 +65,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
             if (this.record.jobCode && this.record.jobCode != "") {
                 this.saveData(this.record);
             } else {
-                showModal('#warningMess');
+                let warnningMessage = this.getVariMessage("ENTER_VALID_JOB_CODE");
+                this.messageDialogBoxService.show(warnningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
@@ -83,5 +82,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         });
+    }
+    dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {
+        return dateToFrmtDateDetailedWithoutAmPm(dateValue);
     }
 }

@@ -6,7 +6,6 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import $log from 'hlog';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
  
  
@@ -64,7 +63,7 @@ export class TmJobTypeCommonController extends BaseComponentController {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU
                     message = message.replace("%1%", this.vari[0].JOB_CODE);
-                    showModal('#warningMess');
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = data.jobTypeRecord;
                     if ( this.domain.newRecord == true ) {

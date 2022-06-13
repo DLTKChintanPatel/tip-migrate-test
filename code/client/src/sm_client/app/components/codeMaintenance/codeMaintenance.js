@@ -1,4 +1,4 @@
-// LINT_TAG C543F10877F431A9D7BF73407A274B127B17F19A4571F8C6E293767DE4415E8F
+// LINT_TAG 1D5CD93B7FDA4EB74011CC69A7C870EDC5AA5FA44AA69FCD99387A223A2E39AB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -78,7 +78,6 @@ import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -150,7 +149,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    //mdCategoryCode.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,

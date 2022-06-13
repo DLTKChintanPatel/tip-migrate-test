@@ -5,7 +5,6 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import DataService from '../../../common/dataservice/dataService';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
-import { showModal,hideModal } from '../../../utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from './project.domain';
 import {ProjectService} from './project.service';
@@ -115,7 +114,11 @@ import $log from 'hlog';
 
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        showModal("#cmWarningDelete");
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSelectedRecord();
+            }
+        });
     }
 
     reactivateSelectedRecord() {
@@ -145,7 +148,7 @@ import $log from 'hlog';
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                showModal('#warningProject');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -178,12 +181,6 @@ import $log from 'hlog';
         }
     }
 
-    createNewProject() {
-        this.domain.newRecord = true;
-        this.uiRouter.stateService.go('app.codemaintenance.project.projectformview');
-        this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
-    }
-
     cancelChanges() {
         this.clearDomainFlags();
         this.domain.dispatchEvent('CANCEL_PROJECT_CHANGES');
@@ -198,7 +195,7 @@ import $log from 'hlog';
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        showModal('#warningProject');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     cleanup(eventType, transitionInfo?) {

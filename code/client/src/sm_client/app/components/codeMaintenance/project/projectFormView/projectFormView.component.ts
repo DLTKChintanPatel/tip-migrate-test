@@ -11,8 +11,8 @@ import { ProjectCommonController } from '../projectCommon.controller';
 import $log from 'hlog';
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+
+
 
 @Component({
 	selector: 'project-form-view',
@@ -98,7 +98,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         if (!this.record.project || this.record.project == '') {
             this.focusId = 'project';
             this.warningMessage = this.getVariMessage('PLEASE_ENTER_A_VALID_PROJECT_BEFORE_CONTINUING');
-            showModal('#warningProjectForm');
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
@@ -124,7 +124,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
-                showModal('#warningProjectForm');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.contract) {
                 data.contract.appliesToFracas = data.contract.appliesToFracas == 'T' ? true : false;
                 data.contract.useProjMrbAppr = data.contract.useProjMrbAppr == 'T' ? true : false;

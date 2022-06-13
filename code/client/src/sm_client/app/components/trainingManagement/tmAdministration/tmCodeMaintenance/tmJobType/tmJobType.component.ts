@@ -5,7 +5,6 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';
@@ -77,7 +76,11 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        showModal('#cmWarningDelete');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSegment();
+            }
+        });
     }
 
     deleteSegment() {
@@ -94,7 +97,9 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
             .subscribe( data => {
                 $log.info( 'tmJobCode: ', data );
                 if ( data.message ) {
-                    showModal('#warningMess');
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
                     if (index != -1) {
@@ -142,7 +147,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
                                 let message = this.getVariMessage(data.message);
                                 // DUPLICATE_RECORD_IN_OTHER_BU
                                 message = message.replace("%1%", this.vari[0].JOB_CODE);
-                                showModal('#warningMess');
+                                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
                                 if (index != -1) {

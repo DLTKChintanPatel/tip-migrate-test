@@ -2,7 +2,7 @@
 'use strict';
 
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
 import DataService from '../../../../../../common/dataservice/dataService';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -11,7 +11,7 @@ import {gridDoubleClick} from '../../../../../tipBasicComponents/grid/grid.compo
 import {UIRouter} from '@uirouter/angular';
 
 
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../../components/common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
 import $log from 'hlog';
 import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
@@ -42,8 +42,8 @@ import lodash from 'lodash';
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
             super("tmJobTypeList", tmJobTypeListService,dataService, messageDialogBoxService,uiRouter, tmJobTypeDomain, rootScope);
-            this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
-            this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
+            this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
+            this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME;
             this.tmJobTypeListService = tmJobTypeListService;
             this.originalGridData = [];
             this.domain = tmJobTypeDomain;

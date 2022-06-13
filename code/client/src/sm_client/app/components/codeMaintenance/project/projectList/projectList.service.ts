@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Injectable({
     providedIn: 'root',
@@ -69,7 +70,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
                 dataField: 'hostLastImportDate',
                 caption: lang["HOST_LAST_IMPORT_DATE"],
                 calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.hostLastImportDate) : '';
+                    let cellValue = (data) ? dateToFrmtDateDetailed(data.hostLastImportDate) : '';
                     return cellValue;
                 },
             },
@@ -80,31 +81,5 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
             },
         ];
         return columns;
-    }
-    dateToFrmtDateDetailed(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let str = "" + (date.getMonth() + 1);
-            let pad = "00";
-            let month = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getDate();
-            let day = pad.substring(0, pad.length - str.length) + str;
-            pad = "0000";
-            str = "" + date.getFullYear();
-            let year = pad.substring(0, pad.length - str.length) + str;
-            pad = "00";
-            str = "" + date.getHours();
-            let hours = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getMinutes();
-            let minutes = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getSeconds();
-            let seconds = pad.substring(0, pad.length - str.length) + str;
-            let amOrPm = Number(hours) >= 12 ? ' pm' : ' am';
-
-            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
-        } else {
-            return null;
-        }
     }
 }
