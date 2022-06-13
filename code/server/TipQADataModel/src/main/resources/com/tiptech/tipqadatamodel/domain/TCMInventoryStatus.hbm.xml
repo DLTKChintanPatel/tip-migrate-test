@@ -57,6 +57,11 @@
                 <comment> A checkbox value that determines if Inventory out transaction should initiate when traceable configuration completes </comment>
             </column>
         </property>
+        <property name="preventUseExpiredMaterial" type="string">
+            <column name="PREVENT_USE_EXPIRED_MATERIAL" length="1" default="'F'">
+                <comment> A checkbox value that prevent an Inventory to move to an inventory status of in or out if inventory has neither a shelf life expiration date or a provisional release number. </comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
