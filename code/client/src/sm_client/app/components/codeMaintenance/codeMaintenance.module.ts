@@ -21,9 +21,13 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
 import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
+import { ProcessCodeModule } from "./processCode/processCode.module";
 import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
 import { ApprRejectModule } from "./apprReject/apprReject.module"
 import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
+import { ProgramCodeModule } from "./programCode/programCode.module";
+import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
+import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 
 
 @NgModule({
@@ -49,9 +53,13 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
+    ProcessCodeModule,
     CriteriaClassificationModule,
     ApprRejectModule,
     WorkOrderTypeModule,
+    ProgramCodeModule,
+    CriteriaStatusModule,
+    ManufacturerModule,
   ],
   entryComponents: []
 })

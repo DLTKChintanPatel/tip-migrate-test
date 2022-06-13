@@ -11,13 +11,13 @@
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmMachineCode953 && userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E')" *ngIf="domain.currentSelectedRecord.rstatus == 'I'" (click)="createNewMachineCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmMachineCode953 && userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E')" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="createNewMachineCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="!(userData.menuAccessMap.MDfrmMachineCode953 && userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E') || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!domain.currentSelectedRecord.rstatus || domain.currentSelectedRecord.rstatus != 'I'" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>               
+                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="!(userData.menuAccessMap.MDfrmMachineCode953 && userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E') || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!domain.currentSelectedRecord.rstatus || domain.currentSelectedRecord.rstatus == 'I'" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>               
             </div>
         </div>
     </div>
