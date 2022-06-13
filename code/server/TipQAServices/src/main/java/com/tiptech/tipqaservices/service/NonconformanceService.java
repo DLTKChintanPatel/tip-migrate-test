@@ -3582,7 +3582,7 @@ public class NonconformanceService {
         }
 
         if(!isNullorEmpty(aRequest.getSupplierNumber())) {
-            GVendor gVendor = gVendorDAO.getActiveGVendor(aRequest.getSupplierNumber(), businessUnits);
+            GVendor gVendor = gVendorDAO.getActiveGVendor(aRequest.getSupplierNumber(), bu.getBusinessUnit());
             if (!isNull(gVendor)) {
                 nonconformance.setSupplierName(gVendor.getVName());
             }
