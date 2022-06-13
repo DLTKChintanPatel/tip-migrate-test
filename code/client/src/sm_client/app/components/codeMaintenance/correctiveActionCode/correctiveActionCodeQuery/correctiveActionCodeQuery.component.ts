@@ -1,0 +1,91 @@
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
+import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
+import { CorrectiveActionCodeQueryService } from './correctiveActionCodeQuery.service';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+
+@Component({
+    selector: 'corrective-action-code-query',
+    templateUrl: './correctiveActionCodeQuery.html'
+})
+export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
+    correctiveActionCodeQueryService: CorrectiveActionCodeQueryService;
+    dataSerice: DataService;
+    domain: CorrectiveActionCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    correctiveActionCodeMRUValues: any;
+
+    constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('correctiveActionCodeQuery', dataService, uiRouter, correctiveActionCodeDomain, rootScope);
+        this.correctiveActionCodeQueryService = correctiveActionCodeQueryService;
+        this.dataService = dataService;
+        this.domain = correctiveActionCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            $log.info( 'recordChanged' );
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            usingChildren: false,
+            correctCode: null,
+            correctLongDesc: null,
+            appliesToFracas: null,
+            caTrace: null,
+            chTrace: null,
+            ncTrace: null,
+        };
+        this.domain.active = true;
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params = {
+            "correctCode":     this.domain.queryData.correctCode,
+            "correctLongDesc": this.domain.queryData.correctLongDesc,
+            "ncTrace":         prepareCheckboxParams(this.domain.queryData, "ncTrace"),
+            "caTrace":         prepareCheckboxParams(this.domain.queryData, "caTrace"),
+            "chTrace":         prepareCheckboxParams(this.domain.queryData, "chTrace"),
+            "appliesToFracas": prepareCheckboxParams(this.domain.queryData, "appliesToFracas"),
+            "appliesToSpr":    null,
+            "rStatus":         this.domain.active == true ? "A" : "I",
+            "businessUnit":    this.userData.businessUnit,
+            "queryLbu":        this.domain.queryData.usingChildren
+        };
+        this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise()
+            .then( data => {
+                $log.info( 'getCorrectiveActionCodeList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.correctiveRecordList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.navToListTab();
+                }
+            } );
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+}

@@ -19,7 +19,6 @@ import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
-import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
@@ -100,7 +99,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     specificInstruction.name,
     // binLocation.name,
     causeCode.name,
-    correctiveActionCode.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,

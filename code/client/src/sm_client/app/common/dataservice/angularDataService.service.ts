@@ -149,6 +149,10 @@ import { ManufacturerListResponseDTO } from './dto/manufacturerListResponseDTO.m
 import { FindFormManufacturerRequestDTO } from './dto/findFormManufacturerRequestDTO.model';
 import { ManufacturerUpdateRequestDTO } from './dto/manufacturerUpdateRequestDTO.model';
 import { ManufacturerUpdateResponseDTO } from './dto/manufacturerUpdateResponseDTO.model';
+import { CorrectiveActionCodeUpdateRequestDTO } from './dto/correctiveActionCodeUpdateRequestDTO.model';
+import { CorrectiveActionCodeUpdateResponseDTO } from './dto/correctiveActionCodeUpdateResponseDTO.model';
+import { CorrectiveActionCodeListRequestDTO } from './dto/correctiveActionCodeListRequestDTO.model';
+import { CorrectiveActionCodeListResponseDTO } from './dto/correctiveActionCodeListResponseDTO.model';
 import { CaCategoryListRequestDTO } from './dto/caCategoryListRequestDTO.model';
 import { CaCategoryListResponseDTO } from './dto/caCategoryListResponseDTO.model';
 
@@ -486,7 +490,6 @@ export class AngularDataService {
 
     getClassCodeList(params: ClassCodeListRequestDTO) {
         return this.doPut<ClassCodeListResponseDTO>('cm/getClassCodeList', params);
- 
     }
 
     updateSaveClassCode(params: ClassCodeUpdateRequestDTO) {
@@ -552,7 +555,13 @@ export class AngularDataService {
     getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
         return this.doPut<CaCategoryListResponseDTO>('ca/getCaCategoryListByQuery', params).pipe(map(response => response.body));
     }
-}
 
- 
+    saveUpdateCorrectiveActionCode(params: CorrectiveActionCodeUpdateRequestDTO) {
+        return this.doPut<CorrectiveActionCodeUpdateResponseDTO>('cm/updateSaveCorrectiveActionCode', params);
+    }
+
+    getCorrectiveActionCodeList(params: CorrectiveActionCodeListRequestDTO) {
+        return this.doPut<CorrectiveActionCodeListResponseDTO>('cm/getCorrectiveActionCodeList', params);
+    }
+}
 
