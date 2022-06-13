@@ -1,4 +1,4 @@
-// LINT_TAG 45F5FCB9BB6FE5284698FE81F2208C9B7BF0E798770657617F49D96F9EB9CD06
+// LINT_TAG 50C505771E172DA0ADB60581847C2FBC71CF7A24205CF809FDD1C7E77EC60C6E
 'use strict';
 
 class InventoryStatusListService {
@@ -45,6 +45,16 @@ class InventoryStatusListService {
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.alwTransAllocLabWorkOnly == "T" || data.alwTransAllocLabWorkOnly == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'preventUseExpiredMaterial',
+                "caption":            lang.PREVENT_USE_OF_EXPIRED_MATERIAL,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.preventUseExpiredMaterial == "T" || data.preventUseExpiredMaterial == true) ? true : false;
                     return cellvalue;
                 }
             },
