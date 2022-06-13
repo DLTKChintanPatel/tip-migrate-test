@@ -10,7 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
-// import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationUpdateRequestDTO.model';
 
 @Component({
     selector: 'defect-location-form-view',

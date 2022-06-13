@@ -42,7 +42,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
   MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
 
- //MD > Product Code
+ //MD > Product Group
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
   
@@ -61,6 +61,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Part Group
   PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
   PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_CONTAINER = 'partGroupClauseCodeRelationGridContainer',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_GENERIC_NAME = 'partGroupClauseCodeRelationGridGenericName',
+
 
   // MD Planning Type
   PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
@@ -74,7 +77,28 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
 
+  // MD > Process Code
+  PROCESS_CODE_GRID_CONTAINER = 'processCodeGridContainer',
+  PROCESS_CODE_GRID_GENERIC_NAME = 'processCodeGridGenericName',
+  //MD > Criteria Classification
+  CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
+  CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
 
+  //MD > Approval Reject Reason
+  APPR_REJECT_LIST_GRID_CONTAINER = "apprRejectGridContainer",
+  APPR_REJECT_LIST_GRID_GENERIC_NAME = "apprRejectGridGenericName",
+
+  // MD Work Order Type
+  WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer",
+  WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName",
+
+  // MD Program Code
+  MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer",
+  MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName",
+
+  // MD Manufacturer
+  MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
+  MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

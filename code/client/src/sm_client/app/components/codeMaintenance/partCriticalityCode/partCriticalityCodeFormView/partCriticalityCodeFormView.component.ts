@@ -146,15 +146,15 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
             });
     }
 
-    cleanup ( eventType, event? ) {
+    cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
-        switch ( eventType ) {
+        switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", event.goingToState);
-                if (this.domain.recordEdited) {
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -35,6 +35,10 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
+
+        if(!rootScope.previousState.name.includes('app.codemaintenance.factorycode')) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit(): void {
@@ -47,14 +51,14 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            factoryCode: null,
-            factoryDesc: null,
-            appliesToAm: undefined,
-            appliesToIp: undefined,
-            appliesToRi: undefined,
-            appliesToNc: undefined,
-            appliesToCa: undefined,
-            appliesToDm: undefined,
+            factoryCode: "",
+            factoryDesc: "",
+            appliesToAm: null,
+            appliesToIp: null,
+            appliesToRi: null,
+            appliesToNc: null,
+            appliesToCa: null,
+            appliesToDm: null,
             usingChildren: false
         };
         this.domain.active = true;
@@ -88,7 +92,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
                 } else {
                     this.domain.originalGridData = data.gFactoryCodesList;
                     this.domain.currentRecordIndex = -1;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.domain.gridSettings = {};
                     this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodelist');
                 }

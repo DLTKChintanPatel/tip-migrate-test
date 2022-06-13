@@ -1,4 +1,4 @@
-// LINT_TAG 61442354E094DD0CBF5B41C1B6597F46D2DA2F94B6A69570CAC3F175CEE199C3
+// LINT_TAG EA435248E36601CEAAB594DE75472DAA8681F4B56C8FC861A4B0DD5CBBF1B8A7
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -27,6 +27,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         this.clauseCode = null;
         this.clickOkAction = null;
         console.log(`$compile ${JSON.stringify($compile)}`);
+        //test
 
         this.loadData();
         let self_ = this;

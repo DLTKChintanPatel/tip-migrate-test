@@ -53,7 +53,8 @@
     "strictInjectionParameters": false,
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
-    "fullTemplateTypeCheck": false
+    "fullTemplateTypeCheck": false,
+    "preserveWhitespaces": true
   },
   "include": [
     "./src/**/*.ts",

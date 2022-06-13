@@ -36,6 +36,10 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
+
+        if(!rootScope.previousState.name.includes('app.codemaintenance.machinecode')) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit() : void {

@@ -89,7 +89,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
     getListGridConfig() {
@@ -164,18 +164,5 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
         }
-    }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
-        if (this.domain.currentRecordIndex == -1) {
-            if (this.domain.gridDataResults.length > 0) {
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.gridDataResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
     }
 }

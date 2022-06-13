@@ -98,16 +98,16 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            "enabled": true,
-            'fileName': 'DataFile',
-            'allowExportSelectedData': true,
+            enabled: true,
+            fileName: 'DataFile',
+            allowExportSelectedData: true,
         };
         gridConfig.scrolling = {
-            "mode": 'standard',
-            'showScrollbar': 'always',
-            'useNative': false,
-            'scrollByContent': true,
-            'scrollByThumb': true,
+            mode: 'standard',
+            showScrollbar: 'always',
+            useNative: false,
+            scrollByContent: true,
+            scrollByThumb: true,
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;

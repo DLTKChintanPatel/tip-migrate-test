@@ -6,7 +6,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 const AP = new WeakMap();
 
-export type PartGroupDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA';
+export type PartGroupDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA' | 'LANGUAGE_READY' | 'UPDATE_LANG';
 
 class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface {
     mapSource: any[];
@@ -28,6 +28,7 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
     businessUnit: string;
     viewOnly: boolean;
     dataGrid: GridComponent;
+    deleteDisable: boolean;
     constructor () {
         super();
         this.clear();

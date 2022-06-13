@@ -41,7 +41,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                <input type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
                     autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:4')" >
             </div>
         </div>

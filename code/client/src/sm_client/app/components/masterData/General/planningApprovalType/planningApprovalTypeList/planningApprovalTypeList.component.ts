@@ -77,7 +77,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 		}
         let dataGrid = this.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
         this.domain.setBrowseModeBtnState();
         this.domain.formMode = this.enums.FROM_MODE_BROWSE;
     }
