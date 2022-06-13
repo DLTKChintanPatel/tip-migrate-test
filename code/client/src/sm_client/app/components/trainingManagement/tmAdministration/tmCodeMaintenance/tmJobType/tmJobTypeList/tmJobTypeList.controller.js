@@ -1,21 +1,21 @@
-// LINT_TAG F263C15C51EE38DB431095E584AE77633354EEAA3E4E523EB1DD735969E3DAEF
+// LINT_TAG 7A6C1F1DD843DFFE43C847427D5C48FE4ECD9F909EC2D170A6295650AFEF62A
 'use strict';
 import $log from 'hlog';
-import TmJobTypeController from '../tmJobType.controller';
+import MDCategoryController from '../mdCategory.controller';
 import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
-class TmJobTypeListController extends TmJobTypeController {
-    constructor(tmJobTypeListService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, $location, $timeout, tmjobtypeservice, messageDialogBoxService) {
-        super(tmJobTypeListService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
+class MDCategoryListController extends MDCategoryController {
+    constructor(mdCategoryListService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, $location, $timeout, tmjobtypeservice, messageDialogBoxService) {
+        super(mdCategoryListService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
-        this.tmJobTypeListService = tmJobTypeListService;
+        this.mdCategoryListService = mdCategoryListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.tmJobTypeService = tmjobtypeservice;
+        this.mdCategoryService = tmjobtypeservice;
         this.domain = tmjobtypedomain;
 
         this.gridListContainer = this.enums.TM_JOB_TYPE_LIST_GRID_CONTAINER;
@@ -161,4 +161,4 @@ class TmJobTypeListController extends TmJobTypeController {
     }
 }
 
-export default TmJobTypeListController;
+export default MDCategoryListController;

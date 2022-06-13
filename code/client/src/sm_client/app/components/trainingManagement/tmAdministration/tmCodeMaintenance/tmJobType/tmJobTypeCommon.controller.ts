@@ -1,0 +1,83 @@
+import DataService from '../../../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {TmJobTypeDomain} from './tmJobType.domain';
+import BaseComponentController from '../../../../baseComponent.controller';
+import lodash from 'lodash';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import $log from 'hlog';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+ 
+ 
+export class TmJobTypeCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    tmJobTypeService: any;
+    domain: TmJobTypeDomain;
+ 
+    constructor(name: string,tmJobTypeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, rootScope: any) {
+        super(name, dataService, uiRouter, tmJobTypeDomain, rootScope);
+        this.domain = tmJobTypeDomain;
+        this.tmJobTypeService = tmJobTypeService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+    setAccess() {
+        this.validateUnAuthorizedAccess("TMfrmTMJobCode575", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.TMfrmTMJobCode575 && this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E') {
+            if (this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
+                this.domain.viewOnly = true;
+            } else {
+                this.domain.viewOnly = false;
+            }
+        } else {
+            this.domain.viewOnly = true;
+        }
+    }
+    navToListTab() {
+        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypelist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypequery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypeformview');
+    }
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent('RECORD_CHANGED');
+    }
+    saveData(record) {
+        record = lodash.cloneDeep(record);
+        record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
+        let params = {
+            "isNew":         this.domain.newRecord,
+            "jobTypeRecord": record,
+            "businessUnit":  this.userData.businessUnit
+        };
+
+        this.tmJobTypeService.saveUpdateTmJobCode( params )
+            .subscribe( data => {
+                $log.info( 'tmjobCode: ', data );
+                if ( data.message ) {
+                    let message = this.getVariMessage(data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].JOB_CODE);
+                    showModal('#warningMess');
+                } else {
+                    this.domain.currentSelectedRecord = data.jobTypeRecord;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( data.jobTypeRecord );
+                        this.domain.currentGridResults.push(data.jobTypeRecord);
+                        this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
+                    } else {
+                        this.domain.originalGridData[this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex])] = data.jobTypeRecord;
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.jobTypeRecord;
+                    }
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+}

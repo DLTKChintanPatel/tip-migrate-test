@@ -122,6 +122,10 @@ import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
 import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
 import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
 import { GetContractListRequestDTO } from './dto/getContractListRequestDTO.model';
+import { JobTypeListRequestDTO } from './dto/jobTypeListRequestDTO.model';
+import { JobTypeUpdateResponseDTO } from './dto/jobTypeUpdateResponseDTO.model';
+import { JobTypeListResponseDTO } from './dto/jobTypeListResponseDTO.model';
+import { JobTypeUpdateRequestDTO } from './dto/jobTypeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -460,6 +464,14 @@ export class AngularDataService {
 
     getProjectListForCodeMaintenance(params: GetContractRequestDTO ) {
         return this.doPut<GetContractListRequestDTO>('find/contract', params);
+    }
+
+    saveUpdateTmJobCode(params: JobTypeUpdateRequestDTO) {
+        return this.doPut<JobTypeUpdateResponseDTO>("cm/updateSaveJobType", params);
+    }
+
+    getTmJobTypeList(params: JobTypeListRequestDTO ) {
+        return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
     }
 }
 

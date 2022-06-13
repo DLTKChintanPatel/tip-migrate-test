@@ -1,9 +1,9 @@
-// LINT_TAG 52592757506D7165BBB6C6FE2B9A12A41517E3792FF80535A3198B3B3ADECB99
+// LINT_TAG 94EB982A82147368FB511A01C0CC493B3DCCC80DC8377DC85A3FE000706F389F
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class TmJobTypeDomain {
+class MDCategoryDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
@@ -39,12 +39,12 @@ class TmJobTypeDomain {
     }
 
     dumpToLog () {
-        $log.info( 'TmJobTypeDomain ', AP.get( this ) );
+        $log.info( 'MDCategoryDomain ', AP.get( this ) );
     }
 
     static factory () {
-        return new TmJobTypeDomain();
+        return new MDCategoryDomain();
     }
 }
 
-export default TmJobTypeDomain;
+export default MDCategoryDomain;

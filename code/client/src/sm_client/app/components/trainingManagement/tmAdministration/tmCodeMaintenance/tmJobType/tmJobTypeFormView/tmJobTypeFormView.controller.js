@@ -1,19 +1,19 @@
-// LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
+// LINT_TAG A227E7ADF0E522196B5343445D8FA7CF42F4F1248B827E498189C595C6F475C0
 'use strict';
 import $log from 'hlog';
-import TmJobTypeController from '../tmJobType.controller';
+import MDCategoryController from '../mdCategory.controller';
 
-class TmJobTypeFormViewController extends TmJobTypeController {
-    constructor(tmJobTypeFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, $location, $timeout, tmjobtypeservice, messageDialogBoxService) {
-        super(tmJobTypeFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
+class MDCategoryFormViewController extends MDCategoryController {
+    constructor(mdCategoryFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, $location, $timeout, tmjobtypeservice, messageDialogBoxService) {
+        super(mdCategoryFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
-        this.tmJobTypeFormViewService = tmJobTypeFormViewService;
+        this.mdCategoryFormViewService = mdCategoryFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.tmJobTypeService = tmjobtypeservice;
+        this.mdCategoryService = tmjobtypeservice;
         this.domain = tmjobtypedomain;
 
         this.record = {};
@@ -63,4 +63,4 @@ class TmJobTypeFormViewController extends TmJobTypeController {
     }
 }
 
-export default TmJobTypeFormViewController;
+export default MDCategoryFormViewController;

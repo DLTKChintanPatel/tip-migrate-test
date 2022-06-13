@@ -1,17 +1,17 @@
-// LINT_TAG 885D1B5605DE1E7E618ADFEF66C9ED2E010EA1EC55275DCB8A0888CDF10BEB1D
+// LINT_TAG EC78D032D38048E1A7F0A6C6822AB04912EF2C1D5F2555E8408C4B4F65617855
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
 
-class TmJobTypeController extends TrainingManagementController {
+class MDCategoryController extends TrainingManagementController {
     constructor(tmjobtypeservice, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super('tmJobType', dataService, tmjobtypedomain, tmjobtypeservice, $state, $stateParams, $q, $scope);
+        super('mdCategory', dataService, tmjobtypedomain, tmjobtypeservice, $state, $stateParams, $q, $scope);
         this.domain = tmjobtypedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.tmJobTypeService = tmjobtypeservice;
+        this.mdCategoryService = tmjobtypeservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -45,7 +45,7 @@ class TmJobTypeController extends TrainingManagementController {
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('SAVE_DATA');
     }
 
     saveData(record) {
@@ -77,7 +77,7 @@ class TmJobTypeController extends TrainingManagementController {
                         this.domain.currentGridResults[this.domain.currentRecordIndex] = data.data.jobTypeRecord;
                     }
                     this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
@@ -86,21 +86,21 @@ class TmJobTypeController extends TrainingManagementController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
@@ -138,7 +138,7 @@ class TmJobTypeController extends TrainingManagementController {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
+                        this.domain.dispatchEvent('DELETE_DATA');
                     } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
@@ -187,7 +187,7 @@ class TmJobTypeController extends TrainingManagementController {
                                         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
-                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                    this.domain.dispatchEvent('DELETE_DATA');
                                 } else {
                                     this.domain.currentSelectedRecord = null;
                                     this.domain.saveCancel();
@@ -229,7 +229,7 @@ class TmJobTypeController extends TrainingManagementController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -241,16 +241,16 @@ class TmJobTypeController extends TrainingManagementController {
     }
 
     navToListTab() {
-        this.$state.go('app.trainingmanagement.tmjobtype.tmjobtypelist');
+        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypelist');
     }
 
     navToQueryTab() {
-        this.$state.go('app.trainingmanagement.tmjobtype.tmjobtypequery');
+        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypequery');
     }
 
     navToFormViewTab() {
-        this.$state.go('app.trainingmanagement.tmjobtype.tmjobtypeformview');
+        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypeformview');
     }
 }
 
-export default TmJobTypeController;
+export default MDCategoryController;

@@ -22,6 +22,7 @@ import {PlanningTypeModule} from '../masterData/General/planningType/planningTyp
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
 import { ProjectModule } from "./project/project.module";
+import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
 
 @NgModule({
   imports: [
@@ -46,7 +47,8 @@ import { ProjectModule } from "./project/project.module";
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
-ProjectModule
+    ProjectModule,
+    TmJobTypeModule
   ],
   entryComponents: []
 })

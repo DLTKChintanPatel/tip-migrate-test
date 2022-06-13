@@ -1,4 +1,4 @@
-// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
+// LINT_TAG F914A51D394C7D0D30C9E42D357E3E23E82C3E818E7972E4AB123E5D529A3EA2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7484,7 +7484,7 @@ class DataService {
     }
 
     saveUpdateTmJobCode(params) {
-        return this.doPut('cm/updateSaveJobType', params);
+        return this.doPut('getTmJobTypeList', params);
     }
 
     getTmPersonnelClassList(params) {

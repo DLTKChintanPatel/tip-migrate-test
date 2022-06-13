@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { ProjectQueryModule } from './projectQuery/projectQuery.module';
 import { ProjectListModule } from './projectList/projectList.module';
-import { ProjectFormViewModule } from './projectFormView/projectFormView.module
+import { ProjectFormViewModule } from './projectFormView/projectFormView.module';
 import { Project }  from './project.component';
 import { projectState } from './project.state';
 @NgModule({
