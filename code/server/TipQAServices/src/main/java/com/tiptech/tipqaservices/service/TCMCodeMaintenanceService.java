@@ -1,4 +1,4 @@
-// LINT_TAG 5AC5ACC46BEB708752550C83FCDF6C1258A262D7AD903C90C3611EE4B0A1B7F6
+// LINT_TAG BF5548AB6A358A255E21332CF5B98FE7AE334D7728BEC6E4C74194A897BA7BA7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -126,6 +126,11 @@ public class TCMCodeMaintenanceService {
         if (!request.getDfltOpnCntnrTransVal().isEmpty()) {
             tcmInventoryStatus.setDfltOpnCntnrTransVal(request.getDfltOpnCntnrTransVal());
         }
+        if(!isNullorEmpty(request.getPreventUseExpiredMaterial())) {
+            tcmInventoryStatus.setPreventUseExpiredMaterial(request.getPreventUseExpiredMaterial());
+        } else {
+            tcmInventoryStatus.setPreventUseExpiredMaterial("F");
+        }
         tcmInventoryStatus.setAuthor(request.getAuthor());
         tcmInventoryStatus.setAuthoredAt(dateUtils.getDateTime());
         changedRecords.add(tcmInventoryStatus);
@@ -192,6 +197,11 @@ public class TCMCodeMaintenanceService {
             tcmInventoryStatus.setAlwTransAllocLabWorkOnly(request.getAlwTransAllocLabWorkOnly());
         } else{
             tcmInventoryStatus.setAlwTransAllocLabWorkOnly("F");
+        }
+        if(!isNullorEmpty(request.getPreventUseExpiredMaterial())) {
+            tcmInventoryStatus.setPreventUseExpiredMaterial(request.getPreventUseExpiredMaterial());
+        } else {
+            tcmInventoryStatus.setPreventUseExpiredMaterial("F");
         }
         tcmInventoryStatus.setAuthor(userInfo.getLoginId());
         tcmInventoryStatus.setAuthoredAt(dateUtils.getDateTime());

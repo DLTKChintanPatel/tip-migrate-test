@@ -1,4 +1,4 @@
-// LINT_TAG 1B11C37269E744345B1774F19A82CB19B2A08967DAF2F9F913FA030CD18CFD43
+// LINT_TAG BA3FB4BA46C02E74AA4F3B8685FBB07E50E3BE933C5B2E47F60BB9BFA0E10DFF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -43,6 +43,4 @@ public class GetInventoryRecordForTransactionOutRequestDTO extends BaseRequestDT
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-    
-    
 }

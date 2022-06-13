@@ -11422,3 +11422,5 @@ INVENTORY_IN_STATUS = Inventory In Status
 INVENTORY_OUT_STATUS = Inventory Out Status
 PLEASE_SELECT_AN_INVENTORY_OUT_STATUS = Please select a valid Inventory Out Status Code before continuing
 COPY_PRN_TO_NEW_RECORD = Include Pre Release Number in Copy
+PREVENT_USE_OF_EXPIRED_MATERIAL = Prevent Use of Expired Material
+ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED = One or more records have expired material and cannot be transacted. All other records shall be processed and removed from the list.
