@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeFormViewService } from './correctiveActionCodeFormView.service';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'corrective-action-code-form-view',
@@ -44,7 +45,6 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
     ngOnInit(): void {
         super.onInit();
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
             this.setRecord(this.domain.currentSelectedRecord);
         });
@@ -128,6 +128,10 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
                     this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm(date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
     cleanup(eventType, transitionInfo?) {

@@ -36,10 +36,11 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
+        this.clear();
     }
 
     shouldClear(userData: any): boolean {
-        return false;
+        return userData && this.businessUnit != userData.businessUnit;
     }
 
     clearQueryData() {
@@ -124,9 +125,5 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-
-    static factory () {
-        return new RiskAssessmentLevelDomain();
     }
 }

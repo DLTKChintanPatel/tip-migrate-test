@@ -48,6 +48,7 @@ export class PlanningApprovalTypeDomain extends EventQueueService<PlanningApprov
 
     onBusinessUnitUpdated(userData: any) {
         this.resetDomain();
+        this.setUserData(userData);
     }
 
     shouldClear(userData: any): boolean {

@@ -38,6 +38,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
         this.userData = this.dataService.getUser().getUserData();
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmDesignAuthority953.accessType == 'E' ? false : true;
+        this.domain.businessUnit = this.userData.businessUnit;
     }
 
     ngOnInit(): void {

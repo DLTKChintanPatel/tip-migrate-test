@@ -81,7 +81,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
         } else {
             this.correctiveActionCodeGridData = [];
         }
-        this.correctiveActionCodeGridConfig = this.getListGridConfigs(this);
+        this.correctiveActionCodeGridConfig = this.getListGridConfigs();
     }
 
     updateGridRow() {
@@ -90,7 +90,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
     }
 
-    getListGridConfigs (self) {
+    getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig<GCaCode>(this.gridListContainer);
         gridConfig.columns = this.correctiveActionCodeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;

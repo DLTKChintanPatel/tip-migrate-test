@@ -33,9 +33,11 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
+        this.clear();
     }
+
     shouldClear(userData: any): boolean {
-        return false;
+        return userData && this.businessUnit != userData.businessUnit;
     }
 
     createRecord() {
@@ -111,9 +113,5 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-
-    static factory () {
-        return new WorkCenterDomain();
     }
 }

@@ -29,6 +29,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
         this.uiRouter = uiRouter;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmCorrectiveAction953.accessType == 'E' ? false : true;
+        this.domain.businessUnit = this.userData.businessUnit;
     }
 
     ngOnInit(): void {

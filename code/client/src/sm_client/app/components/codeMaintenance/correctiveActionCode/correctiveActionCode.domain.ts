@@ -32,10 +32,11 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
+        this.clear();
     }
     
     shouldClear(userData: any): boolean {
-        return false;
+        return userData && this.businessUnit != userData.businessUnit;
     }
 
     createRecord() {
@@ -115,9 +116,5 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-
-    static factory () {
-        return new CorrectiveActionCodeDomain();
     }
 }
