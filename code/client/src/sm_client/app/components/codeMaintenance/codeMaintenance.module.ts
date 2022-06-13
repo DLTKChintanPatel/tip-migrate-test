@@ -29,6 +29,7 @@ import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
+import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
 
 @NgModule({
   imports: [
@@ -61,6 +62,7 @@ import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveAct
     CriteriaStatusModule,
     ManufacturerModule,
     CorrectiveActionCodeModule,
+    ExportClassificationModule,
   ],
   entryComponents: []
 })

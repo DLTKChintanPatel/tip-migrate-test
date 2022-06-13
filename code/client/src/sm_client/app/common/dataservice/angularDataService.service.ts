@@ -130,14 +130,14 @@ import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
 import { ApprRejectListResponseDTO } from './dto/apprRejectListResponseDTO.model';
 import { ApprRejectUpdateRequestDTO } from './dto/apprRejectUpdateRequestDTO.model';
 import { ApprRejectUpdateResponseDTO } from './dto/apprRejectUpdateResponseDTO.model';
-import {WorkOrderTypeListRequestDTO} from "./dto/workOrderTypeListRequestDTO.model";
-import {WorkOrderTypeListResponseDTO} from "./dto/workOrderTypeListResponseDTO.model";
-import {WorkOrderTypeUpdateRequestDTO} from "./dto/workOrderTypeUpdateRequestDTO.model";
-import {WorkOrderTypeUpdateResponseDTO} from "./dto/workOrderTypeUpdateResponseDTO.model";
-import {ProgramCodeUpdateRequestDTO} from "./dto/programCodeUpdateRequestDTO.model";
-import {ProgramCodeUpdateResponseDTO} from "./dto/programCodeUpdateResponseDTO.model";
-import {ProgramCodeListRequestDTO} from "./dto/programCodeListRequestDTO.model";
-import {ProgramCodeListResponseDTO} from "./dto/programCodeListResponseDTO.model";
+import { WorkOrderTypeListRequestDTO } from "./dto/workOrderTypeListRequestDTO.model";
+import { WorkOrderTypeListResponseDTO } from "./dto/workOrderTypeListResponseDTO.model";
+import { WorkOrderTypeUpdateRequestDTO } from "./dto/workOrderTypeUpdateRequestDTO.model";
+import { WorkOrderTypeUpdateResponseDTO } from "./dto/workOrderTypeUpdateResponseDTO.model";
+import { ProgramCodeUpdateRequestDTO } from "./dto/programCodeUpdateRequestDTO.model";
+import { ProgramCodeUpdateResponseDTO } from "./dto/programCodeUpdateResponseDTO.model";
+import { ProgramCodeListRequestDTO } from "./dto/programCodeListRequestDTO.model";
+import { ProgramCodeListResponseDTO } from "./dto/programCodeListResponseDTO.model";
 import { CriteriaStatusListRequestDTO } from './dto/criteriaStatusListRequestDTO.model';
 import { CriteriaStatusListResponseDTO } from './dto/criteriaStatusListResponseDTO.model';
 import { CriteriaStatusUpdateRequestDTO } from './dto/criteriaStatusUpdateRequestDTO.model';
@@ -155,6 +155,10 @@ import { CorrectiveActionCodeListRequestDTO } from './dto/correctiveActionCodeLi
 import { CorrectiveActionCodeListResponseDTO } from './dto/correctiveActionCodeListResponseDTO.model';
 import { CaCategoryListRequestDTO } from './dto/caCategoryListRequestDTO.model';
 import { CaCategoryListResponseDTO } from './dto/caCategoryListResponseDTO.model';
+import { AcExportClassificationRequestDTO } from "./dto/acExportClassificationRequestDTO.model";
+import { AcExportClassificationSaveRequestDTO } from "./dto/acExportClassificationSaveRequestDTO.model";
+import { AcExportClassificationResponseDTO } from "./dto/acExportClassificationResponseDTO.model";
+import { AcExportClassificationSaveResponeDTO } from "./dto/acExportClassificationSaveResponeDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -562,6 +566,14 @@ export class AngularDataService {
 
     getCorrectiveActionCodeList(params: CorrectiveActionCodeListRequestDTO) {
         return this.doPut<CorrectiveActionCodeListResponseDTO>('cm/getCorrectiveActionCodeList', params);
+    }
+
+    getExportClassificationForCodeMaintenance(params: AcExportClassificationRequestDTO) {
+        return this.doPut<AcExportClassificationResponseDTO>('cm/getExportClassificationForCodeMaintenance', params);
+    }
+
+    saveOrUpdateExportClassificationForCodeMaintenance(params: AcExportClassificationSaveRequestDTO) {
+        return this.doPut<AcExportClassificationSaveResponeDTO>('cm/saveOrUpdateExportClassificationForCodeMaintenance', params);
     }
 }
 
