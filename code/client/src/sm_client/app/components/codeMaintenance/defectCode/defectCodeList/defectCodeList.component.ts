@@ -49,6 +49,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        this.setAccess();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
