@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import DataService from './dataService';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { tap, catchError, debounceTime } from 'rxjs/operators';
+import { tap, catchError, debounceTime, map } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
@@ -149,6 +149,8 @@ import { ManufacturerListResponseDTO } from './dto/manufacturerListResponseDTO.m
 import { FindFormManufacturerRequestDTO } from './dto/findFormManufacturerRequestDTO.model';
 import { ManufacturerUpdateRequestDTO } from './dto/manufacturerUpdateRequestDTO.model';
 import { ManufacturerUpdateResponseDTO } from './dto/manufacturerUpdateResponseDTO.model';
+import { CaCategoryListRequestDTO } from './dto/caCategoryListRequestDTO.model';
+import { CaCategoryListResponseDTO } from './dto/caCategoryListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -545,6 +547,10 @@ export class AngularDataService {
 
     saveOrUpdateManufacturer(params: ManufacturerUpdateRequestDTO ) {
         return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
+    }
+
+    getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
+        return this.doPut<CaCategoryListResponseDTO>('ca/getCaCategoryListByQuery', params).pipe(map(response => response.body));
     }
 }
 

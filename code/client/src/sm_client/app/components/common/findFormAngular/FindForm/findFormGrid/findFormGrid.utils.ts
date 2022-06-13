@@ -7,7 +7,7 @@ export class FindFormGridUtils {
 
     }
 
-    getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect: boolean, gridDoubleClickAction: Function) {
+    getDefaultFindFormGridConfig(gridContainer?: string, columns?: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);   
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
