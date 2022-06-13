@@ -40,10 +40,18 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
         this.dataService = dataService;
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        let newProjectRecord = {
+            "businessUnit":    this.userData.businessUnit,
+            "appliesToFracas": false,
+            "useProjMrbAppr":  false,
+            "contractType":    '',
+        };
         if (!this.domain.newRecord) {
             this.changeRecordTo(this.domain.currentSelectedRecord == null ? {} : this.domain.currentSelectedRecord);
         } else {
-            this.changeRecordTo({});
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.changeRecordTo(newProjectRecord);
         }
     }
 
@@ -67,8 +75,6 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_PROJECT_RECORD", () => {
-            this.domain.recordEdited = true;
-            this.domain.saveDataDisable = false;
             this.changeRecordTo(newProjectRecord);
         });
 
