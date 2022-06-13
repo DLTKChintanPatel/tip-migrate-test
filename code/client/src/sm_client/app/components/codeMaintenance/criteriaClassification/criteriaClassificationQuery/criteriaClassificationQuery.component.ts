@@ -1,0 +1,79 @@
+// LINT_TAG 8D843CF539F8FF08D9921FBF1671631C0C7F2153DEFE0E482A4AFCCD2955A644
+'use strict';
+import $log from 'hlog';
+import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+
+
+
+@Component({
+	selector: 'criteria-classification-query',
+	templateUrl: './criteriaClassificationQuery.html'
+})
+export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
+   
+    criteriaClassificationQueryService: CriteriaClassificationQueryService;
+    domain: CriteriaClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+   
+   
+    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {        
+        super("criteriaClassificationQuery", dataService, uiRouter, criteriaClassificationDomain, rootScope);
+     
+        this.criteriaClassificationQueryService = criteriaClassificationQueryService;
+        this.domain = criteriaClassificationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.queryData = {
+            "active":        true,
+            "usingChildren": false
+        };
+    }
+
+    queryData() {
+        $log.info('queryData');
+        let params = {
+            "classification":       this.domain.queryData.classification,
+            "description":          this.domain.queryData.description,
+            "classCriticalityCode": this.domain.queryData.classCriticalityCode,
+            "rStatus":              this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":         this.userData.businessUnit,
+            "queryLbu":             this.domain.queryData.usingChildren
+        };
+        this.criteriaClassificationQueryService.getClassCodeList(params)
+            .subscribe( data => {
+                $log.info( 'criteriaClassificationList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.classCodeList != null) {
+                        this.domain.originalGridData =  data.classCodeList;
+                    } else {
+                        this.domain.originalGridData = [];
+                    }
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.createMapSource();
+                    this.uiRouter.stateService.go('app.codemaintenance.criteriaclassification.criteriaclassificationlist');
+                }
+            } );
+    }
+}
+

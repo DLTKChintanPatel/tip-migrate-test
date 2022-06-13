@@ -1,32 +1,33 @@
+<!-- --ignore-html-parsing -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].MANUFACTURER}}</h4>
+            <h4>{{ vari[0].MANUFACTURER}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
-                    ng-click="vm.createNewManufacturer()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
-                    ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!canAdd()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                    (click)="createNewManufacturer()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!canDelete()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                    (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-                <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
-                    ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'"
-                    ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                    (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
+                    (mousdown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()"
-                    ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'"
-                    ng-click="vm.openReactiveConfirmModel()"> {{ vm.vari[0].REACTIVATE }} </i></button>
+                <button class="btn btn-primary" title="Reactivate" [disabled]="!canReactivate()"
+                    [hidden]="!domain.currentSelectedRecord?.RStatus || domain.currentSelectedRecord?.RStatus != 'I'"
+                    (click)="openReactiveConfirmModel()"> {{ vari[0].REACTIVATE }}</button>
             </div>
         </div>
     </div>
@@ -34,23 +35,23 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_manufacturer_query" ng-attr-title="{{vm.vari[0].SM_QUERY}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.manufacturer.manufacturerquery" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_QUERY}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_manufacturer_query" class="inner_tab wrap-lablel"
+                    uiSref="app.codemaintenance.manufacturer.manufacturerquery" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].SM_QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_manufacturer_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.manufacturer.manufacturerlist" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_manufacturer_list" class="inner_tab wrap-lablel"
+                    uiSref="app.codemaintenance.manufacturer.manufacturerlist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_manufacturer_form" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.codemaintenance.manufacturer.manufacturerformview" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_manufacturer_form" class="inner_tab wrap-lablel"
+                    uiSref="app.codemaintenance.manufacturer.manufacturerformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].MANUFACTURER}}
+                    {{vari[0].MANUFACTURER}}
                 </a>
             </li>
         </ul>
@@ -64,11 +65,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.confirmDelete()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="confirmDelete()">{{vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -78,10 +79,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

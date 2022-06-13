@@ -168,7 +168,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row" ng-hide="!userData.licenseInfo.fleetManagement">
+                        <div class="row" *ngIf="userData.licenseInfo.fleetManagement">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vari[0].APPLIES_TO_MTBF_REPORTING}}</label>

@@ -11,18 +11,27 @@ import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
-import {FracasModule} from "./fracas/fracas.module";
+import { FracasModule } from "./fracas/fracas.module";
 import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
-import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
+import { ProcessCodeModule } from "./processCode/processCode.module";
+import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
+import { ApprRejectModule } from "./apprReject/apprReject.module"
+import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
+import { ProgramCodeModule } from "./programCode/programCode.module";
+import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
+import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 import { ProjectModule } from "./project/project.module";
 import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
+
+
 
 @NgModule({
   imports: [
@@ -47,6 +56,13 @@ import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMa
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
+    ProcessCodeModule,
+    CriteriaClassificationModule,
+    ApprRejectModule,
+    WorkOrderTypeModule,
+    ProgramCodeModule,
+    CriteriaStatusModule,
+    ManufacturerModule,
     ProjectModule,
     TmJobTypeModule
   ],

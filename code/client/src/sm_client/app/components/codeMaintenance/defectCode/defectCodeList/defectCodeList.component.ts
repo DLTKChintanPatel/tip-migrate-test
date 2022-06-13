@@ -165,17 +165,4 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             dataGrid.deselectRows(selectedKeys);
         }
     }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
-        if (this.domain.currentRecordIndex == -1) {
-            if (this.domain.gridDataResults.length > 0) {
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.gridDataResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
-    }
 }

@@ -118,6 +118,37 @@ import { RiskAssessmentLevelUpdateRequestDTO } from './dto/riskAssessmentLevelUp
 import { RiskAssessmentLevelUpdateResponseDTO } from './dto/riskAssessmentLevelUpdateResponseDTO.model';
 import { RiskAssessmentLevelListRequestDTO } from './dto/riskAssessmentLevelListRequestDTO.model';
 import { RiskAssessmentLevelListResponseDTO } from './dto/riskAssessmentLevelListResponseDTO.model';
+import { ProcessCodeListRequestDTO } from './dto/processCodeListRequestDTO.model';
+import { ProcessCodeListResponseDTO } from './dto/processCodeListResponseDTO.model';
+import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.model';
+import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
+import { ClassCodeListRequestDTO } from './dto/classCodeListReqeustDTO.model';
+import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
+import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
+import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';
+import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
+import { ApprRejectListResponseDTO } from './dto/apprRejectListResponseDTO.model';
+import { ApprRejectUpdateRequestDTO } from './dto/apprRejectUpdateRequestDTO.model';
+import { ApprRejectUpdateResponseDTO } from './dto/apprRejectUpdateResponseDTO.model';
+import {WorkOrderTypeListRequestDTO} from "./dto/workOrderTypeListRequestDTO.model";
+import {WorkOrderTypeListResponseDTO} from "./dto/workOrderTypeListResponseDTO.model";
+import {WorkOrderTypeUpdateRequestDTO} from "./dto/workOrderTypeUpdateRequestDTO.model";
+import {WorkOrderTypeUpdateResponseDTO} from "./dto/workOrderTypeUpdateResponseDTO.model";
+import {ProgramCodeUpdateRequestDTO} from "./dto/programCodeUpdateRequestDTO.model";
+import {ProgramCodeUpdateResponseDTO} from "./dto/programCodeUpdateResponseDTO.model";
+import {ProgramCodeListRequestDTO} from "./dto/programCodeListRequestDTO.model";
+import {ProgramCodeListResponseDTO} from "./dto/programCodeListResponseDTO.model";
+import { CriteriaStatusListRequestDTO } from './dto/criteriaStatusListRequestDTO.model';
+import { CriteriaStatusListResponseDTO } from './dto/criteriaStatusListResponseDTO.model';
+import { CriteriaStatusUpdateRequestDTO } from './dto/criteriaStatusUpdateRequestDTO.model';
+import { CriteriaStatusUpdateResponseDTO } from './dto/criteriaStatusUpdateResponseDTO.model';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from './dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
+import { CriteriaStatusHistRequestDTO } from './dto/criteriaStatusHistRequestDTO.model';
+import { CriteriaStatusHistResponseDTO } from './dto/criteriaStatusHistResponseDTO.model';
+import { ManufacturerListResponseDTO } from './dto/manufacturerListResponseDTO.model';
+import { FindFormManufacturerRequestDTO } from './dto/findFormManufacturerRequestDTO.model';
+import { ManufacturerUpdateRequestDTO } from './dto/manufacturerUpdateRequestDTO.model';
+import { ManufacturerUpdateResponseDTO } from './dto/manufacturerUpdateResponseDTO.model';
 import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
 import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
 import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
@@ -126,6 +157,7 @@ import { JobTypeListRequestDTO } from './dto/jobTypeListRequestDTO.model';
 import { JobTypeUpdateResponseDTO } from './dto/jobTypeUpdateResponseDTO.model';
 import { JobTypeListResponseDTO } from './dto/jobTypeListResponseDTO.model';
 import { JobTypeUpdateRequestDTO } from './dto/jobTypeUpdateRequestDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -458,6 +490,71 @@ export class AngularDataService {
     getRiskAssessmentLevelListByQuery(params: RiskAssessmentLevelListRequestDTO) {
         return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
+
+    getClassCodeList(params: ClassCodeListRequestDTO) {
+        return this.doPut<ClassCodeListResponseDTO>('cm/getClassCodeList', params);
+ 
+    }
+
+    updateSaveClassCode(params: ClassCodeUpdateRequestDTO) {
+        return this.doPut<ClassCodeUpdateResponseDTO>('cm/updateSaveClassCode', params);
+    }
+
+    getApprRejectList(params:  ApprRejectListRequestDTO) {
+        return this.doPut<ApprRejectListResponseDTO>('cm/getApprRejectList', params );
+    }
+
+    updateSaveApprReject(params: ApprRejectUpdateRequestDTO) {
+        return this.doPut<ApprRejectUpdateResponseDTO>('cm/updateSaveApprReject', params);
+    }
+
+    getWorkOrderTypeList(params: WorkOrderTypeListRequestDTO) {
+        return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params);
+    }
+
+    saveUpdateWorkOrderType(params: WorkOrderTypeUpdateRequestDTO) {
+        return this.doPut<WorkOrderTypeUpdateResponseDTO>('cm/updateSaveWorkOrderType', params);
+    }
+
+    saveUpdateProgramCode(params: ProgramCodeUpdateRequestDTO) {
+        return this.doPut<ProgramCodeUpdateResponseDTO>('cm/updateSaveProgramCode', params);
+    }
+
+    getProgramCodeList(params: ProgramCodeListRequestDTO) {
+        return this.doPut<ProgramCodeListResponseDTO>('cm/getProgramCodeList', params);
+    }
+
+    getCriteriaStatusList(params: CriteriaStatusListRequestDTO) {
+        return this.doPut<CriteriaStatusListResponseDTO>('cm/getCriteriaStatusList', params);
+    }
+
+    updateSaveCriteriaStatus(params: CriteriaStatusUpdateRequestDTO) {
+        return this.doPut<CriteriaStatusUpdateResponseDTO>('cm/updateSaveCriteriaStatus', params);
+    }
+
+    deleteOrReactivateCriteriaStatus(params: CriteriaStatusDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateCriteriaStatus', params);
+    }
+
+    getCriteriaStatusHist(params: CriteriaStatusHistRequestDTO) {
+        return this.doPut<CriteriaStatusHistResponseDTO>('cm/getCriteriaStatusHist', params);
+    }
+
+    getProcessCodeList(params: ProcessCodeListRequestDTO ) {
+        return this.doPut<ProcessCodeListResponseDTO>('cm/getProcessCodeList', params);
+    }
+
+    saveUpdateProcessCode(params: ProcessCodeUpdateRequestDTO) {
+        return this.doPut<ProcessCodeUpdateResponseDTO>('cm/updateSaveProcessCode', params);
+    }
+    
+    getManufacturerListForCodeMaintenance(params: FindFormManufacturerRequestDTO) {
+        return this.doPut<ManufacturerListResponseDTO>('cm/getManufacturerList', params);
+    }
+
+    saveOrUpdateManufacturer(params: ManufacturerUpdateRequestDTO ) {
+        return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
+    }
     saveOrUpdateProject(params: ProjectUpdateRequestDTO) {
         return this.doPut<ProjectUpdateResponseDTO>("cm/updateSaveProject", params);
     }
@@ -473,5 +570,8 @@ export class AngularDataService {
     getTmJobTypeList(params: JobTypeListRequestDTO ) {
         return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
     }
+
 }
+
+ 
 

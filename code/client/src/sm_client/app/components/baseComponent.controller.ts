@@ -925,6 +925,10 @@ class BaseComponentController {
         return (field == null || field == undefined);
     }
 
+    isNullOrEmpty(field) {
+        return (field == null || field == '' || (field == 0 && typeof field !== "string"));
+    }
+
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name, helpPage, element?) {
         let scope = this.rootScope;      //The current scope.

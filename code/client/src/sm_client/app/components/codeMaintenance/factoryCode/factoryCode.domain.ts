@@ -23,7 +23,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     active: boolean;
     originalGridData: (GFactoryCode) [];
     gridSettings: any;
-    gridDataResults: any[]
+    gridDataResults: (GFactoryCode)[]
     currentRecordIndex: number;
     currentSelectedRecord: GFactoryCode;
     viewOnly: boolean;
@@ -73,17 +73,16 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
 
     clear () {
         AP.set( this, {} );
-        this.mapSource = undefined;
         this.active = true;
         this.queryData = {
-            factoryCode: null,
-            factoryDesc: null,
-            appliesToAm: undefined,
-            appliesToIp: undefined,
-            appliesToRi: undefined,
-            appliesToNc: undefined,
-            appliesToCa: undefined,
-            appliesToDm: undefined,
+            factoryCode: "",
+            factoryDesc: "",
+            appliesToAm: null,
+            appliesToIp: null,
+            appliesToRi: null,
+            appliesToNc: null,
+            appliesToCa: null,
+            appliesToDm: null,
             usingChildren: false
         };
         this.recordEdited = false;
@@ -93,7 +92,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         this.gridSettings = {};
         this.gridDataResults = [];
         this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
     }
 
     dumpToLog () {

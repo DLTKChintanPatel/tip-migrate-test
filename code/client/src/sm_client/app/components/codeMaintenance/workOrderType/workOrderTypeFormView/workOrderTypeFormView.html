@@ -1,57 +1,58 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_TYPE}}">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
-                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" ng-model="vm.record.workOrderType" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:0')" >
+                <label class="wrap-lablel">{{vari[0].WORK_ORDER_TYPE}}</label>
+                <input type="text" maxlength="10" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.RStatus != 'I') || domain.newRecord != true"
+                class="form-control uppercase" [(ngModel)]="record.workOrderType" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:0')" >
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.RStatus != 'I') || record.businessUnit != userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.workOrderTypeDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:1')" >
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="60" class="form-control" [(ngModel)]="record.workOrderTypeDesc" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
                 <div class="equal-margin has-feedback">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.autoAssignSerialNumbers"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS, 'Auto_Assign_Serial_Numbers', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:2')" />
-                    <label>{{vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS}}</label>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.autoAssignSerialNumbers"
+                           (focus)="helpModalListener(vari[0].AUTO_ASSIGN_SERIAL_NUMBERS, 'Auto_Assign_Serial_Numbers', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:2')" />
+                    <label>{{vari[0].AUTO_ASSIGN_SERIAL_NUMBERS}}</label>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
                 <div class="equal-margin has-feedback">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.suppressAutoCreateTc"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE, 'Suppress_Auto_Creation_of', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:3')" />
-                    <label>{{vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}</label>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.suppressAutoCreateTc"
+                           (focus)="helpModalListener(vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE, 'Suppress_Auto_Creation_of', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:3')" />
+                    <label>{{vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}</label>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
                 <div class="equal-margin has-feedback">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.updateUidOnReassign"
-                    ng-focus="vm.helpModalListener(vm.vari[0].UPDATE_UID_ON_REASSIGN, 'Reassign_Button', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:4')" />
-                    <label>{{vm.vari[0].UPDATE_UID_ON_REASSIGN}}</label>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.updateUidOnReassign"
+                    (focus)="helpModalListener(vari[0].UPDATE_UID_ON_REASSIGN, 'Reassign_Button', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:4')" />
+                    <label>{{vari[0].UPDATE_UID_ON_REASSIGN}}</label>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:5')" >
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'a4f49306f37197846cced7250fee3a1a9b9a3f12ed9a044a13ee691c2583f197:5')" >
                 </div>
             </div>
         </div>

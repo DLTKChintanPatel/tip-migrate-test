@@ -40,23 +40,11 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
 
         this.setAccess();
   
-        rootScope.$on('UPDATE_LANG', function (event, arg) {
+        rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 
-        // $sc.$on('tip:logout', (event) => {
-        //     $log.info("OperationCodeController tip:logout");
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if ( angular.isUndefined(doLogout) ) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
+      
     }
 
     ngOnInit(): void {

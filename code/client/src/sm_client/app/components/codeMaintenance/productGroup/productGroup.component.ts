@@ -41,9 +41,10 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         super.activate();
         super.setAccess();
 
-        rootScope.$on('UPDATE_LANG', function (event, arg) {
+        rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
+
       
     }
 
