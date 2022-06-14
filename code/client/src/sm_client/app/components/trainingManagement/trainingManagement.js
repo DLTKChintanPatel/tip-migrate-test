@@ -1,4 +1,4 @@
-// LINT_TAG E8B873997E32E3203A0933BE64F730466434A0530694CEEF3606D18C9A7789A3
+// LINT_TAG 915DEFEF6CA0B20360E61BC03D3E404F3F7C2283286CF33C793C1536C0EDCD36
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,8 +9,6 @@ import trainingManagementService from './trainingManagement.svc';
 import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
-import tmPersonnelClass from './tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass';
-import tmPersonnelType from './tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType';
 import tmSkillClassification from './tmAdministration/tmCodeMaintenance/tmSkillClassification/tmSkillClassification';
 import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
 import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
