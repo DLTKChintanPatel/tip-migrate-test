@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 *ngIf="modalTitle" class="modal-title text-center">{{lang[modalTitle]}}</h5>
+                <h5 *ngIf="modalTitle" class="modal-title text-center">{{modalTitle}}</h5>
                 <ng-content select="header"></ng-content>
             </div>
             <div class="modal-body">
