@@ -4,13 +4,13 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import DataService from '../../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';
 import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
 import $log from 'hlog';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 
 @Component({
@@ -83,16 +83,16 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
         });
     }
 
-    deleteSegment() {
+    deleteOrReactivateSegment(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":         false,
             "jobTypeRecord": record,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "reactivating":  isReactivating
         };
-        params.jobTypeRecord.RStatus = "I";
-
+        params.jobTypeRecord.RStatus = (isReactivating) ? "A" : "I";
         this.tmJobTypeService.saveUpdateTmJobCode( params )
             .subscribe( data => {
                 $log.info( 'tmJobCode: ', data );
@@ -124,52 +124,17 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
             } );
     }
 
+    deleteSegment() {
+        this.deleteOrReactivateSegment(false);
+    }
+
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].JOB_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                    record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
-                    let params = {
-                        "isNew":         false,
-                        "jobTypeRecord": record,
-                        "businessUnit":  this.userData.businessUnit,
-                        "reactivating":  true
-                    };
-                    params.jobTypeRecord.RStatus = "A";
-
-                    this.tmJobTypeService.saveUpdateTmJobCode( params )
-                        .subscribe( data => {
-                            $log.info( 'tmjobcode: ', data );
-                            if ( data.message ) {
-                                let message = this.getVariMessage(data.message);
-                                // DUPLICATE_RECORD_IN_OTHER_BU
-                                message = message.replace("%1%", this.vari[0].JOB_CODE);
-                                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                                if (index != -1) {
-                                    this.domain.originalGridData.splice(index, 1);
-                                }
-                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.currentGridResults.length > 0) {
-                                    if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                                    } else {
-                                        this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                                    }
-                                    this.domain.saveCancel();
-                                    this.domain.dispatchEvent('DELETE_DATA');
-                                } else {
-                                    this.domain.currentSelectedRecord = null;
-                                    this.domain.saveCancel();
-                                    this.navToQueryTab();
-                                }
-                            }
-                        } );
+                    this.deleteOrReactivateSegment(true);
                 }
             });
     }

@@ -6,7 +6,7 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import $log from 'hlog';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
  
  
 export class TmJobTypeCommonController extends BaseComponentController {

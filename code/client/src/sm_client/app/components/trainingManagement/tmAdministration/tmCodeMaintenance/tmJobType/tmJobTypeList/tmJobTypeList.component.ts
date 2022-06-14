@@ -97,7 +97,7 @@ import lodash from 'lodash';
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmJobTypeListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tmJobTypeListService.getListGridColumns(this.vari[0]);
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -120,11 +120,6 @@ import lodash from 'lodash';
             this.originalGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
-        
-        gridConfig.onSelectionChanged = (e) => {
-            
-        };
-
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -143,38 +138,6 @@ import lodash from 'lodash';
         return gridConfig;
     }
 
-    getListGridColumns(lang: Map<string, string>) {
-        let columns : Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'jobCode',
-                "caption":   lang["JOB_CODE"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'jobCodeDesc',
-                "caption":   lang["DESCRIPTION"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
-            },
-            {
-                "alignment": 'center',
-                "dataType":  'date',
-                "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang["DATE_REVISED"]
-            }
-        ];
-        return columns;
-    }
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
