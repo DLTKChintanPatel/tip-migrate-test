@@ -32,7 +32,7 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     constructor(manufacturerFormViewService: ManufacturerFormViewService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super("manufacturerFormViewService", dataService, uiRouter, manufacturerDomain, rootScope);
+        super("manufacturerFormView", dataService, uiRouter, manufacturerDomain, rootScope);
     
         this.manufacturerFormViewService = manufacturerFormViewService;
         this.dataService = dataService;

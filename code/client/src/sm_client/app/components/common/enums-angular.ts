@@ -107,6 +107,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Cause Code
   MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer",
   MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName",
+
+  // AC > Record Lock
+  AC_RECORD_LOCK_LIST_GRID_CONTAINER ='acRecordLockGridContainter',
+  MD_AC_RECORD_LOCK_LIST_GRID_GENERIC_NAME = 'acRecordLockGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -31,6 +31,7 @@ import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
 import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
 import { CauseCodeModule } from "./causeCode/causeCode.module";
+import { RecordLockModule } from './recordLock/recordLock.module';
 
 
 @NgModule({
@@ -66,6 +67,7 @@ import { CauseCodeModule } from "./causeCode/causeCode.module";
     CorrectiveActionCodeModule,
     ExportClassificationModule,
     CauseCodeModule,
+    RecordLockModule,
   ],
   entryComponents: []
 })

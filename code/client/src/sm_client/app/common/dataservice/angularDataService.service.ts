@@ -164,6 +164,12 @@ import { CauseCodeUpdateRequestDTO } from "./dto/causeCodeUpdateRequestDTO.model
 import { CauseCodeUpdateResponseDTO } from "./dto/causeCodeUpdateResponseDTO.model";
 import { InterfaceProfileRequestDTO } from "./dto/interfaceProfileRequestDTO.model";
 import { InterfaceProfileListResponseDTO } from "./dto/interfaceProfileListResponseDTO.model";
+import { SaveRecordLockRequestDTO } from './dto/saveRecordLockRequestDTO.model';
+import { SaveRecordLockResponseDTO } from './dto/saveRecordLockResponseDTO.model';
+import { RecordLockQueryRequestDTO } from './dto/recordLockQueryRequestDTO.model';
+import { RecordLockQueryResponseDTO } from './dto/recordLockQueryResponseDTO.model';
+import { UnlockRecordLockRequestDTO } from './dto/unlockRecordLockRequestDTO.model';
+import { SuccessDTO } from './dto/successDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -603,6 +609,22 @@ export class AngularDataService {
 
     getInterFaceProfile(params: InterfaceProfileRequestDTO) {
         return this.doPut<InterfaceProfileListResponseDTO>('interface/getProfiles', params);
+    }
+
+    saveOrUpdateRecordLock(params: SaveRecordLockRequestDTO) {
+        return this.doPut<SaveRecordLockResponseDTO>("saveOrUpdateRecordLock", params);
+    }
+
+    getRecordLockQueryResult(params: RecordLockQueryRequestDTO) {
+        return this.doPut<RecordLockQueryResponseDTO>('getRecordLockQueryResult', params);
+    }
+
+    unlockRecordLocks(params: UnlockRecordLockRequestDTO) {
+        return this.doPut<SuccessDTO>("unlockRecordLocks", params);
+    }
+
+    deleteRecordLock(params: SaveRecordLockRequestDTO) {
+        return this.doPut<SaveRecordLockResponseDTO>("deleteRecordLock", params);
     }
 }
 

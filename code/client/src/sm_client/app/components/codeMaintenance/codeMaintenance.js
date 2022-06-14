@@ -27,7 +27,7 @@ import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
-import recordLock from './recordLock/recordLock';
+// import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
@@ -106,7 +106,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     department.name,
     subscriptionIdentifier.name,
     workShift.name,
-    recordLock.name,
+    // recordLock.name,
     warehouse.name,
     // factoryCode.name,
     commodityCode.name,

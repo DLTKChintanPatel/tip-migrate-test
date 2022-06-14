@@ -1,45 +1,56 @@
 // LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
 
-class RecordLockController extends ComponentController {
-    constructor(name, recordLockService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
-        this.domain = recordLockDomain;
-        this.Scope = $scope;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.recordLockService = recordLockService;
-        this.vari = this.dataService.returnLanguage();
-        this.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
-        console.log("RecordLock:", this);
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
+import lodash from 'lodash';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { RecordLockCommonController } from './recordLockCommon.controller';
+import { RecordLockService } from './recordLock.service';
+import { RecordLockDomain } from './recordLock.domain';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
+@Component({
+    selector: 'record-lock',
+    templateUrl: './recordLock.html',
+})
 
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
+export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {
+    recordLockService: RecordLockService;
+    dataService: DataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    confirmDelete: any;
+    constructor(recordLockService: RecordLockService, dataService: DataService,
+        recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+            super('recordLock', dataService, uiRouter, recordLockDomain, rootScope);
+
+            this.recordLockService = recordLockService;
+            this.dataService = dataService;
+            this.domain = recordLockDomain;
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
+
+            this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
+
+            if (!this.rootScope.previousState.name.includes("app.codemaintenance.recordlock")) {
+                this.domain.clear();
             }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
 
-        if (!this.$state.previousState.name.includes("app.codemaintenance.recordlock")) {
-            this.domain.clear();
-        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     prevRecord() {
@@ -80,14 +91,14 @@ class RecordLockController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.Scope.$broadcast('RECORD_LOCK_RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_LOCK_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -100,23 +111,23 @@ class RecordLockController extends ComponentController {
             }
         };
 
-        this.recordLockService.deleteRecordLock(params).then(data => {
-            if (data.message) {
+        this.recordLockService.deleteRecordLock(params).subscribe(data => {
+            if (data?.message) {
                 let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.Scope.$broadcast('DELETE_DATA');
+                this.domain.dispatchEvent('DELETE_DATA');
             }
         });
     }
 
     removeFromGrid() {
         this.domain.currentRecordLockGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !lodash.isEqual(record, this.domain.currentSelectedRecord));
         if (this.domain.currentRecordLockGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
+            this.domain.currentSelectedRecord = {};
         } else if (this.domain.currentRecordIndex == this.domain.currentRecordLockGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
@@ -127,7 +138,7 @@ class RecordLockController extends ComponentController {
 
     cancelChanges() {
         this.clearDomainFlags();
-        this.Scope.$broadcast('CANCEL_RECORD_LOCK_CHANGES');
+        this.domain.dispatchEvent('CANCEL_RECORD_LOCK_CHANGES');
     }
 
     clearDomainFlags() {
@@ -136,7 +147,7 @@ class RecordLockController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_RECORD_LOCK_CHANGES');
+        this.domain.dispatchEvent('SAVE_RECORD_LOCK_CHANGES');
     }
 
     recordIsEdited() {
@@ -144,5 +155,3 @@ class RecordLockController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 }
-
-export default RecordLockController;

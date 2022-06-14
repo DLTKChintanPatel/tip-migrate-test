@@ -26,7 +26,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super('factoryCodeQuery', dataService, uiRouter, manufacturerDomain, rootScope);
+        super('manufacturerQuery', dataService, uiRouter, manufacturerDomain, rootScope);
         
         this.manufacturerQueryService = manufacturerQueryService;
         this.dataService = dataService;
