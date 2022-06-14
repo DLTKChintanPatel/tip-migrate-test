@@ -14,8 +14,8 @@ export class ProductGroupCommonController extends BaseComponentController {
     }
 
     setAccess() {
-        this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && (!this.domain.currentSelectedRecord || this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit)) {
+        this.validateUnAuthorizedAccess("MDfrmProductGroup953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmProductGroup953 && this.userData.menuAccessMap.MDfrmProductGroup953.accessType == 'E' && (!this.domain.currentSelectedRecord || this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit)) {
             this.domain.viewOnly = false;
         } 
          else {
