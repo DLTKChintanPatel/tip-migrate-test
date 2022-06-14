@@ -129,6 +129,10 @@ import { WorkOrderTypeListRequestDTO } from "./dto/workOrderTypeListRequestDTO.m
 import { WorkOrderTypeListResponseDTO } from "./dto/workOrderTypeListResponseDTO.model";
 import { WorkOrderTypeUpdateRequestDTO } from "./dto/workOrderTypeUpdateRequestDTO.model";
 import { WorkOrderTypeUpdateResponseDTO } from "./dto/workOrderTypeUpdateResponseDTO.model";
+import { WorkShiftListRequestDTO } from "./dto/workShiftListRequestDTO.model";
+import { WorkShiftListResponseDTO } from "./dto/workShiftListResponseDTO.model";
+import { WorkShiftUpdateRequestDTO } from "./dto/workShiftUpdateRequestDTO.model";
+import { WorkShiftUpdateResponseDTO } from "./dto/workShiftUpdateResponseDTO.model";
 import { ProgramCodeUpdateRequestDTO } from "./dto/programCodeUpdateRequestDTO.model";
 import { ProgramCodeUpdateResponseDTO } from "./dto/programCodeUpdateResponseDTO.model";
 import { ProgramCodeListRequestDTO } from "./dto/programCodeListRequestDTO.model";
@@ -685,5 +689,12 @@ export class AngularDataService {
         return this.doPut<SubscriptionIdentifierListResponseDTO>('cm/getSubscriptionIdentsForCodeMaintenance', params);
     }
 
-}
 
+    getWorkShiftList(params: WorkShiftListRequestDTO) {
+        return this.doPut<WorkShiftListResponseDTO>('cm/getWorkShiftsForCodeMaintenance', params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params: WorkShiftUpdateRequestDTO) {
+        return this.doPut<WorkShiftUpdateResponseDTO>('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+}

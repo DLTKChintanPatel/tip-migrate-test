@@ -122,7 +122,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   //AC > TM Personnel Type
   TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
-  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName'
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
+
+  // AC Work Shift
+  WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",
+  WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift",
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -28,7 +28,8 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
-import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
+import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module";
+import { WorkShiftModule}  from "./workShift/workShift.module";
 import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
 import { CauseCodeModule } from "./causeCode/causeCode.module";
 import { ProjectModule } from "./project/project.module";
@@ -78,6 +79,7 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
     TmPersonnelTypeModule,
     TaskCodeModule,
     SubscriptionIdentifierModule,
+    WorkShiftModule
   ],
   entryComponents: []
 })
