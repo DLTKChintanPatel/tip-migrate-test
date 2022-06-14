@@ -1,0 +1,82 @@
+// LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
+'use strict';
+import $log from 'hlog';
+import DataService from "../../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {DepartmentDomain} from "../department.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {DepartmentQueryService} from "./departmentQuery.service";
+import {DepartmentCommonController} from "../departmentCommon.controller";
+import {CodeMaintenanceDepartmentListRequestDTO} from "../../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model";
+
+@Component({
+    selector: 'department-query',
+    templateUrl: './departmentQuery.html',
+})
+
+export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{
+    departmentQueryService: DepartmentQueryService;
+    domain: DepartmentDomain;
+    dataService: DataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(departmentQueryService: DepartmentQueryService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("departmentquery", dataService, uiRouter, departmentDomain, messageDialogBoxService, rootScope)
+        this.departmentQueryService = departmentQueryService;
+        this.domain = departmentDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = dataService;
+        this.vari = this.dataService.languageObject
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            $log.info( 'recordChanged' );
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery(){
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            deptNumber: "",
+            deptCode: "",
+            deptName: ""
+        };
+        this.domain.active = true;
+        this.domain.includeChild = false;
+    }
+
+    queryData(){
+        $log.info( 'queryData' );
+        let params : CodeMaintenanceDepartmentListRequestDTO = {
+            deptCode: this.domain.queryData.deptCode,
+            deptNumber: this.domain.queryData.deptNumber,
+            deptName: this.domain.queryData.deptName,
+            rStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+            includeChild: this.domain.includeChild
+        };
+        this.departmentQueryService.getDepartmentList( params )
+            .subscribe( data => {
+                $log.info( 'departmentList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.departmentList;
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+}

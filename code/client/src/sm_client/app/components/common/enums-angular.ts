@@ -107,7 +107,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
   MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
 
-  // Export Classification
+  // AC > Export Classification
   EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer",
   EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification",
   
@@ -122,6 +122,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   //AC > TM Personnel Type
   TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
+
+  // AC > Department
+  DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer",
+  DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList",
   TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
 
   // AC Work Shift

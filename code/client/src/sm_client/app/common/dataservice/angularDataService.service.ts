@@ -196,6 +196,10 @@ import { SubscriptionIdentifierUpdateRequestDTO } from './dto/subscriptionIdenti
 import { SubscriptionIdentifierUpdateResponseDTO } from './dto/subscriptionIdentifierUpdateResponseDTO.model';
 import { SubscriptionIdentifierListRequestDTO } from './dto/subscriptionIdentifierListRequestDTO.model';
 import { SubscriptionIdentifierListResponseDTO } from './dto/subscriptionIdentifierListResponseDTO.model';
+import { CodeMaintenanceDepartmentListRequestDTO } from "./dto/codeMaintenanceDepartmentListRequestDTO.model";
+import { SaveCodeMaintenanceDepartmentListResponseDTO } from "./dto/saveCodeMaintenanceDepartmentListResponseDTO.model";
+import { SaveCodeMaintenanceDepartmentListRequestDTO } from "./dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
+import { CodeMaintenanceDepartmentListResponseDTO } from "./dto/codeMaintenanceDepartmentListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -334,7 +338,6 @@ export class AngularDataService {
     saveUpdateBinLocation(params: BinLocationUpdateRequestDTO) {
         return this.doPut<BinLocationUpdateResponseDTO>('cm/updateSaveBinLocation', params);
     }
-
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
@@ -672,7 +675,7 @@ export class AngularDataService {
         return this.doPut< PersonnelTypeUpdateResponseDTO>('cm/updateSavePersonnelType', params);
     }
 
-    
+
     getTaskCodeList(params: TaskCodeListRequestDTO) {
         return this.doPut<TaskCodeListResponseDTO>('cm/getTaskCodeList', params)
     }
@@ -689,12 +692,11 @@ export class AngularDataService {
         return this.doPut<SubscriptionIdentifierListResponseDTO>('cm/getSubscriptionIdentsForCodeMaintenance', params);
     }
 
-
-    getWorkShiftList(params: WorkShiftListRequestDTO) {
-        return this.doPut<WorkShiftListResponseDTO>('cm/getWorkShiftsForCodeMaintenance', params);
+    saveOrUpdateDepartmentListForCodeMaintenance(params: SaveCodeMaintenanceDepartmentListRequestDTO) {
+        return this.doPut<SaveCodeMaintenanceDepartmentListResponseDTO>('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
     }
 
-    saveOrUpdateWorkShiftForCodeMaintenance(params: WorkShiftUpdateRequestDTO) {
-        return this.doPut<WorkShiftUpdateResponseDTO>('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    getDepartmentListForCodeMaintenance(params: CodeMaintenanceDepartmentListRequestDTO) {
+        return this.doPut<CodeMaintenanceDepartmentListResponseDTO>('cm/getDepartmentListForCodeMaintenance', params);
     }
 }

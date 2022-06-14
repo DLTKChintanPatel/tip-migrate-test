@@ -1,0 +1,36 @@
+// LINT_TAG 3B0571CF4DDBD97C72AF342AEA2E9DBE9681376F6E57C01620515574F92AA7C1
+'use strict';
+
+import BaseComponentController from "../../baseComponent.controller";
+import {UIRouter} from "@uirouter/core";
+import DataService from "../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import {DepartmentDomain} from "./department.domain";
+
+export class DepartmentCommonController extends BaseComponentController {
+    uiRouter: UIRouter;
+    domain: DepartmentDomain;
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, departmentDomain: DepartmentDomain,
+                messageDialogBoxService: MessageDialogBoxService, rootScope: any){
+        super(name, dataService, uiRouter, departmentDomain, rootScope);
+        this.uiRouter = uiRouter;
+        this.domain = departmentDomain;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("ACfrmGDepartments330", "NOT_AUTHORIZED");
+        this.domain.viewOnly = !(this.userData?.menuAccessMap?.ACfrmGDepartments330?.accessType == "E");
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.department.departmentlist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.department.departmentquery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.department.departmentformview');
+    }
+}
