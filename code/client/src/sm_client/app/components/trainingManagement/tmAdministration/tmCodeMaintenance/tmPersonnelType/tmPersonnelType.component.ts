@@ -1,0 +1,140 @@
+// LINT_TAG AD928D1554D123B47F4B7A715CADD6955A20E7E2E14BB1C5CF42B9CFD5050706
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import $log from 'hlog';
+import { TmPersonnelTypeCommonController } from './tmPersonnelTypeCommon.controller'
+import DataService from '../../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import  { TmPersonnelTypeService } from './tmPersonnelType.service'
+import  { TmPersonnelTypeDomain } from './tmPersonnelType.domain'
+import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
+import lodash from 'lodash';
+
+@Component({
+	selector: 'tm-personnel-type',
+    templateUrl: './tmPersonnelType.html'
+  })
+  
+  export class TmPersonnelType extends TmPersonnelTypeCommonController implements OnInit, OnDestroy  {
+   
+    tmPersonnelTypeService: TmPersonnelTypeService;
+    messageDialogBoxService: MessageDialogBoxService;
+   
+    constructor(tmPersonnelTypeService: TmPersonnelTypeService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('tmPersonnelType', dataService, uiRouter, tmPersonnelTypeDomain, rootScope);
+        this.domain = tmPersonnelTypeDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.tmPersonnelTypeService = tmPersonnelTypeService;
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        
+        super.activate();
+        super.setAccess();
+       
+        rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    triggerSave() {
+        this.domain.dispatchEvent('SAVE_DATA');
+    }
+
+
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
+                this.domain.saveCancel();
+                this.domain.dispatchEvent('CANCEL_DATA');
+            } else {
+                this.domain.saveCancel();
+                this.navToQueryTab();
+            }
+        } else {
+            this.domain.saveCancel();
+            this.domain.dispatchEvent('CANCEL_DATA');
+        }
+    }
+
+    createNewSegment() {
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.domain.dispatchEvent('CREATE_DATA');
+    }
+
+    triggerDelete() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(() => {
+            this.deleteOrReactivateSegment("I");
+        })
+    }
+
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_TYPE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(() => {
+                this.deleteOrReactivateSegment("A");
+            })
+    }
+
+    deleteOrReactivateSegment(rStatus: string) {
+        let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
+        let params = {
+            "isNew":         false,
+            "personnelType": record,
+            "businessUnit":  this.userData.businessUnit
+        };
+        params.personnelType.RStatus = rStatus;
+
+        this.tmPersonnelTypeService.deleteOrReactivateTmPersonnelType( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdateTmPersonnelType: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.currentGridResults.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                        } else {
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.domain.dispatchEvent('DELETE_DATA');
+                    } else {
+                        this.domain.currentSelectedRecord = {};
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
+    }
+
+   
+
+    isRecordInactive() {
+        return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I');
+    }
+
+  
+}
+

@@ -53,10 +53,8 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             if (this.record.apprRejectReason && this.record.apprRejectReason != "") {
                 this.saveData(this.record);
             } else {
-                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    setTimeout(() => {
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {       
                         $('#apprRejectReason').focus();
-                    }, 0);
                 });
             }
         });
@@ -99,7 +97,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
 
     changeRecordTo(record) {
         this.record = lodash.cloneDeep(record);
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmApprReject953 && this.userData.menuAccessMap.MDfrmApprReject953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

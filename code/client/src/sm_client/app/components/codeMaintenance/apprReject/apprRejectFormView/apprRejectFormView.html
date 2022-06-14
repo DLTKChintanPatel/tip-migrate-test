@@ -44,33 +44,6 @@
             </div>
         </div>
     </div>
-        <!-- <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin">
-                    <div class="row">
-                        <label>{{vari[0].APPLIES_TO_CA}}</label>
-                        <dx-check-box (onValueChanged)="domain.recordIsEdited()" class="dx-check-box-font-fix" [(value)]="appliesToCa"
-                        [disabled]="record.rStatus == 'I' || domain.viewOnly || record.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></dx-check-box>
-                    </div>
-                    <div class="row"> 
-                        <label>{{vari[0].APPLIES_TO_CM}}</label>                  
-                        <dx-check-box (onValueChanged)="domain.recordIsEdited()" class="dx-check-box-font-fix" [(value)]="appliesToCh"
-                        [disabled]="record.rStatus == 'I' || domain.viewOnly || record.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></dx-check-box>
-                    </div>
-                    <div class="row">
-                        <label>{{vari[0].APPLIES_TO_DM}}</label>
-                        <dx-check-box (onValueChanged)="domain.recordIsEdited()" class="dx-check-box-font-fix" [(value)]="appliesToDm" 
-                        [disabled]="record.rStatus == 'I' || domain.viewOnly || record.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></dx-check-box>
-                    </div>
-                    <div class="row">
-                        <label>{{vari[0].APPLIES_TO_NC}}</label>
-                        <dx-check-box (onValueChanged)="domain.recordIsEdited()" class="dx-check-box-font-fix" [(value)]="appliesToNc"
-                        [disabled]="record.rStatus == 'I' || domain.viewOnly || record.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></dx-check-box>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-
         <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord.rStatus == 'I' || record.businessUnit != userData.businessUnit">
             <div class="row">
                 <div class="col-md-6 col-sm-12">

@@ -118,6 +118,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Personnel Class
   TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer",
   TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName",
+
+  
+  //AC > TM Personnel Type
+  TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName'
 }
 
 export enum MESSAGE_DIALOG_BOX {

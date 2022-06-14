@@ -21,8 +21,9 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
-import taskCode from './taskCode/taskCode';
-// import processCode from './processCode/processCode';
+// import taskCode from './taskCode/taskCode';
+import processCode from './processCode/processCode';
+import programCode from './programCode/programCode';
 import department from './department/department';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
@@ -97,7 +98,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,
-    taskCode.name,
+    // taskCode.name,
     customerMaster.name,
     // processCode.name,
     titleOccupation.name,

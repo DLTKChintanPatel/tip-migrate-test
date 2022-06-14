@@ -176,6 +176,18 @@ import { PersonnelClassUpdateResponseDTO } from './dto/PersonnelClassUpdateRespo
 import { PersonnelClassUpdateRequestDTO } from './dto/personnelClassUpdateRequestDTO.model';
 import { PersonnelClassListRequestDTO } from './dto/personnelClassListRequestDTO.model';
 import { PersonnelClassListResponseDTO } from './dto/personnelClassListResponseDTO.model';
+import { PersonnelTypeUpdateRequestDTO } from './dto/PersonnelTypeUpdateRequestDTO.model';
+import { PersonnelTypeListRequestDTO } from './dto/personnelTypeListRequestDTO.model';
+import { PersonnelTypeListResponseDTO } from './dto/personnelTypeListResponseDTO.model';
+import { PersonnelTypeUpdateResponseDTO } from './dto/personnelTypeUpdateResponseDTO.model';
+import { GTaskCodeRequestDTO } from './dto/gTaskCodeReqeustDTO.model';
+import { DmTaskCodeResponseDTO } from './dto/dmTaskCodeResponseDTO.model';
+import { SaveOrUpdateDmTaskCodeRequestDTO } from './dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
+import { SaveOrUpdateDmTaskCodeResponseDTO } from './dto/saveOrUpdateDmTaskCodeResponseDTO.model';
+import  { TaskCodeListResponseDTO } from './dto/taskCodeListResponseDTO.model';
+import { TaskCodeListRequestDTO } from './dto/taskCodeListRequestDTO.model';
+import { TaskCodeUpdateRequestDTO } from './dto/taskCodeUpdateRequestDTO.model';
+import { TaskCodeUpdateResponseDTO } from './dto/TaskCodeUpdateResponseDTO.model';
 import { SubscriptionIdentifierUpdateRequestDTO } from './dto/subscriptionIdentifierUpdateRequestDTO.model';
 import { SubscriptionIdentifierUpdateResponseDTO } from './dto/subscriptionIdentifierUpdateResponseDTO.model';
 import { SubscriptionIdentifierListRequestDTO } from './dto/subscriptionIdentifierListRequestDTO.model';
@@ -580,8 +592,8 @@ export class AngularDataService {
     saveOrUpdateManufacturer(params: ManufacturerUpdateRequestDTO ) {
         return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
     }
-
-    getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
+     
+        getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
         return this.doPut<CaCategoryListResponseDTO>('ca/getCaCategoryListByQuery', params).pipe(map(response => response.body));
     }
 
@@ -648,6 +660,23 @@ export class AngularDataService {
         return this.doPut<PersonnelClassListResponseDTO>('cm/getPersonnelClassList', params);
     }
 
+       getPersonnelTypeList(params: PersonnelTypeListRequestDTO) {
+        return this.doPut< PersonnelTypeListResponseDTO>('cm/getPersonnelTypeList', params);
+    }
+
+    updateSavePersonnelType(params:PersonnelTypeUpdateRequestDTO ) {
+        return this.doPut< PersonnelTypeUpdateResponseDTO>('cm/updateSavePersonnelType', params);
+    }
+
+    
+    getTaskCodeList(params: TaskCodeListRequestDTO) {
+        return this.doPut<TaskCodeListResponseDTO>('cm/getTaskCodeList', params)
+    }
+
+    updateSaveTaskCode(params: TaskCodeUpdateRequestDTO) {
+        return this.doPut<TaskCodeUpdateResponseDTO>('cm/updateSaveTaskCode', params)
+    }
+
     saveOrUpdateSubscriptionIdentForCodeMaintenance(params: SubscriptionIdentifierUpdateRequestDTO) {
         return this.doPut<SubscriptionIdentifierUpdateResponseDTO>('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
     }
@@ -655,4 +684,6 @@ export class AngularDataService {
     getSubscriptionIdentsForCodeMaintenance(params: SubscriptionIdentifierListRequestDTO) {
         return this.doPut<SubscriptionIdentifierListResponseDTO>('cm/getSubscriptionIdentsForCodeMaintenance', params);
     }
+
 }
+

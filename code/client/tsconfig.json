@@ -59,7 +59,7 @@
   "include": [
     "./src/**/*.ts",
     "./node_modules/devextreme/**/*.ts"
-  ],
+, "src/sm_client/app/components/codeMaintenance/taskCode1/taskCode.domain.js", "src/sm_client/app/components/codeMaintenance/apprReject/apprReject.domain.js"  ],
   "exclude": [
     "node_modules",
     "product",

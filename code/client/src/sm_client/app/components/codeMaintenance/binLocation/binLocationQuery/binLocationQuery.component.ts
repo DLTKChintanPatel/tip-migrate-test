@@ -64,7 +64,7 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
                 } else {
                     this.domain.originalGridData = data.binRecordList;
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
                     this.navToListTab();
                 }

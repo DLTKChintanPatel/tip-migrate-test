@@ -34,6 +34,8 @@ import { CauseCodeModule } from "./causeCode/causeCode.module";
 import { ProjectModule } from "./project/project.module";
 import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
 import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
+import { TaskCodeModule } from "./taskCode1/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 
 
@@ -73,6 +75,8 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
     ProjectModule,
     TmJobTypeModule,
     TmPersonnelClassModule,
+    TmPersonnelTypeModule,
+    TaskCodeModule,
     SubscriptionIdentifierModule,
   ],
   entryComponents: []
