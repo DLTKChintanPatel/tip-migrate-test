@@ -628,9 +628,9 @@ export class AngularDataService {
 
     getTmJobTypeList(params: JobTypeListRequestDTO ) {
         return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
-}
+    }
 
-    saveUpdateTmPersonnelClass(params: PersonnelClassUpdateResponseDTO) {
+    saveUpdateTmPersonnelClass(params: PersonnelClassUpdateRequestDTO) {
         return this.doPut<PersonnelClassUpdateResponseDTO>("cm/updateSaveJobType", params);
     }
 
