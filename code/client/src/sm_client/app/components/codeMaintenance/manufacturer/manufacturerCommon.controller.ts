@@ -1,7 +1,7 @@
 import DataService from '../../../common/dataservice/dataService';
 
 import { UIRouter } from '@uirouter/angular';
-import {ManufacturerDomain} from './manufacturer.domain';
+import { ManufacturerDomain } from './manufacturer.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class ManufacturerCommonController extends BaseComponentController {

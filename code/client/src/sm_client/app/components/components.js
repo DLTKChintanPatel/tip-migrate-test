@@ -1,4 +1,4 @@
-// LINT_TAG 516667600F806E71E0E39856E4BE9014D90043B944116D1024BD282384DF0006
+// LINT_TAG CA47211B48C8C418070562855EC9D946749EC8F3341D9AE18E60A8CB1E052682
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -16,7 +16,7 @@ import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/pro
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
-import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
+// import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
@@ -248,7 +248,7 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    'dayofweek',
+    // 'dayofweek',
     'app.ncescalation',
     'app.caescalation',
     'app.cataskplantemplate',

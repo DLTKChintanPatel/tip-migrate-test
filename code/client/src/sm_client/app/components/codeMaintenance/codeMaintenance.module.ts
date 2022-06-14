@@ -28,6 +28,11 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
+import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
+import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
+import { CauseCodeModule } from "./causeCode/causeCode.module";
+import { ProjectModule } from "./project/project.module";
+import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
 import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
 import { TaskCodeModule } from "./taskCode1/taskCode.module";
 
@@ -61,7 +66,12 @@ import { TaskCodeModule } from "./taskCode1/taskCode.module";
     ProgramCodeModule,
     CriteriaStatusModule,
     ManufacturerModule,
-    TmPersonnelTypeModule,
+    CorrectiveActionCodeModule,
+    ExportClassificationModule,
+    CauseCodeModule,
+    ProjectModule,
+    TmJobTypeModule,
+        TmPersonnelTypeModule,
     TaskCodeModule,
   ],
   entryComponents: []

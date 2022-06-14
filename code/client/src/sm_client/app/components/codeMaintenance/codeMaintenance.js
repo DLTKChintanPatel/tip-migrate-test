@@ -1,4 +1,4 @@
-// LINT_TAG 1A9C0BE100FEB0F0AAE55E353CF0EA187B3A4C7C158D56721C7F45367CCFA21B
+// LINT_TAG 900DC5CEFF05E059BE7B724D16E24BD1C2B246C6C84D8597E4F08350F0C43999
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,8 +18,6 @@ import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import causeCode from './causeCode/causeCode';
-import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
@@ -38,7 +36,6 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
-import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import mdTaskCode from './mdTaskCode/mdTaskCode';
@@ -62,7 +59,7 @@ import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
-import project from './project/project';
+
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
@@ -79,7 +76,6 @@ import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -100,8 +96,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     surveyApproval.name,
     specificInstruction.name,
     // binLocation.name,
-    causeCode.name,
-    correctiveActionCode.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,
@@ -119,7 +113,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
-    exportClassification.name,
     assetStatus.name,
     keyword.name,
     assetCategory.name,
@@ -135,9 +128,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
-    // manufacturer.name,
-    // criteriaClassification.name,
-    project.name,
     standardText.name,
     inspectionLevel.name,
     sampleAdjust.name,
@@ -154,7 +144,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    //mdCategoryCode.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,

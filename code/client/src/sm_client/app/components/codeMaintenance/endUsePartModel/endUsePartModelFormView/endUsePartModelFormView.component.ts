@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
@@ -12,12 +12,13 @@ import lodash from "lodash";
 import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
 import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'end-use-part-model-form-view',
 	templateUrl: './endUsePartModelFormView.html'
 })
-export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy {
+export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelFormViewService: EndUsePartModelFormViewService;
     domain: EndUsePartModelDomain;
     record: GModelNumber;
@@ -25,6 +26,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     commentEdited: boolean;
     commentsText: string;
     endUsePartModelService: EndUsePartModelService;
+    commentsAttachSettings?: TipAttachmentSettings;
+    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
     constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, dataService: DataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -49,6 +52,19 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
         }
     }
 
+    ngAfterViewInit(): void {
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.commentEdited = false;
+            this.changeRecordTo(this.getNewEndUsePartModelRecord());
+            this.setMemoAndAttachment();
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        }
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "END_USE_PART_MODEL_RECORD_CHANGED", () => {
@@ -56,8 +72,11 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.setMemoAndAttachment();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_END_USE_PART_MODEL_CHANGES", () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-            this.setMemoAndAttachment();
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+                .then(() => {
+                    this.changeRecordTo(this.domain.currentSelectedRecord);
+                    this.setMemoAndAttachment();
+                })
         });
         this.subscribeToEventQueueService(this.domain, "CREATE_END_USE_PART_MODEL_RECORD", () => {
             this.domain.recordEdited = true;
@@ -71,7 +90,10 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.setMemoAndAttachment();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_END_USE_PART_MODEL_CHANGES", () => {
-            this.saveData();
+            TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+                .then(() => {
+                    this.saveData();
+                });
         });
     }
 
@@ -86,20 +108,18 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     }
 
     getAttachmentSettings() {
-        // TODO: after attachmentbar is migrated
-        // this.commentsAttachSettings = {
-        //     "isViewOnly":          this.isFieldReadOnly(),
-        //     "moduleType":          "G",
-        //     "canInsertAttachment": false,
-        //     "maxAttachmentSize":   0,
-        //     "allowProprietary":    false,
-        //     "canShowProprietary":  false,
-        //     "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
-        //     "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
-        //     "viewingDoc":          false,
-        // };
-        // this.setupAttachBars(this.commentsAttachSettings);
-        // this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
+        this.commentsAttachSettings = {
+            "isViewOnly":          this.isFieldReadOnly(),
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+            "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
+            "viewingDoc":          false,
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
     }
 
     commentsAttachmentSaveEvent(grp) {

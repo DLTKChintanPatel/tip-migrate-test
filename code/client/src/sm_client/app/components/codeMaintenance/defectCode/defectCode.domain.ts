@@ -3,24 +3,25 @@
 'use strict';
 import $log from 'hlog';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model.js';
+import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 
 
-export type DefectCodeDomainEventTypes = 'RECORD_CHANGED' 
+export type DefectCodeDomainEventTypes = 
+    'RECORD_CHANGED' 
     | 'DELETE_DATA' 
     | 'SAVE_DATA' 
     | 'CANCEL_DATA' 
-    | 'CREATE_DATA';
+    | 'CREATE_DATA'
+    | 'VALIDATE_SAVE_DATA';
 
 @Injectable({
   providedIn: 'root',
 })
 
 export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTypes, any> implements DomainInterface {    
-    mapSource : DataSource;
     active : boolean;
     queryData: {
         usingChildren : boolean;
@@ -35,7 +36,6 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
     currentRecordIndex : number;
     currentSelectedRecord : any;
     businessUnit: string;
-    firstLoad: boolean;
     dataGrid: GridComponent;
     viewOnly: boolean;
 
@@ -61,7 +61,6 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
         this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
-        this.firstLoad = false;
     }
 
     onBusinessUnitUpdated(userData: any) {

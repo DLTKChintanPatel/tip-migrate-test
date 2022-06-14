@@ -1,0 +1,13 @@
+<!-- --ignore-html-conversion -->
+<ng-content select="beforeGrid"></ng-content>
+<div class="row margin-btn-rows">
+    <div class="col-sm-12">
+        <tip-grid-angular 
+            [gridContainer]="gridInfo.gridContainer"
+            [gridConfig]="gridInfo.gridConfig"
+            [results]="gridInfo.gridData"
+            [lang]="lang">
+        </tip-grid-angular>
+    </div>
+</div>
+<ng-content select="afterGrid"></ng-content>

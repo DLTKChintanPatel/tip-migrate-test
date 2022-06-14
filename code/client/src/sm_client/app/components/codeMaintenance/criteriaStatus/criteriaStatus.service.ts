@@ -4,7 +4,6 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService.js';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/CriteriaStatusDeleteOrReactivateRequestDTO.model';
 
@@ -13,11 +12,9 @@ import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/data
 })
 export class CriteriaStatusService {
   angularDataService: AngularDataService;
-  dataService: DataService;
 
-    constructor(angularDataService: AngularDataService, dataService: DataService) {
+    constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
-        this.dataService = dataService;
     }
 
     getListGridColumns(lang) {

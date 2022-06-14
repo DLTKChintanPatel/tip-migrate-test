@@ -27,10 +27,6 @@ export class EndUsePartModelCommonController extends BaseComponentController {
     }
 
     cancelChanges() {
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-        //     this.clearDomainFlags();
-        //     this.domain.dispatchEvent('SAVE_END_USE_PART_MODEL_CHANGES');
-        // });
         this.clearDomainFlags();
         this.domain.dispatchEvent('CANCEL_END_USE_PART_MODEL_CHANGES');
     }
@@ -42,9 +38,6 @@ export class EndUsePartModelCommonController extends BaseComponentController {
     }
 
     saveChanges() {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-        //     this.domain.dispatchEvent('SAVE_END_USE_PART_MODEL_CHANGES');
-        // });
         this.domain.dispatchEvent('SAVE_END_USE_PART_MODEL_CHANGES');
     }
 

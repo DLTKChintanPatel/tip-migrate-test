@@ -33,11 +33,14 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
         super();
         this.clear();
     }
+    
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
+        this.clear();
     }
+
     shouldClear(userData: any): boolean {
-        return false;
+        return userData && this.businessUnit != userData.businessUnit;
     }
 
     createRecord() {
@@ -118,9 +121,5 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-
-    static factory () {
-        return new DesignAuthorityDomain();
     }
 }
