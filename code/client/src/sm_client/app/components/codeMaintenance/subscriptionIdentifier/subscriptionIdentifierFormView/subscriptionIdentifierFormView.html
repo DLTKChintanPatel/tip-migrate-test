@@ -23,14 +23,14 @@
     <div class="row">
         <div class="col-md-12">
             <dx-check-box text="{{ vari[0].TIP_DEFAULT }}" (change)="valueChanged()"
-                [(value)]="tipDefault_" class="dx-check-box-font-fix" [disabled]="true"></dx-check-box>
+                [value]="tipDefault" class="dx-check-box-font-fix" [disabled]="true"></dx-check-box>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control " [(ngModel)]="record.businessUnit" [disabled]='true'
+                <input type="text" class="form-control " [ngModel]="record.businessUnit" [disabled]='true'
                     (ngModelChange)="valueChanged()" maxlength='3'  name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9ff7b69cb27bbaf3b6f3dae4921c2a19993c4689f5b6ea2de515ff79f3bc4a16:2')" />
             </div>

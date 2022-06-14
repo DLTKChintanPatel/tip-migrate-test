@@ -26,7 +26,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     record: GSubscriptionIdent;
     newRecord: GSubscriptionIdent;
     readOnly: boolean;
-    tipDefault_: boolean;
+    tipDefault: boolean;
 
     constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -93,7 +93,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
 
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
-        this.tipDefault_ = this.record.tipDefault == "T";
+        this.tipDefault = this.record.tipDefault == "T";
         this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
     }
 
