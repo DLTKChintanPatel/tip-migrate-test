@@ -1,0 +1,31 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <span *ngIf="showChildBUCheckBox()"><div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' [(ngModel)]="domain.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <div dx-check-box='{value: true}' [(ngModel)]="domain.active"
+                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:0')"></div>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_CLASS}}" >{{vari[0].PERSONNEL_CLASS}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.personnelClass" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:1')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}" >{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.personnelClassDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:2')">
+            </div>
+        </div>
+    </div>
+</div>

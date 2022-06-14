@@ -157,6 +157,8 @@ import { JobTypeListRequestDTO } from './dto/jobTypeListRequestDTO.model';
 import { JobTypeUpdateResponseDTO } from './dto/jobTypeUpdateResponseDTO.model';
 import { JobTypeListResponseDTO } from './dto/jobTypeListResponseDTO.model';
 import { JobTypeUpdateRequestDTO } from './dto/jobTypeUpdateRequestDTO.model';
+import { PersonnelClassUpdateResponseDTO } from './dto/PersonnelClassUpdateResponseDTO.model';
+
 
 
 @Injectable({
@@ -569,6 +571,14 @@ export class AngularDataService {
 
     getTmJobTypeList(params: JobTypeListRequestDTO ) {
         return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
+    }
+
+    saveUpdateTmPersonnelClass(params: PersonnelClassUpdateResponseDTO) {
+        return this.doPut<PersonnelClassUpdateResponseDTO>("cm/updateSaveJobType", params);
+    }
+
+    getTmPersonnelClassList(params: PersonnelClassListRequestDTO ) {
+        return this.doPut<PersonnelClassListResponseDTO>('cm/getJobTypeList', params);
     }
 
 }
