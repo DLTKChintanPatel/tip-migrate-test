@@ -36,6 +36,10 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
+
+        if (!rootScope.previousState.name.includes("app.codemaintenance.defectlocation")) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit(): void {
