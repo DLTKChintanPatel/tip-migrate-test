@@ -32,6 +32,8 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
 
         this.causeCodeQueryService = causeCodeQueryService;
         this.domain = causeCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {

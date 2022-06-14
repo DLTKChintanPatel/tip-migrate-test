@@ -8,7 +8,6 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class CauseCodeCommonController extends BaseComponentController {
     domain: CauseCodeDomain;
-    isDELTEKMrp: boolean;
 
     constructor(name: string, dataService: DataService, uiRouter : UIRouter, causeCodeDomain: CauseCodeDomain, rootScope: any) {
         super(name, dataService, uiRouter, causeCodeDomain, rootScope);

@@ -4,7 +4,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].CAUSE_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" [disabled]="domain.viewOnly || domain.currentSelectedRecord.rstatus == 'I' || domain.newRecord != true"
+                <input type="text" maxlength="3" class="form-control uppercase" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true"
                 class="form-control uppercase" [(ngModel)]="record.causeCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Cause_Code', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:0')" >
             </div>
@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" [disabled]="domain.viewOnly || domain.currentSelectedRecord.rstatus == 'I' || record.businessUnit != userData.businessUnit"
+                <input type="text" maxlength="80" class="form-control" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
                 [(ngModel)]="record.causeLongDesc" (ngModelChange)="domain.recordIsEdited()"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:1')" />
             </div>
@@ -45,7 +45,7 @@
             </div>
         </div>
     </div>
-    <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord.rstatus == 'I' || record.businessUnit != userData.businessUnit">
+    <fieldset [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="row">
@@ -66,7 +66,7 @@
                                     <div class="pull-right">
                                         <label>{{vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
                                         <select style="width:auto; display:inline" [(ngModel)]="record.preventClosureIfUsed" class="form-control" (ngModelChange)="recordIsEdited()" 
-                                        [disabled]="domain.viewOnly || domain.currentSelectedRecord.rstatus == 'I' || record.businessUnit != userData.businessUnit"
+                                        [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
                                         (focus)="helpModalListener(vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED, 'Requirement_Verification', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:6')" >
                                             <option *ngFor="let preventClosureOption of ['','N','M','P']">{{preventClosureOption}}</option>
                                         </select>
@@ -195,7 +195,7 @@
                         </div>
                     </div>
                 </div>
-                <fieldset *ngIf="!isDELTEKMrp">
+                <fieldset *ngIf="domain.isDELTEKMrp">
                     <div class="row">
                         <div class="col-md-12">
                             <div class="tipitem margin-betn-divs">
