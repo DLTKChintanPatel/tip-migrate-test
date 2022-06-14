@@ -28,11 +28,6 @@ import { MDCategoryCodeQueryRequestDTO } from './dto/mdCategoryCodeQueryRequestD
 import { MDCategoryCodeQueryResponseDTO } from './dto/mdCategoryCodeQueryResponseDTO.model';
 import { GCategorySaveUpdateRequestDTO } from './dto/gCategorySaveUpdateRequestDTO.model';
 import { GCategorySaveUpdateResponseDTO } from './dto/gCategorySaveUpdateResponseDTO.model';
-
-
-
-
-
 import { SpcMachinesUpdateRequestDTO } from './dto/spcMachineUpdateRequestDTO.model';
 import { SpcMachinesUpdateResponseDTO } from './dto/spcMachineUpdateResponseDTO.model';
 import { DefectCodeFindFormRequestDTO } from './dto/defectCodeFindFormRequestDTO.model';
@@ -130,14 +125,14 @@ import { ApprRejectListRequestDTO } from './dto/apprRejectListRequestDTO.model';
 import { ApprRejectListResponseDTO } from './dto/apprRejectListResponseDTO.model';
 import { ApprRejectUpdateRequestDTO } from './dto/apprRejectUpdateRequestDTO.model';
 import { ApprRejectUpdateResponseDTO } from './dto/apprRejectUpdateResponseDTO.model';
-import {WorkOrderTypeListRequestDTO} from "./dto/workOrderTypeListRequestDTO.model";
-import {WorkOrderTypeListResponseDTO} from "./dto/workOrderTypeListResponseDTO.model";
-import {WorkOrderTypeUpdateRequestDTO} from "./dto/workOrderTypeUpdateRequestDTO.model";
-import {WorkOrderTypeUpdateResponseDTO} from "./dto/workOrderTypeUpdateResponseDTO.model";
-import {ProgramCodeUpdateRequestDTO} from "./dto/programCodeUpdateRequestDTO.model";
-import {ProgramCodeUpdateResponseDTO} from "./dto/programCodeUpdateResponseDTO.model";
-import {ProgramCodeListRequestDTO} from "./dto/programCodeListRequestDTO.model";
-import {ProgramCodeListResponseDTO} from "./dto/programCodeListResponseDTO.model";
+import { WorkOrderTypeListRequestDTO } from "./dto/workOrderTypeListRequestDTO.model";
+import { WorkOrderTypeListResponseDTO } from "./dto/workOrderTypeListResponseDTO.model";
+import { WorkOrderTypeUpdateRequestDTO } from "./dto/workOrderTypeUpdateRequestDTO.model";
+import { WorkOrderTypeUpdateResponseDTO } from "./dto/workOrderTypeUpdateResponseDTO.model";
+import { ProgramCodeUpdateRequestDTO } from "./dto/programCodeUpdateRequestDTO.model";
+import { ProgramCodeUpdateResponseDTO } from "./dto/programCodeUpdateResponseDTO.model";
+import { ProgramCodeListRequestDTO } from "./dto/programCodeListRequestDTO.model";
+import { ProgramCodeListResponseDTO } from "./dto/programCodeListResponseDTO.model";
 import { CriteriaStatusListRequestDTO } from './dto/criteriaStatusListRequestDTO.model';
 import { CriteriaStatusListResponseDTO } from './dto/criteriaStatusListResponseDTO.model';
 import { CriteriaStatusUpdateRequestDTO } from './dto/criteriaStatusUpdateRequestDTO.model';
@@ -149,8 +144,34 @@ import { ManufacturerListResponseDTO } from './dto/manufacturerListResponseDTO.m
 import { FindFormManufacturerRequestDTO } from './dto/findFormManufacturerRequestDTO.model';
 import { ManufacturerUpdateRequestDTO } from './dto/manufacturerUpdateRequestDTO.model';
 import { ManufacturerUpdateResponseDTO } from './dto/manufacturerUpdateResponseDTO.model';
+import { CorrectiveActionCodeUpdateRequestDTO } from './dto/correctiveActionCodeUpdateRequestDTO.model';
+import { CorrectiveActionCodeUpdateResponseDTO } from './dto/correctiveActionCodeUpdateResponseDTO.model';
+import { CorrectiveActionCodeListRequestDTO } from './dto/correctiveActionCodeListRequestDTO.model';
+import { CorrectiveActionCodeListResponseDTO } from './dto/correctiveActionCodeListResponseDTO.model';
 import { CaCategoryListRequestDTO } from './dto/caCategoryListRequestDTO.model';
 import { CaCategoryListResponseDTO } from './dto/caCategoryListResponseDTO.model';
+import { DayOfWeekRequestDTO } from './dto/dayOfWeekRequestDTO.model';
+import { DeleteDayOfWeekRequestDTO } from './dto/deleteDayOfWeekRequestDTO.model';
+import { SaveDayOfWeekRequestDTO } from './dto/saveDayOfWeekRequestDTO.model';
+import { DayOfWeekDataResponseDTO } from './dto/dayOfWeekDataResponseDTO.model';
+import { AcExportClassificationRequestDTO } from "./dto/acExportClassificationRequestDTO.model";
+import { AcExportClassificationSaveRequestDTO } from "./dto/acExportClassificationSaveRequestDTO.model";
+import { AcExportClassificationResponseDTO } from "./dto/acExportClassificationResponseDTO.model";
+import { AcExportClassificationSaveResponeDTO } from "./dto/acExportClassificationSaveResponeDTO.model";
+import { CauseCodeListRequestDTO } from "./dto/causeCodeListRequestDTO.model";
+import { CauseCodeListResponseDTO } from "./dto/causeCodeListResponseDTO.model";
+import { CauseCodeUpdateRequestDTO } from "./dto/causeCodeUpdateRequestDTO.model";
+import { CauseCodeUpdateResponseDTO } from "./dto/causeCodeUpdateResponseDTO.model";
+import { InterfaceProfileRequestDTO } from "./dto/interfaceProfileRequestDTO.model";
+import { InterfaceProfileListResponseDTO } from "./dto/interfaceProfileListResponseDTO.model";
+import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
+import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
+import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
+import { GetContractListRequestDTO } from './dto/getContractListRequestDTO.model';
+import { JobTypeListRequestDTO } from './dto/jobTypeListRequestDTO.model';
+import { JobTypeUpdateResponseDTO } from './dto/jobTypeUpdateResponseDTO.model';
+import { JobTypeListResponseDTO } from './dto/jobTypeListResponseDTO.model';
+import { JobTypeUpdateRequestDTO } from './dto/jobTypeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -486,7 +507,6 @@ export class AngularDataService {
 
     getClassCodeList(params: ClassCodeListRequestDTO) {
         return this.doPut<ClassCodeListResponseDTO>('cm/getClassCodeList', params);
- 
     }
 
     updateSaveClassCode(params: ClassCodeUpdateRequestDTO) {
@@ -552,7 +572,60 @@ export class AngularDataService {
     getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
         return this.doPut<CaCategoryListResponseDTO>('ca/getCaCategoryListByQuery', params).pipe(map(response => response.body));
     }
-}
 
- 
+    saveUpdateCorrectiveActionCode(params: CorrectiveActionCodeUpdateRequestDTO) {
+        return this.doPut<CorrectiveActionCodeUpdateResponseDTO>('cm/updateSaveCorrectiveActionCode', params);
+    }
+
+    getCorrectiveActionCodeList(params: CorrectiveActionCodeListRequestDTO) {
+        return this.doPut<CorrectiveActionCodeListResponseDTO>('cm/getCorrectiveActionCodeList', params);
+    }
+
+    getDayOfWeekData(params: DayOfWeekRequestDTO) {
+        return this.doPut<DayOfWeekDataResponseDTO>('getDayOfWeekData', params);
+    }
+
+    deleteDayData(params: DeleteDayOfWeekRequestDTO) {
+        return this.doPut<DayOfWeekDataResponseDTO>('deleteDayData', params);
+    }
+
+    saveDayData(params: SaveDayOfWeekRequestDTO) {
+        return this.doPut<DayOfWeekDataResponseDTO>('saveDayData', params);
+    }
+
+    getExportClassificationForCodeMaintenance(params: AcExportClassificationRequestDTO) {
+        return this.doPut<AcExportClassificationResponseDTO>('cm/getExportClassificationForCodeMaintenance', params);
+    }
+
+    saveOrUpdateExportClassificationForCodeMaintenance(params: AcExportClassificationSaveRequestDTO) {
+        return this.doPut<AcExportClassificationSaveResponeDTO>('cm/saveOrUpdateExportClassificationForCodeMaintenance', params);
+    }
+
+    getCauseCodeList(params: CauseCodeListRequestDTO) {
+        return this.doPut<CauseCodeListResponseDTO>('cm/getCauseCodeList', params);
+    }
+
+    saveUpdateCauseCode(params: CauseCodeUpdateRequestDTO) {
+        return this.doPut<CauseCodeUpdateResponseDTO>('cm/updateSaveCauseCode', params);
+    }
+
+    getInterFaceProfile(params: InterfaceProfileRequestDTO) {
+        return this.doPut<InterfaceProfileListResponseDTO>('interface/getProfiles', params);
+    }
+    saveOrUpdateProject(params: ProjectUpdateRequestDTO) {
+        return this.doPut<ProjectUpdateResponseDTO>("cm/updateSaveProject", params);
+    }
+
+    getProjectListForCodeMaintenance(params: GetContractRequestDTO ) {
+        return this.doPut<GetContractListRequestDTO>('find/contract', params);
+    }
+
+    saveUpdateTmJobCode(params: JobTypeUpdateRequestDTO) {
+        return this.doPut<JobTypeUpdateResponseDTO>("cm/updateSaveJobType", params);
+    }
+
+    getTmJobTypeList(params: JobTypeListRequestDTO ) {
+        return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
+    }
+}
 

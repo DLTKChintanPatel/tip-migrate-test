@@ -6,7 +6,8 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 
-export type CountryCodeDomainEventTypes = 'COUNTRY_CODE_RECORD_CHANGED' |
+export type CountryCodeDomainEventTypes = 
+    'COUNTRY_CODE_RECORD_CHANGED' |
     'CREATE_COUNTRY_CODE_RECORD' |
     'CANCEL_COUNTRY_CODE_CHANGES' |
     'SAVE_COUNTRY_CODE_CHANGES';
@@ -24,7 +25,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     saveDataDisable: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
     businessUnit: string;
-    firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
 
@@ -52,7 +52,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentCountryCodeGridResults = [];
-        this.firstLoad = false;
     }
 
     getOriginalGridData() {

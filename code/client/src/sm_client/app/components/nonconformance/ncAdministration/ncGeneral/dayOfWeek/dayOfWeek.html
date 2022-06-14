@@ -1,35 +1,36 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-6">
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.disabledNavigationBar" ng-click="vm.firstRecord()">
+                <button class="btn" [disabled]="!allowFirst() || disabledNavigationBar" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.disabledNavigationBar" ng-click="vm.prevRecord()">
+                <button class="btn" [disabled]="!allowPrev() || disabledNavigationBar" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.disabledNavigationBar" ng-click="vm.nextRecord()">
+                <button class="btn" [disabled]="!allowNext() || disabledNavigationBar" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.disabledNavigationBar" ng-click="vm.lastRecord()">
+                <button class="btn" [disabled]="!allowLast() || disabledNavigationBar" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.dayDataEdited == true || vm.screenIsViewOnly"
-                    ng-click="vm.addDayData()">
+                <button class="btn" [disabled]="dayDataEdited == true || screenIsViewOnly"
+                    (click)="addDayData()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.dayDataEdited == true  || vm.screenIsViewOnly"
-                    ng-click="vm.deleteDayData()">
+                <button class="btn" [disabled]="dayDataEdited == true  || screenIsViewOnly"
+                    (click)="deleteDayData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.dayDataEdited == false || vm.screenIsViewOnly"
-                    ng-click="vm.saveDayData()">
+                <button class="btn" [disabled]="dayDataEdited == false || screenIsViewOnly"
+                    (click)="saveDayData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.dayDataEdited == false || vm.screenIsViewOnly"
-                    ng-click="vm.dayCancelChanges()">
+                <button class="btn" [disabled]="dayDataEdited == false || screenIsViewOnly"
+                    (click)="dayCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -39,12 +40,13 @@
 <div class="Header-drawable-wrapper white-bk">
     <div class="row">
         <div class="col-sm-3 col-md-1 col-lg-1">
-            <label>{{vm.vari[0].DAY_OF_WEEK }}</label>
+            <label>{{vari[0].DAY_OF_WEEK }}</label>
         </div>
         <div class="col-md-5 col-md-3 col-lg-3">
-            <select class="form-control" ng-model="vm.objectData.currentSelectedDay" ng-change="vm.updateDay()"
-                ng-options="item.day for item in vm.listOfDays"
-                ng-focus="vm.helpModalListener(vm.vari[0].DAY_OF_WEEK, 'Day_of_the_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:0')"></select>
+            <select class="form-control" [(ngModel)]="objectData.currentSelectedDay.day" (change)="updateDay()"
+                (focus)="helpModalListener(vari[0].DAY_OF_WEEK, 'Day_of_the_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:0')">
+                <option value="{{item.day}}" *ngFor="let item of listOfDays">{{item.day}}</option>
+            </select>
         </div>
     </div>
     <br/>
@@ -55,8 +57,8 @@
                     <label>am 12:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h1" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 12:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:1')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h1" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 12:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:1')" >
                 </div>
             </div>
             <div class="row">
@@ -64,8 +66,8 @@
                     <label>am 1:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h2" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 1:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:2')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h2" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 1:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:2')" >
                 </div>
             </div>
             <div class="row">
@@ -73,8 +75,8 @@
                     <label>am 2:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h3" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 2:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:3')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h3" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 2:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:3')" >
                 </div>
             </div>
             <div class="row">
@@ -82,8 +84,8 @@
                     <label>am 3:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h4" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 3:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:4')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h4" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 3:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:4')" >
                 </div>
             </div>
             <div class="row">
@@ -91,8 +93,8 @@
                     <label>am 4:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h5" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()"  ng-focus="vm.helpModalListener('am 4:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:5')">
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h5" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()"  (focus)="helpModalListener('am 4:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:5')">
                 </div>
             </div>
             <div class="row">
@@ -100,8 +102,8 @@
                     <label>am 5:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h6" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 5:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:6')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h6" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 5:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:6')" >
                 </div>
             </div>
             <div class="row">
@@ -109,8 +111,8 @@
                     <label>am 6:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h7" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 6:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:7')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h7" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 6:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:7')" >
                 </div>
             </div>
             <div class="row">
@@ -118,8 +120,8 @@
                     <label>am 7:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h8" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 7:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:8')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h8" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 7:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:8')" >
                 </div>
             </div>
             <div class="row">
@@ -127,8 +129,8 @@
                     <label>am 8:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h9" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 8:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:9')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h9" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 8:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:9')" >
                 </div>
             </div>
             <div class="row">
@@ -136,8 +138,8 @@
                     <label>am 9:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h10" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 9:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:10')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h10" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 9:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:10')" >
                 </div>
             </div>
             <div class="row">
@@ -145,8 +147,8 @@
                     <label>am 10:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h11" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 10:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:11')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h11" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 10:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:11')" >
                 </div>
             </div>
             <div class="row">
@@ -154,8 +156,8 @@
                     <label>am 11:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h12" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('am 11:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:12')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h12" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('am 11:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:12')" >
                 </div>
             </div>
         </div>
@@ -166,8 +168,8 @@
                     <label>pm 12:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h13" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 12:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:13')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h13" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 12:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:13')" >
                 </div>
             </div>
             <div class="row">
@@ -175,8 +177,8 @@
                     <label>pm 1:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h14" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 1:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:14')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h14" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 1:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:14')" >
                 </div>
             </div>
             <div class="row">
@@ -184,8 +186,8 @@
                     <label>pm 2:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h15" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 2:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:15')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h15" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 2:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:15')" >
                 </div>
             </div>
             <div class="row">
@@ -193,8 +195,8 @@
                     <label>pm 3:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h16" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 3:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:16')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h16" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 3:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:16')" >
                 </div>
             </div>
             <div class="row">
@@ -202,8 +204,8 @@
                     <label>pm 4:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h17" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 4:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:17')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h17" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 4:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:17')" >
                 </div>
             </div>
             <div class="row">
@@ -211,8 +213,8 @@
                     <label>pm 5:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h18" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 5:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:18')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h18" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 5:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:18')" >
                 </div>
             </div>
             <div class="row">
@@ -220,8 +222,8 @@
                     <label>pm 6:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h19" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()"  ng-focus="vm.helpModalListener('pm 6:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:19')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h19" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()"  (focus)="helpModalListener('pm 6:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:19')" >
                 </div>
             </div>
             <div class="row">
@@ -229,8 +231,8 @@
                     <label>pm 7:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h20" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 7:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:20')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h20" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 7:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:20')" >
                 </div>
             </div>
             <div class="row">
@@ -238,8 +240,8 @@
                     <label>pm 8:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h21" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 8:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:21')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h21" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 8:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:21')" >
                 </div>
             </div>
             <div class="row">
@@ -247,8 +249,8 @@
                     <label>pm 9:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h22" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 9:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:22')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h22" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 9:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:22')" >
                 </div>
             </div>
             <div class="row">
@@ -256,8 +258,8 @@
                     <label>pm 10:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h23" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 10:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:23')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h23" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 10:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:23')" >
                 </div>
             </div>
             <div class="row">
@@ -265,8 +267,8 @@
                     <label>pm 11:00</label>
                 </div>
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <input type="checkbox" ng-model="vm.objectData.currentSelectedData.h24" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener('pm 11:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:24')" >
+                    <input type="checkbox" [(ngModel)]="objectData.currentSelectedData.h24" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly"
+                        (change)="dataChanged()" (focus)="helpModalListener('pm 11:00', 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:24')" >
                 </div>
             </div>
         </div>
@@ -274,20 +276,20 @@
     <br/>
     <div class="row">
         <div class="col-sm-3 col-md-2 col-lg-2">
-            <label>{{vm.vari[0].TOTAL_HRS_DAY_WEEK }}</label>
+            <label>{{vari[0].TOTAL_HRS_DAY_WEEK }}</label>
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
-            <input type="text" ng-model="vm.objectData.currentSelectedData.hrs" class="form-control" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_HRS_DAY_WEEK, 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:25')" >
+            <input type="text" [(ngModel)]="objectData.currentSelectedData.hrs" class="form-control" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].TOTAL_HRS_DAY_WEEK, 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:25')" >
         </div>
     </div>
     <div class="row">
         <div class="col-sm-3 col-md-2 col-lg-2">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label>{{vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
-            <input type="text" ng-model="vm.objectData.currentSelectedData.businessUnit" class="form-control" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:26')" >
+            <input type="text" [(ngModel)]="objectData.currentSelectedData.businessUnit" class="form-control" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:26')" >
         </div>
     </div>
 </div>
@@ -298,10 +300,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
