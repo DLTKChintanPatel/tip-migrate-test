@@ -28,7 +28,7 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
-import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType1/tmPersonnelType.module'
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
 import { TaskCodeModule } from "./taskCode1/taskCode.module";
 
 @NgModule({
