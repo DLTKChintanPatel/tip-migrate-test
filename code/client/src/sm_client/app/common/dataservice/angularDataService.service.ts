@@ -200,6 +200,8 @@ import { CodeMaintenanceDepartmentListRequestDTO } from "./dto/codeMaintenanceDe
 import { SaveCodeMaintenanceDepartmentListResponseDTO } from "./dto/saveCodeMaintenanceDepartmentListResponseDTO.model";
 import { SaveCodeMaintenanceDepartmentListRequestDTO } from "./dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
 import { CodeMaintenanceDepartmentListResponseDTO } from "./dto/codeMaintenanceDepartmentListResponseDTO.model";
+import { GtToolClassRequestDTO } from './dto/GtToolClassRequestDTO.model';
+import { GtToolClassResponseListDTO } from './dto/GtToolClassResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -708,4 +710,7 @@ export class AngularDataService {
         return this.doPut<WorkShiftUpdateResponseDTO>('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
     }
 
+    listAssetClassification(params: GtToolClassRequestDTO) {
+        return this.doPut<GtToolClassResponseListDTO>('cm/getAssetClassification', params).pipe(map(response => response.body));
+    }
 }
