@@ -25,7 +25,6 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     gridListContainer: string;
     gridListGenericName: string;
     gridDataResults: any[];
-    mapSource: DataSource;
     domain: DefectCodeDomain;
     gridListConfig: TipGridConfig<any>;
     dataService: DataService;
