@@ -76,6 +76,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //END USE PART MODEL LOGINID LIST GRID
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+  // MD Project
+  PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer",
+  PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME =  "projectCodeMaintenanceGridGenericName",
+
+   //MD Job Type
+   TM_JOB_TYPE_LIST_GRID_CONTAINER = "tmJobTypeListGridContainer",
+   TM_JOB_TYPE_LIST_GRID_GENERIC_NAME = "tmJobTypeListGridGenericName",
 
   // MD > Process Code
   PROCESS_CODE_GRID_CONTAINER = 'processCodeGridContainer',

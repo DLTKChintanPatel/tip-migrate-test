@@ -164,6 +164,14 @@ import { CauseCodeUpdateRequestDTO } from "./dto/causeCodeUpdateRequestDTO.model
 import { CauseCodeUpdateResponseDTO } from "./dto/causeCodeUpdateResponseDTO.model";
 import { InterfaceProfileRequestDTO } from "./dto/interfaceProfileRequestDTO.model";
 import { InterfaceProfileListResponseDTO } from "./dto/interfaceProfileListResponseDTO.model";
+import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
+import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
+import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
+import { GetContractListRequestDTO } from './dto/getContractListRequestDTO.model';
+import { JobTypeListRequestDTO } from './dto/jobTypeListRequestDTO.model';
+import { JobTypeUpdateResponseDTO } from './dto/jobTypeUpdateResponseDTO.model';
+import { JobTypeListResponseDTO } from './dto/jobTypeListResponseDTO.model';
+import { JobTypeUpdateRequestDTO } from './dto/jobTypeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -604,5 +612,19 @@ export class AngularDataService {
     getInterFaceProfile(params: InterfaceProfileRequestDTO) {
         return this.doPut<InterfaceProfileListResponseDTO>('interface/getProfiles', params);
     }
+    saveOrUpdateProject(params: ProjectUpdateRequestDTO) {
+        return this.doPut<ProjectUpdateResponseDTO>("cm/updateSaveProject", params);
+    }
+
+    getProjectListForCodeMaintenance(params: GetContractRequestDTO ) {
+        return this.doPut<GetContractListRequestDTO>('find/contract', params);
+    }
+
+    saveUpdateTmJobCode(params: JobTypeUpdateRequestDTO) {
+        return this.doPut<JobTypeUpdateResponseDTO>("cm/updateSaveJobType", params);
+    }
+
+    getTmJobTypeList(params: JobTypeListRequestDTO ) {
+        return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
 }
 

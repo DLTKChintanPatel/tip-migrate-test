@@ -58,7 +58,7 @@ import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
-import project from './project/project';
+
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
@@ -75,7 +75,6 @@ import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -128,9 +127,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
-    // manufacturer.name,
-    // criteriaClassification.name,
-    project.name,
     standardText.name,
     inspectionLevel.name,
     sampleAdjust.name,
@@ -147,7 +143,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    //mdCategoryCode.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,

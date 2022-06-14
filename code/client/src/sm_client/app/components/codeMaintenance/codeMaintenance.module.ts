@@ -31,6 +31,8 @@ import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
 import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
 import { CauseCodeModule } from "./causeCode/causeCode.module";
+import { ProjectModule } from "./project/project.module";
+import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
 
 
 @NgModule({
@@ -66,6 +68,8 @@ import { CauseCodeModule } from "./causeCode/causeCode.module";
     CorrectiveActionCodeModule,
     ExportClassificationModule,
     CauseCodeModule,
+    ProjectModule,
+    TmJobTypeModule
   ],
   entryComponents: []
 })
