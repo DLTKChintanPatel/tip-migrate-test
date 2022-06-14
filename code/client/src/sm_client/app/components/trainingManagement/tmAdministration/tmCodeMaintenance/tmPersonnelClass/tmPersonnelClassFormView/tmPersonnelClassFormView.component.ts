@@ -1,0 +1,95 @@
+// LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import DataService from '../../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
+import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
+
+@Component({
+	selector: 'tm-personnel-class-form-view',
+	templateUrl: './tmPersonnelClassFormView.html'
+  })
+  export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
+    tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;
+    dataService: DataService;
+    domain: TmPersonnelClassDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    segmentRecord: any;
+    viewOnly: boolean;
+    dataChanged: boolean;
+    constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService, dataService: DataService,
+        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, rootScope);
+        this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
+        this.dataService = dataService;
+        this.domain = tmPersonnelClassDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+
+        this.record = {};
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+
+        if (this.domain.recordEdited) {
+            this.record.businessUnit = this.userData.businessUnit;
+        }
+
+        this.record = {};
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+
+        if (this.domain.recordEdited) {
+            this.record.businessUnit = this.userData.businessUnit;
+        }
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.rootScope.$on('LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            if (this.record.personnelClass && this.record.personnelClass != "") {
+                this.saveData(this.record);
+            } else {
+                let warnningMessage = this.getVariMessage("ENTER_VALID_PERSONNEL_CLASS");
+                this.messageDialogBoxService.show(warnningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        });
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
+            this.record = [];
+            this.record = {
+                "businessUnit": this.userData.businessUnit,
+            };
+        });
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        });
+    }
+    dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {
+        return dateToFrmtDateDetailedWithoutAmPm(dateValue);
+    }
+}
