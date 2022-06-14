@@ -1,0 +1,90 @@
+<!-- --ignore-html-conversion -->
+<button #maintenanceButton type="button" class='glyphicon glyphicon-paperclip noMargin' title="Maintain Attachments"
+    [disabled]="settings.isViewOnly"
+    [ngClass]="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}"
+    (click)="toggleMaintenance()"
+    >
+</button>
+<dx-popover [target]="maintenanceButton" [closeOnOutsideClick]="false"
+    [position]="popOverPosition" [(visible)]="maintenanceVisible" style="display:none">
+    <fieldset *ngIf="!showDelete" >
+        <div class="padLeft padRight"
+            *ngIf="businessUnitObj.attachmentInsert == 'T' && !settings.useDmTemplate">
+            <label>
+                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="insert" [(ngModel)]="maintenanceType" 
+                [disabled]="settings.maxNumberOfAttachments && settings.maxNumberOfAttachments>0 && attachments && attachments.length >= settings.maxNumberOfAttachments">
+                <span class="smallText padLeft">{{ vari[0].INSERT_FILE }}</span>
+            </label>
+        </div>
+        <div class="padLeft padRight" *ngIf="businessUnitObj.attachmentRemove == 'T'">
+            <label>
+                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="remove" [(ngModel)]="maintenanceType" [disabled]="settings.enableDisableRemoveAttachOption && (!attachments || attachments.length == 0)">
+                <span class="smallText padLeft">{{ vari[0].REMOVE_ATTACHMENT}}</span>
+            </label>
+        </div>
+        <div class="padLeft padRight"
+            *ngIf="businessUnitObj.attachmentWeb == 'T' && !settings.useDmTemplate && !settings.insertFileOnly">
+            <label>
+                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkUrl" [(ngModel)]="maintenanceType">
+                <span class="smallText padLeft">{{ vari[0].LINK_TO_WEB}}</span>
+            </label>
+        </div>
+        <div class="padLeft padRight"
+            *ngIf="businessUnitObj.attachmentLink == 'T' && !settings.useDmTemplate && !settings.insertFileOnly">
+            <label>
+                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkFile" [(ngModel)]="maintenanceType">
+                <span class="smallText padLeft">{{ vari[0].LINK_TO_FILE}}</span>
+            </label>
+        </div>
+        <div class="padLeft padRight"
+            *ngIf="businessUnitObj.attachmentDoc == 'T' && userData.licenseInfo.dm && !settings.useDmTemplate && !settings.insertFileOnly">
+            <label>
+                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkDm" [(ngModel)]="maintenanceType">
+                <span class="smallText padLeft">{{ vari[0].LINK_TO_DM}}</span>
+            </label>
+        </div>
+        <div class="padLeft padRight"
+            *ngIf="businessUnitObj.attachmentObtainTemplate == 'T' && userData.licenseInfo.dm && !settings.insertFileOnly">
+            <label>
+                <input type="radio" name="{{uniqueId+'-maintenance-type'}}" value="linkDmTemplate" [(ngModel)]="maintenanceType">
+                <span class="smallText padLeft">{{ vari[0].OBTAIN_DM_TEMPLATE}}</span>
+            </label>
+        </div>
+        <div class="divider">
+        </div>
+        <span class="padLeft">
+            <button class="smallText" [disabled]="maintenanceType == '' "
+                [ngClass]="{'disabled': maintenanceType == '', 'enabled': maintenanceType != ''}"
+                (click)="okMaintenanceMenu()">{{ vari[0].OK}}
+            </button>
+        </span>
+        <button class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari[0].CANCEL}}
+        </button>
+    </fieldset>
+    
+    <div *ngIf="showDelete">
+        <table>
+            <tr>
+                <th class="smallText smallPadding">{{ vari[0].FILE_NAME}}
+                </th>
+                <th class="smallText smallPadding">{{ vari[0].PROPRIETARY}}
+                </th>
+            </tr>
+            <tr *ngFor="let attachment of attachments">
+                <td class="mediumText smallPadding">
+                    <a (click)="selectFile(attachment)" [ngClass]="{attachment_selected: selectedAttachment == attachment}">{{attachment.filenameShort}}</a></td>
+                <td class="centerText smallText smallPadding">{{attachment.proprietary == 'T' ? 'Y' : 'N'}}</td>
+            </tr>
+        </table>
+        <div class="divider">
+        </div>
+        <span class="padLeft">
+            <button class="smallText enabled" (click)="deleteFile()">{{ vari[0].OK}}
+            </button>
+        </span>
+        <button class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari[0].CANCEL}}
+        </button>
+    </div>
+</dx-popover>
+
+<tip-attachment-bar-link-url [forFileUrl]="forFileUrl" [vari]="vari" [settings]="settings" (saveAttachment)="saveAttachmentTrigger($event)"></tip-attachment-bar-link-url>

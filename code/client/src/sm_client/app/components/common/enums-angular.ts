@@ -76,6 +76,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //END USE PART MODEL LOGINID LIST GRID
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+  // MD Project
+  PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer",
+  PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME =  "projectCodeMaintenanceGridGenericName",
+
+   //MD Job Type
+   TM_JOB_TYPE_LIST_GRID_CONTAINER = "tmJobTypeListGridContainer",
+   TM_JOB_TYPE_LIST_GRID_GENERIC_NAME = "tmJobTypeListGridGenericName",
 
   // MD > Process Code
   PROCESS_CODE_GRID_CONTAINER = 'processCodeGridContainer',
@@ -100,7 +107,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
   MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
 
-  // Export Classification
+  // AC > Export Classification
   EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer",
   EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification",
   
@@ -111,6 +118,23 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // AC > Record Lock
   AC_RECORD_LOCK_LIST_GRID_CONTAINER ='acRecordLockGridContainter',
   MD_AC_RECORD_LOCK_LIST_GRID_GENERIC_NAME = 'acRecordLockGridGenericName',
+
+  // MD > Personnel Class
+  TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer",
+  TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName",
+
+  
+  //AC > TM Personnel Type
+  TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
+
+  // AC > Department
+  DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer",
+  DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList",
+
+  // AC Work Shift
+  WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",
+  WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift",
 }
 
 export enum MESSAGE_DIALOG_BOX {

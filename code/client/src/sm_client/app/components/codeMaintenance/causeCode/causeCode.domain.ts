@@ -1,12 +1,9 @@
 // LINT_TAG 7065A1D8C2BE7B44A65E99DCDDCC395BA708C6133062A7D38C846A2999AC4421
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import DataSource from 'devextreme/data/data_source';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
-
 
 export type CauseCodeDomainEventTypes = 'RECORD_CHANGED' 
     | 'DELETE_DATA' 
@@ -20,7 +17,6 @@ export type CauseCodeDomainEventTypes = 'RECORD_CHANGED'
 })
 
 export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes, any> implements DomainInterface {    
-    mapSource : DataSource;
     active : boolean;
     queryData: {
         usingChildren : boolean;
@@ -36,9 +32,9 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
     currentRecordIndex : number;
     currentSelectedRecord : any;
     businessUnit: string;
-    firstLoad: boolean;
     dataGrid: GridComponent;
     viewOnly: boolean;
+    isDELTEKMrp: boolean;
 
     constructor () {
         super();
@@ -54,10 +50,6 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
     }
 
     clear() {
-        new DataSource({
-            "store":    this.originalGridData?.slice(),
-            "paginate": false
-        });
         this.active = true;
         this.queryData = {
             usingChildren: false,

@@ -1,11 +1,11 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="FIND_CATEGORY" >
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CATEGORY}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findAssetCategory()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="assetCategoryGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findAssetCategory()" >
         </find-form-button-row>
-        
+        <br>
         <div class="row">
             <div class="col-sm-4">
                 <label for="assetCategory">{{lang.CATEGORY}}</label>

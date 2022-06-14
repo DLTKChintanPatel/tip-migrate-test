@@ -38,11 +38,17 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
+
+        if (!rootScope.previousState.name.includes("app.codemaintenance.causecode")) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit(): void {
         super.onInit();
         this.setAccess();
+        this.domain.isDELTEKMrp = false;
+        this.getMrpTypeListoforCurrentBU();
         this.validateUnAuthorizedAccess("MDfrmCause953", "NOT_AUTHORIZED");
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (data: any) => {
             this.saveData(data.payload);
@@ -70,8 +76,8 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
                 $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
-                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let causeRecord = data.causeRecord;
                     if (this.domain.newRecord) {
@@ -236,7 +242,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.isDELTEKMrp = data.interfaceProfileToBuDTO.find(x => x.mrpType == 'DELTEK') ? true : false;
+                this.domain.isDELTEKMrp = data.interfaceProfileToBuDTO.find(x => x.mrpType == 'DELTEK') ? true : false;
             }
         });
     }

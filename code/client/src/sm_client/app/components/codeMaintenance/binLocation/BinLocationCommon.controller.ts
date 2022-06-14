@@ -14,8 +14,8 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     setAccess() {
-        this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        this.validateUnAuthorizedAccess("MDfrmBinLocation953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

@@ -1,0 +1,15 @@
+<!-- --ignore-html-conversion -->
+<div class="atchbar">
+    <div class='well well-sm'>
+        <tip-attachment-bar-maintenance 
+            [uniqueId]="uniqueId"
+            [vari]="vari"
+            [settings]="settings"
+            (saveAttachment)="saveAttachment($event)"
+            [attachments]="attachments">
+        </tip-attachment-bar-maintenance>
+        <tip-attachment-bar-camera [settings]="settings"></tip-attachment-bar-camera>
+        <tip-attachment-bar-list [attachments]="attachments" [vari]="vari" (onOpen)="hideMaintenance()"></tip-attachment-bar-list>        
+        &nbsp;<tip-attachment-bar-content [attachments]="attachments" [vari]="vari"></tip-attachment-bar-content>
+    </div>
+</div>

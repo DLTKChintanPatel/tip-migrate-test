@@ -22,7 +22,7 @@ export class AssetCategoryFindFormComponent implements OnInit {
     findFormData: AssetCategoryFindFormType;
     assetCategoryMRUValues: string[];
     dataService: DataService;
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<CaCategory> = {};

@@ -28,10 +28,18 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
-import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module"
+import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module";
+import { WorkShiftModule}  from "./workShift/workShift.module";
 import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
 import { CauseCodeModule } from "./causeCode/causeCode.module";
 import { RecordLockModule } from './recordLock/recordLock.module';
+import { ProjectModule } from "./project/project.module";
+import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
+import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
+import { TaskCodeModule } from "./taskCode1/taskCode.module";
+import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
+import { DepartmentModule } from "./department/department.module";
 
 
 @NgModule({
@@ -68,6 +76,14 @@ import { RecordLockModule } from './recordLock/recordLock.module';
     ExportClassificationModule,
     CauseCodeModule,
     RecordLockModule,
+    ProjectModule,
+    TmJobTypeModule,
+    TmPersonnelClassModule,
+    TmPersonnelTypeModule,
+    TaskCodeModule,
+    SubscriptionIdentifierModule,
+    DepartmentModule,
+    WorkShiftModule
   ],
   entryComponents: []
 })

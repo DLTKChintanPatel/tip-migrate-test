@@ -1,0 +1,19 @@
+<!-- --ignore-html-conversion -->
+<tip-attachment-bar-core
+    [vari]="vari"
+    [isViewOnly]="settings.isViewOnly"
+    [useDmTemplate]="settings.useDmTemplate"
+    [insertFileOnly]="settings.insertFileOnly"
+    [moduleType]="settings.moduleType"
+    [businessUnit]="settings.businessUnit"
+    [attachmentGrp]="settings.attachmentGrp"
+    [attachmentGrpList]="settings.attachmentGrpList"
+    [reuseAttachGrp]="settings.reuseAttachGrp"
+    [allowProprietary]="settings.allowProprietary"
+    [canShowProprietary]="settings.canShowProprietary"
+    [canInsertAttachment]="settings.canInsertAttachment"
+    [maxAttachmentSize]="settings.maxAttachmentSize"
+    [viewingDoc]="settings.viewingDoc"
+    (saveAttachmentGrp)="triggerSaveAttachmentGrp($event)"
+    [refreshCount]="refreshCount"
+></tip-attachment-bar-core>

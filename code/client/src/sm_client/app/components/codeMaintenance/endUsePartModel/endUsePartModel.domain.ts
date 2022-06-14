@@ -29,7 +29,6 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
     endUsePartModelGridState: any;
     dataGrid: GridComponent;
     saveDataDisable: boolean;
-    allAttachmentBarSettings : any;
 
     constructor () {
         super();

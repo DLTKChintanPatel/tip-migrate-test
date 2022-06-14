@@ -6,7 +6,7 @@
                 <span *ngIf="showChildBUCheckBox()">
                     <dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>
-                <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}} 
+                <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" 
                     (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:0')"></dx-check-box>
                 <label> {{vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
@@ -192,7 +192,7 @@
                     </div>
                 </div>
             </div>
-            <fieldset *ngIf="isDELTEKMrp">
+            <fieldset *ngIf="domain.isDELTEKMrp">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="tipitem margin-betn-divs">
