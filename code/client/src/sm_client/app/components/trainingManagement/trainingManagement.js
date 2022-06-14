@@ -1,4 +1,4 @@
-// LINT_TAG 915DEFEF6CA0B20360E61BC03D3E404F3F7C2283286CF33C793C1536C0EDCD36
+// LINT_TAG CBFE48594A99D5E11FA44A11359ED0928001E33EFC3C05B1135CB22635BAF420
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -34,8 +34,6 @@ let trainingManagementComponent = function () {
 let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
-    tmPersonnelClass.name,
-    tmPersonnelType.name,
     tmSkillClassification.name,
     tmTrainingMethod.name,
     tmSurveyFollowUpFreq.name,
