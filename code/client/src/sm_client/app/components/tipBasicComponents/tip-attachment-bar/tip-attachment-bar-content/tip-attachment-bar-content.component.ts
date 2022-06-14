@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 
 @Component({
   selector: 'tip-attachment-bar-content',
@@ -8,24 +9,12 @@ import { Component, Input, OnInit } from '@angular/core';
 export class TipAttachmentBarContentComponent implements OnInit {
   @Input() attachments: any[];
   @Input() vari: any[];
-  constructor() { }
+  constructor(private attachmentService: TipAttachmentBarService) { }
 
   ngOnInit(): void {
   }
 
   downloadFile(attachment) {
-
-  }
-
-  redirectToUrl(attachment) {
-    if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') === 0) {
-        window.open(attachment.filename);
-    } else {
-      this.copyToClipboard(attachment);
-    }
-  }
-
-  copyToClipboard(attachment) {
 
   }
 

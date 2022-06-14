@@ -23,6 +23,7 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   userData: any;
   businessUnitObj: any;
   selectedAttachment: any;
+  forFileUrl: boolean= false;
   @Input() uniqueId: string;
   @Output() saveAttachment = new EventEmitter<any>();
 
@@ -58,31 +59,32 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
     } else if (this.maintenanceType == "insert") {
       // doInsert();
     } else if (this.maintenanceType == "linkUrl") {
-      this.maintenanceVisible = false;
-      this.doLinkUrl();
+      this.doLinkUrl(false);
     } else if (this.maintenanceType == "linkFile") {
-      // doLinkFile();
+      this.doLinkUrl(true);
     } else if (this.maintenanceType == "linkDm") {
       // doLinkDm();
     } else if (this.maintenanceType == "linkDmTemplate") {
       // doLinkDmTemplate();
     }
   }
-
+  
   closeMaintenanceMenu() {
     console.log("closed")
     this.maintenanceVisible = false;
   }
-
+  
   selectFile(attachment) {
     this.selectedAttachment = attachment;
   }
-
+  
   deleteFile() {
     console.log("delete", this.selectedAttachment)
   }
-
-  doLinkUrl() {
+  
+  doLinkUrl(forFileUrl) {
+    this.maintenanceVisible = false;
+    this.forFileUrl = forFileUrl;
     this.urlModal.showModal();
   }
 
