@@ -65,7 +65,7 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
                     this.domain.originalGridData = data.personnelTypeList;
                     this.domain.currentGridResults = data.personnelTypeList;
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.navToListTab();
                 }
             } );

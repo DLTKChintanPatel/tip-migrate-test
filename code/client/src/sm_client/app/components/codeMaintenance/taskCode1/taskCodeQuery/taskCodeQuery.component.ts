@@ -71,7 +71,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
                 } else {
                     this.domain.originalGridData = data.taskRecordList;
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.navToListTab();
                 }
             } );

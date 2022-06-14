@@ -121,7 +121,7 @@ import lodash from 'lodash';
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
