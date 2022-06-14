@@ -33,6 +33,7 @@ import { ExportClassificationModule } from "./exportClassification/exportClassif
 import { CauseCodeModule } from "./causeCode/causeCode.module";
 import { ProjectModule } from "./project/project.module";
 import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
+import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
 
 
 @NgModule({
@@ -69,7 +70,8 @@ import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMa
     ExportClassificationModule,
     CauseCodeModule,
     ProjectModule,
-    TmJobTypeModule
+    TmJobTypeModule,
+    TmPersonnelClassModule
   ],
   entryComponents: []
 })

@@ -2,26 +2,26 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
-import { TmJobTypeQueryModule } from './tmJobTypeQuery/tmJobTypeQuery.module';
-import { TmJobTypeListModule } from './tmJobTypeList/tmJobTypeList.module';
-import { TmJobTypeFormViewModule } from './tmJobTypeFormView/tmJobTypeFormView.module';
-import { TmJobType }  from './tmJobType.component';
-import { tmJobTypeState } from './tmJobType.state';
+import { TmPersonnelClassQueryModule } from './tmPersonnelClassQuery/tmPersonnelClassQuery.module';
+import { TmPersonnelClassListModule } from './tmPersonnelClassList/tmPersonnelClassList.module';
+import { TmPersonnelClassFormViewModule } from './tmPersonnelClassFormView/tmPersonnelClassFormView.module';
+import { TmPersonnelClass }  from './tmPersonnelClass.component';
+import { tmPersonnelClassState } from './tmPersonnelClass.state';
 @NgModule({
   imports: [
     CommonModule,
     UIRouterModule.forChild({
       states: [
-        tmJobTypeState
+        tmPersonnelClassState
       ]
     }),
-    TmJobTypeQueryModule,
-    TmJobTypeListModule,
-    TmJobTypeFormViewModule
+    TmPersonnelClassQueryModule,
+    TmPersonnelClassListModule,
+    TmPersonnelClassFormViewModule
   ],
-  declarations: [ TmJobType ],
+  declarations: [ TmPersonnelClass ],
   entryComponents: []
 })
-class TmJobTypeModule { }
+class TmPersonnelClassModule { }
 
-export { TmJobTypeModule };
+export { TmPersonnelClassModule };

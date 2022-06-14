@@ -1,7 +1,8 @@
+import { TmPersonnelClass } from "../domain/tmPersonnelClass.model";
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
 export interface PersonnelClassUpdateRequestDTO extends BaseRequestDTO {
-    jobTypeRecord?: TmPersonnelClass;
+    personnelClassRecord?: TmPersonnelClass;
     isNew?: boolean;
     reactivating?: boolean;
 }

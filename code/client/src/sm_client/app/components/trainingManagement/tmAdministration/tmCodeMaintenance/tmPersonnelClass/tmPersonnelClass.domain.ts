@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/TmJobCode.model';
+import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import {EventQueueService} from '../../../../../appEvent/event.queue.service';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-export type TmJobTypeDomainEventTypes = 'CREATE_DATA' |
+export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' |
     'RECORD_CHANGED' |
     'CANCEL_DATA' |
     'SAVE_DATA' | 
@@ -16,14 +16,14 @@ const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
-export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes, any> implements DomainInterface{
+export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
-    originalGridData: (TmJobCode) [];
-    currentGridResults: (TmJobCode) [];
+    originalGridData: (TmPersonnelClass) [];
+    currentGridResults: (TmPersonnelClass) [];
     booleanFields: (string)[];
-    currentSelectedRecord: TmJobCode;
+    currentSelectedRecord: TmPersonnelClass;
     saveDataDisable: boolean;
     currentRecordIndex: number;
     newRecord: any;
@@ -66,15 +66,15 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TmJobCode[]) {
+    setOriginalGridData(originalGridData: TmPersonnelClass[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TmJobCode[]) {
+    setCurrentGridResults(currentGridResults: TmPersonnelClass[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TmJobCode) {
+    setCurrentSelectedRecord(currentSelectedRecord: TmPersonnelClass) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

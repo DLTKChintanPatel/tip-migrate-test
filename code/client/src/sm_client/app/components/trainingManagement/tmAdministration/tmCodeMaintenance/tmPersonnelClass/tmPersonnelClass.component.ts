@@ -6,62 +6,34 @@ import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import DataService from '../../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { TmJobTypeDomain } from './tmJobType.domain';
-import {TmJobTypeService} from './tmJobType.service';
-import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
+import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
+import {TmPersonnelClassService} from './tmPersonnelClass.service';
+import { TmPersonnelClassCommonController } from './tmPersonnelClassCommon.controller';
 import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 @Component({
-	selector: 'tm-job-type',
-    templateUrl: './tmJobType.html'
+	selector: 'tm-personnel-class',
+    templateUrl: './tmPersonnelClass.html'
   })
-  export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeService: TmJobTypeService;
+  export class TmPersonnelClass extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
+    tmPersonnelClassService: TmPersonnelClassService;
     dataService: DataService;
     vari: any[];
-    domain: TmJobTypeDomain;
+    domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(tmJobTypeService: TmJobTypeService, dataService: DataService,
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+    constructor(tmPersonnelClassService: TmPersonnelClassService, dataService: DataService,
+        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmJobType", tmJobTypeService,dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, rootScope);
-        this.domain = tmJobTypeDomain;
+        super("tmPersonnelClass", tmPersonnelClassService,dataService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, rootScope);
+        this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.tmJobTypeService = tmJobTypeService;
+        this.tmPersonnelClassService = tmPersonnelClassService;
         this.vari = this.dataService.returnLanguage();
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
-
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
     }
 
     ngOnDestroy(): void {
@@ -77,73 +49,82 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('SAVE_DATA');
     }
 
     cancelData() {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSegment();
+            }
+        });
     }
 
-    deleteSegment() {
-        let record = angular.copy(this.domain.currentSelectedRecord);
-        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
+    deleteOrReactivateSegment(isReactivating: boolean) {
+        let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                false,
             "personnelClassRecord": record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit":         this.userData.businessUnit,
+            "reactivating":         isReactivating
         };
-        params.personnelClassRecord.RStatus = "I";
-
-        this.dataService.saveUpdateTmPersonnelClass( params )
-            .then( data => {
-                $log.info( 'saveUpdateTmPersonnelClass: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.currentGridResults.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+        params.personnelClassRecord.RStatus = (isReactivating) ? "A" : "I";
+        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params )
+        .subscribe( data => {
+            $log.info( 'saveUpdateTmPersonnelClass: ', data );
+            if ( data.message ) {
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                if (index != -1) {
+                    this.domain.originalGridData.splice(index, 1);
                 }
-            } );
+                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                if (this.domain.currentGridResults.length > 0) {
+                    if (this.domain.currentRecordIndex == 0) {
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    } else {
+                        this.domain.currentRecordIndex--;
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    }
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('DELETE_DATA');
+                } else {
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
+            }
+        } );
+    }
+
+    deleteSegment() {
+        this.deleteOrReactivateSegment(false);
     }
 
     reactivateSegment() {
@@ -152,47 +133,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let record = angular.copy(this.domain.currentSelectedRecord);
-                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
-                    let params = {
-                        "isNew":                false,
-                        "personnelClassRecord": record,
-                        "businessUnit":         this.userData.businessUnit,
-                        "reactivating":         true
-                    };
-                    params.personnelClassRecord.RStatus = "A";
-
-                    this.dataService.saveUpdateTmPersonnelClass( params )
-                        .then( data => {
-                            $log.info( 'saveUpdateTmPersonnelClass: ', data );
-                            if ( data.data.message ) {
-                                let message = this.getVariMessage(data.data.message);
-                                // DUPLICATE_RECORD_IN_OTHER_BU
-                                message = message.replace("%1%", this.vari[0].PERSONNEL_CLASS);
-                                this.segmentScope.$emit("SET_WARNING_MESS", message);
-                                angular.element('#warningMess').modal('show');
-                            } else {
-                                let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                                if (index != -1) {
-                                    this.domain.originalGridData.splice(index, 1);
-                                }
-                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.currentGridResults.length > 0) {
-                                    if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                                    } else {
-                                        this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                                    }
-                                    this.domain.saveCancel();
-                                    this.segmentScope.$broadcast('DELETE_DATA');
-                                } else {
-                                    this.domain.currentSelectedRecord = null;
-                                    this.domain.saveCancel();
-                                    this.navToQueryTab();
-                                }
-                            }
-                        } );
+                    this.deleteOrReactivateSegment(true);
                 }
             });
     }
@@ -227,7 +168,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {

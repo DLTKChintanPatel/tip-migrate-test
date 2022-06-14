@@ -1,26 +1,24 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { tmJobTypeQueryState } from './tmJobTypeQuery.state';
-import { TmJobTypeQuery } from './tmJobTypeQuery.component';
+import { tmPersonnelClassFormViewState } from './tmPersonnelClassFormView.state';
+import {TmPersonnelClassFormView } from './tmPersonnelClassFormView.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
-import { CommonModule } from '@angular/common'; 
 
 @NgModule({
   imports: [
     FormsModule,
     DxCheckBoxModule,
-    CommonModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
-        tmJobTypeQueryState
+        tmPersonnelClassFormViewState
       ]
     }),
   ],
-  declarations: [TmJobTypeQuery]
+  declarations: [TmPersonnelClassFormView]
 })
-class TmJobTypeQueryModule { }
+class TmPersonnelClassFormViewModule { }
 
-export { TmJobTypeQueryModule };
+export { TmPersonnelClassFormViewModule };

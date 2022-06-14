@@ -3,22 +3,22 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
+import { PersonnelClassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelClassUpdateRequestDTO.model';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/jobTypeListRequestDTO.model';
 
 @Injectable({
   providedIn: 'root'
 })
   
 
-export class TmJobTypeService {
+export class TmPersonnelClassService {
     angularDataService: AngularDataService;
  
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
-    saveUpdateTmJobCode(params: JobTypeListRequestDTO) {
-      return this.angularDataService.saveUpdateTmJobCode(params)
+    saveUpdateTmPersonnelClass(params: PersonnelClassUpdateRequestDTO) {
+      return this.angularDataService.saveUpdateTmPersonnelClass(params)
       .pipe(map(response => response.body));
   }
 }
