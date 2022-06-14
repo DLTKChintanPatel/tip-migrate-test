@@ -4,20 +4,20 @@
         <div class="col-md-6 col-sm-12">
             <label>{{vari[0].CRITERIA_STATUS}}</label>
             <input type="text" maxlength="6" class="form-control" [(ngModel)]="record.statusCode" [disabled]='domain.isScreenReadOnly || !domain.newRecord'
-            (change)="dataModified()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:0')" />
+            (ngModelChange)="dataModified()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:0')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.statusCodeDesc" [disabled]='domain.isScreenReadOnly' (change)="dataModified()"
+            <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.statusCodeDesc" [disabled]='domain.isScreenReadOnly' (ngModelChange)="dataModified()"
             autocomplete="off" name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:1')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' (change)="dataModified()" name="none" autocomplete="off"
+            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' (ngModelChange)="dataModified()" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:2')" />
         </div>
     </div>
@@ -41,19 +41,19 @@
                         <label>{{vari[0].APPLIES_TO_MODULE}}</label>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.appliesToAm"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.appliesToAm"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:3')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.appliesToGt"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.appliesToGt"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:4')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.appliesToIp"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.appliesToIp"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:5')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.appliesToRi"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.appliesToRi"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:6')"/>
                     </div>
                 </div>
@@ -62,19 +62,19 @@
                         <label>{{vari[0].IS_OPERATION_COMPLETE}}</label>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.amComplete"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.amComplete"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:7')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.gtComplete"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.gtComplete"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:8')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.ipComplete"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.ipComplete"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:9')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.riComplete"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.riComplete"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:10')"/>
                     </div>
                 </div>
@@ -83,19 +83,19 @@
                         <label>{{vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsAm"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsAm"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:11')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsGt"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsGt"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:12')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsIp"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsIp"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:13')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsRi"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.excludeCriteriaReportsRi"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:14')"/>
                     </div>
                 </div>
@@ -104,11 +104,11 @@
                         <label>{{vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
                     </div>
                     <div class="col-sm-offset-2 col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.suppressCriteriaMeasureIp"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.suppressCriteriaMeasureIp"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:15')"/>
                     </div>
                     <div class="col-sm-1">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataModified()" [(ngModel)]="record.suppressCriteriaMeasureRi"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" [(ngModel)]="record.suppressCriteriaMeasureRi"
                         [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:16')"/>
                     </div>
                 </div>

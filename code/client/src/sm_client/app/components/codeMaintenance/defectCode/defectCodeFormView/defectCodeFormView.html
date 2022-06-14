@@ -38,7 +38,7 @@
 <!--                        <div class="col-md-12"> -->
 <!--                            <div class="pull-right">-->
 <!--                                <label>{{vari[0].APPLIES_TO_SPR}}</label>-->
-<!--                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSpr"-->
+<!--                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSpr"-->
 <!--                                (focus)="helpModalListener(vari[0].APPLIES_TO_SPR, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:3')" />-->
 <!--                            </div>-->
 <!--                        </div>-->
@@ -47,7 +47,7 @@
                         <div class="col-md-12"> 
                             <div class="pull-right">
                                 <label >{{vari[0].APPLIES_TO_IP}}</label>
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
                                 (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:4')"/>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
                         <div class="col-md-12"> 
                             <div class="pull-right">
                                 <label >{{vari[0].APPLIES_TO_CH}}</label>
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCh"
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCh"
                                 (focus)="helpModalListener(vari[0].APPLIES_TO_CH, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:5')"/>
                             </div>
                         </div>
@@ -70,7 +70,7 @@
                         <div class="col-md-12"> 
                             <div class="pull-right">
                                 <label>{{vari[0].APPLIES_TO_NC}}</label>
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
                                 (focus)="helpModalListener(vari[0].APPLIES_TO_NC, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:6')"/>
                             </div>
                         </div>
@@ -79,7 +79,7 @@
                         <div class="col-md-12"> 
                             <div class="pull-right">
                                 <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToFracas"
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToFracas"
                                 (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:7')" />
                             </div>
                         </div>
@@ -88,7 +88,7 @@
                         <div class="col-md-12"> 
                             <div class="pull-right">
                                 <label>{{vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.excludeFromDpm"
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.excludeFromDpm"
                                 (focus)="helpModalListener(vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:8')" />
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_SN}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSn"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSn"
                                         (focus)="helpModalListener(vari[0].APPLIES_TO_SN, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:9')" />
                                     </div>
                                 </div>
@@ -115,7 +115,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.forceFailChain"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.forceFailChain"
                                         (focus)="helpModalListener(vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:10')" />
                                     </div>
                                 </div>
@@ -124,7 +124,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].FORCE_NC_CREATION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.forceNcCreation"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.forceNcCreation"
                                         (focus)="helpModalListener(vari[0].FORCE_NC_CREATION, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:11')" />
                                     </div>
                                 </div>
@@ -133,7 +133,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" style="float:right"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" style="float:right"
                                         [(ngModel)]="record.useForExcessiveRework" (focus)="helpModalListener(vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:12')"/>
                                     </div>
                                 </div>
@@ -142,7 +142,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" style="float:right"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" style="float:right"
                                         [(ngModel)]="record.useForExcessiveDelidding" (focus)="helpModalListener(vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:13')"/>
                                     </div>
                                 </div>
@@ -151,7 +151,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" style="float:right"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" style="float:right"
                                         [(ngModel)]="record.forceCompDetails" (focus)="helpModalListener(vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:14')"/>
                                     </div>
                                 </div>
@@ -160,7 +160,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.appliesToMtbfReporting"/>
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToMtbfReporting"/>
                                     </div>
                                 </div>
                             </div>
@@ -174,7 +174,7 @@
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
                                             <label>{{vari[0].COMPONENT}}</label>
-                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.componentDefect"
+                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.componentDefect"
                                             (focus)="helpModalListener(vari[0].COMPONENT, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:15')" />
                                         </div>
                                     </div>
@@ -183,7 +183,7 @@
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
                                             <label>{{vari[0].ASSEMBLY}}</label>
-                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.assembly"
+                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.assembly"
                                             (focus)="helpModalListener(vari[0].ASSEMBLY, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:16')" />
                                         </div>
                                     </div>
@@ -192,7 +192,7 @@
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
                                             <label>{{vari[0].OPERATOR}}</label>
-                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()" [(ngModel)]="record.operErrorDefect"
+                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.operErrorDefect"
                                             (focus)="helpModalListener(vari[0].OPERATOR, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:17')"/>
                                         </div>
                                     </div>
