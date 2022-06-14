@@ -4,7 +4,6 @@ import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import {CriteriaStatusDomain} from './criteriaStatus.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 
 export class CriteriaStatusCommonController extends BaseComponentController {
     domain: CriteriaStatusDomain;

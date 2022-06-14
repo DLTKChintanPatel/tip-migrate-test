@@ -39,6 +39,7 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
         this.causeCodeService = causeCodeService;
         this.domain = causeCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
 
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {

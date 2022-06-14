@@ -6,8 +6,8 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { GOperationStatusHist } from 'src/sm_client/app/common/dataservice/domain/gOperationStatusHist.model';
 
-export type CriteriaStatusDomainEventTypes = 'CRITERIA_STATUS_RECORD_CHANGED' |
-    'SAVE_COUNTRY_CODE_CHANGES' | 
+export type CriteriaStatusDomainEventTypes = 
+    'CRITERIA_STATUS_RECORD_CHANGED' |
     'SAVE_CRITERIA_STATUS_CHANGES';
 
 @Injectable({
@@ -27,7 +27,6 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         [key: string]: any;
     }
     businessUnit: string;
-    firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
     originalGridDataResults: (GOperationStatus) [];
@@ -65,7 +64,6 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
             "usingChildren": false
         };
         this.saveDataDisable = true;
-        this.firstLoad = false;
 
         this.currentSelectedCriteriaStatusAuditTrailRecord = {};
         this.originalCriteriaStatusAuditTrailGridData = [];

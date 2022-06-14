@@ -510,6 +510,10 @@ export class AngularDataService {
         return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
 
+    retriveDMDocuments(params) {
+        return this.doPut('dv/dmDocumentList', params);
+    }
+
     getClassCodeList(params: ClassCodeListRequestDTO) {
         return this.doPut<ClassCodeListResponseDTO>('cm/getClassCodeList', params);
     }

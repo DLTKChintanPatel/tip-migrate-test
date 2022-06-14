@@ -1,0 +1,6 @@
+<!-- --ignore-html-conversion -->
+<div class="btn-group">
+    <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" (click)="captureImage()"
+            [disabled]="settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate" [ngClass]="{'disabled': settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate, 'enabled': !settings.isViewOnly && isCameraAvailable && !settings.useDmTemplate}">
+    </button>
+</div>

@@ -1,7 +1,6 @@
 // LINT_TAG 93A7173C37F3B1D7424AAA4247E52897D68C6A73B32700FCFAB3F0C4A7F7736D
 'use strict';
 import $log from 'hlog';
-import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { CauseCodeListService } from './causeCodeList.service';
@@ -25,7 +24,6 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
     gridListContainer: string;
     gridListGenericName: string;
     gridDataResults: any[];
-    mapSource: DataSource;
     domain: CauseCodeDomain;
     gridListConfig: TipGridConfig<any>;
     dataService: DataService;
@@ -45,6 +43,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
         this.domain = causeCodeDomain;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CAUSE_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CAUSE_CODE_LIST_GRID_CONTAINER;
+        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -150,14 +149,6 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                     this.changeSelectedRow();
                 }
-            }
-        };
-
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData.length > 0) {
-                this.domain.currentSelectedRecord = e.selectedRowsData[0];
-                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
 

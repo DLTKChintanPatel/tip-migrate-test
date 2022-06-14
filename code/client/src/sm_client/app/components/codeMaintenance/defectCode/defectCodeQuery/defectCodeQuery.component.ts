@@ -32,6 +32,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
         this.defectCodeQueryService = defectCodeQueryService;
         this.domain = defectCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {

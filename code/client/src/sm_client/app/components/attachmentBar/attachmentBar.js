@@ -65,6 +65,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         scope.hasAttachments = ( newValue.length > 0 );
     } );
 
+    thisScope.isDriveLink = (attachment) => {
+        return attachment && attachment.filename && attachment.filename.substring(1, 3) === ':\\';
+    }
     thisScope.doUploadSavedFiles = () => {
         return $q((resolve, reject) => {
             $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(updated => {
