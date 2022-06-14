@@ -1,4 +1,4 @@
-// LINT_TAG 8234E5C10C1922F3D796C6A18192BC4E2102421DB8F79ACF6823C0FD59D185A5
+// LINT_TAG 337C1327ED2E916CFD3DAECAE2E37E36170985A721207E23C25A7BAF8C4738C0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -967,11 +967,15 @@ public class TemperatureControlledMaterialService {
         } else {
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "BondingMaterialLabelReportWithExtended.jasper";
         }
-        response = this.fillBondingMaterialLabel(compiledReportFilePath, request);
+        if (request.getTransactionSnList() != null && !request.getTransactionSnList().isEmpty()) {
+            response = generateMultipleBondingMaterialLabelInSingleReport(compiledReportFilePath, request);
+        } else {
+            response = generateBondingMaterialLabelReport(compiledReportFilePath, request);
+        }
         return response;
     }
 
-    public ReportResponseDTO fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public JasperPrint fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<BondingMaterialLabel> labelContents = new ArrayList<>();
         TcmBondingMaterialLabelDTO bondingMaterialInfo = this.getBondingMaterialInformation(request);
         BondingMaterialLabel label = new BondingMaterialLabel();
@@ -1072,11 +1076,7 @@ public class TemperatureControlledMaterialService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, bondingMaterialLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        String split[] = bondingMaterialInfo.getInventoryItemNumber().split("/");
-        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
-        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
-        return response;
+        return jasperPrint;
     }
 
     public ValidateResponseDTO warningOverdueFreezerOrCoolerCalibrations(GtToolNumRequestDTO request) throws SQLException{
@@ -1147,5 +1147,28 @@ public class TemperatureControlledMaterialService {
         }
 
         return errorMessage;
+    }
+
+    public ReportResponseDTO generateMultipleBondingMaterialLabelInSingleReport(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
+        List<JasperPrint> reportListToPrint = new ArrayList();
+        for (String transactionSn : request.getTransactionSnList()) {
+            request.setTransactionSn(transactionSn);
+            JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request);
+            if(jasperPrint != null) {
+                reportListToPrint.add(jasperPrint);
+            }
+        }
+        ReportResponseDTO response = new ReportResponseDTO();
+        String fileName = "TransactionOut";
+        reportService.exportToPdf(reportListToPrint, response,  fileName + ".pdf");
+        return response;
+    }
+
+    public ReportResponseDTO generateBondingMaterialLabelReport(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
+        JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request);
+        ReportResponseDTO response = new ReportResponseDTO();
+        String fileName = "TransactionOut";
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        return response;
     }
 }
