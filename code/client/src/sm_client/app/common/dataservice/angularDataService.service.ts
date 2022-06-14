@@ -149,6 +149,11 @@ import { ManufacturerListResponseDTO } from './dto/manufacturerListResponseDTO.m
 import { FindFormManufacturerRequestDTO } from './dto/findFormManufacturerRequestDTO.model';
 import { ManufacturerUpdateRequestDTO } from './dto/manufacturerUpdateRequestDTO.model';
 import { ManufacturerUpdateResponseDTO } from './dto/manufacturerUpdateResponseDTO.model';
+import { PersonnelTypeUpdateRequestDTO } from './dto/PersonnelTypeUpdateRequestDTO.model';
+import { PersonnelTypeListRequestDTO } from './dto/personnelTypeListRequestDTO.model';
+import { PersonnelTypeListResponseDTO } from './dto/personnelTypeListResponseDTO.model';
+import { PersonnelTypeUpdateResponseDTO } from './dto/personnelTypeUpdateResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -545,6 +550,14 @@ export class AngularDataService {
 
     saveOrUpdateManufacturer(params: ManufacturerUpdateRequestDTO ) {
         return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
+    }
+
+    getPersonnelTypeList(params: PersonnelTypeListRequestDTO) {
+        return this.doPut< PersonnelTypeListResponseDTO>('cm/getPersonnelTypeList', params);
+    }
+
+    updateSavePersonnelType(params:PersonnelTypeUpdateRequestDTO ) {
+        return this.doPut< PersonnelTypeUpdateResponseDTO>('cm/updateSavePersonnelType', params);
     }
 }
 

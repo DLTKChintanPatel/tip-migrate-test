@@ -99,6 +99,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Manufacturer
   MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
   MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
+
+  //AC > TM Personnel Type
+  TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName'
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

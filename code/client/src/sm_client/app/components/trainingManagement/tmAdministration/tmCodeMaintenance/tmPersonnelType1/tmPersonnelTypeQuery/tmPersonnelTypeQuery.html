@@ -1,0 +1,34 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <label>
+                    <label style="margin-right: 10px;">
+                        <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    </label>
+                    <label>
+                        <dx-check-box [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                    </label>
+                </label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].PERSONNEL_TYPE}} >{{vari[0].PERSONNEL_TYPE}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.personnelType" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_TYPE, 'Personnel_Type', '893a161d5427a2a00fe6e8bbc35e22e23c3d15e7fb005dac2d224508950a2cb3:1')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.personnelTypeDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '893a161d5427a2a00fe6e8bbc35e22e23c3d15e7fb005dac2d224508950a2cb3:2')">
+            </div>
+        </div>
+    </div>
+</div>

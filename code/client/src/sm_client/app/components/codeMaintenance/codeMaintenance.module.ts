@@ -28,6 +28,7 @@ import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
 import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType1/tmPersonnelType.module'
 
 
 @NgModule({
@@ -60,6 +61,7 @@ import { ManufacturerModule } from "./manufacturer/manufacturer.module";
     ProgramCodeModule,
     CriteriaStatusModule,
     ManufacturerModule,
+    TmPersonnelTypeModule
   ],
   entryComponents: []
 })

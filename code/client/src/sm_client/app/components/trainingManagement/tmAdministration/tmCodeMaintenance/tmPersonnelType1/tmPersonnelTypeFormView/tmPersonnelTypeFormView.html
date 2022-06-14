@@ -1,0 +1,40 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].PERSONNEL_TYPE}} >{{vari[0].PERSONNEL_TYPE}}</label>
+                <input id="tmPersonnelType" type="text" maxlength="20" [disabled]="domain.viewOnly || !domain.newRecord" class="form-control uppercase" [(ngModel)]="record.personnelType" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_TYPE, 'Personnel_Type', '990869e1f29118822f754dafb97bdf355a33db73641d5529af2a84d72231761d:0')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" [disabled]="domain.viewOnly || !domain.queryData.active" class="form-control" [(ngModel)]="record.personnelTypeDesc" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '990869e1f29118822f754dafb97bdf355a33db73641d5529af2a84d72231761d:1')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}} >{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '990869e1f29118822f754dafb97bdf355a33db73641d5529af2a84d72231761d:2')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].REVISED_BY}} >{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '990869e1f29118822f754dafb97bdf355a33db73641d5529af2a84d72231761d:3')">
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" attr.title={{vari[0].DATE_REVISED}} >{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '990869e1f29118822f754dafb97bdf355a33db73641d5529af2a84d72231761d:4')">
+            </div>
+        </div>
+    </div>
+</div>
