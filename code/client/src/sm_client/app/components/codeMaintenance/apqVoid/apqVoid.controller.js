@@ -1,4 +1,4 @@
-// LINT_TAG 506CDD127BD4BF0E4A97BA82EBC0B025210DDCE37D0F39933AEEB28306A17058
+// LINT_TAG C6EAFC85ADE9E769190903DE90F090DBA9C0E81F053949C1909849DE4D408665
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -60,36 +60,36 @@ class APQVoidController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.voidGridData && this.domain.voidGridData.length > 0
-            && this.domain.currentVoidIndex > 0) ? true : false;
+        return (this.domain.originalGridData && this.domain.originalGridData.length > 0
+            && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.domain.voidGridData  && this.domain.voidGridData.length > 0
-             && this.domain.currentVoidIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+        return (this.domain.originalGridData  && this.domain.originalGridData.length > 0
+             && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
     firstRecord() {
-        this.domain.currentVoidIndex = 0;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
+        this.domain.currentRecordIndex = 0;
+        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.scope.$broadcast('APQ_VOID_CHANGED');
     }
 
     prevRecord() {
-        this.domain.currentVoidIndex--;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
+        this.domain.currentRecordIndex--;
+        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.scope.$broadcast('APQ_VOID_CHANGED');
     }
 
     nextRecord() {
-        this.domain.currentVoidIndex++;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
+        this.domain.currentRecordIndex++;
+        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.scope.$broadcast('APQ_VOID_CHANGED');
     }
 
     lastRecord() {
-        this.domain.currentVoidIndex = this.domain.currentGridResults.length - 1;
-        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
+        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.scope.$broadcast('APQ_VOID_CHANGED');
     }
 }

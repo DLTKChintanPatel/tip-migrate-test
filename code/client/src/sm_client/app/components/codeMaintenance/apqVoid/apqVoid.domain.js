@@ -1,4 +1,4 @@
-// LINT_TAG 1185A5FD9A79EBD93C033E685151FD6F438EAC536CBE24C66D8B6D3F24BE7DA1
+// LINT_TAG 62B9A1ACCA3D9279577778BC3E401FFCECBFF59CB22574A20F17683EE61A1BA6
 'use strict';
 import $log from 'hlog';
 
@@ -11,10 +11,10 @@ class APQVoidDomain {
     }
 
     clear() {
-        this.voidGridData = [];
+        this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentVoidRecord = {};
-        this.currentVoidIndex = -1;
+        this.currentSelectedRecord = {};
+        this.currentRecordIndex = -1;
     }
 
     static factory () {

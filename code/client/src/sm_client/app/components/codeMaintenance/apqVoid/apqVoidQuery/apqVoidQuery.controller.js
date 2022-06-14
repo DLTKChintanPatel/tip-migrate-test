@@ -1,4 +1,4 @@
-// LINT_TAG 917621ED8B8AAAD89BDFDEE97BAE730929830F310053FEB36FA4B7E43A154C9
+// LINT_TAG 9F52330F28417CBCA41A12F7C895B38FC01C7AC3CBAA5F9D890ABF67B2267F61
 'use strict';
 import $log from 'hlog';
 import APQVoidController from '../apqVoid.controller';
@@ -117,13 +117,13 @@ class APQVoidQueryController extends APQVoidController {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.voidGridData = data.list;
+                self.domain.originalGridData = data.list;
                 if ( data.list.length > 0 ) {
-                    self.domain.currentVoidIndex = 0;
-                    self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
                 } else {
-                    self.domain.currentVoidIndex = -1;
-                    self.domain.currentVoidRecord = null;
+                    self.domain.currentRecordIndex = -1;
+                    self.domain.currentSelectedRecord = null;
                 }
                 self.navigateToPage("apqvoidlist", null, false);
             }

@@ -1,4 +1,4 @@
-// LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
+// LINT_TAG CF0CDACCE775C8A09DB8FF326067B9B329AC7277BFCE2666C2354D87A038468A
 'use strict';
 import $log from 'hlog';
 import apqVoidController from '../apqVoid.controller';
@@ -22,7 +22,7 @@ class apqVoidFormController extends apqVoidController {
     initialize() {
         $log.info("initialize domain", this.domain);
         if ( this.domain ) {
-            this.query = angular.copy(this.domain.currentVoidRecord);
+            this.query = angular.copy(this.domain.currentSelectedRecord);
         } else {
             this.query = {};
         }
@@ -222,14 +222,14 @@ class apqVoidFormController extends apqVoidController {
     }
 
     removeCurrentRecord() {
-        this.domain.voidGridData.splice(this.domain.currentVoidIndex, 1);
-        if ( this.domain.voidGridData.length > 0 ) {
-            this.domain.currentVoidIndex = 0;
-            this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
-            this.query = angular.copy(this.domain.currentVoidRecord);
+        this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+        if ( this.domain.originalGridData.length > 0 ) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+            this.query = angular.copy(this.domain.currentSelectedRecord);
         } else {
-            this.domain.currentVoidIndex = -1;
-            this.domain.currentVoidRecord = {};
+            this.domain.currentRecordIndex = -1;
+            this.domain.currentSelectedRecord = {};
             this.query = {};
         }
     }
@@ -247,7 +247,7 @@ class apqVoidFormController extends apqVoidController {
             } else {
                 if ( data.success ) {
                     self.removeCurrentRecord();
-                    if (self.domain.currentVoidIndex > -1) {
+                    if (self.domain.currentRecordIndex > -1) {
                         this.navigateToPage("apqvoidlist", null, true);
                     } else {
                         this.navigateToPage("apqvoidquery", null, true);
@@ -263,7 +263,7 @@ class apqVoidFormController extends apqVoidController {
         editorConfig.height = 350;
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
-            "value":    'vm.query.voidComment',
+            "value":    'query.voidComment',
             "readOnly": 'false',
             "disabled": 'false'
         };

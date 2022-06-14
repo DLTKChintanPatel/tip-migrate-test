@@ -1,14 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].VOID_APQ}} &nbsp;&nbsp; {{vm.domain.currentVoidRecord.apqNumber}}</h4>
+            <h4>{{ vari[0].VOID_APQ}} &nbsp;&nbsp; {{domain.currentSelectedRecord.apqNumber}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -16,22 +17,22 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="apqVoidQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.apqvoid.apqvoidquery" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="apqVoidQuery" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" uiSref="app.apqvoid.apqvoidquery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="apqVoidList" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.apqvoid.apqvoidlist" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="apqVoidList" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" uiSref="app.apqvoid.apqvoidlist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="apqVoidForm" ng-attr-title="{{vm.vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" ui-sref="app.apqvoid.apqvoidform" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="apqVoidForm" attr.title={{vari[0].FORM_VIEW}} class="inner_tab wrap-lablel" uiSref="app.apqvoid.apqvoidform" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].FORM_VIEW}}
+                    {{vari[0].FORM_VIEW}}
                 </a>
             </li>
         </ul>

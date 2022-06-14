@@ -1,4 +1,4 @@
-// LINT_TAG 95164FFC0C32BA9DEFCA70DF60027C032F10A51AFD5523D1D3689DEC0CF132A0
+// LINT_TAG 7E68E2D0217F463F9EBAE6F52789DE1E0E785A68E95FC159AE0402A0A647255E
 'use strict';
 import $log from 'hlog';
 import apqVoidController from '../apqVoid.controller';
@@ -18,7 +18,7 @@ class apqVoidListController extends apqVoidController {
         this.apqVoidGridConfig = this.getAPQVoidGridConfig(this);
 
         this.domain.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.voidGridData,
+            "store":    this.domain.originalGridData,
             "paginate": false
         });
 
@@ -49,7 +49,7 @@ class apqVoidListController extends apqVoidController {
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
+            'dataSource':            'results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
@@ -58,18 +58,18 @@ class apqVoidListController extends apqVoidController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            if (self.domain.voidGridData.length > 0) {
+            if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if (self.domain.currentVoidIndex < 0) {
+                if (self.domain.currentRecordIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
-                    self.domain.currentVoidIndex = 0;
-                    self.domain.currentVoidRecord = self.domain.voidGridData[0];
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[0];
                 } else {
-                    $log.info("currentVoidIndex:", self.domain.currentVoidIndex);
-                    e.component.selectRows([ self.domain.currentVoidRecord ]);
+                    $log.info("currentRecordIndex:", self.domain.currentRecordIndex);
+                    e.component.selectRows([ self.domain.currentSelectedRecord ]);
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);
@@ -79,11 +79,11 @@ class apqVoidListController extends apqVoidController {
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
-                        self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(self.domain.currentVoidRecord);
-                        if (self.domain.currentVoidIndex < 0) {
-                            self.domain.currentVoidIndex = 0;
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                        if (self.domain.currentRecordIndex < 0) {
+                            self.domain.currentRecordIndex = 0;
                         }
-                        self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
                     });
                 }
             }
@@ -94,8 +94,8 @@ class apqVoidListController extends apqVoidController {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab(e);
                 } else {
-                    self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
-                    self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
                 }
             }
         };
@@ -114,10 +114,10 @@ class apqVoidListController extends apqVoidController {
     }
 
     changeSelectedRow() {
-        $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
+        $log.info("changeSelectedRow: ", this.domain.currentRecordIndex);
         let dataGrid = getGridInstance(this.apqVoidGridContainer);
-        dataGrid.selectRows([ this.domain.currentVoidRecord ]);
-        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
+        dataGrid.repaintRows([ this.domain.currentRecordIndex ]);
     }
 
     navToFormViewTab() {
