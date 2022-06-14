@@ -127,7 +127,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // AC > Department
   DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer",
   DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList",
-  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
 
   // AC Work Shift
   WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",

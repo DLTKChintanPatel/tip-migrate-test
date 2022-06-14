@@ -699,4 +699,13 @@ export class AngularDataService {
     getDepartmentListForCodeMaintenance(params: CodeMaintenanceDepartmentListRequestDTO) {
         return this.doPut<CodeMaintenanceDepartmentListResponseDTO>('cm/getDepartmentListForCodeMaintenance', params);
     }
+    
+    getWorkShiftList(params: WorkShiftListRequestDTO) {
+        return this.doPut<WorkShiftListResponseDTO>('cm/getWorkShiftsForCodeMaintenance', params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params: WorkShiftUpdateRequestDTO) {
+        return this.doPut<WorkShiftUpdateResponseDTO>('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
 }
