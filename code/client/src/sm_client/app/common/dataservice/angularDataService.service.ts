@@ -626,5 +626,6 @@ export class AngularDataService {
 
     getTmJobTypeList(params: JobTypeListRequestDTO ) {
         return this.doPut<JobTypeListResponseDTO>('cm/getJobTypeList', params);
+    }
 }
 
