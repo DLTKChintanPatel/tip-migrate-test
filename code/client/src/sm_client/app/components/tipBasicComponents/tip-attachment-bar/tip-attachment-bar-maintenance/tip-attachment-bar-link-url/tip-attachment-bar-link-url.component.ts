@@ -5,6 +5,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
 
+const FILE_URL_PREFIX = "file:///"
+
 @Component({
   selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
@@ -15,7 +17,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   enums: Enums
   allPromisesUsedForSave: Promise<any>[] = [];
   @Input() vari: any[];
-  @Input() fileUrl?: boolean;
+  @Input() forFileUrl?: boolean;
   @Input() settings?: TipAttachmentSettings;
   @Output() saveAttachment = new EventEmitter<any>();
   @ViewChild('inputModal') inputModal: ElementRef;
@@ -28,7 +30,11 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
 
   okClicked() {
     hideModal(this.inputModal.nativeElement);
-    this.linkUrlChecks();
+    if (this.forFileUrl) {
+      this.linkFileChecks();
+    } else {
+      this.linkUrlChecks();
+    }
   }
 
   cancelClicked() {
@@ -41,14 +47,22 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   }
 
   linkUrlChecks() {
-    if (this.url.indexOf('file:///') === 0) {
+    if (this.url.indexOf(FILE_URL_PREFIX) === 0) {
       this.messageDialogService.show(this.vari[0].ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].WARNING);
       return;
     }
+    this.linkCommonChecks(this.url);
+  }
+
+  linkFileChecks() {
+    this.linkCommonChecks(this.url.startsWith(FILE_URL_PREFIX) ? this.url : `${FILE_URL_PREFIX}${this.url}`);
+  }
+
+  linkCommonChecks(url) {
     let params = {
       "updateKind": "Insert",
       "moduleType": this.settings.moduleType,
-      "filename": this.url,
+      "filename": url,
       "attachmentGrp": this.settings.attachmentGrp,
       "storeFile": "F",
       "storeDoc": "F",
@@ -78,7 +92,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
         this.saveAttachment.emit(params);
       })
       .catch(err => {
-        let message = err.message ? err.message: err;
+        let message = err.message ? err.message : err;
         this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
         console.log(err);
       })
