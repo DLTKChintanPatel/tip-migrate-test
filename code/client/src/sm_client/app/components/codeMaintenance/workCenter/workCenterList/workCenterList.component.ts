@@ -1,4 +1,3 @@
-// LINT_TAG 8474C01591D56F5E18F5ACB50DD7E45D305ED33D8EF8EB5F0819EA844D577F7F
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
