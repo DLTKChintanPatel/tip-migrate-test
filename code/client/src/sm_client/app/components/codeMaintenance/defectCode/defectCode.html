@@ -44,19 +44,3 @@
         <ui-view></ui-view>
     </div>
 </div>
-
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>

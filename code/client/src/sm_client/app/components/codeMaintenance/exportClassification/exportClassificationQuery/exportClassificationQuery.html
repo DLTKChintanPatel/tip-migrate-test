@@ -1,16 +1,17 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-show=" vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' "
-                        ng-model="vm.domain.includeChild"></div>
+                    <dx-check-box [(value)]="domain.includeChild" text={{vari[0].INCLUDE_CHILD_BU}} class="dx-check-box-font-fix" *ngIf="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T'"
+                        [(ngModel)]="domain.includeChild"></dx-check-box>
                 </label>
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
+                    <dx-check-box text={{vari[0].ACTIVE}} [(value)]="domain.active" class="dx-check-box-font-fix"></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -18,18 +19,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].EXPORT_CLASSIFICATION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.exportClassification" maxlength="50" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION, 'Export_Classification')" />
+                <label>{{vari[0].EXPORT_CLASSIFICATION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.exportClassification" maxlength="50" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].EXPORT_CLASSIFICATION, 'Export_Classification')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.exportClassificationDesc" maxlength="255"  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b89c8ebfe4e7205048f80136eced19074d9154e2deedc90acfe686fbe51440bc:0')" />
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.exportClassificationDesc" maxlength="255"  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b89c8ebfe4e7205048f80136eced19074d9154e2deedc90acfe686fbe51440bc:0')" />
             </div>
         </div>
     </div>

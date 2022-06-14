@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="FIND_CATEGORY" >
+
+    <div query (keyup)="$event.keyCode == 13 && findAssetCategory()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="assetCategoryGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findAssetCategory()" >
+        </find-form-button-row>
+        
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="assetCategory">{{lang.CATEGORY}}</label>
+            </div>
+            <div class="col-sm-2 input-group add-on">
+                <input type="text" maxlength="3" class="form-control input-sm" list="assetCategoryMRUList" [(ngModel)]="findFormData.assetCategory" capitalize="true" name="assetCategory   " autocomplete="off"/>
+                <datalist id="assetCategoryMRUList">
+                    <option *ngFor="let mruData of assetCategoryMRUValues" [value]="mruData"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="assetCategoryDesc">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="findFormData.assetCategoryDesc" name="assetCategoryDesc" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && assetCategoryGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="assetCategoryGridClickCancel()" 
+            (onOkClicked)="assetCategoryGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

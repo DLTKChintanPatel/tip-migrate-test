@@ -30,6 +30,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
         this.uiRouter = uiRouter;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmWorkCenter953.accessType == 'E' ? false : true;
+        this.domain.businessUnit = this.userData.businessUnit;
     }
 
     ngOnInit(): void {

@@ -1,31 +1,34 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                </span>
+                <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}} 
+                    (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:0')"></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.causeCode" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Cause_Code', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:1')" >
+                <label class="wrap-lablel" >{{vari[0].CAUSE_CODE}}</label>
+                <input type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.causeCode" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Cause_Code', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.causeLongDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:2')" />
+                <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.causeLongDesc"  autocomplete="off" name="none"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:2')" />
             </div>
         </div>
     </div>
@@ -34,31 +37,35 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].GENERAL}}</p>
+                        <p>{{vari[0].GENERAL}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
-                                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chargeV"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CHARGE_SUPPLIER_WITH_FAILURE, 'Charge_Supplier_with_Failure', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:3')" ></div> 
+                                    <label>{{vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.chargeV" name="chargeVChkBox"
+                                    (focus)="helpModalListener(vari[0].CHARGE_SUPPLIER_WITH_FAILURE, 'Charge_Supplier_with_Failure', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:3')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
-                                    <select class="form-control" ng-model="vm.domain.queryData.preventClosureIfUsed" ng-options=' x for x in ["","N","M","P"]'
-                                    style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED, 'Requirement_Verification', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:4')"></select>
+                                    <label>{{vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
+                                    <select style="width:auto; display:inline" [(ngModel)]="domain.queryData.preventClosureIfUsed" class="form-control"
+                                    (focus)="helpModalListener(vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED, 'Requirement_Verification', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:4')"                              >
+                                        <option *ngFor="let preventClosureOption of ['','N','M','P']">{{preventClosureOption}}</option>
+                    </select>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
-                                    <div id="allowPortalViewChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowPortalView"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL, 'Allow_CA_NC_CH_Record_Viewable', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:5')" ></div> 
+                                    <label>{{vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.allowPortalView" name="allowPortalViewChkBox"
+                                    (focus)="helpModalListener(vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL, 'Allow_CA_NC_CH_Record_Viewable', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:5')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
@@ -68,58 +75,63 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</p>
+                        <p>{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
-                                    <div id="ncTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].NC_CREATE_PRE_AND_DISPOSITION, 'NC_TRACE_Create_Pre_Disp', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:6')"></div> 
+                                    <label>{{vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ncTrace" name="ncTraceChkBox"
+                                    (focus)="helpModalListener(vari[0].NC_CREATE_PRE_AND_DISPOSITION, 'NC_TRACE_Create_Pre_Disp', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:6')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
-                                    <div id="ncTraceCauseScrChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTraceCauseScr"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].NC_CAUSE_CORRECTIVE_ACTION, 'NC_Cause_CA', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:7')" ></div> 
+                                    <label>{{vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ncTraceCauseScr" name="ncTraceCauseScrChkBox"
+                                    (focus)="helpModalListener(vari[0].NC_CAUSE_CORRECTIVE_ACTION, 'NC_Cause_CA', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:7')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
-                                    <div id="caTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CA_CAUSE_CORRECTIVE_ACTION, 'CA_TRACE_Discrep_CA_Cause', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:8')" ></div> 
+                                    <label>{{vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.caTrace" name="caTraceChkBox"
+                                    (focus)="helpModalListener(vari[0].CA_CAUSE_CORRECTIVE_ACTION, 'CA_TRACE_Discrep_CA_Cause', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:8')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
-                                    <div id="chTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].CH_CAUSE_CORRECTIVE_ACTION, 'CH_Cause_CA_Screen', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:9')" ></div> 
+                                    <label>{{vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.chTrace" name="chTraceChkBox"
+                                    (focus)="helpModalListener(vari[0].CH_CAUSE_CORRECTIVE_ACTION, 'CH_Cause_CA_Screen', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:9')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                                    <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:10')" ></div> 
+                                    <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToFracas" name="appliesToFracasChkBox"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:10')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
 <!--                        <div class="row">-->
 <!--                            <div class="col-md-12">-->
 <!--                                <div class="pull-right">-->
-<!--                                    <label>{{vm.vari[0].SPR_ANALYSIS_SCREEN}}</label>-->
-<!--                                    <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"-->
-<!--                                    ng-focus="vm.helpModalListener(vm.vari[0].SPR_ANALYSIS_SCREEN, 'SPR_Analysis_Screen', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:11')" ></div> -->
+<!--                                    <label>{{vari[0].SPR_ANALYSIS_SCREEN}}</label>-->
+<!--                                    <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToSpr"-->
+<!--                                    (focus)="helpModalListener(vari[0].SPR_ANALYSIS_SCREEN, 'SPR_Analysis_Screen', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:11')" ></div> -->
 <!--                                </div>-->
 <!--                            </div>-->
 <!--                        </div>-->
@@ -131,41 +143,46 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].SAMPLING_AND_SKIP_LOT}}</p>
+                        <p>{{vari[0].SAMPLING_AND_SKIP_LOT}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
-                                    <div id="resetSkipLotChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.resetSkipLot"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].RESET_RI_SKIP_LOT_VALUES, 'Reset_RI_Skip_Lot_Values', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:12')" ></div> 
+                                    <label>{{vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.resetSkipLot" name="resetSkipLotChkBox"
+                                    (focus)="helpModalListener(vari[0].RESET_RI_SKIP_LOT_VALUES, 'Reset_RI_Skip_Lot_Values', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:12')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
-                                    <div id="appliesToSamplingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSampling"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_AUTO_SAMPLING, 'Applies_to_Auto_and_Z1_4_Sampling', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:13')" ></div> 
+                                    <label>{{vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToSampling" name="appliesToSamplingChkBox"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_AUTO_SAMPLING, 'Applies_to_Auto_and_Z1_4_Sampling', 
+                                    '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:13')"></dx-check-box>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="tipitem margin-betn-divs">
-                                    <p>{{vm.vari[0].RESET_SKIP_LOT_AT_NC_STATUS}}</p>
+                                    <p>{{vari[0].RESET_SKIP_LOT_AT_NC_STATUS}}</p>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div style="text-align:center">
-                                                <label>{{vm.vari[0].WCA_APP}}</label>
-                                                <div id="updateSkipLotWcaChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWca"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_APP, 'Reset_Skip_Lot_at_NC_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:14')" ></div> 
-                                                <label>{{vm.vari[0].WCL_APP}}</label>
-                                                <div id="updateSkipLotWclChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWcl"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_APP, 'Reset_Skip_Lot_at_NC_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:15')" ></div> 
-                                                <label>{{vm.vari[0].CLS_APP}}</label>
-                                                <div id="updateSkipLotClsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotCls"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].CLS_APP, 'Reset_Skip_Lot_at_NC_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:16')" ></div> 
+                                                <label>{{vari[0].WCA_APP}}</label>
+                                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.updateSkipLotWca" name="updateSkipLotWcaChkBox"
+                                                (focus)="helpModalListener(vari[0].WCA_APP, 'Reset_Skip_Lot_at_NC_Status', 
+                                                '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:14')"></dx-check-box>
+                                                <label>{{vari[0].WCL_APP}}</label>
+                                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.updateSkipLotWcl" name="appliesToSamplingChkBox"
+                                                (focus)="helpModalListener(vari[0].WCL_APP, 'Reset_Skip_Lot_at_NC_Status', 
+                                                '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:15')"></dx-check-box>
+                                                <label>{{vari[0].CLS_APP}}</label>
+                                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.updateSkipLotCls" name="appliesToSamplingChkBox"
+                                                (focus)="helpModalListener(vari[0].CLS_APP, 'Reset_Skip_Lot_at_NC_Status', 
+                                                '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:16')"></dx-check-box>
                                             </div>
                                         </div>
                                     </div>
@@ -175,26 +192,26 @@
                     </div>
                 </div>
             </div>
-            <fieldset ng-hide="!vm.isDELTEKMrp">
+            <fieldset *ngIf="isDELTEKMrp">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="tipitem margin-betn-divs">
-                            <p>{{vm.vari[0].DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</p>
+                            <p>{{vari[0].DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</p>
                             <div style="text-align:center">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>{{vm.vari[0].CREDIT_DUE}}</label>
-                                        <div id="costpointDispositionCChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('C')"
-                                        ng-model="vm.domain.queryData.costpointDispositionC"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].CREDIT_DUE, 'Deltek_Interface_GB', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:17')" ></div> 
-                                        <label>{{vm.vari[0].PAY_ANYWAY}}</label>
-                                        <div id="costpointDispositionPChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('P')"
-                                        ng-model="vm.domain.queryData.costpointDispositionP"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PAY_ANYWAY, 'Deltek_Interface_GB', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:18')" ></div> 
-                                        <label>{{vm.vari[0].REPAIR_REPLACE}}</label>
-                                        <div id="costpointDispositionRChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('R')"
-                                        ng-model="vm.domain.queryData.costpointDispositionR"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_REPLACE, 'Deltek_Interface_GB', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:19')" ></div> 
+                                        <label>{{vari[0].CREDIT_DUE}}</label>
+                                        <dx-check-box (onValueChanged)="costpointChange('C')" [(value)]="domain.queryData.costpointDispositionC" name="costpointDispositionCChkBox"
+                                        (focus)="helpModalListener(vari[0].CREDIT_DUE, 'Deltek_Interface_GB', 
+                                        '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:17')"></dx-check-box>
+                                        <label>{{vari[0].PAY_ANYWAY}}</label>
+                                        <dx-check-box (onValueChanged)="costpointChange('P')" [(value)]="domain.queryData.costpointDispositionP" name="costpointDispositionPChkBox"
+                                        (focus)="helpModalListener(vari[0].PAY_ANYWAY, 'Deltek_Interface_GB', 
+                                        '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:18')"></dx-check-box>
+                                        <label>{{vari[0].REPAIR_REPLACE}}</label>
+                                        <dx-check-box (onValueChanged)="costpointChange('R')" [(value)]="domain.queryData.costpointDispositionR" name="costpointDispositionRChkBox"
+                                        (focus)="helpModalListener(vari[0].REPAIR_REPLACE, 'Deltek_Interface_GB', 
+                                        '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:19')"></dx-check-box>
                                     </div>
                                 </div>
                             </div>
