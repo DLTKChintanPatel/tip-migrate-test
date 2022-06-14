@@ -106,6 +106,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Manufacturer
   MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
   MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
+
+  // Export Classification
+  EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer",
+  EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification",
+  
+  // MD > Cause Code
+  MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer",
+  MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -1,0 +1,80 @@
+// LINT_TAG DAA847FEFC1E93C295313B5C8B032EB879124AE2C41BA43725FFB4FC278C7137
+'use strict';
+import $log from 'hlog';
+import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import DataService from "../../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {ExportClassificationDomain} from "../exportClassification.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {ExportClassificationQueryService} from "./exportClassificationQuery.service";
+import {AcExportClassificationRequestDTO} from "../../../../common/dataservice/dto/acExportClassificationRequestDTO.model";
+
+@Component({
+    selector: 'export-classification-query',
+    templateUrl: './exportClassificationQuery.html',
+})
+
+export class ExportClassificationQuery extends ExportClassificationCommonController implements OnInit, OnDestroy{
+    exportClassificationQueryService: ExportClassificationQueryService;
+    dataService: DataService;
+    domain: ExportClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(exportClassificationQueryService: ExportClassificationQueryService, dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("exportClassificationQuery", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, rootScope);
+        this.exportClassificationQueryService = exportClassificationQueryService;
+        this.domain = exportClassificationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.dataService = dataService;
+        this.vari = this.dataService.languageObject
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            $log.info( 'recordChanged' );
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.queryData = {
+            exportClassification: "",
+            exportClassificationDesc: ""
+        };
+        this.domain.active = true;
+        this.domain.includeChild = false;
+    }
+
+    queryData() {
+        $log.info('queryData');
+        let params : AcExportClassificationRequestDTO = {
+            "exportClassification":     this.domain.queryData.exportClassification,
+            "exportClassificationDesc": this.domain.queryData.exportClassificationDesc,
+            "rStatus":                  this.domain.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
+            "includeChild":             this.domain.includeChild
+        };
+        this.exportClassificationQueryService.getExportClassificationList(params)
+            .subscribe(data => {
+                $log.info('exportClassificationList: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.exportClassificationList;
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            });
+    }
+}

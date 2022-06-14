@@ -25,12 +25,6 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     record: GApprReject;
     rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
-    checkbox: Checkbox;
-    appliesToCa: boolean;
-    appliesToCh: boolean;
-    appliesToDm: boolean;
-    appliesToNc: boolean;
-
     
 
     constructor(apprRejectFormViewService: ApprRejectFormViewService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -111,10 +105,6 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             this.domain.viewOnly = true;
         }
 
-        this.appliesToCa = record.appliesToCa == "T";
-        this.appliesToCh = record.appliesToCh == "T";
-        this.appliesToDm = record.appliesToDm == "T";
-        this.appliesToNc = record.appliesToNc == "T";
     }
 
 
@@ -124,11 +114,6 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
 
     saveData(record) {
 
-        record.appliesToCa = this.appliesToCa == true ? "T" : "F";
-        record.appliesToCh = this.appliesToCh == true ? "T" : "F";
-        record.appliesToDm = this.appliesToDm == true ? "T" : "F";
-        record.appliesToNc = this.appliesToNc == true ? "T" : "F";
-
         let params = {
             "isNew":          this.domain.newRecord,
             "apprReject":     record,
@@ -137,38 +122,33 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
         };
 
 
-        this.dataService.updateSaveApprReject( params )
-            .then( data => {
+        this.apprRejectFormViewService.saveUpdateApprReject( params )
+            .subscribe( data => {
                 $log.info( 'apprReject: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.getVariMessage(data.data.message);
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.apprReject );
-                        this.domain.currentGridDataResults.push(data.data.apprReject);
+                        this.domain.originalGridData.push( data.apprReject );
+                        this.domain.currentGridDataResults.push(data.apprReject);
                         this.domain.currentRecordIndex = ( this.domain.currentGridDataResults.length - 1 );
                     } else {
                         let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         if (index > -1) {
-                            this.domain.originalGridData[index] = data.data.apprReject;
+                            this.domain.originalGridData[index] = data.apprReject;
                         }
-                        this.domain.currentGridDataResults[this.domain.currentRecordIndex] = data.data.apprReject;
+                        this.domain.currentGridDataResults[this.domain.currentRecordIndex] = data.apprReject;
                     }
-                    this.domain.currentSelectedRecord = data.data.apprReject;
+                    this.domain.currentSelectedRecord = data.apprReject;
                     this.domain.saveCancel();
                     this.domain.dispatchEvent('RECORD_CHANGED');
                 }
             } );
     }
 
-    dataModified() {
-
-    }
-
   
-
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -193,11 +173,4 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
 
 }
 
-
-interface Checkbox {
-    appliesToCa?: boolean,
-    appliesToCh?: boolean,
-    appliesToDm?: boolean,
-    appliesToNc?: boolean
-}
 

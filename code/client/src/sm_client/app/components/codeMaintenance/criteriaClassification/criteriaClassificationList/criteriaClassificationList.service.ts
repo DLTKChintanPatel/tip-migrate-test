@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -17,7 +18,7 @@ export class CriteriaClassificationListService {
 
 
     getListGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'classification',

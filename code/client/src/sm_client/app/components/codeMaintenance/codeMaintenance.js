@@ -1,4 +1,4 @@
-// LINT_TAG 1D5CD93B7FDA4EB74011CC69A7C870EDC5AA5FA44AA69FCD99387A223A2E39AB
+// LINT_TAG 5C586957DC3D0A0744F53D27B31D1452472698A0DA0C89DBCA4BB0E7A19790D8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,8 +18,6 @@ import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import causeCode from './causeCode/causeCode';
-import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
@@ -37,7 +35,6 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
-import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import mdTaskCode from './mdTaskCode/mdTaskCode';
@@ -98,8 +95,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     surveyApproval.name,
     specificInstruction.name,
     // binLocation.name,
-    causeCode.name,
-    correctiveActionCode.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,
@@ -117,7 +112,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
-    exportClassification.name,
     assetStatus.name,
     keyword.name,
     assetCategory.name,

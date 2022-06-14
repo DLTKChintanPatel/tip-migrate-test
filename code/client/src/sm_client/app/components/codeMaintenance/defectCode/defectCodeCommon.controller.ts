@@ -45,4 +45,13 @@ export class DefectCodeCommonController extends BaseComponentController {
     navToFormViewTab() {
         this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodeformview');
     }
+
+    setAccess() {
+        if (this.userData.menuAccessMap.MDfrmDefect953 
+            && this.userData.menuAccessMap.MDfrmDefect953.accessType == 'E') {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
+    }
 }
