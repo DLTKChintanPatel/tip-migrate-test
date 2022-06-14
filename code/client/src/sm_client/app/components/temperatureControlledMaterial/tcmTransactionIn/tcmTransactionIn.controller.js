@@ -1,4 +1,4 @@
-// LINT_TAG D8F587E14CB7AFA7A41EA1BC9A4221FAC3CF942A936EB9C55D178CE32462FF6
+// LINT_TAG C7667FD6AFA836D032C3D06623045BD3B37F4221F5BCD5B452F08E12B20F45FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -930,15 +930,12 @@ class TcmTransactionInController extends ComponentController {
 
     printSheet(transactionPkList) {
         let transactionIdList = transactionPkList.map(id => id.toString());
-        transactionIdList.forEach(transact => {
-            let params = {
-                "businessUnit":      this.userData.businessUnit,
-                "transactionIdList": [],
-                "transactionId":     transact,
-                "rStatus":           null,
-            };
-            return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
-        });
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "transactionIdList": transactionIdList,
+            "rStatus":           null
+        };
+        return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
     }
 
     openAssetNumberFindForm() {
@@ -1190,13 +1187,9 @@ class TcmTransactionInController extends ComponentController {
     }
 
     printOutSheetList(transactionSnList) {
-        transactionSnList.forEach(sn => this.printOutSheet(sn));
-    }
-
-    printOutSheet(transactionSn) {
         let params = {
-            "transactionSn": transactionSn,
-            "businessUnit":  this.userData.businessUnit
+            "transactionSnList": transactionSnList,
+            "businessUnit":      this.userData.businessUnit
         };
         return downloadFileFromServer('PUT', 'label/printBondingMaterialLabel', params);
     }
