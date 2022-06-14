@@ -153,7 +153,14 @@ import { PersonnelTypeUpdateRequestDTO } from './dto/PersonnelTypeUpdateRequestD
 import { PersonnelTypeListRequestDTO } from './dto/personnelTypeListRequestDTO.model';
 import { PersonnelTypeListResponseDTO } from './dto/personnelTypeListResponseDTO.model';
 import { PersonnelTypeUpdateResponseDTO } from './dto/personnelTypeUpdateResponseDTO.model';
-
+import { GTaskCodeRequestDTO } from './dto/gTaskCodeReqeustDTO.model';
+import { DmTaskCodeResponseDTO } from './dto/dmTaskCodeResponseDTO.model';
+import { SaveOrUpdateDmTaskCodeRequestDTO } from './dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
+import { SaveOrUpdateDmTaskCodeResponseDTO } from './dto/saveOrUpdateDmTaskCodeResponseDTO.model';
+import  { TaskCodeListResponseDTO } from './dto/taskCodeListResponseDTO.model';
+import { TaskCodeListRequestDTO } from './dto/taskCodeListRequestDTO.model';
+import { TaskCodeUpdateRequestDTO } from './dto/taskCodeUpdateRequestDTO.model';
+import { TaskCodeUpdateResponseDTO } from './dto/TaskCodeUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -558,6 +565,15 @@ export class AngularDataService {
 
     updateSavePersonnelType(params:PersonnelTypeUpdateRequestDTO ) {
         return this.doPut< PersonnelTypeUpdateResponseDTO>('cm/updateSavePersonnelType', params);
+    }
+
+    
+    getTaskCodeList(params: TaskCodeListRequestDTO) {
+        return this.doPut<TaskCodeListResponseDTO>('cm/getTaskCodeList', params)
+    }
+
+    updateSaveTaskCode(params: TaskCodeUpdateRequestDTO) {
+        return this.doPut<TaskCodeUpdateResponseDTO>('cm/updateSaveTaskCode', params)
     }
 }
 

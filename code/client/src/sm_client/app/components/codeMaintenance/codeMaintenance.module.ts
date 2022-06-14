@@ -29,7 +29,7 @@ import { ProgramCodeModule } from "./programCode/programCode.module";
 import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
 import { ManufacturerModule } from "./manufacturer/manufacturer.module";
 import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType1/tmPersonnelType.module'
-
+import { TaskCodeModule } from "./taskCode1/taskCode.module";
 
 @NgModule({
   imports: [
@@ -61,7 +61,8 @@ import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tm
     ProgramCodeModule,
     CriteriaStatusModule,
     ManufacturerModule,
-    TmPersonnelTypeModule
+    TmPersonnelTypeModule,
+    TaskCodeModule,
   ],
   entryComponents: []
 })
