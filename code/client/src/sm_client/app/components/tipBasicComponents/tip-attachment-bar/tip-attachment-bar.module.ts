@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TipAttachmentBarComponent } from './tip-attachment-bar.component';
-import { DxPopoverModule, DxPopupModule } from 'devextreme-angular';
+import { DxPopoverModule } from 'devextreme-angular';
 import { TipAttachmentBarMaintenanceComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-maintenance.component';
 import { FormsModule } from '@angular/forms';
 import { TipAttachmentBarLinkUrlComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-link-url/tip-attachment-bar-link-url.component';
@@ -26,7 +26,6 @@ import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.compone
     CommonModule,
     FormsModule,
     DxPopoverModule,
-    DxPopupModule,
   ],
   exports: [
     TipAttachmentBarComponent

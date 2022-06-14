@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 
 export type TipAttachmentModuleType = "RI" | "G";
