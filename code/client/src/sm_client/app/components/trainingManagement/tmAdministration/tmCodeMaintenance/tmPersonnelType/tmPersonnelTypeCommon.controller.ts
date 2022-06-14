@@ -1,0 +1,83 @@
+import DataService from '../../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { TmPersonnelTypeDomain } from './tmPersonnelType.domain'
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+
+
+export class TmPersonnelTypeCommonController extends BaseComponentController {
+
+    domain: TmPersonnelTypeDomain;
+
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, tmPersonnelTypeDomain: TmPersonnelTypeDomain, rootScope: any) {
+        super(name, dataService, uiRouter, tmPersonnelTypeDomain, rootScope);
+        this.domain = tmPersonnelTypeDomain;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("TMfrmTMPersonnelType575", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.TMfrmTMPersonnelType575 &&  this.userData.menuAccessMap.TMfrmTMPersonnelType575.accessType == 'E' && (!this.domain.currentSelectedRecord || this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit)) {
+            this.domain.viewOnly = false;
+        } 
+         else {
+            this.domain.viewOnly = true;
+        }
+    }
+
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent('RECORD_CHANGED');
+    }
+
+    allowPrev () {
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonneltype.tmpersonneltypelist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonneltype.tmpersonneltypequery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonneltype.tmpersonneltypeformview');
+    }
+
+
+
+   
+   
+}

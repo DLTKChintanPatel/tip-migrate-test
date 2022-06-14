@@ -34,6 +34,8 @@ import { CauseCodeModule } from "./causeCode/causeCode.module";
 import { ProjectModule } from "./project/project.module";
 import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
 import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
+import { TaskCodeModule } from "./taskCode1/taskCode.module";
 
 
 @NgModule({
@@ -71,7 +73,9 @@ import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/t
     CauseCodeModule,
     ProjectModule,
     TmJobTypeModule,
-    TmPersonnelClassModule
+    TmPersonnelClassModule,
+           TmPersonnelTypeModule,
+    TaskCodeModule,
   ],
   entryComponents: []
 })

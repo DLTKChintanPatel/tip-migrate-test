@@ -14,8 +14,8 @@ export class ApprRejectCommonController extends BaseComponentController {
     }
 
     setAccess() {
-        this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && (!this.domain.currentSelectedRecord || this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit)) {
+        this.validateUnAuthorizedAccess("MDfrmApprReject953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmApprReject953 && this.userData.menuAccessMap.MDfrmApprReject953.accessType == 'E' && (!this.domain.currentSelectedRecord || this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit)) {
             this.domain.viewOnly = false;
         } 
          else {

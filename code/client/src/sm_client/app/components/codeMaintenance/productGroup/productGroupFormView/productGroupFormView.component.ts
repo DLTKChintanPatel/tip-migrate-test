@@ -82,7 +82,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmProductGroup953 && this.userData.menuAccessMap.MDfrmProductGroup953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

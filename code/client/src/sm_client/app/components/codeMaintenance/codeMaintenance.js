@@ -1,4 +1,4 @@
-// LINT_TAG 5C586957DC3D0A0744F53D27B31D1452472698A0DA0C89DBCA4BB0E7A19790D8
+// LINT_TAG 900DC5CEFF05E059BE7B724D16E24BD1C2B246C6C84D8597E4F08350F0C43999
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,8 +21,9 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
-import taskCode from './taskCode/taskCode';
-// import processCode from './processCode/processCode';
+// import taskCode from './taskCode/taskCode';
+import processCode from './processCode/processCode';
+import programCode from './programCode/programCode';
 import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
@@ -98,7 +99,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,
-    taskCode.name,
+    // taskCode.name,
     customerMaster.name,
     // processCode.name,
     titleOccupation.name,
