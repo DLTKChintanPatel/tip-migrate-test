@@ -1,4 +1,4 @@
-// LINT_TAG 3C4558C37C2711AF4AE16ECA9C724A9AE3D7B06DBA80B8654059426619F25BE9
+// LINT_TAG E8B873997E32E3203A0933BE64F730466434A0530694CEEF3606D18C9A7789A3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
 import tmPersonnelClass from './tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass';
+import tmPersonnelType from './tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType';
 import tmSkillClassification from './tmAdministration/tmCodeMaintenance/tmSkillClassification/tmSkillClassification';
 import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
 import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
@@ -36,6 +37,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
     tmPersonnelClass.name,
+    tmPersonnelType.name,
     tmSkillClassification.name,
     tmTrainingMethod.name,
     tmSurveyFollowUpFreq.name,
