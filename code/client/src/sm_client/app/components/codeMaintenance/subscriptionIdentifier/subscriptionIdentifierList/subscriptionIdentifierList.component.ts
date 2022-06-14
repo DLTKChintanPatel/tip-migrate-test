@@ -1,0 +1,142 @@
+'use strict';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
+import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
+import { gridDoubleClick } from './../../../grid/grid.controller';
+import { SubscriptionIdentifierListService } from './subscriptionIdentifierList.service';
+
+@Component({
+    selector: 'subscription-identifier-list',
+    templateUrl: './subscriptionIdentifierList.html'
+})
+export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy, AfterViewInit {
+    subscriptionIdentifierListService: SubscriptionIdentifierListService;
+    dataSerice: DataService;
+    domain: SubscriptionIdentifierDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    subscriptionIdentifierGridHelper: GridHelper;
+    subscriptionIdentifierGridConfig: TipGridConfig<GSubscriptionIdent>
+    subscriptionIdentifierGridDataSource: TipGridDataSource<GSubscriptionIdent>;
+    subscriptionIdentifierGridContainer: string;
+    subscriptionIdentifierGenericName: string;
+    subscriptionIdentifierListData: GSubscriptionIdent [];
+
+    constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('subscriptionIdentifierList', dataService, uiRouter, subscriptionIdentifierDomain, rootScope);
+        this.subscriptionIdentifierListService = subscriptionIdentifierListService;
+        this.dataService = dataService;
+        this.domain = subscriptionIdentifierDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.subscriptionIdentifierGridContainer = this.enums.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER;
+        this.subscriptionIdentifierGenericName = this.enums.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "SUBSCRIPTION_IDENTIFIER_RECORD_CHANGED", (event) => {
+            this.changeSelectedRow();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_SUBSCRIPTION_IDENTIFIER_RECORD", (event) => {
+            this.subscriptionIdentifierListData = this.domain.originalGridData;
+            this.changeSelectedRow();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.subscriptionIdentifierGridHelper = new GridHelper(this.dataService, this.subscriptionIdentifierGridContainer, this.subscriptionIdentifierGenericName, this.dataGrid.getGridInstance());
+        this.subscriptionIdentifierGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentSubscriptionIdentifierGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentSubscriptionIdentifierGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
+
+        this.loadData();
+    }
+
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.subscriptionIdentifierListData = this.domain.originalGridData;
+        } else {
+            this.subscriptionIdentifierListData = [];
+        }
+        this.subscriptionIdentifierGridConfig = this.getListGridConfig();
+    }
+
+    changeSelectedRow() { 
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
+     }
+  
+
+    getListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig<GSubscriptionIdent>(this.subscriptionIdentifierGridContainer);
+        gridConfig.columns = this.subscriptionIdentifierListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'standard',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+             $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.subscriptionIdentifierGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.subscriptionIdentifierGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.subscriptionIdentifierGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+        };
+
+        gridConfig.stateStoring = this.subscriptionIdentifierGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.subscriptionIdentifierGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.uiRouter.stateService.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
+
+        return gridConfig;
+    }
+}

@@ -5,7 +5,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DEFECT_CODE}}</label>
                 <input type="text" maxlength="8" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true" class="form-control uppercase"
-                [ngModel]="record.defectCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                [(ngModel)]="record.defectCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:0')" >
             </div>
         </div>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
-                class="form-control" [ngModel]="record.defLongDesc" (ngModelChange)="domain.recordIsEdited()" autocomplete="off"  name="none"
+                class="form-control" [(ngModel)]="record.defLongDesc" (ngModelChange)="domain.recordIsEdited()" autocomplete="off"  name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:1')"/>
             </div>
         </div>
@@ -24,7 +24,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:2')" >
             </div>
         </div>

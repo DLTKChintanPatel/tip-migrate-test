@@ -1,4 +1,4 @@
-// LINT_TAG 5C586957DC3D0A0744F53D27B31D1452472698A0DA0C89DBCA4BB0E7A19790D8
+// LINT_TAG 15206B57F2F15B10BE9092C2574E15FF0137357120B9AC8EBE5FD6C71AC6569F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,7 +24,6 @@ import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
 // import processCode from './processCode/processCode';
 import department from './department/department';
-import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
 import recordLock from './recordLock/recordLock';
@@ -103,7 +102,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // processCode.name,
     titleOccupation.name,
     department.name,
-    subscriptionIdentifier.name,
     workShift.name,
     recordLock.name,
     warehouse.name,
