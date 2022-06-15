@@ -216,6 +216,8 @@ import { FindFormProjectListRequestDTO } from "./dto/findFormProjectListRequestD
 import { FindFormProjectListResponseDTO } from "./dto/findFormProjectListResponseDTO.model";
 import { FindFormCountryCodeListRequestDTO } from './dto/FindFormCountryCodeListRequestDTO.model';
 import { FindFormCountryCodeListResponseDTO } from './dto/FindFormCountryCodeListResponseDTO.model';
+import { GtToolCriticalityRequestDTO } from './dto/gtToolCriticalityRequestDTO.model';
+import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -758,5 +760,9 @@ export class AngularDataService {
 
     findCountryCodeList(params: FindFormCountryCodeListRequestDTO) {
         return this.doPut<FindFormCountryCodeListResponseDTO>('find/countryCode', params).pipe(map(response => response.body));
+    }
+
+    listAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseListDTO>("cm/assetCriticality", params).pipe(map(response => response.body));
     }
 }
