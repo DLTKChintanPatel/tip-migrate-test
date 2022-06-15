@@ -1,4 +1,4 @@
-// LINT_TAG 5C586957DC3D0A0744F53D27B31D1452472698A0DA0C89DBCA4BB0E7A19790D8
+// LINT_TAG 10023331C68FA221F6DFA141236ADC56931A79FD26F1C2FFB2029B4F2A019386
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,13 +21,12 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
-import taskCode from './taskCode/taskCode';
-// import processCode from './processCode/processCode';
-import department from './department/department';
-import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
-import workShift from './workShift/workShift';
+// import taskCode from './taskCode/taskCode';
+import processCode from './processCode/processCode';
+import programCode from './programCode/programCode';
+// import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
-import recordLock from './recordLock/recordLock';
+// import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
@@ -98,14 +97,12 @@ let codemaintenance = angular.module('app.codemaintenance', [
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,
-    taskCode.name,
+    // taskCode.name,
     customerMaster.name,
     // processCode.name,
     titleOccupation.name,
-    department.name,
-    subscriptionIdentifier.name,
-    workShift.name,
-    recordLock.name,
+    // workShift.name,
+    // recordLock.name,
     warehouse.name,
     // factoryCode.name,
     commodityCode.name,

@@ -8,11 +8,15 @@
       "schematics": {
         "@schematics/angular:application": {
           "strict": false
+        },
+        "@schematics/angular:component": {
+          "skipTests": true,
+          "style": "scss"
         }
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",

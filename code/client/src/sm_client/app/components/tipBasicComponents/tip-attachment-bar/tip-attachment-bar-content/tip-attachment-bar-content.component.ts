@@ -1,0 +1,39 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { TipAttachmentBarService } from '../tip-attachment-bar.service';
+
+@Component({
+  selector: 'tip-attachment-bar-content',
+  templateUrl: './tip-attachment-bar-content.component.html',
+  styleUrls: ['./tip-attachment-bar-content.component.scss']
+})
+export class TipAttachmentBarContentComponent implements OnInit {
+  @Input() attachments: any[];
+  @Input() vari: any[];
+  constructor(private attachmentService: TipAttachmentBarService) { }
+
+  ngOnInit(): void {
+  }
+
+  downloadFile(attachment) {
+
+  }
+
+  isFileLink(attachment) {
+    return (
+        !attachment.filename
+        || attachment.filename.includes('file:///') 
+        || attachment.filename.substring(1, 3) === ':\\'
+      )
+  }
+
+  fileLinkTitle(attachment) {
+    let title = ""
+    if(attachment.filename) {
+      title = attachment.filename.includes('file:///') ? attachment.filename.substring('file:///'.length) : attachment.filename;
+      title += " - ";
+    }
+    title += this.vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT
+    return title
+  }
+
+}

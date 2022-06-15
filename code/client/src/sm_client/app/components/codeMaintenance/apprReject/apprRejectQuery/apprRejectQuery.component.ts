@@ -71,7 +71,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
                 } else {
                     this.domain.originalGridData = data.apprRejectList;
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.navToListTab();
                 }
             } );

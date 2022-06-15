@@ -18,6 +18,7 @@ import {environment} from "../../../environments/environment";
 import { Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
+import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -291,7 +292,7 @@ class BaseComponentController {
     /**
      * This method is used to configure and setup attachment bars
      */
-    setupAttachBars(settings) {
+    setupAttachBars(settings: TipAttachmentSettings) {
         let user = this.getUser();
         let userData = user.getUserData();
         settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");

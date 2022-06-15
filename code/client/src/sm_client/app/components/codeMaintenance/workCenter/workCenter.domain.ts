@@ -99,8 +99,8 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
         this.originalGridData = originalGridData;
     }
 
-    setCurrentWorkCenterGridResults(currentCountryCodeGridResults: GWorkCenter[]) {
-        this.gridDataResults = currentCountryCodeGridResults;
+    setCurrentWorkCenterGridResults(currentWorkCenterGridResults: GWorkCenter[]) {
+        this.gridDataResults = currentWorkCenterGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: GWorkCenter) {

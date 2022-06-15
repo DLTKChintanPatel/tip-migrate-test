@@ -7,7 +7,6 @@ import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
 import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
@@ -34,6 +33,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {

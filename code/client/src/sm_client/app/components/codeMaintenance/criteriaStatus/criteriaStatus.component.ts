@@ -36,6 +36,10 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.criteriaStatusService = criteriaStatusService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
+
+        if (!rootScope.previousState.name.includes("app.codemaintenance.criteriastatus")) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit(): void {

@@ -12,7 +12,8 @@
     "ng-build": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng.js build",
     "convert-html": "gulp convert-html",
     "prebuild": "npm run convert-html",
-    "build": "npm run ng-build"
+    "build": "npm run ng-build",
+    "generate-find-form": "python ./generator/findFormGenerator.py"
   },
   "browser": {
     "net": false

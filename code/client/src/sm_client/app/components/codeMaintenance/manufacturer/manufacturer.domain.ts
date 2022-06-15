@@ -1,7 +1,7 @@
 // LINT_TAG 8583134E26E9BEC58473C1C40FB407746DB165D3610A34FE314CC4B1BAEDEE05
 'use strict';
-import { Injectable } from '@angular/core';
 import $log from 'hlog';
+import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GManufacturer } from '../../../common/dataservice/domain/gManufacturer.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -112,12 +112,5 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-    dumpToLog() {
-        $log.info('manufacturerDomain ', AP.get(this));
-    }
-
-    static factory() {
-        return new ManufacturerDomain();
     }
 }

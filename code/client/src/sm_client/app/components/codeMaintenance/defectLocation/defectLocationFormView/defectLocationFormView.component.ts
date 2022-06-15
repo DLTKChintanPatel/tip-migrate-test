@@ -34,6 +34,7 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {

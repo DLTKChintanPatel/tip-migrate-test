@@ -1,0 +1,154 @@
+// LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
+'use strict';
+import $log from 'hlog';
+import { TaskCodeCommonController } from '../taskCodeCommon.controller';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TaskCodeListService } from './taskCodeList.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { TaskCodeDomain } from '../taskCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import { GTaskCode } from '../../../../common/dataservice/domain/gtaskCode.model';
+import lodash from "lodash"
+import angular from 'angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+
+
+@Component({
+	selector: 'appr-reject-list',
+	templateUrl: './taskCodeList.html'
+})
+export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {
+
+    taskCodeListService: TaskCodeListService;
+    taskCodeGridContainer: string;
+    taskCodeListGridGenericName: string;
+    taskCodeListGridData: GTaskCode[];
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    taskCodeGridConfig: TipGridConfig<any>;
+    $state: any;
+    taskCodeGridHelper: GridHelper;
+    domain: TaskCodeDomain;
+    taskCodeGridDataSource: any;
+    firstLoad: boolean;
+    
+    
+
+    constructor(taskCodeListService: TaskCodeListService, dataService: DataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any ) {
+        
+        super('taskCodeList', dataService, uiRouter, taskCodedomain, rootScope);
+        
+        this.taskCodeListService = taskCodeListService;
+
+        this.domain = taskCodedomain;
+        this.taskCodeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_CONTAINER;
+        this.taskCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_GENERIC_NAME;
+        
+        this.activate();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+       });
+
+       this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+           this.changeSelectedRow();
+      });
+            
+    }
+
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.taskCodeGridHelper = new GridHelper(this.dataService, this.taskCodeGridContainer, this.taskCodeListGridGenericName, this.dataGrid.getGridInstance());
+        this.taskCodeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentTaskCodeGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentTaskCodeGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
+        this.loadData();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadData() {
+        this.taskCodeGridConfig = this.getListGridConfig(this);
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+    }
+
+    activate() {
+        this.firstLoad = true;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.domain.createMapSource();
+    }
+
+    getListGridConfig(self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.taskCodeGridContainer);
+        gridConfig.columns = self.taskCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
+        };
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.taskCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this),
+                forceSelection: true
+            });
+            this.taskCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.taskCodeGridDataSource.storeState(e.component, this.domain.setTaskCodeGridState.bind(this.domain));
+            this.setAccess();
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.setAccess();
+                    this.domain.currentRecordIndex = this.domain.currentTaskCodeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
+
+        gridConfig.stateStoring = this.taskCodeGridHelper.initGridStateStoring()
+        gridConfig.toolbar = this.taskCodeGridHelper.getToolBarConfig(gridConfig.columns)
+
+        return gridConfig;
+    }
+    
+}
