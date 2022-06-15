@@ -224,6 +224,8 @@ import { GtToolCriticalityRequestDTO } from './dto/gtToolCriticalityRequestDTO.m
 import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityResponseListDTO.model';
 import { TmCourseTemplateListRequestDTO } from './dto/TmCourseTemplateListRequestDTO.model';
 import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model'; 
+import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
+import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model' 
 
 @Injectable({
     providedIn: 'root',
@@ -782,5 +784,9 @@ export class AngularDataService {
 
     getTmCourseTemplateList(params: TmCourseTemplateListRequestDTO) {
         return this.doPut<TmCourseTemplateListResponseDTO>("find/getTmCourseTemplateList", params).pipe(map(response => response.body));
+    }
+
+    findAuditTypeList(params: AmTypeFindFormRequestDTO) {
+        return this.doPut<AmTypeFindFormResponseDTO>('audit/amTypeFindForm', params).pipe(map(response => response.body));
     }
 }
