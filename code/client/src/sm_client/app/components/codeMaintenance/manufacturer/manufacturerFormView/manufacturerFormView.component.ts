@@ -1,7 +1,7 @@
 // LINT_TAG BA51F1F0DBFE09E12FB1C9F86D8D32CD594DE5E63E9544A71DEBA4ABEC4AD86A
 'use strict';
 import $log from 'hlog';
-import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
+import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
 import DataService from "../../../../common/dataservice/dataService";
@@ -11,8 +11,8 @@ import {ManufacturerDomain} from "../manufacturer.domain";
 import { ManufacturerCommonController } from "../manufacturerCommon.controller";
 import { ManufacturerFormViewService } from "./manufacturerFormView.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 import { ManufacturerUpdateRequestDTO } from '../../../../common/dataservice/dto/manufacturerUpdateRequestDTO.model';
+import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 
 @Component({
     selector: 'manufacturer-form-view',
@@ -29,6 +29,7 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     record: any;
     focusId: string;
     warningMessOkClickAction = null;
+    @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
     constructor(manufacturerFormViewService: ManufacturerFormViewService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
@@ -85,6 +86,10 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
         setTimeout(() => {
             this.record = lodash.cloneDeep(record);
         }, 0);
+    }
+
+    valueChanged() {
+        this.recordIsEdited();
     }
 
     validationCheck() {
@@ -148,14 +153,12 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     }
 
     openCountryCodeFindForm() {
-        // angular.element('#countryCodeQuery').modal('show');
-        // openCountryCodeFindForm(this);
+        this.countryCodeFindFormComponent.showFindForm();
     }
 
-    countryCodeFindFormGridClickOK(data) {
-        // angular.element('#countryCodeQuery').modal('hide');
-        // this.record.country = data[0].countryCode;
-        // this.valueChanged();
+    countryCodeGridClickOK(data) {
+        this.record.country = data[0].countryCode;
+        this.valueChanged();
     }
 
     warningModalClickOK() {
