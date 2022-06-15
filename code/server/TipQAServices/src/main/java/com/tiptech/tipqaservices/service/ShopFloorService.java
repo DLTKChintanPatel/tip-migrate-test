@@ -1,4 +1,4 @@
-// LINT_TAG D0AD5F325F0CB2FCC488E982C4B1149C76D5668F66643479605C19C52FF67761
+// LINT_TAG 3FC0A342511108D7CAF6A6336380F3D21739C91B714A1E5ED41D2D2F5BCAF31D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3891,10 +3891,14 @@ public class ShopFloorService {
                     : gSerialAssignDAO.getGSerialAssignRecord(serialNumber, request.getWorkOrderOperationStep().getPartNumber(),
                     request.getCurrentWoOperationStep().getBusinessUnit());
             if (serialRecord != null) {
-                batchRecord = request.getBatchNumber() != null ? batchRecord : (session != null ?shopFloorDAO.getBatchRecordBySerialPkAndSnsn(session, serialRecord.getGSerialAssignPk(),
-                        minStepSn, request.getCurrentWoOperationStep().getBusinessUnit())
-                        :shopFloorDAO.getBatchRecordBySerialPkAndSnsn( serialRecord.getGSerialAssignPk(),
-                        minStepSn, request.getCurrentWoOperationStep().getBusinessUnit()));
+                batchRecord = request.getBatchNumber() != null ? batchRecord 
+                        : (
+                            session != null ? 
+                            shopFloorDAO.getBatchRecordBySerialPkAndSnsn(session, serialRecord.getGSerialAssignPk(),
+                            minStepSn, request.getCurrentWoOperationStep().getBusinessUnit())
+                            : shopFloorDAO.getBatchRecordBySerialPkAndSnsn( serialRecord.getGSerialAssignPk(),
+                            minStepSn, request.getCurrentWoOperationStep().getBusinessUnit())
+                        );
                 if (batchRecord != null) {
                     batchNumber = batchRecord.getBatchNumber();
                 }

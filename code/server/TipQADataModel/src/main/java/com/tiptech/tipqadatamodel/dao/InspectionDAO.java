@@ -1,4 +1,4 @@
-// LINT_TAG BA463814DD3F13C05ADCA66E24551EB42506AF3E486A945520A0EC62CFCCC019
+// LINT_TAG 4CF45BA8DAEA4968CDFD3CE89D18C1ABA8C95E78E0C6EF27EBCC4DFDFFA3850D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -510,19 +510,20 @@ public class InspectionDAO extends BaseDAO {
             }
         }
     }
+    
+    public long saveGHostTrans (Session session, GHostTrans gHostTrans) throws Exception {
+        saveGHostTransWithSession(session, gHostTrans);
+        return getGHostTransPk(session, gHostTrans);
+    }
+    
 
     public long saveGHostTrans ( GHostTrans gHostTrans ) throws Exception {
         Transaction tx = null;
-        ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            if ( gHostTrans.getTransId() == 0 ) {
-                gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
-                gHostTrans.setTransId( gHostTransNext.getNextId() );
-            }
-            session.saveOrUpdate( gHostTrans );
+            saveGHostTransWithSession(session, gHostTrans);
             tx.commit();
         } catch ( Exception e ) {
             if ( tx != null ) {
@@ -534,6 +535,13 @@ public class InspectionDAO extends BaseDAO {
         }
         //Get gHostTransPK, from transId and businessUnit.  Used for populating child traceable records in GHostTransDisp. 
         session = sessionFactory.getCurrentSession();
+        return getGHostTransPk(session, gHostTrans);
+    }
+    
+    public long getGHostTransPk(Session session, GHostTrans gHostTrans) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria( GHostTrans.class );
         cr.add( Restrictions.eq( "transId", gHostTrans.getTransId() ) );
         cr.add( Restrictions.eq( "businessUnit", gHostTrans.getBusinessUnit() ) );
@@ -541,18 +549,22 @@ public class InspectionDAO extends BaseDAO {
         return gHostTrans.getGHostTransPk();
     }
 
+    public void saveGHostTransWithSession (Session session, GHostTrans gHostTrans ) throws Exception {
+        ZNextId gHostTransNext = null;
+        if ( gHostTrans.getTransId() == 0 ) {
+            gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
+            gHostTrans.setTransId( gHostTransNext.getNextId() );
+        }
+        session.saveOrUpdate( gHostTrans );
+    }
+
     public void saveGHostTransDisp ( GHostTransDisp gHostTransDisp ) throws Exception {
         Transaction tx = null;
-        ZNextId gHostTransDispNext = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            if ( gHostTransDisp.getTransId() == 0 ) {
-                gHostTransDispNext = getNext( "G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID" );
-                gHostTransDisp.setTransId( gHostTransDispNext.getNextId() );
-            }
-            session.saveOrUpdate( gHostTransDisp );
+            saveGHostTransDisp(session, gHostTransDisp);
             tx.commit();
             session.close();
         } catch ( IllegalArgumentException e ) {
@@ -562,6 +574,15 @@ public class InspectionDAO extends BaseDAO {
             throw exception;
         }
 
+    }
+
+    public void saveGHostTransDisp (Session session, GHostTransDisp gHostTransDisp ) throws Exception {
+        ZNextId gHostTransDispNext = null;
+        if ( gHostTransDisp.getTransId() == 0 ) {
+            gHostTransDispNext = getNext( "G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID" );
+            gHostTransDisp.setTransId( gHostTransDispNext.getNextId() );
+        }
+        session.saveOrUpdate( gHostTransDisp );
     }
     
     public void saveGHostReceiverStatus ( GHostReceiverStatus gHostReceiverStatus ) throws Exception {
