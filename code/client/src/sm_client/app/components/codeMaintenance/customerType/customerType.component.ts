@@ -1,53 +1,62 @@
 // LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
 
-class CustomerTypeController extends ComponentController {
-    constructor(name, customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope, customerTypeDomain);
-        this.customerTypeService = customerTypeService;
-        this.dataService = dataService;
-        this.$state = $state;
-        this.domain = customerTypeDomain;
-        this.Scope = $scope;
-        this.timeout = $timeout;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        console.log("CustomerType:", this);
-        if (!this.vari) {
-            this.initLanguage(timeout);
-        }
+import lodash from 'lodash';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { CustomerTypeCommonController } from './customerTypeCommon.controller';
+import { CustomerTypeService } from './customerType.service';
+import { CustomerTypeDomain } from './customerType.domain';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
+@Component({
+    selector: 'customer-type',
+    templateUrl: './customerType.html'
+})
 
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
+export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {
+    customerTypeService: CustomerTypeService;
+    dataService: DataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    confirmDelete: any;
+    constructor(customerTypeService: CustomerTypeService, dataService: DataService,
+        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+            super('customerType', dataService, uiRouter, customerTypeDomain, rootScope);
+
+            this.customerTypeService = customerTypeService;
+            this.dataService = dataService;
+            this.domain = customerTypeDomain;
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
+            
+            if (this.userData.restrictCustomer) {
+                this.uiRouter.stateService.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
+                return;
             }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
+
+            if (!this.rootScope.previousState.name.includes("app.codemaintenance.customertype")) {
+                this.domain.clear();
             }
-        });
 
-        if (this.userData.restrictCustomer) {
-            this.$state.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
-            return;
-        }
+            this.setAccess();
 
-        if (!this.$state.previousState.name.includes("app.codemaintenance.customertype")) {
-            this.domain.clear();
-        }
+    }
 
-        this.setAccess();
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     setAccess() {
@@ -113,14 +122,14 @@ class CustomerTypeController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.setAccess();
-        this.Scope.$broadcast('CUSTOMER_TYPE_RECORD_CHANGED');
+        this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
                 }
             });
@@ -129,33 +138,34 @@ class CustomerTypeController extends ComponentController {
     openReactiveConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }
 
     deleteOrReactivateSelectedRecord(rStatus) {
-        let params = {
-            "customerType": {
+        let params : CustomerTypeUpdateRequestDTO = {
+            customerType: {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": rStatus
+                rstatus: rStatus
             },
-            "businessUnit": this.userData.businessUnit,
-            "isNew":        false
+            businessUnit: this.userData.businessUnit,
+            isNew:        false,
+            isReactivating: false,
         };
         if (rStatus == "A") {
             params.isReactivating = true;
         }
 
-        this.customerTypeService.updateSaveCustomerType(params).then(data => {
-            if (data.message) {
+        this.customerTypeService.updateSaveCustomerType(params).subscribe(data => {
+            if (data?.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -164,7 +174,7 @@ class CustomerTypeController extends ComponentController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
@@ -175,19 +185,19 @@ class CustomerTypeController extends ComponentController {
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
         this.domain.createMapSource();
-        this.Scope.$broadcast('CUSTOMER_TYPE_RECORD_CHANGED');
+        this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
     }
 
     createNewCustomerType() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.$state.go('app.codemaintenance.customertype.customertypeformview');
+        this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
+        this.uiRouter.stateService.go('app.codemaintenance.customertype.customertypeformview');
     }
 
     cancelChanges() {
         this.clearFlags();
-        this.Scope.$broadcast('CUSTOMER_TYPE_RECORD_CHANGED');
+        this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
     }
 
     clearFlags() {
@@ -196,12 +206,10 @@ class CustomerTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_CUSTOMER_TYPE_CHANGES');
+        this.domain.dispatchEvent('SAVE_CUSTOMER_TYPE_CHANGES');
     }
 
     dataModified() {
         this.domain.recordEdited = true;
     }
 }
-
-export default CustomerTypeController;

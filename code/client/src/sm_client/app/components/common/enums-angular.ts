@@ -135,6 +135,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // AC Work Shift
   WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",
   WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift",
+
+  // CH Customer Type
+  CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER = 'chCustomerTypeListGridContainer',
+  CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME = 'chCustomerTypeListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

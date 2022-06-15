@@ -208,6 +208,10 @@ import { SaveCodeMaintenanceDepartmentListRequestDTO } from "./dto/saveCodeMaint
 import { CodeMaintenanceDepartmentListResponseDTO } from "./dto/codeMaintenanceDepartmentListResponseDTO.model";
 import { GtToolClassRequestDTO } from './dto/GtToolClassRequestDTO.model';
 import { GtToolClassResponseListDTO } from './dto/GtToolClassResponseListDTO.model';
+import { CustomerTypeListResponseDTO } from './dto/customerTypeListResponseDTO.model';
+import { CustomerTypeListRequestDTO } from './dto/customerTypeListRequestDTO.model';
+import { CustomerTypeUpdateRequestDTO } from './dto/customerTypeUpdateRequestDTO.model';
+import { CustomerTypeUpdateResponseDTO} from './dto/customerTypeUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -734,5 +738,13 @@ export class AngularDataService {
 
     listAssetClassification(params: GtToolClassRequestDTO) {
         return this.doPut<GtToolClassResponseListDTO>('cm/getAssetClassification', params).pipe(map(response => response.body));
+    }
+
+    getChCustomerTypeList(params: CustomerTypeListRequestDTO) {
+        return this.doPut<CustomerTypeListResponseDTO>('cm/getCustomerTypeList', params);
+    }
+
+    updateSaveCustomerType(params: CustomerTypeUpdateRequestDTO) {
+        return this.doPut<CustomerTypeUpdateResponseDTO>('cm/updateSaveCustomerType', params);
     }
 }

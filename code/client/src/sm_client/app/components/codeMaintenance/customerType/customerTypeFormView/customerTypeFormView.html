@@ -1,38 +1,39 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-2">
-            <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
-            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.customerType" ng-disabled='!vm.domain.newRecord || vm.domain.isScreenReadOnly'
-            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:0')" />
+            <label>{{vari[0].CUSTOMER_TYPE}}</label>
+            <input type="text" maxlength="6" class="form-control" [(ngModel)]="record.customerType" [disabled]='!domain.newRecord || domain.isScreenReadOnly'
+            (change)="dataModified()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:0')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.customerTypeDesc" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.dataModified()"
-            autocomplete="off" name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:1')"/>
+            <label>{{vari[0].DESCRIPTION}}</label>
+            <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.customerTypeDesc" [disabled]='isFieldReadOnly()' (change)="dataModified()"
+            autocomplete="off" name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:1')"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:2')" />
+            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:2')" />
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:3')" >
+                <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:3')" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:4')" >
+                <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:4')" >
             </div>
         </div>
     </div>

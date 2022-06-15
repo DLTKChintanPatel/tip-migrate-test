@@ -11,7 +11,6 @@ import { ManufacturerCommonController } from './manufacturerCommon.controller';
 import { ManufacturerService } from './manufacturer.service';
 import { ManufacturerDomain } from './manufacturer.domain';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { toJson } from 'angular';
 
 @Component({
     selector: 'manufacturer',

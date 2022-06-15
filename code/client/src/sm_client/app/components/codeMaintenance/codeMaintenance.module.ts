@@ -40,6 +40,7 @@ import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tm
 import { TaskCodeModule } from "./taskCode1/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 import { DepartmentModule } from "./department/department.module";
+import { CustomerTypeModule } from "./customerType/customerType.module";
 
 
 @NgModule({
@@ -83,7 +84,8 @@ import { DepartmentModule } from "./department/department.module";
     TaskCodeModule,
     SubscriptionIdentifierModule,
     DepartmentModule,
-    WorkShiftModule
+    WorkShiftModule,
+    CustomerTypeModule
   ],
   entryComponents: []
 })

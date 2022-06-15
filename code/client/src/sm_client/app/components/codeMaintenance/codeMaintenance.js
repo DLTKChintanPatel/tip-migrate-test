@@ -65,7 +65,7 @@ import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
 import environment from './environment/environment';
-import customerType from './customerType/customerType';
+// import customerType from './customerType/customerType';
 import eventLocation from "./eventLocation/eventLocation";
 import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
@@ -132,7 +132,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     costWorkType.name,
     environment.name,
     eventLocation.name,
-    customerType.name,
+    // customerType.name,
     manufacturerSite.name,
     sourceCode.name,
     repairOrder.name,
