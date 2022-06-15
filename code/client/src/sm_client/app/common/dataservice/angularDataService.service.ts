@@ -212,6 +212,8 @@ import { TitleOccupationQueryRequestDTO } from './dto/titleOccupationQueryReques
 import { TitleOccupationQueryResponseDTO } from './dto/titleOccupationQueryResponseDTO.model';
 import { SaveOrUpdateTitleOccupationRequestDTO } from './dto/saveOrUpdateTitleOccupationRequestDTO.model';
 import { GetPersonnelTitleDTO } from './dto/getPersonnelTitleDTO.model';
+import { FindFormProjectListRequestDTO } from "./dto/findFormProjectListRequestDTO.model";
+import { FindFormProjectListResponseDTO } from "./dto/findFormProjectListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -746,5 +748,9 @@ export class AngularDataService {
 
     saveOrUpdateTitleOccupationData(params: SaveOrUpdateTitleOccupationRequestDTO) {
         return this.doPut<GetPersonnelTitleDTO>('saveOrUpdateTitleOccupationData', params);
+    }
+
+    getProjectList(params : FindFormProjectListRequestDTO) {
+        return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModule', params).pipe(map(response => response.body));
     }
 }
