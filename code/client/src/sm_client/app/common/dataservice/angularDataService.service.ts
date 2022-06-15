@@ -208,6 +208,10 @@ import { SaveCodeMaintenanceDepartmentListRequestDTO } from "./dto/saveCodeMaint
 import { CodeMaintenanceDepartmentListResponseDTO } from "./dto/codeMaintenanceDepartmentListResponseDTO.model";
 import { GtToolClassRequestDTO } from './dto/GtToolClassRequestDTO.model';
 import { GtToolClassResponseListDTO } from './dto/GtToolClassResponseListDTO.model';
+import { TitleOccupationQueryRequestDTO } from './dto/titleOccupationQueryRequestDTO.model';
+import { TitleOccupationQueryResponseDTO } from './dto/titleOccupationQueryResponseDTO.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from './dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { GetPersonnelTitleDTO } from './dto/getPersonnelTitleDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -734,5 +738,13 @@ export class AngularDataService {
 
     listAssetClassification(params: GtToolClassRequestDTO) {
         return this.doPut<GtToolClassResponseListDTO>('cm/getAssetClassification', params).pipe(map(response => response.body));
+    }
+
+    getTitleOccupationQueryResult(params: TitleOccupationQueryRequestDTO) {
+        return this.doPut<TitleOccupationQueryResponseDTO>('getTitleOccupationQueryResult', params);
+    }
+
+    saveOrUpdateTitleOccupationData(params: SaveOrUpdateTitleOccupationRequestDTO) {
+        return this.doPut<GetPersonnelTitleDTO>('saveOrUpdateTitleOccupationData', params);
     }
 }

@@ -25,7 +25,6 @@ import standardDisposition from './standardDisposition/standardDisposition';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
 // import workShift from './workShift/workShift';
-import titleOccupation from './titleOccupation/titleOccupation';
 // import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
@@ -100,7 +99,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // taskCode.name,
     customerMaster.name,
     // processCode.name,
-    titleOccupation.name,
     // workShift.name,
     // recordLock.name,
     warehouse.name,
