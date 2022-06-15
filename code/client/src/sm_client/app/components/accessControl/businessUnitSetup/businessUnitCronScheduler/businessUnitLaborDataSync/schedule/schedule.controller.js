@@ -1,18 +1,18 @@
-// LINT_TAG 161981C886278F4C6DEBFFD94C6DE234B8119061F569F409651ED31AB028FD6
+// LINT_TAG 4AB209752383C0CDFD854284125594AA7C04846BF8D3F8A479F3EAF65D739667
 'use strict';
 import $log from 'hlog';
-import businessUnitPoDetail from '../businessUnitPoDetail.controller';
+import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import lodash from 'lodash';
 
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 
-class scheduleController extends businessUnitPoDetail {
-    constructor(businessUnitPoDetailService, dataService, $state, businessUnitPoDetailDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('schedule', dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, businessUnitPoDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class scheduleController extends businessUnitLaborDataSync {
+    constructor(businessUnitLaborDataSyncService, dataService, $state, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('schedule', dataService, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, businessUnitLaborDataSyncService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = businessUnitPoDetailDomain;
+        this.domain = businessUnitLaborDataSyncDomain;
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceServer = [];
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
@@ -22,12 +22,12 @@ class scheduleController extends businessUnitPoDetail {
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
-        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData');
+        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData');
             this.setScheduleTime();
         }
         $scope.$on('CANCEL_PO_DETAIL_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
@@ -35,7 +35,7 @@ class scheduleController extends businessUnitPoDetail {
             this.saveScheduleData();
         });
         $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
@@ -152,7 +152,7 @@ class scheduleController extends businessUnitPoDetail {
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
@@ -213,7 +213,7 @@ class scheduleController extends businessUnitPoDetail {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.agentData = data.agentInfoList[0] ? data.agentInfoList[0] : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });

@@ -1,26 +1,27 @@
-// LINT_TAG E26380B2905999A09332F6C1C70AB988EFF6F0E8A28DA8CBDE01C1588476C076
+// LINT_TAG CC5EC2F972A4230E3D9589C24D0AFAE8582FA1225104275C30833645498051CA
 'use strict';
 import $log from 'hlog';
-import businessUnitPoDetail from '../businessUnitPoDetail.controller';
+import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 import lodash from 'lodash';
 
 const SERVICE_TYPE = 'CRONS';
-const AGENT_TYPE = 'PODETAIL';
+// const AGENT_TYPE = 'PODETAIL';
+const AGENT_TYPE = 'LABORDATASYNC';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'
 };
 
-class agentLogController extends businessUnitPoDetail {
-    constructor(poDetailAgentLogService, dataService, $state, businessUnitPoDetailDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('agentLog', dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, poDetailAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class agentLogController extends businessUnitLaborDataSync {
+    constructor(laborDataSyncAgentLogService, dataService, $state, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('agentLog', dataService, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, laborDataSyncAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = businessUnitPoDetailDomain;
+        this.domain = businessUnitLaborDataSyncDomain;
         this.agentLogList = [];
-        this.poDetailAgentLogService = poDetailAgentLogService;
+        this.laborDataSyncAgentLogService = laborDataSyncAgentLogService;
         this.userData = this.dataService.getUser().getUserData();
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
@@ -49,7 +50,7 @@ class agentLogController extends businessUnitPoDetail {
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
                     };
-                    return this.poDetailAgentLogService.getAgentLog(params)
+                    return this.laborDataSyncAgentLogService.getAgentLog(params)
                         .then((data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
@@ -84,7 +85,7 @@ class agentLogController extends businessUnitPoDetail {
     getGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.bindingOptions = {};
-        gridConfig.columns = self.poDetailAgentLogService.getAgentLogGridColumns(this.vari[0]);
+        gridConfig.columns = self.laborDataSyncAgentLogService.getAgentLogGridColumns(this.vari[0]);
         gridConfig.dataSource = this.customStore;
         gridConfig.remoteOperations = {
             "paging": true
@@ -115,8 +116,8 @@ class agentLogController extends businessUnitPoDetail {
 
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions.poDetailOptionsData.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.poDetailOptionsData.ScheduleType,
+            "scheduleInterval": agent.agentOptions.laborDataSyncOptionsData.ScheduleInterval,
+            "scheduleType":     agent.agentOptions.laborDataSyncOptionsData.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED

@@ -1,31 +1,31 @@
-// LINT_TAG C4B45112046F7E922026BBE85C424FA760EE80DB9A82F9F33F9E4AFD160841F9
+// LINT_TAG B92B61A60CB65DA68B41987330D32C92D3128D019D3B7DD2F44F27D46643FFDF
 'use strict';
-import businessUnitPoDetail from '../businessUnitPoDetail.controller';
+import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import lodash from 'lodash';
 
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 
-class optionsController extends businessUnitPoDetail {
-    constructor(businessUnitPoDetailService, dataService, $state, businessUnitPoDetailDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('options', dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, businessUnitPoDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class optionsController extends businessUnitLaborDataSync {
+    constructor(businessUnitLaborDataSyncService, dataService, $state, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('options', dataService, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, businessUnitLaborDataSyncService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = businessUnitPoDetailDomain;
+        this.domain = businessUnitLaborDataSyncDomain;
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
-        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData');
+        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData');
         }
         $scope.$on('CANCEL_PO_DETAIL_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
         });
         $scope.$on('SAVE_PO_DETAIL_CHANGES', () => {
             this.saveScheduleData();
         });
         $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
         });
     }
@@ -50,7 +50,7 @@ class optionsController extends businessUnitPoDetail {
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
