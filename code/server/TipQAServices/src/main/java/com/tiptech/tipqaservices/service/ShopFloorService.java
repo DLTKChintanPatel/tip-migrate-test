@@ -1,4 +1,4 @@
-// LINT_TAG 3FC0A342511108D7CAF6A6336380F3D21739C91B714A1E5ED41D2D2F5BCAF31D
+// LINT_TAG 231673A203DB240FC524BA979F80A12C3EA81D6EFC51563647EDCEA175EEF512
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4555,8 +4555,8 @@ public class ShopFloorService {
                 : shopFloorDAO.getSnIdentHist(specInstReqest);
         List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = session != null 
-                ? businessUnitService.getBusinessUnitList(session, request.getCurrentWoOperationStep().getBusinessUnit() )
-                : businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
+                ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
+                : businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
         GWorkOrders gWorkOrders = session != null ?
                 workOrderDAO.getGWorkOrder(session, request.getWorkOrderOperationStep().getWorkOrder(), buList)
                 : workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
