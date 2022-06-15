@@ -7,7 +7,7 @@ import DataService from "../../dataservice/dataService";
     selector: 'input[validateNumber]',
 })
 export class ValidateNumber{
-  vari: DataService;
+  vari: any;
   @Input() min: string;
   @Input() max: string;
 
