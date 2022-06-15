@@ -1,4 +1,4 @@
-// LINT_TAG C9059D0BE5FED3693FFFC214D0AF1FAD3CB32F0AC86182E8503CB55D41A7A18
+// LINT_TAG 177C3DA6525657C9164DD6258FAD673B1914273D3C30B58EF05B92B35C6DE5A9
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1302,7 +1302,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             if (this.domain.currentOperationInfo.woOperationStepRecord &&
                 this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit,
+                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                     "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
                 };
                 return this.instructionService.getMinStepSn(params).then(data => {
