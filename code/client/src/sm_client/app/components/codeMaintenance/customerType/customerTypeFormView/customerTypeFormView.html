@@ -4,14 +4,14 @@
         <div class="col-sm-2">
             <label>{{vari[0].CUSTOMER_TYPE}}</label>
             <input type="text" maxlength="6" class="form-control" [(ngModel)]="record.customerType" [disabled]='!domain.newRecord || domain.isScreenReadOnly'
-            (change)="dataModified()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:0')" />
+            (ngModelChange)="valueChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:0')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.customerTypeDesc" [disabled]='isFieldReadOnly()' (change)="dataModified()"
-            autocomplete="off" name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:1')"/>
+            <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.customerTypeDesc" [disabled]='isFieldReadOnly()'
+            (ngModelChange)="valueChanged()" autocomplete="off" name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '53055dc3dffed46e9dc60828333b4d19e19e501bbea911dcb03f3e433f870c3a:1')"/>
         </div>
     </div>
     <div class="row equal-margin">

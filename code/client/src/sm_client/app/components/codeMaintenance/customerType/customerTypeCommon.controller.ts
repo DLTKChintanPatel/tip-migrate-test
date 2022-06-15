@@ -26,8 +26,4 @@ export class CustomerTypeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
-    
-    dataModified() {
-        this.domain.recordEdited = true;
-    }
 }

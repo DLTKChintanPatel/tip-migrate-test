@@ -92,6 +92,10 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
             }
         }, 0);
     }
+    
+    valueChanged() {
+        this.recordIsEdited();
+    }
 
     validationCheck() {
         let validate = true;

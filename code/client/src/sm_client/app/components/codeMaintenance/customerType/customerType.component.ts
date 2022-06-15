@@ -208,8 +208,4 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     saveChanges() {
         this.domain.dispatchEvent('SAVE_CUSTOMER_TYPE_CHANGES');
     }
-
-    dataModified() {
-        this.domain.recordEdited = true;
-    }
 }
