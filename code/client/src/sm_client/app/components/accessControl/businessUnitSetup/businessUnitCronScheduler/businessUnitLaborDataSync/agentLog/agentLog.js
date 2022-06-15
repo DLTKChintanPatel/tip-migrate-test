@@ -1,4 +1,4 @@
-// LINT_TAG 6E894C949DD8DFFEE0E1B3192721B410D2D5499B0B805411862AD104FDAD8813
+// LINT_TAG 7128EEE3136EE4710724710C637BFA7C8B6CAB13F52A647F54EADBEF61F97EC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import agentLogComponent from './agentLog.component';
 import agentLogService from './agentLog.svc';
-let agentLog = angular.module('businessunitpodetailagentlog', [
+let agentLog = angular.module('businessunitlabordatasyncagentlog', [
     'ui.router',
     'ui.bootstrap'
 ] )
@@ -14,12 +14,12 @@ let agentLog = angular.module('businessunitpodetailagentlog', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail.agentlog', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync.agentlog', {
                 //"abstract": true,
                 "url":      '/agentlog',
-                "template": '<podetailagentlog></podetailagentlog>'
+                "template": '<labordatasyncagentlog></labordatasyncagentlog>'
             } );
     } )
-    .directive( 'podetailagentlog', agentLogComponent )
-    .factory( 'poDetailAgentLogService', agentLogService.factory );
+    .directive( 'labordatasyncagentlog', agentLogComponent )
+    .factory( 'laborDataSyncAgentLogService', agentLogService.factory );
 export default agentLog;

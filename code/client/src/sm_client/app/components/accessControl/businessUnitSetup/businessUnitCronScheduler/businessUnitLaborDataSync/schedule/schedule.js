@@ -1,4 +1,4 @@
-// LINT_TAG 927A077F47FDE7B3EB5519473B1F03426D00507817FD247CF9010D900E3BBC12
+// LINT_TAG DCF9D4500174813F9FC7CEA038D744A7E94B20616A78787226305451C2FE3136
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import scheduleComponent from './schedule.component';
 import LoginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindForm';
-let schedule = angular.module( 'businessunitpodetailschedule', [
+let schedule = angular.module( 'businessunitlabordatasyncschedule', [
     'ui.router',
     'ui.bootstrap',
     LoginIdFindForm.name
@@ -15,11 +15,11 @@ let schedule = angular.module( 'businessunitpodetailschedule', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail.schedule', {
+            .state('app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync.schedule', {
                 //"abstract": true,
                 "url":      '/schedule',
-                "template": '<podetailschedule></podetailschedule>'
+                "template": '<labordatasyncschedule></labordatasyncschedule>'
             } );
     } )
-    .directive( 'podetailschedule', scheduleComponent );
+    .directive( 'labordatasyncschedule', scheduleComponent );
 export default schedule;

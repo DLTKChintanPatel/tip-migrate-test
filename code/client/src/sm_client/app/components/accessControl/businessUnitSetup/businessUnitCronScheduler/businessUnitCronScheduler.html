@@ -59,7 +59,7 @@
                         {{vm.vari[0].AUTO_SAMPLING}}
                     </a>
                 </li>
-                <li id="LaborDataSync" role="presentation" ui-sref-active="active" style="max-width:20em" ng-if="vm.userData.businessUnit.sendLaborChargingDataExt == 'T">
+                <li id="LaborDataSync" role="presentation" ui-sref-active="active" style="max-width:20em" ng-show="vm.showLaborDataSyncTab()">
                     <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].LABOR_DATA_SYNC}}"
                        class="inner_tab wrap-lablel"
                        ui-sref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync"

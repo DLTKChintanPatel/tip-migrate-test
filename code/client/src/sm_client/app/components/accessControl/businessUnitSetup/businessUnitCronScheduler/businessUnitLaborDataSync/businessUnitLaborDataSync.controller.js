@@ -1,4 +1,4 @@
-// LINT_TAG F159BD260523DA45BC226407321972FC639CCF8BDE10F722ADD5747E4C38A183
+// LINT_TAG A9314FDFBDA4FA126C4EE4265AB339B18870A88698F891F83790B64C79C01F62
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -105,10 +105,8 @@ class businessUnitLaborDataSyncController extends ComponentController {
         const agent = this.domain.agentData;
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            // "scheduleInterval": agent.agentOptions.poDetailOptionsData.ScheduleInterval,
-            // "scheduleType":     agent.agentOptions.poDetailOptionsData.ScheduleType,
-            "scheduleInterval": agent.agentOptions.poDetailOptionsData.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.poDetailOptionsData.ScheduleType,
+            "scheduleInterval": agent.agentOptions.laborDataSyncOptionsData.ScheduleInterval,
+            "scheduleType":     agent.agentOptions.laborDataSyncOptionsData.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,
