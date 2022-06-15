@@ -225,7 +225,9 @@ import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityRespons
 import { TmCourseTemplateListRequestDTO } from './dto/TmCourseTemplateListRequestDTO.model';
 import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model'; 
 import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
-import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model' 
+import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
+import { BinLocationDTO } from './domain/binLocationDTO.model';
+import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
 
 @Injectable({
     providedIn: 'root',
@@ -788,5 +790,9 @@ export class AngularDataService {
 
     findAuditTypeList(params: AmTypeFindFormRequestDTO) {
         return this.doPut<AmTypeFindFormResponseDTO>('audit/amTypeFindForm', params).pipe(map(response => response.body));
+    }
+    
+    findBinLocList(params: BinLocationDTO) {
+        return this.doPut<FindFormBinLocationResponseDTO>('find/binLocationList', params).pipe(map(response => response.body));
     }
 }
