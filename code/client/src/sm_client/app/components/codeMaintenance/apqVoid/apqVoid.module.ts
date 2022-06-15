@@ -2,9 +2,9 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
-import { ApqVoidQueryModule } from './apqVoidQueryMigration/apqVoidQuery.module';
-import { ApqVoidListModule } from './apqVoidListMigration/apqVoidList.module';
-import { ApqVoidFormModule } from './apqVoidFormMigration/apqVoidForm.module';
+import { ApqVoidQueryModule } from './apqVoidQuery/apqVoidQuery.module';
+import { ApqVoidListModule } from './apqVoidList/apqVoidList.module';
+import { ApqVoidFormModule } from './apqVoidForm/apqVoidForm.module';
 import { ApqVoid }  from './apqVoid.component';
 import { apqVoidState } from './apqVoid.state';
 @NgModule({
