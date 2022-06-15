@@ -1229,7 +1229,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
         sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
         sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
@@ -1344,7 +1344,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
-            sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
+            sb.append("            AND BUSINESS_UNIT IN (:businessUnitList)\n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
         if(changeEventNumber != null && changeEventNumber >= 0) {
@@ -1357,7 +1357,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
-            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
         if("T".equals(showBatchOp)) {
             sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
@@ -1373,7 +1373,11 @@ public class WorkOrderDAO extends BaseDAO {
         //logger.debug(sql);
 
         NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("businessUnit", businessUnit);
+        if (allowQueryLbu) {
+            query.setParameter("businessUnit", businessUnit);
+        } else {
+            query.setParameter("businessUnitList", businessUnitList);
+        }
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
         query.setParameter("planNumber", planNumber);
