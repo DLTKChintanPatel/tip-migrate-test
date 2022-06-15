@@ -1,24 +1,26 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { tmJobTypeFormViewState } from './tmJobTypeFormView.state';
-import {TmJobTypeFormView } from './tmJobTypeFormView.component';
+import { apqVoidFormState } from './apqVoidForm.state';
+import {ApqVoidForm } from './apqVoidForm.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
   imports: [
     FormsModule,
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
+    TipAttachmentBarModule,
     UIRouterModule.forChild({
       states: [
-        tmJobTypeFormViewState
+        apqVoidFormState
       ]
     }),
   ],
-  declarations: [TmJobTypeFormView]
+  declarations: [ApqVoidForm]
 })
-class TmJobTypeFormViewModule { }
+class ApqVoidFormModule { }
 
-export { TmJobTypeFormViewModule };
+export { ApqVoidFormModule };

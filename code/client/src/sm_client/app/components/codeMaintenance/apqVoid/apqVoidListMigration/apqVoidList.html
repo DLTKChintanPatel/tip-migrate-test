@@ -1,19 +1,15 @@
 <!-- --ignore-html-conversion -->
-<div role="tabpanel" class="tab-pane active" id="tab_apqvoidlist">
-
-    <div id="apqListGrid" class="white-bk margin-betn-divs">
-         <tipgrid
-            gridcontainer="apqVoidGridContainer"
-            gridconfig="apqVoidGridConfig"
-            results="domain.originalGridData"
-            stategenericname="apqVoidListGenericName"
-            selectedgridlayoutconfig="selectedGridLayoutConfig[apqVoidGridContainer]" 
-            lang="vari[0]"
-            securitygroups="securityGroups"
-            savestate="saveGridConfigOkClick" 
-            deletestate="onGridConfigDeleteClick" 
-            pagescope="vm">
-        </tipgrid>
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid-angular
+            [gridContainer]="apqVoidListGridContainer"
+            [gridConfig]="apqVoidListGridConfig"
+            [results]="originalGridData"
+            [stateGenericName]="apqVoidListGenericName"
+            [gridHelper]="apqVoidGridHelper"
+            [lang]="vari[0]">
+        </tip-grid-angular>
+        </div>
     </div>
-
 </div>

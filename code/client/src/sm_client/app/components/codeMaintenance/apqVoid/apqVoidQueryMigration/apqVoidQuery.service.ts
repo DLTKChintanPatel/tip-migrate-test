@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/jobTypeListRequestDTO.model';
+import { ApqVoidDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDataRequestDTO.model';
 
 
 @Injectable({
@@ -11,20 +11,18 @@ import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
   })
   
 
-export class TmJobTypeQueryService {
+export class ApqVoidQueryService {
     angularDataService: AngularDataService;
  
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
   
-
-    getTmJobTypeList(params: JobTypeListRequestDTO) {
-        return this.angularDataService.getTmJobTypeList(params).pipe(
+    runQuery(params: ApqVoidDataRequestDTO) {
+        return this.angularDataService.getApqVoidList(params).pipe(
             map(response => response.body)
-          );
+        );
     }
-
 }
 
 

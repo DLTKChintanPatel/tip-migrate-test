@@ -4,39 +4,63 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 @Injectable({
     providedIn: 'root',
   })
-  export class TmJobTypeListService {
+  export class ApqVoidListService {
  
     constructor() {
     }
     getListGridColumns(lang: Map<string, string>) {
       let columns : Array<TipGridColumn> = [
-          {
-              "alignment": 'center',
-              "dataField": 'jobCode',
-              "caption":   lang["JOB_CODE"]
-          },
-          {
-              "alignment": 'center',
-              "dataField": 'jobCodeDesc',
-              "caption":   lang["DESCRIPTION"]
-          },
-          {
-              "alignment": 'center',
-              "dataField": 'businessUnit',
-              "caption":   lang["BUSINESS_UNIT"]
-          },
-          {
-              "alignment": 'center',
-              "dataField": 'revisedBy',
-              "caption":   lang["REVISED_BY"]
-          },
-          {
-              "alignment": 'center',
-              "dataType":  'date',
-              "dataField": 'dateRevised',
-              "format":    'MM/dd/yyyy HH:mm:ss',
-              "caption":   lang["DATE_REVISED"]
-          }
+        {
+            "alignment": 'center',
+            "dataField": 'apqnumber',
+            "caption":   lang["APQ_NUMBER"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'apqType',
+            "caption":   lang["APQ_TYPE"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'apqStatus',
+            "caption":   lang["APQ_STATUS"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'apqPn',
+            "caption":   lang["PART_NUMBER"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'apqPo',
+            "caption":   lang["PO_NUMBER"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'apqSummary',
+            "caption":   lang["SUMMARY"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'apqWhoResp',
+            "caption":   lang["ASSIGNED_TO"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang["REVISED_BY"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "caption":   lang["DATE_REVISED"],
+            "dataType":  'date'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang["BUSINESS_UNIT"]
+        }
       ];
       return columns;
   }

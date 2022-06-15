@@ -1,4 +1,4 @@
-// LINT_TAG C6EAFC85ADE9E769190903DE90F090DBA9C0E81F053949C1909849DE4D408665
+// LINT_TAG 46E21F43F28A7EFAF69F21C0E920BE550506DAACD9E1584DA50CED5417159D06
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,7 +26,7 @@ class APQVoidController extends ComponentController {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
             this.warningMessage = "You are not authorized to access APQ Void";
-            this.$state.go('error', { "data": this.warningMessage });
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         }
 
         if (!this.$state.previousState.name.includes("app.apqvoid")) {
@@ -53,9 +53,9 @@ class APQVoidController extends ComponentController {
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.apqvoid.' + pageName;
         if (reloadPage) {
-            this.$state.go(pagePath, params, { "reload": pagePath });
+            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
         } else {
-            this.$state.go(pagePath, params);
+            this.uiRouter.stateService.go(pagePath, params);
         }
     }
 
@@ -72,25 +72,25 @@ class APQVoidController extends ComponentController {
     firstRecord() {
         this.domain.currentRecordIndex = 0;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     prevRecord() {
         this.domain.currentRecordIndex--;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     nextRecord() {
         this.domain.currentRecordIndex++;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     lastRecord() {
         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 }
 export default APQVoidController;

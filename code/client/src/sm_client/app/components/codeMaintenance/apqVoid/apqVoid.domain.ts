@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/TmJobCode.model';
-import {EventQueueService} from '../../../../../appEvent/event.queue.service';
-import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-export type TmJobTypeDomainEventTypes = 'CREATE_DATA' |
-    'RECORD_CHANGED' |
+import { ApqVoidDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDTO.model';
+import {EventQueueService} from '../../../appEvent/event.queue.service';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+export type ApqVoidDomainEventTypes = 'CREATE_DATA' |
+    'APQ_VOID_CHANGED' |
     'CANCEL_DATA' |
     'SAVE_DATA' | 
     'DELETE_DATA';
@@ -16,14 +16,14 @@ const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
-export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes, any> implements DomainInterface{
+export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
-    originalGridData: (TmJobCode) [];
-    currentGridResults: (TmJobCode) [];
+    originalGridData: (ApqVoidDTO) [];
+    currentGridResults: (ApqVoidDTO) [];
     booleanFields: (string)[];
-    currentSelectedRecord: TmJobCode;
+    currentSelectedRecord: ApqVoidDTO;
     saveDataDisable: boolean;
     currentRecordIndex: number;
     newRecord: any;
@@ -37,7 +37,7 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
     mapSource?: DataSource;
     recordEdited: any;
     usingChildren: boolean;
-    viewOnly: boolean;
+    readOnly: boolean;
     constructor() {
         super();
         this.clear();
@@ -66,15 +66,15 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TmJobCode[]) {
+    setOriginalGridData(originalGridData: ApqVoidDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TmJobCode[]) {
+    setCurrentGridResults(currentGridResults: ApqVoidDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TmJobCode) {
+    setCurrentSelectedRecord(currentSelectedRecord: ApqVoidDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

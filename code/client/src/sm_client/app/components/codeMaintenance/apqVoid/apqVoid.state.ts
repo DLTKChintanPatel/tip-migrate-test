@@ -1,9 +1,9 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import { TmJobType }  from './tmJobType.component';
+import { ApqVoid }  from './apqVoid.component';
 
-export const tmJobTypeState: Ng2StateDeclaration = { 
-  name: "app.trainingmanagement.tmjobtype",
-  url: "/tmjobtype",
-  component: TmJobType,
+export const apqVoidState: Ng2StateDeclaration = { 
+  name: "app.apqvoid",
+  url: "/apqvoid",
+  component: ApqVoid,
   abstract: true
 };

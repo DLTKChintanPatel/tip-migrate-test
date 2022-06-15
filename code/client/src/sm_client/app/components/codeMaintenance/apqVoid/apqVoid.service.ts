@@ -3,7 +3,7 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/jobTypeListRequestDTO.model';
 
 @Injectable({
@@ -11,7 +11,7 @@ import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 })
   
 
-export class TmJobTypeService {
+export class ApqVoidService {
     angularDataService: AngularDataService;
  
     constructor(angularDataService: AngularDataService) {

@@ -4,73 +4,41 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import DataService from '../../../../../common/dataservice/dataService';
-import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { TmJobTypeDomain } from './tmJobType.domain';
-import {TmJobTypeService} from './tmJobType.service';
-import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { ApqVoidDomain } from './apqVoid.domain';
+import {ApqVoidService} from './apqVoid.service';
+import { ApqVoidCommonController } from './apqVoidCommon.controller';
 import $log from 'hlog';
-import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 
 
 @Component({
-	selector: 'tm-job-type',
-    templateUrl: './tmJobType.html'
+	selector: 'apq-void',
+    templateUrl: './apqVoid.html'
   })
 
-  export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeService: TmJobTypeService;
+  export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
+    apqVoidService: ApqVoidService;
     dataService: DataService;
     vari: any[];
-    domain: TmJobTypeDomain;
+    domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(tmJobTypeService: TmJobTypeService, dataService: DataService,
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+    constructor(apqVoidService: ApqVoidService, dataService: DataService,
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmJobType", tmJobTypeService,dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, rootScope);
-        this.domain = tmJobTypeDomain;
+        super("apqVoid", apqVoidService,dataService,messageDialogBoxService, uiRouter, apqVoidDomain, rootScope);
+        this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.tmJobTypeService = tmJobTypeService;
+        this.apqVoidService = apqVoidService;
         this.vari = this.dataService.returnLanguage();
-
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.APQfrmApqVoid1079
-            && this.userData.menuAccessMap.APQfrmApqVoid1079.accessType != 'N') {
-            let access = this.userData.menuAccessMap.APQfrmApqVoid1079.accessType;
-            if (access == 'E') {
-                this.domain.readOnly = false;
-            } else if (access == 'V') {
-                this.domain.readOnly = true;
-            }
-        } else {
-            // access state error, you shouldn't have gotten here
-            this.domain.readOnly = true;
-            this.warningMessage = "You are not authorized to access APQ Void";
-            this.$state.go('error', { "data": this.warningMessage });
-        }
-
-        if (!this.$state.previousState.name.includes("app.apqvoid")) {
-            this.domain.clear();
-        }
 
         super.activate();
 
-        $scope.$on('tip:logout', (event) => {
-            $log.info("APQVoidController tip:logout", event);
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
     }
 
     ngOnDestroy(): void {
@@ -85,15 +53,6 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     }
 
 
-    navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.apqvoid.' + pageName;
-        if (reloadPage) {
-            this.$state.go(pagePath, params, { "reload": pagePath });
-        } else {
-            this.$state.go(pagePath, params);
-        }
-    }
-
     allowPrev() {
         return (this.domain.originalGridData && this.domain.originalGridData.length > 0
             && this.domain.currentRecordIndex > 0) ? true : false;
@@ -107,25 +66,24 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     firstRecord() {
         this.domain.currentRecordIndex = 0;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     prevRecord() {
         this.domain.currentRecordIndex--;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     nextRecord() {
         this.domain.currentRecordIndex++;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     lastRecord() {
         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        this.scope.$broadcast('APQ_VOID_CHANGED');
+        this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 }
-export default APQVoidController;

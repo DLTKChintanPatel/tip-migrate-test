@@ -1,9 +1,9 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { tmJobTypeQueryState } from './tmJobTypeQuery.state';
-import { TmJobTypeQuery } from './tmJobTypeQuery.component';
+import { apqVoidQueryState } from './apqVoidQuery.state';
+import { ApqVoidQuery } from './apqVoidQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common'; 
 
@@ -15,12 +15,12 @@ import { CommonModule } from '@angular/common';
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
-        tmJobTypeQueryState
+        apqVoidQueryState
       ]
     }),
   ],
-  declarations: [TmJobTypeQuery]
+  declarations: [ApqVoidQuery]
 })
-class TmJobTypeQueryModule { }
+class ApqVoidQueryModule { }
 
-export { TmJobTypeQueryModule };
+export { ApqVoidQueryModule };

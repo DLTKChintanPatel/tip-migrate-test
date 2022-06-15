@@ -1,82 +1,45 @@
-import DataService from '../../../../../common/dataservice/dataService';
+import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
-import {TmJobTypeDomain} from './tmJobType.domain';
-import BaseComponentController from '../../../../baseComponent.controller';
-import lodash from 'lodash';
-import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
-import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
+import {ApqVoidDomain} from './apqVoid.domain';
+import BaseComponentController from '../../baseComponent.controller';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+
  
  
-export class TmJobTypeCommonController extends BaseComponentController {
+export class ApqVoidCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
-    tmJobTypeService: any;
-    domain: TmJobTypeDomain;
+    apqVoidService: any;
+    domain: ApqVoidDomain;
  
-    constructor(name: string,tmJobTypeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, rootScope: any) {
-        super(name, dataService, uiRouter, tmJobTypeDomain, rootScope);
-        this.domain = tmJobTypeDomain;
-        this.tmJobTypeService = tmJobTypeService;
+    constructor(name: string,apqVoidService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, rootScope: any) {
+        super(name, dataService, uiRouter, apqVoidDomain, rootScope);
+        this.domain = apqVoidDomain;
+        this.apqVoidService = apqVoidService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
     setAccess() {
-        this.validateUnAuthorizedAccess("TMfrmTMJobCode575", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.TMfrmTMJobCode575 && this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
-                this.domain.viewOnly = true;
-            } else {
-                this.domain.viewOnly = false;
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.APQfrmApqVoid1079
+            && this.userData.menuAccessMap.APQfrmApqVoid1079.accessType != 'N') {
+            let access = this.userData.menuAccessMap.APQfrmApqVoid1079.accessType;
+            if (access == 'E') {
+                this.domain.readOnly = false;
+            } else if (access == 'V') {
+                this.domain.readOnly = true;
             }
         } else {
-            this.domain.viewOnly = true;
+            // access state error, you shouldn't have gotten here
+            this.domain.readOnly = true;
+            this.warningMessage = "You are not authorized to access APQ Void";
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         }
     }
-    navToListTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypelist');
-    }
-
-    navToQueryTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypequery');
-    }
-
-    navToFormViewTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypeformview');
-    }
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent('RECORD_CHANGED');
-    }
-    saveData(record) {
-        record = lodash.cloneDeep(record);
-        record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
-        let params = {
-            "isNew":         this.domain.newRecord,
-            "jobTypeRecord": record,
-            "businessUnit":  this.userData.businessUnit
-        };
-
-        this.tmJobTypeService.saveUpdateTmJobCode( params )
-            .subscribe( data => {
-                $log.info( 'tmjobCode: ', data );
-                if ( data.message ) {
-                    let message = this.getVariMessage(data.message);
-                    // DUPLICATE_RECORD_IN_OTHER_BU
-                    message = message.replace("%1%", this.vari[0].JOB_CODE);
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.currentSelectedRecord = data.jobTypeRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.jobTypeRecord );
-                        this.domain.currentGridResults.push(data.jobTypeRecord);
-                        this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex])] = data.jobTypeRecord;
-                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.jobTypeRecord;
-                    }
-                    this.domain.saveCancel();
-                    this.domain.dispatchEvent('RECORD_CHANGED');
-                }
-            } );
+    navigateToPage(pageName, params, reloadPage) {
+        let pagePath = 'app.apqvoid.' + pageName;
+        if (reloadPage) {
+            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+        } else {
+            this.uiRouter.stateService.go(pagePath, params);
+        }
     }
 }

@@ -1,24 +1,26 @@
 // LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
-import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
-import { TmJobTypeDomain } from '../tmJobType.domain';
-import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { ApqVoidFormService } from './apqVoidForm.service';
+import { ApqVoidDomain } from '../apqVoid.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
-import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
+import { ApqVoidCommonController } from '../apqVoidCommon.controller';
+import $log from 'hlog';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
-	selector: 'tm-job-type-form-view',
-	templateUrl: './tmJobTypeFormView.html'
+	selector: 'apq-void-form-view',
+	templateUrl: './apqVoidForm.html'
   })
 
-  export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeFormViewService: TmJobTypeFormViewService;
+  export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
+    apqVoidFormService: ApqVoidFormService;
     dataService: DataService;
-    domain: TmJobTypeDomain;
+    domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     record: any;
@@ -27,22 +29,22 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
-    constructor(tmJobTypeFormViewService: TmJobTypeFormViewService, dataService: DataService,
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+    userData: any;
+    query: any;
+    criticalView: any;
+    commentsAttachSettings?: TipAttachmentSettings;
+    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    constructor(apqVoidFormService: ApqVoidFormService, dataService: DataService,
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmJobTypeFormView",tmJobTypeFormViewService, dataService, messageDialogBoxService,uiRouter, tmJobTypeDomain, rootScope);
-        this.tmJobTypeFormViewService = tmJobTypeFormViewService;
+        super("apqVoidForm",apqVoidFormService, dataService, messageDialogBoxService,uiRouter, apqVoidDomain, rootScope);
+        this.apqVoidFormService = apqVoidFormService;
         this.dataService = dataService;
-        this.domain = tmJobTypeDomain;
+        this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-
         this.initialize();
-
-        var self = this;
-        $scope.$on( 'APQ_VOID_CHANGED', function () {
-            self.changeSelectedRow();
-        } );
+        this.setAccess();
     }
 
     ngOnDestroy(): void {
@@ -50,49 +52,33 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
-        });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.subscribeToEventQueueService(this.domain, "APQ_VOID_CHANGED", () => {
+            this.changeSelectedRow();
         });
+    }
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            if (this.record.jobCode && this.record.jobCode != "") {
-                this.saveData(this.record);
-            } else {
-                let warnningMessage = this.getVariMessage("ENTER_VALID_JOB_CODE");
-                this.messageDialogBoxService.show(warnningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-
-        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        });
-        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-            this.record = [];
-            this.record = {
-                "businessUnit": this.userData.businessUnit,
-            };
-        });
-        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        });
+    ngAfterViewInit(): void {
+        this.setMemoAndAttachment();
     }
 
     initialize() {
         $log.info("initialize domain", this.domain);
         if ( this.domain ) {
-            this.query = angular.copy(this.domain.currentSelectedRecord);
+            this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
             this.query = {};
         }
-
+        this.setMemoAndAttachment();
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.assignUILayoutDataSources(this.criticalView);
+        //let combinedArrayOfAllSection = [ this.criticalView ];
+       // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+       // this.assignUILayoutDataSources(this.criticalView);
+    }
+
+    setMemoAndAttachment() {
+        //this.getCommentsMemoText();
+        this.getVoidAttachmentSetting();
     }
 
     defaultUiFields () {
@@ -245,7 +231,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
-                    angular.element('#voidCommentModal').modal('show');
+                    showModal('#voidCommentModal');
                 }
             });
     }
@@ -270,17 +256,19 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     }
 
     voidCommentCancel() {
-        cancelAttachmentBars([ this.commentsAttachSettings ]).then(() => {
-            angular.element('#voidCommentModal').modal('hide');
-            this.query.voidComment = "";
-        });
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+            .then(() => {
+                hideModal('#voidCommentModal');
+                this.query.voidComment = "";
+            })
     }
 
     voidCommentOK() {
-        saveAttachmentBars([ this.commentsAttachSettings ]).then(() => {
-            angular.element('#voidCommentModal').modal('hide');
-            this.doVoid();
-        });
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+            .then(() => {
+                hideModal('#voidCommentModal');
+                this.doVoid();
+            });
     }
 
     removeCurrentRecord() {
@@ -288,7 +276,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         if ( this.domain.originalGridData.length > 0 ) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-            this.query = angular.copy(this.domain.currentSelectedRecord);
+            this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
             this.domain.currentRecordIndex = -1;
             this.domain.currentSelectedRecord = {};
@@ -302,7 +290,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
 
     doVoid() {
         var self = this;
-        this.apqVoidFormService.voidApq(this.query).then( data=>{
+        this.apqVoidFormService.voidApq(this.query).subscribe( data=>{
             if ( data.message ) {
                 let warningMessage = self.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -319,18 +307,16 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         });
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
-        editorConfig.readOnly = 'false';
-        editorConfig.bindingOptions = {
-            "value":    'query.voidComment',
-            "readOnly": 'false',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
+    // getEditorConfig() {
+    //     let self = this;
+    //     let editorConfig = this.getDefaultHtmlEditorConfig();
+    //     editorConfig.height = 350;
+    //     editorConfig.readOnly = 'false';
+    //     editorConfig.bindingOptions = {
+    //         "value":    'query.voidComment',
+    //         "readOnly": 'false',
+    //         "disabled": 'false'
+    //     };
+    //     return editorConfig;
+    // }
 }
-
-export default apqVoidFormController;

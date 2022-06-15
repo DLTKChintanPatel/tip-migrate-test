@@ -1,8 +1,8 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import {TmJobTypeFormView} from './tmJobTypeFormView.component';
+import {ApqVoidForm} from './apqVoidForm.component';
 
-export const tmJobTypeFormViewState: Ng2StateDeclaration = { 
-  name: "app.trainingmanagement.tmjobtype.tmjobtypeformview",
-  url: "/tmjobtypeformview",
-  component: TmJobTypeFormView
+export const apqVoidFormState: Ng2StateDeclaration = { 
+  name: "app.apqvoid.apqvoidform",
+  url: "/apqvoidform",
+  component: ApqVoidForm
 };

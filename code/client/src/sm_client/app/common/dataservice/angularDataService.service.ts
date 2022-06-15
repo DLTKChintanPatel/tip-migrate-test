@@ -208,6 +208,10 @@ import { SaveCodeMaintenanceDepartmentListRequestDTO } from "./dto/saveCodeMaint
 import { CodeMaintenanceDepartmentListResponseDTO } from "./dto/codeMaintenanceDepartmentListResponseDTO.model";
 import { GtToolClassRequestDTO } from './dto/GtToolClassRequestDTO.model';
 import { GtToolClassResponseListDTO } from './dto/GtToolClassResponseListDTO.model';
+import { ApqVoidDataRequestDTO } from './dto/apqVoidDataRequestDTO.model';
+import { ApqVoidDataResponseDTO } from './dto/apqVoidDataResponseDTO.model';
+import { ApqVoidRequestDTO } from './dto/apqVoidRequestDTO.model';
+import { ResultDTO } from './dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -734,5 +738,13 @@ export class AngularDataService {
 
     listAssetClassification(params: GtToolClassRequestDTO) {
         return this.doPut<GtToolClassResponseListDTO>('cm/getAssetClassification', params).pipe(map(response => response.body));
+    }
+
+    getApqVoidList(params: ApqVoidDataRequestDTO) {
+        return this.doPut<ApqVoidDataResponseDTO>('apq/getApqVoidData', params);
+    }
+
+    voidApq(params: ApqVoidRequestDTO) {
+        return this.doPut<ResultDTO>('apq/voidApqDocument', params);
     }
 }

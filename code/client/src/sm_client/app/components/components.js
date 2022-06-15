@@ -1,4 +1,4 @@
-// LINT_TAG A6AECB1214F239D8CFF19241AE9B95A1B65DCF8478E77188AB64221E999B018A
+// LINT_TAG 4FA10CD61CFDA384730205085FB70F02E9CA506C9410438C383192EE244BFEC4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -191,7 +191,6 @@ import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -415,7 +414,6 @@ export default angular.module('app.components', [
     'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
-    apqVoid.name,
     aqpReports.name,
     apqProcessReportType.name,
     apqEscalation.name,

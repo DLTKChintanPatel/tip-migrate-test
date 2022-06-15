@@ -2,26 +2,26 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
-import { TmJobTypeQueryModule } from './tmJobTypeQuery/tmJobTypeQuery.module';
-import { TmJobTypeListModule } from './tmJobTypeList/tmJobTypeList.module';
-import { TmJobTypeFormViewModule } from './tmJobTypeFormView/tmJobTypeFormView.module';
-import { TmJobType }  from './tmJobType.component';
-import { tmJobTypeState } from './tmJobType.state';
+import { ApqVoidQueryModule } from './apqVoidQueryMigration/apqVoidQuery.module';
+import { ApqVoidListModule } from './apqVoidListMigration/apqVoidList.module';
+import { ApqVoidFormModule } from './apqVoidFormMigration/apqVoidForm.module';
+import { ApqVoid }  from './apqVoid.component';
+import { apqVoidState } from './apqVoid.state';
 @NgModule({
   imports: [
     CommonModule,
     UIRouterModule.forChild({
       states: [
-        tmJobTypeState
+        apqVoidState
       ]
     }),
-    TmJobTypeQueryModule,
-    TmJobTypeListModule,
-    TmJobTypeFormViewModule
+    ApqVoidQueryModule,
+    ApqVoidListModule,
+    ApqVoidFormModule
   ],
-  declarations: [ TmJobType ],
+  declarations: [ ApqVoid ],
   entryComponents: []
 })
-class TmJobTypeModule { }
+class ApqVoidModule { }
 
-export { TmJobTypeModule };
+export { ApqVoidModule };

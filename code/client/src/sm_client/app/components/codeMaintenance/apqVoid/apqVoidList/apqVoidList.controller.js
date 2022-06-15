@@ -1,4 +1,4 @@
-// LINT_TAG 7E68E2D0217F463F9EBAE6F52789DE1E0E785A68E95FC159AE0402A0A647255E
+// LINT_TAG 81978058A29D69A7C8E4079386FE8170C17E92AD9DF48C12E6A313E3F66AAADE
 'use strict';
 import $log from 'hlog';
 import apqVoidController from '../apqVoid.controller';
@@ -92,7 +92,7 @@ class apqVoidListController extends apqVoidController {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab(e);
+                    self.navToFormTab(e);
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                     self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
@@ -120,7 +120,7 @@ class apqVoidListController extends apqVoidController {
         dataGrid.repaintRows([ this.domain.currentRecordIndex ]);
     }
 
-    navToFormViewTab() {
+    navToFormTab() {
         this.navigateToPage("apqvoidform", null, false);
     }
 }

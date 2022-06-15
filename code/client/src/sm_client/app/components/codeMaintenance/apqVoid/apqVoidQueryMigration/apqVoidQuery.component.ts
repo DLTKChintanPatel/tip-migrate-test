@@ -1,45 +1,45 @@
 // LINT_TAG 917621ED8B8AAAD89BDFDEE97BAE730929830F310053FEB36FA4B7E43A154C9
 'use strict';
-import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
-import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
+import { ApqVoidQueryService } from './apqVoidQuery.service';
+import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import DataService from '../../../../../../common/dataservice/dataService';
-import {UIRouter} from '@uirouter/angular';
-import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { TmJobTypeDomain } from '../tmJobType.domain';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter} from '@uirouter/angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { ApqVoidDomain } from '../apqVoid.domain';
 import $log from 'hlog';
 
 
 @Component({
-	selector: 'tm-job-type-query',
-	templateUrl: './tmJobTypeQuery.html'
+	selector: 'apq-void-query',
+	templateUrl: './apqVoidQuery.html'
   })
-  export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeQueryService: TmJobTypeQueryService;
+  export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
+    apqVoidQueryService: ApqVoidQueryService;
     dataService: DataService;
     vari: any[];
-    domain: TmJobTypeDomain;
+    domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(tmJobTypeQueryService: TmJobTypeQueryService, dataService: DataService, 
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmJobTypeQuery",tmJobTypeQueryService, dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, rootScope) {
-        this.tmJobTypeQueryService = tmJobTypeQueryService;
+    query: any;
+    criticalView: ({ id: string; elementType: string; displayLabelID: string; showLabel: boolean; isVisible: boolean; isReadOnly: boolean; isRequired: boolean; drawRedBorder: boolean; dataSourceName: string; bindValue: string; maxlength: number; helpdoc_key: string; dropdownselection?: undefined; allOpenEventName?: undefined; clearEventName?: undefined; } | { id: string; elementType: string; displayLabelID: string; showLabel: boolean; isVisible: boolean; isReadOnly: boolean; isRequired: boolean; drawRedBorder: boolean; dataSourceName: string; dropdownselection: string; bindValue: string; allOpenEventName: string; maxlength: number; clearEventName: string; helpdoc_key?: undefined; })[];
+    constructor(apqVoidQueryService: ApqVoidQueryService, dataService: DataService, 
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("apqVoidQuery",apqVoidQueryService, dataService,messageDialogBoxService, uiRouter, apqVoidDomain, rootScope);
+        this.apqVoidQueryService = apqVoidQueryService;
         this.dataService = dataService;
-        this.domain = tmJobTypeDomain;
+        this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);
         this.initialize();
+        this.setAccess();
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -49,12 +49,14 @@ import $log from 'hlog';
     initialize() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.assignUILayoutDataSources(this.criticalView);
+       // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+       // this.assignUILayoutDataSources(this.criticalView);
     }
 
     newQuery() {
-        let obj = {};
+        let obj = {
+            "statusList": [],
+        };
         obj.statusList = this.buildStatusList();
         return obj;
     }
@@ -143,7 +145,7 @@ import $log from 'hlog';
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
-        this.apqVoidQueryService.runQuery(params).then(data => {
+        this.apqVoidQueryService.runQuery(params).subscribe(data => {
             $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
@@ -179,4 +181,4 @@ import $log from 'hlog';
     }
 }
 
-export default APQVoidQueryController;
+
