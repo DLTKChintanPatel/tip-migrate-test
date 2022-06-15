@@ -13,11 +13,7 @@ public class RecordLockQueryRequestDTO {
     private Long lockSn;
     private String lockValue;
     private String lockBy;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lockDateFrom;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lockDateTo;
     private String moduleCode;
     private String recordLocked;
