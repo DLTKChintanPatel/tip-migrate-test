@@ -41,6 +41,7 @@ import { TaskCodeModule } from "./taskCode1/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
+import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
 
 
 @NgModule({
@@ -85,7 +86,8 @@ import { CustomerTypeModule } from "./customerType/customerType.module";
     SubscriptionIdentifierModule,
     DepartmentModule,
     WorkShiftModule,
-    CustomerTypeModule
+    TitleOccupationModule,
+    CustomerTypeModule,
   ],
   entryComponents: []
 })

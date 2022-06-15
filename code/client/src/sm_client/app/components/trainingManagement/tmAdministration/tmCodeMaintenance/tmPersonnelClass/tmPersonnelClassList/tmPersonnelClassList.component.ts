@@ -50,6 +50,7 @@ import lodash from 'lodash';
         this.uiRouter = uiRouter;
         this.dataService = dataService;
         this.vari = this.dataService.languageObject;
+        this.setAccess();
     }
     ngOnDestroy(): void {
         super.onDestroy();

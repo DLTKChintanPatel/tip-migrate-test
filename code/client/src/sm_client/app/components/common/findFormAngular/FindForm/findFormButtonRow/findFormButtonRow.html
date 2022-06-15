@@ -12,7 +12,7 @@
             <button class="btn btn-default " type="button" (click)="cancelClicked()" [attr.title]="lang.CANCEL">
                 <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
             </button>
-            <button type="button" class="btn btn-primary" (click)="okClicked()" [attr.title]="lang.OK">
+            <button type="button" class="btn btn-primary" (click)="okClicked()" [disabled]="isOkDisable" [attr.title]="lang.OK">
                 <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
             </button>
         </div>

@@ -212,6 +212,18 @@ import { CustomerTypeListResponseDTO } from './dto/customerTypeListResponseDTO.m
 import { CustomerTypeListRequestDTO } from './dto/customerTypeListRequestDTO.model';
 import { CustomerTypeUpdateRequestDTO } from './dto/customerTypeUpdateRequestDTO.model';
 import { CustomerTypeUpdateResponseDTO} from './dto/customerTypeUpdateResponseDTO.model';
+import { TitleOccupationQueryRequestDTO } from './dto/titleOccupationQueryRequestDTO.model';
+import { TitleOccupationQueryResponseDTO } from './dto/titleOccupationQueryResponseDTO.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from './dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { GetPersonnelTitleDTO } from './dto/getPersonnelTitleDTO.model';
+import { FindFormProjectListRequestDTO } from "./dto/findFormProjectListRequestDTO.model";
+import { FindFormProjectListResponseDTO } from "./dto/findFormProjectListResponseDTO.model";
+import { FindFormCountryCodeListRequestDTO } from './dto/FindFormCountryCodeListRequestDTO.model';
+import { FindFormCountryCodeListResponseDTO } from './dto/FindFormCountryCodeListResponseDTO.model';
+import { GtToolCriticalityRequestDTO } from './dto/gtToolCriticalityRequestDTO.model';
+import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityResponseListDTO.model';
+import { TmCourseTemplateListRequestDTO } from './dto/TmCourseTemplateListRequestDTO.model';
+import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model'; 
 
 @Injectable({
     providedIn: 'root',
@@ -746,5 +758,29 @@ export class AngularDataService {
 
     updateSaveCustomerType(params: CustomerTypeUpdateRequestDTO) {
         return this.doPut<CustomerTypeUpdateResponseDTO>('cm/updateSaveCustomerType', params);
+    }
+
+    getTitleOccupationQueryResult(params: TitleOccupationQueryRequestDTO) {
+        return this.doPut<TitleOccupationQueryResponseDTO>('getTitleOccupationQueryResult', params);
+    }
+
+    saveOrUpdateTitleOccupationData(params: SaveOrUpdateTitleOccupationRequestDTO) {
+        return this.doPut<GetPersonnelTitleDTO>('saveOrUpdateTitleOccupationData', params);
+    }
+
+    getProjectList(params : FindFormProjectListRequestDTO) {
+        return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModule', params).pipe(map(response => response.body));
+    }
+
+    findCountryCodeList(params: FindFormCountryCodeListRequestDTO) {
+        return this.doPut<FindFormCountryCodeListResponseDTO>('find/countryCode', params).pipe(map(response => response.body));
+    }
+
+    listAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseListDTO>("cm/assetCriticality", params).pipe(map(response => response.body));
+    }
+
+    getTmCourseTemplateList(params: TmCourseTemplateListRequestDTO) {
+        return this.doPut<TmCourseTemplateListResponseDTO>("find/getTmCourseTemplateList", params).pipe(map(response => response.body));
     }
 }

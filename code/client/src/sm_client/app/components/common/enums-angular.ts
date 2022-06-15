@@ -139,6 +139,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CH Customer Type
   CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER = 'chCustomerTypeListGridContainer',
   CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME = 'chCustomerTypeListGridGenericName',
+
+  // AC > Title/Occupation
+  TITLE_OCCUPATION_LIST_GRID_CONTAINER = 'titleOccupationListGridContainer',
+  TITLE_OCCUPATION_LIST_GENERIC_NAME = 'titleOccupationListGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

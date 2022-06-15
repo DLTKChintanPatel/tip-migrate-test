@@ -193,7 +193,10 @@
     </div>
 </div>
 
-<!-- <tipcountrycodefindform lang="vari[0]" pagescope="vm"></tipcountrycodefindform> -->
+
+<tip-country-code-find-form 
+    [lang]="vari[0]" (onOkClicked)="countryCodeGridClickOK($event)"> 
+</tip-country-code-find-form>
 
 <div class="modal" id="warningManufacturerForm" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
