@@ -7,7 +7,8 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class FindFormButtonRowComponent {
     @Input() lang: any;
     @Input() forTab: string;
-    
+    @Input() isOkDisable: boolean;
+
     @Output() onCancelClicked = new EventEmitter();
     @Output() onClearClicked= new EventEmitter();
     @Output() onQueryClicked= new EventEmitter();

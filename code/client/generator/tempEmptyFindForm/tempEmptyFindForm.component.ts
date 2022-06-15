@@ -84,6 +84,10 @@ export class TempEmptyFindFormComponent implements OnInit {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
 }
 
 type FindFormDataType = {
