@@ -118,7 +118,7 @@ import { ProcessCodeListRequestDTO } from './dto/processCodeListRequestDTO.model
 import { ProcessCodeListResponseDTO } from './dto/processCodeListResponseDTO.model';
 import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.model';
 import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
-import { ClassCodeListRequestDTO } from './dto/classCodeListReqeustDTO.model';
+import { ClassCodeListRequestDTO } from './dto/classCodeListRequestDTO.model';
 import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
 import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
 import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';
@@ -895,6 +895,11 @@ export class AngularDataService {
     listAssetLimitation(params: AssetLimitationRequestDTO) {
         return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params).pipe(map(response => response.body));
     }
+
+    getClassCodeFindFormList(params: ClassCodeListRequestDTO) {
+        return this.doPut<ClassCodeListResponseDTO>("cm/getClassCodeList", params).pipe(map(response => response.body));
+    }
+
 }
 
  
