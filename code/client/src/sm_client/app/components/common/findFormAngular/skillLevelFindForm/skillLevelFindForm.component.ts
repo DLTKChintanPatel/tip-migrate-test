@@ -136,8 +136,6 @@ export class SkillLevelFindFormComponent implements OnInit {
             "businessUnit":     this.userData.businessUnit
         };
 
-        console.log(params, "params");
-
         this.gridInfo.gridData = [];
 
         this.angularDataService.findSkillLevelList(params).subscribe(data =>{

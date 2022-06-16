@@ -232,6 +232,11 @@ import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO
 import { FindFormSkillLevelResponseDTO }  from './dto/findFormSkillLevelResponseDTO.model'
 import { GtToolFamilyRequestDTO } from './dto/gtToolFamilyRequestDTO.model';
 import { GtToolFamilyResponseListDTO } from './dto/gtToolFamilyResponseListDTO.model';
+import { FindFormSkillPersonnelRequestDTO } from './dto/findFormSkillPersonnelRequestDTO.model';
+import { FindFormSkillPersonnelResponseDTO } from './dto/findFormSkillPersonnelResponseDTO.model';
+import { SourceCodeFindFormRequestDTO } from "./dto/sourceCodeFindFormRequestDTO.model"
+import {  SourceCodeFindFormResponseDTO } from "./dto/sourceCodeFindFormResponseDTO.model";
+
 
 
 @Injectable({
@@ -806,6 +811,20 @@ export class AngularDataService {
     } 
     getAssetFamilyList(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseListDTO>('cm/getToolFamilyList', params).pipe(map(response => response.body));
+    }
+     
+   
+    findSkillPersonnelList(params: FindFormSkillPersonnelRequestDTO) {
+        return this.doPut<FindFormSkillPersonnelResponseDTO>('find/getSkillPersonnel', params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    findSourceCodeList(params: SourceCodeFindFormRequestDTO) {
+        return this.doPut<SourceCodeFindFormResponseDTO>('find/sourceCode', params).pipe(
+            map(response => response.body)
+        )
+
     }
     
 }
