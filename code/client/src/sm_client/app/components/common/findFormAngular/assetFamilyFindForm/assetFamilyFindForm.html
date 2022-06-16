@@ -1,0 +1,39 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_ASSET_FAMILY}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findAssetFamily()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="assetFamilyGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findAssetFamily()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findAssetFamilyQuery" class="tabcontent white-bk" style="display: block;" (keyup)="$event.keyCode == 13 && findAssetFamily()">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="assetFamily">{{lang.ASSET_FAMILY}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" maxlength="80" class="form-control input-sm " [(ngModel)]="findFormData.assetFamily"  name="none" autocomplete="off"/>
+                </div>
+            </div> 
+            <div class="row">
+                <div class="col-sm-3">
+                    <label for="description">{{lang.DESCRIPTION}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" maxlength="120" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+                </div>
+            </div>     
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickAssetFamilyOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="assetFamilyGridClickCancel()" 
+            (onOkClicked)="clickAssetFamilyOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

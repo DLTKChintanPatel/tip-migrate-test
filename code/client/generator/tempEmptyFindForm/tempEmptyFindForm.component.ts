@@ -32,6 +32,7 @@ export class TempEmptyFindFormComponent implements OnInit {
         this.dataService = dataService;
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
 	}
 
     ngOnInit(): void {
