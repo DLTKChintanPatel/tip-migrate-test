@@ -79,7 +79,7 @@
         <div class="divider">
         </div>
         <span class="padLeft">
-            <button class="smallText enabled" (click)="deleteFile()">{{ vari[0].OK}}
+            <button class="smallText enabled" [disabled]="!selectedAttachment" (click)="deleteFile()">{{ vari[0].OK}}
             </button>
         </span>
         <button class="smallText enabled" (click)="closeMaintenanceMenu()">{{ vari[0].CANCEL}}
@@ -88,3 +88,5 @@
 </dx-popover>
 
 <tip-attachment-bar-link-url [forFileUrl]="forFileUrl" [vari]="vari" [settings]="settings" (saveAttachment)="saveAttachmentTrigger($event)"></tip-attachment-bar-link-url>
+<tip-attachment-bar-file-insert [settings]="settings" [vari]="vari" [attachments]="attachments" (saveAttachment)="saveAttachmentTrigger($event)"></tip-attachment-bar-file-insert>
+<tip-attachment-bar-dm-insert [vari]="vari" [settings]="settings" (saveAttachment)="saveAttachmentTrigger($event)"></tip-attachment-bar-dm-insert>

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 
 @Component({
@@ -7,7 +8,7 @@ import { TipAttachmentBarService } from '../tip-attachment-bar.service';
   styleUrls: ['./tip-attachment-bar-content.component.scss']
 })
 export class TipAttachmentBarContentComponent implements OnInit {
-  @Input() attachments: any[];
+  @Input() attachments: ExtendedTipAttachment[];
   @Input() vari: any[];
   constructor(private attachmentService: TipAttachmentBarService) { }
 

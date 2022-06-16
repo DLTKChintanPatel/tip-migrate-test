@@ -1,0 +1,64 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_SKILL_LEVEL}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="SkillLevel">{{lang.SKILL_LEVEL}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength="10" class="form-control input-sm " [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off" capitalize="true"/>
+            </div>
+        </div>  
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="SkillLevel">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="SkillLevel">{{lang.PREFERRED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <select [(ngModel)]="findFormData.trainingTypeCode" class="form-control">
+                    <option value=''></option>
+                    <option value="O">{{lang.OPTIONAL}}</option>
+                    <option value="M">{{lang.MANDATORY}}</option>
+                </select>
+            </div>
+        </div>   
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="SkillLevel">{{lang.TRAINING_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.trainingType"  name="none" autocomplete="off"/>
+            </div>
+        </div>   
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="SkillLevel">{{lang.SKILL_CLASSIFICATION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.skillClass"  name="none" autocomplete="off"/>
+            </div>
+        </div>        
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list"  (onCancelClicked)="clickCancel()" 
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
