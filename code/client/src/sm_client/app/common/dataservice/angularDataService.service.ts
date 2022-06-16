@@ -245,6 +245,8 @@ import { ApplyDMTemplateRequestDTO } from './dto/applyDMTemplateRequestDTO.model
 import { ApplyDMTemplateResponseDTO } from './dto/applyDMTemplateResponseDTO.model';
 import { AssetLimitationRequestDTO } from './dto/assetLimitationRequestDTO.model';
 import { AssetLimitationResponseListDTO } from './dto/AssetLimitationResponseListDTO.model';
+import { FindPartNumberRequestDTO } from './dto/findPartNumberRequestDTO.model';
+import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -894,6 +896,10 @@ export class AngularDataService {
 
     listAssetLimitation(params: AssetLimitationRequestDTO) {
         return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params).pipe(map(response => response.body));
+    }
+
+    getPartNumberList(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
     }
 }
 
