@@ -11,7 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { UIRouter } from '@uirouter/core';
 import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
-import { CauseCodeFindFormComponent } from '../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component'
+import { CategoryCodeFindFormComponent } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
 
 @Component({
     selector: 'manufacturer-query',
@@ -26,7 +26,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
-    // @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent : CauseCodeFindFormComponent;
+    @ViewChild(CategoryCodeFindFormComponent) temp : CategoryCodeFindFormComponent;
 
     constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -106,12 +106,12 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
 
     openCountryCodeFindForm() {
         // angular.element('#countryCodeQuery').modal('show');
-        this.countryCodeFindFormComponent.showFindForm();
-        // this.causeCodeFindFormComponent.showFindForm();
+        // this.countryCodeFindFormComponent.showFindForm();
+        this.temp.showFindForm('CA');
     }
 
     countryCodeGridClickOK(data) {
-        this.domain.queryData.country = data[0].countryCode;
-        // this.domain.queryData.country = data[0].causeCode;
+        // this.domain.queryData.country = data[0].countryCode;
+        this.domain.queryData.country = data[0].category;
     }
 }

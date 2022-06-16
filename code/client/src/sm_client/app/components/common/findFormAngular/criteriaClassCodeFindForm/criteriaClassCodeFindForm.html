@@ -1,0 +1,49 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CLASSIFICATION_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCriteriaClassCodes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="criteriaClassGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCriteriaClassCodes()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="row equal-margin">
+                <div class="col-sm-4">
+                    <label>{{lang.CLASSIFICATION_CODE}}</label>
+                </div>
+                <div class="col-sm-8">
+                    <input type="text" maxlength="8" class="form-control" [(ngModel)]="findFormData.classification" capitalize="true"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-4">
+                    <label>{{lang.DESCRIPTION}}</label>
+                </div>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-4">
+                    <label>{{lang.CRITICALITY_CODE}}</label>
+                </div>
+                <div class="col-sm-8">
+                    <select class="form-control" [(ngModel)]="findFormData.classCriticalityCode">
+                        <option *ngFor="let option of ['', 'Minor', 'Major', 'Critical']"> {{option}} </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickCriteriaClassOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="criteriaClassGridClickCancel()"
+            (onOkClicked)="clickCriteriaClassOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
