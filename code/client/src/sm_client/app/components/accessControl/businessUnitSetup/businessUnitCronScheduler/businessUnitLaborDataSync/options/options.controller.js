@@ -1,9 +1,10 @@
-// LINT_TAG B92B61A60CB65DA68B41987330D32C92D3128D019D3B7DD2F44F27D46643FFDF
+// LINT_TAG 30DD9A6FD17FC6EDCC17A7EE8F4C93BD5ED9719CBBEED34EC423D590E5E30DF4
 'use strict';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import lodash from 'lodash';
 
-const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
+// const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
+const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 class optionsController extends businessUnitLaborDataSync {
     constructor(businessUnitLaborDataSyncService, dataService, $state, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

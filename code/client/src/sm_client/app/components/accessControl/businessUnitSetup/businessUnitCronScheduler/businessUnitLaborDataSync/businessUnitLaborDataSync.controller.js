@@ -1,11 +1,11 @@
-// LINT_TAG A9314FDFBDA4FA126C4EE4265AB339B18870A88698F891F83790B64C79C01F62
+// LINT_TAG E1154CA6F9410ED6C59E47DAC6EC67282AFBB64F8AD21202F74B6BEF9D5B7424
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 const SERVICE_TYPE = 'CRONS';
 // const AGENT_TYPE = 'PODETAIL';
-const AGENT_TYPE = 'LABORDATASYNC';
+const AGENT_TYPE = 'LaborDataSync';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'

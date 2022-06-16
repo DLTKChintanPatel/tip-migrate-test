@@ -1,4 +1,4 @@
-// LINT_TAG CC5EC2F972A4230E3D9589C24D0AFAE8582FA1225104275C30833645498051CA
+// LINT_TAG B4ED385021FF769E7D9A02D09768ADAB21DF743E9C30773F92479FBDB3C25369
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
@@ -8,7 +8,7 @@ import lodash from 'lodash';
 
 const SERVICE_TYPE = 'CRONS';
 // const AGENT_TYPE = 'PODETAIL';
-const AGENT_TYPE = 'LABORDATASYNC';
+const AGENT_TYPE = 'LaborDataSync';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'

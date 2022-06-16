@@ -1,11 +1,12 @@
-// LINT_TAG 4AB209752383C0CDFD854284125594AA7C04846BF8D3F8A479F3EAF65D739667
+// LINT_TAG CC2E518801387DE7601E2D8383C157405D8E278C7A4714C5EB58B19B5875705C
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import lodash from 'lodash';
 
-const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
+// const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
+const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 class scheduleController extends businessUnitLaborDataSync {
     constructor(businessUnitLaborDataSyncService, dataService, $state, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
