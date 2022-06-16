@@ -4,39 +4,28 @@
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 
 @Component({
 	selector: 'tip-code-maintenance-query',
 	templateUrl: './genericCodeMaintenanceQuery.html'
   })
-export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy {
+export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: any = {};
 	@Input() lang: any;
-	@Input() buIndependent: boolean = false;
     
     @Output() onQuery = new EventEmitter();
 
     dataService: DataService;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("codeMaintenanceQuery", dataService, messageDialogBoxService, uiRouter, rootScope);
+    constructor(dataService: DataService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("codeMaintenanceQuery", dataService, uiRouter, rootScope);
         
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit(this.domain);
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     queryClicked() {
