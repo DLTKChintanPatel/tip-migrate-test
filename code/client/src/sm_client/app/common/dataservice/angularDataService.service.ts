@@ -951,6 +951,10 @@ export class AngularDataService {
     findPartCriticality(params: FindFormPartCriticalityRequestDTO, hideLoadPanel?: any) {
         return this.doPut<FindFormPartCriticalityListResponseDTO>('find/partCriticality', params, hideLoadPanel).pipe(map(response => response.body));
     }
+
+    getFactoryList(params: FactoryCodeListRequestDTO) {
+        return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
+    }
 }
 
  
