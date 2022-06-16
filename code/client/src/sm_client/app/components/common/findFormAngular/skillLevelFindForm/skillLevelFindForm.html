@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="Skill Level Find Form" >
+<find-form [lang]="lang"  modalTitle={{lang.FIND_SKILL_LEVEL}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 

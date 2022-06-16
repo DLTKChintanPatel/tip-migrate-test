@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.model';
+import { ChSource } from '../../../../common/dataservice/domain/chSource.model';
 
 @Component({
   selector: 'tip-source-code-find-form',
