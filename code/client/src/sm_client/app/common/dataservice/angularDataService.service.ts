@@ -230,8 +230,10 @@ import { BinLocationDTO } from './domain/binLocationDTO.model';
 import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
 import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
 import { FindFormSkillLevelResponseDTO }  from './dto/findFormSkillLevelResponseDTO.model'
-
-
+import { FindFormSkillPersonnelRequestDTO } from './dto/findFormSkillPersonnelRequestDTO.model';
+import { FindFormSkillPersonnelResponseDTO } from './dto/findFormSkillPersonnelResponseDTO.model';
+import { SourceCodeFindFormRequestDTO } from "./dto/sourceCodeFindFormRequestDTO.model"
+import {  SourceCodeFindFormResponseDTO } from "./dto/sourceCodeFindFormResponseDTO.model";
 @Injectable({
     providedIn: 'root',
 })
@@ -802,6 +804,19 @@ export class AngularDataService {
             map(response => response.body)
         )
     } 
+
+    findSkillPersonnelList(params: FindFormSkillPersonnelRequestDTO) {
+        return this.doPut<FindFormSkillPersonnelResponseDTO>('find/getSkillPersonnel', params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    findSourceCodeList(params: SourceCodeFindFormRequestDTO) {
+        return this.doPut<SourceCodeFindFormResponseDTO>('find/sourceCode', params).pipe(
+            map(response => response.body)
+        )
+
+    }
     
 }
 
