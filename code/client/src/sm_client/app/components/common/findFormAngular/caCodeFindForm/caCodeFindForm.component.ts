@@ -29,12 +29,14 @@ export class CaCodeFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
+    correctCodeMRUValues: string[];
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
         this.angularDataService = angularDataService;
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.correctCodeMRUValues = this.dataService.getMRUList("correctCodeMRU");
 	}
 
     ngOnInit(): void {

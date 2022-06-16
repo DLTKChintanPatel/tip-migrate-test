@@ -29,6 +29,7 @@ export class CauseCodeFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
     moduleType: string;
+    causeCodeMRUValues: string[];
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -36,6 +37,7 @@ export class CauseCodeFindFormComponent implements OnInit {
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
+        this.causeCodeMRUValues = this.dataService.getMRUList("causeCodeMRU");
 	}
 
     ngOnInit(): void {

@@ -14,7 +14,7 @@
             <div class="col-sm-9">
                 <input type="text" class="form-control input-sm " list="causeCodeMRUList" [(ngModel)]="findFormData.causeCode"  name="none" autocomplete="off"/>
                 <datalist id="causeCodeMRUList">
-                    <option *ngFor="let mruData in causeCodeMRUValues" value="{{mruData}}"></option>
+                    <option *ngFor="let mruData of causeCodeMRUValues" value="{{mruData}}"></option>
                 </datalist>
             </div>
         </div> 

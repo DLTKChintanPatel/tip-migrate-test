@@ -1,0 +1,54 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CATEGORY}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCategoryCode()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="categoryCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCategoryCode()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="CategoryCode">{{lang.CATEGORY}}</label>
+            </div>
+            <div class="col-sm-2 input-group add-on">
+                <input type="text" maxlength="3" class="form-control input-sm " list="categoryCodeMRUList" [(ngModel)]="findFormData.categoryCode" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="categoryCodeMRUList">
+                    <option *ngFor="let mruData of categoryCodeMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="CategoryCode">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" maxlength="40" class="form-control input-sm " [(ngModel)]="findFormData.categoryCodeDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="equal-margin form-group-checkbox pl128 active-box">
+                    <dx-check-box id="appliesToCaViewer" [(value)]="findFormData.appliesToCa" (disabled)="disableAppliesToCa"></dx-check-box>
+                    <label>{{lang.APPLIES_TO_CA}}</label>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="equal-margin form-group-checkbox pl128 active-box">
+                    <dx-check-box id="appliesToApqViewer" [(value)]="findFormData.appliesToApq" (disabled)="disableAppliesToApq"></dx-check-box>
+                    <label>{{lang.APPLIES_TO_APQ}}</label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && categoryCodeGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="categoryCodeGridClickCancel()"
+            (onOkClicked)="categoryCodeGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

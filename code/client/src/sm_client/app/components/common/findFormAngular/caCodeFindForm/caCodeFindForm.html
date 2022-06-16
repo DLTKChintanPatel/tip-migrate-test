@@ -15,7 +15,7 @@
             <div class="col-sm-2 input-group add-on">
                 <input type="text" maxlength="3" class="form-control input-sm " list="correctCodeMRUList" [(ngModel)]="findFormData.correctCode" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="correctCodeMRUList">
-                    <option *ngFor="let mruData in correctCodeMRUValues" value="{{mruData}}"></option>
+                    <option *ngFor="let mruData of correctCodeMRUValues" value="{{mruData}}"></option>
                 </datalist>
             </div>
         </div>

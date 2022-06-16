@@ -913,6 +913,10 @@ export class AngularDataService {
     findCauseCodeList(params: FindFormCauseCodeRequestDTO) {
         return this.doPut<FindFormCauseCodeResponseDTO>('find/getCauseCode', params).pipe(map(response => response.body));
     }
+
+    getGCategoryListFindForm(params: MDCategoryCodeQueryRequestDTO) {
+        return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params).pipe(map(response => response.body));
+    }
 }
 
  
