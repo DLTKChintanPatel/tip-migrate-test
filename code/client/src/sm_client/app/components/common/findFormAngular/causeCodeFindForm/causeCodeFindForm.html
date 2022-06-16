@@ -1,0 +1,40 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_CAUSE_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCauseCode()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="causeCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCauseCode()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CauseCode">{{lang.CAUSE_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " list="causeCodeMRUList" [(ngModel)]="findFormData.causeCode"  name="none" autocomplete="off"/>
+                <datalist id="causeCodeMRUList">
+                    <option *ngFor="let mruData in causeCodeMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="CauseCode">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && causeCodeGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="causeCodeGridClickCancel()"
+            (onOkClicked)="causeCodeGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

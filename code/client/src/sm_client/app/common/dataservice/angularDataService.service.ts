@@ -249,6 +249,8 @@ import { AssetLimitationRequestDTO } from './dto/assetLimitationRequestDTO.model
 import { AssetLimitationResponseListDTO } from './dto/AssetLimitationResponseListDTO.model';
 import { FindPartNumberRequestDTO } from './dto/findPartNumberRequestDTO.model';
 import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model';
+import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.model';
+import { FindFormCauseCodeResponseDTO } from './dto/findFormCauseCodeResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -906,6 +908,10 @@ export class AngularDataService {
 
     getPartNumberList(params: FindPartNumberRequestDTO) {
         return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
+    }
+
+    findCauseCodeList(params: FindFormCauseCodeRequestDTO) {
+        return this.doPut<FindFormCauseCodeResponseDTO>('find/getCauseCode', params).pipe(map(response => response.body));
     }
 }
 
