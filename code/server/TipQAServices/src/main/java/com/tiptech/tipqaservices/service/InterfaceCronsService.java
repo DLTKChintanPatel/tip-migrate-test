@@ -1,4 +1,4 @@
-// LINT_TAG 822FD05AE16DC2F64AD17466A2A1BE5CEC9241FD037DA9E4D91724C3BDFDF7B2
+// LINT_TAG 2C87B493E6B3345CE36EA5335DF0B4C21E304740012F9D8E457181917E0721C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3222,5 +3222,26 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForRskTaskPlan(RskTaskPlanDTO rskTaskPlan) {
         rskTaskPlan.setNextEscDate(null);
         rskTaskPlan.setLastEscLoginid(null);
+    }
+
+    @Override
+    Boolean processAgentLaborDataSync(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "LaborDataSync";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+//            response = interfaceCronsDAO.processAgentPODetail(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Labor Data Sync");
+        }
+
+        return response;
     }
 }
