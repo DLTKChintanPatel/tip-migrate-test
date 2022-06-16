@@ -257,6 +257,8 @@ import { FindFormChangeManagementListRequestDTO } from './dto/findFormChangeMana
 import { FindFormChangeManagementListResponseDTO } from './dto/findFormChangeManagementListResponseDTO.model';
 import { GetCommodityCodesRequestDTO } from './dto/getCommodityCodesRequestDTO.model';
 import { GetCommodityCodesResponseDTO } from './dto/getCommodityCodesResponseDTO.model';
+import { FindFormProductGroupRequestDTO } from './dto/findFormProductGroupRequestDTO.model';
+import { FindFormProductGroupResponseDTO } from './dto/findFormProductGroupResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -938,6 +940,10 @@ export class AngularDataService {
 
     getCommodityList(params: GetCommodityCodesRequestDTO) {
         return this.doPut<GetCommodityCodesResponseDTO>('audit/getCommodityList', params).pipe(map(response => response.body));
+    }
+
+    findProductGroupList(params: FindFormProductGroupRequestDTO) {
+        return this.doPut<FindFormProductGroupResponseDTO>('find/getProductGroupList', params).pipe(map(response => response.body));
     }
 }
 
