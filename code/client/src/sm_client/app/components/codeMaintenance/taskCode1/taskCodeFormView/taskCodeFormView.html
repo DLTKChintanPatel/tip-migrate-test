@@ -24,11 +24,11 @@
                 <label class="wrap-lablel"  attr.title={{vari[0].SKILL_LEVEL}}  >{{vari[0].SKILL_LEVEL}}</label>
                 <div class="col-sm-12 input-group add-on">
                     <input type="text" class="form-control input-sm" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
-                    [(ngModel)]="record.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"
+                    [(ngModel)]="record.skillLevel" (ngModelChange)="domain.recordIsEdited()" capitalize="true" maxlength="10" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:2')" />
-                    <!-- <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" [disabled]="domain.viewOnly || !this.domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" (click)="findSkillLevel()">
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="findSkillLevel()">
                         <i class="fa fa-ellipsis-v"></i>
-                    </span> -->
+                    </span>
                 </div>
             </div>
         </div>
@@ -140,3 +140,5 @@
 
 <!-- Skill Level Find Form -->
 <!-- <tipskilllevelfindform lang='vari[0]' pagescope='vm'></tipskilllevelfindform> -->
+
+<tip-skill-level-find-form [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)"></tip-skill-level-find-form>

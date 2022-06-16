@@ -161,7 +161,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
             this.domain.dispatchEvent('DELETE_DATA');
         }
         if (this.domain.originalGridData.length == 0) {
-            this.domain.currentSelectedRecord = null;
+            this.domain.currentSelectedRecord = {};
             this.domain.saveCancel();
             this.navToQueryTab();
         }

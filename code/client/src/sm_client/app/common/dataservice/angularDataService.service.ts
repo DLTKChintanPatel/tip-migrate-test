@@ -189,6 +189,8 @@ import  { TaskCodeListResponseDTO } from './dto/taskCodeListResponseDTO.model';
 import { TaskCodeListRequestDTO } from './dto/taskCodeListRequestDTO.model';
 import { TaskCodeUpdateRequestDTO } from './dto/taskCodeUpdateRequestDTO.model';
 import { TaskCodeUpdateResponseDTO } from './dto/TaskCodeUpdateResponseDTO.model';
+import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
+import { FindFormSkillLevelResponseDTO }  from './dto/findFormSkillLevelResponseDTO.model'
 
 @Injectable({
     providedIn: 'root',
@@ -673,6 +675,12 @@ export class AngularDataService {
     updateSaveTaskCode(params: TaskCodeUpdateRequestDTO) {
         return this.doPut<TaskCodeUpdateResponseDTO>('cm/updateSaveTaskCode', params)
     }
+
+    findSkillLevelList(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<FindFormSkillLevelResponseDTO>('find/getSkillLevel', params).pipe(
+            map(response => response.body)
+        )
+    } 
 
 }
 

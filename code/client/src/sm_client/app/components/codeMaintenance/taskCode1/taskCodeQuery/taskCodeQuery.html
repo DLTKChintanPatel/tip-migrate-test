@@ -19,7 +19,7 @@
             <label class="wrap-lablel" attr.title={{vari[0].TASK_CODE}}>{{vari[0].TASK_CODE}}</label>
         </div>
         <div class="col-sm-2 input-group add-on">
-            <input type="text" maxlength="10" class="form-control input-sm" (ngModel)="domain.queryData.taskCode" capitalize="true" name="none" autocomplete="off"
+            <input type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="domain.queryData.taskCode" capitalize="true" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].TASK_CODE, 'Task_Code', '806cb3971404f797e57565c85e5e5a5aca9b8f6016d6395c976eadc50bbc228a:1')" >
         </div>
     </div>
@@ -28,7 +28,7 @@
             <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}}  >{{vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-4 input-group add-on">
-            <input type="text" maxlength="50" class="form-control input-sm" (ngModel)="domain.queryData.taskDesc" name="none" autocomplete="off"
+            <input type="text" maxlength="50" class="form-control input-sm" [(ngModel)]="domain.queryData.taskDesc" name="none" autocomplete="off"
           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '806cb3971404f797e57565c85e5e5a5aca9b8f6016d6395c976eadc50bbc228a:2')" >
         </div>
     </div>
@@ -37,9 +37,9 @@
             <label class="wrap-lablel" attr.title={{vari[0].SKILL_LEVEL}}>{{vari[0].SKILL_LEVEL}}</label>
         </div>
         <div class="col-sm-2 input-group add-on">
-            <input type="text" class="form-control input-sm" (ngModel)="domain.queryData.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"
+            <input type="text" class="form-control input-sm" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"
            (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '806cb3971404f797e57565c85e5e5a5aca9b8f6016d6395c976eadc50bbc228a:3')" />
-            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="findSkillLevel()">
+            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openFindForm()">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
         </div>
@@ -48,3 +48,5 @@
 
 <!-- Skill Level Find Form -->
 <!-- <tipskilllevelfindform lang='vari[0]' pagescope='vm'></tipskilllevelfindform> -->
+
+<tip-skill-level-find-form [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)"></tip-skill-level-find-form>
