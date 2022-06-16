@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_LIMITATION}}" >
+<find-form [lang]="lang"  modalTitle="{{lang.ASSET_LIMITATION_FIND_FORM}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findAssetLimitation()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="assetLimitationGridClickCancel()" 

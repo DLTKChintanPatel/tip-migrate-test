@@ -20,20 +20,14 @@ export class AssetLimitationFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<AssetLimitationResponseDTO[]>();
     multiSelect: boolean = false;
     findFormData: AssetLimitationFindFormType;
-    dataService: DataService;
-    angularDataService: AngularDataService;
     userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AssetLimitationResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
         this.userData = dataService.getUser().getUserData();
-        this.messageDialogBoxService = messageDialogBoxService;
 	}
 
     ngOnInit(): void {
@@ -43,8 +37,12 @@ export class AssetLimitationFindFormComponent implements OnInit {
     prepareGridInfo() {
         this.gridInfo = {
             "gridContainer":    "assetLimitationFindFormGridContainer",
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getCaLimitationListGridColumns(), 
-                                            this.multiSelect, this.assetLimitationGridClickOK.bind(this)),
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getCaLimitationListGridColumns(), 
+                this.multiSelect, 
+                this.assetLimitationGridClickOK.bind(this)
+                ),
             "gridData":         []
         }
     }
@@ -112,6 +110,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
+        this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 }
