@@ -1,4 +1,4 @@
-// LINT_TAG 231673A203DB240FC524BA979F80A12C3EA81D6EFC51563647EDCEA175EEF512
+// LINT_TAG 9BE089BB3D3FC465A4ADD024AEE4AB96A7F96871F4E7B2E1CCEE96E1584555A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7819,7 +7819,10 @@ public class ShopFloorService {
         response.setExternalClockData(externalClockData);
         return response;
     }
-
+     public boolean isSetEventOffLine( GBusinessUnit businessUnitObj){
+            return "T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
+                    && "F".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink());
+     }
     public BaseDTO externalClockInOut(ExternalClockDataRequestDTO request) {
         BaseDTO response = new BaseDTO();
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
@@ -7838,7 +7841,11 @@ public class ShopFloorService {
                 if (isNull(alreadyClockedIn)) {
                     String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
                     clockIn.setClockedOut("F");
-                    clockIn.setEventOffline("F");
+                    if(isSetEventOffLine(businessUnitObj)){
+                        clockIn.setEventOffline("T");
+                    } else {
+                        clockIn.setEventOffline("F");
+                    }
                     clockIn.setBuTimeZone(timeZoneId);
                     if(clockIn.getClockInOutTime() == null) {
                         clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
@@ -7867,7 +7874,11 @@ public class ShopFloorService {
             ExternalClockData clockOut = new ExternalClockData();
             PropertyHelper.copyProperties(data, clockOut);
             clockOut.setExternalClockDataPk(0);
-            clockOut.setEventOffline("F");
+            if(isSetEventOffLine(businessUnitObj)){
+                clockOut.setEventOffline("T");
+            } else {
+                clockOut.setEventOffline("F");
+            }
             clockOut.setTransactType("O");
             clockOut.setRStatus("A");
             clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
@@ -7881,7 +7892,8 @@ public class ShopFloorService {
             data.setClockedOut("T");
             sfeClockDAO.saveOrUpdate(data);
         }
-        if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+        if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
+                && "T".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink()) ) {
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
             if(clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
                 //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
