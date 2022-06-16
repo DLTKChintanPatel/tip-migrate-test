@@ -156,6 +156,10 @@ export class SkillLevelFindFormComponent implements OnInit {
         this.findFormComponent.hideFindForm();
     }
 
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
     clickCancel() {
         this.findFormComponent.hideFindForm();
     }
