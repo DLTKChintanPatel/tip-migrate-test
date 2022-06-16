@@ -1,4 +1,4 @@
-// LINT_TAG D5D30863DF809C92F0031FEE18EAE47B74F38C47B9E5CEC79472F925DCA10B12
+// LINT_TAG 2D83E2D8A6CAF18B1EEF02CC7DC9E8C5E7D7D2DF6B0EF75DF7C86FC3FC0E2899
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -433,6 +433,9 @@ public class SerialDAO extends BaseDAO {
 
     public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster,
                                                GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, GWorkOrderType workOrderType) throws Exception {
+        if(isNull(buObject)) {
+            return false;
+        }
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = null;
@@ -465,51 +468,31 @@ public class SerialDAO extends BaseDAO {
                 workOrder.getWorkOrder(), logId, agentInfo, logs);
         // vm.domain.currentBuRecord.activateOutSnAssignments
         String fromHostSnFlag = "F";
-        if(buObject != null && "T".equals(buObject.getActivateOutSnAssignments())) {
+        if("T".equals(buObject.getActivateOutSnAssignments())) {
             fromHostSnFlag = "T";
         }
 
         List<StgSerialAssign> newSnList = new ArrayList<>();
         String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         for (String serialSn : autoAssignSerials) {
             StgSerialAssign newSn = new StgSerialAssign();
-            newSn.setSerialnum(serialSn);
-            newSn.setPartNumber(workOrder.getPartNumber());
-            newSn.setWorkOrder(workOrder.getWorkOrder());
-            newSn.setHostOrganization(workOrder.getHostOrganization());
-            newSn.setComponent(workOrder.getPartNumber());
-            newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-            newSn.setrStatus("A");
-            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
-            newSn.setOperator("system");
-            newSn.setFromHost(fromHostSnFlag);//vm.domain.currentBuRecord.activateOutSnAssignments
-            newSn.setBusinessUnit(workOrder.getBusinessUnit());
-            String autoCreateConfig = "F";
-            if ("T".equals(buObject.getAutoCreateConfiguration())
-                    && "T".equals(itemMaster.getConfigurationRequired())
-                    && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
-                    && workOrderType != null
-                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
-                autoCreateConfig = "T";
-            }
-            newSn.setCreateConfiguration(autoCreateConfig);
-            newSn.setHostMrpType(agentInfo.getMrpType());
-            newSn.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+            setSerialNumberAssignObj(newSn, workOrder, currentTime, agentInfo, buObject, itemMaster, workOrderType, serialSn, snSetup, fromHostSnFlag);
             newSnList.add(newSn);
             lastSn = serialSn;
         }
         stgSerialAssignDAO.saveOrUpdateStgSerialAssign(newSnList, logId, agentInfo, logs);
 
         itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
-        businessUnitDAO.saveOrUpdateObject(itemMasterForGeneration);
+        saveOrUpdate(itemMasterForGeneration);
         return true;
     }
 
     public boolean autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup,
                                                            GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<StgSerialAssign> finalList, List<AgentLogDTO> logs) throws SQLException, IOException {
+        if(isNull(buObject)) {
+            return false;
+        }
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = new GItemMaster();
@@ -547,37 +530,17 @@ public class SerialDAO extends BaseDAO {
 
         List<StgSerialAssign> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
+        Date currentTime = dateUtils.getCurrentUTCDate();
+        String fromHostSnFlag = "F";
+        if("T".equals(buObject.getActivateOutSnAssignments())) {
+            fromHostSnFlag = "T";
+        }
         for (String serialSn : autoAssignSerials) {
             if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
                 continue;
             }
             StgSerialAssign newSn = new StgSerialAssign();
-            newSn.setSerialnum(serialSn);
-            newSn.setPartNumber(itemFamily.getPartNumber());
-            newSn.setWorkOrder(workOrder.getWorkOrder());
-            newSn.setHostOrganization(workOrder.getHostOrganization());
-            newSn.setComponent(itemFamily.getPartNumber());
-            newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
-            newSn.setrStatus("A");
-            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
-            newSn.setLabelPrinted("F");
-            newSn.setOperator("system");
-            newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
-            String autoCreateConfig = "F";
-            if ("T".equals(buObject.getAutoCreateConfiguration())
-                    && "T".equals(itemMaster.getConfigurationRequired())
-                    && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
-                    && workOrderType != null
-                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
-                autoCreateConfig = "T";
-            }
-            newSn.setCreateConfiguration(autoCreateConfig);
-            newSn.setBusinessUnit(workOrder.getBusinessUnit());
-            newSn.setHostMrpType(agentInfo.getMrpType());
-            newSn.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+            setSerialNumberAssignObj(newSn, workOrder, currentTime, agentInfo, buObject, itemMaster, workOrderType, serialSn, snSetup, fromHostSnFlag);
             newSnList.add(newSn);
             lastSn = serialSn;
         }
@@ -585,8 +548,39 @@ public class SerialDAO extends BaseDAO {
             finalList.add(newSnList.get(0));
         }
         itemFamily.setLastSerialNumberUsed(lastSn);
-        businessUnitDAO.saveOrUpdateObject(itemFamily);
+        saveOrUpdate(itemFamily);
         return true;
+    }
+
+
+    public void setSerialNumberAssignObj(StgSerialAssign newSn, StgWorkOrder workOrder, Date currentTime, AgentInfoDTO agentInfo, GBusinessUnit buObject,
+                                         GItemMaster itemMaster, GWorkOrderType workOrderType, String serialSn, SnSetup snSetup, String fromHostSnFlag) {
+        newSn.setSerialnum(serialSn);
+        newSn.setPartNumber(workOrder.getPartNumber());
+        newSn.setWorkOrder(workOrder.getWorkOrder());
+        newSn.setHostOrganization(workOrder.getHostOrganization());
+        newSn.setComponent(workOrder.getPartNumber());
+        newSn.setPartRev(workOrder.getPartRevision());
+        newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
+        newSn.setrStatus("A");
+        newSn.setOperation(snSetup.getDefaultOpcodeConfig());
+        newSn.setOpdatetime(currentTime);
+        newSn.setLabelPrinted("F");
+        newSn.setOperator("system");
+        newSn.setFromHost(fromHostSnFlag);
+        newSn.setBusinessUnit(workOrder.getBusinessUnit());
+        String autoCreateConfig = "F";
+        if ("T".equals(buObject.getAutoCreateConfiguration())
+                && "T".equals(itemMaster.getConfigurationRequired())
+                && workOrder.getOrderQty() != null
+                && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
+                && workOrderType != null
+                && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
+            autoCreateConfig = "T";
+        }
+        newSn.setCreateConfiguration(autoCreateConfig);
+        newSn.setHostMrpType(agentInfo.getMrpType());
+        newSn.setHostLastImportDate(currentTime);
     }
 
     private List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int targetNumberOfSerials,
@@ -1377,7 +1371,9 @@ public class SerialDAO extends BaseDAO {
     public void processAutoAssignSerialNumber(StgWorkOrder workOrder, GItemMaster itemMaster, InterfaceAgentLogDTO interfaceAgentLogDTO, GBusinessUnit buObject, SnSetup snSetup) throws Exception {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
-        buList.add(buObject.getParentBu());
+        if(!isNullorEmpty(buObject.getParentBu())) {
+            buList.add(buObject.getParentBu());
+        }
         List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(workOrder.getWorkOrderType(), buList);
         GWorkOrderType workOrderType = null;
         if (!(typeList.isEmpty() || typeList.get(0) == null)) {

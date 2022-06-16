@@ -1,4 +1,4 @@
-// LINT_TAG 1E7739A448AA463829BCF429AA17EC6D9832B6B86E7D4CF4ED606B4C774A5A45
+// LINT_TAG D67C2F7A304D9F9B2AA19E1F42C84CA4569FEDC133A0067E28EDF710C4EF1AC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4314,6 +4314,9 @@ public class InterfaceToTipQaDataService {
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> buList = new ArrayList<>();
             buList.add(businessUnit);
+            if(!isNullorEmpty(buObject.getParentBu())) {
+                buList.add(buObject.getParentBu());
+            }
 
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             if (isNull(snSetup)) {
