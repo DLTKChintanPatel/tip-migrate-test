@@ -229,6 +229,8 @@ import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
 import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
 import { BinLocationDTO } from './domain/binLocationDTO.model';
 import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
+import { CaCodeListResponseDTO } from './dto/caCodeListResponseDTO.model';
+import { CaCodeListRequestDTO } from './dto/caCodeListRequestDTO.model';
 import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
 import { FindFormSkillLevelResponseDTO }  from './dto/findFormSkillLevelResponseDTO.model'
 import { GtToolFamilyRequestDTO } from './dto/gtToolFamilyRequestDTO.model';
@@ -245,6 +247,10 @@ import { ApplyDMTemplateRequestDTO } from './dto/applyDMTemplateRequestDTO.model
 import { ApplyDMTemplateResponseDTO } from './dto/applyDMTemplateResponseDTO.model';
 import { AssetLimitationRequestDTO } from './dto/assetLimitationRequestDTO.model';
 import { AssetLimitationResponseListDTO } from './dto/AssetLimitationResponseListDTO.model';
+import { FindPartNumberRequestDTO } from './dto/findPartNumberRequestDTO.model';
+import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model';
+import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.model';
+import { FindFormCauseCodeResponseDTO } from './dto/findFormCauseCodeResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -869,6 +875,10 @@ export class AngularDataService {
     findBinLocList(params: BinLocationDTO) {
         return this.doPut<FindFormBinLocationResponseDTO>('find/binLocationList', params).pipe(map(response => response.body));
     }
+
+    getCaCodeList(params: CaCodeListRequestDTO) {
+        return this.doPut<CaCodeListResponseDTO>('ca/getCaCodeList', params).pipe(map(response => response.body));
+    }
      findSkillLevelList(params: FindFormSkillLevelRequestDTO) {
         return this.doPut<FindFormSkillLevelResponseDTO>('find/getSkillLevel', params).pipe(
             map(response => response.body)
@@ -896,10 +906,17 @@ export class AngularDataService {
         return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params).pipe(map(response => response.body));
     }
 
+    getPartNumberList(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>('find/partNumberList', params).pipe(map(response => response.body));
+    }
+
+    findCauseCodeList(params: FindFormCauseCodeRequestDTO) {
+        return this.doPut<FindFormCauseCodeResponseDTO>('find/getCauseCode', params).pipe(map(response => response.body));
+    }
+
     getClassCodeFindFormList(params: ClassCodeListRequestDTO) {
         return this.doPut<ClassCodeListResponseDTO>("cm/getClassCodeList", params).pipe(map(response => response.body));
     }
-
 }
 
  
