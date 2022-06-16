@@ -36,20 +36,23 @@ export class InterceptorService implements HttpInterceptor {
     }
 
     getUpdatedHeaders(oldHeaders: HttpHeaders) {
-        let newHeaders = lodash.cloneDeep(oldHeaders);
+        let newHeaders = oldHeaders;
 
         if (lodash.isNull(newHeaders)) {
             newHeaders = new HttpHeaders();
         }
-
-        newHeaders = this.updateHeaderProperties(newHeaders, 'Content-Type', 'application/json');
+        if(!newHeaders.has('Content-Type')) {
+            newHeaders = this.updateHeaderProperties(newHeaders, 'Content-Type', 'application/json');
+        } else if (newHeaders.get('Content-Type') == ""){
+            newHeaders = newHeaders.delete("Content-Type");
+        }
         newHeaders = this.updateHeaderProperties(newHeaders, 'Access-Control-Request-Headers', 'content-type');
 
         return newHeaders;
     }
 
     updateHeaderProperties(oldHeaders: HttpHeaders, propertyName: string, propertyValue: string) {
-        let newHeaders = lodash.cloneDeep(oldHeaders);
+        let newHeaders = oldHeaders;
 
         if (newHeaders.has(propertyName)) {
             newHeaders = newHeaders.set(propertyName, propertyValue);

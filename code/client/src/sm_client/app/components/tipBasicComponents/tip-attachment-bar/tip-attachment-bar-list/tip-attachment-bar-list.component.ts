@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
+import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 
 @Component({
   selector: 'tip-attachment-bar-list',
@@ -8,7 +9,7 @@ import { PositionConfig } from 'devextreme/animation/position';
 })
 export class TipAttachmentBarListComponent implements OnInit {
   @Input() vari: any;
-  @Input() attachments: any[]
+  @Input() attachments: ExtendedTipAttachment[]
   @Output() onOpen = new EventEmitter<any>()
   selectedAttachment: any;
   listVisible: boolean = false;

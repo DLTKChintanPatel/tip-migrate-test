@@ -1,8 +1,9 @@
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
+import $log from 'hlog';
 import DataService from './dataService';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { tap, catchError, debounceTime, map } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
@@ -236,8 +237,12 @@ import { FindFormSkillPersonnelRequestDTO } from './dto/findFormSkillPersonnelRe
 import { FindFormSkillPersonnelResponseDTO } from './dto/findFormSkillPersonnelResponseDTO.model';
 import { SourceCodeFindFormRequestDTO } from "./dto/sourceCodeFindFormRequestDTO.model"
 import {  SourceCodeFindFormResponseDTO } from "./dto/sourceCodeFindFormResponseDTO.model";
-
-
+import { AttachmentUpdateRequestDTO } from './dto/attachmentUpdateRequestDTO.model';
+import { AttachmentResponseDTO } from './dto/attachmentResponseDTO.model';
+import { DMDocumentQueryRequestDTO } from './dto/dmDocumentQueryRequestDTO.model';
+import { DmDocumentListResultDTO } from './dto/dmDocumentListResultDTO.model';
+import { ApplyDMTemplateRequestDTO } from './dto/applyDMTemplateRequestDTO.model';
+import { ApplyDMTemplateResponseDTO } from './dto/applyDMTemplateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -305,6 +310,53 @@ export class AngularDataService {
                 }),
             );
         });
+    }
+
+    uploadFileMultipart<T>(api, file, additionalFormAttributes, fileAttributeName, hideLoadPanel) {
+        const url = this.getBaseApiUrl() + api;
+        this.updateLoggedInUsers();
+
+        let ms = new Date().getTime();
+        $log.info('DataService::uploadFileMultipart Url and parameters: ', [ url ]);
+
+        this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
+        fileAttributeName = fileAttributeName ? fileAttributeName : "file";
+        let formData = new FormData();
+        let ignoredFields = [ fileAttributeName ];
+        if (file) { // only send file when file exist, otherwise sending null will give exception
+            formData.append(fileAttributeName, file);
+        }
+
+        if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
+            for (let key in additionalFormAttributes) {
+                if (ignoredFields.indexOf(key) == -1 && additionalFormAttributes[key] != null) {
+                    formData.append(key, additionalFormAttributes[key]);
+                }
+            }
+        }
+
+        const headers = new HttpHeaders({
+            "Content-Type": ""
+        });
+
+        return this.http.post<T>(url, formData, {headers: headers, observe: "response"})
+            .pipe(
+                tap(data => {
+                    $log.info('DataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
+                    this.updateResponses(hideLoadPanel);
+                    return data;
+                }),
+                catchError((response) => {
+                    $log.error('Server Request Error: ', response);
+                    $log.info('response: ', response.statusText);
+                    if (response.status == 401 || response.statusText == 'Unauthorized') {
+                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                    }
+                    this.updateResponses(hideLoadPanel);
+                    return throwError(response);
+                })
+            )
     }
 
     updateLoggedInUsers() {
@@ -570,8 +622,19 @@ export class AngularDataService {
         return this.doPut<RiskAssessmentLevelListResponseDTO>('ca/getRiskAssessmentLevelListByQuery', params);
     }
 
-    retriveDMDocuments(params) {
-        return this.doPut('dv/dmDocumentList', params);
+    retriveDMDocuments(params: DMDocumentQueryRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('dv/dmDocumentList', params);
+    }
+
+    applyDmTemplate(params: ApplyDMTemplateRequestDTO) {
+        return this.doPut<ApplyDMTemplateResponseDTO>('dm/applyTemplate', params);
+    }
+
+    updateAttachmentWithMultipart(file, additionalAttributes: AttachmentUpdateRequestDTO, hideLoadPanel) {
+        if (!additionalAttributes.attachmentGrp) {
+            additionalAttributes.attachmentGrp = 0;
+        }
+        return this.uploadFileMultipart<AttachmentResponseDTO>('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile", hideLoadPanel ? hideLoadPanel : false);
     }
 
     getClassCodeList(params: ClassCodeListRequestDTO) {
