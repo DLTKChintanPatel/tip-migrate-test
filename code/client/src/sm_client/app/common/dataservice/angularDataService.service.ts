@@ -228,6 +228,8 @@ import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
 import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
 import { BinLocationDTO } from './domain/binLocationDTO.model';
 import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
+import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
+import { FindFormSkillLevelResponseDTO }  from './dto/findFormSkillLevelResponseDTO.model'
 import { GtToolFamilyRequestDTO } from './dto/gtToolFamilyRequestDTO.model';
 import { GtToolFamilyResponseListDTO } from './dto/gtToolFamilyResponseListDTO.model';
 
@@ -730,8 +732,7 @@ export class AngularDataService {
     updateSaveTaskCode(params: TaskCodeUpdateRequestDTO) {
         return this.doPut<TaskCodeUpdateResponseDTO>('cm/updateSaveTaskCode', params)
     }
-
-    saveOrUpdateSubscriptionIdentForCodeMaintenance(params: SubscriptionIdentifierUpdateRequestDTO) {
+      saveOrUpdateSubscriptionIdentForCodeMaintenance(params: SubscriptionIdentifierUpdateRequestDTO) {
         return this.doPut<SubscriptionIdentifierUpdateResponseDTO>('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
     }
 
@@ -798,7 +799,16 @@ export class AngularDataService {
     findBinLocList(params: BinLocationDTO) {
         return this.doPut<FindFormBinLocationResponseDTO>('find/binLocationList', params).pipe(map(response => response.body));
     }
+     findSkillLevelList(params: FindFormSkillLevelRequestDTO) {
+        return this.doPut<FindFormSkillLevelResponseDTO>('find/getSkillLevel', params).pipe(
+            map(response => response.body)
+        )
+    } 
     getAssetFamilyList(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseListDTO>('cm/getToolFamilyList', params).pipe(map(response => response.body));
     }
+    
 }
+
+ 
+

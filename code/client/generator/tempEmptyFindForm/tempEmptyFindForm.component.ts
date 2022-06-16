@@ -62,7 +62,7 @@ export class TempEmptyFindFormComponent implements OnInit {
 
     queryFindFormData() {
         // Add query method here
-        this.gridInfo.gridData = [{'findFormValue': 'findFormValue'}];
+        this.gridInfo.gridData = [{'findFormValue': this.findFormData.findFormValue}];
         this.findFormComponent.navigateToListTab();
     }
 

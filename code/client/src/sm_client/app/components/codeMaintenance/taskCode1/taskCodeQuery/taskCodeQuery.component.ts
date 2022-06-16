@@ -2,15 +2,13 @@
 'use strict';
 import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {  TaskCodeQueryService } from './taskCodeQuery.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
-import failureModeListService from '../../failureMode/failureModeList/failureModeList.svc';
-
+import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
 	selector: 'appr-reject-query',
 	templateUrl: './taskCodeQuery.html'
@@ -21,6 +19,8 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     taskCodeQueryService:  TaskCodeQueryService;
     domain: TaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
+    
 
     constructor(taskCodeQueryService:  TaskCodeQueryService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super('taskCodeQuery', dataService, uiRouter, taskCodeDomain, rootScope);
@@ -28,7 +28,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
         this.taskCodeQueryService = taskCodeQueryService;
         this.domain = taskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-
 
         rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
@@ -76,15 +75,15 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
                 }
             } );
     }
+    
+   openFindForm() {
+      this.skillLevelFindFormComponent.showFindForm();
+   }
 
-    findSkillLevel() {
-        // openSkillLevelFindForm(this);
-        // angular.element("#skillLevelQuery").modal("show");
-    }
+   
+  findFormOkClicked(rows) {
+    this.domain.queryData.skillLevel = rows[0].skillLevel;
+   }
 
-    skillLevelFindFormGridClickOK(result) {
-        this.domain.queryData.skillLevel = result.skillLevel;
-        // angular.element("#skillLevelQuery").modal("hide");
-    }
 }
 
