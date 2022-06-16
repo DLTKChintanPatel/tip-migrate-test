@@ -1,0 +1,177 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { CaCodeListRequestDTO } from '../../../../common/dataservice/dto/caCodeListRequestDTO.model';
+
+@Component({
+  selector: 'tip-ca-code-find-form',
+  templateUrl: './caCodefindForm.html'
+})
+
+export class CaCodeFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: CaFindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.angularDataService = angularDataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'caCodefindFormDataGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.caCodeClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'correctCode',
+                caption:   this.lang.CORRECTIVE_ACTION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'correctLongDesc',
+                caption:   this.lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                alignment:           'center',
+                dataField:           'ncTrace',
+                dataType:            'boolean',
+                caption:             this.lang.APPLIES_TO_NC,
+                calculateCellValue: (data) => data.ncTrace === 'T'
+            },
+            {
+                alignment:           'center',
+                dataField:           'caTrace',
+                dataType:            'boolean',
+                caption:             this.lang.APPLIES_TO_CA,
+                calculateCellValue: (data) => data.caTrace === 'T'
+            },
+            {
+                alignment:           'center',
+                dataField:           'chTrace',
+                dataType:            'boolean',
+                caption:             this.lang.APPLIES_TO_CH,
+                calculateCellValue: (data) => data.chTrace === 'T'
+            },
+            {
+                alignment:           'center',
+                dataField:           'appliesToFracas',
+                dataType:            'boolean',
+                caption:             this.lang.APPLIES_TO_FRACAS,
+                calculateCellValue: (data) => data.appliesToFracas === 'T'
+            },
+            {
+                alignment:           'center',
+                dataField:           'appliesToSpr',
+                dataType:            'boolean',
+                caption:             this.lang.APPLIES_TO_SPR,
+                calculateCellValue: (data) => data.appliesToSpr === 'T'
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT
+            }
+        ];
+
+        return columns;
+    }
+
+    findCaCode() {
+        // Add query method here
+        if (this.findFormData.correctCode) {
+            this.dataService.addMRUEntry("correctCodeMRU", this.findFormData.correctCode);
+        }
+
+        this.gridInfo.gridData = [];
+        let params : CaCodeListRequestDTO = {
+            correctCode:     this.findFormData.correctCode || null,
+            correctLongDesc: this.findFormData.correctLongDesc || null,
+            ncTrace:         this.findFormData.ncTrace === true ? 'T' : this.findFormData.ncTrace === false ? 'F' : null,
+            caTrace:         this.findFormData.caTrace === true ? 'T' : this.findFormData.caTrace === false ? 'F' : null,
+            chTrace:         this.findFormData.chTrace === true ? 'T' : this.findFormData.chTrace === false ? 'F' : null,
+            appliesToFracas: this.findFormData.appliesToFracas === true ? 'T' : this.findFormData.appliesToFracas === false ? 'F' : null,
+            appliestoSpr:    this.findFormData.appliestoSpr === true ? 'T' : this.findFormData.appliestoSpr === false ? 'F' : null,
+            businessUnit:    this.userData.businessUnit,
+            rStatus:         'A'
+        };
+
+        this.angularDataService.getCaCodeList(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.caCodeList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    caCodeClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    caCodeClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type CaFindFormDataType = {
+    correctCode?: string;
+    correctLongDesc?: string;
+    ncTrace?: boolean;
+    caTrace?: boolean;
+    chTrace?: boolean;
+    appliesToFracas?: boolean;
+    appliestoSpr?: boolean;
+}

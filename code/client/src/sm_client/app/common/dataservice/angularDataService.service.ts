@@ -228,6 +228,9 @@ import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
 import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
 import { BinLocationDTO } from './domain/binLocationDTO.model';
 import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
+import { CaCodeListResponseDTO } from './dto/caCodeListResponseDTO.model';
+import { CaCodeListRequestDTO } from './dto/caCodeListRequestDTO.model';
+import { response } from 'express';
 
 @Injectable({
     providedIn: 'root',
@@ -794,5 +797,9 @@ export class AngularDataService {
     
     findBinLocList(params: BinLocationDTO) {
         return this.doPut<FindFormBinLocationResponseDTO>('find/binLocationList', params).pipe(map(response => response.body));
+    }
+
+    getCaCodeList(params: CaCodeListRequestDTO) {
+        return this.doPut<CaCodeListResponseDTO>('ca/getCaCodeList', params).pipe(map(response => response.body));
     }
 }
