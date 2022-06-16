@@ -1,4 +1,4 @@
-// LINT_TAG 900DC5CEFF05E059BE7B724D16E24BD1C2B246C6C84D8597E4F08350F0C43999
+// LINT_TAG 10023331C68FA221F6DFA141236ADC56931A79FD26F1C2FFB2029B4F2A019386
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,11 +24,8 @@ import standardDisposition from './standardDisposition/standardDisposition';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
-import department from './department/department';
-import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
-import workShift from './workShift/workShift';
-import titleOccupation from './titleOccupation/titleOccupation';
-import recordLock from './recordLock/recordLock';
+// import workShift from './workShift/workShift';
+// import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
@@ -67,7 +64,7 @@ import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
 import environment from './environment/environment';
-import customerType from './customerType/customerType';
+// import customerType from './customerType/customerType';
 import eventLocation from "./eventLocation/eventLocation";
 import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
@@ -102,11 +99,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // taskCode.name,
     customerMaster.name,
     // processCode.name,
-    titleOccupation.name,
-    department.name,
-    subscriptionIdentifier.name,
-    workShift.name,
-    recordLock.name,
+    // workShift.name,
+    // recordLock.name,
     warehouse.name,
     // factoryCode.name,
     commodityCode.name,
@@ -136,7 +130,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     costWorkType.name,
     environment.name,
     eventLocation.name,
-    customerType.name,
+    // customerType.name,
     manufacturerSite.name,
     sourceCode.name,
     repairOrder.name,

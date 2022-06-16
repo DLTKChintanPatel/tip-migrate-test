@@ -1,4 +1,4 @@
-<!-- --ignore-html-parsing -->
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
@@ -23,7 +23,7 @@
                 <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
                     (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"
-                    (mousdown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
                 <button class="btn btn-primary" title="Reactivate" [disabled]="!canReactivate()"
                     [hidden]="!domain.currentSelectedRecord?.RStatus || domain.currentSelectedRecord?.RStatus != 'I'"

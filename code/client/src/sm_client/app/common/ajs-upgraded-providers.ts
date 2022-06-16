@@ -3,6 +3,7 @@ import MessageDialogBoxService from '../components/messageDialogBox/messageDialo
 
 import PartGroupDomain from '../components/codeMaintenance/partGroup/partGroup.domain';
 
+
 export const rootScopeProvider = {
   provide: '$rootScope',
   useFactory: ($injector: any) => $injector.get('$rootScope'),

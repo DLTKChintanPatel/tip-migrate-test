@@ -129,6 +129,10 @@ import { WorkOrderTypeListRequestDTO } from "./dto/workOrderTypeListRequestDTO.m
 import { WorkOrderTypeListResponseDTO } from "./dto/workOrderTypeListResponseDTO.model";
 import { WorkOrderTypeUpdateRequestDTO } from "./dto/workOrderTypeUpdateRequestDTO.model";
 import { WorkOrderTypeUpdateResponseDTO } from "./dto/workOrderTypeUpdateResponseDTO.model";
+import { WorkShiftListRequestDTO } from "./dto/workShiftListRequestDTO.model";
+import { WorkShiftListResponseDTO } from "./dto/workShiftListResponseDTO.model";
+import { WorkShiftUpdateRequestDTO } from "./dto/workShiftUpdateRequestDTO.model";
+import { WorkShiftUpdateResponseDTO } from "./dto/workShiftUpdateResponseDTO.model";
 import { ProgramCodeUpdateRequestDTO } from "./dto/programCodeUpdateRequestDTO.model";
 import { ProgramCodeUpdateResponseDTO } from "./dto/programCodeUpdateResponseDTO.model";
 import { ProgramCodeListRequestDTO } from "./dto/programCodeListRequestDTO.model";
@@ -164,6 +168,12 @@ import { CauseCodeUpdateRequestDTO } from "./dto/causeCodeUpdateRequestDTO.model
 import { CauseCodeUpdateResponseDTO } from "./dto/causeCodeUpdateResponseDTO.model";
 import { InterfaceProfileRequestDTO } from "./dto/interfaceProfileRequestDTO.model";
 import { InterfaceProfileListResponseDTO } from "./dto/interfaceProfileListResponseDTO.model";
+import { SaveRecordLockRequestDTO } from './dto/saveRecordLockRequestDTO.model';
+import { SaveRecordLockResponseDTO } from './dto/saveRecordLockResponseDTO.model';
+import { RecordLockQueryRequestDTO } from './dto/recordLockQueryRequestDTO.model';
+import { RecordLockQueryResponseDTO } from './dto/recordLockQueryResponseDTO.model';
+import { UnlockRecordLockRequestDTO } from './dto/unlockRecordLockRequestDTO.model';
+import { SuccessDTO } from './dto/successDTO.model';
 import { ProjectUpdateRequestDTO } from './dto/pojectUpdateRequestDTO.model';
 import { ProjectUpdateResponseDTO } from './dto/projectUpdateResponseDTO.model';
 import { GetContractRequestDTO } from './dto/getContractRequestDTO.model';
@@ -176,7 +186,6 @@ import { PersonnelClassUpdateResponseDTO } from './dto/PersonnelClassUpdateRespo
 import { PersonnelClassUpdateRequestDTO } from './dto/personnelClassUpdateRequestDTO.model';
 import { PersonnelClassListRequestDTO } from './dto/personnelClassListRequestDTO.model';
 import { PersonnelClassListResponseDTO } from './dto/personnelClassListResponseDTO.model';
-
 import { PersonnelTypeUpdateRequestDTO } from './dto/PersonnelTypeUpdateRequestDTO.model';
 import { PersonnelTypeListRequestDTO } from './dto/personnelTypeListRequestDTO.model';
 import { PersonnelTypeListResponseDTO } from './dto/personnelTypeListResponseDTO.model';
@@ -189,8 +198,39 @@ import  { TaskCodeListResponseDTO } from './dto/taskCodeListResponseDTO.model';
 import { TaskCodeListRequestDTO } from './dto/taskCodeListRequestDTO.model';
 import { TaskCodeUpdateRequestDTO } from './dto/taskCodeUpdateRequestDTO.model';
 import { TaskCodeUpdateResponseDTO } from './dto/TaskCodeUpdateResponseDTO.model';
+import { SubscriptionIdentifierUpdateRequestDTO } from './dto/subscriptionIdentifierUpdateRequestDTO.model';
+import { SubscriptionIdentifierUpdateResponseDTO } from './dto/subscriptionIdentifierUpdateResponseDTO.model';
+import { SubscriptionIdentifierListRequestDTO } from './dto/subscriptionIdentifierListRequestDTO.model';
+import { SubscriptionIdentifierListResponseDTO } from './dto/subscriptionIdentifierListResponseDTO.model';
+import { CodeMaintenanceDepartmentListRequestDTO } from "./dto/codeMaintenanceDepartmentListRequestDTO.model";
+import { SaveCodeMaintenanceDepartmentListResponseDTO } from "./dto/saveCodeMaintenanceDepartmentListResponseDTO.model";
+import { SaveCodeMaintenanceDepartmentListRequestDTO } from "./dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
+import { CodeMaintenanceDepartmentListResponseDTO } from "./dto/codeMaintenanceDepartmentListResponseDTO.model";
+import { GtToolClassRequestDTO } from './dto/GtToolClassRequestDTO.model';
+import { GtToolClassResponseListDTO } from './dto/GtToolClassResponseListDTO.model';
+import { CustomerTypeListResponseDTO } from './dto/customerTypeListResponseDTO.model';
+import { CustomerTypeListRequestDTO } from './dto/customerTypeListRequestDTO.model';
+import { CustomerTypeUpdateRequestDTO } from './dto/customerTypeUpdateRequestDTO.model';
+import { CustomerTypeUpdateResponseDTO} from './dto/customerTypeUpdateResponseDTO.model';
+import { TitleOccupationQueryRequestDTO } from './dto/titleOccupationQueryRequestDTO.model';
+import { TitleOccupationQueryResponseDTO } from './dto/titleOccupationQueryResponseDTO.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from './dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { GetPersonnelTitleDTO } from './dto/getPersonnelTitleDTO.model';
+import { FindFormProjectListRequestDTO } from "./dto/findFormProjectListRequestDTO.model";
+import { FindFormProjectListResponseDTO } from "./dto/findFormProjectListResponseDTO.model";
+import { FindFormCountryCodeListRequestDTO } from './dto/FindFormCountryCodeListRequestDTO.model';
+import { FindFormCountryCodeListResponseDTO } from './dto/FindFormCountryCodeListResponseDTO.model';
+import { GtToolCriticalityRequestDTO } from './dto/gtToolCriticalityRequestDTO.model';
+import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityResponseListDTO.model';
+import { TmCourseTemplateListRequestDTO } from './dto/TmCourseTemplateListRequestDTO.model';
+import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model'; 
+import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
+import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
+import { BinLocationDTO } from './domain/binLocationDTO.model';
+import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
 import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
 import { FindFormSkillLevelResponseDTO }  from './dto/findFormSkillLevelResponseDTO.model'
+
 
 @Injectable({
     providedIn: 'root',
@@ -329,7 +369,6 @@ export class AngularDataService {
     saveUpdateBinLocation(params: BinLocationUpdateRequestDTO) {
         return this.doPut<BinLocationUpdateResponseDTO>('cm/updateSaveBinLocation', params);
     }
-
 
     saveOrUpdateSpcMachine(params: SpcMachinesUpdateRequestDTO) {
         return this.doPut<SpcMachinesUpdateResponseDTO>('spc/updateSaveSpcMachine', params);
@@ -635,6 +674,22 @@ export class AngularDataService {
     getInterFaceProfile(params: InterfaceProfileRequestDTO) {
         return this.doPut<InterfaceProfileListResponseDTO>('interface/getProfiles', params);
     }
+
+    saveOrUpdateRecordLock(params: SaveRecordLockRequestDTO) {
+        return this.doPut<SaveRecordLockResponseDTO>("saveOrUpdateRecordLock", params);
+    }
+
+    getRecordLockQueryResult(params: RecordLockQueryRequestDTO) {
+        return this.doPut<RecordLockQueryResponseDTO>('getRecordLockQueryResult', params);
+    }
+
+    unlockRecordLocks(params: UnlockRecordLockRequestDTO) {
+        return this.doPut<SuccessDTO>("unlockRecordLocks", params);
+    }
+
+    deleteRecordLock(params: SaveRecordLockRequestDTO) {
+        return this.doPut<SaveRecordLockResponseDTO>("deleteRecordLock", params);
+    }
     saveOrUpdateProject(params: ProjectUpdateRequestDTO) {
         return this.doPut<ProjectUpdateResponseDTO>("cm/updateSaveProject", params);
     }
@@ -667,7 +722,7 @@ export class AngularDataService {
         return this.doPut< PersonnelTypeUpdateResponseDTO>('cm/updateSavePersonnelType', params);
     }
 
-    
+
     getTaskCodeList(params: TaskCodeListRequestDTO) {
         return this.doPut<TaskCodeListResponseDTO>('cm/getTaskCodeList', params)
     }
@@ -675,13 +730,79 @@ export class AngularDataService {
     updateSaveTaskCode(params: TaskCodeUpdateRequestDTO) {
         return this.doPut<TaskCodeUpdateResponseDTO>('cm/updateSaveTaskCode', params)
     }
+      saveOrUpdateSubscriptionIdentForCodeMaintenance(params: SubscriptionIdentifierUpdateRequestDTO) {
+        return this.doPut<SubscriptionIdentifierUpdateResponseDTO>('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
+    }
 
-    findSkillLevelList(params: FindFormSkillLevelRequestDTO) {
+    getSubscriptionIdentsForCodeMaintenance(params: SubscriptionIdentifierListRequestDTO) {
+        return this.doPut<SubscriptionIdentifierListResponseDTO>('cm/getSubscriptionIdentsForCodeMaintenance', params);
+    }
+
+    saveOrUpdateDepartmentListForCodeMaintenance(params: SaveCodeMaintenanceDepartmentListRequestDTO) {
+        return this.doPut<SaveCodeMaintenanceDepartmentListResponseDTO>('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
+    }
+
+    getDepartmentListForCodeMaintenance(params: CodeMaintenanceDepartmentListRequestDTO) {
+        return this.doPut<CodeMaintenanceDepartmentListResponseDTO>('cm/getDepartmentListForCodeMaintenance', params);
+    }
+    
+    getWorkShiftList(params: WorkShiftListRequestDTO) {
+        return this.doPut<WorkShiftListResponseDTO>('cm/getWorkShiftsForCodeMaintenance', params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params: WorkShiftUpdateRequestDTO) {
+        return this.doPut<WorkShiftUpdateResponseDTO>('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    listAssetClassification(params: GtToolClassRequestDTO) {
+        return this.doPut<GtToolClassResponseListDTO>('cm/getAssetClassification', params).pipe(map(response => response.body));
+    }
+
+    getChCustomerTypeList(params: CustomerTypeListRequestDTO) {
+        return this.doPut<CustomerTypeListResponseDTO>('cm/getCustomerTypeList', params);
+    }
+
+    updateSaveCustomerType(params: CustomerTypeUpdateRequestDTO) {
+        return this.doPut<CustomerTypeUpdateResponseDTO>('cm/updateSaveCustomerType', params);
+    }
+
+    getTitleOccupationQueryResult(params: TitleOccupationQueryRequestDTO) {
+        return this.doPut<TitleOccupationQueryResponseDTO>('getTitleOccupationQueryResult', params);
+    }
+
+    saveOrUpdateTitleOccupationData(params: SaveOrUpdateTitleOccupationRequestDTO) {
+        return this.doPut<GetPersonnelTitleDTO>('saveOrUpdateTitleOccupationData', params);
+    }
+
+    getProjectList(params : FindFormProjectListRequestDTO) {
+        return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModule', params).pipe(map(response => response.body));
+    }
+
+    findCountryCodeList(params: FindFormCountryCodeListRequestDTO) {
+        return this.doPut<FindFormCountryCodeListResponseDTO>('find/countryCode', params).pipe(map(response => response.body));
+    }
+
+    listAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseListDTO>("cm/assetCriticality", params).pipe(map(response => response.body));
+    }
+
+    getTmCourseTemplateList(params: TmCourseTemplateListRequestDTO) {
+        return this.doPut<TmCourseTemplateListResponseDTO>("find/getTmCourseTemplateList", params).pipe(map(response => response.body));
+    }
+
+    findAuditTypeList(params: AmTypeFindFormRequestDTO) {
+        return this.doPut<AmTypeFindFormResponseDTO>('audit/amTypeFindForm', params).pipe(map(response => response.body));
+    }
+    
+    findBinLocList(params: BinLocationDTO) {
+        return this.doPut<FindFormBinLocationResponseDTO>('find/binLocationList', params).pipe(map(response => response.body));
+    }
+     findSkillLevelList(params: FindFormSkillLevelRequestDTO) {
         return this.doPut<FindFormSkillLevelResponseDTO>('find/getSkillLevel', params).pipe(
             map(response => response.body)
         )
     } 
-
+    
 }
 
  

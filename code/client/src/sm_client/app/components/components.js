@@ -1,4 +1,4 @@
-// LINT_TAG CA47211B48C8C418070562855EC9D946749EC8F3341D9AE18E60A8CB1E052682
+// LINT_TAG A6AECB1214F239D8CFF19241AE9B95A1B65DCF8478E77188AB64221E999B018A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -76,7 +76,6 @@ import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocRe
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
-import './codeMaintenance/department/department';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';

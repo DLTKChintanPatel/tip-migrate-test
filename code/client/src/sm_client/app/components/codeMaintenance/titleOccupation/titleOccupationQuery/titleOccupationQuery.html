@@ -1,30 +1,28 @@
-<div id="reporting" class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.performQuery()">
+<!-- --ignore-html-conversion -->
+<div id="reporting" class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && performQuery()">
     <div class="row">
         <div class="col-md-8 col-sm-8">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{ vm.vari[0].TITLE_OCCUPATION }}">{{ vm.vari[0].TITLE_OCCUPATION }}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.titleOccupationQuery.personnelTitle" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].TITLE_OCCUPATION, 'Title_Occupation', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:0')" >
+                <label class="wrap-lablel" style="width:170px;">{{ vari[0].TITLE_OCCUPATION }}</label>
+                <input type="text" maxlength="40" class="form-control" [(ngModel)]="titleOccupationQuery.personnelTitle" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].TITLE_OCCUPATION, 'Title_Occupation', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:0')" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{ vm.vari[0].DESCRIPTION }}">{{ vm.vari[0].DESCRIPTION }}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.titleOccupationQuery.personnelTitleDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:1')" >
+                <label class="wrap-lablel" style="width:170px;">{{ vari[0].DESCRIPTION }}</label>
+                <input type="text" maxlength="80" class="form-control" [(ngModel)]="titleOccupationQuery.personnelTitleDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:1')" >
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <div dx-check-box='{value: false}'
-                    ng-model="vm.titleOccupationQuery.includeChildBU"
-                    ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T'"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:2')" >
-                </div>
-                <label ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && vm.userData.businessUnitObj.buIsMasterBu == 'T'">{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:3')" ></div>
-                <label>{{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box [(value)]="titleOccupationQuery.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                </span>
+                <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" 
+                    (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:3')"></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>

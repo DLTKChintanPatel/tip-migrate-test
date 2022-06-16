@@ -17,7 +17,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel">{{vari[0].DISPLAY_ORDER}}</label>
-                    <input type="text" validate-number maxlength="10" min="0" max="9999999999" class="form-control" [readonly]="screenIsViewOnly"
+                    <input type="text" validateNumber min="0" max="9999999999" maxlength="10" class="form-control" [readonly]="screenIsViewOnly"
                     [(ngModel)]="segmentRecord.displayOrder" (ngModelChange)="dataModified();"
                     (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '38438666328cb80463f82a6e4d742566f836d99878e1d2fa71467160b53ff980:2')" >
                 </div>

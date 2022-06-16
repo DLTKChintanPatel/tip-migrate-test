@@ -3,13 +3,16 @@ import { Injectable } from '@angular/core';
 import lodash from 'lodash'
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import Enums from '../../common/enums';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TipAttachmentBarService {
-
-  constructor(private http: HttpClient, private dataService: DataService, private angularDataService: AngularDataService) { }
+  enums = new Enums();
+  constructor(private http: HttpClient, private dataService: DataService, private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) { 
+  }
 
   getBaseApiUrl() {
     return this.dataService.API_BASE_URL;
@@ -103,5 +106,29 @@ export class TipAttachmentBarService {
         }
         throw response.body.message
       });
+  }
+
+  redirectToUrl(attachment, vari) {
+    if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') === 0) {
+        window.open(attachment.filename);
+    } else {
+      this.copyToClipboard(attachment, vari);
+    }
+  }
+
+  copyToClipboard(attachment, vari) {
+    let textArea = document.createElement("textarea");
+    document.body.appendChild(textArea);
+    let filename = attachment.filename;
+    if (!filename.includes('file:///')) {
+        filename = `file:///${filename}`;
+    }
+    textArea.value = filename;
+    textArea.focus();
+    textArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textArea);
+
+    this.messageDialogBoxService.show(filename, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].PATH_COPIED_TO_CLIPBOARD + ":");
   }
 }

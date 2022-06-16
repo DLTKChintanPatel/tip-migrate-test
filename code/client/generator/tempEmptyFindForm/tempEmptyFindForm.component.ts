@@ -62,7 +62,7 @@ export class TempEmptyFindFormComponent implements OnInit {
 
     queryFindFormData() {
         // Add query method here
-        this.gridInfo.gridData = [{'findFormValue': 'findFormValue'}];
+        this.gridInfo.gridData = [{'findFormValue': this.findFormData.findFormValue}];
         this.findFormComponent.navigateToListTab();
     }
 
@@ -83,6 +83,10 @@ export class TempEmptyFindFormComponent implements OnInit {
     showFindForm(multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
     }
 }
 

@@ -107,13 +107,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
   MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
 
-  // Export Classification
+  // AC > Export Classification
   EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer",
   EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification",
   
   // MD > Cause Code
   MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer",
   MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName",
+
+  // AC > Record Lock
+  AC_RECORD_LOCK_LIST_GRID_CONTAINER ='acRecordLockGridContainter',
+  MD_AC_RECORD_LOCK_LIST_GRID_GENERIC_NAME = 'acRecordLockGridGenericName',
 
   // MD > Personnel Class
   TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer",
@@ -122,7 +126,24 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   //AC > TM Personnel Type
   TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
-  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName'
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
+
+  // AC > Department
+  DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer",
+  DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList",
+
+  // AC Work Shift
+  WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",
+  WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift",
+
+  // CH Customer Type
+  CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER = 'chCustomerTypeListGridContainer',
+  CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME = 'chCustomerTypeListGridGenericName',
+
+  // AC > Title/Occupation
+  TITLE_OCCUPATION_LIST_GRID_CONTAINER = 'titleOccupationListGridContainer',
+  TITLE_OCCUPATION_LIST_GENERIC_NAME = 'titleOccupationListGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
