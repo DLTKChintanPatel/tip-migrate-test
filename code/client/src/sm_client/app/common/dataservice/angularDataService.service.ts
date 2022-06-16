@@ -253,7 +253,8 @@ import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.m
 import { FindFormCauseCodeResponseDTO } from './dto/findFormCauseCodeResponseDTO.model';
 import { FindFormCustomerRequestDTO } from './dto/FindFormCustomerRequestDTO.model';
 import { FindFormCustomerListResponseDTO } from './dto/FindFormCustomerListResponseDTO.model'; 
-
+import { FindFormChangeManagementListRequestDTO } from './dto/findFormChangeManagementRequestDTO.model';
+import { FindFormChangeManagementListResponseDTO } from './dto/findFormChangeManagementListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -917,12 +918,20 @@ export class AngularDataService {
         return this.doPut<FindFormCauseCodeResponseDTO>('find/getCauseCode', params).pipe(map(response => response.body));
     }
 
+    getGCategoryListFindForm(params: MDCategoryCodeQueryRequestDTO) {
+        return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params).pipe(map(response => response.body));
+    }
+
     getClassCodeFindFormList(params: ClassCodeListRequestDTO) {
         return this.doPut<ClassCodeListResponseDTO>("cm/getClassCodeList", params).pipe(map(response => response.body));
     }
 
     getCustomerList(params: FindFormCustomerRequestDTO) {
         return this.doPut<FindFormCustomerListResponseDTO>("find/CustomerList", params).pipe(map(response => response.body));
+    }
+
+    findChangeManagement(params: FindFormChangeManagementListRequestDTO) {
+        return this.doPut<FindFormChangeManagementListResponseDTO>('find/changeManagement', params).pipe(map(response => response.body));
     }
 }
 
