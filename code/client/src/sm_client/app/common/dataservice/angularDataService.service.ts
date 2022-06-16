@@ -251,6 +251,8 @@ import { FindPartNumberRequestDTO } from './dto/findPartNumberRequestDTO.model';
 import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model';
 import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.model';
 import { FindFormCauseCodeResponseDTO } from './dto/findFormCauseCodeResponseDTO.model';
+import { FindFormChangeManagementListRequestDTO } from './dto/findFormChangeManagementRequestDTO.model';
+import { FindFormChangeManagementListResponseDTO } from './dto/findFormChangeManagementListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -920,6 +922,10 @@ export class AngularDataService {
 
     getClassCodeFindFormList(params: ClassCodeListRequestDTO) {
         return this.doPut<ClassCodeListResponseDTO>("cm/getClassCodeList", params).pipe(map(response => response.body));
+    }
+
+    findChangeManagement(params: FindFormChangeManagementListRequestDTO) {
+        return this.doPut<FindFormChangeManagementListResponseDTO>('find/changeManagement', params).pipe(map(response => response.body));
     }
 }
 
