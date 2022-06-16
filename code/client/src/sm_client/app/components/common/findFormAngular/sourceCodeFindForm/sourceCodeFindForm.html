@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="Find Source Code" >
+<find-form [lang]="lang"  modalTitle={{lang.FIND_SOURCE_CODE}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
