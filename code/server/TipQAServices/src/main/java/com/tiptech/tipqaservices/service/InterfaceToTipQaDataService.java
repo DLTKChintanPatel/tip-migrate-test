@@ -1,4 +1,4 @@
-// LINT_TAG E90C284496526C8033EB11F18CDB96DABC3E5FD8DCF721B1DC44945D974EAE76
+// LINT_TAG D67C2F7A304D9F9B2AA19E1F42C84CA4569FEDC133A0067E28EDF710C4EF1AC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SerialDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
@@ -792,6 +793,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
+
+    @Autowired
+    private SerialDAO serialDAO;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -4310,6 +4314,9 @@ public class InterfaceToTipQaDataService {
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> buList = new ArrayList<>();
             buList.add(businessUnit);
+            if(!isNullorEmpty(buObject.getParentBu())) {
+                buList.add(buObject.getParentBu());
+            }
 
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             if (isNull(snSetup)) {
@@ -4317,7 +4324,13 @@ public class InterfaceToTipQaDataService {
                         String.format("No SN Setup parameters found for Business Unit <%s>", businessUnit), logs);
                 return false;
             }
-
+            GItemMaster workOrderItemMaster = null;
+            if(!isNull(stgWorkOrder)) {
+                workOrderItemMaster = itemDAO.getItemMaster(stgWorkOrder.getPartNumber(), buList);
+                if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+                    serialDAO.processAutoAssignSerialNumber(stgWorkOrder, workOrderItemMaster, interfaceAgentLogDTO, buObject, snSetup);
+                }
+            }
             // process serial/lot assignment;
             List<StgSerialAssign> stgSnList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
                     stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, "A");
@@ -4362,12 +4375,10 @@ public class InterfaceToTipQaDataService {
             List<String> rStatusList = new ArrayList<>();
             rStatusList.add("P");
             rStatusList.add("A");
-            GItemMaster workOrderItemMaster = null;
             GItemMasterExt workOrderItemMasterExt = null;
             boolean createInventoryAndRelatedToTraceableConfig = false;
             BigDecimal numberOfInventoryNeedTobeCreated = BigDecimal.ZERO;
             if (!isNull(stgWorkOrder) && isNewWorkOrder) {
-                workOrderItemMaster = itemDAO.getItemMaster(stgWorkOrder.getPartNumber(), buList);
                 workOrderItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(), buList);
                 if (shouldCreateInventoryRelatedToTraceableConfig(workOrderItemMaster, workOrderItemMasterExt, buObject)) {
                     createInventoryAndRelatedToTraceableConfig = true;
