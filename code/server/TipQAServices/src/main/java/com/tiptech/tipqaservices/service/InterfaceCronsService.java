@@ -1,4 +1,4 @@
-// LINT_TAG 822FD05AE16DC2F64AD17466A2A1BE5CEC9241FD037DA9E4D91724C3BDFDF7B2
+// LINT_TAG 2C87B493E6B3345CE36EA5335DF0B4C21E304740012F9D8E457181917E0721C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -38,6 +43,7 @@ import com.tiptech.tipqadatamodel.dao.ProcessAgentEscalationChDTO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -75,6 +81,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
@@ -85,6 +92,8 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalApiConnectionResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExternalApiSessionTokenResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
@@ -101,9 +110,12 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
+import com.tiptech.tipqaservices.dto.UserIdAndClockoutTimeDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -112,6 +124,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -119,6 +138,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 import java.util.logging.Level;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -249,6 +269,18 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private RskTaskPlanDAO rskTaskPlanDAO;
+
+    @Autowired
+    private SfeClockDAO sfeClockDAO;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
+
+    @Autowired
+    private UtilService utilService;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
 
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -3222,5 +3254,246 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForRskTaskPlan(RskTaskPlanDTO rskTaskPlan) {
         rskTaskPlan.setNextEscDate(null);
         rskTaskPlan.setLastEscLoginid(null);
+    }
+
+    @Override
+    Boolean processAgentLaborDataSync(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "LaborDataSync";
+        try {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "API is not supported yet, so the Labor Data Sync Cron will not process any Data", logs);
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+
+
+            //1. Get session token
+//            ExternalApiSessionTokenResponseDTO sessionTokenResponseDTO = getSessionTokenFromExternalAPI(
+//                    agentInfo.getAgentOptions().laborDataSyncOptions.apiUrl,
+//                    agentInfo.getAgentOptions().laborDataSyncOptions.apiKey,
+//                    agentInfo.getAgentOptions().laborDataSyncOptions.username,
+//                    agentInfo.getAgentOptions().laborDataSyncOptions.password);
+//            if (sessionTokenResponseDTO.getErrorDetail() != null) {
+//                addErrorMessageInLog(sessionTokenResponseDTO.getErrorDetail(), "Error to connect External API: ",
+//                        agentInfo, logId, logs);
+//            }
+//            String sessionToken = sessionTokenResponseDTO.getSessionToken();
+//            boolean isFoundProperResopnseFromAPI = false;
+//            JsonNode jsonResponseFromExternalAPI = null;
+//            if (sessionToken != null) {
+//                //2. Use the session token
+//                ExternalApiConnectionResponseDTO externalApiConResponse = getResponseCodeFromExternalAPI(agentInfo, sessionToken, businessUnitObj);
+//                HttpURLConnection connection = externalApiConResponse.getConnection();
+//                if (externalApiConResponse.getResponseCode() == 200) {
+//                    try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "utf-8"))) {
+//                        String readLine = null;
+//                        StringBuilder responseFromExternalAPI = new StringBuilder();
+//                        while ((readLine = bufferedReader.readLine()) != null) {
+//                            responseFromExternalAPI.append(readLine.trim());
+//                        }
+//
+//                        JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI.toString());
+//                        ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+//                        if (errorDetail != null) {
+//                            addErrorMessageInLog(errorDetail, "Response errors from External API: ", agentInfo, logId, logs);
+//                        } else {
+//                            isFoundProperResopnseFromAPI = true;
+//                            jsonResponseFromExternalAPI = responseJson;
+//                        }
+//                    }
+//                } else {
+//                    //If we are here that means our request did not reach the server.
+//                    InputStream stream = connection.getErrorStream();
+//                    if (stream == null) {
+//                        stream = connection.getInputStream();
+//                    }
+//                    String responseFromExternalAPI;
+//                    try (Scanner scanner = new Scanner(stream)) {
+//                        scanner.useDelimiter("\\Z");
+//                        responseFromExternalAPI = scanner.next();
+//                    }
+//                    JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
+//                    ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+//                    if (errorDetail != null) {
+//                        addErrorMessageInLog(errorDetail, "Couldn't connect to External API: ", agentInfo, logId, logs);
+//                    }
+//                }
+//                connection.disconnect();
+//            }
+//
+//            if (isFoundProperResopnseFromAPI) {
+//                  //TODO: if provided external api send response, cron scheculder will start process the rest
+//            }
+
+            //TODO: get Data from json repsonse
+//            List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
+            List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = new ArrayList<>();
+            //Testing with mock data
+//            List<String> mockUserIdList = new ArrayList<>();
+//            mockUserIdList.add("njp");
+//            mockUserIdList.add("eno");
+//            mockUserIdList.add("123456");
+//            mockUserIdList.add("chc");
+//            for (int i = 0; i < 4; i++) {
+//                UserIdAndClockoutTimeDTO userClockDTO = new UserIdAndClockoutTimeDTO();
+//                userClockDTO.setUserId(mockUserIdList.get(i));
+//                userClockDTO.setClockOutTime(dateUtils.getCurrentUTCDate());
+//                userIdAndClockoutListFromAPI.add(userClockDTO);
+//            }
+
+//            userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
+            for (UserIdAndClockoutTimeDTO userClockoutDTO : userIdAndClockoutTimeDTOList) {
+                List<SfeClock> sfeClockList = sfeClockDAO.getClockedInRecordsForClockedOutUser(userClockoutDTO.getUserId(), userClockoutDTO.getClockOutTime(), agentInfo.getBusinessUnit());
+                for (SfeClock sfeClock : sfeClockList) {
+                    SfeClock sfeClockToSave = new SfeClock();
+                    String[] excluded = {"sfeClockPk"};
+                    copyProperties(sfeClock, sfeClockToSave, excluded);
+                    sfeClockToSave.setClockSn(0);
+                    sfeClockToSave.setTransactType("O");
+                    sfeClockToSave.setClockInOutTime(userClockoutDTO.getClockOutTime());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Processing SFE Clock data" +
+                                    " LoginId: " + sfeClockToSave.getLoginid() +
+                                    " Work Order: " + sfeClockToSave.getWorkOrder() +
+                                    " Operation Code: " + sfeClockToSave.getOperationCode() +
+                                    " Step Order: " + sfeClockToSave.getStepOrder() + " Sub Step Order: " + sfeClockToSave.getStepOrderSub(), logs);
+                    sfeClockDAO.saveSfeClockRecord(sfeClockToSave);
+                }
+                if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
+                        && "T".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink())) {
+                    ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
+                            agentInfo, logId, userClockoutDTO.getUserId(), userClockoutDTO.getClockOutTime());
+                    shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
+                }
+            }
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+
+        return response;
+    }
+
+    public ExternalApiConnectionResponseDTO getResponseCodeFromExternalAPI(AgentInfoDTO agentInfo, String sessionToken, GBusinessUnit buObject) throws Exception {
+        ExternalApiConnectionResponseDTO connectionResponseDTO = new ExternalApiConnectionResponseDTO();
+        String emptyUrl = "";
+        URL url = new URL( buObject.getgBusinessUnitExt().getSftApiBaseUrl() + emptyUrl);
+        HttpURLConnection con = (HttpURLConnection)url.openConnection();
+        con.setRequestMethod("POST");
+        con.setDoOutput(true);
+        con.setDoInput(true);
+
+        con.setRequestProperty("Content-Type", "application/json");
+        con.setRequestProperty("Transfer-Encoding", "chunked");
+        con.setRequestProperty("Accept", "application/json");
+        con.setRequestProperty("Api-Key", agentInfo.getAgentOptions().laborDataSyncOptions.apiKey);
+        sessionToken = sessionToken.replace("\"", "");
+        con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
+
+
+        String payloadJsonString = preparePayloadJsonString(agentInfo);
+        //write the payload in output stream
+        try (OutputStream os = con.getOutputStream()) {
+            byte[] input = payloadJsonString.getBytes("utf-8");
+            os.write(input, 0, input.length);
+        }
+        connectionResponseDTO.setResponseCode(con.getResponseCode());
+        connectionResponseDTO.setConnection(con);
+        return connectionResponseDTO;
+    }
+
+    private String preparePayloadJsonString(AgentInfoDTO agentInfo) {
+        ObjectMapper mapper = new ObjectMapper();
+        ObjectNode payloadJson = mapper.createObjectNode();
+        ObjectNode action = mapper.createObjectNode();
+        SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
+        String date = df.format(dateUtils.getDateForMissingGHostTableDate()); //default 1970-01-01
+        if (agentInfo.getLastRunTime() != null) {
+            date = df.format(agentInfo.getLastRunTime());
+        }
+        /**By looking at -0000 external system will know that this is UTC time*/
+        action.put("timestamp", date+"-0000");
+        payloadJson.set("action", action);
+        return payloadJson.toString();
+    }
+
+    private void addErrorMessageInLog(ArrayNode errorDetail, String prefixMessage, AgentInfoDTO agentInfo,
+                                      long logId, List<AgentLogDTO> logs) {
+        String errorMsg = "";
+        if (errorDetail != null) {
+            for (JsonNode error : errorDetail) {
+                errorMsg += error.get("message") + "\n";
+            }
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    prefixMessage + errorMsg, logs);
+        }
+    }
+
+
+    public ExternalApiSessionTokenResponseDTO getSessionTokenFromExternalAPI(String apiBaseUrl, String apiKey, String username, String password) throws Exception {
+        ExternalApiSessionTokenResponseDTO responseDTO = new ExternalApiSessionTokenResponseDTO();
+        //1. Get session token
+        URL loginUrl = new URL(apiBaseUrl + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
+        HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
+        authConnection.setRequestMethod("POST");
+        authConnection.setRequestProperty("Content-Type", "application/json");
+        authConnection.setRequestProperty("Accept", "application/json");
+        authConnection.setRequestProperty("Api-Key", apiKey);
+
+        authConnection.setDoOutput(true);
+
+        String authPayloadJson = utilService.prepareLoginPayloadJsonString(username, password);
+        //write the payload in outputstream
+        try (OutputStream os = authConnection.getOutputStream()) {
+            byte[] input = authPayloadJson.getBytes("utf-8");
+            os.write(input, 0, input.length);
+        }
+        String sessionToken = null;
+        int loginResponseCode = authConnection.getResponseCode();
+        if (loginResponseCode == 200) {
+            //If we do not get any error then extract the session token from response
+            try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(authConnection.getInputStream(), "utf-8"))) {
+                String responseLine = null;
+                StringBuilder response = new StringBuilder();
+                while ((responseLine = bufferedReader.readLine()) != null) {
+                    response.append(responseLine.trim());
+                }
+                JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
+                sessionToken = responseJson.get("sessionToken") + "";
+                responseDTO.setSessionToken(sessionToken);
+            }
+        } else {
+            //If we get any error then fail
+            InputStream stream = authConnection.getErrorStream();
+            if (stream == null) {
+                stream = authConnection.getInputStream();
+            }
+            String response;
+            try (Scanner scanner = new Scanner(stream)) {
+                scanner.useDelimiter("\\Z");
+                response = scanner.next();
+            }
+            JsonNode responseJson = JsonHelper.stringToJSON(response);
+            ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+            responseDTO.setErrorDetail(errorDetail);
+        }
+        return responseDTO;
+    }
+
+    private List<UserIdAndClockoutTimeDTO> getUserIdAndClockoutTimeList(List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI, String businessUnit) {
+        List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = new ArrayList<>();
+        for (UserIdAndClockoutTimeDTO userClockoutDTO : userIdAndClockoutListFromAPI) {
+            List<String> loginIdsOfPersonnelId = acIdsDAO.getLoginIdsAssociatedToPersonnelId(userClockoutDTO.getUserId(), businessUnit);
+            for (String loginId : loginIdsOfPersonnelId) {
+                UserIdAndClockoutTimeDTO userClock = new UserIdAndClockoutTimeDTO();
+                userClock.setUserId(loginId);
+                userClock.setClockOutTime(userClockoutDTO.getClockOutTime());
+                userIdAndClockoutTimeDTOList.add(userClock);
+            }
+        }
+        return userIdAndClockoutTimeDTOList;
     }
 }

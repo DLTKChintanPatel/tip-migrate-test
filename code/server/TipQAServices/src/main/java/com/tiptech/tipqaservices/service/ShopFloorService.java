@@ -1,4 +1,4 @@
-// LINT_TAG CF8EE311E8D5CB2565075701184553592D52BFAF17ACD6F5890957924862D7D2
+// LINT_TAG B249021834037CAEF7F5FCE73DD2EAFFABE0CB3F59170A53F3B4C64E0D586AE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -217,6 +218,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -237,6 +239,7 @@ import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.ExternalClockResponseDTO;
+import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -606,6 +609,9 @@ public class ShopFloorService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private AgentLog agentLog;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -7929,13 +7935,24 @@ public class ShopFloorService {
      * This function will push the clock data to external API - SFT Integration.
      * List<Long> current - This function sends all previously failed data to external API. However, we only need to show the error related to current clock in/out transaction to the user on screen. This parameter contains the primary key of all current clock in/out transaction
      */
-    private ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {
+    public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current,
+                                                          ExternalClockSendDataToApiFromCronRequestDTO externalSendDataReqDTO,
+                                                          List<AgentLogDTO> logs) throws Exception {
         ExternalClockResponseDTO responseObj = new ExternalClockResponseDTO();
         String errorMsg = "";
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        GBusinessUnit buObject = null;
 
         //Get all clock data in the order they were inserted
-        List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<ExternalClockData> clockDataList = new ArrayList<>();
+        boolean isFromCronSchedule = externalSendDataReqDTO.isFromCronSchedule();
+        if (isFromCronSchedule) {
+            buObject = businessUnitDAO.getGBusinessUnit(externalSendDataReqDTO.getAgentInfo().getBusinessUnit());
+            clockDataList = sfeClockDAO.getExternalClockDataOfflineForLaborDataCron(externalSendDataReqDTO.getLoginId(),
+                    externalSendDataReqDTO.getAgentInfo().getBusinessUnit(), externalSendDataReqDTO.getClockoutTime());
+        } else {
+            buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+            clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        }
 
         boolean isEventOffline = false;
         for (ExternalClockData data : clockDataList) {
@@ -7959,7 +7976,7 @@ public class ShopFloorService {
 
                     authConnection.setDoOutput(true);
 
-                    String authPayloadJson = prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
+                    String authPayloadJson = utilService.prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
                     //write the payload in outputstream
                     try (OutputStream os = authConnection.getOutputStream()) {
                         byte[] input = authPayloadJson.getBytes("utf-8");
@@ -7994,6 +8011,10 @@ public class ShopFloorService {
                         String errorMessage = "";
                         if (errorDetail != null) {
                             logger.debug(String.format("7689 - Preparing to display the error message for Clock in action. Response : %s", response.toString()));
+//                            if (isFromCronSchedule) {
+//                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+//                                        errorMessage, logs);
+//                            }
                             //Display error message only for current clock on/in
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
@@ -8065,6 +8086,14 @@ public class ShopFloorService {
                                 data.setRStatus("I");
                             }
                             sfeClockDAO.saveOrUpdate(data);
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                        "Update External Clock data" +
+                                                " LoginId: " + data.getLoginid() +
+                                                " Work Order: " + data.getWorkOrder() +
+                                                " Step Order: " + data.getStepOrder() + " Sub Step Order: " + data.getStepOrderSub(), logs);
+                            }
                         } else {
                             //If we are here that means our request did not reach the server hence mark the record as Event Offline
                             InputStream stream = con.getErrorStream();
@@ -8116,6 +8145,11 @@ public class ShopFloorService {
                         data.setErrorMsgStr(errorMsg);
                     }
                     logger.error("External Clock API Call Error: " + errorMsg, e);
+                    if (isFromCronSchedule) {
+                        agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Processing External Clock data Failed " + e.getMessage(), logs);
+                    }
                     //If we come here than chances are external system is offline
                     data.setEventOffline("T");
                     sfeClockDAO.saveOrUpdate(data);
@@ -8132,16 +8166,6 @@ public class ShopFloorService {
             }
         }
         return responseObj;
-    }
-
-    private String prepareLoginPayloadJsonString(String username, String password) {
-        ObjectMapper mapper = new ObjectMapper();
-        ObjectNode payloadJson = mapper.createObjectNode();
-        ObjectNode authentication = mapper.createObjectNode();
-        authentication.put("username", username);
-        authentication.put("password", password);
-        payloadJson.set("authentication", authentication);
-        return payloadJson.toString();
     }
 
     /**
@@ -8513,6 +8537,10 @@ public class ShopFloorService {
                                             List<String> serialNumbers, Session session) throws Exception {
         setMrpObject(mrpObject, opStep, request);
         doMrbUploadCreate(session, mrpObject, serialNumbers);
+    }
+
+    public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {
+        return sendDataToExternalAPI(current, null, null);
     }
 }
 

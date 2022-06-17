@@ -1,4 +1,4 @@
-// LINT_TAG 6A8A1EE219D839B5242519766BEF9059CB538C2BB659EF714487A7CC039421CF
+// LINT_TAG 1BB2D21E315C87A8CC3518C702A97086C2AEF17E71812F41624EA5D504B9B426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,9 @@ public class AgentOptions {
     @JsonProperty("TDPMOptions.Data")
     public TDpmResultsOptions dpmResultOptions;
 
+    @JsonProperty("TLaborDataSyncOptions.Data")
+    public TLaborDataSyncOptions laborDataSyncOptions;
+
     public AgentOptions() {
         
     }
@@ -78,6 +81,10 @@ public class AgentOptions {
 
     public TSRLetterDistributionOptions getSrLetterDistOptions() {
         return srLetterDistOptions;
+    }
+
+    public TLaborDataSyncOptions getLaborDataSyncOptions() {
+        return laborDataSyncOptions;
     }
 
     @Override
