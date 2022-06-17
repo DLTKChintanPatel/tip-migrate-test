@@ -45,4 +45,4 @@ BEGIN
 	EXECUTE update_END_step @p_update_filename = @filename;
 END;
 
-GO;
+GO
