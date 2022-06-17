@@ -1,4 +1,4 @@
-// LINT_TAG CB54FE365E57C07E3E655ECF6392975674984B464D76011A71BA5ED8AB55CF48
+// LINT_TAG A032D132D7C8E5FFF11B4DB6B1352204520B4E2D4254355F45895EF8BEB3B8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2186,8 +2186,8 @@ public class ShopFloorService {
             String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
             
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
             if ( lastClock != null ) {
-                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit );
                 if(gBusinessUnit != null && "T".equals(gBusinessUnit.getAllowClockMultipleOp())) {
                     //Don't prevent multi clock on. Prevent only if clocking on the same wo/operation/step/substep
                     if ( lastClock.getTransactType().equals(newClock.getTransactType()) &&
