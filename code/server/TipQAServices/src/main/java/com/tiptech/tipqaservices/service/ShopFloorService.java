@@ -1,4 +1,4 @@
-// LINT_TAG B249021834037CAEF7F5FCE73DD2EAFFABE0CB3F59170A53F3B4C64E0D586AE8
+// LINT_TAG CF8EE311E8D5CB2565075701184553592D52BFAF17ACD6F5890957924862D7D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6042,6 +6042,9 @@ public class ShopFloorService {
         String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
         boolean isSerialFromHost = isSerialNumberFromHost(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(null, request.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
+        request.setExcludedLocationCodeList(temperatureControlledMaterialDAO.getExcludedLocationCodeList(
+                request.getBusinessUnit(),
+                temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit())));
         List <GSnTransactions> gSnTransactionsList = new ArrayList<>();
         if(isSerialFromHost) {
             gSnTransactionsList = shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup, isUsingDeltekInterface);

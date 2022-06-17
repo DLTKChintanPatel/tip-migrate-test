@@ -1,7 +1,9 @@
-// LINT_TAG 58EB3D6FEC1621DDDEB54C6DDD64CB71D8C4C00028B40F485EC41982EDA79689
+// LINT_TAG 9C914A029DF8C6183F7A7529CEB12C4C7B1C2E42DAC49216752CC1812A62F772
 
 package com.tiptech.tipqadatamodel.dto;
 
+
+import java.util.List;
 
 public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequestDTO {
     private Long projectId;
@@ -18,6 +20,7 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
     private String serialnum;
     private String llCustCode;
     private boolean checkCustomerCode;
+    List<String> excludedLocationCodeList;
 
     public void setProjectId(Long projectId) {
         this.projectId = projectId;
@@ -127,6 +130,14 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
 
     public void setCheckCustomerCode(boolean checkCustomerCode) {
         this.checkCustomerCode = checkCustomerCode;
+    }
+
+    public List<String> getExcludedLocationCodeList() {
+        return excludedLocationCodeList;
+    }
+
+    public void setExcludedLocationCodeList(List<String> excludedLocationCodeList) {
+        this.excludedLocationCodeList = excludedLocationCodeList;
     }
 
     @Override
