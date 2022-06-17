@@ -1,10 +1,9 @@
-// LINT_TAG E1154CA6F9410ED6C59E47DAC6EC67282AFBB64F8AD21202F74B6BEF9D5B7424
+// LINT_TAG CB364AE71C0D5D31649C1981A8B285E59BA43B16587FFA30EB82DFCC7EBC66BD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 const SERVICE_TYPE = 'CRONS';
-// const AGENT_TYPE = 'PODETAIL';
 const AGENT_TYPE = 'LaborDataSync';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
@@ -78,7 +77,7 @@ class businessUnitLaborDataSyncController extends ComponentController {
                 } else {
                     this.domain.agentData = {};
                 }
-                this.Scope.$broadcast('INITIALIZE_PO_DETAIL_CRON');
+                this.Scope.$broadcast('INITIALIZE_LABOR_DATA_SYNC_CRON');
             });
     }
 
@@ -88,13 +87,13 @@ class businessUnitLaborDataSyncController extends ComponentController {
 
     saveChanges() {
         // this.showWarningMessage('CHANGES_APPLIED_ON_NEXT_CYCLE').then(res => {
-        this.Scope.$broadcast('SAVE_PO_DETAIL_CHANGES');
+        this.Scope.$broadcast('SAVE_LABOR_DATA_SYNC_CHANGES');
         // });
     }
 
     cancelChanges() {
         this.domain.recordEdited = false;
-        this.Scope.$broadcast('CANCEL_PO_DETAIL_CHANGES');
+        this.Scope.$broadcast('CANCEL_LABOR_DATA_SYNC_CHANGES');
     }
 
     showWarningMessage(message) {

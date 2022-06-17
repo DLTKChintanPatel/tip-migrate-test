@@ -1,11 +1,10 @@
-// LINT_TAG 34DFC28D0DC912366D9C62E22C24B74BE91A25933563A66A192396B475046EA0
+// LINT_TAG 508412B723B7C8C80ED48C97A229ABE77CE9F8AAEF8A050A306E462BBD6298E0
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import lodash from 'lodash';
 
-// const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 class scheduleController extends businessUnitLaborDataSync {
@@ -27,15 +26,15 @@ class scheduleController extends businessUnitLaborDataSync {
             this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`);
             this.setScheduleTime();
         }
-        $scope.$on('CANCEL_PO_DETAIL_CHANGES', () => {
+        $scope.$on('CANCEL_LABOR_DATA_SYNC_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
-        $scope.$on('SAVE_PO_DETAIL_CHANGES', () => {
+        $scope.$on('SAVE_LABOR_DATA_SYNC_CHANGES', () => {
             this.saveScheduleData();
         });
-        $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
+        $scope.$on('INITIALIZE_LABOR_DATA_SYNC_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
