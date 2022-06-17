@@ -263,7 +263,8 @@ import { FindFormPartCriticalityRequestDTO } from './dto/findFormPartCriticality
 import { FindFormPartCriticalityListResponseDTO } from './dto/findFormPartCriticalityListResponseDTO.model';
 import { AssetStatusRequestDTO } from './dto/assetStatusRequestDTO.model';
 import { AssetStatusResponseListDTO } from './dto/assetStatusResponseListDTO.model';
-
+import { CaTaskPlanTemplateListRequestDTO } from './dto/caTaskPlanTemplateListRequestDTO.model';
+import { CaTaskPlanTemplateDTO } from './dto/CaTaskPlanTemplateDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -962,7 +963,9 @@ export class AngularDataService {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
     }
 
-    
+    getCaTaskPlanTemplateList(params: CaTaskPlanTemplateListRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplateList', params).pipe(map(response => response.body));
+    }
 }
 
  
