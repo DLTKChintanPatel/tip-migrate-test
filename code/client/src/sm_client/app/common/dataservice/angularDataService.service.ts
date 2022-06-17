@@ -263,7 +263,8 @@ import { FindFormPartCriticalityRequestDTO } from './dto/findFormPartCriticality
 import { FindFormPartCriticalityListResponseDTO } from './dto/findFormPartCriticalityListResponseDTO.model';
 import { AssetStatusRequestDTO } from './dto/assetStatusRequestDTO.model';
 import { AssetStatusResponseListDTO } from './dto/assetStatusResponseListDTO.model';
-
+import { GtLocationRequestDTO } from './dto/gtLocationRequestDTO.model';
+import { GtLocationResponseListDTO } from './dto/gtLocationResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -962,7 +963,9 @@ export class AngularDataService {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
     }
 
-    
+    listStockRoomLocation(params: GtLocationRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<GtLocationResponseListDTO>("cm/getStockRoomLocation", params, hideLoadPanel).pipe(map(response => response.body));
+    }
 }
 
  
