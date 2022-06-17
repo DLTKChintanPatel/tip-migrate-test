@@ -961,8 +961,9 @@ export class AngularDataService {
     getFactoryList(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
     }
-
-    
+    findComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>('find/complaintCodeList', params).pipe(map(response => response.body));
+    }
 }
 
  
