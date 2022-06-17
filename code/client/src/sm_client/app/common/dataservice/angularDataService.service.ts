@@ -261,6 +261,9 @@ import { FindFormProductGroupRequestDTO } from './dto/findFormProductGroupReques
 import { FindFormProductGroupResponseDTO } from './dto/findFormProductGroupResponseDTO.model';
 import { FindFormPartCriticalityRequestDTO } from './dto/findFormPartCriticalityRequestDTO.model';
 import { FindFormPartCriticalityListResponseDTO } from './dto/findFormPartCriticalityListResponseDTO.model';
+import { AssetStatusRequestDTO } from './dto/assetStatusRequestDTO.model';
+import { AssetStatusResponseListDTO } from './dto/assetStatusResponseListDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -897,7 +900,10 @@ export class AngularDataService {
     getAssetFamilyList(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseListDTO>('cm/getToolFamilyList', params).pipe(map(response => response.body));
     }
-     
+
+    listAssetStatus(params: AssetStatusRequestDTO) {
+        return this.doPut<AssetStatusResponseListDTO>("cm/assetStatusQueryScreen", params).pipe(map(response => response.body));
+    }
    
     findSkillPersonnelList(params: FindFormSkillPersonnelRequestDTO) {
         return this.doPut<FindFormSkillPersonnelResponseDTO>('find/getSkillPersonnel', params).pipe(
@@ -955,6 +961,8 @@ export class AngularDataService {
     getFactoryList(params: FactoryCodeListRequestDTO) {
         return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesPerModule', params).pipe(map(response => response.body));
     }
+
+    
 }
 
  
