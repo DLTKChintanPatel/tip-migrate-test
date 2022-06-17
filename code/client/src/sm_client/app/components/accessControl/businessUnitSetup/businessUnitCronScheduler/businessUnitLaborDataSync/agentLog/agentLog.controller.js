@@ -1,4 +1,4 @@
-// LINT_TAG B4ED385021FF769E7D9A02D09768ADAB21DF743E9C30773F92479FBDB3C25369
+// LINT_TAG 1296FEF8F9321CAA24A42D1DF9736AAD7CBFDF5E07592FAEB02C9417FEBB19D9
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
@@ -7,12 +7,12 @@ import { getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid
 import lodash from 'lodash';
 
 const SERVICE_TYPE = 'CRONS';
-// const AGENT_TYPE = 'PODETAIL';
 const AGENT_TYPE = 'LaborDataSync';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'
 };
+const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 class agentLogController extends businessUnitLaborDataSync {
     constructor(laborDataSyncAgentLogService, dataService, $state, businessUnitLaborDataSyncDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -112,12 +112,16 @@ class agentLogController extends businessUnitLaborDataSync {
     }
 
     changeStatus() {
+        if (this.isAPIConnectionFieldsNotPopulated()) {
+            this.messageDialogBoxService.show(this.getVariMessage("NO_CONNECTION_INFO_FOR_THIS_CRON_JOB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         const agent = this.domain.agentData;
 
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions.laborDataSyncOptionsData.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.laborDataSyncOptionsData.ScheduleType,
+            "scheduleInterval": agent.agentOptions[AGENT_OPTION_KEY].ScheduleInterval,
+            "scheduleType":     agent.agentOptions[AGENT_OPTION_KEY].ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
@@ -134,7 +138,12 @@ class agentLogController extends businessUnitLaborDataSync {
                 }
             });
     }
+
     triggerRunOnce() {
+        if (this.isAPIConnectionFieldsNotPopulated()) {
+            this.messageDialogBoxService.show(this.getVariMessage("NO_CONNECTION_INFO_FOR_THIS_CRON_JOB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params = {
                 "mrpType":       this.domain.agentData.mrpType,
@@ -172,6 +181,17 @@ class agentLogController extends businessUnitLaborDataSync {
                     lodash.merge(this.domain.agentData, data.agentInfoList[0]);
                 }
             });
+    }
+
+    isScheduleTypePopulated() {
+        let laborOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        return !this.isNullOrEmptyString(laborOptionsData.ScheduleType);
+    }
+
+    isAPIConnectionFieldsNotPopulated() {
+        let laborOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        return this.isNullOrEmptyString(laborOptionsData.Username) || this.isNullOrEmptyString(laborOptionsData.Password)
+            || this.isNullOrEmptyString(laborOptionsData.ApiUrl) || this.isNullOrEmptyString(laborOptionsData.ApiKey);
     }
 }
 

@@ -7,7 +7,7 @@
             <label style="float:right" ng-attr-title="{{vm.vari[0].USERNAME}}">{{vm.vari[0].USERNAME}}</label>
         </div>
         <div class="col-md-5 col-sm-6">
-            <input type="input" maxlength="20" class="form-control" ng-model="vm.queryData.username">
+            <input type="input" class="form-control" ng-model="vm.interfaceAgentOptionsData.Username" ng-change="vm.valueChanged()">
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -15,7 +15,7 @@
             <label for="schPassword" style="float:right" ng-attr-title="{{vm.vari[0].PASSWORD}}">{{vm.vari[0].PASSWORD}}</label>
         </div>
         <div class="col-md-5 col-sm-6">
-            <input type="password" class="form-control" id="schPassword" ng-model="vm.queryData.password">
+            <input type="password" class="form-control" id="schPassword" ng-model="vm.interfaceAgentOptionsData.Password" ng-change="vm.valueChanged()">
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -23,7 +23,7 @@
             <label style="float:right" ng-attr-title="{{vm.vari[0].API_URL}}">{{vm.vari[0].API_URL}}</label>
         </div>
         <div class="col-md-5 col-sm-6">
-            <input type="input" maxlength="20" class="form-control" ng-model="vm.queryData.apiUrl">
+            <input type="input" class="form-control" ng-model="vm.interfaceAgentOptionsData.ApiUrl" ng-change="vm.valueChanged()">
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -31,7 +31,7 @@
             <label style="float:right" ng-attr-title="{{vm.vari[0].API_KEY}}">{{vm.vari[0].API_KEY}}</label>
         </div>
         <div class="col-md-5 col-sm-6">
-            <input type="input" maxlength="20" class="form-control" ng-model="vm.queryData.apiKey">
+            <input type="input" class="form-control" ng-model="vm.interfaceAgentOptionsData.ApiKey" ng-change="vm.valueChanged()">
         </div>
     </div>
     <div class="row margin-btn-rows">
