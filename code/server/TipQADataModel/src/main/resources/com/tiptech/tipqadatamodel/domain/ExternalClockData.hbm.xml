@@ -57,6 +57,9 @@
         <property name="errorMsg" type="clob">
             <column name="ERROR_MSG"/>
         </property>
+        <property name="isLocked" type="string">
+            <column length="1" name="IS_LOCKED" not-null="true" default="'F'"/>
+        </property>
     </class>
 
     <database-object>

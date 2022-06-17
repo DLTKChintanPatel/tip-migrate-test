@@ -1,4 +1,4 @@
-// LINT_TAG 3EE40C6FC3BDF78A302884478B92A72023B0C38A69022A2F0BBC78895274CB01
+// LINT_TAG 6D0EF603C21AD5861ED41EF55D1260E500FA2A2F8325009576E6EB714BC3B850
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,12 +511,41 @@ public class SfeClockDAO extends BaseDAO {
         return querySingle(ExternalClockData.class, conditions);
     }
 
-    public List<ExternalClockData> getExternalClockDataOffline(String businessUnit) {
+    public List<ExternalClockData> getExternalClockDataOffline(String loginid, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "externalClockDataPk"));
         return queryList(ExternalClockData.class, conditions, orders);
+    }
+
+    public boolean setLockOnExternalClockRecord(long externalClockDataPk) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE EXTERNAL_CLOCK_DATA SET IS_LOCKED = 'T' \n");
+        sql.append("WHERE IS_LOCKED = 'F' \n");
+        sql.append("AND EXTERNAL_CLOCK_DATA_PK = :externalClockDataPk ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("externalClockDataPk", externalClockDataPk);
+
+        boolean isSuccess = query.executeUpdate() > 0;
+        return isSuccess;
+    }
+
+    public boolean releaseLockOnExternalClockRecord(long externalClockDataPk) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE EXTERNAL_CLOCK_DATA SET IS_LOCKED = 'F' \n");
+        sql.append("WHERE IS_LOCKED = 'T' \n");
+        sql.append("AND EXTERNAL_CLOCK_DATA_PK = :externalClockDataPk ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("externalClockDataPk", externalClockDataPk);
+
+        boolean isSuccess = query.executeUpdate() > 0;
+        return isSuccess;
     }
 }
