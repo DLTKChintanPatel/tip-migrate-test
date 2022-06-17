@@ -1,0 +1,32 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_MACHINE_CODE}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{lang.MACHINE}}</label>
+                    <input type="text" maxlength="6" class="form-control" [(ngModel)]="findFormData.machine" capitalize="true"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{lang.DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.machineDesc"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

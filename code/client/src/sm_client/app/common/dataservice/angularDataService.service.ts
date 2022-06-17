@@ -267,6 +267,12 @@ import { GtLocationRequestDTO } from './dto/gtLocationRequestDTO.model';
 import { GtLocationResponseListDTO } from './dto/gtLocationResponseListDTO.model';
 import { CaTaskPlanTemplateListRequestDTO } from './dto/caTaskPlanTemplateListRequestDTO.model';
 import { CaTaskPlanTemplateDTO } from './dto/CaTaskPlanTemplateDTO.model';
+import { FindFormLocationCodeRequestDTO } from "./dto/findFormLocationCodeRequestDTO.model";
+import { LocationCodeResponseListDTO } from "./dto/locationCodeResponseListDTO.model";
+import { FindFormProgramListRequestDTO } from "./dto/findFormProgramListRequestDTO.model";
+import { FindFormDepartmentListResponseDTO } from "./dto/findFormDepartmentListResponseDTO.model";
+import { FindFormDepartmentListRequestDTO } from "./dto/findFormDepartmentListRequestDTO.model";
+import { SpcMachineListRequestDTO } from "./dto/spcMachineListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -428,8 +434,8 @@ export class AngularDataService {
     listPartCriticalities(params: PartCriticalityCodeListRequestDTO) {
         return this.doPut<PartCriticalityCodeListResponseDTO>('cm/listPartCriticalities', params);
     }
-    
-    listSpcMachines(params) {
+
+    listSpcMachines(params: SpcMachineListRequestDTO) {
         return this.doPut<SpcMachineListResponseDTO>('spc/listSpcMachines', params);
     }
     
@@ -971,6 +977,30 @@ export class AngularDataService {
 
     getCaTaskPlanTemplateList(params: CaTaskPlanTemplateListRequestDTO) {
         return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplateList', params).pipe(map(response => response.body));
+    }
+
+    getLocationList(params : FindFormLocationCodeRequestDTO) {
+        return this.doPut<LocationCodeResponseListDTO>('find/getLocationCodesPerModule', params).pipe(map(response => response.body));
+    }
+
+    getLoginIdFindFormList(params: FindFormLoginIdRequestDTO) {
+        return this.getLoginIdList(params).pipe(map(response => response.body));
+    }
+
+    getProgramList(params: FindFormProgramListRequestDTO) {
+        return this.doPut<ProgramCodeListResponseDTO>('find/getProgramCodesPerModule', params).pipe(map(response => response.body));
+    }
+
+    getDepartmentList(params : FindFormDepartmentListRequestDTO) {
+        return this.doPut<FindFormDepartmentListResponseDTO>('find/getDepartmentNumber', params).pipe(map(response => response.body));
+    }
+
+    getDesignAuthorityFindFormList(params: DesignAuthorityListRequestDTO) {
+        return this.getDesignAuthorityList(params).pipe(map(response => response.body));
+    }
+
+    listSpcMachinesFindForm(params: SpcMachineListRequestDTO) {
+        return this.listSpcMachines(params).pipe(map(response => response.body));
     }
 }
 
