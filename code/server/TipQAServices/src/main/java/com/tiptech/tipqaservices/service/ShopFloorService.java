@@ -1,4 +1,4 @@
-// LINT_TAG 9BE089BB3D3FC465A4ADD024AEE4AB96A7F96871F4E7B2E1CCEE96E1584555A4
+// LINT_TAG CB54FE365E57C07E3E655ECF6392975674984B464D76011A71BA5ED8AB55CF48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2218,7 +2218,11 @@ public class ShopFloorService {
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
             newClock.setWorkShift(acIdsBum.getWorkShift());
 
-            String externalApiError = saveInExternalClock(newClock);
+            String externalApiError = null;
+            if(gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null 
+                    && "T".equals(gBusinessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+                externalApiError = saveInExternalClock(newClock);
+            }
 
             /** TIPQA Logic continues below, if there are no errors*/
             if (StringHelper.isNullorEmpty(externalApiError)) {
@@ -2308,8 +2312,16 @@ public class ShopFloorService {
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 }
+                
+                String clockBusinessUnit = !isNullorEmpty(sfeClock.getBusinessUnit()) ? sfeClock.getBusinessUnit() : userInfo.getBusinessUnit();
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(clockBusinessUnit, session);
 
-                String externalApiError = saveInExternalClock(newSfeClock);
+                String externalApiError = null;
+                if(businessUnitObj != null && businessUnitObj.getgBusinessUnitExt() != null
+                        && "T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+                    externalApiError = saveInExternalClock(newSfeClock);
+                }
+                
                 if (StringHelper.isNullorEmpty(externalApiError)) {
                     sfeClockDAO.saveSfeClockRecord(newSfeClock);
                 } else {
