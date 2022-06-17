@@ -265,6 +265,8 @@ import { AssetStatusRequestDTO } from './dto/assetStatusRequestDTO.model';
 import { AssetStatusResponseListDTO } from './dto/assetStatusResponseListDTO.model';
 import { GtLocationRequestDTO } from './dto/gtLocationRequestDTO.model';
 import { GtLocationResponseListDTO } from './dto/gtLocationResponseListDTO.model';
+import { CaTaskPlanTemplateListRequestDTO } from './dto/caTaskPlanTemplateListRequestDTO.model';
+import { CaTaskPlanTemplateDTO } from './dto/CaTaskPlanTemplateDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -965,6 +967,10 @@ export class AngularDataService {
 
     listStockRoomLocation(params: GtLocationRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<GtLocationResponseListDTO>("cm/getStockRoomLocation", params, hideLoadPanel).pipe(map(response => response.body));
+    }
+
+    getCaTaskPlanTemplateList(params: CaTaskPlanTemplateListRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplateList', params).pipe(map(response => response.body));
     }
 }
 
