@@ -67,6 +67,11 @@
                 <comment>Parameter to check if AC is activated by program code for Document Management Records.</comment>
             </column>
         </property>
+        <property name="enableExternalLink" type="string">
+            <column name="ENABLE_EXTERNAL_LINK" length="1" not-null="true" default="'T'">
+                <comment>Parameter to check if data is sent to External API or not.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
