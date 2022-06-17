@@ -1,4 +1,4 @@
-// LINT_TAG F9DDA5C69F231972E8C3602B82903D845545DE20DAF5893D2DFBE1C56BAFDFE7
+// LINT_TAG 13A192AA8DA92ACCEB2F1F63CDFECA1DF85D3D9730F0FAB05FB7BB5061975B16
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -47,6 +47,7 @@ public class ExternalClockData extends DomainBase {
     private String errorMsgStr;
 
     public ExternalClockData() {
+        this.isLocked = "F";
     }
 
     public long getExternalClockDataPk() {
