@@ -1,4 +1,4 @@
-// LINT_TAG 30DD9A6FD17FC6EDCC17A7EE8F4C93BD5ED9719CBBEED34EC423D590E5E30DF4
+// LINT_TAG C9FE1FC60F5F8F3ACCB2E5C3EC9FADE32B5930434725173FD784F59E4F06F4EA
 'use strict';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
 import lodash from 'lodash';
@@ -15,18 +15,18 @@ class optionsController extends businessUnitLaborDataSync {
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
-        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData');
+        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`);
         }
         $scope.$on('CANCEL_PO_DETAIL_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
         });
         $scope.$on('SAVE_PO_DETAIL_CHANGES', () => {
             this.saveScheduleData();
         });
         $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
         });
     }
@@ -51,7 +51,7 @@ class optionsController extends businessUnitLaborDataSync {
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.laborDataSyncOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
