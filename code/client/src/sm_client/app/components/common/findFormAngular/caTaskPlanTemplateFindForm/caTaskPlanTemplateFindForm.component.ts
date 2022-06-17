@@ -56,8 +56,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
                 this.caTaskPlanTemplateLowerGridInfo.gridContainer, 
                 this.getCaTaskPlanTemplateLowerListGridColumns(), 
-                this.multiSelect, 
-                this.caTaskPlanTemplateGridClickOK.bind(this)
+                this.multiSelect,
                 ),
             "gridData":         []
         }
@@ -70,7 +69,6 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             } else {
                 this.caTaskPlanTemplateLowerGridInfo.gridData = [];
             }
-            // getGridInstance(this.caTaskPlanTemplateLowerGridInfo.gridContainer).refresh();
         }
     }
 
