@@ -1,4 +1,4 @@
-// LINT_TAG A032D132D7C8E5FFF11B4DB6B1352204520B4E2D4254355F45895EF8BEB3B8C
+// LINT_TAG 35EDE7B759AE06055FD24701D591AF70DF619F3A06F5C19499E8CBA53D900CB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2215,8 +2215,11 @@ public class ShopFloorService {
                 }
             }
             
-            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
-            newClock.setWorkShift(acIdsBum.getWorkShift());
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, loginId, busUnit);
+            if(acIdsBum != null) {
+                newClock.setWorkShift(acIdsBum.getWorkShift());
+            }
+            
 
             String externalApiError = null;
             if(gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null 
@@ -2301,7 +2304,7 @@ public class ShopFloorService {
             for(SfeClock sfeClock : request.getSfeClockList()) {
                 SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
                 session.detach(newSfeClock);
-                if ( "O".equals(newSfeClock.getTransactType()) ) {
+                if (newSfeClock != null &&  "O".equals(newSfeClock.getTransactType()) ) {
                     response.setMessage( "ALREADY_CLOCKED_OFF" );
                     return response;
                 }
@@ -7832,10 +7835,12 @@ public class ShopFloorService {
         return response;
     }
      public boolean isSetEventOffLine( GBusinessUnit businessUnitObj){
-            return "T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
+            return businessUnitObj != null && businessUnitObj.getgBusinessUnitExt() != null 
+                    && "T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
                     && "F".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink());
      }
-    public BaseDTO externalClockInOut(ExternalClockDataRequestDTO request) {
+     
+    public BaseDTO externalClockInOut(ExternalClockDataRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<Long> current = new ArrayList<>();
@@ -7904,8 +7909,7 @@ public class ShopFloorService {
             data.setClockedOut("T");
             sfeClockDAO.saveOrUpdate(data);
         }
-        if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
-                && "T".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink()) ) {
+        if (shouldSendClockRecordToExternalApi(businessUnitObj) ) {
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
             if(clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
                 //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
@@ -7919,7 +7923,7 @@ public class ShopFloorService {
      * This function will push the clock data to external API - SFT Integration.
      * List<Long> current - This function sends all previously failed data to external API. However, we only need to show the error related to current clock in/out transaction to the user on screen. This parameter contains the primary key of all current clock in/out transaction
      */
-    private ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) {
+    private ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {
         ExternalClockResponseDTO responseObj = new ExternalClockResponseDTO();
         String errorMsg = "";
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
@@ -8034,6 +8038,7 @@ public class ShopFloorService {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
                                     }
+                                    data.setErrorMsgStr(errorMsg);
                                 }
                                 if("I".equals(data.getTransactType())) {
                                     //If we receive any validation error from API and if the record Transaction Type is "Clock In", immediately mark the record as Clocked Out since we are not going to process this record again.
@@ -8091,6 +8096,7 @@ public class ShopFloorService {
                 if(current.contains(data.getExternalClockDataPk())) {
                     //Return the error only for current transaction
                     errorMsg = e.getMessage();
+                    data.setErrorMsgStr(errorMsg);
                 }
                 logger.error("External Clock API Call Error: " + errorMsg, e);
                 //If we come here than chances are external system is offline
@@ -8172,7 +8178,7 @@ public class ShopFloorService {
      * @param sfeClock
      * @return returns error message if anything is failed.
      */
-    private String saveInExternalClock(SfeClock sfeClock) {
+    private String saveInExternalClock(SfeClock sfeClock) throws Exception {
         GWorkOrderOperationSteps immediateOperationStepFromHost =
                 getImmediateOperationStepFromHost(sfeClock.getWorkOrder(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub(), sfeClock.getBusinessUnit());
         if (!isNull(immediateOperationStepFromHost)) {
@@ -8193,7 +8199,11 @@ public class ShopFloorService {
         PropertyHelper.copyProperties(sfeClock, extClock);
             extClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
         extClock.setTimeChargeType("L");
-        extClock.setEventOffline("F");
+        if(isSetEventOffLine(businessUnit)) {
+            extClock.setEventOffline("T");
+        } else {
+            extClock.setEventOffline("F");
+        }
         extClock.setClockedOut("F");
         extClock.setRStatus("A");
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
@@ -8205,7 +8215,7 @@ public class ShopFloorService {
         }
         sfeClockDAO.saveOrUpdate(extClock);
 
-        if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+        if (shouldSendClockRecordToExternalApi(businessUnit)) {
             List<Long> current = new ArrayList<>();
             current.add(extClock.getExternalClockDataPk());
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
@@ -8218,6 +8228,13 @@ public class ShopFloorService {
         
                 return null;
             }
+            
+            
+    public boolean shouldSendClockRecordToExternalApi(GBusinessUnit businessUnit) {
+        return businessUnit != null && businessUnit.getgBusinessUnitExt() != null 
+                && "T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt()) 
+                && "T".equals(businessUnit.getgBusinessUnitExt().getEnableExternalLink());
+    }
 
     private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
                               WorkOrderOperationsResponseDTO operation, WoOperationStepCompletionQtyUpdateRequestDTO request) {
