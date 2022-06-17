@@ -277,6 +277,8 @@ import { DetectionControlListRequestDTO } from './dto/detectionControlListReques
 import { DetectionControlListResponseDTO } from './dto/detectionControlListResponseDTO.model';
 import { FindSupplierRequestDTO } from './dto/findSupplierRequestDTO.model';
 import { FindSupplierResponseDTO } from './dto/findSupplierResponseDTO.model';
+import { FindFormReceiverRequestDTO } from './dto/findFormReceiverRequestDTO.model';
+import { FindFormReceiverResponseDTO } from './dto/findFormReceiverResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1074,6 +1076,10 @@ export class AngularDataService {
 
     findSupplierList(params: FindSupplierRequestDTO) {
         return this.doPut<FindSupplierResponseDTO>('find/supplierList', params).pipe(map(response => response.body));
+    }
+    
+    findReceiverList(params: FindFormReceiverRequestDTO) {
+        return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverList', params).pipe(map(response => response.body));
     }
 }
 
