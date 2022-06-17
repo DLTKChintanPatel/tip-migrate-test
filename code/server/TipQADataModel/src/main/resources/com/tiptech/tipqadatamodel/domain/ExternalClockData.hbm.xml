@@ -57,6 +57,12 @@
         <property name="errorMsg" type="clob">
             <column name="ERROR_MSG"/>
         </property>
+        <property name="isLocked" type="string">
+            <column length="1" name="IS_LOCKED" not-null="true" default="'F'">
+                <comment>Column is used to acquire lock on the current record while processing by the API or the crone job
+                    in order to avoid concurrent processing</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
