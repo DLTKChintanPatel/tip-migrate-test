@@ -1,4 +1,4 @@
-// LINT_TAG 8234E5C10C1922F3D796C6A18192BC4E2102421DB8F79ACF6823C0FD59D185A5
+// LINT_TAG DED6C0021E4275CAE383E6AD12458ED7C54E402079A2D3EC6D522BC3E8D03C20
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
@@ -46,6 +47,8 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmExcludedLocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
@@ -74,6 +77,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -165,8 +169,26 @@ public class TemperatureControlledMaterialService {
         }
 
         temperatureControlledMaterialDAO.saveObject(imSetup);
-        response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), req.getBusinessUnit()));
+        List<String> locateCodeList = new ArrayList<>();
 
+        if(req.getLocateCodeList() != null && req.getLocateCodeList().size() > 0) {
+            HashSet<String> set = new HashSet<>(req.getLocateCodeList());
+            List<TcmExcludedLocationCode> tcmExcludedLocationCodeList = new ArrayList<>();
+
+            for(String locateCode: set) {
+                if(!isNullorEmpty(locateCode)) {
+                    tcmExcludedLocationCodeList.add(new TcmExcludedLocationCode(locateCode, imSetup.getRevision(), req.getBusinessUnit()));
+                }
+            }
+
+            for(TcmExcludedLocationCode tcmExcludedLocationCode: tcmExcludedLocationCodeList) {
+                temperatureControlledMaterialDAO.saveObject(tcmExcludedLocationCode);
+                locateCodeList.add(tcmExcludedLocationCode.getLocateCode());
+            }
+        }
+
+        response.setLocateCodeList(locateCodeList);
+        response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), req.getBusinessUnit()));
         return response;
     }
 
@@ -1147,5 +1169,11 @@ public class TemperatureControlledMaterialService {
         }
 
         return errorMessage;
+    }
+
+    public TcmExcludedLocationCodeResponseDTO getExcludedLocationCodeList(TcmExcludedLocationCodeRequestDTO req) {
+        TcmExcludedLocationCodeResponseDTO response = new TcmExcludedLocationCodeResponseDTO();
+        response.setLocateCodeList(temperatureControlledMaterialDAO.getExcludedLocationCodeList(req.getBusinessUnit(), req.getRevision()));
+        return response;
     }
 }
