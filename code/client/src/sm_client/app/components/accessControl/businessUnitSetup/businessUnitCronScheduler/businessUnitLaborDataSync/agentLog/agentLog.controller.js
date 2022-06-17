@@ -1,4 +1,4 @@
-// LINT_TAG 1296FEF8F9321CAA24A42D1DF9736AAD7CBFDF5E07592FAEB02C9417FEBB19D9
+// LINT_TAG 2F816933461ED9DCB42570DE94BAA25E4F3A416B9FCAAC22566CDD459978F7D3
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
@@ -77,7 +77,7 @@ class agentLogController extends businessUnitLaborDataSync {
             }
         });
         this.gridAgentLogConfig = this.getGridConfigs(this);
-        $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
+        $scope.$on('INITIALIZE_LABOR_DATA_SYNC_CRON', () => {
             this.refreshLogs();
         });
     }
