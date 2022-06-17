@@ -1,0 +1,284 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="Supplier Find Form" >
+
+    <div query (keyup)="$event.keyCode == 13 && findSuppliers()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="supplierGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findSuppliers()" >
+        </find-form-button-row>
+        <br>
+
+        <!-- UNCOMMENT WHEN helpModalListener IS CORRECTLY IMPLEMENTED FOR FIND FORMS-->
+        <!-- <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SM_SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control uppercase " [disabled] = "readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier" (focus)="helpModalListener(lang.SUPPLIER, 'Supplier')" name="none" autocomplete="off"/>
+                <datalist id="supplierMRUList">
+                    <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SITE_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" [disabled] = "readOnlySupplierAndSite" [(ngModel)]="findFormData.siteCode" (focus)="helpModalListener(lang.SITE_CODE, 'Site_Code')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SUPPLIER_NAME }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierName" (focus)="helpModalListener(lang.SUPPLIER_NAME, 'Supplier_Name')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SUPPLIER_NAME_2 }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierName2"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SR_CATEGORY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.srCategory" (focus)="helpModalListener(lang.SR_CATEGORY, 'SR_Category')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.CITY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.city" (focus)="helpModalListener(lang.CITY, 'City')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.STATE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.state" (focus)="helpModalListener(lang.STATE, 'State')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.PURCHASING_CONTACT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.purchasingContact" (focus)="helpModalListener(lang.PURCHASING_CONTACT, 'Purchasing_Contact')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.QUALITY_CONTACT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.qualityContact"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SM_SUPPLIER_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierType" (focus)="helpModalListener(lang.SUPPLIER_TYPE, 'Supplier_Type')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.DATE_LAST_SURVEYED_FROM }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateLastSurvayedFrom" (focus)="helpModalListener(lang.DATE_FROM, 'Date_From')" />
+            </div>
+            <div class="col-sm-1">
+                <label for="routeCode">{{lang.DATE_LAST_SURVEYED_TO }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateLastSurvayedTo" (focus)="helpModalListener(lang.DATE_TO, 'Date_To')" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.CERTIFIED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <dx-check-box id="certified" [(value)]="findFormData.certified" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.MRP_STATUS}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.mrpStatus" (focus)="helpModalListener(lang.MRP_STATUS, 'MRP_Staus')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>
+            </div>
+            <div class="col-sm-9">
+                <dx-check-box id="mfgOnly" [(value)]="findFormData.mfgOnly" (onValueChanged)="checkBoxToggled($event)" [disabled]="mfgReadOnly"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.PARENT_SUPPLIER_ID}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.parentSupplierId" (focus)="helpModalListener(lang.PARENT_SUPPLIER_ID, 'Parent_Supplier_ID')" name="none" autocomplete="off"/>
+            </div>
+        </div> -->
+        
+
+
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SM_SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control uppercase " [disabled] = "readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier" name="none" autocomplete="off"/>
+                <datalist id="supplierMRUList">
+                    <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SITE_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" [disabled] = "readOnlySupplierAndSite" [(ngModel)]="findFormData.siteCode" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SUPPLIER_NAME }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierName" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SUPPLIER_NAME_2 }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierName2"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SR_CATEGORY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.srCategory" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.CITY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.city" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.STATE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.state" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.PURCHASING_CONTACT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.purchasingContact" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.QUALITY_CONTACT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.qualityContact"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SM_SUPPLIER_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.supplierType" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.DATE_LAST_SURVEYED_FROM }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateLastSurvayedFrom" />
+            </div>
+            <div class="col-sm-1">
+                <label for="routeCode">{{lang.DATE_LAST_SURVEYED_TO }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateLastSurvayedTo" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.CERTIFIED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <dx-check-box id="certified" [(value)]="findFormData.certified" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.MRP_STATUS}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.mrpStatus" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>
+            </div>
+            <div class="col-sm-9">
+                <dx-check-box id="mfgOnly" [(value)]="findFormData.mfgOnly" (onValueChanged)="checkBoxToggled($event)" [disabled]="mfgReadOnly"></dx-check-box>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.PARENT_SUPPLIER_ID}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.parentSupplierId" name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && supplierGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="supplierGridClickCancel()"
+            (onOkClicked)="supplierGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

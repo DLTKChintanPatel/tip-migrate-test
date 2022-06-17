@@ -275,6 +275,8 @@ import { FindFormDepartmentListRequestDTO } from "./dto/findFormDepartmentListRe
 import { SpcMachineListRequestDTO } from "./dto/spcMachineListRequestDTO.model";
 import { DetectionControlListRequestDTO } from './dto/detectionControlListRequestDTO.model';
 import { DetectionControlListResponseDTO } from './dto/detectionControlListResponseDTO.model';
+import { FindSupplierRequestDTO } from './dto/findSupplierRequestDTO.model';
+import { FindSupplierResponseDTO } from './dto/findSupplierResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -419,6 +421,67 @@ export class AngularDataService {
         return lodash.isNil(obj);
     }
 
+    /** Begin Date Services */
+    //Convert date object into detailed date string (mm/dd/yyyy)
+    dateToFrmtDate(dateObj: Date) : string | null {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' + year);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
+    dateToFrmtDateDetailed(dateObj: Date) : string | null {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = parseInt(hours) >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate: string, ignoreSeconds:boolean) : Date | null {
+        if (strDate) {
+            let date = new Date(strDate);
+            if (ignoreSeconds) {
+                date.setSeconds(0);
+            }
+            return date;
+        } else {
+            return null;
+        }
+    }
+    /** End Date Services */
 
     // server calls
     getCountryCodeQueryResult(params: CountryCodeQueryRequestDTO) {
@@ -1007,6 +1070,10 @@ export class AngularDataService {
 
     getDetectionControlList(params: DetectionControlListRequestDTO) {
         return this.doPut<DetectionControlListResponseDTO>('cm/getDetectionControlList', params).pipe(map(response => response.body));
+    }
+
+    findSupplierList(params: FindSupplierRequestDTO) {
+        return this.doPut<FindSupplierResponseDTO>('find/supplierList', params).pipe(map(response => response.body));
     }
 }
 
