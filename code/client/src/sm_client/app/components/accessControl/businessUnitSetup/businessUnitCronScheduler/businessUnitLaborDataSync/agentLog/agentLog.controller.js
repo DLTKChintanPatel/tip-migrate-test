@@ -1,4 +1,4 @@
-// LINT_TAG 2F816933461ED9DCB42570DE94BAA25E4F3A416B9FCAAC22566CDD459978F7D3
+// LINT_TAG A9DF46DD2627743BF81E7FC3BBFBBF3D9F69EAD3AEF4CE3B2EC27999A280FBBF
 'use strict';
 import $log from 'hlog';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
@@ -112,10 +112,10 @@ class agentLogController extends businessUnitLaborDataSync {
     }
 
     changeStatus() {
-        if (this.isAPIConnectionFieldsNotPopulated()) {
-            this.messageDialogBoxService.show(this.getVariMessage("NO_CONNECTION_INFO_FOR_THIS_CRON_JOB"), this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
+        // if (this.isAPIConnectionFieldsNotPopulated()) {
+        //     this.messageDialogBoxService.show(this.getVariMessage("NO_CONNECTION_INFO_FOR_THIS_CRON_JOB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     return;
+        // }
         const agent = this.domain.agentData;
 
         let params = {
@@ -140,10 +140,10 @@ class agentLogController extends businessUnitLaborDataSync {
     }
 
     triggerRunOnce() {
-        if (this.isAPIConnectionFieldsNotPopulated()) {
-            this.messageDialogBoxService.show(this.getVariMessage("NO_CONNECTION_INFO_FOR_THIS_CRON_JOB"), this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
+        // if (this.isAPIConnectionFieldsNotPopulated()) {
+        //     this.messageDialogBoxService.show(this.getVariMessage("NO_CONNECTION_INFO_FOR_THIS_CRON_JOB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     return;
+        // }
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params = {
                 "mrpType":       this.domain.agentData.mrpType,
