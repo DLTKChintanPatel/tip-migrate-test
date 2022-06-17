@@ -1,4 +1,4 @@
-// LINT_TAG 264CF0216DA9B13CFEF62796702F9660527AAD94D4FE37F41D8E1FDE9219FF5
+// LINT_TAG 5DB6AD289D568CCCEB48DAF79DEA029CB5486800CFDA396D514FB14272A875CC
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -76,7 +76,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         if ( this.domain.currentOperationInfo.woOperationStepRecord ) {
             let request = {
                 "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit
             };
 
             this.operationNotesService.getOperationNotes( request )
