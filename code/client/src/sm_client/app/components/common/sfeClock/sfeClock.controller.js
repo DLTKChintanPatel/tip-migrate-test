@@ -1,4 +1,4 @@
-// LINT_TAG B789967B56596ED38DB6608575DD4B9CAA991CB11C4D8B4E8EC458DCFE604F1A
+// LINT_TAG 8CCEB4C4E7CAC93DEB19C1EFA52326AA93BF12B06D0778260D4A7884205E88CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -548,13 +548,24 @@ class SFEClockController extends ComponentController {
         $log.info("sfeClockMultiOK");
         let sfeClockPromise = Promise.resolve(false);
         const clockedInRecords = this.getModifiedClockOnDataList().length;
+        let clockDataSavePromises = [];
+
         if (this.isForExternalDataSend) {
-            sfeClockPromise = this.sfeMultiClockSaveForExternal();
+            //from application header clock button
+            if (this.timeChargeType == 'L') {
+                //labour charges should always be saved internally
+                clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
+            } else if (this.userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt == 'T') {
+                clockDataSavePromises.push(this.sfeMultiClockSaveForExternal());
+            }
         } else {
-            sfeClockPromise = this.sfeMultiClockSaveForInternal();
+            clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
         }
-        sfeClockPromise.then(reload => {
-            if (reload) {
+
+        Promise.all(clockDataSavePromises).then(reloads => {
+            let reloadClockGrid = false;
+            reloads.forEach(reload => reloadClockGrid = reloadClockGrid || reload);
+            if (reloadClockGrid) {
                 this.refreshMultiClockState();
                 $('#sfeClockMultiModal').modal('hide');
                 if (this.deferred) {
