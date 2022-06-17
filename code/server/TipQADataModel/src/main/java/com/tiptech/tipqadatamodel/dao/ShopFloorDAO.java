@@ -1,4 +1,4 @@
-// LINT_TAG D1E3485B33DE9DBF395CB6446B65F8715F1C8F831078FAE8C48CF17F7C9053B
+// LINT_TAG 645E163D313E20187F856C05B8A797581573AA38DA684E584E3656B8AB586597
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2431,13 +2431,17 @@ public class ShopFloorDAO extends BaseDAO {
         if(isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
             return;
 }
-        this.updateGHostTrans(operationStep, serialNums, loginId, personnelId);
+        this.updateGHostTrans(session, operationStep, serialNums, loginId, personnelId);
 //        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
-    private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
-        GWorkOrders workOrder = workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
-        GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
+    private void updateGHostTrans(Session session, UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
+        GWorkOrders workOrder = session != null ? 
+                workOrderDao.getGWorkOrder(session, operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit())
+                : workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
+        GWorkOrderOperationSteps steps = session != null ?
+                workOrderOperationStepsDao.getWOOperationStepsRecord(session, operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit())
+                : workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
         if("T".equals(steps.getFromHost())) {
             GHostTrans gHostTrans = new GHostTrans();
             gHostTrans.setModuleCode("SFE");
@@ -2452,11 +2456,15 @@ public class ShopFloorDAO extends BaseDAO {
             if (workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {
                 List<String> businessUnitList = new ArrayList<>();
                 businessUnitList.add(operationStepsReq.getBusinessUnit());
-                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit());
+                GBusinessUnit gBusinessUnit = session != null ? 
+                        businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit(), session)
+                        : businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit());
                 if (!isNullorEmpty(gBusinessUnit.getParentBu())) {
                     businessUnitList.add(gBusinessUnit.getParentBu());
                 }
-                GItemMaster itemMaster = itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList);
+                GItemMaster itemMaster = session != null ?
+                        itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList, session)
+                        : itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList);
                 if (itemMaster != null && !isNullorEmpty(itemMaster.getUnitOfMeasure())) {
                     gHostTrans.setInventoryUom(itemMaster.getUnitOfMeasure());
                 }
@@ -2516,11 +2524,12 @@ public class ShopFloorDAO extends BaseDAO {
             gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
 
             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
-                interfaceDAO.convertTimeZoneForGHostTrans(gHostTrans);
+                interfaceDAO.convertTimeZoneForGHostTrans(session, gHostTrans);
             }
-            long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
+            long gHostTransPk = session != null ? inspectionDao.saveGHostTrans(session, gHostTrans)
+                    : inspectionDao.saveGHostTrans(gHostTrans);
             if (gHostTransPk != 0) {
-                List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
+                List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(session, operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
                 for (GSerialAssign serialDTO : woSerials) {
                     if ("T".equals(serialDTO.getFromHost())) {
                         GHostTransDisp gHostTransDisp = new GHostTransDisp();
@@ -2534,10 +2543,14 @@ public class ShopFloorDAO extends BaseDAO {
                         gHostTransDisp.setdateModified(dateUtils.getCurrentUTCDate());
                         gHostTransDisp.setgHostTransPk(gHostTransPk);
                         if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpTypeForTimeZoneConversion)) {
-                            interfaceDAO.convertTimeZoneForGHostTransDisp(gHostTransDisp);
+                            interfaceDAO.convertTimeZoneForGHostTransDisp(session, gHostTransDisp);
                         }
                         logger.log(Level.DEBUG, "save gHostTransDisp data");
-                        inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                        if(session != null) {
+                            inspectionDao.saveGHostTransDisp(session, gHostTransDisp);
+                        } else {
+                            inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                        }
                     }
                 }
             }

@@ -11424,3 +11424,6 @@ PLEASE_SELECT_AN_INVENTORY_OUT_STATUS = Please select a valid Inventory Out Stat
 COPY_PRN_TO_NEW_RECORD = Include Pre Release Number in Copy
 PREVENT_USE_OF_EXPIRED_MATERIAL = Prevent Use of Expired Material
 ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED = One or more records have expired material and cannot be transacted. All other records shall be processed and removed from the list.
+ENABLE_EXTERNAL_LINK = Enable External Link
+ALERT_MESSAGE_FOR_ENABLE_EXTERNAL_LINK = By enabling this parameter, the next 'Clock' action will cause the system to process any records which were staged as offline 'True' through the API. This may take a while to process depending on volume of data staged.
+MESSAGE_FOR_ENABLE_EXTERNAL_LINK =  NOTE: By disabling this feature, the Labor charges will be staged in order in which they are processed, but will not be processed by the API, all records staged will be flagged as offline 'True.

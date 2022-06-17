@@ -1,4 +1,4 @@
-// LINT_TAG A1AB19E794077346528F2CC37853D9CF83981040DFF00E77CCD319AFFF77224C
+// LINT_TAG 7D763716FD96B403128193DBA6B60E7EA3B52D0EA9589847CA3C2A2F479299E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -272,9 +272,16 @@ public class GSerialAssignDAO extends BaseDAO {
         
         return records;
     }
-    
-    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums){
+
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit, List<String> serialNums) {
         Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecords(session, workOrder, businessUnit, serialNums);
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecords(Session session, String workOrder, String businessUnit, List<String> serialNums){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GSerialAssign.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
