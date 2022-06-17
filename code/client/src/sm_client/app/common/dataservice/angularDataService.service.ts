@@ -263,6 +263,8 @@ import { FindFormPartCriticalityRequestDTO } from './dto/findFormPartCriticality
 import { FindFormPartCriticalityListResponseDTO } from './dto/findFormPartCriticalityListResponseDTO.model';
 import { AssetStatusRequestDTO } from './dto/assetStatusRequestDTO.model';
 import { AssetStatusResponseListDTO } from './dto/assetStatusResponseListDTO.model';
+import { FindFormDefectLocationResponseDTO } from './dto/findFormDefectLocationResponseDTO.model';
+import { FindFormDefectLocationRequestDTO } from './dto/findFormDefectLocationRequestDTO.model';
 
 
 @Injectable({
@@ -963,6 +965,9 @@ export class AngularDataService {
     }
     findComplaintCodeList(params: ComplaintCodeListRequestDTO) {
         return this.doPut<ComplaintCodeListResponseDTO>('find/complaintCodeList', params).pipe(map(response => response.body));
+    }
+    findDefectLocationList(params: FindFormDefectLocationRequestDTO) {
+        return this.doPut<FindFormDefectLocationResponseDTO>('find/getDefectLocation', params).pipe(map(response => response.body));
     }
 }
 
