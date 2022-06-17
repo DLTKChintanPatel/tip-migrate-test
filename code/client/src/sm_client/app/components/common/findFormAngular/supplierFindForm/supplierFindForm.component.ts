@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { FindSupplierRequestDTO } from '../../../../common/dataservice/dto/findSupplierRequestDTO.model';
 
 @Component({
   selector: 'tip-supplier-find-form',
@@ -30,6 +31,7 @@ export class SupplierFindFormComponent implements OnInit {
     
     mfgReadOnly: boolean;
     siteReturn?: boolean;
+    parentScope?: any;
     readOnlySupplierAndSite: boolean;
     supplierMRUValues: string[];
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -119,7 +121,7 @@ export class SupplierFindFormComponent implements OnInit {
             this.dataService.addMRUEntry('supplierMRU', this.findFormData.supplier);
         }
         this.gridInfo.gridData = [];
-        let params = {
+        let params : FindSupplierRequestDTO = {
             supplier:             this.findFormData.supplier,
             siteCode:             this.findFormData.siteCode,
             supplierName:         this.findFormData.supplierName,
@@ -140,12 +142,11 @@ export class SupplierFindFormComponent implements OnInit {
             subtierType:          null,
             supplierSiteCodeMap:  this.userData.supplierSiteCodeMap
         };
-
-        // if (parentScope.name == "smAssociatedSubtiers") {
-        //     params.subtierType = "subtier";
-        //     params.mfgOnly = null;
-        //     params.certified = null;
-        // }
+        if (this.parentScope?.name == "smAssociatedSubtiers") {
+            params.subtierType = "subtier";
+            params.mfgOnly = null;
+            params.certified = null;
+        }
 
         this.angularDataService.findSupplierList(params).subscribe(data =>{
             if (data?.message) {
@@ -197,6 +198,7 @@ export class SupplierFindFormComponent implements OnInit {
     showFindForm(pageScope?: any, params?: any, siteReturn?: boolean, multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.parentScope = pageScope;
         this.siteReturn = siteReturn;
         this.findFormData.mfgOnly = undefined;
         this.mfgReadOnly = false;
@@ -209,7 +211,7 @@ export class SupplierFindFormComponent implements OnInit {
             this.findFormData.supplier = params.supplierId;
             this.findSuppliers();
         }
-        if (pageScope.userData.restrictSupplier) {
+        if (pageScope?.userData.restrictSupplier) {
             let supplierDetails = this.getSupplierInfo();
             if (supplierDetails.singleSupplier) {
                 this.readOnlySupplierAndSite = true;
