@@ -5,7 +5,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
-
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
