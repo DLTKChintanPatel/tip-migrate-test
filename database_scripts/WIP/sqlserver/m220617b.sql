@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 06/16/2022
+       date: 06/17/2022
    versions: 10.0.0.17
       issue: TWJ-8091
        desc: Add new column IS_LOCKED in EXTERNAL_CLOCK_DATA table
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm220616a'
+select @filename = 'm220617b'
 DECLARE @res int
 
 DECLARE @ex int
