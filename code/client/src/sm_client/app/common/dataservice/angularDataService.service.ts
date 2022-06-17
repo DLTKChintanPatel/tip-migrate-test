@@ -273,6 +273,8 @@ import { FindFormProgramListRequestDTO } from "./dto/findFormProgramListRequestD
 import { FindFormDepartmentListResponseDTO } from "./dto/findFormDepartmentListResponseDTO.model";
 import { FindFormDepartmentListRequestDTO } from "./dto/findFormDepartmentListRequestDTO.model";
 import { SpcMachineListRequestDTO } from "./dto/spcMachineListRequestDTO.model";
+import { DetectionControlListRequestDTO } from './dto/detectionControlListRequestDTO.model';
+import { DetectionControlListResponseDTO } from './dto/detectionControlListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1001,6 +1003,10 @@ export class AngularDataService {
 
     listSpcMachinesFindForm(params: SpcMachineListRequestDTO) {
         return this.listSpcMachines(params).pipe(map(response => response.body));
+    }
+
+    getDetectionControlList(params: DetectionControlListRequestDTO) {
+        return this.doPut<DetectionControlListResponseDTO>('cm/getDetectionControlList', params).pipe(map(response => response.body));
     }
 }
 
