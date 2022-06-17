@@ -11430,4 +11430,5 @@ MESSAGE_FOR_ENABLE_EXTERNAL_LINK =  NOTE: By disabling this feature, the Labor c
 LABOR_DATA_SYNC = Labor Data Sync
 API_URL = API URL
 API_KEY = API Key
-EXTERNAL API CONNECTION FOR LABOR SYNC = External API Connection For Labor Sync
+EXTERNAL_API_CONNECTION_FOR_LABOR_SYNC = External API Connection For Labor Sync
+NO_CONNECTION_INFO_FOR_THIS_CRON_JOB = No connection information is defined for this Cron job, please setup the connection on the options tab.

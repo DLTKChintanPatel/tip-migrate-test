@@ -1,4 +1,4 @@
-// LINT_TAG EBC8AD71BF6C15016A8A4C9A39C13CA91BA41C88F024935A832476697C7D7E24
+// LINT_TAG 11282F50C7E35FC55ADF42AAB42061EEB77FB8EECC27EF61E4846A24D5490360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -453,6 +455,16 @@ public class UtilService {
             }
         }
         return result;
+    }
+
+    public String prepareLoginPayloadJsonString(String username, String password) {
+        ObjectMapper mapper = new ObjectMapper();
+        ObjectNode payloadJson = mapper.createObjectNode();
+        ObjectNode authentication = mapper.createObjectNode();
+        authentication.put("username", username);
+        authentication.put("password", password);
+        payloadJson.set("authentication", authentication);
+        return payloadJson.toString();
     }
 
 }
