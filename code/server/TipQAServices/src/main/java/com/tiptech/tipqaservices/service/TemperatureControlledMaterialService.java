@@ -1,4 +1,4 @@
-// LINT_TAG DED6C0021E4275CAE383E6AD12458ED7C54E402079A2D3EC6D522BC3E8D03C20
+// LINT_TAG 2C6A491AE3AAECFB1EC50FD1C687A4CEA139AC7A75768BEBB114E64F62D67CA3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -326,8 +326,13 @@ public class TemperatureControlledMaterialService {
                 compareDate.set(Calendar.MILLISECOND, 0);
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
-                    response.setTakeConfirmation(true);
-                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                    if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
+                        response.setMessage("ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED");
+                        response.setTakeConfirmation(false);
+                    } else {
+                        response.setTakeConfirmation(true);
+                        response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                    }
                 }
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
@@ -636,8 +641,13 @@ public class TemperatureControlledMaterialService {
                 compareDate.setTime(dateUtils.getCurrentUTCDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
-                    response.setTakeConfirmation(true);
-                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                    if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
+                        response.setMessage("ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED");
+                        response.setTakeConfirmation(false);
+                    } else {
+                        response.setTakeConfirmation(true);
+                        response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                    }
                 }
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
