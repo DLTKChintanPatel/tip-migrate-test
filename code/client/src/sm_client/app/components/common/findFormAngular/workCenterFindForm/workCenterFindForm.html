@@ -1,0 +1,40 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="Work Center Find Form" >
+
+    <div query (keyup)="$event.keyCode == 13 && findWorkCenter()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workCenterGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findWorkCenter()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="workCenter">{{lang.WORK_CENTER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="findFormData.workCenter"  name="none" autocomplete="off"/>
+                <datalist id="workCenterMRUList">
+                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                </datalist>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="workCenter">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>     
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && workCenterGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="workCenterGridClickCancel()"
+            (onOkClicked)="workCenterGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
