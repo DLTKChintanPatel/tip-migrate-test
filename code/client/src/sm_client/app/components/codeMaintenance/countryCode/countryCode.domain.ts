@@ -8,11 +8,12 @@ import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCount
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 
+type CountryCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class CountryCodeDomain extends EventQueueService<DomainEventTypes, any> implements DomainInterface {
+export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number;
     currentGridResults: (GCountryCode) [];
     recordEdited: boolean;
@@ -25,13 +26,13 @@ export class CountryCodeDomain extends EventQueueService<DomainEventTypes, any> 
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
-    tabInfos: TabInfo[];
+    tabInfoList: TabInfo[];
 
     constructor () {
         super();
-        this.buIndependent = false;
-        this.menuAccessKey = 'TMfrmTMPersonnelClass575';
-        this.tabInfos = new GenericCodeMaintenanceUtils().getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
+        this.buIndependent = true;
+        this.menuAccessKey = 'ACfrmAcCountryCode330';
+        this.tabInfoList = new GenericCodeMaintenanceUtils().getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
         this.clear();
     }
 
@@ -103,8 +104,8 @@ export class CountryCodeDomain extends EventQueueService<DomainEventTypes, any> 
         return this.menuAccessKey;
     }
 
-    getTabInfos() {
-        return this.tabInfos;
+    getTabInfoList() {
+        return this.tabInfoList;
     }
 
     clearFlags() {

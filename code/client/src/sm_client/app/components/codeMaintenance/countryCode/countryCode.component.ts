@@ -11,7 +11,6 @@ import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 
 @Component({
 	selector: 'country-code',
@@ -24,7 +23,6 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    tabInfos: TabInfo[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService,
@@ -54,7 +52,7 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
     }
             
 
-    deleteOrReactivateSelectedRecord(isReactivating) {
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.domain.currentSelectedRecord,

@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, Input, Output, EventEmitter, Inject} from '@angular/core';
+import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
 	selector: 'tip-code-maintenance-query-button-row',
 	templateUrl: './genericCodeMaintenanceQueryButtonRow.html'
   })
-export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController {
+export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: any = {};
 	@Input() lang: any;
     
@@ -19,7 +19,10 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeFormView", dataService, uiRouter, rootScope);
+    }
 
+    ngOnInit(): void {
+        super.onInit(this.domain);
     }
 
     queryClicked() {

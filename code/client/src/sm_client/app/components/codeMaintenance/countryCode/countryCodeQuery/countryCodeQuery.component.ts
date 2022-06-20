@@ -1,16 +1,17 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.service';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
 import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
 @Component({
 	selector: 'country-code-query',
@@ -23,6 +24,8 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -67,7 +70,7 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist");
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
     }

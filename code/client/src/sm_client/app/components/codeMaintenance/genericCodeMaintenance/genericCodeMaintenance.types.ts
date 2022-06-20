@@ -17,4 +17,7 @@ export type CodeMaintenanceGridInfo<TRowData> = {
     gridDataSource?: TipGridDataSource<any>;
 }
 
-export type DomainEventTypes = DOMAIN_EVENT_TYPES.CANCEL_CHANGES | DOMAIN_EVENT_TYPES.CREATE_RECORD | DOMAIN_EVENT_TYPES.RECORD_CHANGED | DOMAIN_EVENT_TYPES.SAVE_CHANGES;
+export type DomainEventTypes = DOMAIN_EVENT_TYPES.CANCEL_CHANGES 
+                            | DOMAIN_EVENT_TYPES.CREATE_RECORD 
+                            | DOMAIN_EVENT_TYPES.RECORD_CHANGED 
+                            | DOMAIN_EVENT_TYPES.SAVE_CHANGES;
