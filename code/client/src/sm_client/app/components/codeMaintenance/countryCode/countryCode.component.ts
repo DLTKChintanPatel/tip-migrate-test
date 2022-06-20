@@ -1,28 +1,31 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
 import {CountryCodeService} from './countryCode.service';
 import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { CountryCodeCommonController } from './countryCodeCommon.controller';
-import { SaveCountryCodeResponseDTO } from '../../../common/dataservice/dto/saveCountryCodeResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 
 @Component({
 	selector: 'country-code',
     templateUrl: './countryCode.html'
   })
-export class CountryCode extends CountryCodeCommonController implements OnInit, OnDestroy{
+export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
     dataService: DataService;
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    readOnly: boolean;
+    tabInfos: TabInfo[];
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -40,8 +43,6 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         if (!rootScope.previousState.name.includes("app.codemaintenance.countrycode")) {
             this.domain.clear();
         }
-
-        this.readOnly = this.userData.menuAccessMap.ACfrmAcCountryCode330.accessType == 'E' ? false : true;
     }
 
     ngOnInit(): void {
@@ -51,77 +52,13 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     ngOnDestroy(): void {
         super.onDestroy();
     }
+            
 
-    prevRecord() {
-        this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-    }
-
-    nextRecord() {
-        this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-    }
-
-    firstRecord() {
-        this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-    }
-
-    lastRecord() {
-        this.domain.currentRecordIndex = this.domain.currentCountryCodeGridResults.length - 1;
-        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-    }
-
-    allowPrev() {
-        return !this.domain.recordEdited && this.domain.currentCountryCodeGridResults && this.domain.currentRecordIndex > 0;
-    }
-
-    allowNext() {
-        return !this.domain.recordEdited && this.domain.currentCountryCodeGridResults && this.domain.currentRecordIndex < this.domain.currentCountryCodeGridResults.length - 1;
-    }
-
-    openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteSelectedRecord();
-                }
-            });
-    }
-
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COUNTRY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                   let params : SaveCountryCodeRequestDTO = {
-                        "gCountryCode": {
-                            ...this.domain.currentSelectedRecord,
-                            "rstatus": 'A'
-                        }
-                    };
-                    this.countryCodeService.deleteOrReactivateCountryCodeRecord(params)
-                        .subscribe(data => {
-                            if (!data.success) {
-                                let warningMessage = data.message;
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                this.removeFromGrid();
-                                this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist", {}, 
-                                { "reload": "app.codemaintenance.countrycode.countrycodelist" });
-                            }
-                        });
-                }
-            });
-    }
-
-    deleteSelectedRecord() {
+    deleteOrReactivateSelectedRecord(isReactivating) {
         let params : SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": 'I'
+                "rstatus": isReactivating ? "A" : "I"
             }
         };
 
@@ -131,51 +68,9 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.removeFromGrid();
-                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist", {},
-                        { "reload": "app.codemaintenance.countrycode.countrycodelist" });
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
     }
-
-    removeFromGrid() {
-        this.domain.currentCountryCodeGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter((item) => item !== this.domain.currentSelectedRecord);
-        if (this.domain.currentCountryCodeGridResults.length == 0) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
-        } else if (this.domain.currentRecordIndex == this.domain.currentCountryCodeGridResults.length) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    createNewCountryCode() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        this.domain.saveDataDisable = false;
-        this.uiRouter.stateService.go('app.codemaintenance.countrycode.countrycodeformview');
-        this.domain.dispatchEvent('CREATE_COUNTRY_CODE_RECORD');
-    }
-
-    cancelChanges() {
-        this.clearDomainFlags();
-        this.domain.dispatchEvent('CANCEL_COUNTRY_CODE_CHANGES');
-    }
-
-    clearDomainFlags() {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
-        this.domain.saveDataDisable = true;
-    }
-
-    saveChanges() {
-        this.domain.dispatchEvent('SAVE_COUNTRY_CODE_CHANGES');
-    }
-
-    recordIsEdited() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-    }
-
 }

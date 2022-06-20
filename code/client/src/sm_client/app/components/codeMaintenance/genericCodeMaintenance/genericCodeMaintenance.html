@@ -5,30 +5,9 @@
             <h5> <strong>{{ lang[title]}}</strong></h5>
         </div>
         <div class="col-md-4 col-sm-4">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus &&  domain.currentSelectedRecord.rstatus == 'I')" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.viewOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus &&  domain.currentSelectedRecord.rstatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" *ngIf="!(domain?.currentSelectedRecord?.rstatus != 'I' || domain.viewOnly)" (click)="reactivateSelectedRecord()"> {{ lang.REACTIVATE }}</button>               
-            </div>
+            <ng-content select="[headerButtonRow]"></ng-content>
         </div>
     </div>
 </div>
 
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of domain.getTabInfos()">
-                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab">
-                    {{lang[tabInfo.title]}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+<ng-content select="[tabs]"></ng-content>

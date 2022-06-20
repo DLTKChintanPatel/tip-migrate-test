@@ -17,14 +17,15 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: any = {};
 	@Input() lang: any;
+	@Input() record: any;
 
     @Output() onSave = new EventEmitter();
+    @Output() recordChange:EventEmitter<String> = new EventEmitter<String>();
     
     dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newRecord: any;
-    record: any;
     vari: any[];
     readOnly: boolean;
 
@@ -32,12 +33,6 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
         super("countryCodeFormView", dataService, uiRouter, rootScope)
 
         this.dataService = dataService;
-
-        if (this.domain.newRecord) {
-            this.changeRecordTo(this.domain.getNewRecord(this.userData));
-        } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }
         this.vari = this.dataService.languageObject;
 
         this.uiRouter = uiRouter;
@@ -45,7 +40,13 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     }
 
     ngOnInit(): void {
-        super.onInit();
+        super.onInit(this.domain);
+
+        if (this.domain.newRecord) {
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -60,7 +61,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            this.saveButtonClicked();
+            this.saveData();
         });
     }
 
@@ -70,7 +71,8 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
 
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
-        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord;
+        this.recordChange.emit(this.record);
     }
 
     valueChanged() {
@@ -86,19 +88,10 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
         return false;
     }
 
-    saveButtonClicked() {
-        if (this.validationCheck()) {
-            return;
-        }
-
-
-    }
-
     saveData() {
         if (this.validationCheck()) {
             return;
         }
-
         this.onSave.emit();
     }
 

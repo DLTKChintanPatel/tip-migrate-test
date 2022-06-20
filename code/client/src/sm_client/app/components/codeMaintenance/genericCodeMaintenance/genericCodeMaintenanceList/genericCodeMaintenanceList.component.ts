@@ -6,7 +6,7 @@ import DataService from '../../../../common/dataservice/dataService';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import {UIRouter} from '@uirouter/angular';
 
-import {DOMAIN_EVENT_TYPES} from '../../../../components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
@@ -21,7 +21,6 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
 	@Input() lang: any;
     @Input() gridInfo: CodeMaintenanceGridInfo<any> = {};
 
-    gridData: any[];
     gridDataSource: TipGridDataSource<any>;
     gridHelper: GridHelper;
     dataService: DataService;
@@ -32,7 +31,6 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     constructor(dataService: DataService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeList", dataService, uiRouter, rootScope);
 
-        this.gridData = [];
         this.uiRouter = uiRouter;
         this.dataService = dataService;
     }
@@ -46,19 +44,10 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.loadData();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    loadData() {
-        if (this.domain.originalGridData) {
-            this.gridData = this.domain.originalGridData;
-        } else {
-            this.gridData = [];
-        }
     }
 
     changeSelectedRow() {

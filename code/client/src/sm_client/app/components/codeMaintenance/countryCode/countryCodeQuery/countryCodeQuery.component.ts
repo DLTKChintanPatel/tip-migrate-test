@@ -9,14 +9,14 @@ import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
-import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
+import BaseComponentController from '../../../baseComponent.controller';
 
 @Component({
 	selector: 'country-code-query',
 	templateUrl: './countryCodeQuery.html'
   })
-export class CountryCodeQuery extends CountryCodeCommonController implements OnInit, OnDestroy {
+export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
     dataService: DataService;
     vari: any[];
@@ -42,14 +42,6 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    clearQuery(){
-        this.domain.queryData = {
-            active: true,
-            countryName: null,
-            countryCode: null
-        };
     }
 
     queryData(){

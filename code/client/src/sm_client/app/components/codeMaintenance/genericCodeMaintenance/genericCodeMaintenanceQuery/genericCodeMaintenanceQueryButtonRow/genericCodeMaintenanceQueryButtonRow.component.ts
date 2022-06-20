@@ -1,0 +1,28 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, Input, Output, EventEmitter, Inject} from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
+
+@Component({
+	selector: 'tip-code-maintenance-query-button-row',
+	templateUrl: './genericCodeMaintenanceQueryButtonRow.html'
+  })
+export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController {
+    @Input() domain: any = {};
+	@Input() lang: any;
+    
+    @Output() onQuery = new EventEmitter();
+
+
+    constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCodeFormView", dataService, uiRouter, rootScope);
+
+    }
+
+    queryClicked() {
+        this.onQuery.emit();
+    }
+}

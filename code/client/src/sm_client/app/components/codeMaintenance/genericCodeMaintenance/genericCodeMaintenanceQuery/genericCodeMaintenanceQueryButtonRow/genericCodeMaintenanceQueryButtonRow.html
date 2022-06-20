@@ -1,0 +1,13 @@
+<!-- --ignore-html-conversion -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="pull-right">
+            <span *ngIf="!domain.isBuIndependent && showChildBUCheckBox()"><div dx-check-box='{value: false, text: lang.INCLUDE_CHILD_BU}' [(ngModel)]="domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
+            <dx-check-box  [(value)]="domain.queryData.active"
+            (focus)="helpModalListener(lang.ACTIVE, 'Active_Status', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:0')" ></dx-check-box>
+            <label> {{lang.ACTIVE}}</label>
+            <button class="btn btn-md btn-primary" (click)="domain.clearQueryData()">{{lang.CLEAR}}</button>
+            <button class="btn btn-md btn-primary" (click)="queryClicked()">{{lang.OK}}</button>
+        </div>
+    </div>
+</div>
