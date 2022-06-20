@@ -293,6 +293,15 @@ import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprov
 import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
 import { FindFormDmTypeRequestDTO } from './dto/dmTypeFindFormRequestDTO.model';
 import { FindFormDmTypeResponseDTO } from './dto/dmTypeFindFormResponseDTO.model';
+import { FindFormDefectLocationResponseDTO } from './dto/findFormDefectLocationResponseDTO.model';
+import { FindFormDefectLocationRequestDTO } from './dto/findFormDefectLocationRequestDTO.model';
+import { DMCategoryRequestDTO } from './dto/dmCategoryRequestDTO.model';
+import { DMCategoryListResponseDTO } from './dto/dmCategoryListResponseDTO.model';
+import { FindFormDmNumberRequestDTO } from './dto/findFormDmNumberRequestDTO.model';
+import { FindFormDmNumberResponseDTO } from './dto/findFormDmNumberResponseDTO.model';
+import { FailureModeListRequestDTO } from './dto/failureModeListRequestDTO.model';
+import { FailureModeListResponseDTO } from './dto/failureModeListResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -1134,6 +1143,21 @@ export class AngularDataService {
     
     findDmTypeList(params: FindFormDmTypeRequestDTO) {
         return this.doPut<FindFormDmTypeResponseDTO>('find/getDmTypeList', params).pipe(map(response => response.body));
+    }
+    findComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>('find/complaintCodeList', params).pipe(map(response => response.body));
+    }
+    findDefectLocationList(params: FindFormDefectLocationRequestDTO) {
+        return this.doPut<FindFormDefectLocationResponseDTO>('find/getDefectLocation', params).pipe(map(response => response.body));
+    }
+    getDmCategoryList(params: DMCategoryRequestDTO) {
+        return this.doPut<DMCategoryListResponseDTO>('dm/getDMCategoryList', params).pipe(map(response => response.body));
+    }
+    findDmNumberList(params: FindFormDmNumberRequestDTO) {
+        return this.doPut<FindFormDmNumberResponseDTO>('find/getDmNumberList', params).pipe(map(response => response.body));
+    }
+    getFailureModeList(params: FailureModeListRequestDTO) {
+        return this.doPut<FailureModeListResponseDTO>('cm/getFailureModeList', params).pipe(map(response => response.body));
     }
 }
 
