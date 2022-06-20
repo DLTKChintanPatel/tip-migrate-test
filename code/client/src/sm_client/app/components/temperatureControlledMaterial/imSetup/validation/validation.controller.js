@@ -1,4 +1,4 @@
-// LINT_TAG 4C6916DAB4AFFA025820FF5E6A66A79B3E7EB412B98E6FF93FDC1FC8FBDC8B49
+// LINT_TAG F63FF17723F572265256DF3CB964E9AD673852111E7975E26DCC2A6FFC96E53A
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -22,6 +22,7 @@ class ValidationController extends ImSetupController {
         this.olnvOptions = [ 'O', 'L', 'N', 'V' ];
         this.$compile = $compile;
         this.updatingIndex = -1;
+        this.allSelectedLocation = [];
         this.gridContainer = 'imSetupExcludedLocationGridContainer';
         this.genericName = 'imSetupExcludedLocationGenericName';
         this.gridConfig = this.getGridConfig();
@@ -40,7 +41,7 @@ class ValidationController extends ImSetupController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.imSetupService.excludedLocationGridColumns(this.vari[0]);
+        gridConfig.columns = self.imSetupService.excludedLocationGridColumns(self.vari[0]);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true
@@ -50,6 +51,14 @@ class ValidationController extends ImSetupController {
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            let dataGrid = getGridInstance(self.gridContainer);
+            self.allSelectedLocation = dataGrid.getSelectedRowsData();
         };
 
         gridConfig.onCellClick = (e) => {
@@ -88,7 +97,20 @@ class ValidationController extends ImSetupController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.data.locateCode = e.value ? e.value.toUpperCase() : "";
+                                    let value = e.component.option('value').toUpperCase();
+                                    let locateCodes = self.domain.excludedLocationGridData ? self.domain.excludedLocationGridData.map(row => row.locateCode) : [];
+                                    if (self.isNullOrEmptyZeroAsNotNull(value)) {
+                                        self.warningMessage = self.vari[0].PLEASE_ENTER_LOCATION_CODE;
+                                        self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    } else if (locateCodes.includes(value)) {
+                                        self.warningMessage = self.vari[0].DUPLICATE_LOCATION_CODE;
+                                        self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    } else {
+                                        options.data.locateCode = value;
+                                        if (self.domain.isAddingNewLocateCode && options.rowIndex == self.domain.excludedLocationGridData.length - 1) {
+                                            self.domain.isAddingNewLocateCode = false;
+                                        }
+                                    }
                                 }
                             });
                         if (!self.isFieldReadOnly()) {
@@ -113,11 +135,11 @@ class ValidationController extends ImSetupController {
     }
 
     deleteLocationCode() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        let allSelectedLocation = dataGrid.getSelectedRowsData();
-
-        allSelectedLocation.forEach(row => {
+        this.allSelectedLocation.forEach(row => {
             let index = this.domain.excludedLocationGridData.findIndex(item => item === row);
+            if (this.domain.isAddingNewLocateCode && index == this.domain.excludedLocationGridData.length - 1) {
+                this.domain.isAddingNewLocateCode = false;
+            }
             this.domain.excludedLocationGridData.splice(index, 1);
         });
 
@@ -131,6 +153,7 @@ class ValidationController extends ImSetupController {
             "locateCode": null
         };
         this.domain.excludedLocationGridData.push(newLocation);
+        this.domain.isAddingNewLocateCode = true;
         this.selectRow(this.domain.excludedLocationGridData.length - 1);
     }
 
@@ -152,8 +175,17 @@ class ValidationController extends ImSetupController {
 
     locationFindFormGridClickOK(selectedRows) {
         angular.element('#locationQuery').modal('hide');
-        if (this.selectMultipleLocation == false) {
+        let currentLocateCodes = this.domain.excludedLocationGridData.map(row => row.locateCode);
+        let hasDuplicate = selectedRows.some(row => currentLocateCodes.includes(row.locateCode));
+
+        if (hasDuplicate) {
+            this.warningMessage = this.vari[0].DUPLICATE_LOCATION_CODE;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (this.selectMultipleLocation == false) {
             this.domain.excludedLocationGridData[this.updatingIndex] = selectedRows[0];
+            if (this.domain.isAddingNewLocateCode && this.updatingIndex == this.domain.excludedLocationGridData.length - 1) {
+                this.domain.isAddingNewLocateCode = false;
+            }
         } else {
             selectedRows.forEach(row => {
                 this.domain.excludedLocationGridData.push(row);

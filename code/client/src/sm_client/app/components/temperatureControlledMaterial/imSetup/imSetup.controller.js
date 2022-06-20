@@ -1,5 +1,5 @@
 
-// LINT_TAG E3F312A65ECEA9CE78D3A7FC79CEDAC0F921283F787BFC6D521C0F3F693A4DA2
+// LINT_TAG B7D83693CF2DDFA24B7E160E8E8BDCF8B238CBD227467F14C59E9252199E6BD9
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -172,6 +172,7 @@ class ImSetupController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
             this.domain.excludedLocationGridData = this.domain.previousExcludedLocationGridData.slice();
+            this.domain.isAddingNewLocateCode = false;
             this.domain.recordEdited = false;
             this.domain.actualCommentsText = "";
             this.commentsTextUpdated = false;
