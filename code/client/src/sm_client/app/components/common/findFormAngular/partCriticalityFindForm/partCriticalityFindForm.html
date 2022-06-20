@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_PART_CRITICALITY}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findPartCriticality()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="partCriticalityGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPartCriticality()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="PartCriticality">{{lang.PART_CRITICALITY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partCriticalityCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="PartCriticality">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description" name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && partCriticalityGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="partCriticalityGridClickCancel()"
+            (onOkClicked)="partCriticalityGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

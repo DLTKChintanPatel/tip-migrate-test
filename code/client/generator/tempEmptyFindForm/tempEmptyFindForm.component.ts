@@ -32,6 +32,7 @@ export class TempEmptyFindFormComponent implements OnInit {
         this.dataService = dataService;
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
 	}
 
     ngOnInit(): void {
@@ -62,7 +63,7 @@ export class TempEmptyFindFormComponent implements OnInit {
 
     queryFindFormData() {
         // Add query method here
-        this.gridInfo.gridData = [{'findFormValue': 'findFormValue'}];
+        this.gridInfo.gridData = [{'findFormValue': this.findFormData.findFormValue}];
         this.findFormComponent.navigateToListTab();
     }
 

@@ -131,47 +131,6 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
             }
             e.component.endUpdate();
             this.recordLockGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
-                // let filter = dataGrid.getCombinedFilter();
-                // $log.info('filter', filter);
-                // let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                // let lastSelectedRow = self.domain.currentSelectedRecord;
-                // let keys = dataGrid.getSelectedRowKeys();
-                // if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                //     e.component.selectRowsByIndexes(0);
-                //     self.recordLockRowData = e.component.getSelectedRowsData()[0];
-                //     if (self.recordLockRowData) {
-                //         this.domain.currentSelectedRecord = self.recordLockRowData;
-                //     }
-                // } else if (lastSelectedRow) {
-                //     this.changeSelectedRow();
-                // }
-
-                // self.mapSource.filter(filter ? filter : null);
-                // self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                // self.domain.currentRecordLockGridResults = self.mapSource.store()._array;
-
-                // if (filter || sortOptions) {
-                //     self.mapSource.load()
-                //         .done(function (items) {
-                //             $log.info('My filtered datasource', items);
-                //             self.domain.currentRecordLockGridResults = items;
-                //             if (!self.domain.firstLoad) {
-                //                 const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                //                 if (newCurrentRecordIndex === -1) {
-                //                     self.domain.currentRecordIndex = 0;
-                //                     self.setRecord(self.domain.currentRecordLockGridResults[self.domain.currentRecordIndex]);
-                //                     self.changeSelectedRow();
-                //                 } else {
-                //                     self.domain.currentRecordIndex = newCurrentRecordIndex;
-                //                 }
-                //             } else {
-                //                 self.domain.firstLoad = false;
-                //             }
-                //         });
-                
-            
         };
 
         gridConfig.stateStoring = this.recordLockGridHelper.initGridStateStoring(this.domain.getGridSetting());

@@ -1,0 +1,255 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { FindSupplierRequestDTO } from '../../../../common/dataservice/dto/findSupplierRequestDTO.model';
+
+@Component({
+  selector: 'tip-supplier-find-form',
+  templateUrl: './supplierFindForm.html'
+})
+
+export class SupplierFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+    mfgReadOnly: boolean;
+    siteReturn?: boolean;
+    parentScope?: any;
+    readOnlySupplierAndSite: boolean;
+    supplierMRUValues: string[];
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+        this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+
+        this.mfgReadOnly = false;
+        this.readOnlySupplierAndSite = false;
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'supplierFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.supplierGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'supplierNumber',
+                caption:   this.lang.NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'vName',
+                caption:   this.lang.NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'subtierType',
+                caption:   this.lang.SM_SUPPLIER_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'vStatus',
+                caption:   this.lang.MRP_STATUS,
+            },
+            {
+                alignment: 'center',
+                dataField: 'parentVNumber',
+                caption:   this.lang.PARENT_SUPPLIER_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolMfgOnly',
+                caption:   this.lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'issuingAgencyCode',
+                caption:   this.lang.ISSUING_AGENCY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'enterprizeIdentifier',
+                caption:   this.lang.ENTERPRISE_IDENTIFIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    findSuppliers() {
+        // Add query method here
+        if (this.findFormData.dateLastSurvayedFrom && !this.findFormData.dateLastSurvayedTo) {
+            this.findFormData.dateLastSurvayedTo = this.findFormData.dateLastSurvayedFrom;
+        }
+        if (this.findFormData.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.findFormData.supplier);
+        }
+        this.gridInfo.gridData = [];
+        let params : FindSupplierRequestDTO = {
+            supplier:             this.findFormData.supplier,
+            siteCode:             this.findFormData.siteCode,
+            supplierName:         this.findFormData.supplierName,
+            supplierName2:        this.findFormData.supplierName2,
+            srCategory:           this.findFormData.srCategory,
+            city:                 this.findFormData.city,
+            state:                this.findFormData.state,
+            purchasingContact:    this.findFormData.purchasingContact,
+            qualityContact:       this.findFormData.qualityContact,
+            supplierType:         this.findFormData.supplierType,
+            dateLastSurvayedFrom: this.findFormData.dateLastSurvayedFrom ?  this.angularDataService.dateToFrmtDate(this.findFormData.dateLastSurvayedFrom) : null,
+            dateLastSurvayedTo:   this.findFormData.dateLastSurvayedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateLastSurvayedTo) : null,
+            certified:            this.findFormData.certified == true ? 'T' : (this.findFormData.certified == false ? 'F' : this.findFormData.certified),
+            mrpStatus:            this.findFormData.mrpStatus,
+            mfgOnly:              this.findFormData.mfgOnly == true ? 'T' : (this.findFormData.mfgOnly == false ? 'F' : this.findFormData.mfgOnly),
+            parentSupplierId:     this.findFormData.parentSupplierId,
+            businessUnit:         this.userData.businessUnit,
+            subtierType:          null,
+            supplierSiteCodeMap:  this.userData.supplierSiteCodeMap
+        };
+        if (this.parentScope?.name == "smAssociatedSubtiers") {
+            params.subtierType = "subtier";
+            params.mfgOnly = null;
+            params.certified = null;
+        }
+
+        this.angularDataService.findSupplierList(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.gVendorDataList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    supplierGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    supplierGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+    
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+    getSupplierInfo() {
+        let supplierDetails : SupplierDetailsType = {};
+        supplierDetails.singleSupplier = !this.doesMultipleSupplierExist();
+        if (supplierDetails.singleSupplier) {
+            supplierDetails.supplier = this.userData.suppliers[0];
+            supplierDetails.siteCode = this.userData.supplierSiteCodeMap[this.userData.suppliers[0]][0];
+        }
+        return supplierDetails;
+    }
+
+    doesMultipleSupplierExist() {
+        if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
+            return false;
+        }
+        return this.userData.suppliers.length > 1 ? true :
+            (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
+    }
+
+    showFindForm(pageScope?: any, params?: any, siteReturn?: boolean, multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+        this.parentScope = pageScope;
+        this.siteReturn = siteReturn;
+        this.findFormData.mfgOnly = undefined;
+        this.mfgReadOnly = false;
+        this.readOnlySupplierAndSite = false;
+        if (params && params.mfgOnly) {
+            this.findFormData.mfgOnly = true;
+            this.mfgReadOnly = true;
+        }
+        if (params && params.supplierId) {
+            this.findFormData.supplier = params.supplierId;
+            this.findSuppliers();
+        }
+        if (pageScope?.userData.restrictSupplier) {
+            let supplierDetails = this.getSupplierInfo();
+            if (supplierDetails.singleSupplier) {
+                this.readOnlySupplierAndSite = true;
+                this.findFormData.supplier = supplierDetails.supplier;
+                this.findFormData.siteCode = supplierDetails.siteCode;
+            }
+        }
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    supplier?: string;           
+    siteCode?: string;            
+    supplierName?: string;       
+    supplierName2?: string;       
+    srCategory?: string;         
+    city?: string;               
+    state?: string;               
+    purchasingContact?: string;   
+    qualityContact?: string;      
+    supplierType?: string;        
+    dateLastSurvayedFrom?: Date;
+    dateLastSurvayedTo?: Date;
+    certified?: boolean;          
+    mrpStatus?: string;           
+    mfgOnly?: boolean;            
+    parentSupplierId?: string;    
+    businessUnit?: string;       
+    subtierType?: string;        
+    supplierSiteCodeMap?:  string;
+}
+
+type SupplierDetailsType = {
+    singleSupplier?: boolean;
+    supplier?: string;
+    siteCode?: string;
+};

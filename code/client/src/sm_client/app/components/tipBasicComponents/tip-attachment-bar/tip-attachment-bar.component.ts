@@ -11,15 +11,24 @@ export interface TipAttachmentCoreSetting {
 }
 
 export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
+  allowedFileTypes?: string[],
   allowProprietary?: boolean,
   canShowProprietary?: boolean,
   canInsertAttachment?: boolean,
   insertFileOnly?: boolean,
+  invalidFileMessage?: string,
+  invalidWidthAndHeightMessage?: string,
   isViewOnly?: boolean,
   maxAttachmentSize?: number,
+  maxHeightSizeOfAttachment?: number,
+  maxNumberOfAttachments?: number,
+  maxWidthSizeOfAttachment?: number,
   reuseAttachGrp?: boolean,
   useDmTemplate?: boolean,
-  viewingDoc?: boolean
+  validateAttachmentDimension?: boolean,
+  viewingDoc?: boolean,
+  requirePagesForPdfFiles?: boolean,
+  excludeDocRev?: boolean
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings

@@ -1,0 +1,90 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_LOGIN_ID}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.LOGIN_ID}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.loginId" (focus)="helpModalListener(lang.LOGIN_ID, 'Login_Id')" tolowercase="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.FIRST_NAME}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.firstName" (focus)="helpModalListener(lang.FIRST_NAME, 'First_Name')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.LAST_NAME}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.lastName" (focus)="helpModalListener(lang.LAST_NAME, 'Last_Name')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.INSPECTION_STAMP}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.inspectionStamp" (focus)="helpModalListener(lang.INSPECTION_STAMP, 'Inspection_Stamp')" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.COUNTRY_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.countryCode" (focus)="helpModalListener(lang.COUNTRY, 'Country')" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.SUPERVISOR}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.supervisor" [disabled]="supervisorFixed"
+                       (focus)="helpModalListener(lang.SUPERVISOR, 'Supervisor')" name="none" autocomplete="off"/>
+                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownSupervisor()">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                            </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.SECURITY_GROUP}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.securityGroup" (focus)="helpModalListener(lang.SECURITY_GROUP, 'Security_Group')" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+<!--                        [templates]="[-->
+<!--                            {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},-->
+<!--                        ]"-->
+
+    </div>
+
+</find-form>
+
+<!--<ng-template #loginIdViewTemplate let-options="options">-->
+<!--    <div class="cell-findform-editbox">-->
+<!--        {{options.value}}-->
+<!--        <i *ngIf="options?.value"-->
+<!--           class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="drilldownLoginId(options.rowIndex)"></i>-->
+<!--    </div>-->
+<!--</ng-template>-->

@@ -1,4 +1,4 @@
-// LINT_TAG 10023331C68FA221F6DFA141236ADC56931A79FD26F1C2FFB2029B4F2A019386
+// LINT_TAG E9972AC91C742B3233F84D789D040245125D36E5C498A9FB00AC8671A16F66FF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -64,7 +64,7 @@ import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
 import environment from './environment/environment';
-import customerType from './customerType/customerType';
+// import customerType from './customerType/customerType';
 import eventLocation from "./eventLocation/eventLocation";
 import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
@@ -130,7 +130,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     costWorkType.name,
     environment.name,
     eventLocation.name,
-    customerType.name,
+    // customerType.name,
     manufacturerSite.name,
     sourceCode.name,
     repairOrder.name,

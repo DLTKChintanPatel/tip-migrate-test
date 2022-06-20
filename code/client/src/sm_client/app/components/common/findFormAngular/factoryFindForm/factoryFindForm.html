@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_FACTORY_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findFactoryCodes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="factoryGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findFactoryCodes()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.FACTORY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.factoryCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickFactoryOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="factoryGridClickCancel()"
+            (onOkClicked)="clickFactoryOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

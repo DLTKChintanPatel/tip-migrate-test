@@ -1,7 +1,9 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
 import Enums from 'src/sm_client/app/components/common/enums';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
 
@@ -19,7 +21,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   @Input() vari: any[];
   @Input() forFileUrl?: boolean;
   @Input() settings?: TipAttachmentSettings;
-  @Output() saveAttachment = new EventEmitter<any>();
+  @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
   @ViewChild('inputModal') inputModal: ElementRef;
   constructor(private messageDialogService: MessageDialogBoxService, private tipAttachmentBarService: TipAttachmentBarService) {
     this.enums = new Enums();
@@ -59,7 +61,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   }
 
   linkCommonChecks(url) {
-    let params = {
+    let params: AttachmentUpdateRequestDTO = {
       "updateKind": "Insert",
       "moduleType": this.settings.moduleType,
       "filename": url,
@@ -73,23 +75,21 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
       "attachment": "",
       "proprietary": "F"
     };
-    if (this.settings.allowProprietary && this.settings.canShowProprietary) {
-      this.messageDialogService.show(this.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.YESNO, this.vari[0].WARNING).then((res) => {
-        params.proprietary = res == this.enums.MESSAGE_DIALOG_BOX.YES ? "T" : "F";
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari)
+      .then((proprietary: string) => {
+        params.proprietary = proprietary;
         this.linkUrl(params);
       });
-    } else {
-      this.linkUrl(params);
-    }
   }
 
-  linkUrl(params) {
+  linkUrl(params: AttachmentUpdateRequestDTO) {
     const promise = this.tipAttachmentBarService.linkUrl(params)
       .then(response => {
         params.atSn = response.atSn;
         params.atRev = response.atRev;
         params.attachmentGrp = response.attachmentGrp;
-        this.saveAttachment.emit(params);
+        const attachment = this.tipAttachmentBarService.convertUploadRequestToExtendedAttachment(params);
+        this.saveAttachment.emit(attachment);
       })
       .catch(err => {
         let message = err.message ? err.message : err;

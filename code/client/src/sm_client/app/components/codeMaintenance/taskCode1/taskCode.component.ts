@@ -144,7 +144,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -172,7 +172,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -188,7 +188,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
             this.domain.originalGridData.splice(deleteIndex, 1);
             if (this.domain.currentTaskCodeGridResults.length == 0) {
                 this.domain.currentRecordIndex = -1;
-                this.domain.currentSelectedRecord = null;
+                this.domain.currentSelectedRecord = {};
             } else if (this.domain.currentRecordIndex == this.domain.currentTaskCodeGridResults.length) {
                 this.domain.currentRecordIndex--;
             }

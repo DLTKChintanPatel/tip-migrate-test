@@ -40,6 +40,7 @@ import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tm
 import { TaskCodeModule } from "./taskCode1/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 import { DepartmentModule } from "./department/department.module";
+import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
 
 
@@ -86,6 +87,7 @@ import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
     DepartmentModule,
     WorkShiftModule,
     TitleOccupationModule,
+    CustomerTypeModule,
   ],
   entryComponents: []
 })
