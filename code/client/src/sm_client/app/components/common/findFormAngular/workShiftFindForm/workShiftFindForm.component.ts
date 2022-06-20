@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { WorkShiftFindFormRequestDTO } from '../../../../common/dataservice/dto/workShiftFindFormRequestDTO.model';
 
 @Component({
   selector: 'tip-work-shift-find-form',
@@ -43,7 +44,7 @@ export class WorkShiftFindFormComponent implements OnInit {
         this.gridInfo = {
             "gridContainer":    'workShiftFindFormGridContainer',
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickOK.bind(this)),
+                                            this.multiSelect, this.workShiftGridClickOK.bind(this)),
             "gridData":         []
         }
     }
@@ -52,27 +53,56 @@ export class WorkShiftFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                "alignment": 'center',
-                "dataField": 'findFormValue',
-                "caption":   this.lang.FIND_FORM_FIELD
-            }
+                alignment: 'center',
+                dataField: 'workShift',
+                caption:   this.lang.WORK_SHIFT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'workShiftDesc',
+                caption:   this.lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'rstatus',
+                caption:   this.lang.ACTIVE,
+            },
         ];
 
         return columns;
     }
 
-    queryFindFormData() {
+    findWorkShiftList() {
         // Add query method here
-        this.gridInfo.gridData = [{'findFormValue': this.findFormData.findFormValue}];
-        this.findFormComponent.navigateToListTab();
+        this.gridInfo.gridData = [];
+        let params : WorkShiftFindFormRequestDTO = {
+            businessUnit:  this.userData.businessUnit,
+            workShift:     this.findFormData.workShift,
+            workShiftDesc: this.findFormData.workShiftDesc
+        };
+
+        this.angularDataService.findWorkShiftListFindForm(params).subscribe(data =>{
+            if(data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.workShiftList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
     }
 
-    clickOK() {
+    workShiftGridClickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
     }
 
-    clickCancel() {
+    workShiftGridClickCancel() {
         this.findFormComponent.hideFindForm();
     }
 
@@ -82,6 +112,7 @@ export class WorkShiftFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
@@ -92,5 +123,6 @@ export class WorkShiftFindFormComponent implements OnInit {
 }
 
 type FindFormDataType = {
-    findFormValue?: string;
+    workShift?: string;
+    workShiftDesc?: string;
 }
