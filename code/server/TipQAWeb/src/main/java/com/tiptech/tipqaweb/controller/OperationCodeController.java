@@ -1,4 +1,4 @@
-// LINT_TAG 95BA55F393847E4F18E0075250EEEE08347913B05D18C26299D52A7A9F3D0340
+// LINT_TAG F5336662B2034B181C003667713160472370BFF51F58E6FC3D10D3907281546
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
@@ -20,6 +20,8 @@ import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ParentChileBuListRequestDTO;
+import com.tiptech.tipqaservices.dto.ParentChileBuListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import com.tiptech.tipqaservices.service.OperationCodeService;
@@ -124,7 +126,22 @@ public class OperationCodeController {
         }
         return response;
     }
-    
+
+    //to do
+    @RequestMapping(value = "/getParentAndChildBuList", method = RequestMethod.PUT)
+    public ParentChileBuListResponseDTO getParentAndChildBuList(@RequestBody ParentChileBuListRequestDTO request){
+        ParentChileBuListResponseDTO response = null;
+        try {
+            response = operationCodeService.getParentAndChildBuList(request);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ParentChileBuListResponseDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/copyOperationCode", method = RequestMethod.PUT)
     public SaveOperationCodeResponseDTO copyOperationCodeData(@RequestBody CopyOperationCodeRequestDTO request){
         SaveOperationCodeResponseDTO response = null;

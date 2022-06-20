@@ -1,4 +1,4 @@
-// LINT_TAG 35687B5DF57BDCD8DC65B50D8DA8F71AA1A3CAD14B64995FA81FA7ED521A93D1
+// LINT_TAG 11218E14FECC18D26BADF52257F34B698E315EA1C712D1550DEC06859345479C
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -53,6 +53,8 @@ import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ParentChileBuListRequestDTO;
+import com.tiptech.tipqaservices.dto.ParentChileBuListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import org.springframework.beans.BeanUtils;
@@ -627,6 +629,13 @@ public class OperationCodeService {
             }
         }
         return newOperationRecord;
+    }
+
+    public ParentChileBuListResponseDTO getParentAndChildBuList(ParentChileBuListRequestDTO request) throws SQLException{
+        ParentChileBuListResponseDTO response = new ParentChileBuListResponseDTO();
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        response.setParentChildBuList(buList);
+        return response;
     }
 
     public SaveOperationCodeResponseDTO copyOperationCodeData(CopyOperationCodeRequestDTO request) throws SQLException{
