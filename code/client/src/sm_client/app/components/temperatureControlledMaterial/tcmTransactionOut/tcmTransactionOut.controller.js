@@ -1,4 +1,4 @@
-// LINT_TAG 3A5B7629E3DC323C364314BC9FB02E5120F037A39B90EBECA2A945A8DD21B531
+// LINT_TAG 5E78BDC9B094D33D204FED35E579904D03CD79BFA976BA40F0E1A6081D014EB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -914,18 +914,10 @@ class TcmTransactionOutController extends ComponentController {
         return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex;
     }
 
-    printSheetList(transactionSnList, index = 0) {
-        if (index < transactionSnList.length) {
-            this.printSheet(transactionSnList[index]).then(() => {
-                this.printSheetList(transactionSnList, index + 1);
-            });
-        }
-    }
-
-    printSheet(transactionSn) {
+    printSheetList(transactionSnList) {
         let params = {
-            "transactionSn": transactionSn,
-            "businessUnit":  this.userData.businessUnit
+            "transactionSnList": transactionSnList,
+            "businessUnit":      this.userData.businessUnit
         };
         return downloadFileFromServer('PUT', 'label/printBondingMaterialLabel', params);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D92370FBC6C88824C6B6EE758B1F5C648D6B2E8F65A2A42CA49AF2D99811AA62
+// LINT_TAG 6CBBE8AF368C7C2FF23BDA4892BF1EFA56D04AEC0E57A6C893EAD92F68124673
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -68,7 +68,7 @@ class RevisionHistoryController extends ImSetupController {
                     this.$state.go('app.imsetup.validation');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    self.loadExcludedLoactionList();
+                    this.loadExcludedLoactionList();
                 }
             }
         };

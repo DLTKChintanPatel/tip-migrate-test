@@ -1,4 +1,4 @@
-// LINT_TAG 3C38380F382DC2233EDF02D14B769A0DE11D051296F2D3DEF78541301573A9E9
+// LINT_TAG 7426598BF030351FEBE3E9A6A48E7456380F9C07FB06D6AEA61DDE09ED8837A1
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class ImSetupDomain {
         this.commentsTextUpdated = false;
         this.excludedLocationGridData = [];
         this.previousExcludedLocationGridData = [];
+        this.isAddingNewLocateCode = false;
     }
 
     getDefaultSetup() {
