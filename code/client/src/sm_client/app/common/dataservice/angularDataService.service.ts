@@ -246,6 +246,8 @@ import { SkillClassificationListRequestDTO } from './dto/skillClassificationList
 import { SkillClassificationListResponseDTO } from './dto/skillClassificationListResponseDTO.model';
 import { SecurityGroupFindFormRequestDTO } from './dto/securityGroupFindFormRequestDTO.model';
 import { SecurityGroupFindFormResponseDTO } from './dto/securityGroupFindFormResponseDTO.model';
+import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprovalListRequestDTO.model';
+import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
 
 
 @Injectable({
@@ -862,6 +864,12 @@ export class AngularDataService {
 
     findSecurityGroupList(params: SecurityGroupFindFormRequestDTO) {
         return this.doPut< SecurityGroupFindFormResponseDTO>('find/securityGroup', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findSurveyApprovalList(params: FindFormSurveyApprovalListRequestDTO) {
+        return this.doPut< FindFormSurveyApprovalListResponseDTO>('find/findSurveyApprovalList', params).pipe(
             map(response => response.body)
         );
     }
