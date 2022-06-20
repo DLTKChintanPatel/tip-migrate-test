@@ -1,4 +1,4 @@
-// LINT_TAG D65D14FA3A183D33BAE6FA09D52E98F3EAF2EF78E4C1C3DE013441E499F098B
+// LINT_TAG 13CAFE6C4AC7D005116A5F52F05E331A8A11FEF51F74522903C6C9F8579718AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,7 +350,6 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -2310,13 +2309,16 @@ public class ShopFloorService {
             tx.setTimeout( 1000 );
             for(SfeClock sfeClock : request.getSfeClockList()) {
                 SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
-                session.detach(newSfeClock);
+                if(newSfeClock == null) {
+                    continue;
+                }
                 if (newSfeClock != null &&  "O".equals(newSfeClock.getTransactType()) ) {
                     response.setMessage( "ALREADY_CLOCKED_OFF" );
                     return response;
                 }
 
                 if (newSfeClock != null) {
+                    session.detach(newSfeClock);
                     newSfeClock.setSfeClockPk(0);
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
@@ -7838,9 +7840,11 @@ public class ShopFloorService {
         return customElementsFromSpecInst;
     }
 
-    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) {
+    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) throws Exception {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
-        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInDataByLoginId(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+                sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
         response.setExternalClockData(externalClockData);
         return response;
     }
@@ -7944,7 +7948,7 @@ public class ShopFloorService {
 
         //Get all clock data in the order they were inserted
         List<ExternalClockData> clockDataList = new ArrayList<>();
-        boolean isFromCronSchedule = externalSendDataReqDTO.isFromCronSchedule();
+        boolean isFromCronSchedule = externalSendDataReqDTO != null && externalSendDataReqDTO.isFromCronSchedule();
         if (isFromCronSchedule) {
             buObject = businessUnitDAO.getGBusinessUnit(externalSendDataReqDTO.getAgentInfo().getBusinessUnit());
             clockDataList = sfeClockDAO.getExternalClockDataOfflineForLaborDataCron(externalSendDataReqDTO.getLoginId(),

@@ -1,4 +1,4 @@
-// LINT_TAG 8E136D1991607AC1FFB15EFF1F52E604B3287C8225C3F3F4084B638F61FA06D5
+// LINT_TAG DC0C74CB58A07293BC863AE5067B0171EB9CB7EF861938C56386E37880040247
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -481,9 +481,11 @@ public class SfeClockDAO extends BaseDAO {
         return sfeClockList;
     }
 
-    public List<ExternalClockData> getExternalClockedInDataByLoginId(String loginId, String businessUnit) {
+    public List<ExternalClockData> getExternalClockedInData(String loginId, String businessUnit, String allTimeCharges) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        if ( "F".equals( allTimeCharges ) ) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
         conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
