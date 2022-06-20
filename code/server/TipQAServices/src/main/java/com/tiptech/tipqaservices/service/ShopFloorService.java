@@ -1,4 +1,4 @@
-// LINT_TAG B249021834037CAEF7F5FCE73DD2EAFFABE0CB3F59170A53F3B4C64E0D586AE8
+// LINT_TAG D65D14FA3A183D33BAE6FA09D52E98F3EAF2EF78E4C1C3DE013441E499F098B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8011,10 +8011,11 @@ public class ShopFloorService {
                         String errorMessage = "";
                         if (errorDetail != null) {
                             logger.debug(String.format("7689 - Preparing to display the error message for Clock in action. Response : %s", response.toString()));
-//                            if (isFromCronSchedule) {
-//                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-//                                        errorMessage, logs);
-//                            }
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Could not connect using the API credentials, system may be offline.", logs);
+                            }
                             //Display error message only for current clock on/in
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
@@ -8055,6 +8056,11 @@ public class ShopFloorService {
 
                         int responseCode = con.getResponseCode();
                         if (responseCode == 200) {
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Connection Successful, beginning data sync.", logs);
+                            }
                             try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(con.getInputStream(), "utf-8"))) {
                                 String responseLine = null;
                                 StringBuilder response = new StringBuilder();
@@ -8066,14 +8072,14 @@ public class ShopFloorService {
                                 ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                                 //If there is any error then display it to the user but mark the record as inactive
                                 logger.debug(String.format("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                String errorMessage = "";
                                 if (errorDetail != null) {
                                     //Display error message only for current clock on/in
                                     logger.debug(String.format("7740 - Preparing to display the error message for Clock in/out action. " +
                                             "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                    errorMessage = getErrorMessageFromErrorDetail(errorDetail);
                                     if (current.contains(data.getExternalClockDataPk())) {
-                                        for (JsonNode error : errorDetail) {
-                                            errorMsg += error.get("message") + "\n";
-                                        }
+                                        errorMsg += errorMessage;
                                         data.setErrorMsgStr(errorMsg);
                                     }
                                     if ("I".equals(data.getTransactType())) {
@@ -8082,8 +8088,15 @@ public class ShopFloorService {
                                         data.setClockedOut("T");
                                     }
                                 }
+                                if (isFromCronSchedule && errorDetail != null) {
+                                    agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                            errorMessage, logs);
+                                    data.setRStatus("E");
+                                } else {
+                                    data.setRStatus("I");
+                                }
                                 data.setEventOffline("F");
-                                data.setRStatus("I");
                             }
                             sfeClockDAO.saveOrUpdate(data);
                             if (isFromCronSchedule) {
@@ -8125,6 +8138,11 @@ public class ShopFloorService {
                                     data.setErrorMsgStr(errorMessage);
                                 }
                             }
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Could not connect using the API credentials, system may be offline.", logs);
+                            }
                             data.setEventOffline("T");
                             sfeClockDAO.saveOrUpdate(data);
                             isEventOffline = true;
@@ -8133,6 +8151,11 @@ public class ShopFloorService {
                     } else {
                         //If there is issue in configuration, set eventoffline to T
                         logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
+                        if (isFromCronSchedule) {
+                            agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                    "Could not connect using the API credentials, system may be offline.", logs);
+                        }
                         data.setEventOffline("T");
                         data.setErrorMsgStr("SFT System unresponsive");
                         sfeClockDAO.saveOrUpdate(data);
@@ -8541,6 +8564,14 @@ public class ShopFloorService {
 
     public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {
         return sendDataToExternalAPI(current, null, null);
+    }
+
+    private String getErrorMessageFromErrorDetail(ArrayNode errorDetail) {
+        String errorMessage = "";
+        for (JsonNode error : errorDetail) {
+            errorMessage += error.get("message") + "\n";
+        }
+        return errorMessage;
     }
 }
 
