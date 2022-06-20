@@ -7,7 +7,7 @@ import { CountryCodeListService } from './countryCodeList.service';
 import {CountryCodeDomain} from '../countryCode.domain';
 import {UIRouter} from '@uirouter/angular';
 
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -43,15 +43,13 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.codeMaintenanceListComponent.changeSelectedRow();
-        });
     }
     
     ngAfterViewInit() {
-        this.gridInfo = new GenericCodeMaintenanceUtils().prepareDefaultCodeMaintenanceGrid(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.countryCodeListService.getListGridColumns(this.vari[0]));
+            this.countryCodeListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {

@@ -79,19 +79,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
         this.recordIsEdited();
     }
 
-    validationCheck() {
-        if (!this.record.countryCode) {
-            let warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-            return true;
-        }
-        return false;
-    }
-
     saveData() {
-        if (this.validationCheck()) {
-            return;
-        }
         this.onSave.emit();
     }
 

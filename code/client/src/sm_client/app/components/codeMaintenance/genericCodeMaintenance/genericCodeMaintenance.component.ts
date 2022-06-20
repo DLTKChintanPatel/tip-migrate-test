@@ -8,8 +8,9 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 	templateUrl: './genericCodeMaintenance.html'
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-	@Input() lang: any;
+	@Input() lang: Map<string, string>;
 	@Input() title: string;
+	@Input() domain: any;
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeFormView", dataService, uiRouter, rootScope);

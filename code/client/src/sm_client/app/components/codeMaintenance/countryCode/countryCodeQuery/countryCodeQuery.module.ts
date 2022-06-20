@@ -13,7 +13,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
   imports: [
     CommonModule,
     FormsModule,
-    DxCheckBoxModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

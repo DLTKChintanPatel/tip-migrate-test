@@ -2,6 +2,7 @@ import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
+import { TabInfo } from './genericCodeMaintenance.types';
  
  
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
@@ -29,13 +30,13 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
     }
 
     navToTab(tabName: string) {
-        let tab = this.domain.getTabInfos().find(tab => tab.name == tabName);
+        let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
             this.uiRouter.stateService.go(tab.url);
         }
     }
 
-    setRecord(record) {
+    setRecord(record: any) {
         this.domain.currentSelectedRecord = record;
         this.domain.dispatchEvent('RECORD_CHANGED');
     }

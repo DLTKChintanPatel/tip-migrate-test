@@ -23,4 +23,8 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
 		super.onInit(this.domain);
 	}
 
+	trackTabBy(index: number, item: TabInfo) {
+		return item.url;
+	}
+
 }

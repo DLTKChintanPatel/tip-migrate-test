@@ -32,7 +32,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmAcCountryCode330';
-        this.tabInfoList = new GenericCodeMaintenanceUtils().getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
         this.clear();
     }
 

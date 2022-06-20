@@ -11,6 +11,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
 
 @Component({
     selector: 'country-code-form-view',
@@ -48,7 +49,19 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
         super.onDestroy();
     }
 
+    validationCheck() {
+        if (!this.record.countryCode) {
+            let warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
+    }
+
     saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
         let params: SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.record,
@@ -83,5 +96,25 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                     this.domain.clearFlags();
                 }
             });
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

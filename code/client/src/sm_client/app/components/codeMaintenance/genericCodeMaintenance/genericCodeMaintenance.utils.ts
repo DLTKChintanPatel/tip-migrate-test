@@ -12,7 +12,7 @@ export class GenericCodeMaintenanceUtils {
 
     }
 
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+    static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = baseUrl.split(".").pop();
         baseUrl = baseUrl + "." + baseScreenName;
         return [
@@ -34,8 +34,9 @@ export class GenericCodeMaintenanceUtils {
         ]
     }
 
-    prepareDefaultCodeMaintenanceGrid(gridInfo: CodeMaintenanceGridInfo<any>, dataService: DataService, 
-            domain: any, changeSelectedRow: (record: any) => any, columns: TipGridColumn[]) {
+    static prepareDefaultCodeMaintenanceGrid(gridInfo: CodeMaintenanceGridInfo<any>, dataService: DataService, 
+            domain: any, changeSelectedRow: (record: any) => any, columns: TipGridColumn[], navToTab: Function) {
+                
         gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.dataGrid.getGridInstance());
         gridInfo.gridDataSource  = new TipGridDataSource(
             domain.getOriginalGridData.bind(domain),
@@ -46,12 +47,12 @@ export class GenericCodeMaintenanceUtils {
             domain.setCurrentSelectedRecord.bind(domain),
             domain.setCurrentRecordIndex.bind(domain)
         )
-        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig(gridInfo, columns, changeSelectedRow, domain);
+        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig(gridInfo, columns, changeSelectedRow, domain, navToTab);
         return gridInfo;
     }
 
-    getDefaultCodeMaintenanceGridConfig(gridInfo: CodeMaintenanceGridInfo<any>, columns: TipGridColumn[],  
-            changeSelectedRow: (record?: any) => any, domain: any) {
+    static getDefaultCodeMaintenanceGridConfig(gridInfo: CodeMaintenanceGridInfo<any>, columns: TipGridColumn[],  
+            changeSelectedRow: (record?: any) => any, domain: any, navToTab: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridInfo.gridContainer);
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
@@ -92,7 +93,7 @@ export class GenericCodeMaintenanceUtils {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     domain.clearFlags();
-                
+                    navToTab(CODE_MAINTENANCE_TABS.FORM_VIEW);
                 } else {
                     domain.currentSelectedRecord = e.data;
                     domain.currentRecordIndex = domain.originalGridData.indexOf(e.data);
