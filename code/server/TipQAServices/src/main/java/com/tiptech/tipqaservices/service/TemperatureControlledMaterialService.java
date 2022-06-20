@@ -1,4 +1,4 @@
-// LINT_TAG 337C1327ED2E916CFD3DAECAE2E37E36170985A721207E23C25A7BAF8C4738C0
+// LINT_TAG C2127460A378198A3CE8A52281A02F29B63DED73C81ADCE903B44A3D584B3D91
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -33,6 +33,9 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationsChildResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -52,6 +55,7 @@ import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -138,6 +142,9 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private TCMWORelationsService woRelationService;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -1171,4 +1178,82 @@ public class TemperatureControlledMaterialService {
         reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
         return response;
     }
+
+    public ReportResponseDTO generateViewAllocationsLabel(WOMaterialInfoRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "viewAllocationsLabel" + File.separator + "ViewAllocationsLabel.jasper";
+        
+        if (request.getParentWorkOrderList() != null && !request.getParentWorkOrderList().isEmpty()) {
+            response = generateMultipleViewAllocationsLabelInSingleReport(compiledReportFilePath, request);
+        }
+        return response;
+    }
+
+    public ReportResponseDTO generateMultipleViewAllocationsLabelInSingleReport(String compiledReportFilePath, WOMaterialInfoRequestDTO request) throws Exception {
+        List<JasperPrint> reportListToPrint = new ArrayList();
+        for (String workOrder : request.getParentWorkOrderList()) {
+            request.setParentWorkOrder(workOrder);
+            JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request);
+            if(jasperPrint != null) {
+                reportListToPrint.add(jasperPrint);
+            }
+        }
+        ReportResponseDTO response = new ReportResponseDTO();
+        String fileName = "viewAllocation".equals(request.getScreenName()) ? "ViewAllocations" : "MaterialAllocations";
+        reportService.exportToPdf(reportListToPrint, response,  fileName + ".pdf");
+        return response;
+    }
+
+    public JasperPrint fillViewAllocationsLabel(String compiledReportFilePath, WOMaterialInfoRequestDTO request) throws Exception {
+
+        ViewAllocationResponseDTO label = new ViewAllocationResponseDTO();
+        if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
+            label = woRelationService.getMaterialInfoForMaterialAllocationReport( request.getParentWorkOrder(), 
+                    "A".equals(request.getrStatus()));
+        }
+        
+        if (!isNull(label.getUtc())) {
+            label.setUtc(dateUtils.convertToBuTimeZone(label.getUtc(), userInfo.getTimeZoneInfo().getTimeZone()));
+        }
+
+        if (label.getEarliestNonCuredAt() != 0L) {
+            label.setEarliestNonCuredDate(dateUtils.convertToBuTimeZone(new Date(label.getEarliestNonCuredAt()), 
+                    userInfo.getTimeZoneInfo().getTimeZone()));
+        } else {
+            label.setEarliestNonCuredDate(null);
+        }
+        
+        if (!label.getChildrenWO().isEmpty()) {
+            for (ViewAllocationsChildResponseDTO child : label.getChildrenWO()) {
+                if (!isNull(child.getRoomExpiresAt())) {
+                    child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(), 
+                            userInfo.getTimeZoneInfo().getTimeZone()));
+                }
+                if (!isNull(child.getShelfExpiresAt())) {
+                    child.setShelfExpiresAt(dateUtils.convertToBuTimeZone(child.getShelfExpiresAt(), 
+                            userInfo.getTimeZoneInfo().getTimeZone()));
+                }
+            }
+        }
+        
+        Map parameters = new HashMap();
+        
+        parameters.put("partNumber", label.getPartNumber());
+        parameters.put("workOrder", label.getWorkOrder());
+        parameters.put("utc", label.getUtc());
+        parameters.put("earliestNonCuredDate", label.getEarliestNonCuredDate());
+        parameters.put("cured", label.isCured());
+        
+        JRBeanCollectionDataSource childrenWO = new JRBeanCollectionDataSource(label.getChildrenWO());
+        parameters.put("children", childrenWO);
+        
+        
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        return jasperPrint;
+    }
+    
 }
