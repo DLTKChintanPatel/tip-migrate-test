@@ -236,7 +236,16 @@ import { FindFormSkillPersonnelRequestDTO } from './dto/findFormSkillPersonnelRe
 import { FindFormSkillPersonnelResponseDTO } from './dto/findFormSkillPersonnelResponseDTO.model';
 import { SourceCodeFindFormRequestDTO } from "./dto/sourceCodeFindFormRequestDTO.model"
 import {  SourceCodeFindFormResponseDTO } from "./dto/sourceCodeFindFormResponseDTO.model";
-
+import { StandardDispositionListRequestDTO } from './dto/standardDispositionListRequestDTO.model';
+import { StandardDispositionListResponseDTO } from './dto/standardDispositionListResponseDTO.model';
+import { StandardRemarkRequestDTO } from './dto/standardRemarkRequestDTO.model';
+import { StandardRemarkResponseDTO } from './dto/standardRemarkResponseDTO.model';
+import { GtStockRoomRequestDTO } from './dto/gtStockRoomRequestDTO.model';
+import { GtStockRoomResponseListDTO } from './dto/gtStockRoomResponseListDTO.model';
+import { SkillClassificationListRequestDTO } from './dto/skillClassificationListRequestDTO.model';
+import { SkillClassificationListResponseDTO } from './dto/skillClassificationListResponseDTO.model';
+import { SecurityGroupFindFormRequestDTO } from './dto/securityGroupFindFormRequestDTO.model';
+import { SecurityGroupFindFormResponseDTO } from './dto/securityGroupFindFormResponseDTO.model';
 
 
 @Injectable({
@@ -825,6 +834,36 @@ export class AngularDataService {
             map(response => response.body)
         )
 
+    }
+
+    getStandardDispositionList(params: StandardDispositionListRequestDTO) {
+        return this.doPut<StandardDispositionListResponseDTO>('cm/getStandardDispositionList', params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getGStandardText(params: StandardRemarkRequestDTO) {
+        return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    listStockRoom(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseListDTO>("cm/getStockRoom", params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getTmSkillClassificationList(params: SkillClassificationListRequestDTO) {
+        return this.doPut<SkillClassificationListResponseDTO>('cm/getSkillClassificationList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findSecurityGroupList(params: SecurityGroupFindFormRequestDTO) {
+        return this.doPut< SecurityGroupFindFormResponseDTO>('find/securityGroup', params).pipe(
+            map(response => response.body)
+        );
     }
     
 }
