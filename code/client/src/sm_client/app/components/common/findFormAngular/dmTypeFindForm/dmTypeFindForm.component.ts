@@ -1,0 +1,116 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
+
+@Component({
+  selector: 'tip-dm-type-find-form',
+  templateUrl: './dmTypeFindForm.html'
+})
+export class DmTypeFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    userData: any;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'dmTypeFindFormListGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "caption":   this.lang.FIND_FORM_DM_TYPE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            },
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+
+        let params : DmType = {
+            "dmTypeCode":   this.findFormData.dmTypeCode ? this.findFormData.dmTypeCode : null,
+            "businessUnit": this.userData.businessUnit,
+            "typeDesc":     this.findFormData.typeDesc ? this.findFormData.typeDesc : null
+        };
+
+        this.angularDataService.findDmTypeList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.dmTypeList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    dmTypeCode?: string;
+    typeDesc?: string;
+}

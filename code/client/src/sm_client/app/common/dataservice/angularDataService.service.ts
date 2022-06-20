@@ -279,6 +279,20 @@ import { FindSupplierRequestDTO } from './dto/findSupplierRequestDTO.model';
 import { FindSupplierResponseDTO } from './dto/findSupplierResponseDTO.model';
 import { FindFormReceiverRequestDTO } from './dto/findFormReceiverRequestDTO.model';
 import { FindFormReceiverResponseDTO } from './dto/findFormReceiverResponseDTO.model';
+import { StandardDispositionListRequestDTO } from './dto/standardDispositionListRequestDTO.model';
+import { StandardDispositionListResponseDTO } from './dto/standardDispositionListResponseDTO.model';
+import { StandardRemarkRequestDTO } from './dto/standardRemarkRequestDTO.model';
+import { StandardRemarkResponseDTO } from './dto/standardRemarkResponseDTO.model';
+import { GtStockRoomRequestDTO } from './dto/gtStockRoomRequestDTO.model';
+import { GtStockRoomResponseListDTO } from './dto/gtStockRoomResponseListDTO.model';
+import { SkillClassificationListRequestDTO } from './dto/skillClassificationListRequestDTO.model';
+import { SkillClassificationListResponseDTO } from './dto/skillClassificationListResponseDTO.model';
+import { SecurityGroupFindFormRequestDTO } from './dto/securityGroupFindFormRequestDTO.model';
+import { SecurityGroupFindFormResponseDTO } from './dto/securityGroupFindFormResponseDTO.model';
+import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprovalListRequestDTO.model';
+import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
+import { FindFormDmTypeRequestDTO } from './dto/dmTypeFindFormRequestDTO.model';
+import { FindFormDmTypeResponseDTO } from './dto/dmTypeFindFormResponseDTO.model';
 import { FindFormDefectLocationResponseDTO } from './dto/findFormDefectLocationResponseDTO.model';
 import { FindFormDefectLocationRequestDTO } from './dto/findFormDefectLocationRequestDTO.model';
 import { DMCategoryRequestDTO } from './dto/dmCategoryRequestDTO.model';
@@ -287,6 +301,7 @@ import { FindFormDmNumberRequestDTO } from './dto/findFormDmNumberRequestDTO.mod
 import { FindFormDmNumberResponseDTO } from './dto/findFormDmNumberResponseDTO.model';
 import { FailureModeListRequestDTO } from './dto/failureModeListRequestDTO.model';
 import { FailureModeListResponseDTO } from './dto/failureModeListResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -1002,7 +1017,7 @@ export class AngularDataService {
 
     }
 
-    listAssetLimitation(params: AssetLimitationRequestDTO) {
+ listAssetLimitation(params: AssetLimitationRequestDTO) {
         return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params).pipe(map(response => response.body));
     }
 
@@ -1088,6 +1103,46 @@ export class AngularDataService {
     
     findReceiverList(params: FindFormReceiverRequestDTO) {
         return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverList', params).pipe(map(response => response.body));
+    }
+
+  getStandardDispositionList(params: StandardDispositionListRequestDTO) {
+        return this.doPut<StandardDispositionListResponseDTO>('cm/getStandardDispositionList', params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getGStandardText(params: StandardRemarkRequestDTO) {
+        return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    listStockRoom(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseListDTO>("cm/getStockRoom", params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getTmSkillClassificationList(params: SkillClassificationListRequestDTO) {
+        return this.doPut<SkillClassificationListResponseDTO>('cm/getSkillClassificationList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findSecurityGroupList(params: SecurityGroupFindFormRequestDTO) {
+        return this.doPut< SecurityGroupFindFormResponseDTO>('find/securityGroup', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findSurveyApprovalList(params: FindFormSurveyApprovalListRequestDTO) {
+        return this.doPut< FindFormSurveyApprovalListResponseDTO>('find/findSurveyApprovalList', params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    findDmTypeList(params: FindFormDmTypeRequestDTO) {
+        return this.doPut<FindFormDmTypeResponseDTO>('find/getDmTypeList', params).pipe(map(response => response.body));
     }
     findComplaintCodeList(params: ComplaintCodeListRequestDTO) {
         return this.doPut<ComplaintCodeListResponseDTO>('find/complaintCodeList', params).pipe(map(response => response.body));
