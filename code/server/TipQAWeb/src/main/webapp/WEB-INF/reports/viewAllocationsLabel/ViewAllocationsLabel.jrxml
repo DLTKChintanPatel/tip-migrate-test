@@ -81,7 +81,7 @@
 				<text><![CDATA[Part#:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="302" y="60" width="40" height="30" uuid="c85272c9-6ee5-473e-bf36-5e9dca5f99a5"/>
+				<reportElement x="290" y="60" width="48" height="30" uuid="c85272c9-6ee5-473e-bf36-5e9dca5f99a5"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -94,14 +94,14 @@
 				<text><![CDATA[WO#:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="120" y="60" width="182" height="30" uuid="5f6c9fc1-0156-41c7-90bd-f8ddd519a62a"/>
+				<reportElement x="120" y="60" width="170" height="30" uuid="5f6c9fc1-0156-41c7-90bd-f8ddd519a62a"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement style="Table_TH" x="342" y="60" width="168" height="30" backcolor="#FFFFFF" uuid="89ecf94b-3019-4e47-93a6-b3c45efcea3e"/>
+				<reportElement style="Table_TH" x="338" y="60" width="180" height="30" backcolor="#FFFFFF" uuid="89ecf94b-3019-4e47-93a6-b3c45efcea3e"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -141,8 +141,8 @@
 			</subreport>
 		</band>
 		<band height="66">
-			<textField>
-				<reportElement x="70" y="17" width="159" height="23" uuid="76123383-380f-4353-9fb1-057a840d433a">
+			<textField isBlankWhenNull="true">
+				<reportElement x="80" y="17" width="159" height="23" isRemoveLineWhenBlank="true" uuid="76123383-380f-4353-9fb1-057a840d433a">
 					<printWhenExpression><![CDATA[$P{earliestNonCuredDate} != null]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -151,14 +151,14 @@
 				<textFieldExpression><![CDATA[$P{earliestNonCuredDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="17" width="70" height="23" uuid="de87aef6-5085-4809-8da8-e2d1ddda9c8a"/>
+				<reportElement x="0" y="17" width="80" height="23" uuid="de87aef6-5085-4809-8da8-e2d1ddda9c8a"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Helvetica" size="12"/>
 				</textElement>
 				<text><![CDATA[Expire Date:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="40" width="100" height="20" uuid="d57f31da-91a3-4cde-a82e-4905a0b5f6a2">
+				<reportElement x="0" y="40" width="100" height="23" uuid="d57f31da-91a3-4cde-a82e-4905a0b5f6a2">
 					<printWhenExpression><![CDATA[$P{cured} == true]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
