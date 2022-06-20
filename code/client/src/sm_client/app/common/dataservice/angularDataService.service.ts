@@ -301,6 +301,8 @@ import { FindFormDmNumberRequestDTO } from './dto/findFormDmNumberRequestDTO.mod
 import { FindFormDmNumberResponseDTO } from './dto/findFormDmNumberResponseDTO.model';
 import { FailureModeListRequestDTO } from './dto/failureModeListRequestDTO.model';
 import { FailureModeListResponseDTO } from './dto/failureModeListResponseDTO.model';
+import { FindFormModelNumberRequestDTO } from './dto/findFormModelNumberRequestDTO.model';
+import { FindFormModelNumberResponseDTO } from './dto/findFormModelNumberResponseDTO.model';
 
 
 @Injectable({
@@ -1158,6 +1160,10 @@ export class AngularDataService {
     }
     getFailureModeList(params: FailureModeListRequestDTO) {
         return this.doPut<FailureModeListResponseDTO>('cm/getFailureModeList', params).pipe(map(response => response.body));
+    }
+
+    findModelNumberList(params: FindFormModelNumberRequestDTO) {
+        return this.doPut<FindFormModelNumberResponseDTO>('find/getModelNumber', params).pipe(map(response => response.body));
     }
 }
 
