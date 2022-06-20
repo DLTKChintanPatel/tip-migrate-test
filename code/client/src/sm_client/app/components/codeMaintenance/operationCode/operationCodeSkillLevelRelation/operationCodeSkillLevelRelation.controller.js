@@ -1,4 +1,4 @@
-// LINT_TAG 745435A455EF8642B5B6008E257276B031ED57F46286E9A222D4251022A1BA47
+// LINT_TAG 699EB919562E17166039515A65FDD6265E4011A9C4451703CA6CC55179463F60
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,11 +21,10 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillLevelRelationListGenericName = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
         this.operationCodeSkillRelationListData = [];
         this.domain.saveDataDisable = true;
-        this.businessUnit =
-        this.parentChildBuList = [];
+        this.currentBuData = {};
         //this.gridConfig = this.getGridConfig();
         this.initializeVariables();
-        this.getParentOrChildBu(this.userData.businessUnit);
+        this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
         //this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -115,12 +114,12 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         };
         return gridConfig;
     }
-    getParentOrChildBu (businessUnit) {
+    getParentOrChildBuAndLoadData (businessUnit) {
         let params = {
             "businessUnit": businessUnit
         };
         this.operationCodeSkillLevelRelationService.getParentAndChildBuList(params).then( data =>{
-            this.parentChildBuList = data.parentChildBuList;
+            this.currentBuData = data;
             this.loadData();
         });
     }
@@ -143,7 +142,9 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             this.screenIsViewOnly = true;
             this.disabledButton();
         } else if ( this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit) {
-            if (this.parentChildBuList.indexOf( this.domain.currentSelectedOperationRecord.businessUnit ) == -1 ) {
+            if (this.currentBuData.parentChildBuList.indexOf( this.domain.currentSelectedOperationRecord.businessUnit ) == -1) {
+                this.screenIsViewOnly = true;
+            } else if (this.currentBuData.parentBu) {
                 this.screenIsViewOnly = true;
             }
             this.disabledButton();
