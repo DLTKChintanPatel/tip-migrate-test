@@ -6,7 +6,6 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { SecurityGroupFindFormModule } from '../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.module';
 
 @NgModule({
   imports: [
@@ -14,7 +13,6 @@ import { SecurityGroupFindFormModule } from '../../../common/findFormAngular/sec
     FormsModule,
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
-    SecurityGroupFindFormModule,
     UIRouterModule.forChild({
       states: [
         countryCodeQueryState
