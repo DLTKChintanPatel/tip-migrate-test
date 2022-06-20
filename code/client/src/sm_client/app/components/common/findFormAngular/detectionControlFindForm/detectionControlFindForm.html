@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_DETECTION_CONTROL}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findDetectionControl()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="detectionControlGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findDetectionControl()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="DetectionControl">{{ lang.DETECTION_CONTROL }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" list="detectionControlMRUList" [(ngModel)]="findFormData.detectionControl"  name="none" autocomplete="off"/>
+                <datalist id="detectionControlMRUList">
+                    <option *ngFor="let detectionControlMRUData of detectionControlMRUValues" [value]="detectionControlMRUData"></option>
+                </datalist>
+            </div>
+        </div>
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && detectionControlGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="detectionControlGridClickCancel()" 
+            (onOkClicked)="detectionControlGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

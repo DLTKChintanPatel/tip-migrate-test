@@ -7,6 +7,7 @@ import { PartNumberFindFormComponent } from "./partNumberFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -16,7 +17,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         BrowserModule,
         DxCheckBoxModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
+        TipAttributeDirectivesModule,
     ],
     declarations: [
         PartNumberFindFormComponent
