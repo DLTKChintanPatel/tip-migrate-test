@@ -1,0 +1,89 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.DM_NUMBER}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findDmNumber()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="dmNumberGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findDmNumber()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findDmNumberQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && findDmNumber()">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.DM_NUMBER}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="" type="text" validate-number class="form-control input-sm " list="dmNumberMRUList" [(ngModel)]="findForm.dmsn" />
+                    <datalist id="dmNumberMRUList">
+                        <option *ngFor="let mruData of dmNumberMRUValues" [value]="mruData"></option>
+                    </datalist>
+                </div>
+            </div>   
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.TITLE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="255" type="text" class="form-control input-sm " [(ngModel)]="findForm.docTitle"  name="none" autocomplete="off"/>
+                </div>
+            </div>  
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.DM_TYPE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.dmTypeCode"  name="none" autocomplete="off"/>
+                </div>
+            </div> 
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.DM_CATEGORY_CODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.dmCategory"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.REFERENCE_DOCUMENT}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="30" type="text" class="form-control input-sm " [(ngModel)]="findForm.dmReferenceDoc"  name="none" autocomplete="off"/>
+                </div>
+            </div> 
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.FACTORY_CODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="10" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.factoryCode"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.LOCATION_CODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="60" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.location"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.KEYWORD}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input maxlength="30" type="text" capitalize="true" class="form-control input-sm " [(ngModel)]="findForm.keyword"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && dmNumberGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="dmNumberGridClickCancel()"
+            (onOkClicked)="dmNumberGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>
