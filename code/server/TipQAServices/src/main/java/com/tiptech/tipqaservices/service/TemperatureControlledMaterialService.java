@@ -1,4 +1,4 @@
-// LINT_TAG 2C6A491AE3AAECFB1EC50FD1C687A4CEA139AC7A75768BEBB114E64F62D67CA3
+// LINT_TAG 76FD13F65683685C36D0EFAF3D305ACA6A67D108BC6CBE8C78CA363BF41185FE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -81,7 +81,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -179,10 +178,9 @@ public class TemperatureControlledMaterialService {
         List<String> locateCodeList = new ArrayList<>();
 
         if(req.getLocateCodeList() != null && req.getLocateCodeList().size() > 0) {
-            HashSet<String> set = new HashSet<>(req.getLocateCodeList());
             List<TcmExcludedLocationCode> tcmExcludedLocationCodeList = new ArrayList<>();
 
-            for(String locateCode: set) {
+            for(String locateCode: req.getLocateCodeList()) {
                 if(!isNullorEmpty(locateCode)) {
                     tcmExcludedLocationCodeList.add(new TcmExcludedLocationCode(locateCode, imSetup.getRevision(), req.getBusinessUnit()));
                 }
