@@ -1,4 +1,4 @@
-// LINT_TAG 13A192AA8DA92ACCEB2F1F63CDFECA1DF85D3D9730F0FAB05FB7BB5061975B16
+// LINT_TAG CB1F5300596010045F848EEF858E76C98D9A6C2AE79D160FEA835D3325E4FE83
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -36,6 +36,7 @@ public class ExternalClockData extends DomainBase {
     private String clockedOut;
     private String RStatus;
     private String isLocked;
+    private String operationCode;
 
     @JsonIgnore
     @Lob
@@ -202,5 +203,13 @@ public class ExternalClockData extends DomainBase {
 
     public void setIsLocked(String isLocked) {
         this.isLocked = isLocked;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
     }
 }

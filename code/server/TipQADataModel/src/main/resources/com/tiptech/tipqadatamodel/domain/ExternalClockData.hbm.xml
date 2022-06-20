@@ -63,6 +63,11 @@
                     in order to avoid concurrent processing</comment>
             </column>
         </property>
+        <property name="operationCode" type="string">
+            <column length="15" name="OPERATION_CODE">
+                <comment>Store the operation code for which the labor charge has been recorded</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
