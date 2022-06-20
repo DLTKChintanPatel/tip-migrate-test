@@ -303,6 +303,8 @@ import { FailureModeListRequestDTO } from './dto/failureModeListRequestDTO.model
 import { FailureModeListResponseDTO } from './dto/failureModeListResponseDTO.model';
 import { SfeFindWorkOrderListResponseDTO } from './dto/sfeFindWorkOrderListResponseDTO.model';
 import { SfeFindWorkOrderListRequestDTO } from './dto/sfeFindWorkOrderRequestDTO.model';
+import { FindFormWarehouseRequestDTO } from './dto/findFormWarehouseRequestDTO.model';
+import { FindFormWarehouseResponseDTO } from './dto/findFormWarehouseResponseDTO.model';
 
 
 @Injectable({
@@ -1172,6 +1174,10 @@ export class AngularDataService {
 
     findWorkCenterListFindForm(params: WorkCenterListRequestDTO) {
         return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params).pipe(map(response => response.body));
+    }
+
+    findWarehouseListFindForm(params: FindFormWarehouseRequestDTO) {
+        return this.doPut<FindFormWarehouseResponseDTO>('find/getWarehouse', params).pipe(map(response => response.body));
     }
 }
 

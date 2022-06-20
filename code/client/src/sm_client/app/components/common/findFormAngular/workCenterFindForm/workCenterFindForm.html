@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="Work Center Find Form" >
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_WORK_CENTER}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findWorkCenter()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workCenterGridClickCancel()" 
