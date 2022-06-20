@@ -1,4 +1,4 @@
-// LINT_TAG 603969DAC578B5830E24CAFFFFC95D364577EFFC54B0E3B0681C31CBEC68842A
+// LINT_TAG C5DFC45233A51150139A2431E25DEFF1E7DEF9758AF4CECA8ABC9995B18A9031
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,7 @@ import businessUnitDpmResults from './businessUnitDpmResults/businessUnitDpmResu
 import businessUnitAutoSampling from './businessUnitAutoSampling/businessUnitAutoSampling';
 import businessUnitEmailIntegration from './businessUnitEmailIntegration/businessUnitEmailIntegration';
 import businessUnitLetterDistribution from './businessUnitLetterDistribution/businessUnitLetterDistribution';
+import businessUnitLaborDataSync from './businessUnitLaborDataSync/businessUnitLaborDataSync';
 
 let businessUnitCronScheduler = angular.module('businessUnitCronScheduler', [
     'ui.router',
@@ -27,7 +28,8 @@ let businessUnitCronScheduler = angular.module('businessUnitCronScheduler', [
     businessUnitPoDetail.name,
     businessUnitAutoSampling.name,
     businessUnitEmailIntegration.name,
-    businessUnitLetterDistribution.name
+    businessUnitLetterDistribution.name,
+    businessUnitLaborDataSync.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitcronscheduler', '/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitsrmonthlyresult');
