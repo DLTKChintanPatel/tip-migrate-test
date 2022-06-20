@@ -291,6 +291,8 @@ import { SecurityGroupFindFormRequestDTO } from './dto/securityGroupFindFormRequ
 import { SecurityGroupFindFormResponseDTO } from './dto/securityGroupFindFormResponseDTO.model';
 import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprovalListRequestDTO.model';
 import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
+import { FindFormDmTypeRequestDTO } from './dto/dmTypeFindFormRequestDTO.model';
+import { FindFormDmTypeResponseDTO } from './dto/dmTypeFindFormResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1130,6 +1132,9 @@ export class AngularDataService {
         );
     }
     
+    findDmTypeList(params: FindFormDmTypeRequestDTO) {
+        return this.doPut<FindFormDmTypeResponseDTO>('find/getDmTypeList', params).pipe(map(response => response.body));
+    }
 }
 
  
