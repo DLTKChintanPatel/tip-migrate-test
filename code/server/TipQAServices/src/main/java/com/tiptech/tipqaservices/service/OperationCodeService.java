@@ -1,7 +1,8 @@
-// LINT_TAG 11218E14FECC18D26BADF52257F34B698E315EA1C712D1550DEC06859345479C
+// LINT_TAG 573C3ADFB0F72E0CF8D08CAFC282015F70EF7CB55F25840B54E677F5419180C3
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.IpOperationToCritExt;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -53,7 +56,6 @@ import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
-import com.tiptech.tipqaservices.dto.ParentChileBuListRequestDTO;
 import com.tiptech.tipqaservices.dto.ParentChileBuListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
@@ -115,6 +117,9 @@ public class OperationCodeService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -399,7 +404,8 @@ public class OperationCodeService {
 
             boolean found = false;
             for(int i = 0; i < opCodeSkillRelationListFormDb.size() && !found; i++) {
-                if (opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelation.getgOperationToSkill().getSkillLevel())) {
+                if (opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelation.getgOperationToSkill().getSkillLevel())
+                    && opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getBusinessUnit().equals(opCodeSkillRelation.getgOperationToSkill().getBusinessUnit())){
                     fetchedOpCodeSkillRelation = opCodeSkillRelationListFormDb.get(i);
                     found = true;
                 }
@@ -631,10 +637,16 @@ public class OperationCodeService {
         return newOperationRecord;
     }
 
-    public ParentChileBuListResponseDTO getParentAndChildBuList(ParentChileBuListRequestDTO request) throws SQLException{
+    public ParentChileBuListResponseDTO getParentAndChildBuList(BaseRequestDTO request) throws SQLException{
         ParentChileBuListResponseDTO response = new ParentChileBuListResponseDTO();
         List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         response.setParentChildBuList(buList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if (!StringHelper.isNullorEmpty(gBusinessUnit.getParentBu()) && !gBusinessUnit.getParentBu().equals(gBusinessUnit.getBusinessUnit())) {
+            response.setParentBu(false);
+        } else{
+            response.setParentBu(true);
+        }
         return response;
     }
 
