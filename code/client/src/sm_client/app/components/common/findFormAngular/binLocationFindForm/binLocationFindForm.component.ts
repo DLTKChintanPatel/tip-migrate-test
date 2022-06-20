@@ -52,14 +52,14 @@ export class BinLocationFindFormComponent implements OnInit {
     getGridColumns() {
         let columns : TipGridColumn[]= [
             {
-                "alignment": 'center',
-                "dataField": 'binLocationCode',
-                "caption":   this.lang.BIN_LOCATION
+                alignment: 'center',
+                dataField: 'binLocationCode',
+                caption:   this.lang.BIN_LOCATION
             },
             {
-                "alignment": 'center',
-                "dataField": 'binLocationCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                alignment: 'center',
+                dataField: 'binLocationCodeDesc',
+                caption:   this.lang.DESCRIPTION
             }
 
         ];
@@ -70,9 +70,9 @@ export class BinLocationFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : BinLocationDTO = {
-            "binLocationCode":     this.findFormData.binLocationCode,
-            "binLocationCodeDesc": this.findFormData.binLocationCodeDesc,
-            "locationCode":        ""
+            binLocationCode:     this.findFormData.binLocationCode,
+            binLocationCodeDesc: this.findFormData.binLocationCodeDesc,
+            locationCode:        ""
         };
         this.angularDataService.findBinLocList( params ).subscribe( data =>{
             if ( data?.message ) {
@@ -100,6 +100,7 @@ export class BinLocationFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

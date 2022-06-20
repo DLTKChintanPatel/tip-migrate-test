@@ -318,6 +318,7 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
