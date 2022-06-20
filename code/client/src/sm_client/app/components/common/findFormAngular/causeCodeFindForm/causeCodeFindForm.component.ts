@@ -1,0 +1,155 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/findFormCauseCodeRequestDTO.model';
+
+@Component({
+  selector: 'tip-cause-code-find-form',
+  templateUrl: './causeCodeFindForm.html'
+})
+
+export class CauseCodeFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: CauseCodeFindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+    moduleType: string;
+    causeCodeMRUValues: string[];
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.angularDataService = angularDataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+        this.causeCodeMRUValues = this.dataService.getMRUList("causeCodeMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'causeCodeFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.causeCodeGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'causeCode',
+                caption:   this.lang.CAUSE_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'causeLongDesc',
+                caption:   this.lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'chargeV',
+                caption:   this.lang.CHARGE_SUPPLIER_WITH_FAILURE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'resetSkipLot',
+                caption:   this.lang.RESET_RI_SKIP_LOT_VALUES,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSampling',
+                caption:   this.lang.APPLIES_TO_AUTO,
+            },
+
+        ];
+
+        return columns;
+    }
+
+    findCauseCode() {
+        // Add query method here
+        // angular.element('#causeCodeListTab').trigger('click');
+
+        if (this.findFormData.causeCode) {
+            this.dataService.addMRUEntry("causeCodeMRU", this.findFormData.causeCode);
+        }
+
+        this.gridInfo.gridData = [];
+        let params : FindFormCauseCodeRequestDTO = {
+            causeCode:     this.findFormData.causeCode,
+            causeLongDesc: this.findFormData.description,
+            moduleType:    this.moduleType,
+            businessUnit:  this.userData.businessUnit
+        };
+
+        this.angularDataService.findCauseCodeList(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.causeCodeList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    causeCodeGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    causeCodeGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    /** 
+     * @param type : Parent Module as string. 
+     *               ie if opening from caTypeRelCauseCode whose parent is Corrective Action
+     *               populate field with 'CA'. 
+     */
+    showFindForm(type?: string, multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+        this.moduleType = type;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type CauseCodeFindFormDataType = {
+    causeCode?: string;
+    description?: string;
+}

@@ -7,7 +7,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CountryCodeFindFormModule } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
-// import { BinLocationFindFormModule } from '../../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module';
+import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module';
+
 
 @NgModule({
     imports: [
@@ -16,7 +17,7 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
         DxCheckBoxModule,
         CommonModule,
         CountryCodeFindFormModule,
-        // BinLocationFindFormModule,
+        CategoryCodeFindFormModule,
         UIRouterModule.forChild({
             states: [
                 manufacturerQueryState

@@ -1,0 +1,40 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="Commodity Find Form" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCommodities()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="commodityGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCommodities()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.COMMODITY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" list="commodityCodeMRUList" [(ngModel)]="findFormData.commodity"  name="none" autocomplete="off"/>
+                <datalist id="commodityCodeMRUList">
+                    <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label >{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickCommodityOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="commodityGridClickCancel()"
+            (onOkClicked)="clickCommodityOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
