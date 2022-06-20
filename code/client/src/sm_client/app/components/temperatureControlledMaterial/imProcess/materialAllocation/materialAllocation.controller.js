@@ -1,4 +1,4 @@
-// LINT_TAG 64AD251298476CF49A52AE71E1860D9A8D428927705DBE1DB617268DAFF3164C
+// LINT_TAG 70DDC3C710DD0ADE559E3E9A1E5C81E33C86FC823DF7F5E8EEB134F13D74B835
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -16,6 +16,7 @@ import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNu
 import { openMaterialExpirationWarningMessages } from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { openTwoPaneForm } from '../../../common/twoPaneForm/twoPaneForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from "../../../common/downloadFile/downloadFile.controller";
 
 class MaterialAllocationController extends ComponentController {
     constructor(materialAllocationService, dataService, $state, materialAllocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -195,7 +196,9 @@ class MaterialAllocationController extends ComponentController {
                     e.component.selectRowsByIndexes(0);
                     e.component.option(0);
                     self.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-                    self.initWorkingQty();
+                    if (self.domain.currentUpperSelectedRecord) {
+                        self.initWorkingQty();
+                    }
                 } else {
                     e.component.selectRows(this.domain.currentUpperSelectedRecord, false);
                 }
@@ -205,7 +208,9 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            this.initWorkingQty();
+            if (this.domain.currentUpperSelectedRecord) {
+                this.initWorkingQty();
+            }
             this.domain.currentLowerSelectedRecord = null;
             this.domain.totalQtyToAllocate = 0;
             if (this.domain.currentUpperSelectedRecord &&
@@ -722,11 +727,12 @@ class MaterialAllocationController extends ComponentController {
                     this.focusId('workOrderMetarialAllocation');
                     this.domain.canSubmit = false;
                     if (this.tcmSetup.autoGenLabel == 'T') {
-                        workOrders.forEach(workOrder => {
-                            this.printLabel({
-                                workOrder
-                            });
-                        });
+                        let params = {
+                            "parentWorkOrderList": workOrders,
+                            "screenName":          "materialAllocation",
+                            "rStatus":             "A",
+                        };
+                        return downloadFileFromServer('PUT', 'label/printViewAllocationsLabel', params);
                     }
                 }
             });
@@ -823,82 +829,6 @@ class MaterialAllocationController extends ComponentController {
     //         this.recursivePrintLabel(currentSelectedRecordList, index + 1);
     //     });
     // }
-
-    printLabel(currentSelectedRecord) {
-        return new Promise((resolve) => {
-            if (!currentSelectedRecord.workOrder) {
-                resolve();
-            } else {
-                let screenName = "materialAllocation";
-                let params = {
-                    "parentWorkOrder": currentSelectedRecord.workOrder,
-                    "screenName":      screenName,
-                    "rStatus":         "A"
-                };
-                let that = this;
-                this.dataService.getWOYellowSheetMaterialInfo(params)
-                    .then(result => {
-                        let data = result.data;
-                        if (data.message === null) {
-                            that.labelData = data.data;
-                            let formattedDate = new Date(that.labelData.utc);
-                            formattedDate = formattedDate.toLocaleDateString('en-US');
-                            that.labelData.printDate = formattedDate;
-                            if (that.labelData['earliestNonCuredAt']) {
-                                that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", {
-                                    "hour12": false
-                                });
-                            }
-                            that.labelData.children = that.labelData.children.map((item) => {
-                                if (item['shelfExpiresAt']) {
-                                    item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", {
-                                        "hour12": false
-                                    });
-                                }
-                                if (item['roomExpiresAt']) {
-                                    item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", {
-                                        "hour12": false
-                                    });
-                                }
-                                return item;
-                            });
-
-                            let labelElement = angular.element('#wo-allocation-label1')[0];
-                            let opt = {
-                                "margin":   0,
-                                "filename": that.labelData.workOrder + '.pdf',
-                                "image":    {
-                                    "type":    'jpeg',
-                                    "quality": 1.0
-                                },
-                                "html2canvas": {
-                                    "scale": 2
-                                },
-                                "jsPDF": {
-                                    "unit":        'in',
-                                    "format":      [ 8.0, 11.0 ],
-                                    "orientation": 'portrait'
-                                }
-                            };
-
-                            // Build PDF and output to new window
-                            that.timeout(() => {
-                                html2pdf().set(opt).from(labelElement).toPdf()
-                                    .get('pdf').then(function (pdf) {
-                                        pdf.autoPrint();
-                                        window.open(pdf.output('bloburl'), '_blank');
-                                        that.labelData = {};
-                                        resolve();
-                                    });
-                            });
-                        } else {
-                            console.error(data.message);
-                            resolve();
-                        }
-                    });
-            }
-        });
-    }
 
     setFocus(id) {
         this.$timeout(()=>{
