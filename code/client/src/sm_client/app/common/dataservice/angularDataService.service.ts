@@ -293,6 +293,7 @@ import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprov
 import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
 import { FindFormDmTypeRequestDTO } from './dto/dmTypeFindFormRequestDTO.model';
 import { FindFormDmTypeResponseDTO } from './dto/dmTypeFindFormResponseDTO.model';
+import { FindManufacturerResponseDTO } from './dto/findManufacturerResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1134,6 +1135,10 @@ export class AngularDataService {
     
     findDmTypeList(params: FindFormDmTypeRequestDTO) {
         return this.doPut<FindFormDmTypeResponseDTO>('find/getDmTypeList', params).pipe(map(response => response.body));
+    }
+
+    findManufacturerList(params: FindFormManufacturerRequestDTO) {
+        return this.doPut<FindManufacturerResponseDTO>('find/manufacturer', params).pipe(map(response => response.body));
     }
 }
 

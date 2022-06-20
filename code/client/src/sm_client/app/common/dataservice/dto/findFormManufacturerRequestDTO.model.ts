@@ -11,6 +11,8 @@ export interface FindFormManufacturerRequestDTO extends BaseRequestDTO {
     duns?: string;
     caoAdp?: string;
     zip?: string;
+    rstatus?: string;
     issuingAgencyCode?: string;
     enterpriseIdentifier?: string;
+    queryLbu?: boolean;
 }
