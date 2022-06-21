@@ -12,6 +12,7 @@ import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/sa
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'country-code-form-view',
@@ -39,6 +40,7 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
         this.domain = countryCodeDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
@@ -116,5 +118,10 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                 break;
         }
         return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }

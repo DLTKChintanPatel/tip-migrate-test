@@ -4,6 +4,7 @@
 import { Component, OnInit, Inject, Input } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 
 @Component({
@@ -11,7 +12,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 	templateUrl: './genericCodeMaintenanceQuery.html'
   })
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-	@Input() domain: any = {};
+	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
     	super("countryCodeFormView", dataService, uiRouter, rootScope);

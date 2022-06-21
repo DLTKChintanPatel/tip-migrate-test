@@ -4,16 +4,17 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
+import { GCountryCode } from '../../../common/dataservice/domain/gCountryCode.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 
 type CountryCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
+export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCountryCode, CountryCodeDomainEventTypes> {
     currentRecordIndex: number;
     currentGridResults: (GCountryCode) [];
     recordEdited: boolean;
@@ -27,6 +28,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
+    viewOnly: boolean;
 
     constructor () {
         super();
@@ -117,6 +119,38 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         return {
             "whoModified": userData.loginId
         };
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
+
+    isViewOnly() {
+        return this.viewOnly;
+    }
+
+    setRecordEdited(recordEdited: boolean) {
+        this.recordEdited = recordEdited;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
     }
 
     clearQueryData(){

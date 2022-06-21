@@ -4,6 +4,7 @@
 import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
 
 @Component({
@@ -11,8 +12,8 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
 	templateUrl: './genericCodeMaintenanceQueryButtonRow.html'
   })
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
-    @Input() domain: any = {};
-	@Input() lang: any;
+    @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
     
     @Output() onQuery = new EventEmitter();
 

@@ -8,19 +8,19 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/c
 import lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',
     templateUrl: './genericCodeMaintenanceFormView.html'
 })
 export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
-    @Input() domain: any = {};
-	@Input() lang: any;
+    @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
 	@Input() record: any;
 
     @Output() onSave = new EventEmitter();
-    @Output() recordChange:EventEmitter<String> = new EventEmitter<String>();
+    @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
     
     dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,30 +37,31 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
 
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;
+
     }
 
     ngOnInit(): void {
         super.onInit(this.domain);
 
-        if (this.domain.newRecord) {
+        if (this.domain.isNewRecord()) {
             this.changeRecordTo(this.domain.getNewRecord(this.userData));
         } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
         }
 
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
+        this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
         });
 
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+        this.domain.on(DOMAIN_EVENT_TYPES.CREATE_RECORD).subscribe(() => {
             this.changeRecordTo(this.domain.getNewRecord(this.userData));
         });
 
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
+        this.domain.on(DOMAIN_EVENT_TYPES.CANCEL_CHANGES).subscribe(() => {
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
         });
 
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+        this.domain.on(DOMAIN_EVENT_TYPES.SAVE_CHANGES).subscribe(() => {
             this.saveData();
         });
     }
@@ -71,7 +72,6 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
 
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
-        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord;
         this.recordChange.emit(this.record);
     }
 
@@ -81,26 +81,5 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
 
     saveData() {
         this.onSave.emit();
-    }
-
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }

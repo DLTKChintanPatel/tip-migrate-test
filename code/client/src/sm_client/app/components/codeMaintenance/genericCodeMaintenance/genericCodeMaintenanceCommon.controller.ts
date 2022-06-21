@@ -3,10 +3,11 @@ import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { TabInfo } from './genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
  
  
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
-    domain: any = {};
+    domain: CodeMaintenanceDomainInterface<any, any>;
  
     constructor(name: string, dataService: DataService, uiRouter : UIRouter, rootScope: any) {
         super(name, dataService, uiRouter, null, rootScope);
@@ -19,13 +20,13 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
     setAccess() {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
-            if (!this.domain.isBuIndependent() && this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
-                this.domain.viewOnly = true;
+            if (!this.domain.isBuIndependent() && this.domain.getCurrentSelectedRecord() && this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit) {
+                this.domain.setViewOnly(true);
             } else {
-                this.domain.viewOnly = false;
+                this.domain.setViewOnly(false);
             }
         } else {
-            this.domain.viewOnly = true;
+            this.domain.setViewOnly(true);
         }
     }
 
@@ -37,11 +38,12 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
     }
 
     setRecord(record: any) {
-        this.domain.currentSelectedRecord = record;
+        this.domain.setCurrentSelectedRecord(record);
+        this.setAccess();
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     recordIsEdited() {
-        this.domain.recordEdited = true;
+        this.domain.setRecordEdited(true);
     }
 }

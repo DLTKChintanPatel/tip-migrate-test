@@ -6,6 +6,7 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
 
 export class GenericCodeMaintenanceUtils {
     constructor() {
@@ -34,10 +35,10 @@ export class GenericCodeMaintenanceUtils {
         ]
     }
 
-    static prepareDefaultCodeMaintenanceGrid(gridInfo: CodeMaintenanceGridInfo<any>, dataService: DataService, 
-            domain: any, changeSelectedRow: (record: any) => any, columns: TipGridColumn[], navToTab: Function) {
+    static prepareDefaultCodeMaintenanceGrid<T>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
+            domain: CodeMaintenanceDomainInterface<T, any>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
                 
-        gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.dataGrid.getGridInstance());
+        gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());
         gridInfo.gridDataSource  = new TipGridDataSource(
             domain.getOriginalGridData.bind(domain),
             domain.getCurrentGridResults.bind(domain),
@@ -47,12 +48,12 @@ export class GenericCodeMaintenanceUtils {
             domain.setCurrentSelectedRecord.bind(domain),
             domain.setCurrentRecordIndex.bind(domain)
         )
-        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig(gridInfo, columns, changeSelectedRow, domain, navToTab);
+        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig<T>(gridInfo, columns, changeSelectedRow, domain, navToTab);
         return gridInfo;
     }
 
-    static getDefaultCodeMaintenanceGridConfig(gridInfo: CodeMaintenanceGridInfo<any>, columns: TipGridColumn[],  
-            changeSelectedRow: (record?: any) => any, domain: any, navToTab: Function) {
+    static getDefaultCodeMaintenanceGridConfig<T>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],  
+            changeSelectedRow: (record?: T) => any, domain: any, navToTab: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridInfo.gridContainer);
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
@@ -95,8 +96,8 @@ export class GenericCodeMaintenanceUtils {
                     domain.clearFlags();
                     navToTab(CODE_MAINTENANCE_TABS.FORM_VIEW);
                 } else {
-                    domain.currentSelectedRecord = e.data;
-                    domain.currentRecordIndex = domain.originalGridData.indexOf(e.data);
+                    domain.setCurrentSelectedRecord(e.data);
+                    domain.setCurrentRecordIndex(domain.getOriginalGridData().indexOf(e.data));
                     changeSelectedRow();
                 }
             }

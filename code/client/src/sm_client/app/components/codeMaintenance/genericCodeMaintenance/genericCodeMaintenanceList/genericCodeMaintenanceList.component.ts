@@ -11,14 +11,15 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CodeMaintenanceGridInfo } from '../genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
 @Component({
 	selector: 'tip-code-maintenance-list',
 	templateUrl: './genericCodeMaintenanceList.html'
   })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() domain: any = {};
-	@Input() lang: any;
+    @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
     @Input() gridInfo: CodeMaintenanceGridInfo<any> = {};
 
     gridDataSource: TipGridDataSource<any>;
@@ -37,13 +38,13 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     
     ngOnInit(): void {
         super.onInit(this.domain);
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+        this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
             this.changeSelectedRow();
         });
     }
     
     ngAfterViewInit() {
-        this.domain.dataGrid = this.dataGrid;
+        this.domain.setDataGrid(this.dataGrid);
     }
 
     ngOnDestroy(): void {
@@ -51,8 +52,8 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        let dataGrid = this.domain.getDataGrid().getGridInstance();
+        dataGrid.selectRows([this.domain.getCurrentSelectedRecord()], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.getCurrentRecordIndex(), this.domain.getCurrentSelectedRecord());
     }
 }

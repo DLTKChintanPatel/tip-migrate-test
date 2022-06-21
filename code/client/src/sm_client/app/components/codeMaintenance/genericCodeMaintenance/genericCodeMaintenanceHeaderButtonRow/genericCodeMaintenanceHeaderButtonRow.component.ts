@@ -7,14 +7,15 @@ import {UIRouter} from '@uirouter/angular';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
 	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html'
   })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
-    @Input() domain: any = {};
-	@Input() lang: any;
+    @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
     
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
@@ -33,32 +34,32 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
 	prevRecord() {
-        this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     nextRecord() {
-        this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() + 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     firstRecord() {
-        this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        this.domain.setCurrentRecordIndex(0);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     lastRecord() {
-        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().length - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     allowPrev() {
-        return this.domain && !this.domain.recordEdited && this.domain.currentGridResults && this.domain.currentRecordIndex > 0;
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
     }
 
     allowNext() {
-        return this.domain && !this.domain.recordEdited && this.domain.currentGridResults 
-            && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+            && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
     deleteClicked() {
@@ -83,21 +84,22 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     removeFromGrid() {
-        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter((item) => item !== this.domain.currentSelectedRecord);
-        if (this.domain.currentGridResults.length == 0) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
+        let currentGridResults = this.domain.getCurrentGridResults()
+        this.domain.setCurrentGridResults(currentGridResults.splice(this.domain.getCurrentRecordIndex(), 1));
+        this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
+        if (this.domain.getCurrentGridResults().length == 0) {
+            this.domain.setCurrentRecordIndex(0);
+            this.domain.setCurrentSelectedRecord(null);
             this.navToTab(CODE_MAINTENANCE_TABS.LIST);
-        } else if (this.domain.currentRecordIndex == this.domain.currentGridResults.length) {
-            this.domain.currentRecordIndex--;
+        } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
+            this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     createNewCountryCode() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
+        this.domain.setRecordEdited(true);
+        this.domain.setNewRecord(true);
         this.navToTab('formView');
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
