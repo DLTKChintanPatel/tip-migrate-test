@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
   })
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
     @Input() tabInfoList: TabInfo[] = [];
-	@Input() lang: any;
+	@Input() lang: Map<string, string>;
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
     	super("countryCodeFormView", dataService, uiRouter, rootScope);

@@ -4,7 +4,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { CountryCodeListService } from './countryCodeList.service';
-import {CountryCodeDomain} from '../countryCode.domain';
+import {CountryCodeDomain, CountryCodeDomainEventTypes} from '../countryCode.domain';
 import {UIRouter} from '@uirouter/angular';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -47,7 +47,7 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCountryCode>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCountryCode, CountryCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.countryCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

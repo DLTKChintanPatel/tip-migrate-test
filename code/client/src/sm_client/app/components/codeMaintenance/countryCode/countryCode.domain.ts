@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 
-type CountryCodeDomainEventTypes = DomainEventTypes;
+export type CountryCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',

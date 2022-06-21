@@ -13,7 +13,7 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
         super(name, dataService, uiRouter, null, rootScope);
     }
 
-    onInit(domain?: any) {
+    onInit(domain?: CodeMaintenanceDomainInterface<any, any>) {
         this.domain = domain;
     }
 

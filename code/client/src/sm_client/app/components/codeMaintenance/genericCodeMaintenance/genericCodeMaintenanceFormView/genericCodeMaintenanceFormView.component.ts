@@ -26,14 +26,12 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newRecord: any;
-    vari: any[];
     readOnly: boolean;
 
     constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeFormView", dataService, uiRouter, rootScope)
 
         this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
 
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;

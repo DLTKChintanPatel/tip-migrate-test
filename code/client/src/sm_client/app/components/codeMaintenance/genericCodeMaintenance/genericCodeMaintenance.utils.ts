@@ -35,8 +35,8 @@ export class GenericCodeMaintenanceUtils {
         ]
     }
 
-    static prepareDefaultCodeMaintenanceGrid<T>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
-            domain: CodeMaintenanceDomainInterface<T, any>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
+    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
+            domain: CodeMaintenanceDomainInterface<T, R>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
                 
         gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());
         gridInfo.gridDataSource  = new TipGridDataSource(
@@ -48,12 +48,12 @@ export class GenericCodeMaintenanceUtils {
             domain.setCurrentSelectedRecord.bind(domain),
             domain.setCurrentRecordIndex.bind(domain)
         )
-        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig<T>(gridInfo, columns, changeSelectedRow, domain, navToTab);
+        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo, columns, changeSelectedRow, domain, navToTab);
         return gridInfo;
     }
 
-    static getDefaultCodeMaintenanceGridConfig<T>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],  
-            changeSelectedRow: (record?: T) => any, domain: any, navToTab: Function) {
+    static getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],  
+            changeSelectedRow: (record?: T) => any, domain: CodeMaintenanceDomainInterface<T, R>, navToTab: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridInfo.gridContainer);
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
@@ -97,7 +97,7 @@ export class GenericCodeMaintenanceUtils {
                     navToTab(CODE_MAINTENANCE_TABS.FORM_VIEW);
                 } else {
                     domain.setCurrentSelectedRecord(e.data);
-                    domain.setCurrentRecordIndex(domain.getOriginalGridData().indexOf(e.data));
+                    domain.setCurrentRecordIndex(domain.getCurrentGridResults().indexOf(e.data));
                     changeSelectedRow();
                 }
             }
