@@ -1,4 +1,4 @@
-// LINT_TAG 344B788A9835487B704593599720B65BE19536E7E5EFA570BA9A49A73DE68C52
+// LINT_TAG 8B8A68F3077B9D88721DFBB9572931B83EACFF6AC9576415B29DD1E7CB6A5440
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -293,7 +293,8 @@ public class TemperatureControlledMaterialService {
                         break;
                     }
                 }
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),
+                        record.getInventoryItemNumber(), null);
                 if (inventoryRecord != null && inventoryRecord.getRemainingRoomMinutes() != null && inventoryRecord.getRoomLifeWarningMinutes() != null
                         && inventoryRecord.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0) {
 
