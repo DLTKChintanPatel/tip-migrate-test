@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
@@ -10,8 +10,9 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
-import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
+import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
+import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 
 @Component({
   selector: 'tip-work-order-find-form',
@@ -31,6 +32,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(ContractFindFormComponent) contractFindForm : ContractFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) projectFindForm : ProjectFindFormComponent;
     
     isOKDisabled?: boolean;
     fromScreen?: any;
@@ -362,19 +364,19 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     openProjectFindForm() {
-        // this.findFormComponent.hideFindForm();
-        // this.projectFindForm.showFindForm();
+        this.findFormComponent.hideFindForm();
+        this.projectFindForm.showFindForm();
     }
 
     projectFindFormGridClickOK(data) {
-        // this.findFormData.contract = data[0].contract;
-        // this.findFormData.project = data[0].project;
-        // this.findFormData.priority = data[0].priorityRating;
-        // this.findFormComponent.showFindForm();
+        this.findFormData.contract = data[0].contract;
+        this.findFormData.project = data[0].project;
+        this.findFormData.priority = data[0].priorityRating;
+        this.findFormComponent.showFindForm();
     }
 
     projectFindFormClickCancel(data) {
-        // this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm();
     }
 
     openContractFindForm() {
