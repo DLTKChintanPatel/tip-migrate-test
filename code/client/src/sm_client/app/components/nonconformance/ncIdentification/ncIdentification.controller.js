@@ -1,4 +1,4 @@
-// LINT_TAG 5AA5CD7DE21DF8AFA925039CA4698F1480BE7BD748C75294D5A492E3F38D2DC6
+// LINT_TAG 412AA7AB264B808A5BB423D3D6F1840515255004405E25E6766E633851B7E1A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -287,13 +287,22 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.ncIdentificationService.getNcRecord(request).then(data => {
                 if (!data.message || data.messageType === 'INFO') {
-                    this.domain.setNcData(data);
-                    this.ncData = this.domain.getNcData();
-                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-                    this.domain.setNcType(this.ncType);
-                    this.domain.ncTypeObject = this.ncType;
-                    this.ncRecord = this.ncData.ncRecord;
-                    this.setHoldRelData();
+                    if (data.ncsn == null || data.ncsn <= 0) {
+                        this.warningMessage = this.vari[0].ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME;
+                        angular.element('#warningMessNcIdent').modal('show');
+                        this.ncRecord = {};
+                        this.ncData = {};
+                        this.ncType = {};
+                        this.ncsn = null;
+                    } else {
+                        this.domain.setNcData(data);
+                        this.ncData = this.domain.getNcData();
+                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
+                        this.domain.ncTypeObject = this.ncType;
+                        this.ncRecord = this.ncData.ncRecord;
+                        this.setHoldRelData();
+                    }
                     super.setHeaderInfo( this.ncRecord, this.parentScope );
                     this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
