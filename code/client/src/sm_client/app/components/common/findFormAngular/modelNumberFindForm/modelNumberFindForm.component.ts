@@ -1,0 +1,126 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+
+@Component({
+  selector: 'tip-model-number-find-form',
+  templateUrl: './modelNumberFindForm.html'
+})
+
+export class ModelNumberFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<GModelNumber[]>();
+    multiSelect: boolean = false;
+    findFormData: ModelNumberFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<GModelNumber> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    modelNumberMRUValues: string[];
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+        this.modelNumberMRUValues = this.dataService.getMRUList("modelNumberMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "modelNumberListGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getModelNumberListGridColumns(), 
+                this.multiSelect, 
+                this.modelNumberGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getModelNumberListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'modelNumber',
+                "caption":   this.lang.MODEL_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'modelDesc',
+                "caption":   this.lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    findModelNumber() {
+        if ( this.findFormData.modelNumber ) {
+            this.dataService.addMRUEntry( "modelNumberMRU", this.findFormData.modelNumber );
+        }
+        this.gridInfo.gridData = [];
+        let params = {
+            "modelNumber":         this.findFormData.modelNumber,
+            "modelDesc":           this.findFormData.modelDesc,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+        };
+
+        this.angularDataService.findModelNumberList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.modelNumberList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    modelNumberGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    modelNumberGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type ModelNumberFindFormType = {
+    modelNumber?: string;
+    modelDesc?: string;
+}
