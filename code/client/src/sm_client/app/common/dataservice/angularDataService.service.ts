@@ -315,6 +315,11 @@ import { GetProcessCodesRequestDTO } from "./dto/getProcessCodesRequestDTO.model
 import { GetProcessCodesResponseDTO } from "./dto/getProcessCodesResponseDTO.model";
 import { FindFormPoListRequestDTO } from "./dto/findFormPoListRequestDTO.model";
 import { FindFormPoListResponseDTO } from "./dto/findFormPoListResponseDTO.model";
+import { GetTmJobCodeListRequestDTO } from './dto/getTmJobCodeListRequestDTO.model';
+import { GetTmJobCodeListResponseDTO } from './dto/getTmJobCodeListResponseDTO.model';
+import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
+import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -1223,6 +1228,15 @@ export class AngularDataService {
 
     getStandardTextListForCa(params) {
         return this.doPut('cm/getStandardTextListForCa', params);
+    }
+    getTmJobCodeList(params: GetTmJobCodeListRequestDTO) {
+        return this.doPut<GetTmJobCodeListResponseDTO>('tm/getTmJobCodeList', params).pipe(map(response => response.body));
+    }
+    getKeywordList(params: KeywordRequestDTO) {
+        return this.doPut<KeywordResponseDTO>('dm/getGKeyword', params).pipe(map(response => response.body));
+    }
+    getTmPersonnelClassListFindForm(params: PersonnelClassListRequestDTO) {
+        return this.doPut<PersonnelClassListResponseDTO>('cm/getPersonnelClassList', params).pipe(map(response => response.body));
     }
 }
 

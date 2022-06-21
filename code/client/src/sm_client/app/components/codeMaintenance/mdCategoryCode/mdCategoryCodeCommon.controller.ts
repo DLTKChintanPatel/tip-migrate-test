@@ -98,7 +98,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
         if (index != -1) {
             this.domain.currentMDCategoryCodeGridResults.splice(index, 1);
         }
-        this.domain.createMapSource();
+
         if (this.domain.currentMDCategoryCodeGridResults.length > 0) {
             if (this.domain.currentMDCategoryCodeGridResults.length == this.domain.currentRecordIndex) {
                 this.domain.currentRecordIndex--;
@@ -122,7 +122,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
             }
         } else {
             this.domain.originalGridData.push(record);
-            this.domain.createMapSource();
+
             this.domain.isNew = false;
         }
         this.setRecord(record);

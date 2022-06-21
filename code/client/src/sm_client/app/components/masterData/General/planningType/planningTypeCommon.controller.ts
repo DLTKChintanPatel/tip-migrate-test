@@ -70,7 +70,6 @@ export class PlanningTypeCommonController extends BaseComponentController {
                     }
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.domain.createMapSource();
                     if (this.domain.jumpToListTab == 1) {
                         this.domain.jumpToListTab = 0;
                         this.uiRouter.stateService.go('app.masterdata.planningtype.planningtypelist');

@@ -1,0 +1,46 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_JOB_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findJobCodeCodes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="jobCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findJobCodeCodes()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findJobCodeQuery" class="tabcontent white-bk" style="display: block;" (keyup)="$event.keyCode == 13 && findJobCodeCodes()">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-3">
+                    <label >{{lang.JOB_CODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.jobCode"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-3">
+                    <label >{{lang.DESCRIPTION}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm " [(ngModel)]="findForm.jobCodeDesc"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label >{{lang.BUSINESS_UNIT}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findForm.businessUnit"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickJobCodeOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="jobCodeGridClickCancel()"
+            (onOkClicked)="clickJobCodeOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

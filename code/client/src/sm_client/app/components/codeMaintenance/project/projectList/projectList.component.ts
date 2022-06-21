@@ -88,7 +88,7 @@ import lodash from 'lodash';
             this.domain.originalGridData = [];
         }
         this.firstLoad = true;
-        this.domain.createMapSource();
+
         this.projectListGridConfig = this.getListGridConfig();
     }
 

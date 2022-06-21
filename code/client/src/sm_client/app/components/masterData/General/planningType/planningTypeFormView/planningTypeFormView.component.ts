@@ -146,7 +146,6 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
                 if (this.isDefault == true) {
                     super.populatePlanningTypeList();
                 }
-                this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
