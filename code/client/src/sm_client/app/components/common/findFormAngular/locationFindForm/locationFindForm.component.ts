@@ -19,6 +19,7 @@ import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.com
 export class LocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -269,6 +270,7 @@ export class LocationFindFormComponent implements OnInit {
     }
 
     clickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -278,6 +280,7 @@ export class LocationFindFormComponent implements OnInit {
     }
 
     showFindForm(findFormParams?: any, multiSelect?: boolean) {
+        this.clearFields();
 	    this.findFormParams = findFormParams;
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;

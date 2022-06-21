@@ -322,6 +322,8 @@ import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseD
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
+import { FindFormCorrectiveActionRequestDTO } from './dto/findFormCorrectiveActionRequestDTO.model';
+import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiveActionListResponseDTO.model';
 // import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
 
 @Injectable({
@@ -1311,6 +1313,10 @@ export class AngularDataService {
         return this.doPut<GtTypeResponseDTO>('cm/getGtType', params).pipe(
             map(response => response.body)
         );
+    }
+
+    findCorrectiveAction(params: FindFormCorrectiveActionRequestDTO) {
+        return this.doPut<FindFormCorrectiveActionListResponseDTO>('find/correctiveAction', params).pipe(map(response => response.body));
     }
 
     // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {

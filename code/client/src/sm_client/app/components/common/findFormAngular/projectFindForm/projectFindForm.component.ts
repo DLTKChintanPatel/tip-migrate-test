@@ -137,6 +137,7 @@ export class ProjectFindFormComponent implements OnInit {
     }
 
     showFindForm(params?: any, multiSelect?: boolean) {
+        this.clearFields();
 	    this.additionalParams = params ? params : null;
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;

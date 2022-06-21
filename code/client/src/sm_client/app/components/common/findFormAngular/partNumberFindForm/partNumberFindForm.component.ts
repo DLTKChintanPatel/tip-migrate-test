@@ -229,13 +229,11 @@ export class PartNumberFindFormComponent implements OnInit {
     clickPartNumberOkFunction() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
-        this.clearFields();
     }
 
     partNumberGridClickCancel() {
         this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
-        this.clearFields();
     }
 
     clearFields() {
@@ -244,6 +242,7 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean, params?: any) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};

@@ -169,6 +169,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     showFindForm(params?: any, multiSelect?: boolean) {
+        this.clearFields();
         if (params) {
             this.additionalParams = params;
             if (params.includeInternalContact) {

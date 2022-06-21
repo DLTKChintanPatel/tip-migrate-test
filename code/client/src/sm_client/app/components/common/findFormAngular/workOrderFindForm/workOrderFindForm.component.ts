@@ -22,6 +22,7 @@ import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.com
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -314,12 +315,11 @@ export class WorkOrderFindFormComponent implements OnInit {
     clickWorkOrderOkFunction() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
-        this.clearFields();
     }
 
     workOrderGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
-        this.clearFields();
     }
 
     clearFields() {
@@ -332,6 +332,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         
