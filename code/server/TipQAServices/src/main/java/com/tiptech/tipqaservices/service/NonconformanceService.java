@@ -8568,6 +8568,49 @@ public class NonconformanceService {
         return response;
     }
 
+    private void updateGWorkOrderOperationsStepsForVoidedNc(Nonconform ncRec) throws Exception {
+        if (ncRec.getWorkOrder() != null) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ncRec.getWorkOrder(), ncRec.getBusinessUnit());
+            if (gWorkOrders != null) {
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ncRec.getWorkOrder(), ncRec.getOperationCode(), Long.toString(ncRec.getStepOrder()), Long.toString(ncRec.getStepOrderSub()), ncRec.getBusinessUnit(), "");
+                if (gWorkOrderOperationSteps != null) {
+                    if ("T".equals(ncRec.getNcSerials())) {
+                        Long ncrQtyToDelete = 0L;
+                        List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRec.getNcsn(), ncRec.getBusinessUnit());
+                        List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
+                        Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRec);
+                        Long serialWithoutOpenNc = serials.size() - serialWithOpenNc;
+                        ncrQtyToDelete = ncrQtyToDelete + serialWithoutOpenNc;
+
+                        if (ncrQtyToDelete > 0) {
+                            gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(BigDecimal.valueOf(ncrQtyToDelete)));
+                            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                        }
+                    } else {
+                        BigDecimal operationStepsNcrQty = gWorkOrderOperationSteps.getQtyNcr() != null ? gWorkOrderOperationSteps.getQtyNcr() : BigDecimal.ZERO;
+                        BigDecimal qtyRemaining = BigDecimal.ZERO;
+                        BigDecimal qtyToSubstract = BigDecimal.ZERO;
+                        List<Nonconform> ncList = nonconformanceListDAO.getNonconformList(gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
+                        long totalNcQtyCount = 0L;
+                        BigDecimal qtyNcr = ncRec.getNcQtyNc();
+                        for (Nonconform nc : ncList) {
+                            if (!"VD".equals(nc.getNcStatus())) {
+                                totalNcQtyCount = totalNcQtyCount + nc.getNcQtyNc().longValue();
+                            }
+                        }
+                        qtyRemaining = (BigDecimal.valueOf(totalNcQtyCount)).subtract(qtyNcr);
+
+                        if (qtyRemaining.compareTo(operationStepsNcrQty) == 0 || qtyRemaining.compareTo(operationStepsNcrQty) < 0) {
+                            qtyToSubstract = operationStepsNcrQty.subtract(qtyRemaining);
+                            gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(qtyToSubstract));
+                            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private void performVoidRitualsForLinkedRecords(Nonconform ncRec, Session session) throws Exception{
         if(!isNullorEmpty(ncRec.getModLinkFrom())) {
             switch (ncRec.getModLinkFrom()) {
@@ -8587,36 +8630,8 @@ public class NonconformanceService {
                     //inspectionDAO.clearNcsnInIpResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     //Find all IP_TRANSACT record where NC exist and clear them
                     inspectionDAO.clearNcsnInIpTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
-
-                    // Reduce NCR Qty in GWorkOrderOperationSteps
-                    IpRecord ipRecord = inspectionDAO.getIpRecord(ncRec.getBusinessUnit(), ipsn);
-                    if (ipRecord != null && ipRecord.getWorkOrder() != null) {
-                        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ipRecord.getWorkOrder(), ipRecord.getBusinessUnit());
-                        if (gWorkOrders != null) {
-                            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(), ipRecord.getOperationCode(), Long.toString(ipRecord.getStepOrder()), Long.toString(ipRecord.getStepOrderSub()), ipRecord.getBusinessUnit(), "");
-                            if (gWorkOrderOperationSteps != null) {
-                                BigDecimal qtyToReduce;
-                                // Get NCs
-                                List<Nonconform> ncList = nonconformanceListDAO.getNonconformList(gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
-                                if ("T".equals(ncRec.getNcSerials())) {
-                                    gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(ncRec.getNcQtyNc()));
-                                    workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
-                                } else {
-                                    int totalNcCount = 0;
-                                    for (Nonconform nc : ncList) {
-                                        if (!"VD".equals(nc.getNcStatus())) {
-                                            totalNcCount++;
-                                        }
-                                    }
-                                    // If there is no NC other then current NC in List
-                                    if (totalNcCount == 1) {
-                                        gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(ncRec.getNcQtyNc()));
-                                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    // update ncrQty in G_WORK_ORDER_OPERATION_STEPS
+                    updateGWorkOrderOperationsStepsForVoidedNc(ncRec);
 
                     break;
                 case "RI":
@@ -8679,6 +8694,10 @@ public class NonconformanceService {
                         ncline.setChildDocNcsn(null);
                         nonconformanceDAO.writeNcLineD(ncline);
                     }
+                    break;
+                case "SFE":
+                    // update ncrQty in G_WORK_ORDER_OPERATION_STEPS:
+                    updateGWorkOrderOperationsStepsForVoidedNc(ncRec);
                     break;
                 default:
                     //dont care to go hear
