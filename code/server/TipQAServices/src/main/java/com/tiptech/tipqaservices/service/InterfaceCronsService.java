@@ -65,6 +65,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
@@ -113,7 +114,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import com.tiptech.tipqaservices.dto.UserIdAndClockoutTimeDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -3269,6 +3269,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
 
             //1. Get session token
+            //TODO: uncomment this portion when API support is provided.
 //            ExternalApiSessionTokenResponseDTO sessionTokenResponseDTO = getSessionTokenFromExternalAPI(
 //                    agentInfo.getAgentOptions().laborDataSyncOptions.apiUrl,
 //                    agentInfo.getAgentOptions().laborDataSyncOptions.apiKey,
@@ -3323,50 +3324,17 @@ public class InterfaceCronsService extends InterfaceERPService {
 //            }
 //
 //            if (isFoundProperResopnseFromAPI) {
-//                  //TODO: if provided external api send response, cron scheculder will start process the rest
-//            }
-
-            //TODO: get Data from json repsonse
+                // TODO: get Data from json repsonse
 //            List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
-            List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = new ArrayList<>();
-            //Testing with mock data
-//            List<String> mockUserIdList = new ArrayList<>();
-//            mockUserIdList.add("njp");
-//            mockUserIdList.add("eno");
-//            mockUserIdList.add("123456");
-//            mockUserIdList.add("chc");
-//            for (int i = 0; i < 4; i++) {
-//                UserIdAndClockoutTimeDTO userClockDTO = new UserIdAndClockoutTimeDTO();
-//                userClockDTO.setUserId(mockUserIdList.get(i));
-//                userClockDTO.setClockOutTime(dateUtils.getCurrentUTCDate());
-//                userIdAndClockoutListFromAPI.add(userClockDTO);
-//            }
+//            List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
 
-//            userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
-            for (UserIdAndClockoutTimeDTO userClockoutDTO : userIdAndClockoutTimeDTOList) {
-                List<SfeClock> sfeClockList = sfeClockDAO.getClockedInRecordsForClockedOutUser(userClockoutDTO.getUserId(), userClockoutDTO.getClockOutTime(), agentInfo.getBusinessUnit());
-                for (SfeClock sfeClock : sfeClockList) {
-                    SfeClock sfeClockToSave = new SfeClock();
-                    String[] excluded = {"sfeClockPk"};
-                    copyProperties(sfeClock, sfeClockToSave, excluded);
-                    sfeClockToSave.setClockSn(0);
-                    sfeClockToSave.setTransactType("O");
-                    sfeClockToSave.setClockInOutTime(userClockoutDTO.getClockOutTime());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Processing SFE Clock data" +
-                                    " LoginId: " + sfeClockToSave.getLoginid() +
-                                    " Work Order: " + sfeClockToSave.getWorkOrder() +
-                                    " Operation Code: " + sfeClockToSave.getOperationCode() +
-                                    " Step Order: " + sfeClockToSave.getStepOrder() + " Sub Step Order: " + sfeClockToSave.getStepOrderSub(), logs);
-                    sfeClockDAO.saveSfeClockRecord(sfeClockToSave);
-                }
-                if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())
-                        && "T".equals(businessUnitObj.getgBusinessUnitExt().getEnableExternalLink())) {
-                    ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
-                            agentInfo, logId, userClockoutDTO.getUserId(), userClockoutDTO.getClockOutTime());
-                    shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
-                }
-            }
+//                clockOutRecordsFromTipQA(userIdAndClockoutTimeDTOList, businessUnitObj, agentInfo, logId, logs);
+
+                //Send data to External API
+//                ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
+//                        agentInfo, logId);
+//                shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
+//            }
 
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
@@ -3495,5 +3463,61 @@ public class InterfaceCronsService extends InterfaceERPService {
             }
         }
         return userIdAndClockoutTimeDTOList;
+    }
+
+    private SfeClock prepareClockoutSfeClockDataToSave(SfeClock sfeClock, Date clockoutTime) {
+        SfeClock sfeClockToSave = new SfeClock();
+        String[] excluded = {"sfeClockPk"};
+        copyProperties(sfeClock, sfeClockToSave, excluded);
+        sfeClockToSave.setClockSn(0);
+        sfeClockToSave.setTransactType("O");
+        sfeClockToSave.setClockInOutTime(clockoutTime);
+        return sfeClockToSave;
+    }
+
+    public void clockOutRecordsFromTipQA(List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList,
+                                         GBusinessUnit businessUnitObj, AgentInfoDTO agentInfo,
+                                         long logId, List<AgentLogDTO> logs) throws Exception {
+        for (UserIdAndClockoutTimeDTO userClockoutDTO : userIdAndClockoutTimeDTOList) {
+            clockOutFromSfeClock(userClockoutDTO, agentInfo, logId, logs);
+            clockOutFromExternalClockData(userClockoutDTO, businessUnitObj, agentInfo, logId, logs);
+        }
+    }
+
+    public void clockOutFromSfeClock(UserIdAndClockoutTimeDTO userClockoutDTO, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        List<SfeClock> sfeClockList = sfeClockDAO.getClockedInRecordsForClockedOutUser(userClockoutDTO.getUserId(),
+                userClockoutDTO.getClockOutTime(), agentInfo.getBusinessUnit());
+
+        for (SfeClock sfeClock : sfeClockList) {
+            SfeClock sfeClockToSave = prepareClockoutSfeClockDataToSave(sfeClock, userClockoutDTO.getClockOutTime());
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Processing SFE Clock data" +
+                            " LoginId: " + sfeClockToSave.getLoginid() +
+                            " Work Order: " + sfeClockToSave.getWorkOrder() +
+                            " Operation Code: " + sfeClockToSave.getOperationCode() +
+                            " Step Order: " + sfeClockToSave.getStepOrder() +
+                            " Sub Step Order: " + sfeClockToSave.getStepOrderSub(), logs);
+            sfeClockDAO.saveSfeClockRecord(sfeClockToSave);
+        }
+    }
+
+    public void clockOutFromExternalClockData(UserIdAndClockoutTimeDTO userClockoutDTO, GBusinessUnit businessUnitObj,
+                                              AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        List<ExternalClockData> externalClockDataList = sfeClockDAO.getClockedInExternalClockDataForLaborDataCron(userClockoutDTO.getUserId(),
+                agentInfo.getBusinessUnit(), userClockoutDTO.getClockOutTime());
+
+        for (ExternalClockData externalClockData : externalClockDataList) {
+            ExternalClockData externalClockDataToSave = shopFloorService.prepareClockoutExternalClockDataToSave(externalClockData,
+                    businessUnitObj);
+            externalClockDataToSave.setClockInOutTime(userClockoutDTO.getClockOutTime());
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Processing External Clock Data" +
+                            " LoginId: " + externalClockData.getLoginid() +
+                            " Work Order: " + externalClockData.getWorkOrder() +
+                            " Operation Code: " + externalClockData.getOperationCode() +
+                            " Step Order: " + externalClockData.getStepOrder() +
+                            " Sub Step Order: " + externalClockData.getStepOrderSub(), logs);
+            sfeClockDAO.saveOrUpdate(externalClockDataToSave);
+        }
     }
 }

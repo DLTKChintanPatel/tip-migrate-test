@@ -1,23 +1,17 @@
-// LINT_TAG CC9649613B99D8B138E763F80E941A22776156439AE24ACEB4C5F1E6E69AF494
+// LINT_TAG 86DD5DCCDB75B1EEB3918BA550556EAB5CDC6BBB335F4B28688276DB539C9108
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-
-import java.util.Date;
 
 public class ExternalClockSendDataToApiFromCronRequestDTO {
     private boolean fromCronSchedule;
     private AgentInfoDTO agentInfo;
     private long logId;
-    private String loginId;
-    private Date clockoutTime;
 
-    public ExternalClockSendDataToApiFromCronRequestDTO(boolean fromCronSchedule, AgentInfoDTO agentInfo, long logId, String loginId, Date clockoutTime) {
+    public ExternalClockSendDataToApiFromCronRequestDTO(boolean fromCronSchedule, AgentInfoDTO agentInfo, long logId) {
         this.fromCronSchedule = fromCronSchedule;
         this.agentInfo = agentInfo;
         this.logId = logId;
-        this.loginId = loginId;
-        this.clockoutTime = clockoutTime;
     }
 
     public boolean isFromCronSchedule() {
@@ -42,21 +36,5 @@ public class ExternalClockSendDataToApiFromCronRequestDTO {
 
     public void setLogId(long logId) {
         this.logId = logId;
-    }
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
-
-    public Date getClockoutTime() {
-        return clockoutTime;
-    }
-
-    public void setClockoutTime(Date clockoutTime) {
-        this.clockoutTime = clockoutTime;
     }
 }

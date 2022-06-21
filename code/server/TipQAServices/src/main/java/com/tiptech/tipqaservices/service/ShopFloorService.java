@@ -1,4 +1,4 @@
-// LINT_TAG 3F9F867ED0A85AB46D975479B78CF734F4ECB675414F3995D924BA0F0B64BBA4
+// LINT_TAG AF77438AC8B63B82C7B23E9CC1CE1618190FA0D6A22045D327B9B0969DA0DAD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2235,6 +2235,7 @@ public class ShopFloorService {
 
             /** TIPQA Logic continues below, if there are no errors*/
             if (StringHelper.isNullorEmpty(externalApiError)) {
+                newClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 sfeClockDAO.saveSfeClockRecord(newClock);
                 response.setUpdatedSfeClockData(newClock);
                 response.setSuccess(true);
@@ -2335,6 +2336,7 @@ public class ShopFloorService {
                 }
                 
                 if (StringHelper.isNullorEmpty(externalApiError)) {
+                    newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                     sfeClockDAO.saveSfeClockRecord(newSfeClock);
                 } else {
                     response.setMessage( externalApiError );
@@ -7906,17 +7908,7 @@ public class ShopFloorService {
             ExternalClockData alreadyClockedInData = sfeClockDAO.getExternalClockedInData(data.getLoginid(), data.getBusinessUnit(),
                     data.getWorkOrder(), data.getStepOrder(), relatedToStep ? immediateOperationStepFromHost.getStepOrderSub(): null, data.getTimeChargeType());
 
-            ExternalClockData clockOut = new ExternalClockData();
-            PropertyHelper.copyProperties(data, clockOut);
-            clockOut.setExternalClockDataPk(0);
-            if(isSetEventOffLine(businessUnitObj)){
-                clockOut.setEventOffline("T");
-            } else {
-                clockOut.setEventOffline("F");
-            }
-            clockOut.setTransactType("O");
-            clockOut.setRStatus("A");
-            clockOut.setIsLocked("F");
+            ExternalClockData clockOut = prepareClockoutExternalClockDataToSave(data, businessUnitObj);
             clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
             if(relatedToStep) {
                 clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
@@ -7956,11 +7948,12 @@ public class ShopFloorService {
         boolean isFromCronSchedule = externalSendDataReqDTO != null && externalSendDataReqDTO.isFromCronSchedule();
         if (isFromCronSchedule) {
             buObject = businessUnitDAO.getGBusinessUnit(externalSendDataReqDTO.getAgentInfo().getBusinessUnit());
-            clockDataList = sfeClockDAO.getExternalClockDataOfflineForLaborDataCron(externalSendDataReqDTO.getLoginId(),
-                    externalSendDataReqDTO.getAgentInfo().getBusinessUnit(), externalSendDataReqDTO.getClockoutTime());
+            clockDataList = sfeClockDAO.getExternalClockDataOffline(null,
+                    externalSendDataReqDTO.getAgentInfo().getBusinessUnit(), true);
         } else {
             buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
-            clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getLoginId(), userInfo.getBusinessUnit());
+            clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getLoginId(),
+                    userInfo.getBusinessUnit(), false);
         }
 
         boolean isEventOffline = false;
@@ -8581,6 +8574,21 @@ public class ShopFloorService {
             errorMessage += error.get("message") + "\n";
         }
         return errorMessage;
+    }
+
+    public ExternalClockData prepareClockoutExternalClockDataToSave(ExternalClockData extClockData, GBusinessUnit buObj) {
+        ExternalClockData externalClockDataToSave = new ExternalClockData();
+        PropertyHelper.copyProperties(extClockData, externalClockDataToSave);
+        externalClockDataToSave.setExternalClockDataPk(0);
+        if (isSetEventOffLine(buObj)) {
+            externalClockDataToSave.setEventOffline("T");
+        } else {
+            externalClockDataToSave.setEventOffline("F");
+        }
+        externalClockDataToSave.setTransactType("O");
+        externalClockDataToSave.setRStatus("A");
+        externalClockDataToSave.setIsLocked("F");
+        return externalClockDataToSave;
     }
 }
 
