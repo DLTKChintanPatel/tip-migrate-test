@@ -1,4 +1,4 @@
-// LINT_TAG 76FD13F65683685C36D0EFAF3D305ACA6A67D108BC6CBE8C78CA363BF41185FE
+// LINT_TAG 344B788A9835487B704593599720B65BE19536E7E5EFA570BA9A49A73DE68C52
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1258,10 +1258,6 @@ public class TemperatureControlledMaterialService {
             for (ViewAllocationsChildResponseDTO child : label.getChildrenWO()) {
                 if (!isNull(child.getRoomExpiresAt())) {
                     child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(), 
-                            userInfo.getTimeZoneInfo().getTimeZone()));
-                }
-                if (!isNull(child.getShelfExpiresAt())) {
-                    child.setShelfExpiresAt(dateUtils.convertToBuTimeZone(child.getShelfExpiresAt(), 
                             userInfo.getTimeZoneInfo().getTimeZone()));
                 }
             }

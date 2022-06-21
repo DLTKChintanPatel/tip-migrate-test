@@ -1,4 +1,4 @@
-// LINT_TAG DA95F6A2CE572935B19A9BEE40F00B25D9F717DA9E85445EA815B0AD6C49F22B
+// LINT_TAG 9DE7D7BE37A47AB1F71944A0E18DDDE27694295877E3DD115FD838B1610C1AEF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -36,6 +36,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -508,7 +510,12 @@ public class TCMWORelationsService {
             MaterialInfoQueryResultDTO first = results.get(0);
             result.setPartNumber(first.getParentPartNumber());
             for (MaterialInfoQueryResultDTO record : results) {
-                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record));
+                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                String shelfLifeExpirationDate = "-";
+                if(record.getShelfExpiresAt() != null){
+                    shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
+                }
+                result.getChildrenWO().add(new ViewAllocationsChildResponseDTO(record, shelfLifeExpirationDate));
             }
             
 
