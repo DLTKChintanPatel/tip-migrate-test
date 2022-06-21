@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_DM_CATEGORY}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findDMCategoryCodes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="dmCategoryGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findDMCategoryCodes()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findDMCategoryQuery" class="tabcontent white-bk" style="display: block;" (keyup)="$event.keyCode == 13 && findDMCategoryCodes()">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-3">
+                    <label >{{lang.DM_CATEGORY_CODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.dmCategory"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-3">
+                    <label >{{lang.DESCRIPTION}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.dmCategoryName"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickDMCategoryOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="dmCategoryGridClickCancel()"
+            (onOkClicked)="clickDMCategoryOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

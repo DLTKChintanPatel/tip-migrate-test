@@ -291,6 +291,32 @@ import { SecurityGroupFindFormRequestDTO } from './dto/securityGroupFindFormRequ
 import { SecurityGroupFindFormResponseDTO } from './dto/securityGroupFindFormResponseDTO.model';
 import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprovalListRequestDTO.model';
 import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
+import { FindFormDmTypeRequestDTO } from './dto/dmTypeFindFormRequestDTO.model';
+import { FindFormDmTypeResponseDTO } from './dto/dmTypeFindFormResponseDTO.model';
+import { FindFormDefectLocationResponseDTO } from './dto/findFormDefectLocationResponseDTO.model';
+import { FindFormDefectLocationRequestDTO } from './dto/findFormDefectLocationRequestDTO.model';
+import { DMCategoryRequestDTO } from './dto/dmCategoryRequestDTO.model';
+import { DMCategoryListResponseDTO } from './dto/dmCategoryListResponseDTO.model';
+import { FindFormDmNumberRequestDTO } from './dto/findFormDmNumberRequestDTO.model';
+import { FindFormDmNumberResponseDTO } from './dto/findFormDmNumberResponseDTO.model';
+import { FailureModeListRequestDTO } from './dto/failureModeListRequestDTO.model';
+import { FailureModeListResponseDTO } from './dto/failureModeListResponseDTO.model';
+import { SfeFindWorkOrderListResponseDTO } from './dto/sfeFindWorkOrderListResponseDTO.model';
+import { SfeFindWorkOrderListRequestDTO } from './dto/sfeFindWorkOrderRequestDTO.model';
+import { FindFormWarehouseRequestDTO } from './dto/findFormWarehouseRequestDTO.model';
+import { FindFormWarehouseResponseDTO } from './dto/findFormWarehouseResponseDTO.model';
+import { WorkShiftFindFormRequestDTO } from './dto/workShiftFindFormRequestDTO.model';
+import { WorkShiftFindFormResponseDTO } from './dto/workShiftFindFormResponseDTO.model';
+import { FindManufacturerResponseDTO } from './dto/findManufacturerResponseDTO.model';
+import { FindFormModelNumberRequestDTO } from './dto/findFormModelNumberRequestDTO.model';
+import { FindFormModelNumberResponseDTO } from './dto/findFormModelNumberResponseDTO.model';
+import { FindFormProductSubGroupResponseDTO } from "./dto/findFormProductSubGroupResponseDTO.model";
+import { GetProcessCodesRequestDTO } from "./dto/getProcessCodesRequestDTO.model";
+import { GetProcessCodesResponseDTO } from "./dto/getProcessCodesResponseDTO.model";
+import { FindFormPoListRequestDTO } from "./dto/findFormPoListRequestDTO.model";
+import { FindFormPoListResponseDTO } from "./dto/findFormPoListResponseDTO.model";
+import { GetPartGroupForAMRequestDTO } from './dto/getPartGroupForAMRequestDTO.model';
+import { GetPartGroupResponseDTO } from './dto/getPartGroupResponseDTO.model';
 import { GTaskPLanTemplateListRequestDTO } from './dto/gTaskPLanTemplateListRequestDTO.model';
 import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseDTO.model';
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
@@ -1135,8 +1161,87 @@ export class AngularDataService {
             map(response => response.body)
         );
     }
+       
+    findDmTypeList(params: FindFormDmTypeRequestDTO) {
+        return this.doPut<FindFormDmTypeResponseDTO>('find/getDmTypeList', params).pipe(map(response => response.body));
+    }
+    findComplaintCodeList(params: ComplaintCodeListRequestDTO) {
+        return this.doPut<ComplaintCodeListResponseDTO>('find/complaintCodeList', params).pipe(map(response => response.body));
+    }
+    findDefectLocationList(params: FindFormDefectLocationRequestDTO) {
+        return this.doPut<FindFormDefectLocationResponseDTO>('find/getDefectLocation', params).pipe(map(response => response.body));
+    }
+    getDmCategoryList(params: DMCategoryRequestDTO) {
+        return this.doPut<DMCategoryListResponseDTO>('dm/getDMCategoryList', params).pipe(map(response => response.body));
+    }
+    findDmNumberList(params: FindFormDmNumberRequestDTO) {
+        return this.doPut<FindFormDmNumberResponseDTO>('find/getDmNumberList', params).pipe(map(response => response.body));
+    }
+    getFailureModeList(params: FailureModeListRequestDTO) {
+        return this.doPut<FailureModeListResponseDTO>('cm/getFailureModeList', params).pipe(map(response => response.body));
+    }
 
-    getGTaskPlanTemplates(params: GTaskPLanTemplateListRequestDTO) {
+    findWorkOrderList(params: SfeFindWorkOrderListRequestDTO) {
+        return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/findWorkOrderList', params).pipe(map(response => response.body));
+    }
+    
+    getWorkOrderTypeListFindForm(params: WorkOrderTypeListRequestDTO) {
+        return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
+    }
+
+    findWorkCenterListFindForm(params: WorkCenterListRequestDTO) {
+        return this.doPut<WorkCenterListResponseDTO>('find/getWorkCenter', params).pipe(map(response => response.body));
+    }
+
+    findWarehouseListFindForm(params: FindFormWarehouseRequestDTO) {
+        return this.doPut<FindFormWarehouseResponseDTO>('find/getWarehouse', params).pipe(map(response => response.body));
+    }
+
+    findWorkShiftListFindForm(params: WorkShiftFindFormRequestDTO) {
+        return this.doPut<WorkShiftFindFormResponseDTO>('find/workShift', params).pipe(map(response => response.body));
+    }
+
+    findManufacturerList(params: FindFormManufacturerRequestDTO) {
+        return this.doPut<FindManufacturerResponseDTO>('find/manufacturer', params).pipe(map(response => response.body));
+    }
+
+    findModelNumberList(params: FindFormModelNumberRequestDTO) {
+        return this.doPut<FindFormModelNumberResponseDTO>('find/getModelNumber', params).pipe(map(response => response.body));
+    }
+
+    getWorkOrderTypeFindFormList(params: WorkOrderTypeListRequestDTO) {
+        return this.getWorkOrderTypeList(params).pipe(map(response => response.body));
+    }
+
+    getgFracasIdentifierFindFormList(params: FracasIdentifierListRequestDTO) {
+        return this.getgFracasIdentifierList(params).pipe(map(response => response.body));
+    }
+
+    getProductSubGroupList(params: FindFormProductGroupRequestDTO) {
+        return this.doPut<FindFormProductSubGroupResponseDTO>('find/getProductSubGroupList', params).pipe(map(response => response.body));
+    }
+
+    findProcessCodeList(params: GetProcessCodesRequestDTO) {
+        return this.doPut<GetProcessCodesResponseDTO>('find/getProcessCodeListPerModule', params).pipe(map(response => response.body));
+    }
+
+    getPoNumberList(params : FindFormPoListRequestDTO) {
+        return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModule', params).pipe(map(response => response.body));
+    }
+
+    getStandardTextListForCa(params) {
+        return this.doPut('cm/getStandardTextListForCa', params);
+    }
+
+    getPartFamilies(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>("itemMaster/getPartFamilies", params).pipe(map(response => response.body));
+    }
+
+    findPartGroupList(params: GetPartGroupForAMRequestDTO) {
+        return this.doPut<GetPartGroupResponseDTO>('find/partGroup', params).pipe(map(response => response.body));
+    }
+     
+     getGTaskPlanTemplates(params: GTaskPLanTemplateListRequestDTO) {
         return this.doPut<GTaskPlanTemplatesResponseDTO>("g/getGTaskPlanTemplates", params).pipe(
             map(response => response.body)
         );

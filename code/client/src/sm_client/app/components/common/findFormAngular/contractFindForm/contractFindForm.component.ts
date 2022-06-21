@@ -19,6 +19,7 @@ import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/
 export class ContractFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -121,10 +122,13 @@ export class ContractFindFormComponent implements OnInit {
     clickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.clearFields();
     }
 
     clickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.clearFields();
     }
 
     clearFields() {

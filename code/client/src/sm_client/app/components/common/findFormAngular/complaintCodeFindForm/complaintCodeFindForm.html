@@ -1,0 +1,39 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_COMPLAINT}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findComplaint()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="complaintGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findComplaint()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findComplaintQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && findComplaint()">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.COMPLAINT_CODE}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm" max-length="6" capitalize="true" [(ngModel)]="findFormData.complaintCode"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label>{{lang.DESCRIPTION}}</label>
+                </div>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.complaintDesc"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && complaintGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="complaintGridClickCancel()"
+            (onOkClicked)="complaintGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
