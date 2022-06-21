@@ -293,6 +293,8 @@ import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprov
 import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
 import { GTaskPLanTemplateListRequestDTO } from './dto/gTaskPLanTemplateListRequestDTO.model';
 import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseDTO.model';
+import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
+import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1134,6 +1136,12 @@ export class AngularDataService {
 
     getGTaskPlanTemplates(params: GTaskPLanTemplateListRequestDTO) {
         return this.doPut<GTaskPlanTemplatesResponseDTO>("g/getGTaskPlanTemplates", params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getGTTypeList(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtType', params).pipe(
             map(response => response.body)
         );
     }
