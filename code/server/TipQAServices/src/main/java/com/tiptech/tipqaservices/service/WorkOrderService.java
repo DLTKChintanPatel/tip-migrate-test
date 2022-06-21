@@ -480,6 +480,9 @@ public class WorkOrderService {
                             || "WCA".equals(nc.getNcStatus()))
                             || holdOpCheck) {
 
+                        if ("VD".equals(nc.getNcStatus())){
+                            continue nextNc;
+                        }
                         if(nc.getHoldOperationCode().equals(item.getOperationCode())
                                 && nc.getHoldStepOrder() == item.getStepOrder()
                                 && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {

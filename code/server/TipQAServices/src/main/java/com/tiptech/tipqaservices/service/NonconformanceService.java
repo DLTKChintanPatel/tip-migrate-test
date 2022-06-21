@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
+import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -331,6 +332,9 @@ public class NonconformanceService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
+
+    @Autowired
+    private NonconformanceListDAO nonconformanceListDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
@@ -8571,9 +8575,11 @@ public class NonconformanceService {
                     doSnModLinkVoid(ncRec);
                     break;
                 case "IP":
+                    long ipsn = 0;
                     //Find all IP_RESULT record where NC exist and clear them
                     List<IpResult> ipResults = inspectionDAO.getIpResultPerNcsn(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     for(IpResult result : ipResults) {
+                        ipsn = result.getIpsn();
                         result.setChildNcsn(null);
                         result.setRevision(result.getRevision() + 1l);
                         inspectionDAO.saveIpResult(session, result);
@@ -8581,6 +8587,37 @@ public class NonconformanceService {
                     //inspectionDAO.clearNcsnInIpResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     //Find all IP_TRANSACT record where NC exist and clear them
                     inspectionDAO.clearNcsnInIpTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+
+                    // Reduce NCR Qty in GWorkOrderOperationSteps
+                    IpRecord ipRecord = inspectionDAO.getIpRecord(ncRec.getBusinessUnit(), ipsn);
+                    if (ipRecord != null && ipRecord.getWorkOrder() != null) {
+                        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ipRecord.getWorkOrder(), ipRecord.getBusinessUnit());
+                        if (gWorkOrders != null) {
+                            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ipRecord.getWorkOrder(), ipRecord.getOperationCode(), Long.toString(ipRecord.getStepOrder()), Long.toString(ipRecord.getStepOrderSub()), ipRecord.getBusinessUnit(), "");
+                            if (gWorkOrderOperationSteps != null) {
+                                BigDecimal qtyToReduce;
+                                // Get NCs
+                                List<Nonconform> ncList = nonconformanceListDAO.getNonconformList(gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
+                                if ("T".equals(ncRec.getNcSerials())) {
+                                    gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(ncRec.getNcQtyNc()));
+                                    workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                                } else {
+                                    int totalNcCount = 0;
+                                    for (Nonconform nc : ncList) {
+                                        if (!"VD".equals(nc.getNcStatus())) {
+                                            totalNcCount++;
+                                        }
+                                    }
+                                    // If there is no NC other then current NC in List
+                                    if (totalNcCount == 1) {
+                                        gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(ncRec.getNcQtyNc()));
+                                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     break;
                 case "RI":
                     //Find all Ri_TRANSACT record where NC exist and clear them
