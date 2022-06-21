@@ -13,6 +13,12 @@ export class GenericCodeMaintenanceUtils {
 
     }
 
+
+    /**
+    * @param  baseUrl  the state url of the parent module, i.e. countryCode.module
+    * @param  formViewTitle  the title of the formView tab shown in the screen
+    * @returns tab info for 3 tabs - query, list, form view
+    */
     static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = baseUrl.split(".").pop();
         baseUrl = baseUrl + "." + baseScreenName;
@@ -35,6 +41,15 @@ export class GenericCodeMaintenanceUtils {
         ]
     }
 
+    /**
+    * @param  gridInfo  CodeMaintenanceGridInfo, it contains the gridContainer and gridGenericName
+    * @param  dataService  injected DataService to the module
+    * @param  domain  the domain of the module
+    * @param  changeSelectedRow method which is to be called when row selection is changed
+    * @param  columns  column list for the module grid
+    * @param  navToTab  method which is used to navigate to a tab
+    * @returns gridInfo which contains necessary info for a code maintenance grid
+    */
     static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
             domain: CodeMaintenanceDomainInterface<T, R>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
                 
@@ -52,6 +67,14 @@ export class GenericCodeMaintenanceUtils {
         return gridInfo;
     }
 
+    /**
+    * @param  gridInfo  CodeMaintenanceGridInfo, it contains the gridContainer, gridGenericName, gridHelper, gridDataSource
+    * @param  columns  column list for the module grid
+    * @param  changeSelectedRow  method which is to be called when row selection is changed
+    * @param  domain  the domain of the module
+    * @param  navToTab  method which is used to navigate to a tab
+    * @returns  gridConfig  default grid configuration for a code maintenance grid
+    */
     static getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],  
             changeSelectedRow: (record?: T) => any, domain: CodeMaintenanceDomainInterface<T, R>, navToTab: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridInfo.gridContainer);
