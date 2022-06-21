@@ -39,6 +39,7 @@ export class TempEmptyCodeMaintenanceDomain extends EventQueueService<TempEmptyC
         this.menuAccessKey = 'ACfrmAcTempEmpty330';
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
+        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tempemptycodemaintenance", "TEMP_EMPTY_CODE_MAINTENANCE");
         this.clear();
     }
