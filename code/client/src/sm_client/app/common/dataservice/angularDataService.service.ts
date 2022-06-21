@@ -310,7 +310,11 @@ import { WorkShiftFindFormResponseDTO } from './dto/workShiftFindFormResponseDTO
 import { FindManufacturerResponseDTO } from './dto/findManufacturerResponseDTO.model';
 import { FindFormModelNumberRequestDTO } from './dto/findFormModelNumberRequestDTO.model';
 import { FindFormModelNumberResponseDTO } from './dto/findFormModelNumberResponseDTO.model';
-
+import { FindFormProductSubGroupResponseDTO } from "./dto/findFormProductSubGroupResponseDTO.model";
+import { GetProcessCodesRequestDTO } from "./dto/getProcessCodesRequestDTO.model";
+import { GetProcessCodesResponseDTO } from "./dto/getProcessCodesResponseDTO.model";
+import { FindFormPoListRequestDTO } from "./dto/findFormPoListRequestDTO.model";
+import { FindFormPoListResponseDTO } from "./dto/findFormPoListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -1195,6 +1199,30 @@ export class AngularDataService {
 
     findModelNumberList(params: FindFormModelNumberRequestDTO) {
         return this.doPut<FindFormModelNumberResponseDTO>('find/getModelNumber', params).pipe(map(response => response.body));
+    }
+
+    getWorkOrderTypeFindFormList(params: WorkOrderTypeListRequestDTO) {
+        return this.getWorkOrderTypeList(params).pipe(map(response => response.body));
+    }
+
+    getgFracasIdentifierFindFormList(params: FracasIdentifierListRequestDTO) {
+        return this.getgFracasIdentifierList(params).pipe(map(response => response.body));
+    }
+
+    getProductSubGroupList(params: FindFormProductGroupRequestDTO) {
+        return this.doPut<FindFormProductSubGroupResponseDTO>('find/getProductSubGroupList', params).pipe(map(response => response.body));
+    }
+
+    findProcessCodeList(params: GetProcessCodesRequestDTO) {
+        return this.doPut<GetProcessCodesResponseDTO>('find/getProcessCodeListPerModule', params).pipe(map(response => response.body));
+    }
+
+    getPoNumberList(params : FindFormPoListRequestDTO) {
+        return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModule', params).pipe(map(response => response.body));
+    }
+
+    getStandardTextListForCa(params) {
+        return this.doPut('cm/getStandardTextListForCa', params);
     }
 }
 
