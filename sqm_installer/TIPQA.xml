@@ -2516,11 +2516,11 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
             <substitutionList>
                 <substitution>
-                    <pattern>JvmMs=2048</pattern>
+                    <pattern>JvmMs=12288</pattern>
                     <value>JvmMs=${jvmMs}</value>
                 </substitution>
                 <substitution>
-                    <pattern>JvmMx=6144</pattern>
+                    <pattern>JvmMx=16384</pattern>
                     <value>JvmMs=${jvmMx}</value>
                 </substitution>
             </substitutionList>
