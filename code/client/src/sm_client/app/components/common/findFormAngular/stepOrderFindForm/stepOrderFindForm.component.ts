@@ -85,16 +85,17 @@ export class StepOrderFindFormComponent implements OnInit {
         return columns;
     }
 
-    findStepOrder(workOrder?: any, operationCode?: string, additionalParams?: any) {
+    findStepOrder(workOrder?: any, operationCode?: string, apliesToFilter?: any, additionalParams?: any) {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
             workOrder:             workOrder,
             operationCode:         operationCode,
             businessUnit:          this.userData.businessUnit,
-            fromWorkOrderHoldStep: additionalParams.fromWorkOrderHoldStep,
-            appliesToIp: undefined,
-            appliesToSn: undefined,
+            fromWorkorderHoldStep: additionalParams.fromWorkorderHoldStep,
+            appliesToIp: additionalParams?.appliesToIp === true ? 'T' : additionalParams?.appliesToIp === false ? 'F' : undefined,
+            appliesToSn: additionalParams?.appliesToSn === true ? 'T' : additionalParams?.appliesToSn === false ? 'F' : undefined,
+            ...apliesToFilter
         };
 
         this.angularDataService.findWorkOrderOperationStepsListFormView(params).subscribe(data =>{
@@ -138,7 +139,7 @@ export class StepOrderFindFormComponent implements OnInit {
         this.multiSelect = multiSelect ? multiSelect : false;
         if (workOrder) {
             this.multipleSelect = additionalParams.multipleSelection;
-            this.findStepOrder(workOrder, operationCode, additionalParams);
+            this.findStepOrder(workOrder, operationCode, apliesToFilter, additionalParams);
             this.findFormComponent.showFindForm();
         } else {
             let warningMessage = this.lang.PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
