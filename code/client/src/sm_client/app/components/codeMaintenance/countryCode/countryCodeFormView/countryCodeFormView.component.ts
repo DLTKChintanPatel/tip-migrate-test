@@ -80,20 +80,7 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                 } else if (data.gCountryCode) {
                     let countryCodeRecord = data.gCountryCode;
                     countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
-                    let index = this.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                    if (index != -1) {
-                        this.domain.originalGridData[index] = countryCodeRecord;
-                    } else {
-                        this.domain.originalGridData.push(countryCodeRecord);
-                    }
-
-                    index = this.domain.currentGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                    if (index != -1) {
-                        this.domain.currentGridResults[index] = countryCodeRecord;
-                    } else {
-                        this.domain.currentGridResults.push(countryCodeRecord);
-                    }
-                    this.domain.currentSelectedRecord = countryCodeRecord;
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(countryCodeRecord);
                     this.codeMaintenanceFormViewComponent.changeRecordTo(countryCodeRecord);
                     this.domain.clearFlags();
                 }

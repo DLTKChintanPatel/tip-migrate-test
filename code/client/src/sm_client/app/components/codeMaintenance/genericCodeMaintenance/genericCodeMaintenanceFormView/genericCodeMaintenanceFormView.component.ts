@@ -80,4 +80,26 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     saveData() {
         this.onSave.emit();
     }
+
+    updateRecordInGrid(countryCodeRecord: any) {
+        this.domain.setCurrentSelectedRecord(countryCodeRecord);
+        
+        let originalGridData = this.domain.getOriginalGridData();
+        let index = originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
+        if (index != -1) {
+            originalGridData[index] = countryCodeRecord;
+        } else {
+            originalGridData.push(countryCodeRecord);
+        }
+        this.domain.setOriginalGridData(originalGridData);
+
+        let currentGridResults = this.domain.getCurrentGridResults();
+        index = currentGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
+        if (index != -1) {
+            currentGridResults[index] = countryCodeRecord;
+        } else {
+            currentGridResults.push(countryCodeRecord);
+        }
+        this.domain.setCurrentGridResults(currentGridResults);
+    }
 }
