@@ -3324,7 +3324,8 @@ public class InterfaceCronsService extends InterfaceERPService {
 //                connection.disconnect();
 //            }
 //
-//            if (isFoundProperResopnseFromAPI) {
+             boolean isFoundProperResopnseFromAPI = true; //TODO: remove this after api support
+            if (isFoundProperResopnseFromAPI) {
                 // TODO: get Data from json repsonse
 //            List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
 //            List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
@@ -3335,7 +3336,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
                         agentInfo, logId);
                 shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
-//            }
+            }
 
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
