@@ -114,6 +114,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDTO;
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import com.tiptech.tipqaservices.dto.UserIdAndClockoutTimeDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -3331,9 +3332,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 //                clockOutRecordsFromTipQA(userIdAndClockoutTimeDTOList, businessUnitObj, agentInfo, logId, logs);
 
                 //Send data to External API
-//                ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
-//                        agentInfo, logId);
-//                shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
+                ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
+                        agentInfo, logId);
+                shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
 //            }
 
         } catch (Exception e) {
