@@ -295,6 +295,8 @@ import { GTaskPLanTemplateListRequestDTO } from './dto/gTaskPLanTemplateListRequ
 import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseDTO.model';
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
+import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
+// import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
 
 @Injectable({
     providedIn: 'root',
@@ -1145,6 +1147,12 @@ export class AngularDataService {
             map(response => response.body)
         );
     }
+
+    // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+    //     return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
+    //         map(response => response.body)
+    //     );
+    //  }
     
 }
 

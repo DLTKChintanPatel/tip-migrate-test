@@ -80,12 +80,12 @@ export class SkillClassificationFindFormComponent implements OnInit {
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.dataService.getTmSkillClassificationList(params).then(data =>{
-            if (data.data.message) {
+        this.angularDataService.getTmSkillClassificationList(params).subscribe(data =>{
+            if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.gridInfo.gridData = data.data.skillClassificationList;
+                this.gridInfo.gridData = data.skillClassificationList;
                 this.findFormComponent.navigateToListTab();
 
             }

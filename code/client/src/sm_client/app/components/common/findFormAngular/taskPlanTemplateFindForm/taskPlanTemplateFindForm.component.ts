@@ -31,6 +31,7 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     lowerGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    taskPlanTemplateMRUValues: string;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findForm = {}
@@ -38,7 +39,7 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.upperGridInfo = {};
+        this.taskPlanTemplateMRUValues = this.dataService.getMRUList("taskPlanTemplateMRU");
 	}
 
     ngOnInit(): void {
@@ -60,16 +61,6 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
                                             this.multiSelect),
             "gridData":         []
         }
-
-        // let superOnContentReady = this.lowerGridInfo.gridConfig.onContentReady;
-        // this.lowerGridInfo.gridConfig.onContentReady = (e) => {
-        //     superOnContentReady(e);
-        // };
-
-        // let superOnContentReady1 = this.upperGridInfo.gridConfig.onContentReady;
-        // this.upperGridInfo.gridConfig.onContentReady = (e) => {
-        //     superOnContentReady1(e);
-        // };
 
         this.upperGridInfo.gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length === 1) {
@@ -154,7 +145,11 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     queryFindFormData() {
-        // Add query method here
+
+        if (this.findForm.templateName) {
+            this.dataService.addMRUEntry("taskPlanTemplateMRU", this.findForm.templateName);
+        }
+
         this.upperGridInfo.gridData = [];
         this.lowerGridInfo.gridData = [];
 

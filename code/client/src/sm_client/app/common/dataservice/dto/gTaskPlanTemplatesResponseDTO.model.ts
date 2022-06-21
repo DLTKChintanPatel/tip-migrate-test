@@ -1,5 +1,5 @@
-import { GTaskPlanTemplateDTO } from "../domain/gTaskPlanTemplateDTO.model";
 import { BaseDTO } from "./baseDTO.model";
+import { GTaskPlanTemplateDTO } from "./gTaskPlanTemplateDTO.model";
 
 
 export interface GTaskPlanTemplatesResponseDTO extends BaseDTO {

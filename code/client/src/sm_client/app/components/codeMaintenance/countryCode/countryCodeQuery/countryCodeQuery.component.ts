@@ -11,6 +11,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
+import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 
 @Component({
 	selector: 'country-code-query',
@@ -23,8 +24,8 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    @ViewChild(ToolTypeFindFormComponent) toolTypeFindFormComponent : ToolTypeFindFormComponent;
     
-
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, rootScope);
@@ -79,6 +80,14 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
                     this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist");
                 }
             });
+    }
+
+    openFindForm() {
+        this.toolTypeFindFormComponent.showFindForm();
+    }
+
+    workOrderFindFormOkClicked(rows) {
+        this.domain.queryData.countryName = rows[0].templateName;
     }
 
 }
