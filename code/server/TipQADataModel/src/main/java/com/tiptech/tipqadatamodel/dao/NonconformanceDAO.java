@@ -1,4 +1,4 @@
-// LINT_TAG CBEA693FDC8D0B1FB4C74E401D7B2CD89BE0E4FFE5C475F90A9E75ADD02A6E2
+// LINT_TAG 183803D6AEFFF49F76A6FBAF9314030A20D709E4508540727CFEBFF01CDC9323
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -353,7 +353,31 @@ public class NonconformanceDAO extends BaseDAO {
         Nonconform ncRecord = (Nonconform)cr.uniqueResult();
         return ncRecord;
     }
-    
+    public Nonconform getNonconformanceNative(long ncsn, String businessUnit, String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        Nonconform ncRecord = this.getNonconformanceNative(session, ncsn, businessUnit, loginId);
+        return ncRecord;
+    }
+
+    public Nonconform getNonconformanceNative(Session session, long ncsn, String businessUnit, String loginId) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM NONCONFORM  " +
+                        " WHERE NCSN = :ncsn  AND BUSINESS_UNIT = :businessUnit "
+        );
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", loginId, businessUnit, true);
+        sql.append(cond);
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(Nonconform.class);
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        Nonconform ncRecord = (Nonconform)query.uniqueResult();
+        return ncRecord;
+    }
+
     public long saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         long ncsn = writeNonconformance(aNonconformance, true);
         return ncsn;
@@ -362,7 +386,7 @@ public class NonconformanceDAO extends BaseDAO {
     public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, false);
     }
-    
+
     private long writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
 
