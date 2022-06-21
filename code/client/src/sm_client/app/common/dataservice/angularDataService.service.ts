@@ -307,7 +307,7 @@ import { FindFormWarehouseRequestDTO } from './dto/findFormWarehouseRequestDTO.m
 import { FindFormWarehouseResponseDTO } from './dto/findFormWarehouseResponseDTO.model';
 import { WorkShiftFindFormRequestDTO } from './dto/workShiftFindFormRequestDTO.model';
 import { WorkShiftFindFormResponseDTO } from './dto/workShiftFindFormResponseDTO.model';
-
+import { FindManufacturerResponseDTO } from './dto/findManufacturerResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1184,6 +1184,10 @@ export class AngularDataService {
 
     findWorkShiftListFindForm(params: WorkShiftFindFormRequestDTO) {
         return this.doPut<WorkShiftFindFormResponseDTO>('find/workShift', params).pipe(map(response => response.body));
+    }
+
+    findManufacturerList(params: FindFormManufacturerRequestDTO) {
+        return this.doPut<FindManufacturerResponseDTO>('find/manufacturer', params).pipe(map(response => response.body));
     }
 }
 
