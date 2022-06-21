@@ -1,4 +1,4 @@
-// LINT_TAG B28F17AF1CCE46723DA0025E4C5746312756D0800CCE9FC4AE2B48052D932BA3
+// LINT_TAG 866BE68B5C6DAE828A4441E38EB69E8319FCF6059DE5E918CF2D016E7F7189F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -340,7 +340,7 @@ class SFEClockController extends ComponentController {
 
             let gridInstance = getGridInstance( this.sfeClockGridContainer );
             if ( gridInstance ) {
-                gridInstance.deselectRows(rows);
+                gridInstance.clearSelection();
                 gridInstance.repaint();
             }
 
