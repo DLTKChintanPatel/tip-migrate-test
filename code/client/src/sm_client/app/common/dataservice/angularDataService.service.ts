@@ -323,6 +323,8 @@ import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
 // import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
+import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
+import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1319,6 +1321,13 @@ export class AngularDataService {
     //     );
     //  }
     
+    getTmPersonnelTypeList(params: PersonnelTypeListRequestDTO) {
+        return this.doPut<PersonnelTypeListResponseDTO>('cm/getPersonnelTypeList', params).pipe(map(response => response.body));
+    }
+
+    getPreventionControlList(params: PreventionControlListRequestDTO) {
+        return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
+    }
 }
 
  
