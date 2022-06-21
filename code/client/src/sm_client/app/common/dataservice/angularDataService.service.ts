@@ -315,6 +315,8 @@ import { GetProcessCodesRequestDTO } from "./dto/getProcessCodesRequestDTO.model
 import { GetProcessCodesResponseDTO } from "./dto/getProcessCodesResponseDTO.model";
 import { FindFormPoListRequestDTO } from "./dto/findFormPoListRequestDTO.model";
 import { FindFormPoListResponseDTO } from "./dto/findFormPoListResponseDTO.model";
+import { GetPartGroupForAMRequestDTO } from './dto/getPartGroupForAMRequestDTO.model';
+import { GetPartGroupResponseDTO } from './dto/getPartGroupResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1223,6 +1225,14 @@ export class AngularDataService {
 
     getStandardTextListForCa(params) {
         return this.doPut('cm/getStandardTextListForCa', params);
+    }
+
+    getPartFamilies(params: FindPartNumberRequestDTO) {
+        return this.doPut<FindPartNumberResponseDTO>("itemMaster/getPartFamilies", params).pipe(map(response => response.body));
+    }
+
+    findPartGroupList(params: GetPartGroupForAMRequestDTO) {
+        return this.doPut<GetPartGroupResponseDTO>('find/partGroup', params).pipe(map(response => response.body));
     }
 }
 
