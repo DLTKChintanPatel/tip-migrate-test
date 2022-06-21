@@ -1,4 +1,4 @@
-// LINT_TAG AF45430572627434CF67D853549DCF31D1691302942399B5A421BE55AF45CED2
+// LINT_TAG 52C45BA38904EFBB47F80B890B406808A5ADEB29CAD631AF2C70EBB4AE57E824
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2618,7 +2618,10 @@ public class ShopFloorDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
-        predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+
+        if(requestObject.getExcludedLocationCodeList().size() > 0) {
+            predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+        }
 
         if(!isNullorEmpty(requestObject.getWarehouse())) {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
@@ -2681,7 +2684,10 @@ public class ShopFloorDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
-        predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+
+        if(requestObject.getExcludedLocationCodeList().size() > 0) {
+            predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+        }
 
         if(!isNullorEmpty(requestObject.getWarehouse())) {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
@@ -2933,7 +2939,10 @@ public class ShopFloorDAO extends BaseDAO {
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
         cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.not(Restrictions.in("locatorId", request.getExcludedLocationCodeList())));
+
+        if(request.getExcludedLocationCodeList().size() > 0) {
+            cr.add(Restrictions.not(Restrictions.in("locatorId", request.getExcludedLocationCodeList())));
+        }
 //        if(!isNull(request.getHostOrganization())) {
 //            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
 //        } else {
