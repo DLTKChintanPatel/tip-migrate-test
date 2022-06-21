@@ -1,4 +1,4 @@
-// LINT_TAG 13CAFE6C4AC7D005116A5F52F05E331A8A11FEF51F74522903C6C9F8579718AC
+// LINT_TAG 3F9F867ED0A85AB46D975479B78CF734F4ECB675414F3995D924BA0F0B64BBA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7903,6 +7903,9 @@ public class ShopFloorService {
                 continue;
             }
 
+            ExternalClockData alreadyClockedInData = sfeClockDAO.getExternalClockedInData(data.getLoginid(), data.getBusinessUnit(),
+                    data.getWorkOrder(), data.getStepOrder(), relatedToStep ? immediateOperationStepFromHost.getStepOrderSub(): null, data.getTimeChargeType());
+
             ExternalClockData clockOut = new ExternalClockData();
             PropertyHelper.copyProperties(data, clockOut);
             clockOut.setExternalClockDataPk(0);
@@ -7922,8 +7925,10 @@ public class ShopFloorService {
             sfeClockDAO.saveOrUpdate(clockOut);
             current.add(clockOut.getExternalClockDataPk());
             // Update clocked out
-            data.setClockedOut("T");
-            sfeClockDAO.saveOrUpdate(data);
+            if(!isNull(alreadyClockedInData)) {
+                alreadyClockedInData.setClockedOut("T");
+                sfeClockDAO.saveOrUpdate(alreadyClockedInData);
+            }
         }
         if (shouldSendClockRecordToExternalApi(businessUnitObj) ) {
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
