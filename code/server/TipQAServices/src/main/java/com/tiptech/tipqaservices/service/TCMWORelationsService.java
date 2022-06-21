@@ -1,4 +1,4 @@
-// LINT_TAG 9DE7D7BE37A47AB1F71944A0E18DDDE27694295877E3DD115FD838B1610C1AEF
+// LINT_TAG 2136C38CA03CC55BB039786EED4795B8CA8B6081B9BEE4E7B4C11253E1420113
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -511,7 +511,7 @@ public class TCMWORelationsService {
             result.setPartNumber(first.getParentPartNumber());
             for (MaterialInfoQueryResultDTO record : results) {
                 DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-                String shelfLifeExpirationDate = "-";
+                String shelfLifeExpirationDate = new String();
                 if(record.getShelfExpiresAt() != null){
                     shelfLifeExpirationDate = df.format(record.getShelfExpiresAt());
                 }
