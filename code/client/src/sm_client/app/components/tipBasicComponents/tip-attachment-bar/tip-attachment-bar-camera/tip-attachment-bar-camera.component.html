@@ -5,7 +5,7 @@
         [ngClass]="{'disabled': settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate, 'enabled': !settings.isViewOnly && isCameraAvailable && !settings.useDmTemplate}">
     </button>
 </div>
-<div #cameraModal class="modal3 camera-modal overflow-scroll">
+<div #cameraModal class="modal camera-modal overflow-scroll" role="dialog" data-backdrop="static">
     <div class="modal-dialog modal-md">
         <div class="modal-content">
             <div class="modal-header">

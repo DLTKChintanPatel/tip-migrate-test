@@ -8,7 +8,8 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/domain/acSecurityGroupDTO.model';
+import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
+
 
 @Component({
   selector: 'tip-security-group-find-form',
@@ -47,6 +48,7 @@ export class SecurityGroupFindFormComponent implements OnInit {
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }
+        
     }
 
     getGridColumns() {
@@ -86,7 +88,7 @@ export class SecurityGroupFindFormComponent implements OnInit {
         this.angularDataService.findSecurityGroupList(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.YESNO);
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.securityGroupList;
                 this.findFormComponent.navigateToListTab();
