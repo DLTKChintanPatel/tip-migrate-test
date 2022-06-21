@@ -11434,3 +11434,4 @@ API_KEY = API Key
 EXTERNAL_API_CONNECTION_FOR_LABOR_SYNC = External API Connection For Labor Sync
 NO_CONNECTION_INFO_FOR_THIS_CRON_JOB = No connection information is defined for this Cron job, please setup the connection on the options tab.
 MESSAGE_FOR_ENABLE_EXTERNAL_LINK =  NOTE: By disabling this feature, the Labor charges will be staged in order in which they are processed, but will not be processed by the API, all records staged will be flagged as offline 'True.'
+ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME=Access to this record not allowed at this time.

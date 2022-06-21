@@ -10,7 +10,7 @@
 	<field name="oven" class="java.lang.String"/>
 	<field name="preReleaseNumber" class="java.lang.String"/>
 	<field name="roomExpiresAt" class="java.util.Date"/>
-	<field name="shelfExpiresAt" class="java.util.Date"/>
+	<field name="shelfExpiresAt" class="java.lang.String"/>
 	<field name="workOrder" class="java.lang.String"/>
 	<pageHeader>
 		<band height="54" splitType="Stretch">

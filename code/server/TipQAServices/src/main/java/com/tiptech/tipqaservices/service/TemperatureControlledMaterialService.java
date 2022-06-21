@@ -1,4 +1,4 @@
-// LINT_TAG 76FD13F65683685C36D0EFAF3D305ACA6A67D108BC6CBE8C78CA363BF41185FE
+// LINT_TAG 8B8A68F3077B9D88721DFBB9572931B83EACFF6AC9576415B29DD1E7CB6A5440
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -293,7 +293,8 @@ public class TemperatureControlledMaterialService {
                         break;
                     }
                 }
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),
+                        record.getInventoryItemNumber(), null);
                 if (inventoryRecord != null && inventoryRecord.getRemainingRoomMinutes() != null && inventoryRecord.getRoomLifeWarningMinutes() != null
                         && inventoryRecord.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0) {
 
@@ -1258,10 +1259,6 @@ public class TemperatureControlledMaterialService {
             for (ViewAllocationsChildResponseDTO child : label.getChildrenWO()) {
                 if (!isNull(child.getRoomExpiresAt())) {
                     child.setRoomExpiresAt(dateUtils.convertToBuTimeZone(child.getRoomExpiresAt(), 
-                            userInfo.getTimeZoneInfo().getTimeZone()));
-                }
-                if (!isNull(child.getShelfExpiresAt())) {
-                    child.setShelfExpiresAt(dateUtils.convertToBuTimeZone(child.getShelfExpiresAt(), 
                             userInfo.getTimeZoneInfo().getTimeZone()));
                 }
             }

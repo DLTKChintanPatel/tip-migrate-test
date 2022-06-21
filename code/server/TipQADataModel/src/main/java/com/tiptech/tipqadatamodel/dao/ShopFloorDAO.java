@@ -1,11 +1,46 @@
-// LINT_TAG 859ACE78E76C8DCC2F58E67A31402E5639724541548F8A3848C7CC27320D23C5
+// LINT_TAG 52C45BA38904EFBB47F80B890B406808A5ADEB29CAD631AF2C70EBB4AE57E824
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
-import com.tiptech.tipqadatamodel.domain.*;
+
+import com.tiptech.tipqadatamodel.domain.ActionItem;
+import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
+import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
+import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -2583,7 +2618,10 @@ public class ShopFloorDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
-        predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+
+        if(requestObject.getExcludedLocationCodeList().size() > 0) {
+            predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+        }
 
         if(!isNullorEmpty(requestObject.getWarehouse())) {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
@@ -2646,7 +2684,10 @@ public class ShopFloorDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
-        predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+
+        if(requestObject.getExcludedLocationCodeList().size() > 0) {
+            predicates.add(builder.not(builder.in(root.get("locatorId")).value(requestObject.getExcludedLocationCodeList())));
+        }
 
         if(!isNullorEmpty(requestObject.getWarehouse())) {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
@@ -2898,7 +2939,10 @@ public class ShopFloorDAO extends BaseDAO {
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
         cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.not(Restrictions.in("locatorId", request.getExcludedLocationCodeList())));
+
+        if(request.getExcludedLocationCodeList().size() > 0) {
+            cr.add(Restrictions.not(Restrictions.in("locatorId", request.getExcludedLocationCodeList())));
+        }
 //        if(!isNull(request.getHostOrganization())) {
 //            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
 //        } else {

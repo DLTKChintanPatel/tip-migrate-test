@@ -1,4 +1,4 @@
-// LINT_TAG CAB2AF313EA235E06F6EAD9189CC5F9B7221FC84F359D57745AA71AE7BD5B466
+// LINT_TAG A2D87D97128067CA4865DB2735AC7785A4477F431768DCF044072AB4A8F25061
 
 package com.tiptech.tipqaservices.service;
 
@@ -3485,7 +3485,7 @@ public class NonconformanceService {
         if (aRequest.getncnumber() != null) {
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         } else if (aRequest.getNcsn() > 0) {
-            nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
+            nonconformance = nonconformanceDAO.getNonconformanceNative(aRequest.getNcsn(), aRequest.getBusinessUnit(), userInfo.getLoginId());
         }
         if (nonconformance != null) {
             BeanUtils.copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));
