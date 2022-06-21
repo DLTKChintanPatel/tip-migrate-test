@@ -50,8 +50,22 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
     ngOnDestroy(): void {
         super.onDestroy();
     }
-            
 
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COUNTRY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : SaveCountryCodeRequestDTO = {
             "gCountryCode": {

@@ -1,34 +1,40 @@
+// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
-import {EventQueueService} from '../../../appEvent/event.queue.service';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.model';
-import DataSource from 'devextreme/data/data_source';
-import { isNull } from 'lodash';
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 
-export type ActionDomainEventTypes = 'ACTION_RECORD_CHANGED' |
-    'SAVE_ACTION_CHANGES';
+export type ActionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    currentSelectedRecord: GActionCodes;
-    originalGridData: GActionCodes[];
-    originalGridDataResults: GActionCodes[];
-    query: Query;
-    isScreenReadOnly: boolean;
-    mapSource?: DataSource;
+export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GActionCodes, ActionDomainEventTypes> {
     currentRecordIndex: number;
-    actionGridState: any;
+    currentGridResults: (GActionCodes) [];
+    recordEdited: boolean;
+    currentSelectedRecord: GActionCodes;
+    originalGridData: (GActionCodes) [];
+    newRecord: boolean;
+    queryData: ActionQueryData; 
+    businessUnit: string;
     dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
 
     constructor () {
         super();
+        this.buIndependent = false;
+        this.menuAccessKey = 'MDfrmAction953';
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.action", "ACTION");
         this.clear();
     }
 
@@ -37,78 +43,125 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     }
 
     shouldClear(userData: any): boolean {
-        return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.currentRecordIndex = -1;
+        this.queryData = {
+            active: true
+        };
         this.recordEdited = false;
         this.newRecord = false;
-        this.currentSelectedRecord = {};
         this.originalGridData = [];
-        this.originalGridDataResults = [];
-        this.isScreenReadOnly = false;
-        this.query = {
-            "active":        true,
-            "usingChildren": false
-        };
-        this.mapSource = null;
-        this.dataGrid = null;
+        this.currentGridResults = [];
     }
 
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
-    }
-
-    public getActionGridState(): any {
-        return this.actionGridState;
-    }
-
-    public setActionGridState(actionGridState: any): void {
-        this.actionGridState = actionGridState;
-    }
-
-    public getCurrentSelectedRecord(): GActionCodes {
-        return this.currentSelectedRecord;
-    }
-
-    public setCurrentSelectedRecord(currentSelectedRecord: GActionCodes): void {
-        if(isNull(currentSelectedRecord)) {
-            currentSelectedRecord = {};
-        }
-        this.currentSelectedRecord = currentSelectedRecord;
-    }
-
-    public getOriginalGridData(): GActionCodes[] {
+    getOriginalGridData() {
         return this.originalGridData;
     }
 
-    public setOriginalGridData(originalGridData: GActionCodes[]): void {
-        this.originalGridData = originalGridData;
+    getCurrentGridResults() {
+        return this.currentGridResults;
     }
 
-    public getOriginalGridDataResults(): GActionCodes[] {
-        return this.originalGridDataResults;
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
     }
 
-    public setOriginalGridDataResults(originalGridDataResults: GActionCodes[]): void {
-        this.originalGridDataResults = originalGridDataResults;
-    }
-
-    public getCurrentRecordIndex(): number {
+    getCurrentRecordIndex() {
         return this.currentRecordIndex;
     }
 
-    public setCurrentRecordIndex(currentRecordIndex: number): void {
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: GActionCodes[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    setCurrentGridResults(currentGridResults: GActionCodes[]) {
+        this.currentGridResults = currentGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: GActionCodes) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
         this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
+
+    isBuIndependent() {
+        return this.buIndependent;
+    }
+
+    getMenuAccessKey() {
+        return this.menuAccessKey;
+    }
+
+    getTabInfoList() {
+        return this.tabInfoList;
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
+    getNewRecord(userData: any) {
+        return {
+            "businessUnit":         userData.businessUnit,
+            "rstatus":              'A',
+            "isReplacementAction":  'F'
+        };
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
+
+    isViewOnly() {
+        return this.viewOnly;
+    }
+
+    setRecordEdited(recordEdited: boolean) {
+        this.recordEdited = recordEdited;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
+    }
+
+    clearQueryData(){
+        this.queryData = {
+            active: true
+        };
     }
 
 }
 
-interface Query {
+interface ActionQueryData {
     active?: boolean; 
     usingChildren?: boolean;
     actionCode?: string;

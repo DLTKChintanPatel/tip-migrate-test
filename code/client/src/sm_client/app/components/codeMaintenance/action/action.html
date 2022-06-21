@@ -1,49 +1,10 @@
-<!-- --ignore-html-conversion -->
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].ACTION}}</h4>
-        </div>
-        <div class="col-md-8 col-sm-8">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+<tip-code-maintenance title="ACTION" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmAction953 && userData.menuAccessMap.MDfrmAction953.accessType == 'E')" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="createNewAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                
-                <button class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" *ngIf="domain.currentSelectedRecord.rstatus != 'I'" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                
-                <button class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord.rstatus && domain.currentSelectedRecord.rstatus == 'I'" (click)="reactivateSelectedRecord()">{{ vari[0].REACTIVATE }}</button>               
-            </div>
-        </div>
-    </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_query" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.action.actionquery" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_list" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.action.actionlist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_clause_id" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.action.actionformview" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vari[0].ACTION}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

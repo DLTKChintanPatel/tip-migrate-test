@@ -1,7 +1,7 @@
 <tip-code-maintenance title="COUNTRY_CODE_MAINTENANCE_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
     
     <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-        (onDelete)="deleteOrReactivateSelectedRecord(false)" (onReactivate)="deleteOrReactivateSelectedRecord(true)">
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">

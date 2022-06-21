@@ -7,6 +7,9 @@ import { AppEvent } from '../appEvent/event.class';
 export interface CodeMaintenanceDomainInterface<T, R> {
     originalGridData: T[];
     queryData: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     getOriginalGridData(): T[];
     getCurrentGridResults(): T[];
     getCurrentSelectedRecord(): T;

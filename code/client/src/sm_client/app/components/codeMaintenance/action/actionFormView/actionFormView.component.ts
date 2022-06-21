@@ -1,81 +1,50 @@
-'use strict';
-import $log from 'hlog';
-import { ActionCommonController } from '../actionCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
 import { ActionFormViewService } from './actionFormView.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ActionDomain } from '../action.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash";
-import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
-	selector: 'action-form-view',
-	templateUrl: './actionFormView.html'
+    selector: 'action-form-view',
+    templateUrl: './actionFormView.html'
 })
-export class ActionFormView extends ActionCommonController implements OnInit, OnDestroy {
+export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;
+    dataService: DataService;
     domain: ActionDomain;
-    record: GActionCodes;
     messageDialogBoxService: MessageDialogBoxService;
-    isReplacementActionValue: boolean;
+    uiRouter: UIRouter;
+    newActionRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
 
-    constructor(actionFormViewService: ActionFormViewService, dataService: DataService, 
-        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("actionFormView", dataService, uiRouter, actionDomain, rootScope);
-        
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(actionFormViewService: ActionFormViewService, dataService: DataService,
+        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("actionFormView", dataService, uiRouter, actionDomain, rootScope)
+
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;
+        this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewActionRecord());
-        } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }
+        this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "ACTION_RECORD_CHANGED", () => {
-            this.recordChanging = true;
-            if (this.domain.newRecord) {
-                this.changeRecordTo(this.getNewActionRecord());
-            } else {
-                this.changeRecordTo(this.domain.currentSelectedRecord);
-            }
-        });
-        this.subscribeToEventQueueService(this.domain, "SAVE_ACTION_CHANGES", () => {
-            this.saveData();
-        });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    changeRecordTo(record) {
-        this.record = lodash.cloneDeep(record);
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
-            this.domain.isScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-        }
-        record.dateRevised = dateToFrmtDateDetailedWithoutAmPm(record.dateRevised);
-        let newIsReplacementActionValue = record.isReplacementAction == "T";
-        if (this.isReplacementActionValue == newIsReplacementActionValue) {
-            this.recordChanging = false;
-        }
-        this.isReplacementActionValue = newIsReplacementActionValue;
-    }
-
-    getNewActionRecord() {
-        return {
-            "businessUnit": this.userData.businessUnit,
-            "rstatus":      'A'
-        };
     }
 
     validationCheck() {
@@ -97,7 +66,6 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
         if (this.validationCheck()) {
             return;
         }
-        this.record.isReplacementAction = this.isReplacementActionValue ? "T" : "F";
         let params = {
             "actionCode": {
                 ...this.record
@@ -114,26 +82,13 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
                     $('#actionCode').focus();
                 });
             } else if (data.actionCode) {
-                this.domain.currentSelectedRecord = data.actionCode;
-                let index = this.domain.originalGridData.findIndex(item => item.actionCode == this.domain.currentSelectedRecord.actionCode);
-                if (index != -1) {
-                    this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
-                } else {
-                    this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                }
-
-                index = this.domain.originalGridDataResults.findIndex(item => item.actionCode == this.domain.currentSelectedRecord.actionCode);
-                if (index != -1) {
-                    this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
-                } else {
-                    this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
-                }
-                this.domain.createMapSource();
-                this.clearFlags();
-                this.domain.dispatchEvent('ACTION_RECORD_CHANGED');
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode);
+                this.codeMaintenanceFormViewComponent.changeRecordTo(data.actionCode);
+                this.domain.clearFlags();
             }
         });
     }
+
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -153,5 +108,10 @@ export class ActionFormView extends ActionCommonController implements OnInit, On
                 break;
         }
         return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }
