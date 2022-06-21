@@ -1,5 +1,5 @@
 import { Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, TipGridDxTemplates } from '../../../../tipBasicComponents/grid/grid.component';
 import { FindFormGridInfo } from '../findForm.types';
 
 @Component({
@@ -10,6 +10,7 @@ export class FindFormGridComponent {
     @Input() lang: any;
     @Input() multiSelect: boolean = false;
     @Input() gridInfo: FindFormGridInfo<any>;
+    @Input() templates?: TipGridDxTemplates[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     
     constructor() {

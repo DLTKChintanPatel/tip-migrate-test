@@ -24,6 +24,7 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -74,4 +75,5 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
                 }
             });
     }
+
 }

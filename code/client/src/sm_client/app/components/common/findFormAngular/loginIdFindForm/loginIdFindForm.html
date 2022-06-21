@@ -72,19 +72,37 @@
         <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
-<!--                        [templates]="[-->
-<!--                            {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},-->
-<!--                        ]"-->
-
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"
+                        [templates]="[
+                            {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                            {templateName: 'partBuyerViewTemplate', template: partBuyerViewTemplate},
+                            {templateName: 'partPlannerViewTemplate', template: partPlannerViewTemplate},
+                        ]"
+        ></find-form-grid>
     </div>
 
 </find-form>
 
-<!--<ng-template #loginIdViewTemplate let-options="options">-->
-<!--    <div class="cell-findform-editbox">-->
-<!--        {{options.value}}-->
-<!--        <i *ngIf="options?.value"-->
-<!--           class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="drilldownLoginId(options.rowIndex)"></i>-->
-<!--    </div>-->
-<!--</ng-template>-->
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options?.value"
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownLoginId(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #partBuyerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options?.value"
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownBuyer(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #partPlannerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options?.value"
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownPlanner(options.rowIndex)"></i>
+    </div>
+</ng-template>

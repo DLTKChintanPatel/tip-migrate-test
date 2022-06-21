@@ -144,6 +144,7 @@ export class FactoryFindFormComponent implements OnInit {
     }
 
     showFindForm(type?: string, multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;

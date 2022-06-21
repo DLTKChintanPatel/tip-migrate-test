@@ -117,6 +117,7 @@ export class CommodityFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

@@ -63,7 +63,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
                 "alignment":    'center',
                 "dataField":    'loginId',
                 "caption":      this.lang.LOGIN_ID,
-                //"cellTemplate": "loginIdViewTemplate"
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -99,23 +99,13 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
                 "alignment":    'center',
                 "dataField":    'partBuyer',
                 "caption":      this.lang.BUYER,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.partBuyer) {
-                //         container.append(`${options.data.partBuyer} `);
-                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
-                //     }
-                // }
+                "cellTemplate": "partBuyerViewTemplate"
             },
             {
                 "alignment":    'center',
                 "dataField":    'partPlanner',
                 "caption":      this.lang.PLANNER,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.partPlanner) {
-                //         container.append(`${options.data.partPlanner} `);
-                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
-                //     }
-                // }
+                "cellTemplate": "partPlannerViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -204,14 +194,16 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     drilldownLoginId(index) {
-
+        this.messageDialogBoxService.show("NOT IMPLEMENTED YET\nInfo LoginID DrilDown with index " + this.gridInfo.gridData[index].loginId, new Enums().MESSAGE_DIALOG_BOX.OK);
     }
 
     drilldownBuyer(index) {
 
+        this.messageDialogBoxService.show("NOT IMPLEMENTED YET\nInfo LoginID DrilDown with index " + this.gridInfo.gridData[index].partBuyer, new Enums().MESSAGE_DIALOG_BOX.OK);
     }
 
     drilldownPlanner(index) {
+        this.messageDialogBoxService.show("NOT IMPLEMENTED YET\nInfo LoginID DrilDown with index " + this.gridInfo.gridData[index].partPlanner, new Enums().MESSAGE_DIALOG_BOX.OK);
 
     }
     drilldownSupervisor() {
