@@ -2516,11 +2516,11 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
             <substitutionList>
                 <substitution>
-                    <pattern>JvmMs=12288</pattern>
+                    <pattern>JvmMs=16384</pattern>
                     <value>JvmMs=${jvmMs}</value>
                 </substitution>
                 <substitution>
-                    <pattern>JvmMx=16384</pattern>
+                    <pattern>JvmMx=20480</pattern>
                     <value>JvmMs=${jvmMx}</value>
                 </substitution>
             </substitutionList>
@@ -4103,8 +4103,8 @@ No will abort this installation process.</text>
                     <name>jvmMs</name>
                     <description>JvmMs</description>
                     <explanation></explanation>
-                    <value>2048</value>
-                    <default>2048</default>
+                    <value>16384</value>
+                    <default>16384</default>
                     <allowEmptyValue>0</allowEmptyValue>
                     <width>40</width>
                 </stringParameter>
@@ -4112,8 +4112,8 @@ No will abort this installation process.</text>
                     <name>jvmMx</name>
                     <description>JvmMx</description>
                     <explanation></explanation>
-                    <value>6144</value>
-                    <default>6144</default>
+                    <value>20480</value>
+                    <default>20480</default>
                     <allowEmptyValue>0</allowEmptyValue>
                     <width>40</width>
                 </stringParameter>
