@@ -1,4 +1,4 @@
-// LINT_TAG F63FF17723F572265256DF3CB964E9AD673852111E7975E26DCC2A6FFC96E53A
+// LINT_TAG 77AD62BCCBD4D86005F539D7097D108D5A8391C15336F2523EDA27EE9D6A372F
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -125,12 +125,6 @@ class ValidationController extends ImSetupController {
                 }
             });
         };
-
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.genericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
-        };
-
         return gridConfig;
     }
 
