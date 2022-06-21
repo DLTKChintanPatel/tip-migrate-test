@@ -317,6 +317,12 @@ import { FindFormPoListRequestDTO } from "./dto/findFormPoListRequestDTO.model";
 import { FindFormPoListResponseDTO } from "./dto/findFormPoListResponseDTO.model";
 import { GetPartGroupForAMRequestDTO } from './dto/getPartGroupForAMRequestDTO.model';
 import { GetPartGroupResponseDTO } from './dto/getPartGroupResponseDTO.model';
+import { GTaskPLanTemplateListRequestDTO } from './dto/gTaskPLanTemplateListRequestDTO.model';
+import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseDTO.model';
+import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
+import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
+import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
+// import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
 
 @Injectable({
     providedIn: 'root',
@@ -1155,7 +1161,7 @@ export class AngularDataService {
             map(response => response.body)
         );
     }
-    
+       
     findDmTypeList(params: FindFormDmTypeRequestDTO) {
         return this.doPut<FindFormDmTypeResponseDTO>('find/getDmTypeList', params).pipe(map(response => response.body));
     }
@@ -1234,6 +1240,25 @@ export class AngularDataService {
     findPartGroupList(params: GetPartGroupForAMRequestDTO) {
         return this.doPut<GetPartGroupResponseDTO>('find/partGroup', params).pipe(map(response => response.body));
     }
+     
+     getGTaskPlanTemplates(params: GTaskPLanTemplateListRequestDTO) {
+        return this.doPut<GTaskPlanTemplatesResponseDTO>("g/getGTaskPlanTemplates", params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getGTTypeList(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtType', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+    //     return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
+    //         map(response => response.body)
+    //     );
+    //  }
+    
 }
 
  

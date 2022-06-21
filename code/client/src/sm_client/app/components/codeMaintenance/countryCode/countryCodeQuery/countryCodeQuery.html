@@ -25,8 +25,11 @@
                 <label>{{vari[0].COUNTRY_NAME}}</label>
                 <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.queryData.countryName" name="countryName" autocomplete="off"
                 (focus)="helpModalListener(vari[0].COUNTRY_NAME, 'Description', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:1')"/>
+                <span (click)="openFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
 </div>
+
+<tip-tool-type-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindFormOkClicked($event)"></tip-tool-type-find-form>
 
