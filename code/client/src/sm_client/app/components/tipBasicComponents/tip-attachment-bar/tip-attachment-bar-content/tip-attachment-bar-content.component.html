@@ -16,13 +16,13 @@
         <div
             *ngIf="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && !isFileLink(attachment)">
             <button class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}"
-                (click)="attachmentService.redirectToUrl(attachment, vari)"></button>
+                (click)="downloadFile(attachment)"></button>
         </div>
         <div
             *ngIf="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && isFileLink(attachment)">
             <button class="glyphicon glyphicon-copy enabled noOutline largeText"
                 title="{{fileLinkTitle(attachment)}}"
-                (click)="attachmentService.copyToClipboard(attachment, vari)"></button>
+                (click)="downloadFile(attachment)"></button>
         </div>
     </a>
 </div>

@@ -50,7 +50,7 @@
     <div class="col-md-6 col-sm-12" style="height:24px;">
         <tip-attachment-bar #commentsAttachment
             [vari]="vari"
-            [settings]="commentsAttachSettings"
+            [(settings)]="commentsAttachSettings"
             (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
         ></tip-attachment-bar>
     </div>

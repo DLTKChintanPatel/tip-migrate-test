@@ -16,7 +16,8 @@
             (saveAttachment)="saveAttachment($event)"
             (onOpen)="hideMaintenance()">
         </tip-attachment-bar-camera>
-        <tip-attachment-bar-list [attachments]="attachments" [vari]="vari" (onOpen)="hideMaintenance()"></tip-attachment-bar-list>        
-        &nbsp;<tip-attachment-bar-content [attachments]="attachments" [vari]="vari"></tip-attachment-bar-content>
+        <tip-attachment-bar-list [attachments]="attachments" [vari]="vari" (onOpen)="hideMaintenance()" (downloadAttachment)="downloadAttachment($event)"></tip-attachment-bar-list>        
+        &nbsp;<tip-attachment-bar-content [attachments]="attachments" [vari]="vari" (downloadAttachment)="downloadAttachment($event)"></tip-attachment-bar-content>
     </div>
 </div>
+<tip-download-file [vari]="vari"></tip-download-file>

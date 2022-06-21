@@ -10,7 +10,7 @@ import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.mod
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
 import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
-import { defer, throwError } from 'rxjs';
+import { defer, Observable, throwError } from 'rxjs';
 import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeListRequestDTO.model';
 import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
@@ -348,47 +348,107 @@ export class AngularDataService {
         return this.dataService.vari;
     }
 
-    doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
-        return defer(() => {
-            const url = this.getBaseApiUrl() + api;
-            let queryJson = JSON.stringify(queryData);
-            this.updateLoggedInUsers();
-            let ms = new Date().getTime();
-    
-            // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
-    
-            this.updateRequests(hideLoadPanel);
-            this.detectNewUserLogin();
-    
-            if (!customHeader) customHeader = {};
-    
-            return this.http.put<T>(url, queryJson, { observe: 'response' }).pipe(
-                tap(
-                    response => {
-                        console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
-                        this.updateResponses(hideLoadPanel);
-                        this.updateSessionTimeout();
-                        if (!this.getPollForLoggedInUsersTimeout()) {
-                            this.pollForLoggedInUsers();
-                        }
-                        return response;
-                    }
-                ),
-                catchError((response: HttpErrorResponse) => {
-                    console.error('Server Request Error Response: ', response);
-                    console.info('response: ', response.statusText);
-                    if (response.status == 401 || response.statusText == 'Unauthorized') {
-                        let vari = this.getLanguage();
-                        if (!vari || !vari[0]) {
-                            vari = [];
-                            vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
-                        }
-                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+    returnLanguage(){
+        return this.dataService.returnLanguage();
+    }
+
+    getDefinedDownloadDirectoryHandle() {
+        return this.dataService.directoryHandle;
+    }
+
+    setDefinedDownloadDirectoryHandle(directoryHandle) {
+        return this.dataService.directoryHandle = directoryHandle;
+    }
+
+    getEditedFilesInDefinedDownloadDirectory() {
+        return this.dataService.editedFiles;
+    }
+
+    deleteEditedFilesFromDirectory () {
+        return this.dataService.deleteEditedFilesFromDirectory();
+    }
+
+    getSavedFilesInDefinedDownloadDirectory() {
+        return this.dataService.savedFiles;
+    }
+
+    setSavedFilesInDefinedDownloadDirectory(savedFiles) {
+        this.dataService.savedFiles = savedFiles;
+    }
+    setEditedFilesInDefinedDownloadDirectory(editedFiles) {
+        this.dataService.editedFiles = editedFiles;
+    }
+
+    preProcessPutRequest(queryData, hideLoadPanel: boolean) {
+        let queryJson = JSON.stringify(queryData);
+        this.updateLoggedInUsers();
+
+        // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+
+        this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
+        return queryJson;
+    }
+
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
+        return observable.pipe(
+            tap(
+                response => {
+                    if(preProcess) {
+                        preProcess(response);
                     }
                     this.updateResponses(hideLoadPanel);
-                    return throwError(response);
-                }),
-            );
+                    this.updateSessionTimeout();
+                    if (!this.getPollForLoggedInUsersTimeout()) {
+                        this.pollForLoggedInUsers();
+                    }
+                    return response;
+                }
+            ),
+            catchError((response: HttpErrorResponse) => {
+                console.error('Server Request Error Response: ', response);
+                console.info('response: ', response.statusText);
+                if (response.status == 401 || response.statusText == 'Unauthorized') {
+                    let vari = this.getLanguage();
+                    if (!vari || !vari[0]) {
+                        vari = [];
+                        vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    }
+                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                }
+                this.updateResponses(hideLoadPanel);
+                return throwError(response);
+            }),
+        );
+    }
+
+    doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+    
+            if (!customHeader) customHeader = new HttpHeaders();
+    
+            const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+            })
+        });
+    }
+
+    doPutBlob(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+    
+            if (!customHeader) customHeader = new HttpHeaders();
+    
+            const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
+            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+            })
         });
     }
 
