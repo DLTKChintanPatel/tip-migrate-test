@@ -1,4 +1,4 @@
-// LINT_TAG B249021834037CAEF7F5FCE73DD2EAFFABE0CB3F59170A53F3B4C64E0D586AE8
+// LINT_TAG 13CAFE6C4AC7D005116A5F52F05E331A8A11FEF51F74522903C6C9F8579718AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,7 +350,6 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -2310,13 +2309,16 @@ public class ShopFloorService {
             tx.setTimeout( 1000 );
             for(SfeClock sfeClock : request.getSfeClockList()) {
                 SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
-                session.detach(newSfeClock);
+                if(newSfeClock == null) {
+                    continue;
+                }
                 if (newSfeClock != null &&  "O".equals(newSfeClock.getTransactType()) ) {
                     response.setMessage( "ALREADY_CLOCKED_OFF" );
                     return response;
                 }
 
                 if (newSfeClock != null) {
+                    session.detach(newSfeClock);
                     newSfeClock.setSfeClockPk(0);
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
@@ -7838,9 +7840,11 @@ public class ShopFloorService {
         return customElementsFromSpecInst;
     }
 
-    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) {
+    public ExternalClockDataResponseDTO getExtClockedInDataForCurrentLoggedInUser(BaseRequestDTO request) throws Exception {
         ExternalClockDataResponseDTO response = new ExternalClockDataResponseDTO();
-        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInDataByLoginId(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+        List<ExternalClockData> externalClockData = sfeClockDAO.getExternalClockedInData(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+                sfePwadmin != null ? sfePwadmin.getAllowViewAllWorkOrderTime() : "F");
         response.setExternalClockData(externalClockData);
         return response;
     }
@@ -7944,7 +7948,7 @@ public class ShopFloorService {
 
         //Get all clock data in the order they were inserted
         List<ExternalClockData> clockDataList = new ArrayList<>();
-        boolean isFromCronSchedule = externalSendDataReqDTO.isFromCronSchedule();
+        boolean isFromCronSchedule = externalSendDataReqDTO != null && externalSendDataReqDTO.isFromCronSchedule();
         if (isFromCronSchedule) {
             buObject = businessUnitDAO.getGBusinessUnit(externalSendDataReqDTO.getAgentInfo().getBusinessUnit());
             clockDataList = sfeClockDAO.getExternalClockDataOfflineForLaborDataCron(externalSendDataReqDTO.getLoginId(),
@@ -8011,10 +8015,11 @@ public class ShopFloorService {
                         String errorMessage = "";
                         if (errorDetail != null) {
                             logger.debug(String.format("7689 - Preparing to display the error message for Clock in action. Response : %s", response.toString()));
-//                            if (isFromCronSchedule) {
-//                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-//                                        errorMessage, logs);
-//                            }
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Could not connect using the API credentials, system may be offline.", logs);
+                            }
                             //Display error message only for current clock on/in
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
@@ -8055,6 +8060,11 @@ public class ShopFloorService {
 
                         int responseCode = con.getResponseCode();
                         if (responseCode == 200) {
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Connection Successful, beginning data sync.", logs);
+                            }
                             try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(con.getInputStream(), "utf-8"))) {
                                 String responseLine = null;
                                 StringBuilder response = new StringBuilder();
@@ -8066,14 +8076,14 @@ public class ShopFloorService {
                                 ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                                 //If there is any error then display it to the user but mark the record as inactive
                                 logger.debug(String.format("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                String errorMessage = "";
                                 if (errorDetail != null) {
                                     //Display error message only for current clock on/in
                                     logger.debug(String.format("7740 - Preparing to display the error message for Clock in/out action. " +
                                             "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
+                                    errorMessage = getErrorMessageFromErrorDetail(errorDetail);
                                     if (current.contains(data.getExternalClockDataPk())) {
-                                        for (JsonNode error : errorDetail) {
-                                            errorMsg += error.get("message") + "\n";
-                                        }
+                                        errorMsg += errorMessage;
                                         data.setErrorMsgStr(errorMsg);
                                     }
                                     if ("I".equals(data.getTransactType())) {
@@ -8082,8 +8092,15 @@ public class ShopFloorService {
                                         data.setClockedOut("T");
                                     }
                                 }
+                                if (isFromCronSchedule && errorDetail != null) {
+                                    agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                            errorMessage, logs);
+                                    data.setRStatus("E");
+                                } else {
+                                    data.setRStatus("I");
+                                }
                                 data.setEventOffline("F");
-                                data.setRStatus("I");
                             }
                             sfeClockDAO.saveOrUpdate(data);
                             if (isFromCronSchedule) {
@@ -8125,6 +8142,11 @@ public class ShopFloorService {
                                     data.setErrorMsgStr(errorMessage);
                                 }
                             }
+                            if (isFromCronSchedule) {
+                                agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "Could not connect using the API credentials, system may be offline.", logs);
+                            }
                             data.setEventOffline("T");
                             sfeClockDAO.saveOrUpdate(data);
                             isEventOffline = true;
@@ -8133,6 +8155,11 @@ public class ShopFloorService {
                     } else {
                         //If there is issue in configuration, set eventoffline to T
                         logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
+                        if (isFromCronSchedule) {
+                            agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                    "Could not connect using the API credentials, system may be offline.", logs);
+                        }
                         data.setEventOffline("T");
                         data.setErrorMsgStr("SFT System unresponsive");
                         sfeClockDAO.saveOrUpdate(data);
@@ -8541,6 +8568,14 @@ public class ShopFloorService {
 
     public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {
         return sendDataToExternalAPI(current, null, null);
+    }
+
+    private String getErrorMessageFromErrorDetail(ArrayNode errorDetail) {
+        String errorMessage = "";
+        for (JsonNode error : errorDetail) {
+            errorMessage += error.get("message") + "\n";
+        }
+        return errorMessage;
     }
 }
 
