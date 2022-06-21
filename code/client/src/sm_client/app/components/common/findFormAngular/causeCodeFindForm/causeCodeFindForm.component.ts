@@ -139,6 +139,7 @@ export class CauseCodeFindFormComponent implements OnInit {
      *               populate field with 'CA'. 
      */
     showFindForm(type?: string, multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;

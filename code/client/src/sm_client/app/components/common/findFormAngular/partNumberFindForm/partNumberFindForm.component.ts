@@ -19,6 +19,7 @@ import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.m
 export class PartNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GItemMaster[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     params: any = {};
     partNumberMRUValues: string[];
@@ -232,6 +233,7 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     partNumberGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
         this.clearFields();
     }

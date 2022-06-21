@@ -130,6 +130,7 @@ export class CategoryCodeFindFormComponent implements OnInit {
     }
 
     showFindForm(appliesTo?: string, multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.appliesTo = appliesTo;
