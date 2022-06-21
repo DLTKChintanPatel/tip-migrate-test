@@ -1,4 +1,4 @@
-// LINT_TAG 1EA3B892956EFF12430CA762EC5040C56487539789235A5DFC2FD16C6B5BF04C
+// LINT_TAG 1EAB52A842F303DF8A747695FE7E63527BF0E7A40A39400D87A041A31840674B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -15,9 +15,7 @@ public class ViewAllocationsChildResponseDTO{
     private String partDescription;
     private String materialSupplier;
     private String inventoryItemNumber;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
-    private Date shelfExpiresAt;
+    private String shelfExpiresAt;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date roomExpiresAt;
@@ -27,13 +25,13 @@ public class ViewAllocationsChildResponseDTO{
 
     public ViewAllocationsChildResponseDTO() {}
 
-    public ViewAllocationsChildResponseDTO(MaterialInfoQueryResultDTO dto) {
+    public ViewAllocationsChildResponseDTO(MaterialInfoQueryResultDTO dto, String shelfExpiresAt) {
         setWorkOrder(dto.getWorkOrder());
         setPartNumber(dto.getPartNumber());
         setPartDescription(dto.getPartDescription());
         setMaterialSupplier(dto.getMaterialSupplier());
         setInventoryItemNumber(dto.getInventoryItemNumber());
-        setShelfExpiresAt(dto.getShelfExpiresAt());
+        setShelfExpiresAt(shelfExpiresAt);
         setRoomExpiresAt(dto.getRoomExpiresAt());
         setPreReleaseNumber(dto.getPreReleaseNumber());
         setAuthor(dto.getAuthor());
@@ -80,11 +78,11 @@ public class ViewAllocationsChildResponseDTO{
         this.inventoryItemNumber = inventoryItemNumber;
     }
 
-    public Date getShelfExpiresAt() {
+    public String getShelfExpiresAt() {
         return shelfExpiresAt;
     }
 
-    public void setShelfExpiresAt(Date shelfExpiresAt) {
+    public void setShelfExpiresAt(String shelfExpiresAt) {
         this.shelfExpiresAt = shelfExpiresAt;
     }
 
