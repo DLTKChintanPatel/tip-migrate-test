@@ -1,4 +1,4 @@
-// LINT_TAG 699EB919562E17166039515A65FDD6265E4011A9C4451703CA6CC55179463F60
+// LINT_TAG 6A1A068A5D1240BD532DC5E6262C0AF68AB5EF8531461904E8F6E7EC25C492BF
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -22,10 +22,10 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillRelationListData = [];
         this.domain.saveDataDisable = true;
         this.currentBuData = {};
+        this.deleteDisbaleForSkillLevelBu = true;
         //this.gridConfig = this.getGridConfig();
         this.initializeVariables();
         this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
-        //this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self_.vari = self.dataService.returnLanguage();
@@ -108,6 +108,14 @@ class OperationCodeSkillLevelController extends OperationCodeController {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
+        gridConfig.onSelectionChanged = ( e ) => {
+            if (e.selectedRowsData[0].gOperationToSkill.businessUnit == this.userData.businessUnit) {
+                this.deleteDisbaleForSkillLevelBu = false;
+            } else {
+                this.deleteDisbaleForSkillLevelBu = true;
+            }
+        };
+
         gridConfig.stateStoring = initGridStateStoring( self, self.operationCodeSkillLevelRelationListGridContainer, self.operationCodeSkillLevelRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.operationCodeSkillLevelRelationListGridContainer, self.operationCodeSkillLevelRelationListGenericName, self.operationCodeSkillLevelRelationListGridConfig, self.vari[0], self.qyeryButton );
@@ -133,7 +141,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         }
     }
     deleteDisable() {
-        return this.screenIsViewOnly || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || (!this.operationCodeSkillRelationListData || this.operationCodeSkillRelationListData.length == 0);
+        return this.screenIsViewOnly || this.deleteDisbaleForSkillLevelBu
+            || (!this.operationCodeSkillRelationListData || this.operationCodeSkillRelationListData.length == 0);
     }
     loadSkillLevelRelationList () {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
