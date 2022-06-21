@@ -13,7 +13,8 @@
     "convert-html": "gulp convert-html",
     "prebuild": "npm run convert-html",
     "build": "npm run ng-build",
-    "generate-find-form": "python ./generator/findFormGenerator.py"
+    "generate-find-form": "python ./generator/findFormGenerator.py",
+    "generate-code-maintenance": "python ./generator/codeMaintenanceGenerator.py"
   },
   "browser": {
     "net": false

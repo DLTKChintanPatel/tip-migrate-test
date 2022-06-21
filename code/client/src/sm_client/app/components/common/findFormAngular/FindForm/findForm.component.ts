@@ -6,7 +6,7 @@ import { showTabContent, hideTabContent, addClassToElement, removeClassFromEleme
   templateUrl: './findForm.html'
 })
 export class FindFormComponent implements AfterViewInit {
-	// @Input() name: string;
+	
 	@Input() modalTitle: string;
 	@Input() lang: any;
 	@Input() ignoreDrag: boolean = false;

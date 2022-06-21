@@ -7,6 +7,9 @@ import { ActionListModule } from './actionList/actionList.module';
 import { ActionFormViewModule } from './actionFormView/actionFormView.module';
 import { Action }  from './action.component';
 import { actionState } from './action.state';
+import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -17,7 +20,10 @@ import { actionState } from './action.state';
     }),
     ActionQueryModule,
     ActionListModule,
-    ActionFormViewModule
+    ActionFormViewModule,
+    GenericCodeMaintenanceModule,
+    GenericCodeMaintenanceHeaderButtonRowModule,
+    GenericCodeMaintenanceTabsModule
   ],
   declarations: [ Action ],
   entryComponents: []
