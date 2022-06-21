@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="Task Plan Template Find Form" >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="TaskPlanTemplate">{{lang.TASK_PLAN_TEMPLATE}}</label>
+            </div>
+            <div class="col-sm-2 input-group add-on">
+                <input type="text" maxlength="3" class="form-control input-sm " list="taskPlanTemplateMRUList" [(ngModel)]="findForm.templateName" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="TaskPlanTemplate">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" maxlength="40" class="form-control input-sm " [(ngModel)]="findForm.templateDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToDmViewer" name="appliesToDmViewer" [disabled]="this.appliesTo == 'DM' ? true : false" [(value)]="findForm.appliesToDm" text={{lang.APPLIES_TO_DM}} class="dx-check-box-font-fix"></dx-check-box>
+            </div>
+            <div class="col-md-4">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToApqViewer" name="appliesToApqViewer" [disabled]="this.appliesTo == 'APQ' ? true : false"  [(value)]="findForm.appliesToApq" text={{lang.APPLIES_TO_APQ}}
+                class="dx-check-box-font-fix"></dx-check-box>
+            </div>
+            <div class="col-md-4">
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToCmViewer" name="appliesToCmViewer" [disabled]="this.appliesTo == 'CM' ? true : false" [(value)]="findForm.appliesToCm" text={{lang.APPLIES_TO_CM}}
+                class="dx-check-box-font-fix"></dx-check-box>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="upperGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [gridInfo]="lowerGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

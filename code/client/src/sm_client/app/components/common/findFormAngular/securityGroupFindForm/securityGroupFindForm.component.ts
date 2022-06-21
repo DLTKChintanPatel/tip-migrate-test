@@ -47,6 +47,7 @@ export class SecurityGroupFindFormComponent implements OnInit {
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }
+        
     }
 
     getGridColumns() {
@@ -86,7 +87,7 @@ export class SecurityGroupFindFormComponent implements OnInit {
         this.angularDataService.findSecurityGroupList(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.YESNO);
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.securityGroupList;
                 this.findFormComponent.navigateToListTab();

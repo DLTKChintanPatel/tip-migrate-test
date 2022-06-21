@@ -291,6 +291,8 @@ import { SecurityGroupFindFormRequestDTO } from './dto/securityGroupFindFormRequ
 import { SecurityGroupFindFormResponseDTO } from './dto/securityGroupFindFormResponseDTO.model';
 import { FindFormSurveyApprovalListRequestDTO } from './dto/findFormSurveyApprovalListRequestDTO.model';
 import { FindFormSurveyApprovalListResponseDTO } from './dto/findFormSurveyApprovalListResponseDTO.model';
+import { GTaskPLanTemplateListRequestDTO } from './dto/gTaskPLanTemplateListRequestDTO.model';
+import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1126,6 +1128,12 @@ export class AngularDataService {
 
     findSurveyApprovalList(params: FindFormSurveyApprovalListRequestDTO) {
         return this.doPut< FindFormSurveyApprovalListResponseDTO>('find/findSurveyApprovalList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getGTaskPlanTemplates(params: GTaskPLanTemplateListRequestDTO) {
+        return this.doPut<GTaskPlanTemplatesResponseDTO>("g/getGTaskPlanTemplates", params).pipe(
             map(response => response.body)
         );
     }
