@@ -17,13 +17,13 @@
 							</div>
 							<div class="col-md-6">
 								<div class="pull-right">
-									<button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isFieldReadOnly()" ng-click="vm.insertMultipleLocationCode()">
+									<button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isFieldReadOnly() || vm.domain.isAddingNewLocateCode" ng-click="vm.insertMultipleLocationCode()">
 										{{vm.vari[0].INSERT_MULTIPLE}}
 									</button>
-									<button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isFieldReadOnly()" ng-click="vm.addLocationCode()">
+									<button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isFieldReadOnly() || vm.domain.isAddingNewLocateCode" ng-click="vm.addLocationCode()">
 										<i class="glyphicon glyphicon-plus noMargin"></i>
 									</button>
-									<button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isFieldReadOnly()" ng-click="vm.deleteLocationCode()">
+									<button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isFieldReadOnly() || !vm.allSelectedLocation.length" ng-click="vm.deleteLocationCode()">
 										<i class="glyphicon glyphicon-minus noMargin"></i>
 									</button>
 								</div>
