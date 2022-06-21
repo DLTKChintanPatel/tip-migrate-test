@@ -1,4 +1,4 @@
-// LINT_TAG 412AA7AB264B808A5BB423D3D6F1840515255004405E25E6766E633851B7E1A
+// LINT_TAG 5AA5CD7DE21DF8AFA925039CA4698F1480BE7BD748C75294D5A492E3F38D2DC6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -250,7 +250,7 @@ class NcIdentificationController extends NonconformanceController {
         this.paDateCheckedStatus = null;
         this.isPaCommentsUpdating = false;
         this.paUpdatedComments = null;
-
+        this.ncRecord = {};
         if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
             console.log("ncTypeObj: ", this.domain.getNcType());
             this.isTraceByNone = true;
@@ -270,9 +270,10 @@ class NcIdentificationController extends NonconformanceController {
                 "ncnumber":     this.domain.getNcType().typeCode + '-NEW'
             };
             this.setHeaderInfo( newNcRecord, this.parentScope );
+            this.ncRecord = lodash.cloneDeep(newNcRecord);
         }
         this.lookUp = {};
-        this.ncRecord = {};
+
         this.serialMaster = [];
         this.serialMasterList = [];
 
