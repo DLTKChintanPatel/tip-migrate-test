@@ -324,6 +324,8 @@ import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
 import { FindFormCorrectiveActionRequestDTO } from './dto/findFormCorrectiveActionRequestDTO.model';
 import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiveActionListResponseDTO.model';
+import { GetGWorkOrderOperationStepsListRequestDTO } from './dto/getGWorkOrderOperationStepsListRequestDTO.model';
+import { GetGWorkOrderOperationStepsListResponseDTO } from './dto/getGWorkOrderOperationStepsListResponseDTO.model';
 // import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
 
 @Injectable({
@@ -1317,6 +1319,10 @@ export class AngularDataService {
 
     findCorrectiveAction(params: FindFormCorrectiveActionRequestDTO) {
         return this.doPut<FindFormCorrectiveActionListResponseDTO>('find/correctiveAction', params).pipe(map(response => response.body));
+    }
+
+    findWorkOrderOperationStepsListFormView(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.doPut<GetGWorkOrderOperationStepsListResponseDTO>('find/getWorkOrderOperationStepsListFindForm', params).pipe(map(response => response.body));
     }
 
     // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
