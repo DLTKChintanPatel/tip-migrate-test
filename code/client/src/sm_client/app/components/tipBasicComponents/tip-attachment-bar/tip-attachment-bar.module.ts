@@ -11,6 +11,7 @@ import { TipAttachmentBarContentComponent } from './tip-attachment-bar-content/t
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 import { TipAttachmentBarFileInsertComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
 import { TipAttachmentBarDmInsertModule } from './tip-attachment-bar-maintenance/tip-attachment-bar-dm-insert/tip-attachment-bar-dm-insert.module';
+import { TipDownloadFileModule } from '../tip-download-file/tip-download-file.module';
 
 
 
@@ -30,6 +31,7 @@ import { TipAttachmentBarDmInsertModule } from './tip-attachment-bar-maintenance
     FormsModule,
     DxPopoverModule,
     TipAttachmentBarDmInsertModule,
+    TipDownloadFileModule
   ],
   exports: [
     TipAttachmentBarComponent

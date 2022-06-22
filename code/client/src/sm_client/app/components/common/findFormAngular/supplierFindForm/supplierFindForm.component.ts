@@ -19,6 +19,7 @@ import { FindSupplierRequestDTO } from '../../../../common/dataservice/dto/findS
 export class SupplierFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -165,6 +166,7 @@ export class SupplierFindFormComponent implements OnInit {
     }
 
     supplierGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 

@@ -1,9 +1,11 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
 import $log from 'hlog'
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { first } from 'rxjs/operators'
 
 export type TipCameraAttachmentRef = {
   name: string,
@@ -23,19 +25,20 @@ type TipCameraBarState = {
   templateUrl: './tip-attachment-bar-camera.component.html',
   styleUrls: ['./tip-attachment-bar-camera.component.scss']
 })
-export class TipAttachmentBarCameraComponent implements OnInit {
+export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
   @Input() vari: any;
   @Input() settings: TipAttachmentSettings;
+  @Input() uniqueId: string;
   @Input() attachments: ExtendedTipAttachment[];
   @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
   @Output() onOpen = new EventEmitter<any>();
 
-  @ViewChild('imageCanvas') imageCanvas: ElementRef;
-  @ViewChild('recordVideo') recordVideo: ElementRef;
-  @ViewChild('previewVideo') previewVideo: ElementRef;
-  @ViewChild('cameraModal') cameraModal: ElementRef;
+  @ViewChild('cameraModal') cameraModal: TemplateRef<any>;
 
+  recordVideo: any;
+  previewVideo: any;
+  imageCanvas: any;
   isCameraAvailable: boolean;
   state: TipCameraBarState;
   recordedUrl: string;
@@ -45,10 +48,18 @@ export class TipAttachmentBarCameraComponent implements OnInit {
   recorder: any;
   currentStream: any;
   fileData: any;
+  restoreTabIndex: Function;
+  modalRef: BsModalRef;
 
-  constructor(private attachmentService: TipAttachmentBarService) {
+  constructor(private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
     this.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     this.setDefaults();
+  }
+  ngOnDestroy(): void {
+    this.cleanup();
+    if (this.restoreTabIndex) {
+      this.restoreTabIndex();
+    }
   }
 
   setDefaults() {
@@ -103,9 +114,9 @@ export class TipAttachmentBarCameraComponent implements OnInit {
           this.state.showImage = false;
           this.state.showVideo = true;
           this.state.captured = true;
-          this.recordVideo.nativeElement.src = this.recordedUrl;
-          this.recordVideo.nativeElement.load();
-          this.recordVideo.nativeElement.play();
+          this.recordVideo.src = this.recordedUrl;
+          this.recordVideo.load();
+          this.recordVideo.play();
         }
       }
     }, false);
@@ -131,9 +142,9 @@ export class TipAttachmentBarCameraComponent implements OnInit {
           this.state.showVideo = true;
           this.state.captured = true;
           this.recorder = null;
-          this.recordVideo.nativeElement.src = this.recordedUrl;
-          this.recordVideo.nativeElement.load();
-          this.recordVideo.nativeElement.play();
+          this.recordVideo.src = this.recordedUrl;
+          this.recordVideo.load();
+          this.recordVideo.play();
         }
         this.state.recording = false;
       };
@@ -156,7 +167,7 @@ export class TipAttachmentBarCameraComponent implements OnInit {
   }
 
   imageCapture() {
-    let context = this.imageCanvas.nativeElement.getContext('2d');
+    let context = this.imageCanvas.getContext('2d');
     $log.info('clicked capture');
     if (this.recorder && this.recorder.state == 'recording') {
       $log.info('stopping preexisting record');
@@ -167,15 +178,15 @@ export class TipAttachmentBarCameraComponent implements OnInit {
     this.state.showImage = true;
     this.state.showVideo = false;
     this.state.captured = true;
-    context.drawImage(this.previewVideo.nativeElement, 0, 0, this.imageCanvas.nativeElement.width, this.imageCanvas.nativeElement.height);
+    context.drawImage(this.previewVideo, 0, 0, this.imageCanvas.width, this.imageCanvas.height);
   }
 
   cleanup() {
     if (this.recordedUrl) {
       URL.revokeObjectURL(this.recordedUrl);
     }
-    if (this.previewVideo.nativeElement.srcObject) {
-      this.previewVideo.nativeElement.srcObject.getVideoTracks().forEach((track) => {
+    if (this.previewVideo && this.previewVideo.srcObject) {
+      this.previewVideo.srcObject.getVideoTracks().forEach((track) => {
         track.stop();
       });
     }
@@ -184,17 +195,17 @@ export class TipAttachmentBarCameraComponent implements OnInit {
   deviceChange() {
     if (this.selectedDevice && this.selectedDevice.deviceId) {
       this.cleanup();
-      setTimeout( () => {
+      setTimeout(() => {
         navigator.mediaDevices
           .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } })
           .then((stream) => {
             $log.info('got user media!');
-            this.previewVideo.nativeElement.srcObject = stream;
+            this.previewVideo.srcObject = stream;
             this.currentStream = stream;
-            this.previewVideo.nativeElement.onloadmetadata = (e) => {
-              this.previewVideo.nativeElement.play();
+            this.previewVideo.onloadmetadata = (e) => {
+              this.previewVideo.play();
             };
-          }).catch( (error) => {
+          }).catch((error) => {
             $log.info('rejected', error);
           });
       });
@@ -214,21 +225,48 @@ export class TipAttachmentBarCameraComponent implements OnInit {
     });
   }
 
-  captureImage() {
-    this.setDefaults();
-    this.devices = [];
-    if (navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && navigator.mediaDevices.enumerateDevices) {
-      this.enumerateAllVideoMediaDevices();
-    } else {
-      this.state.useFallback = true;
-    }
-    showModal(this.cameraModal.nativeElement);
+  openModal() {
+    this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+    this.modalRef = this.bsModalService.show(this.cameraModal, {
+      class: "modal-md camera-modal-dialog",
+      keyboard: true,
+      ignoreBackdropClick: true,
+      animated: false,
+    });
+    this.modalRef.onHidden
+      .pipe(first())
+      .subscribe(() => {
+        this.cleanup();
+        if (this.restoreTabIndex) {
+          this.restoreTabIndex();
+        }
+        this.restoreTabIndex = null;
+      });
     this.onOpen.emit();
   }
 
+  setModalChildComponents() {
+    this.imageCanvas = document.getElementById(this.uniqueId + "imageCanvas");
+    this.previewVideo = document.getElementById(this.uniqueId + "previewVideo");
+    this.recordVideo = document.getElementById(this.uniqueId + "recordVideo");
+  }
+
+  captureImage() {
+    this.openModal();
+    setTimeout(() => {
+      this.setDefaults();
+      this.setModalChildComponents();
+      this.devices = [];
+      if (navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && navigator.mediaDevices.enumerateDevices) {
+        this.enumerateAllVideoMediaDevices();
+      } else {
+        this.state.useFallback = true;
+      }
+    }, 200)
+  }
+
   okButtonClicked() {
-    this.cleanup();
-    hideModal(this.cameraModal.nativeElement)
+    this.modalRef.hide();
     let fileName = this.modalInput;
     let suffixes = ['.png', '.jpg', '.jpeg', '.webm', '.mov'];
     let matches = suffixes.filter(suffix => {
@@ -237,7 +275,7 @@ export class TipAttachmentBarCameraComponent implements OnInit {
       return ((index != -1) && (index == fileName.length - suffix.length)) || ((uppercaseIndex != -1) && (uppercaseIndex == fileName.length - suffix.length));
     });
     if (!this.fileData) {
-      this.imageCanvas.nativeElement.toBlob((blob) => {
+      this.imageCanvas.toBlob((blob) => {
         this.fileData = blob;
         if (matches.length == 0) {
           if (navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod") {
@@ -264,7 +302,7 @@ export class TipAttachmentBarCameraComponent implements OnInit {
     this.attachmentService.uploadFileChecks(
       true,
       null,
-      {name: filename, fileData: fileData},
+      { name: filename, fileData: fileData },
       this.settings,
       this.vari,
       this.attachments,
@@ -273,8 +311,7 @@ export class TipAttachmentBarCameraComponent implements OnInit {
   }
 
   cancelButtonClicked() {
-    this.cleanup();
-    hideModal(this.cameraModal.nativeElement)
+    this.modalRef.hide();
   }
 
 }

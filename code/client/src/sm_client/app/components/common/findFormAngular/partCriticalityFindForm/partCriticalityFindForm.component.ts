@@ -18,6 +18,7 @@ import { FindFormPartCriticalityRequestDTO } from '../../../../common/dataservic
 export class PartCriticalityFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: PartCriticalityFindFormDataType;
     dataService: DataService;
@@ -99,6 +100,7 @@ export class PartCriticalityFindFormComponent implements OnInit {
     }
 
     partCriticalityGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 

@@ -10,7 +10,7 @@ import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.mod
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
 import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
-import { defer, throwError } from 'rxjs';
+import { defer, Observable, throwError } from 'rxjs';
 import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeListRequestDTO.model';
 import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
@@ -322,11 +322,23 @@ import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseD
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
+import { FindFormCorrectiveActionRequestDTO } from './dto/findFormCorrectiveActionRequestDTO.model';
+import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiveActionListResponseDTO.model';
+import { GetGWorkOrderOperationStepsListRequestDTO } from './dto/getGWorkOrderOperationStepsListRequestDTO.model';
+import { GetGWorkOrderOperationStepsListResponseDTO } from './dto/getGWorkOrderOperationStepsListResponseDTO.model';
+// import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
+import { GetTmJobCodeListRequestDTO } from './dto/getTmJobCodeListRequestDTO.model';
+import { GetTmJobCodeListResponseDTO } from './dto/getTmJobCodeListResponseDTO.model';
+import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
+import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
+import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
+import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
 import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.mode';
 import { FindFormInspectionSkillLevelRequestDTO } from './dto/findFormInspectionSkillLevelRequestDTO.model';
 import { InspectionSkillLevelResponseDTO } from './dto/inspectionSkillLevelResponseDTO.model';
 import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignRequestDTO.model';
 import { FindFormSerialAssignResponseDTO } from './dto/findFormSerialAssignResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -352,47 +364,107 @@ export class AngularDataService {
         return this.dataService.vari;
     }
 
-    doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
-        return defer(() => {
-            const url = this.getBaseApiUrl() + api;
-            let queryJson = JSON.stringify(queryData);
-            this.updateLoggedInUsers();
-            let ms = new Date().getTime();
-    
-            // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
-    
-            this.updateRequests(hideLoadPanel);
-            this.detectNewUserLogin();
-    
-            if (!customHeader) customHeader = {};
-    
-            return this.http.put<T>(url, queryJson, { observe: 'response' }).pipe(
-                tap(
-                    response => {
-                        console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
-                        this.updateResponses(hideLoadPanel);
-                        this.updateSessionTimeout();
-                        if (!this.getPollForLoggedInUsersTimeout()) {
-                            this.pollForLoggedInUsers();
-                        }
-                        return response;
-                    }
-                ),
-                catchError((response: HttpErrorResponse) => {
-                    console.error('Server Request Error Response: ', response);
-                    console.info('response: ', response.statusText);
-                    if (response.status == 401 || response.statusText == 'Unauthorized') {
-                        let vari = this.getLanguage();
-                        if (!vari || !vari[0]) {
-                            vari = [];
-                            vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
-                        }
-                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+    returnLanguage(){
+        return this.dataService.returnLanguage();
+    }
+
+    getDefinedDownloadDirectoryHandle() {
+        return this.dataService.directoryHandle;
+    }
+
+    setDefinedDownloadDirectoryHandle(directoryHandle) {
+        return this.dataService.directoryHandle = directoryHandle;
+    }
+
+    getEditedFilesInDefinedDownloadDirectory() {
+        return this.dataService.editedFiles;
+    }
+
+    deleteEditedFilesFromDirectory () {
+        return this.dataService.deleteEditedFilesFromDirectory();
+    }
+
+    getSavedFilesInDefinedDownloadDirectory() {
+        return this.dataService.savedFiles;
+    }
+
+    setSavedFilesInDefinedDownloadDirectory(savedFiles) {
+        this.dataService.savedFiles = savedFiles;
+    }
+    setEditedFilesInDefinedDownloadDirectory(editedFiles) {
+        this.dataService.editedFiles = editedFiles;
+    }
+
+    preProcessPutRequest(queryData, hideLoadPanel: boolean) {
+        let queryJson = JSON.stringify(queryData);
+        this.updateLoggedInUsers();
+
+        // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+
+        this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
+        return queryJson;
+    }
+
+    processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
+        return observable.pipe(
+            tap(
+                response => {
+                    if(preProcess) {
+                        preProcess(response);
                     }
                     this.updateResponses(hideLoadPanel);
-                    return throwError(response);
-                }),
-            );
+                    this.updateSessionTimeout();
+                    if (!this.getPollForLoggedInUsersTimeout()) {
+                        this.pollForLoggedInUsers();
+                    }
+                    return response;
+                }
+            ),
+            catchError((response: HttpErrorResponse) => {
+                console.error('Server Request Error Response: ', response);
+                console.info('response: ', response.statusText);
+                if (response.status == 401 || response.statusText == 'Unauthorized') {
+                    let vari = this.getLanguage();
+                    if (!vari || !vari[0]) {
+                        vari = [];
+                        vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    }
+                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                }
+                this.updateResponses(hideLoadPanel);
+                return throwError(response);
+            }),
+        );
+    }
+
+    doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+    
+            if (!customHeader) customHeader = new HttpHeaders();
+    
+            const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+            })
+        });
+    }
+
+    doPutBlob(api: any, queryData: any, hideLoadPanel: any = null, customHeader: any = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+    
+            if (!customHeader) customHeader = new HttpHeaders();
+    
+            const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
+            return this.processPutResponse(putObservable, hideLoadPanel, () => {
+                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+            })
         });
     }
 
@@ -1257,7 +1329,37 @@ export class AngularDataService {
         );
     }
 
-    getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+    findCorrectiveAction(params: FindFormCorrectiveActionRequestDTO) {
+        return this.doPut<FindFormCorrectiveActionListResponseDTO>('find/correctiveAction', params).pipe(map(response => response.body));
+    }
+
+    findWorkOrderOperationStepsListFormView(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.doPut<GetGWorkOrderOperationStepsListResponseDTO>('find/getWorkOrderOperationStepsListFindForm', params).pipe(map(response => response.body));
+    }
+
+    // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+    //     return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
+    //         map(response => response.body)
+    //     );
+    //  }
+    getTmJobCodeList(params: GetTmJobCodeListRequestDTO) {
+        return this.doPut<GetTmJobCodeListResponseDTO>('tm/getTmJobCodeList', params).pipe(map(response => response.body));
+    }
+    getKeywordList(params: KeywordRequestDTO) {
+        return this.doPut<KeywordResponseDTO>('dm/getGKeyword', params).pipe(map(response => response.body));
+    }
+    getTmPersonnelClassListFindForm(params: PersonnelClassListRequestDTO) {
+        return this.doPut<PersonnelClassListResponseDTO>('cm/getPersonnelClassList', params).pipe(map(response => response.body));
+    }
+    
+    getTmPersonnelTypeList(params: PersonnelTypeListRequestDTO) {
+        return this.doPut<PersonnelTypeListResponseDTO>('cm/getPersonnelTypeList', params).pipe(map(response => response.body));
+    }
+
+    getPreventionControlList(params: PreventionControlListRequestDTO) {
+        return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
+    }
+   getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
         return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
             map(response => response.body)
         );
@@ -1275,6 +1377,9 @@ export class AngularDataService {
         );
     }
     
+
+
+       
 }
 
  

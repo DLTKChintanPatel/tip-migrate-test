@@ -6,15 +6,16 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { ToolTypeFindFormModule } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module';
+import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    DxCheckBoxModule,
     TipAttributeDirectivesModule,
-    ToolTypeFindFormModule,
+    GenericCodeMaintenanceQueryModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({
       states: [
         countryCodeQueryState

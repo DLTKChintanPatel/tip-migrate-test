@@ -13,7 +13,8 @@
     "convert-html": "gulp convert-html",
     "prebuild": "npm run convert-html",
     "build": "npm run ng-build",
-    "generate-find-form": "python ./generator/findFormGenerator.py"
+    "generate-find-form": "python ./generator/findFormGenerator.py",
+    "generate-code-maintenance": "python ./generator/codeMaintenanceGenerator.py"
   },
   "browser": {
     "net": false
@@ -75,6 +76,7 @@
     "moment": "^2.29.1",
     "morgan": "^1.10.0",
     "ngstorage": "^0.3.11",
+    "ngx-bootstrap": "^8.0.0",
     "normalize.css": "^8.0.1",
     "orgchart": "^2.1.1",
     "panzoom": "^9.4.2",

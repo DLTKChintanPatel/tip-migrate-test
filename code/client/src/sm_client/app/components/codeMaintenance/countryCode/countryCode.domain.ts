@@ -4,32 +4,37 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
+import { GCountryCode } from '../../../common/dataservice/domain/gCountryCode.model';
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 
-export type CountryCodeDomainEventTypes = 
-    'COUNTRY_CODE_RECORD_CHANGED' |
-    'CREATE_COUNTRY_CODE_RECORD' |
-    'CANCEL_COUNTRY_CODE_CHANGES' |
-    'SAVE_COUNTRY_CODE_CHANGES';
+export type CountryCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
+export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCountryCode, CountryCodeDomainEventTypes> {
     currentRecordIndex: number;
-    currentCountryCodeGridResults: (GCountryCode) [];
+    currentGridResults: (GCountryCode) [];
     recordEdited: boolean;
     currentSelectedRecord: GCountryCode;
     originalGridData: (GCountryCode) [];
     newRecord: boolean;
-    saveDataDisable: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
 
     constructor () {
         super();
+        this.buIndependent = true;
+        this.menuAccessKey = 'ACfrmAcCountryCode330';
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
         this.clear();
     }
 
@@ -49,17 +54,16 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         };
         this.recordEdited = false;
         this.newRecord = false;
-        this.saveDataDisable = true;
         this.originalGridData = [];
-        this.currentCountryCodeGridResults = [];
+        this.currentGridResults = [];
     }
 
     getOriginalGridData() {
         return this.originalGridData;
     }
 
-    getCurrentCountryCodeGridResults() {
-        return this.currentCountryCodeGridResults;
+    getCurrentGridResults() {
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
@@ -78,8 +82,8 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.originalGridData = originalGridData;
     }
 
-    setCurrentCountryCodeGridResults(currentCountryCodeGridResults: GCountryCode[]) {
-        this.currentCountryCodeGridResults = currentCountryCodeGridResults;
+    setCurrentGridResults(currentGridResults: GCountryCode[]) {
+        this.currentGridResults = currentGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: GCountryCode) {
@@ -92,6 +96,69 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
+    }
+
+    isBuIndependent() {
+        return this.buIndependent;
+    }
+
+    getMenuAccessKey() {
+        return this.menuAccessKey;
+    }
+
+    getTabInfoList() {
+        return this.tabInfoList;
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
+    getNewRecord(userData: any) {
+        return {
+            "whoModified": userData.loginId
+        };
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
+
+    isViewOnly() {
+        return this.viewOnly;
+    }
+
+    setRecordEdited(recordEdited: boolean) {
+        this.recordEdited = recordEdited;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
+    }
+
+    clearQueryData(){
+        this.queryData = {
+            active: true,
+            countryName: null,
+            countryCode: null
+        };
     }
 
 }

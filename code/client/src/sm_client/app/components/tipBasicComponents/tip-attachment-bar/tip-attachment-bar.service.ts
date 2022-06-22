@@ -19,7 +19,7 @@ import { TipAttachmentFileRef } from './tip-attachment-bar-maintenance/tip-attac
 import { TipAttachmentSettings } from './tip-attachment-bar.component';
 
 type SaveEachAttachmentResponse = (attachment: ExtendedTipAttachment) => any
-
+const ONE_MEGABYTE = 1048576;
 @Injectable({
   providedIn: 'root'
 })
@@ -138,8 +138,8 @@ export class TipAttachmentBarService {
     })
   }
 
-  redirectToUrl(attachment, vari) {
-    if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') === 0) {
+  redirectToUrl(attachment: ExtendedTipAttachment, vari) {
+    if (this.isAttachmentWebLink(attachment)) {
       window.open(attachment.filename);
     } else {
       this.copyToClipboard(attachment, vari);
@@ -160,6 +160,105 @@ export class TipAttachmentBarService {
     document.body.removeChild(textArea);
 
     this.messageDialogBoxService.show(filename, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].PATH_COPIED_TO_CLIPBOARD + ":");
+  }
+
+  
+  downloadFileAsLegacy(aFile: ExtendedTipAttachment, settings: TipAttachmentSettings) { // not same
+    let url = this.angularDataService.getBaseApiUrl() + "downloadAttachment";
+
+    if (aFile.page != null) {
+      url = url + `#page=${aFile.page}`;
+    }
+
+    let form = document.createElement("form");
+    form.method = "POST";
+    form.action = url;
+    form.encoding = "application/x-www-form-urlencoded";
+
+    if (aFile.page != null) {
+      form.target = "_blank";
+    }
+    if (!aFile.dmsn) {
+      aFile.dmsn = 0;
+    }
+
+    let hiddenField = document.createElement("input");
+    hiddenField.setAttribute("type", "hidden");
+    hiddenField.setAttribute("name", "moduleType");
+    hiddenField.setAttribute("value", settings.moduleType);
+    form.appendChild(hiddenField);
+
+    let keys: (keyof ExtendedTipAttachment)[] = ["atSn","atRev","businessUnit","dmsn","docRev","dmsnBusinessUnit"];
+
+    if(aFile.page != null) {
+      keys.push("page");
+    }
+
+    keys.forEach(key => {
+      hiddenField = document.createElement("input");
+      hiddenField.setAttribute("type", "hidden");
+      hiddenField.setAttribute("name", key);
+      hiddenField.setAttribute("value", aFile[key] + '');
+      form.appendChild(hiddenField);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+  }
+
+  async checkDmRecordBeforeDownload(attachment: ExtendedTipAttachment, vari) {
+    const header = vari[0].DOWNLOADING_DM_DOCUMENT;
+    let messageAction = this.enums.MESSAGE_DIALOG_BOX.YESNO;
+    let message = null; 
+    if (attachment.dmStatus == 'VD') {
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;
+      } else if (attachment.dmStatus == 'OBS') {
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
+      } else if (attachment.docSuperseded == 'T') {
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED;
+      } else if (attachment.dmsn && attachment.latestDmStatus != 'REL') {
+        message = vari[0].DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${attachment.dmsn}`);
+    }
+    
+    let action = this.enums.MESSAGE_DIALOG_BOX.YES;
+    if(message) {
+      action = await this.messageDialogBoxService.show(message, messageAction, header);
+    }
+    return action == this.enums.MESSAGE_DIALOG_BOX.YES;
+  }
+
+  async warmDmTemplate(attachment: ExtendedTipAttachment, vari) {
+    if (attachment.storeDoc != 'T' || !attachment.isDmTemplate) {
+      return;
+    }
+    await this.messageDialogBoxService.show(vari[0].LINKED_DM_TEMPLATE_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].DOWNLOADING_LINKED_DM_TEMPLATE);
+  }
+
+  async uploadSecuredFileSystemFile(aFile, existingAttachments: ExtendedTipAttachment[], settings: TipAttachmentSettings, next: (attachmentGrp: number) => any) {
+    if (existingAttachments.findIndex(attachment => attachment.filename == aFile.filename) != -1) {
+      const file = await aFile.fileHandle.getFile()
+      if (file.lastModified != aFile.initialLastModified) {
+        const attachmentUploadDTO: AttachmentUpdateRequestDTO = {};
+        attachmentUploadDTO.updateKind = "Update";
+        attachmentUploadDTO.atSn = aFile.atSn;
+        attachmentUploadDTO.atRev = aFile.atRev;
+        attachmentUploadDTO.moduleType = settings.moduleType;
+        attachmentUploadDTO.filename = aFile.filename;
+        attachmentUploadDTO.attachmentGrp = settings.attachmentGrp;
+        attachmentUploadDTO.storeFile = "T";
+        attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.dmsn = 0;
+        attachmentUploadDTO.businessUnit = aFile.businessUnit;
+        attachmentUploadDTO.docViewed = "F";
+        attachmentUploadDTO.proprietary = aFile.proprietary;
+        attachmentUploadDTO.reuseAttachGrp = settings.reuseAttachGrp ? settings.reuseAttachGrp : false;
+        const response = await this.angularDataService.updateAttachmentWithMultipart(file, attachmentUploadDTO, false).toPromise();
+        next(response.body.attachmentGrp);
+        return true;
+      }
+    }
+    return false;
   }
 
   // code for uploading file
@@ -190,7 +289,7 @@ export class TipAttachmentBarService {
 
     if (settings.maxAttachmentSize > 0) { // check if any of the attachment exceeds limit
       fileList.forEach(file => {
-        if (file.fileRef && file.fileRef.size > settings.maxAttachmentSize * 1048576) {
+        if (file.fileRef && file.fileRef.size > settings.maxAttachmentSize * ONE_MEGABYTE) {
           showAttachmentSizeWarning = true;
           showingAttachmentWarningForSize = file.fileRef.size;
         }
@@ -206,7 +305,7 @@ export class TipAttachmentBarService {
       }
 
       let size = showingAttachmentWarningForSize;
-      message = message.replace('%1%', `${Math.ceil(size / 1048576)}`);
+      message = message.replace('%1%', `${Math.ceil(size / ONE_MEGABYTE)}`);
       message = message.replace('%2%', `${settings.maxAttachmentSize}`);
       this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":");
       return false;
@@ -340,10 +439,14 @@ export class TipAttachmentBarService {
       });
   }
 
-  isAttachmentLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {
+  isAttachmentWebLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO | ExtendedTipAttachment) {
     return attachment.filename.startsWith('http://')
-      || attachment.filename.startsWith('https://')
-      || attachment.filename.indexOf('ftp://')
+    || attachment.filename.startsWith('https://')
+    || attachment.filename.indexOf('ftp://');
+  }
+
+  isAttachmentLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {
+    return this.isAttachmentWebLink(attachment)
       || attachment.filename.indexOf('file:///');
   }
 

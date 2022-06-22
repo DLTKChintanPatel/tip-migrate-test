@@ -18,6 +18,7 @@ import { FindFormCustomerResponseDTO } from '../../../../common/dataservice/dto/
 export class CustomerFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FindFormCustomerResponseDTO[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData:  CustomerFindFormData;
     customerNumberMRUValues: string[];
@@ -132,6 +133,7 @@ export class CustomerFindFormComponent implements OnInit {
     }
 
     customerGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -141,6 +143,7 @@ export class CustomerFindFormComponent implements OnInit {
     }
 
     showFindForm(type?: String, multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;

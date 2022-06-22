@@ -7,8 +7,6 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CountryCodeFindFormModule } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
-// import { WorkOrderFindFormModule } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
-import { WorkShiftFindFormModule } from '../../../common/findFormAngular/workShiftFindForm/workShiftFindForm.module';
 
 
 @NgModule({
@@ -18,7 +16,6 @@ import { WorkShiftFindFormModule } from '../../../common/findFormAngular/workShi
         DxCheckBoxModule,
         CommonModule,
         CountryCodeFindFormModule,
-        WorkShiftFindFormModule,
         UIRouterModule.forChild({
             states: [
                 manufacturerQueryState

@@ -1,34 +1,43 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import $log from 'hlog';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { first } from 'rxjs/operators'
 
 @Component({
     selector: 'tip-attachment-bar-dm-insert',
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
     styleUrls: ['./tip-attachment-bar-dm-insert.component.scss']
 })
-export class TipAttachmentBarDmInsertComponent implements OnInit {
+export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
     @Input() settings: TipAttachmentSettings;
     @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
 
     @ViewChild(DmDocumentFindFormComponent) dmDocumentFindForm: DmDocumentFindFormComponent;
-    @ViewChild('pageInputModal') pageInputModal: ElementRef<any>;
+    @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
     pageNumber: number | null;
     currentSelectedDm: DMDocumentDTO | null;
     linkingDmTemplate: boolean;
     userData: any;
+    modalRef: BsModalRef;
+    restoreTabIndex: Function;
 
-    constructor(dataService: DataService, private attachmentService: TipAttachmentBarService) {
+    constructor(dataService: DataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
         this.userData = dataService.getUser().getUserData()
+    }
+    ngOnDestroy(): void {
+        if (this.restoreTabIndex) {
+            this.restoreTabIndex();
+        }
     }
 
     ngOnInit(): void {
@@ -79,11 +88,25 @@ export class TipAttachmentBarDmInsertComponent implements OnInit {
     }
 
     closePageInput() {
-        hideModal(this.pageInputModal.nativeElement)
+        this.modalRef.hide();
     }
 
     getPage() {
-        showModal(this.pageInputModal.nativeElement)
+        this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+        this.modalRef = this.bsModalService.show(this.pageInputModal, {
+            class: "modal-sm",
+            keyboard: true,
+            ignoreBackdropClick: true,
+            animated: false
+        });
+        this.modalRef.onHidden
+            .pipe(first())
+            .subscribe(() => {
+                if (this.restoreTabIndex) {
+                    this.restoreTabIndex();
+                }
+                this.restoreTabIndex = null;
+            });
     }
 
     applyDm(params: ApplyDMTemplateRequestDTO) {

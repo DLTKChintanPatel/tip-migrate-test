@@ -18,6 +18,7 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 export class ReceiverFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: ReceiverFindFormDataType;
     dataService: DataService;
@@ -263,6 +264,7 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     receiverGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
