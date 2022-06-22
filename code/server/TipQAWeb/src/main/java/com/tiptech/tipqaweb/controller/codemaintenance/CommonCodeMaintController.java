@@ -2928,7 +2928,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "/api/getGtMaster", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/gt/getGtMaster", method = RequestMethod.PUT)
     public GtMasterResponseListDTO getGtMasterAPI(@RequestBody GtMasterRequestDTO req) {
         GtMasterResponseListDTO response = null;
         try {

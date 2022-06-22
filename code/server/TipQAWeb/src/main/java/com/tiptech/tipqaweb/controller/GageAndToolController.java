@@ -248,7 +248,7 @@ public class GageAndToolController {
         return response;
     }
 
-    @RequestMapping(value = "/api/saveOrUpdateGtmaster", method = RequestMethod.PUT)
+    @RequestMapping(value = "/api/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmasterAPI(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
         try {
