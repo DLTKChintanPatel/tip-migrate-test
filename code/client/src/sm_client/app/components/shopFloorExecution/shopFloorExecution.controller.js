@@ -1,4 +1,4 @@
-// LINT_TAG C346E08C324919215788E9766C8BCCB3A41D2B40D797FCAF2B3A45DB0E555A21
+// LINT_TAG 60DAD7D8DEA9FDA2E81E8CC98057E1F36980B1788F39E4D254A3A61D247EB59C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2116,7 +2116,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    validateSupervisor(scope = this, validateSuperviseOverride) {
+    validateSupervisor(scope = this, validateSuperviseOverride ) {
         if (scope.supervisorLoginId && scope.supervisorPassword) {
             let params = {
                 "loginId":                   scope.supervisorLoginId,
@@ -4401,6 +4401,13 @@ class ShopFloorExecutionController extends ComponentController {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
+
+        if (!this.domain.workOrderSerializable) {
+            if (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
 
         if (!this.ignoreActionItemValidationWhenCompleting) {
             let actionItem = this.getAnyOpenActionItem();
@@ -18778,9 +18785,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     carriageReturnPressed(scope = this, id, modalId) {
+        let isValidate = false;
         let idsOnCurrentModal = [];
         let currentModalAction = function() {};
         if (modalId === 'supervisorOverride') {
+            isValidate = true;
             idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
             currentModalAction = scope.validateSupervisor;
         } else if (modalId === 'witnessAuthenticate') {
@@ -18794,7 +18803,7 @@ class ShopFloorExecutionController extends ComponentController {
                 break;
             case idsOnCurrentModal[1]:
             case idsOnCurrentModal[2]:
-                currentModalAction(scope);
+                currentModalAction(scope, isValidate);
                 break;
             default:
                 $("#" + idsOnCurrentModal[0]).trigger("focus");
@@ -18803,9 +18812,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     tabPressed(scope = this, id, modalId) {
+        let isValidate = false;
         let idsOnCurrentModal = [];
         let currentModalAction = function() {};
         if (modalId === 'supervisorOverride') {
+            isValidate = true;
             idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
             currentModalAction = scope.validateSupervisor;
         } else if (modalId === 'witnessAuthenticate') {
@@ -18817,7 +18828,7 @@ class ShopFloorExecutionController extends ComponentController {
             case idsOnCurrentModal[1]:
                 break;
             case idsOnCurrentModal[2]:
-                currentModalAction(scope);
+                currentModalAction(scope, isValidate);
                 break;
             default:
                 break;
