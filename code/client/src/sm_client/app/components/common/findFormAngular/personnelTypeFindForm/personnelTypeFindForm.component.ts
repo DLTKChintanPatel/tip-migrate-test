@@ -1,0 +1,119 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
+
+@Component({
+  selector: 'tip-personnel-type-find-form',
+  templateUrl: './personnelTypeFindForm.html'
+}) 
+export class PersonnelTypeFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<TmPersonnelType[]>();
+    multiSelect: boolean = false;
+    findFormData: PersonnelTypeFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<TmPersonnelType> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    personnelTypeMRUValues: string[];
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "personnelTypeFindFormGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getPersonnelTypeListGridColumns(), 
+                this.multiSelect, 
+                this.personnelTypeGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getPersonnelTypeListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'personnelType',
+                "caption":   this.lang.PERSONNEL_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelTypeDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            },
+        ];
+
+        return columns;
+    }
+
+    findPersonnelType() {
+        this.gridInfo.gridData = [];
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "personnelType":     this.findFormData.personnelType,
+            "personnelTypeDesc": this.findFormData.personnelTypeDesc
+        };
+        this.angularDataService.getTmPersonnelTypeList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.personnelTypeList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    personnelTypeGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    personnelTypeGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type PersonnelTypeFindFormType = {
+    personnelType?: string;
+    personnelTypeDesc?: string;
+}

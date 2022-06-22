@@ -331,6 +331,8 @@ import { GetTmJobCodeListRequestDTO } from './dto/getTmJobCodeListRequestDTO.mod
 import { GetTmJobCodeListResponseDTO } from './dto/getTmJobCodeListResponseDTO.model';
 import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
 import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
+import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
+import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1344,6 +1346,13 @@ export class AngularDataService {
         return this.doPut<PersonnelClassListResponseDTO>('cm/getPersonnelClassList', params).pipe(map(response => response.body));
     }
     
+    getTmPersonnelTypeList(params: PersonnelTypeListRequestDTO) {
+        return this.doPut<PersonnelTypeListResponseDTO>('cm/getPersonnelTypeList', params).pipe(map(response => response.body));
+    }
+
+    getPreventionControlList(params: PreventionControlListRequestDTO) {
+        return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
+    }
 }
 
  
