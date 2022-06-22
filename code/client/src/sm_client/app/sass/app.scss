@@ -5202,6 +5202,10 @@ a.title, a > span.title {
   cursor: pointer;
 }
 
+.overflow-y-hidden {
+  overflow-y: hidden !important;
+}
+
 [hidden] {
   display: none !important;
 }

@@ -8,6 +8,8 @@ import { commonAJSProviders, rootScopeProvider, sharedAJSProviders } from './com
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { setTheme } from 'ngx-bootstrap/utils';
 
 @NgModule({
   imports: [
@@ -17,7 +19,8 @@ import { httpInterceptorProviders} from './common/dataservice/http-interceptor-p
     UIRouterUpgradeModule,
     CommonModule,
     FormsModule,
-    ComponentModule
+    ComponentModule,
+    ModalModule.forRoot(),
   ],
   providers: [
     rootScopeProvider, 
@@ -30,6 +33,7 @@ import { httpInterceptorProviders} from './common/dataservice/http-interceptor-p
 export class AppNgModule {
 
     constructor(private upgrade: UpgradeModule) {
+      setTheme("bs3");
     }
 
     public ngDoBootstrap() {

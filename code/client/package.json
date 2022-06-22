@@ -76,6 +76,7 @@
     "moment": "^2.29.1",
     "morgan": "^1.10.0",
     "ngstorage": "^0.3.11",
+    "ngx-bootstrap": "^8.0.0",
     "normalize.css": "^8.0.1",
     "orgchart": "^2.1.1",
     "panzoom": "^9.4.2",
