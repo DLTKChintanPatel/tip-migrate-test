@@ -18,6 +18,7 @@ import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/
 export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: CommodityFindFormDataType;
     dataService: DataService;
@@ -108,6 +109,7 @@ export class CommodityFindFormComponent implements OnInit {
     }
 
     commodityGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 

@@ -1,0 +1,25 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_PART_FAMILY}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findPartFamily()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="partFamilyGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPartFamily()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{lang.PART_FAMILY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.partFamily"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && partFamilyGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="partFamilyGridClickCancel()" 
+            (onOkClicked)="partFamilyGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

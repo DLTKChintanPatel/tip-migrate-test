@@ -1,0 +1,121 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+
+@Component({
+  selector: 'tip-part-group-find-form',
+  templateUrl: './partGroupFindForm.html'
+})
+
+export class PartGroupFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<GPartGroup[]>();
+    multiSelect: boolean = false;
+    findFormData: PartGroupFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<GPartGroup> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    partGroupMRUValues: string[];
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "partGroupListGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getPartGroupListGridColumns(), 
+                this.multiSelect, 
+                this.partGroupGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getPartGroupListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   this.lang.PART_GROUP,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partGroupDesc',
+                "caption":   this.lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    findPartGroup() {
+        this.gridInfo.gridData = [];
+        let params = {
+            "partGroup":    this.findFormData.partGroup,
+            "description":  this.findFormData.description,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.angularDataService.findPartGroupList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.partGroupList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    partGroupGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    partGroupGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type PartGroupFindFormType = {
+    partGroup?: string;
+    description?: string;
+}

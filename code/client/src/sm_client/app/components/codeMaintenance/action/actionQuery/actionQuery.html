@@ -1,41 +1,32 @@
 <!-- --ignore-html-conversion -->
-<div id="reporting" class="white-bk" style="padding:20px">
-    <div class="row" (keyup)="$event.keyCode == 13 && query()">
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].ACTION_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.query.actionCode" autocomplete="off" name="actionCode" capitalize="true"
+                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.actionCode" autocomplete="off" name="actionCode" capitalize="true"
                     (focus)="helpModalListener(vari[0].ACTION_CODE, 'Action_Code', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.actionCodeDesc" autocomplete="off"  name="actionCodeDesc"
+                    <input type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.actionCodeDesc" autocomplete="off"  name="actionCodeDesc"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6e9a99714b4b9e620d525acd5af04cacaa691940ac448354a9cf9d268b3b81ee:1')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="isReplacementAction" name="isReplacementAction" [(value)]="domain.query.isReplacementAction" text={{vari[0].REPLACEMENT_ACTION}}
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="isReplacementAction" name="isReplacementAction" [(value)]="domain.queryData.isReplacementAction" text={{vari[0].REPLACEMENT_ACTION}}
                         class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action')"></dx-check-box>
                 </div>
             </div>
         </div>
-        <div class="col-sm-6">
-            <div class="pull-right">
-                <label>
-                    <label style="margin-right: 10px;">
-                        <span *ngIf="showChildBUCheckBox()"><dx-check-box [(value)]="domain.query.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
-                    </label>
-                    <label>
-                        <dx-check-box [(value)]="domain.query.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
-                    </label>
-                </label>
-                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" (click)="query()">{{vari[0].OK}}</button>
-            </div>
-        </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>

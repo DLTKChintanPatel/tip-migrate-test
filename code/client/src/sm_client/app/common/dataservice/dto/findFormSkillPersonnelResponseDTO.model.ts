@@ -1,4 +1,4 @@
-import { SkillPersonnelDataDTO } from "../domain/skillPersonnelDataDTO.model";
+import { SkillPersonnelDataDTO } from "./skillPersonnelDataDTO.model";
 import { BaseDTO } from "./baseDTO.model";
 
 

@@ -7,6 +7,9 @@ import { CountryCodeListModule } from './countryCodeList/countryCodeList.module'
 import { CountryCodeFormViewModule } from './countryCodeFormView/countryCodeFormView.module';
 import { CountryCode }  from './countryCode.component';
 import { countryCodeState } from './countryCode.state';
+import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -17,7 +20,10 @@ import { countryCodeState } from './countryCode.state';
     }),
     CountryCodeQueryModule,
     CountryCodeListModule,
-    CountryCodeFormViewModule
+    CountryCodeFormViewModule,
+    GenericCodeMaintenanceModule,
+    GenericCodeMaintenanceHeaderButtonRowModule,
+    GenericCodeMaintenanceTabsModule
   ],
   declarations: [ CountryCode ],
   entryComponents: []

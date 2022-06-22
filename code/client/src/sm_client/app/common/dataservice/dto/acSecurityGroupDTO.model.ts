@@ -1,8 +1,6 @@
-import { BaseInterface } from "./baseInterface.model";
 
 
-
-export interface AcSecurityGroupDTO extends BaseInterface {
+export interface AcSecurityGroupDTO  {
      acSecurityGroupPk?: number;
      securityGroup?: string;
      securityDesc?: string;

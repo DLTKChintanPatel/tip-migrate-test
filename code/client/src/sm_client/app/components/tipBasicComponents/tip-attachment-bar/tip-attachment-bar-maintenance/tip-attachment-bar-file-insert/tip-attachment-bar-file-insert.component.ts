@@ -35,7 +35,7 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
     let filenameSplit = file.name.split(".");
     let fileExtension = filenameSplit[filenameSplit.length - 1];
     let imageFileExtension = ["png", "gif", "jpg", "jpeg", "bmp", "wmf"];
-    return imageFileExtension.indexOf(fileExtension) > -1;
+    return imageFileExtension.indexOf(fileExtension.toLowerCase()) > -1;
   }
 
   isEligibleToCheckImageDimension() {
@@ -57,8 +57,15 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
     });
   }
 
+  defaultMessageForInvalidDimension() {
+    let message: string = this.vari[0].THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS;
+    return message.replace("%1%", '' + this.settings.maxWidthSizeOfAttachment)
+      .replace("%2%", '' + this.settings.maxHeightSizeOfAttachment)
+  }
+
   showMessageForInvalidWidthAndHeight() {
-    this.messageDialogBoxService.show(this.settings.invalidWidthAndHeightMessage, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
+    const message = this.settings.invalidWidthAndHeightMessage ? this.settings.invalidWidthAndHeightMessage: this.defaultMessageForInvalidDimension();
+    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
   }
 
   fileSelected($event) {

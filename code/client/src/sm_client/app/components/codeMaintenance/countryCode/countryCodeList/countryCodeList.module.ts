@@ -3,11 +3,11 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { countryCodeListState } from './countryCodeList.state';
 import { CountryCodeList } from './countryCodeList.component';
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
-    GridModule,
+    GenericCodeMaintenanceListModule,
     UIRouterModule.forChild({
       states: [
         countryCodeListState

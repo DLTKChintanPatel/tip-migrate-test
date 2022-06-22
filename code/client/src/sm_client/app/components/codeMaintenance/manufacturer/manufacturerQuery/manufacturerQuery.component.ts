@@ -2,7 +2,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import $log from 'hlog';
-import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import DataService from '../../../../common/dataservice/dataService';
 import { ManufacturerQueryService } from './manufacturerQuery.service';
@@ -11,8 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { UIRouter } from '@uirouter/core';
 import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
-// import { WorkOrderFindFormComponent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { WorkShiftFindFormComponent } from '../../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component';
 
 @Component({
     selector: 'manufacturer-query',
@@ -27,7 +24,6 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
-    @ViewChild(WorkShiftFindFormComponent) temp : WorkShiftFindFormComponent;
 
     constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -106,13 +102,10 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     }
 
     openCountryCodeFindForm() {
-        // angular.element('#countryCodeQuery').modal('show');
-        // this.countryCodeFindFormComponent.showFindForm();
-        this.temp.showFindForm();
+        this.countryCodeFindFormComponent.showFindForm();
     }
 
     countryCodeGridClickOK(data) {
-        // this.domain.queryData.country = data[0].countryCode;
-        this.domain.queryData.country = data[0].workOrder;
+        this.domain.queryData.country = data[0].countryCode;
     }
 }
