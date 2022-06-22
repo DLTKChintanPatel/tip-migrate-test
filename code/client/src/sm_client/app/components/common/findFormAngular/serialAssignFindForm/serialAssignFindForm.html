@@ -1,0 +1,100 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_SERIAL_NUMBER_ASSIGN}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.INTERNAL_SERIAL_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findForm.serialNumber"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" list="partNumberMRUList" class="form-control input-sm" [(ngModel)]="findForm.partNumber" [disabled]="isPnDisabled"  name="none" autocomplete="off"/>
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+<!-- 
+                <datalist id="workOrderPnList">
+                    <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
+                </datalist> -->
+                <span (click)="!isPnDisabled && openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.WORK_ORDER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" list="workOrderMRUList" class="form-control input-sm" [(ngModel)]="findForm.workOrder" [disabled]="isWoDisabled"  name="none" autocomplete="off"/>
+                <datalist id="workOrderMRUList">
+                    <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                </datalist>
+                <span (click)="!isWoDisabled && openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.OPERATOR}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findForm.operator"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.DATE_OF_OPERATION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="date" max="2999-12-31" class="form-control input-sm " [(ngModel)]="findForm.dateOfOperation" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.LAST_OPERATION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findForm.lastOperation"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.CUSTOMER_SERIAL_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findForm.customerSn"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="serialAssign">{{lang.ASSET_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" validate-number class="form-control input-sm " [(ngModel)]="findForm.assetNumber" />
+            </div>
+        </div>     
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>
+
+<tip-work-order-find-form [lang]="lang"  (onOkClicked)="workOrderFindFormOkClicked($event)" (onCancelClicked)="showFindForm()"></tip-work-order-find-form>
+
+<tip-part-number-find-form [lang]="lang" (onOkClicked)="partNumberFindFormOkClicked($event)" (onCancelClicked)="showFindForm()"></tip-part-number-find-form>

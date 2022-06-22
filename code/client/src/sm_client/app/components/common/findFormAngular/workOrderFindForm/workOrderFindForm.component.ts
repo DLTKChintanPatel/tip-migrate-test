@@ -21,6 +21,7 @@ import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/d
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked = new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -316,6 +317,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     workOrderGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
         this.clearFields();
     }

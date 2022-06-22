@@ -322,7 +322,11 @@ import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseD
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
-// import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
+import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.mode';
+import { FindFormInspectionSkillLevelRequestDTO } from './dto/findFormInspectionSkillLevelRequestDTO.model';
+import { InspectionSkillLevelResponseDTO } from './dto/inspectionSkillLevelResponseDTO.model';
+import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignRequestDTO.model';
+import { FindFormSerialAssignResponseDTO } from './dto/findFormSerialAssignResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1253,11 +1257,23 @@ export class AngularDataService {
         );
     }
 
-    // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
-    //     return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
-    //         map(response => response.body)
-    //     );
-    //  }
+    getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+        return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
+            map(response => response.body)
+        );
+     }
+
+    getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
+        return this.doPut<InspectionSkillLevelResponseDTO>('find/getInspectionSkillLevelList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findSerialAssignList(params: FindFormSerialAssignRequestDTO) {
+        return this.doPut<FindFormSerialAssignResponseDTO>('find/getSerialAssign', params).pipe(
+            map(response => response.body)
+        );
+    }
     
 }
 
