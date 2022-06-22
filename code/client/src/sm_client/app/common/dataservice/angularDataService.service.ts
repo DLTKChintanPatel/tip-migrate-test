@@ -327,6 +327,9 @@ import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiv
 import { GetGWorkOrderOperationStepsListRequestDTO } from './dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { GetGWorkOrderOperationStepsListResponseDTO } from './dto/getGWorkOrderOperationStepsListResponseDTO.model';
 // import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
+import { GetAssetStatusListRequestDTO } from './dto/getAssetStatusListRequestDTO.model';
+import { GetAssetStatusListResponseDTO } from './dto/getAssetStatusListResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -1330,6 +1333,10 @@ export class AngularDataService {
     //         map(response => response.body)
     //     );
     //  }
+    
+    getAssetStatusList(params: GetAssetStatusListRequestDTO) {
+        return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
+    }
     
 }
 

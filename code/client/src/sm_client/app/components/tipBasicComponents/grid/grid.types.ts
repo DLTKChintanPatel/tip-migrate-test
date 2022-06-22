@@ -42,7 +42,10 @@ export type SortingConfig = {
     mode?: DxoSortingComponent["mode"]
 }
 export type SelectionConfig = {
-    mode?: DxoSelectionComponent["mode"]
+    mode?: DxoSelectionComponent["mode"];
+    allowSelectAll?: DxoSelectionComponent["allowSelectAll"];
+    selectAllMode?: DxoSelectionComponent["selectAllMode"];
+    showCheckBoxesMode?: DxoSelectionComponent["showCheckBoxesMode"];
 }
 export type PagingConfig = {
     enabled?: DxoPagingComponent["enabled"]
