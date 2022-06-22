@@ -1,4 +1,4 @@
-// LINT_TAG E446CC0F791C66B116E30AE2BF76725DA248C39B4D4EA5D99D3C8EBB40CCAD5A
+// LINT_TAG A745491144F5E89CA7D99D3E1CBF10DB949020FBB01414032F456F9FCC318A2A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2908,6 +2908,7 @@ class IpInspectResultController extends IpInspectController {
 
     closeHistoryModal() {
         this.findFormLoaded.ipNcHistory = false;
+        angular.element( "#historyModal" ).modal( "hide" );
     }
 
     canCreateConfiguration ( selectedRows ) {
