@@ -6,8 +6,7 @@
         <div class="col-md-8 col-sm-8 text-right">
             <button type="button" class="btn btn-primary" ng-disabled="!vm.canSubmit() || vm.screenReadOnly === true"
                 ng-click="vm.submitTransactions()">{{vm.vari[0].SUBMIT}}</button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.transactionGridData.length == 0"
-                ng-mousedown="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
+            <button type="button" class="btn btn-primary" ng-mousedown="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
         </div>
     </div>
 </div>
