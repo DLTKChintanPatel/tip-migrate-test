@@ -6,7 +6,7 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { CountryCodeFindFormModule } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
+import { PersonnelClassFindFormModule } from '../../../common/findFormAngular/personnelClassFindForm/personnelClassFindForm.module';
 
 
 @NgModule({
@@ -15,7 +15,7 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,
-        CountryCodeFindFormModule,
+        PersonnelClassFindFormModule,
         UIRouterModule.forChild({
             states: [
                 manufacturerQueryState
