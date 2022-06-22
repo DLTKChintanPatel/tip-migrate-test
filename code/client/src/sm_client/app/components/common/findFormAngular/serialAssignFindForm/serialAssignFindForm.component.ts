@@ -186,23 +186,19 @@ export class SerialAssignFindFormComponent implements OnInit {
     }
 
     openWorkOrderFindForm() {
-        this.clickCancel();
         this.workOrderFindFormComponent.showFindForm();
     }
 
     workOrderFindFormOkClicked(rows) {
         this.findForm.workOrder = rows[0].workOrder;
-        this.showFindForm();
     }
 
     openPartNumberFindForm() {
-        this.clickCancel();
         this.partNumberFindFormComponent.showFindForm();
     }
 
     partNumberFindFormOkClicked(rows) {
         this.findForm.partNumber = rows[0].partNumber;
-        this.showFindForm();
     }
 
     
