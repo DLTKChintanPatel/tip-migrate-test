@@ -1,3 +1,4 @@
+import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 
@@ -13,6 +14,7 @@ export class FindFormComponent implements AfterViewInit {
 	@Input() ignoreResize: boolean = false;
 	@Input() additionalTab: boolean = false;
 	@Input() additionalTabTitle: string;
+	@Input() gridOnlyFindForm: boolean = false;
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;
@@ -20,6 +22,8 @@ export class FindFormComponent implements AfterViewInit {
 	@ViewChild('listTabMenuItem', { static: false }) listTabMenuElement: ElementRef;
 	@ViewChild('additionalTab', { static: false }) additionalTabElement: ElementRef;
 	@ViewChild('additionalTabMenuItem', { static: false }) additionalTabMenuElement: ElementRef;
+	@ViewChild('gridOnly', { static: false }) gridOnlyElement: ElementRef;
+	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
 	constructor() {
 		
@@ -40,7 +44,8 @@ export class FindFormComponent implements AfterViewInit {
 	}
 
 	showFindForm() {
-		this.navigateToQueryTab();
+		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
+		else this.navigateToQueryTab();
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
@@ -48,56 +53,82 @@ export class FindFormComponent implements AfterViewInit {
 		($(this.findFormElement.nativeElement) as any).modal('hide');
 	}
 
-	hideListTab() {
+	private hideListTab() {
 		hideTabContent(this.listTabElement.nativeElement);
 		removeClassFromElement(this.listTabMenuElement.nativeElement, 'active');
 	}
 
-	hideQueryTab() {
+	private hideQueryTab() {
 		hideTabContent(this.queryTabElement.nativeElement);
 		removeClassFromElement(this.queryTabMenuElement.nativeElement, 'active');
 	}
 
-	hideAdditionalTab() {
+	private hideAdditionalTab() {
 		hideTabContent(this.additionalTabElement.nativeElement);
 		removeClassFromElement(this.additionalTabMenuElement.nativeElement, 'active');
 	}
 
-	showListTab() {
+	private showListTab() {
 		showTabContent(this.listTabElement.nativeElement);
 		addClassToElement(this.listTabMenuElement.nativeElement, 'active');
 	}
 
-	showQueryTab() {
+	private showQueryTab() {
 		showTabContent(this.queryTabElement.nativeElement);
 		addClassToElement(this.queryTabMenuElement.nativeElement, 'active');
 	}
 
-	showAdditionalTab() {
+	private showAdditionalTab() {
 		showTabContent(this.additionalTabElement.nativeElement);
 		addClassToElement(this.additionalTabMenuElement.nativeElement, 'active');
 	}
 
+	private showGridOnly() : void {
+		showTabContent(this.gridOnlyElement.nativeElement);
+		addClassToElement(this.gridOnlyMenuElement.nativeElement, 'active');
+	}
+
 	navigateToQueryTab() {
-		if (this.additionalTab) {
-			this.hideAdditionalTab();
+		if(!this.gridOnlyFindForm) {
+			if (this.additionalTab) {
+				this.hideAdditionalTab();
+			}
+			this.hideListTab();
+			this.showQueryTab();
+		} else {
+			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
-		this.hideListTab();
-		this.showQueryTab();
 	}
 
 	navigateToListTab() {
-		if (this.additionalTab) {
-			this.hideAdditionalTab();
+		if(!this.gridOnlyFindForm) {
+			if (this.additionalTab) {
+				this.hideAdditionalTab();
+			}
+			this.hideQueryTab();
+			this.showListTab();
+		} else {
+			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
-		this.hideQueryTab();
-		this.showListTab();
 	}
 
 	navigateToAdditionalTab() {
+		if(!this.gridOnlyFindForm && this.additionalTab) {
+			this.hideQueryTab();
+			this.hideListTab();
+			this.showAdditionalTab();
+		} else {
+			$log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
+		}
+	}
+
+	populateGridOnlyFindForm() : void {
 		this.hideQueryTab();
 		this.hideListTab();
-		this.showAdditionalTab();
+		if (this.additionalTab) {
+			this.hideAdditionalTab();
+		}
+		this.showGridOnly();
 	}
 
 }
