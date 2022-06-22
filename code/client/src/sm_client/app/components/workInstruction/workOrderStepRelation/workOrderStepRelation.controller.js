@@ -1,4 +1,4 @@
-// LINT_TAG 35517B09714978FA60390A6A45E1A8C1436440AF871EC2342800C085FE7E9CAD
+// LINT_TAG C7EDF668C6CD519D4615B2F8F7F858095BA8D2F2278B1270583EC6CB4804EAF7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -717,6 +717,14 @@ class WOOpStepRelController extends WorkInstructionController {
             && super.isOperationStepOnHold(operationStep);
     }
 
+    isEditableBasedOnHoldStep (operationSteps ) {
+        if (!operationSteps) {
+            operationSteps = lodash.get(this.domain, "workInstructions.selectedOperationStep", null);
+        }
+        return (this.domain.workInstructions && this.domain.workInstructions.queryType == 'routing') || ((!lodash.get(operationSteps, "gworkOrderOperStepsPk", 0)
+                    || !this.isOperationStepOnHold(operationSteps)));
+    }
+
     woGetListGridConfigs() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -749,6 +757,7 @@ class WOOpStepRelController extends WorkInstructionController {
             e.component.columnOption("alternateGrp", "visible", flag);
             e.component.columnOption("alternateGrp", "showInColumnChooser", flag);
         };
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (self.opRecordedEdited == false) {
@@ -810,7 +819,8 @@ class WOOpStepRelController extends WorkInstructionController {
             $log.info('onEditingStart', e);
             if ((self.opRecordedEdited == true && e.key != self.selectedStep)
             || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
-            || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')) {
+            || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
+            || !this.isEditableBasedOnHoldStep()) {
                 e.cancel = true;
             }
         };
@@ -1094,7 +1104,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey) || !this.isEditableBasedOnHoldStep (this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1269,7 +1279,7 @@ class WOOpStepRelController extends WorkInstructionController {
     workCenterFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey) || !this.isEditableBasedOnHoldStep (this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1297,7 +1307,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openDepartmentFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey) || !this.isEditableBasedOnHoldStep (this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);

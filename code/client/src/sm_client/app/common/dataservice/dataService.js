@@ -1,4 +1,4 @@
-// LINT_TAG 783EA054C0DC6836F7F3FC16C6DC414175FFF63AB2656384798B341F1CA0E8D9
+// LINT_TAG 26ED50C4CFF3F01588B9D1EBC0E7154A24F64582076B390F5139F7BF5F26C3C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11099,6 +11099,14 @@ class DataService {
 
     checkWhoRespInternal(params) {
         return this.doPut('checkWhoRespInternal', params);
+    }
+
+    getExcludedLocationCodeList(params) {
+        return this.doPut('tcm/getExcludedLocationCodeList', params);
+    }
+
+    getParentAndChildBuList(params) {
+        return this.doPut('getParentAndChildBuList', params);
     }
 
     static factory($q, $http, restService) {

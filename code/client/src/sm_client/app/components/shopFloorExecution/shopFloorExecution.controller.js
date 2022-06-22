@@ -1,4 +1,4 @@
-// LINT_TAG 8F47F9379A4802FDAA12ABC7C660F3FAB7629F9381B3F50C09834222DB83FB21
+// LINT_TAG 60DAD7D8DEA9FDA2E81E8CC98057E1F36980B1788F39E4D254A3A61D247EB59C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1612,7 +1612,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "workOrder":              selectedWorkOrderData.workOrder,
                 "routeRev":               selectedWorkOrderData.routeRev,
                 "businessUnit":           selectedWorkOrderData.businessUnit,
-                "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+                "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
                 "partNumber":             selectedWorkOrderData.partNumber,
                 "planNumber":             selectedWorkOrderData.planNumber,
                 "planRevision":           selectedWorkOrderData.planRevision,
@@ -2116,7 +2116,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    validateSupervisor(scope = this, validateSuperviseOverride) {
+    validateSupervisor(scope = this, validateSuperviseOverride ) {
         if (scope.supervisorLoginId && scope.supervisorPassword) {
             let params = {
                 "loginId":                   scope.supervisorLoginId,
@@ -2898,7 +2898,7 @@ class ShopFloorExecutionController extends ComponentController {
         let elementIdList = this.getPieceLevelElementList();
         if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                 "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -4387,7 +4387,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":     groupManagementInfo.workOrder,
             "routeRev":      groupManagementInfo.routeRev,
             "businessUnit":  this.userData.businessUnit,
-            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
             "partNumber":    groupManagementInfo.partNumber,
             "planNumber":    groupManagementInfo.planNumber,
             "planRevision":  groupManagementInfo.planRevision
@@ -5186,7 +5186,7 @@ class ShopFloorExecutionController extends ComponentController {
             let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit,
+                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                     "stepSn":       stepSn
                 };
                 this.shopFloorExecutionService.getWorkOrderOperationStep(params).then(data => {
@@ -6740,8 +6740,9 @@ class ShopFloorExecutionController extends ComponentController {
 
         if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
-                "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                "businessUnit": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.businessUnit :
+                    this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
+                "stepSn": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
                 let message = data.message;
@@ -6839,15 +6840,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedElementsDataAll(snTransHistSn, groupManagementInfo, fromCompletion) {
-        let stepSn;
+        let stepSn, businessUnit;
         if (groupManagementInfo) {
             stepSn = groupManagementInfo.stepSn;
+            businessUnit = groupManagementInfo.businessUnit;
         } else {
             stepSn = this.domain.currentOperationInfo.woOperationStepRecord.stepSn;
+            businessUnit = this.domain.currentOperationInfo.woOperationStepRecord.businessUnit;
         }
         if (stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": businessUnit,
                 "stepSn":       stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -7400,9 +7403,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMinStepSn(groupManagementInfo) {
         let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
+        let businessUnit = this.objectIsEmpty(groupManagementInfo) ?
+            this.domain.currentOperationInfo.woOperationStepRecord.businessUnit : groupManagementInfo.businessUnit;
         if (stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": businessUnit,
                 "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -9081,7 +9086,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit
             };
 
             this.dataService.getOperationNotes(request)
@@ -17149,10 +17154,12 @@ class ShopFloorExecutionController extends ComponentController {
 
             let stepSn = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn
                 : (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+            let businessUnit = !this.objectIsEmpty(groupManagementInfo) ?
+                groupManagementInfo.businessUnit : this.domain.currentOperationInfo.woOperationStepRecord.businessUnit;
 
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit,
+                    "businessUnit": businessUnit,
                     "stepSn":       this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn
                 };
                 return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -18771,9 +18778,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     carriageReturnPressed(scope = this, id, modalId) {
+        let isValidate = false;
         let idsOnCurrentModal = [];
         let currentModalAction = function() {};
         if (modalId === 'supervisorOverride') {
+            isValidate = true;
             idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
             currentModalAction = scope.validateSupervisor;
         } else if (modalId === 'witnessAuthenticate') {
@@ -18787,7 +18796,7 @@ class ShopFloorExecutionController extends ComponentController {
                 break;
             case idsOnCurrentModal[1]:
             case idsOnCurrentModal[2]:
-                currentModalAction(scope);
+                currentModalAction(scope, isValidate);
                 break;
             default:
                 $("#" + idsOnCurrentModal[0]).trigger("focus");
@@ -18796,9 +18805,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     tabPressed(scope = this, id, modalId) {
+        let isValidate = false;
         let idsOnCurrentModal = [];
         let currentModalAction = function() {};
         if (modalId === 'supervisorOverride') {
+            isValidate = true;
             idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
             currentModalAction = scope.validateSupervisor;
         } else if (modalId === 'witnessAuthenticate') {
@@ -18810,7 +18821,7 @@ class ShopFloorExecutionController extends ComponentController {
             case idsOnCurrentModal[1]:
                 break;
             case idsOnCurrentModal[2]:
-                currentModalAction(scope);
+                currentModalAction(scope, isValidate);
                 break;
             default:
                 break;

@@ -1,4 +1,4 @@
-// LINT_TAG C8D810226C8536AA53065B905F61910D6666DDA9D3BA8A6ACA25BB1BFAD77896
+// LINT_TAG 611B3074219AFA377F2598E394DFD0E645BF1FD6929632B9694BFB31478F20D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6764,6 +6764,7 @@ class AppController extends ComponentController {
     openClockOnOffModal() {
         this.setInfoForExternalDataSend();
         this.getPwadmin().then(() => {
+            this.domain.sfePwAdmin = this.sfePwadmin;
             runMultiClock(this, true);
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 7FC08319A94EE28DEC076E7ECFC261EDA3C7B579B64C71F870780C330FF9E6D9
+// LINT_TAG 6A1A068A5D1240BD532DC5E6262C0AF68AB5EF8531461904E8F6E7EC25C492BF
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,9 +21,11 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillLevelRelationListGenericName = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
         this.operationCodeSkillRelationListData = [];
         this.domain.saveDataDisable = true;
+        this.currentBuData = {};
+        this.deleteDisbaleForSkillLevelBu = true;
         //this.gridConfig = this.getGridConfig();
         this.initializeVariables();
-        this.loadData();
+        this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self_.vari = self.dataService.returnLanguage();
@@ -106,24 +108,55 @@ class OperationCodeSkillLevelController extends OperationCodeController {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
+        gridConfig.onSelectionChanged = ( e ) => {
+            if (e.selectedRowsData[0].gOperationToSkill.businessUnit == this.userData.businessUnit) {
+                this.deleteDisbaleForSkillLevelBu = false;
+            } else {
+                this.deleteDisbaleForSkillLevelBu = true;
+            }
+        };
+
         gridConfig.stateStoring = initGridStateStoring( self, self.operationCodeSkillLevelRelationListGridContainer, self.operationCodeSkillLevelRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.operationCodeSkillLevelRelationListGridContainer, self.operationCodeSkillLevelRelationListGenericName, self.operationCodeSkillLevelRelationListGridConfig, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
     }
+    getParentOrChildBuAndLoadData (businessUnit) {
+        let params = {
+            "businessUnit": businessUnit
+        };
+        this.operationCodeSkillLevelRelationService.getParentAndChildBuList(params).then( data =>{
+            this.currentBuData = data;
+            this.loadData();
+        });
+    }
 
+    disabledButton() {
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = true;
+        if ( !this.domain.accessType ) {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        }
+    }
+    deleteDisable() {
+        return this.screenIsViewOnly || this.deleteDisbaleForSkillLevelBu
+            || (!this.operationCodeSkillRelationListData || this.operationCodeSkillRelationListData.length == 0);
+    }
     loadSkillLevelRelationList () {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
-            this.domain.saveDataDisable = true;
-            if ( !this.domain.accessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.$state.go( 'error', { "data": this.warningMessage } );
+            this.disabledButton();
+        } else if ( this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit) {
+            if (this.currentBuData.parentChildBuList.indexOf( this.domain.currentSelectedOperationRecord.businessUnit ) == -1) {
+                this.screenIsViewOnly = true;
+            } else if (this.currentBuData.parentBu) {
+                this.screenIsViewOnly = true;
             }
+            this.disabledButton();
         }
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
@@ -161,7 +194,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             let duplicateSkill = "";
             parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
                 for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
-                    if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel ) {
+                    if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel
+                        && selectedRows[j].businessUnit == this.operationCodeSkillRelationListData[i].gOperationToSkill.businessUnit) {
                         isSkillLevelExist = true;
                         duplicateSkill = selectedRows[j].skillLevel;
                         break parentLoop;

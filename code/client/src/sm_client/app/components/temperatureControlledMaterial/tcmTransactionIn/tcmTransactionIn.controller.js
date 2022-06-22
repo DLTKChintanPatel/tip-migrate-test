@@ -1,4 +1,4 @@
-// LINT_TAG D8F587E14CB7AFA7A41EA1BC9A4221FAC3CF942A936EB9C55D178CE32462FF6
+// LINT_TAG 9FE3C52E9A63FDACDC1AE9C1C188EB97B7F009C3C929FFC6A60BD6E4380286A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -533,11 +533,8 @@ class TcmTransactionInController extends ComponentController {
                                     }
                                 } else {
                                     if (this.tcmSetup.autoGenLabel == 'T') {
-                                        if (data.transactionPkList) {
-                                            this.printSheet(data.transactionPkList);
-                                        }
-                                        if (data.transactionOutSnList) {
-                                            this.printOutSheetList(data.transactionOutSnList);
+                                        if (data.transactionPkList || data.transactionOutSnList) {
+                                            this.printSheet(data.transactionPkList, data.transactionOutSnList);
                                         }
                                     }
                                     this.resetScreen();
@@ -928,17 +925,16 @@ class TcmTransactionInController extends ComponentController {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) && this.transactionGridData.length;
     }
 
-    printSheet(transactionPkList) {
-        let transactionIdList = transactionPkList.map(id => id.toString());
-        transactionIdList.forEach(transact => {
-            let params = {
-                "businessUnit":      this.userData.businessUnit,
-                "transactionIdList": [],
-                "transactionId":     transact,
-                "rStatus":           null,
-            };
-            return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
-        });
+    printSheet(transactionPkList, transactionSnListOut) {
+        let transactionIdList = transactionPkList ? transactionPkList.map(id => id.toString()) : null;
+        let transactionOutSnList = transactionSnListOut ? transactionSnListOut.map(sn => sn.toString()) : null;
+        let params = {
+            "businessUnit":         this.userData.businessUnit,
+            "transactionIdList":    transactionIdList,
+            "transactionOutSnList": transactionOutSnList,
+            "rStatus":              null
+        };
+        return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
     }
 
     openAssetNumberFindForm() {
@@ -1187,18 +1183,6 @@ class TcmTransactionInController extends ComponentController {
         } else {
             return null;
         }
-    }
-
-    printOutSheetList(transactionSnList) {
-        transactionSnList.forEach(sn => this.printOutSheet(sn));
-    }
-
-    printOutSheet(transactionSn) {
-        let params = {
-            "transactionSn": transactionSn,
-            "businessUnit":  this.userData.businessUnit
-        };
-        return downloadFileFromServer('PUT', 'label/printBondingMaterialLabel', params);
     }
 }
 
