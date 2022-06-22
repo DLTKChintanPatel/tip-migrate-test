@@ -11,7 +11,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent } from '../workOrderFindForm/workOrderFindForm.component';
 import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
-import { dateToFrmtDate } from '../../../../utils/dateUtils';
 
 
 @Component({
@@ -132,7 +131,6 @@ export class SerialAssignFindFormComponent implements OnInit {
     queryFindFormData() {
         // Add query method here
         this.gridInfo.gridData = [];
-        this.findFormComponent.navigateToListTab();
 
         if ( this.findForm.workOrder ) {
             this.dataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
@@ -159,6 +157,7 @@ export class SerialAssignFindFormComponent implements OnInit {
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.serialAssignList;
+                this.findFormComponent.navigateToListTab();
             }
         } );
     }
