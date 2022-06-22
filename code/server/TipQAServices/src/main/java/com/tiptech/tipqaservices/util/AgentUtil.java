@@ -1,4 +1,4 @@
-// LINT_TAG DE431423CA7D7B71908636D5523DC426BF1DA7E801D1D89F5C6DAA81A705F63E
+// LINT_TAG 5AC3A1324BB76CA6058C4A14C97A2342D5AA89C5CD3195D17024D19789012CF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.domain.TAutoSampOptions;
 import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
+import com.tiptech.tipqadatamodel.domain.TLaborDataSyncOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
 import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.domain.TRIWarningOptions;
@@ -230,6 +231,10 @@ public class AgentUtil {
                         TAutoSampOptions autoSampOptions = agent.getAgentOptions().autoSampOptions;
                         scheduleType = autoSampOptions.scheduleType;
                         break;
+                    case "LaborDataSync":
+                        TLaborDataSyncOptions laborDataSyncOptions = agent.getAgentOptions().laborDataSyncOptions;
+                        scheduleType = laborDataSyncOptions.scheduleType;
+                        break;
                     default:
                         break;
                 }
@@ -288,6 +293,10 @@ public class AgentUtil {
                     case "AUTOSAMP":
                         TAutoSampOptions autoSampOptions = agent.getAgentOptions().autoSampOptions;
                         scheduleInterval = autoSampOptions.scheduleInterval;
+                        break;
+                    case "LaborDataSync":
+                        TLaborDataSyncOptions laborDataSyncOptions = agent.getAgentOptions().laborDataSyncOptions;
+                        scheduleInterval = laborDataSyncOptions.scheduleInterval;
                         break;
                     default:
                         break;

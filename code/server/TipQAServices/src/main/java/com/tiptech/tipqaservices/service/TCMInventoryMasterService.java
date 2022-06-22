@@ -1,4 +1,4 @@
-// LINT_TAG 5DBC25CDC6077594FC644809B1CFCD60D725B6226D7A7EAF0BAD67D766E75CB8
+// LINT_TAG 569B7DAC3F20A4625EF507948AFBF97BD7E57D1B50013D09758A33B442C57E61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryMassUpdateRespObj;
@@ -143,6 +144,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -170,7 +172,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.SortedMap;
 import java.util.StringJoiner;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -303,6 +307,9 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+    
+    @Autowired
+    private TemperatureControlledMaterialService temperatureControlledMaterialService;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -1903,17 +1910,20 @@ public class TCMInventoryMasterService {
         String webAppContextPath = context.getRealPath("");
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         String compiledReportFilePath = "";
+        String compiledReportFilePathForOutTransaction = "";
         if(bu.getUseCode39Extended().equals("F")){
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReport.jasper";
+            compiledReportFilePathForOutTransaction = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "BondingMaterialLabelReport.jasper";
         }
         else{
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReportWithExtended.jasper";
+            compiledReportFilePathForOutTransaction = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "BondingMaterialLabelReportWithExtended.jasper";
         }
 
         if(request.getTransactionId() != null){
             response = this.fillMaterialLabel(compiledReportFilePath, request);
         }else {
-            response = this.fillMaterialMultipleLabel(compiledReportFilePath, request);
+            response = this.fillMaterialMultipleLabel(compiledReportFilePath, compiledReportFilePathForOutTransaction, request);
         }
 
         return response;
@@ -2017,91 +2027,112 @@ public class TCMInventoryMasterService {
         }
         return response;
     }
+    
+    public Pair<String, JasperPrint> fillMaterialLabelForInTransactions(String compiledReportFilePath, String transactionId,
+                                                   MaterialInfoRequestDTO request) throws JRException {
+        List<MaterialLabel> labelContents = new ArrayList<>();
 
-    public ReportResponseDTO fillMaterialMultipleLabel(String compiledReportFilePath, MaterialInfoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        MaterialLabel label = new MaterialLabel();
+        MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()), 
+                request.getBusinessUnit());
+        label.setLotCode(materialLabelInfo.getLotCode());
+
+        if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
+            label.setManufacturer(request.getBusinessUnit());
+        }
+        else {
+            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || 
+                    materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
+                label.setManufacturer(materialLabelInfo.getSupplier());
+            }
+            else {
+                label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
+            }
+        }
+        label.setWorkOrder(StringHelper.isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : 
+                materialLabelInfo.getWorkOrder());
+        label.setPartNumber(materialLabelInfo.getPartNumber());
+        label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
+
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        if (materialLabelInfo.getExpiresAt() != null){
+            Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
+            String expirationDate = df.format(date);
+            label.setExpirationDate(expirationDate);
+        }
+        else {
+            label.setExpirationDate("-");
+        }
+
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        if (materialLabelInfo.getInAt() != null) {
+            String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
+            label.setDateOfInventory(dateOfInventory);
+        }
+        else {
+            label.setDateOfInventory("-");
+        }
+        label.setContainer(materialLabelInfo.getContainerCode());
+        label.setDescription(materialLabelInfo.getDescription());
+        Date printDate = dateUtils.getCurrentUTCDate();
+        label.setDate(df.format(printDate));
+        String remainingRoomMinutes = "0";
+        if (materialLabelInfo.getRemainingRoomMinutes() != null){
+            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString();
+        }
+        label.setRemainingRoomMinutes(remainingRoomMinutes + " minutes.");
+        String qrCodeString = "";
+        qrCodeString += "PN:" + label.getPartNumber() + "; ";
+        qrCodeString += "RR:" + label.getLotCode() + "; ";
+        qrCodeString += "SN:" + label.getContainer() + "; ";
+        qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
+        qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
+        qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
+        label.setQrCode(qrCodeString);
+
+        labelContents.add(label);
+        JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
+        Map parameters = new HashMap();
+        parameters.put("labelData", materialLabelDataSource);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
+        
+        return new Pair<>(label.getInventoryItemNumber(), jasperPrint);
+    }
+
+    public ReportResponseDTO fillMaterialMultipleLabel(String compiledReportFilePath,
+                                                       String compiledReportFilePathForOutTransaction,
+                                                       MaterialInfoRequestDTO request) 
+            throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
+        SortedMap<String, JasperPrint> sortedJasperPrint = new TreeMap<>();
         List<String> transactionIdList = request.getTransactionIdList();
         long start = System.currentTimeMillis();
-        String inventoryNumber = "";
+        Pair<String, JasperPrint> resultPair;
 
-        for(String transactionId : transactionIdList) {
-            List<MaterialLabel> labelContents = new ArrayList<>();
-
-            MaterialLabel label = new MaterialLabel();
-            MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()), request.getBusinessUnit());
-            label.setLotCode(materialLabelInfo.getLotCode());
-
-            if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
-                label.setManufacturer(request.getBusinessUnit());
+        if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
+            for(String transactionId : transactionIdList) {
+                resultPair = fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request);
+                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
             }
-            else {
-                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals(userInfo.getDefaultSiteCode())){
-                    label.setManufacturer(materialLabelInfo.getSupplier());
-                }
-                else {
-                    label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
-                }
+        }
+        
+        if (request.getTransactionOutSnList() != null && !request.getTransactionOutSnList().isEmpty()) {
+            TcmBondingMaterialLabelInformationRequestDTO bondingMaterialLabelDTO = new TcmBondingMaterialLabelInformationRequestDTO();
+            bondingMaterialLabelDTO.setBusinessUnit(request.getBusinessUnit());
+            for (String transactionSerial : request.getTransactionOutSnList()) {
+                bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
+                resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO);
+                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
             }
-            label.setWorkOrder(StringHelper.isNullorEmpty(materialLabelInfo.getWorkOrder()) ? "-" : materialLabelInfo.getWorkOrder());
-            label.setPartNumber(materialLabelInfo.getPartNumber());
-            label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
-
-            inventoryNumber = label.getInventoryItemNumber();
-
-            DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-            if (materialLabelInfo.getExpiresAt() != null){
-                Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-                String expirationDate = df.format(date);
-                label.setExpirationDate(expirationDate);
-            }
-            else {
-                label.setExpirationDate("-");
-            }
-
-            df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-            if (materialLabelInfo.getInAt() != null) {
-                String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
-                label.setDateOfInventory(dateOfInventory);
-            }
-            else {
-                label.setDateOfInventory("-");
-            }
-            label.setContainer(materialLabelInfo.getContainerCode());
-            label.setDescription(materialLabelInfo.getDescription());
-            Date printDate = dateUtils.getCurrentUTCDate();
-            label.setDate(df.format(printDate));
-            String remainingRoomMinutes = "0";
-            if (materialLabelInfo.getRemainingRoomMinutes() != null){
-                remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString();
-            }
-            label.setRemainingRoomMinutes(remainingRoomMinutes + " minutes.");
-            String qrCodeString = "";
-            qrCodeString += "PN:" + label.getPartNumber() + "; ";
-            qrCodeString += "RR:" + label.getLotCode() + "; ";
-            qrCodeString += "SN:" + label.getContainer() + "; ";
-            qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
-            qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
-            qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
-            //label.setQrCode(materialLabelInfo.etQrCode());
-            label.setQrCode(qrCodeString);
-
-            //label.setRemainingRoomMinutes(materialLabelInfo.getRemainingRoomMinutes());
-
-            labelContents.add(label);
-            JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
-            Map parameters = new HashMap();
-            parameters.put("labelData", materialLabelDataSource);
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
-            if(jasperPrint != null) {
-                reportList.add(jasperPrint);
-            }
+        }
+        
+        for (Map.Entry<String, JasperPrint> inventoryJasperPair : sortedJasperPrint.entrySet()) {
+            reportList.add(inventoryJasperPair.getValue());
         }
 
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-
-        String split[] = inventoryNumber.split("/");
-        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+        String fileName = "Transactions";
         reportService.exportToPdf(reportList, response,  fileName + ".pdf");
         return response;
     }

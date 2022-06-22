@@ -1,4 +1,4 @@
-// LINT_TAG A6833FF63537382026A32B707630EEA958A607BBD3FBEF1E621E729C3FB8876E
+// LINT_TAG 40DE7038717A98EB220EC4C5EC027D7A9383A7C344E64266F3E86F404A4A459F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2481,6 +2481,9 @@ public class ReceivingInspectionService {
                             periodDate = currentDate.plusYears(riCriteria.getFrequency());
                         }
                     } else if ("Q".equals(riCriteria.getPeriodType())) {
+                        if(riCriteria.getQuantity() == null) {
+                            riCriteria.setQuantity(new BigDecimal(0L));
+                        }
                         if(riCriteria.getQuantityCount() == null) {
                             riCriteria.setQuantityCount(new BigDecimal(0L));
                         }
@@ -2500,6 +2503,9 @@ public class ReceivingInspectionService {
                     } else if ("E".equals(riCriteria.getPeriodType())) {
                         if(riCriteria.getQuantity() == null) {
                             riCriteria.setQuantity(new BigDecimal(0L));
+                        }
+                        if(riCriteria.getQuantityCount() == null) {
+                            riCriteria.setQuantityCount(new BigDecimal(0L));
                         }
                         int qtyCompare = riCriteria.getQuantity().compareTo(new BigDecimal(0L));
                         if (qtyCompare > 0) {

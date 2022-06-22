@@ -514,7 +514,7 @@ public class ReceivingDAO extends BaseDAO {
         riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
-            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
+            GVendor supplier = gVendorDAO.getActiveGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
             if (supplier != null) {
                 if (supplier.getVLastRec() == null) {
                     supplier.setVLastRec(riRecord.getDateRec());

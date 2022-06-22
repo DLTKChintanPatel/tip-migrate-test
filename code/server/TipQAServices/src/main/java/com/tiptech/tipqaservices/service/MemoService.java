@@ -1,4 +1,4 @@
-// LINT_TAG 906E051FDE69003D8859F799481FD2B52B0CBFD41C28155C7CDFE69B75128E6B
+// LINT_TAG 26317BACF2AE8D5CE4C3D6B2A2518C80AE522835C4773D084566CC816FF9BF79
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -57,13 +57,19 @@ public class MemoService {
         logger.debug("Getting memo text hist.");
         return getMemoText(req, businessUnit, true);
     }
-    
+
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory) {
+        return getMemoText(req, businessUnit, useHistory, null);
+    }
+
+    public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory, Session session) {
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
         }
      
-        MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
+        MemoTextIntfc memoTextIntfc = session != null 
+                ? memosDAO.getMemoText(session, businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory)
+                : memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
 
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
@@ -288,6 +294,13 @@ public class MemoService {
             }
         }
         return memoResponseDTO;
+    }
+
+    public long saveMemo(Session session, String moduleType, String businessUnit, String text, Long mtsn) throws Exception {
+        long mtsn1 = session != null ?
+                memosDAO.updateMemo(session, moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L))
+                : memosDAO.updateMemo(moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L));
+        return mtsn1;
     }
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {

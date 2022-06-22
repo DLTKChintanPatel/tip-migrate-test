@@ -1,4 +1,4 @@
-// LINT_TAG 708BF8670F837DF66344B6BA9657F410F1F461DC56BA9BE20261B4D62E414285
+// LINT_TAG D240D7174209365A33559E2A2EB2D824ABC636FB712D27E67AA1E1F429F6ECD6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
@@ -725,8 +726,14 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO = new RcminspInsphdrQcinspections();
             GHostReceiverStatus ghrStatus = inspectionDAO.getGHostReceiverStatus(hostTrans.getBusinessUnit(), hostTrans.getInspId());
             boolean ghrStatusExist = ghrStatus != null;
+
+            //Fetch Receiver InBound agent info so that we can get value of "Use Unit of Measure Conversion in Receivers" from InBound Receiver.
+            AgentInfoDTO agentInfoForInboundReceiver = interfaceDAO.getAgentInfo(agentInfo.getBusinessUnit(),
+                    agentInfo.getMrpType(), "Receiver", "DELTEKTOQA");
+            DeltekToQAOptions agentOptions = agentInfoForInboundReceiver.getInterfaceOptions().deltekToQAOptions;
+            Boolean unitOfMeasure = agentOptions.unitOfMeasureControl;
             setHeaderFieldsOfReceiverOutRootFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, currentDate, interfaceTimeZoneId);
-            setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatus, inspImplId);
+            setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatus, inspImplId, unitOfMeasure);
             hostTransDispList = gHostTransDispDAO.getGHostTransDispListForReceiver(
                     hostTrans.getQaOrderNumber(),
                     hostTrans.getHostInspId(),
@@ -907,7 +914,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO,
             GHostTrans hostTrans,
             GHostReceiverStatus ghrStatus,
-            String inspImplId) {
+            String inspImplId, boolean unitOfMeasure) {
         RcminspInsplnInspdetails rcminspInsplnInspdetails = new RcminspInsplnInspdetails();
         rcminspInsplnInspdetails.setTransType(ghrStatus != null
                 ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE
@@ -933,6 +940,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         rcminspInsplnInspdetails.setPoLnNo(objectToString(hostTrans.getLineNumber()));
         rcminspInsplnInspdetails.setSubLnKey(objectToString(hostTrans.getReceiptLine()));
         receiverOutSoapRequestDTO.setRcminspInsplnInspdetails(rcminspInsplnInspdetails);
+        rcminspInsplnInspdetails.setUnitOfMeasure(unitOfMeasure);
     }
 
     private boolean didSendMrbInPreviousForReceiver(GHostReceiverStatus ghrStatus) {
