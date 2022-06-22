@@ -14,7 +14,7 @@
             <div class="col-sm-2 input-group add-on">
                 <input type="text" maxlength="3" class="form-control input-sm " list="taskPlanTemplateMRUList" [(ngModel)]="findForm.templateName" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="taskPlanTemplateMRUList">
-                    <option *ngFor="mruData in taskPlanTemplateMRUValues" [value]="mruData"></option>
+                    <option *ngFor="let mruData of taskPlanTemplateMRUValues" value="{{mruData}}"></option>
                 </datalist>
             </div>
         </div>
