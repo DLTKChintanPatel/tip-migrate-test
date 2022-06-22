@@ -158,3 +158,16 @@ export enum MESSAGE_DIALOG_BOX {
   KEEP = "Keep",
   WIPEKEEPCANCEL = "WipeKeepCancel"
 }
+
+export enum CODE_MAINTENANCE_TABS {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW = "formView"
+}
+
+export enum DOMAIN_EVENT_TYPES {
+  RECORD_CHANGED =  "RECORD_CHANGED",
+  CREATE_RECORD =   "CREATE_RECORD",
+  CANCEL_CHANGES =  "CANCEL_CHANGES",
+  SAVE_CHANGES =    "SAVE_CHANGES"
+}

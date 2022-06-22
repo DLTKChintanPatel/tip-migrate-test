@@ -1,0 +1,33 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_PART_GROUP}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findPartGroup()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="partGroupGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPartGroup()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.PART_GROUP }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partGroup"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.DESCRIPTION }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && partGroupGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="partGroupGridClickCancel()" 
+            (onOkClicked)="partGroupGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

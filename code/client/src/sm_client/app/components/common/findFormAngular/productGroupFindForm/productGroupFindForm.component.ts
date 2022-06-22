@@ -18,6 +18,7 @@ import { FindFormProductGroupRequestDTO } from '../../../../common/dataservice/d
 export class ProductGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -104,6 +105,7 @@ export class ProductGroupFindFormComponent implements OnInit {
     }
 
     productGroupGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -113,6 +115,7 @@ export class ProductGroupFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_TASK_PLAN_TEMPLATE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCaTaskPlanTemplate()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="caTaskPlanTemplateGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCaTaskPlanTemplate()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-4">
+                <label for="CaTaskPlanTemplate">{{lang.TASK_PLAN_TEMPLATE}}</label>
+            </div>
+            <div class="col-sm-5 input-group add-on">
+                <input type="text" maxlength="30" class="form-control input-sm " list="caTaskPlanTemplateMRUList" [(ngModel)]="findFormData.templateName" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="caTaskPlanTemplateMRUList">
+                    <option *ngFor="let mruData of caTaskPlanTemplateMRUValues" [value]="mruData"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 5px;">
+            <div class="col-sm-4">
+                <label for="CaTaskPlanTemplate">{{ lang.DESCRIPTION }}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input type="text" maxlength="40" class="form-control input-sm " [(ngModel)]="findFormData.templateDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && caTaskPlanTemplateGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="caTaskPlanTemplateGridClickCancel()" 
+            (onOkClicked)="caTaskPlanTemplateGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="caTaskPlanTemplateUpperGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [gridInfo]="caTaskPlanTemplateLowerGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

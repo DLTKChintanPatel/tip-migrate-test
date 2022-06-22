@@ -17,6 +17,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class FactoryFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FactoryFindFormDataType;
     dataService: DataService;
@@ -135,6 +136,7 @@ export class FactoryFindFormComponent implements OnInit {
     }
 
     factoryGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
@@ -144,6 +146,7 @@ export class FactoryFindFormComponent implements OnInit {
     }
 
     showFindForm(type?: string, multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;

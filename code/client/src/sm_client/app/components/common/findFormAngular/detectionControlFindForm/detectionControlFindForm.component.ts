@@ -1,0 +1,119 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
+
+@Component({
+  selector: 'tip-detection-control-find-form',
+  templateUrl: './detectionControlFindForm.html'
+})
+
+export class DetectionControlFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<FmeDetectionControl[]>();
+    multiSelect: boolean = false;
+    findFormData: DetectionControlFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<FmeDetectionControl> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    detectionControlMRUValues: string[];
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+        this.detectionControlMRUValues = this.dataService.getMRUList("detectionControlMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "detectionControlFindFormGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getDetectionControlListGridColumns(), 
+                this.multiSelect, 
+                this.detectionControlGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getDetectionControlListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'detectionControl',
+                "caption":   this.lang.DETECTION_CONTROL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            }
+        ];
+
+        return columns;
+    }
+
+    findDetectionControl() {
+        if ( this.findFormData.detectionControl ) {
+            this.dataService.addMRUEntry( "detectionControlMRU", this.findFormData.detectionControl );
+        }
+        this.gridInfo.gridData = [];
+        let params = {
+            "detectionControl": this.findFormData.detectionControl,
+            "rStatus":          'A',
+            "businessUnit":     this.userData.businessUnit
+        };
+
+        this.angularDataService.getDetectionControlList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.detectionControlList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    detectionControlGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    detectionControlGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type DetectionControlFindFormType = {
+    detectionControl?: string;
+}

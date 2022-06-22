@@ -54,40 +54,40 @@ export class AuditTypeFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[]= [
             {
-                "alignment": 'center',
-                "dataField": 'auditTypeCode',
-                "caption":   this.lang.AUDIT_TYPE,
+                alignment: 'center',
+                dataField: 'auditTypeCode',
+                caption:   this.lang.AUDIT_TYPE,
             },
             {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   this.lang.DESCRIPTION,
+                alignment: 'center',
+                dataField: 'typeDesc',
+                caption:   this.lang.DESCRIPTION,
             },
             {
-                "alignment": 'center',
-                "dataField": 'typeRev',
-                "caption":   this.lang.REVISION,
+                alignment: 'center',
+                dataField: 'typeRev',
+                caption:   this.lang.REVISION,
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   this.lang.REVISED_BY,
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption:   this.lang.REVISED_BY,
             },
             {
-                "alignment": 'center',
-                "dataField": 'revDate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED,
+                alignment: 'center',
+                dataField: 'revDate',
+                dataType:  'date',
+                caption:   this.lang.DATE_REVISED,
             },
             {
-                "alignment": 'center',
-                "dataField": 'typeAdmin',
-                "caption":   this.lang.ADMINISTRATOR,
+                alignment: 'center',
+                dataField: 'typeAdmin',
+                caption:   this.lang.ADMINISTRATOR,
             },
             {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
             },
 
         ];
@@ -130,6 +130,7 @@ export class AuditTypeFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
