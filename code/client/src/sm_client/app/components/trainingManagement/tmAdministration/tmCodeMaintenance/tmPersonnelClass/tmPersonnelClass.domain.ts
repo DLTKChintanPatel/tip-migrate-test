@@ -34,7 +34,7 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
-    mapSource?: DataSource;
+
     recordEdited: any;
     usingChildren: boolean;
     viewOnly: boolean;
@@ -102,12 +102,7 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
         this.newRecord = false;
         this.saveDataDisable = true;
     }
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
-    }
+
     clear () {
         this.active = true;
         this.queryData = {};

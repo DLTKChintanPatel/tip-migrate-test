@@ -51,8 +51,6 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         this.dataService = dataService;
         this.vari = this.dataService.languageObject;
         this.setAccess();
-
-        this.domain.createMapSource();
     }
     ngOnDestroy(): void {
         super.onDestroy();

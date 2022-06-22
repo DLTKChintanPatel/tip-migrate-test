@@ -5,6 +5,8 @@ import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
 import { DefectLocationFindFormComponent } from "./defectLocationFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+
 
 @NgModule({
     imports: [
@@ -12,7 +14,8 @@ import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         DefectLocationFindFormComponent
