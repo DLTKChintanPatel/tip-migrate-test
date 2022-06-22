@@ -63,6 +63,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -1015,7 +1016,7 @@ public class TemperatureControlledMaterialService {
         return response;
     }
 
-    public JasperPrint fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public Pair<String, JasperPrint> fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<BondingMaterialLabel> labelContents = new ArrayList<>();
         TcmBondingMaterialLabelDTO bondingMaterialInfo = this.getBondingMaterialInformation(request);
         BondingMaterialLabel label = new BondingMaterialLabel();
@@ -1116,7 +1117,8 @@ public class TemperatureControlledMaterialService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, bondingMaterialLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        return jasperPrint;
+        
+        return new Pair<>(label.getInventoryItemNumber(), jasperPrint);
     }
 
     public ValidateResponseDTO warningOverdueFreezerOrCoolerCalibrations(GtToolNumRequestDTO request) throws SQLException{
@@ -1193,7 +1195,7 @@ public class TemperatureControlledMaterialService {
         List<JasperPrint> reportListToPrint = new ArrayList();
         for (String transactionSn : request.getTransactionSnList()) {
             request.setTransactionSn(transactionSn);
-            JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request);
+            JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request).getValue();
             if(jasperPrint != null) {
                 reportListToPrint.add(jasperPrint);
             }
@@ -1205,7 +1207,7 @@ public class TemperatureControlledMaterialService {
     }
 
     public ReportResponseDTO generateBondingMaterialLabelReport(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
-        JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request);
+        JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request).getValue();
         ReportResponseDTO response = new ReportResponseDTO();
         String fileName = "TransactionOut";
         reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
