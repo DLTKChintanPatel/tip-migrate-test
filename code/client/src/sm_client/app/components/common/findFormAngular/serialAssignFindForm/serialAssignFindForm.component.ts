@@ -49,6 +49,10 @@ export class SerialAssignFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo();
 
         if (this.partNumValue) {
             this.findForm.partNumber = this.partNumValue;
@@ -59,10 +63,7 @@ export class SerialAssignFindFormComponent implements OnInit {
             this.findForm.workOrder = this.woValue;
             this.isWoDisabled = true;
         }
-	}
 
-    ngOnInit(): void {
-        this.prepareGridInfo()
     }
 
     prepareGridInfo() {
