@@ -1,7 +1,9 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
+import { first } from 'rxjs/operators'
 
 type NameValue = {
   name: string,
@@ -13,24 +15,31 @@ type NameValue = {
   templateUrl: './tip-attachment-bar-list.component.html',
   styleUrls: ['./tip-attachment-bar-list.component.scss']
 })
-export class TipAttachmentBarListComponent implements OnInit {
+export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
   @Input() vari: any;
   @Input() attachments: ExtendedTipAttachment[]
   @Output() onOpen = new EventEmitter<any>()
   @Output() downloadAttachment = new EventEmitter<ExtendedTipAttachment>()
 
-  @ViewChild('dmInfo') dmInfo: ElementRef;
+  @ViewChild('dmInfo') dmInfo: TemplateRef<any>;
 
   selectedAttachment: any;
   listVisible: boolean = false;
   popOverPosition: PositionConfig;
   dmModalData: NameValue[] = [];
+  modalRef: BsModalRef;
+  restoreTabIndex: Function;
 
-  constructor() {
+  constructor(private bsModalService: BsModalService) {
     this.popOverPosition = {
       my: 'left top',
       at: 'left bottom',
       collision: 'fit flip'
+    }
+  }
+  ngOnDestroy(): void {
+    if (this.restoreTabIndex) {
+      this.restoreTabIndex();
     }
   }
 
@@ -39,10 +48,12 @@ export class TipAttachmentBarListComponent implements OnInit {
 
   downloadFile(attachment: ExtendedTipAttachment) {
     this.selectedAttachment = attachment;
+    this.listVisible = false;
     this.downloadAttachment.emit(attachment);
   }
 
   showDmInfoInModal(attachment: ExtendedTipAttachment) {
+    this.listVisible = false;
     this.dmModalData = [
       {
         "name": this.vari[0].DM_NUMBER,
@@ -64,7 +75,23 @@ export class TipAttachmentBarListComponent implements OnInit {
         "name": this.vari[0].IDENTIFIER,
         "value": attachment.documentIdentifier
       }];
-    showModal(this.dmInfo.nativeElement);
+
+
+    this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+    this.modalRef = this.bsModalService.show(this.dmInfo, {
+      class: "modal-md",
+      keyboard: true,
+      ignoreBackdropClick: true,
+      animated: false
+    });
+    this.modalRef.onHidden
+      .pipe(first())
+      .subscribe(() => {
+        if (this.restoreTabIndex) {
+          this.restoreTabIndex();
+        }
+        this.restoreTabIndex = null;
+      });
   }
 
   isVisibleDmInfoIcon(attachment) {
