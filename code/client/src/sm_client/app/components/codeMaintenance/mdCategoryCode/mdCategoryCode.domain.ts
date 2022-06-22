@@ -34,7 +34,6 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
-    mapSource?: DataSource;
     constructor() {
         super();
         this.clear();
@@ -81,12 +80,6 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
     }
     clearQueryData() {
         this.queryData = {

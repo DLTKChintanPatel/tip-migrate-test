@@ -50,7 +50,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
         this.uiRouter = uiRouter;
         this.dataService = dataService;
         this.vari = this.dataService.languageObject;
-        this.domain.createMapSource();
+
         this.setAccess();
     }
 

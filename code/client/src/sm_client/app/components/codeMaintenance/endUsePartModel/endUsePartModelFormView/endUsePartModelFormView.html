@@ -42,8 +42,11 @@
 <div class="row">
     <div class="col-sm-12">
         <label>{{vari[0].COMMENTS}}</label>
-        <!-- TODO: After dx-html-editor is migrated -->
-        <!-- <div id="endPartModelTextContainer" dx-html-editor="getEditorConfig()" (focus)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')" ></div> -->
+        <dx-html-editor #commentsHtmlEditor
+            [(value)]="commentsText"
+            [readOnly]="isFieldReadOnly()"
+            (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+        ></dx-html-editor>
     </div>
 </div>
 <div class="row">

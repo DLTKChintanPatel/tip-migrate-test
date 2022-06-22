@@ -137,7 +137,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
                 }
-                this.domain.createMapSource();
+
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }

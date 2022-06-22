@@ -28,24 +28,19 @@
         </tr>
     </table>
 </dx-popover>
-
-<div #dmInfo class="modal zindex-for-attachment-warning-modal" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-md">
-        <div class="modal-content">
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary btn-md" style="float: right;"
-                            data-dismiss="modal">{{vari[0].OK}}</button>
-                    </div>
-                </div>
-                <div class="row" *ngFor="let item of dmModalData">
-                    <div class="col-sm-4">
-                        <label>{{item.name}}</label>
-                    </div>
-                    <div class="col-sm-8"> {{item.value}} </div>
-                </div>
+<ng-template #dmInfo>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-sm-12">
+                <button type="button" class="btn btn-primary btn-md" style="float: right;"
+                    (click)="modalRef.hide()">{{vari[0].OK}}</button>
             </div>
         </div>
+        <div class="row" *ngFor="let item of dmModalData">
+            <div class="col-sm-4">
+                <label>{{item.name}}</label>
+            </div>
+            <div class="col-sm-8"> {{item.value}} </div>
+        </div>
     </div>
-</div>
+</ng-template>

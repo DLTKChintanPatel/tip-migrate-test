@@ -77,7 +77,6 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.domain.createMapSource();
                     this.uiRouter.stateService.go('app.codemaintenance.findingcode.findingcodelist');
                 }
             } );

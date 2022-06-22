@@ -160,7 +160,7 @@ import $log from 'hlog';
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
-        this.domain.createMapSource();
+
         if (this.domain.currentProjectGridResults.length > 0) {
             index = this.domain.currentProjectGridResults.findIndex(row => row.project == this.domain.currentSelectedRecord.project && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
             if (index != -1) {

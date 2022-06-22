@@ -9,13 +9,18 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li #queryTabMenuItem role="presentation" class="tablinks active" >
-                        <a [attr.title]="lang.QUERY" class="inner_tab wrap-lablel " (click)="navigateToQueryTab()">
-                            {{lang.QUERY}}
+                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab()">
+                            {{lang["QUERY"]}}
                         </a>
                     </li>
                     <li #listTabMenuItem role="presentation" class="tablinks" >
-                        <a [attr.title]="lang.LIST" class="inner_tab wrap-lablel " (click)="navigateToListTab()">
-                            {{lang.LIST}}
+                        <a [attr.title]="lang['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab()">
+                            {{lang["LIST"]}}
+                        </a>
+                    </li>
+                    <li *ngIf="additionalTab" #additionalTabMenuItem role="presentation" class="tablinks" >
+                        <a [attr.title]="additionalTabTitle" class="inner_tab wrap-lablel" (click)="navigateToAdditionalTab()">
+                            {{additionalTabTitle}}
                         </a>
                     </li>
                 </ul>
@@ -26,6 +31,11 @@
                 <div #listTab class="tabcontent white-bk" style="display: block;">
                     <ng-content select="[list]"></ng-content>
                 </div>
+
+                <div *ngIf="additionalTab" #additionalTab class="tabcontent white-bk" style="display: block;">
+                    <ng-content select="[additionalTab]"></ng-content>
+                </div>
+
             </div>
         </div>
     </div>

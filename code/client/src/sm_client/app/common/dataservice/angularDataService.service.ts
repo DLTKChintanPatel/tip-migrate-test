@@ -327,6 +327,12 @@ import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiv
 import { GetGWorkOrderOperationStepsListRequestDTO } from './dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { GetGWorkOrderOperationStepsListResponseDTO } from './dto/getGWorkOrderOperationStepsListResponseDTO.model';
 // import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
+import { GetTmJobCodeListRequestDTO } from './dto/getTmJobCodeListRequestDTO.model';
+import { GetTmJobCodeListResponseDTO } from './dto/getTmJobCodeListResponseDTO.model';
+import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
+import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
+import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
+import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
 import { GetAssetStatusListRequestDTO } from './dto/getAssetStatusListRequestDTO.model';
 import { GetAssetStatusListResponseDTO } from './dto/getAssetStatusListResponseDTO.model';
 
@@ -1334,10 +1340,27 @@ export class AngularDataService {
     //     );
     //  }
     
+    getTmJobCodeList(params: GetTmJobCodeListRequestDTO) {
+        return this.doPut<GetTmJobCodeListResponseDTO>('tm/getTmJobCodeList', params).pipe(map(response => response.body));
+    }
+    getKeywordList(params: KeywordRequestDTO) {
+        return this.doPut<KeywordResponseDTO>('dm/getGKeyword', params).pipe(map(response => response.body));
+    }
+    getTmPersonnelClassListFindForm(params: PersonnelClassListRequestDTO) {
+        return this.doPut<PersonnelClassListResponseDTO>('cm/getPersonnelClassList', params).pipe(map(response => response.body));
+    }
+    
+    getTmPersonnelTypeList(params: PersonnelTypeListRequestDTO) {
+        return this.doPut<PersonnelTypeListResponseDTO>('cm/getPersonnelTypeList', params).pipe(map(response => response.body));
+    }
+
+    getPreventionControlList(params: PreventionControlListRequestDTO) {
+        return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
+    }
+
     getAssetStatusList(params: GetAssetStatusListRequestDTO) {
         return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
     }
-    
 }
 
  
