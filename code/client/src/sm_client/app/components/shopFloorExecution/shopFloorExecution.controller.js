@@ -4402,6 +4402,13 @@ class ShopFloorExecutionController extends ComponentController {
         //     return;
         // }
 
+        if (!this.domain.workOrderSerializable) {
+            if (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
+
         if (!this.ignoreActionItemValidationWhenCompleting) {
             let actionItem = this.getAnyOpenActionItem();
             if (actionItem) {
