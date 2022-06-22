@@ -1,4 +1,4 @@
-// LINT_TAG A6E29F297AE4D8935A2701C0E5AA307F05530880DC523F65BA171994EFC65F50
+// LINT_TAG 569B7DAC3F20A4625EF507948AFBF97BD7E57D1B50013D09758A33B442C57E61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -171,7 +172,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.SortedMap;
 import java.util.StringJoiner;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -2025,8 +2028,8 @@ public class TCMInventoryMasterService {
         return response;
     }
     
-    public JasperPrint fillMaterialLabelForInTransactions(String compiledReportFilePath, String transactionId, 
-                                                          MaterialInfoRequestDTO request) throws JRException {
+    public Pair<String, JasperPrint> fillMaterialLabelForInTransactions(String compiledReportFilePath, String transactionId,
+                                                   MaterialInfoRequestDTO request) throws JRException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
@@ -2093,7 +2096,7 @@ public class TCMInventoryMasterService {
         parameters.put("labelData", materialLabelDataSource);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
         
-        return jasperPrint;
+        return new Pair<>(label.getInventoryItemNumber(), jasperPrint);
     }
 
     public ReportResponseDTO fillMaterialMultipleLabel(String compiledReportFilePath,
@@ -2102,12 +2105,15 @@ public class TCMInventoryMasterService {
             throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
+        SortedMap<String, JasperPrint> sortedJasperPrint = new TreeMap<>();
         List<String> transactionIdList = request.getTransactionIdList();
         long start = System.currentTimeMillis();
+        Pair<String, JasperPrint> resultPair;
 
         if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
             for(String transactionId : transactionIdList) {
-                reportList.add(fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request));
+                resultPair = fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request);
+                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
             }
         }
         
@@ -2116,8 +2122,13 @@ public class TCMInventoryMasterService {
             bondingMaterialLabelDTO.setBusinessUnit(request.getBusinessUnit());
             for (String transactionSerial : request.getTransactionOutSnList()) {
                 bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
-                reportList.add(temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO));
+                resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO);
+                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
             }
+        }
+        
+        for (Map.Entry<String, JasperPrint> inventoryJasperPair : sortedJasperPrint.entrySet()) {
+            reportList.add(inventoryJasperPair.getValue());
         }
 
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
