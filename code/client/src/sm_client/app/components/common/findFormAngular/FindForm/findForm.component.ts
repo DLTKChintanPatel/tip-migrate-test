@@ -8,14 +8,18 @@ import { showTabContent, hideTabContent, addClassToElement, removeClassFromEleme
 export class FindFormComponent implements AfterViewInit {
 	
 	@Input() modalTitle: string;
-	@Input() lang: any;
+	@Input() lang: Map<string, string>;
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
+	@Input() additionalTab: boolean = false;
+	@Input() additionalTabTitle: string;
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;
 	@ViewChild('queryTabMenuItem', { static: false }) queryTabMenuElement: ElementRef;
 	@ViewChild('listTabMenuItem', { static: false }) listTabMenuElement: ElementRef;
+	@ViewChild('additionalTab', { static: false }) additionalTabElement: ElementRef;
+	@ViewChild('additionalTabMenuItem', { static: false }) additionalTabMenuElement: ElementRef;
 
 	constructor() {
 		
@@ -44,17 +48,56 @@ export class FindFormComponent implements AfterViewInit {
 		($(this.findFormElement.nativeElement) as any).modal('hide');
 	}
 
-	navigateToQueryTab() {
+	hideListTab() {
 		hideTabContent(this.listTabElement.nativeElement);
-		showTabContent(this.queryTabElement.nativeElement);
 		removeClassFromElement(this.listTabMenuElement.nativeElement, 'active');
+	}
+
+	hideQueryTab() {
+		hideTabContent(this.queryTabElement.nativeElement);
+		removeClassFromElement(this.queryTabMenuElement.nativeElement, 'active');
+	}
+
+	hideAdditionalTab() {
+		hideTabContent(this.additionalTabElement.nativeElement);
+		removeClassFromElement(this.additionalTabMenuElement.nativeElement, 'active');
+	}
+
+	showListTab() {
+		showTabContent(this.listTabElement.nativeElement);
+		addClassToElement(this.listTabMenuElement.nativeElement, 'active');
+	}
+
+	showQueryTab() {
+		showTabContent(this.queryTabElement.nativeElement);
 		addClassToElement(this.queryTabMenuElement.nativeElement, 'active');
 	}
 
-	navigateToListTab() {
-		hideTabContent(this.queryTabElement.nativeElement);
-		showTabContent(this.listTabElement.nativeElement);
-		removeClassFromElement(this.queryTabMenuElement.nativeElement, 'active');
-		addClassToElement(this.listTabMenuElement.nativeElement, 'active');
+	showAdditionalTab() {
+		showTabContent(this.additionalTabElement.nativeElement);
+		addClassToElement(this.additionalTabMenuElement.nativeElement, 'active');
 	}
+
+	navigateToQueryTab() {
+		if (this.additionalTab) {
+			this.hideAdditionalTab();
+		}
+		this.hideListTab();
+		this.showQueryTab();
+	}
+
+	navigateToListTab() {
+		if (this.additionalTab) {
+			this.hideAdditionalTab();
+		}
+		this.hideQueryTab();
+		this.showListTab();
+	}
+
+	navigateToAdditionalTab() {
+		this.hideQueryTab();
+		this.hideListTab();
+		this.showAdditionalTab();
+	}
+
 }
