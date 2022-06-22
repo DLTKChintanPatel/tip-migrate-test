@@ -4,12 +4,14 @@ export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 
 export type TipQaUiElement = {
     id?: number | string;
+    guiElementsPk?: number;
     elementType?: string;
     isVisible?: boolean;
     isRequired?: boolean;
     displayLabelID?: string;
     label?: string;
     drawRedBorder?: boolean;
+    drawRedBackGround?: boolean;
     isReadOnly?: boolean;
     embeddedHtml?: boolean;
     isLockIconVisible?: boolean;
@@ -37,6 +39,12 @@ export type TipQaUiElement = {
     showLabel?: boolean; 
     showCheckbox?: boolean; 
     maxlength?: number;
+    numMinValue?: number;
+    numMaxValue?: number;
+    tempNumMinValue?: number;
+    tempNumMaxValue?: number;
+    integerLen?: number;
+    floatLen?: number;
     dataSource?: object;
     bindValue?: string;
     optionValues?: string;
@@ -45,6 +53,7 @@ export type TipQaUiElement = {
     validationType?: string;
     bindCheckboxValue?: boolean;
     dropdownselection?: string; 
+    className?: string; 
     displayCheckBoxLabelID?: string; 
     uniqueGroups?: string[]; 
     groupedSelectionOptions?: GroupedSelectionOptions[]; 

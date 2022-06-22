@@ -175,6 +175,45 @@
 	</div>
 </div>
 
+<!-- input: Number input field 
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Machine, Accept - Data Segment
+	Available events (Except the button/icons above): 
+		ngClickEvent
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+	Additional Properties:
+		min, max for validateNumber
+		integerLen, floatLen
+-->
+<div *ngIf="element.elementType == 'number' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
+				[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" (click)="element.machineEvent && element.machineEvent(element)"> {{ lang.MACHINE }}</button>
+			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent(element)"> {{ lang.ACCEPT }}</button>
+			<label class="pull-right" [hidden]="(!element.numMinValue && !element.numMaxValue) || !element.guiElementsPk" 
+				(mouseleave)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent()">{{lang.MIN}}:{{element.numMinValue}}/{{lang.W_MAX}}:{{element.numMaxValue}}</label>
+            <label class="pull-right" [hidden]="(!element.tempNumMinValue && !element.tempNumMaxValue) || !element.guiElementsPk" 
+				(mouseleave)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent()">{{lang.MIN}}:{{element.tempNumMinValue}}/{{lang.W_MAX}}:{{element.tempNumMaxValue}}</label>
+            <input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}"
+				[(ngModel)]="element.dataSource[element.bindValue]" integerLen="{{element.integerLen}}" floatLen="{{element.floatLen}}" 
+				(input)="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" 
+				(blur)="element.ngBlurEvent && element.ngBlurEvent(element)" (click)="element.ngClickEvent && element.ngClickEvent(element)" 
+				(keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, '{{element.className}}': element.className, 'tip-red-background': element.drawRedBackGround }" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" [readonly]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"/>
+		</div>
+	</div>
+</div>
+
 <!-- Query Builder elements, start -->
 
 <div *ngIf="element.elementType == 'QBinput'" [hidden]="!element.isVisible">
@@ -258,7 +297,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input type="text" validateNumber [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -268,11 +307,11 @@
 <div *ngIf="element.elementType == 'QBinputDoublenumber'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input type="text" validateNumber [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
-			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
+			<input type="text" validateNumber [(ngModel)]="element.dataSource[element.bindValue2]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
