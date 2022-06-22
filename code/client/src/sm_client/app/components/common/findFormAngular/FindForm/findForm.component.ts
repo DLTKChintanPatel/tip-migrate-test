@@ -122,7 +122,7 @@ export class FindFormComponent implements AfterViewInit {
 		}
 	}
 
-	populateGridOnlyFindForm() : void {
+	private populateGridOnlyFindForm() : void {
 		this.hideQueryTab();
 		this.hideListTab();
 		if (this.additionalTab) {
