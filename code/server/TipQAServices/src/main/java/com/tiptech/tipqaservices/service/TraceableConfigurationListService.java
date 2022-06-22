@@ -4932,7 +4932,7 @@ public class TraceableConfigurationListService {
                     //If container is not opened, then open and set ShelfLifeWipExpirationDate
                     tcmInventory.setContainerOpened("T");
                     tcmInventory.setDateContainerOpened(now);
-                    if (tcmInventory.getShelfLifeDaysWip() != null) {
+                    if (tcmInventory.getShelfLifeDaysWip() != null && tcmInventory.getShelfLifeDaysWip() > 0L) {
                         Date newShelfLifeWipExpirationDate = dateUtils.addDay(tcmInventory.getDateContainerOpened(), tcmInventory.getShelfLifeDaysWip().intValue());
                         tcmInventory.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }

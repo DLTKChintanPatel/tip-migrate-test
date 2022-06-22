@@ -1,4 +1,4 @@
-// LINT_TAG CAB2AF313EA235E06F6EAD9189CC5F9B7221FC84F359D57745AA71AE7BD5B466
+// LINT_TAG A2D87D97128067CA4865DB2735AC7785A4477F431768DCF044072AB4A8F25061
 
 package com.tiptech.tipqaservices.service;
 
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
+import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -331,6 +332,9 @@ public class NonconformanceService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
+
+    @Autowired
+    private NonconformanceListDAO nonconformanceListDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
@@ -3481,7 +3485,7 @@ public class NonconformanceService {
         if (aRequest.getncnumber() != null) {
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         } else if (aRequest.getNcsn() > 0) {
-            nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
+            nonconformance = nonconformanceDAO.getNonconformanceNative(aRequest.getNcsn(), aRequest.getBusinessUnit(), userInfo.getLoginId());
         }
         if (nonconformance != null) {
             BeanUtils.copyProperties(nonconformance, ncResponse, getNullPropertyNames(nonconformance));
@@ -8564,6 +8568,49 @@ public class NonconformanceService {
         return response;
     }
 
+    private void updateGWorkOrderOperationsStepsForVoidedNc(Nonconform ncRec) throws Exception {
+        if (ncRec.getWorkOrder() != null) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ncRec.getWorkOrder(), ncRec.getBusinessUnit());
+            if (gWorkOrders != null) {
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(ncRec.getWorkOrder(), ncRec.getOperationCode(), Long.toString(ncRec.getStepOrder()), Long.toString(ncRec.getStepOrderSub()), ncRec.getBusinessUnit(), "");
+                if (gWorkOrderOperationSteps != null) {
+                    if ("T".equals(ncRec.getNcSerials())) {
+                        Long ncrQtyToDelete = 0L;
+                        List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRec.getNcsn(), ncRec.getBusinessUnit());
+                        List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
+                        Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRec);
+                        Long serialWithoutOpenNc = serials.size() - serialWithOpenNc;
+                        ncrQtyToDelete = ncrQtyToDelete + serialWithoutOpenNc;
+
+                        if (ncrQtyToDelete > 0) {
+                            gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(BigDecimal.valueOf(ncrQtyToDelete)));
+                            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                        }
+                    } else {
+                        BigDecimal operationStepsNcrQty = gWorkOrderOperationSteps.getQtyNcr() != null ? gWorkOrderOperationSteps.getQtyNcr() : BigDecimal.ZERO;
+                        BigDecimal qtyRemaining = BigDecimal.ZERO;
+                        BigDecimal qtyToSubstract = BigDecimal.ZERO;
+                        List<Nonconform> ncList = nonconformanceListDAO.getNonconformList(gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(), gWorkOrderOperationSteps.getStepOrderSub());
+                        long totalNcQtyCount = 0L;
+                        BigDecimal qtyNcr = ncRec.getNcQtyNc();
+                        for (Nonconform nc : ncList) {
+                            if (!"VD".equals(nc.getNcStatus())) {
+                                totalNcQtyCount = totalNcQtyCount + nc.getNcQtyNc().longValue();
+                            }
+                        }
+                        qtyRemaining = (BigDecimal.valueOf(totalNcQtyCount)).subtract(qtyNcr);
+
+                        if (qtyRemaining.compareTo(operationStepsNcrQty) == 0 || qtyRemaining.compareTo(operationStepsNcrQty) < 0) {
+                            qtyToSubstract = operationStepsNcrQty.subtract(qtyRemaining);
+                            gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(qtyToSubstract));
+                            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private void performVoidRitualsForLinkedRecords(Nonconform ncRec, Session session) throws Exception{
         if(!isNullorEmpty(ncRec.getModLinkFrom())) {
             switch (ncRec.getModLinkFrom()) {
@@ -8571,9 +8618,11 @@ public class NonconformanceService {
                     doSnModLinkVoid(ncRec);
                     break;
                 case "IP":
+                    long ipsn = 0;
                     //Find all IP_RESULT record where NC exist and clear them
                     List<IpResult> ipResults = inspectionDAO.getIpResultPerNcsn(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     for(IpResult result : ipResults) {
+                        ipsn = result.getIpsn();
                         result.setChildNcsn(null);
                         result.setRevision(result.getRevision() + 1l);
                         inspectionDAO.saveIpResult(session, result);
@@ -8581,6 +8630,9 @@ public class NonconformanceService {
                     //inspectionDAO.clearNcsnInIpResult(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
                     //Find all IP_TRANSACT record where NC exist and clear them
                     inspectionDAO.clearNcsnInIpTransact(session, ncRec.getNcsn(), ncRec.getBusinessUnit());
+                    // update ncrQty in G_WORK_ORDER_OPERATION_STEPS
+                    updateGWorkOrderOperationsStepsForVoidedNc(ncRec);
+
                     break;
                 case "RI":
                     //Find all Ri_TRANSACT record where NC exist and clear them
@@ -8642,6 +8694,10 @@ public class NonconformanceService {
                         ncline.setChildDocNcsn(null);
                         nonconformanceDAO.writeNcLineD(ncline);
                     }
+                    break;
+                case "SFE":
+                    // update ncrQty in G_WORK_ORDER_OPERATION_STEPS:
+                    updateGWorkOrderOperationsStepsForVoidedNc(ncRec);
                     break;
                 default:
                     //dont care to go hear

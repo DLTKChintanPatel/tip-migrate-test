@@ -1,4 +1,4 @@
-// LINT_TAG 92B621DC620419D4DA050A5706AB7E36C8361E90C5BD88EFC7ECCC19C36CBDC5
+// LINT_TAG 8B8A68F3077B9D88721DFBB9572931B83EACFF6AC9576415B29DD1E7CB6A5440
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -294,7 +294,8 @@ public class TemperatureControlledMaterialService {
                         break;
                     }
                 }
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),
+                        record.getInventoryItemNumber(), null);
                 if (inventoryRecord != null && inventoryRecord.getRemainingRoomMinutes() != null && inventoryRecord.getRoomLifeWarningMinutes() != null
                         && inventoryRecord.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0) {
 
@@ -386,7 +387,7 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setContainerOpened("T");
                         inventoryRecord.setDateContainerOpened(dateUtils.getCurrentUTCDate());
                         String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(), inventoryRecord.getPoNumber(), inventoryRecord.getPoReleaseNum(), inventoryRecord.getBusinessUnit());
-                        if (inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null) {
+                        if (inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
                             Date newShelfLifeExpirationDate = dateUtils.addDay(inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
 
                             if (newShelfLifeExpirationDate.compareTo(inventoryRecord.getShelfLifeExpirationDate()) < 0) {
@@ -396,7 +397,9 @@ public class TemperatureControlledMaterialService {
 
                     }
 
-                    if ("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getDateContainerOpened() != null) {
+                    if ("T".equals(inventoryRecord.getContainerOpened())
+                            && inventoryRecord.getShelfLifeDaysWip() != null
+                            && inventoryRecord.getDateContainerOpened() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
                         Date newShelfLifeWipExpirationDate = dateUtils.addDay(inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
                         inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
@@ -731,7 +734,7 @@ public class TemperatureControlledMaterialService {
 
                     if (canOverride && record.getShelfLifeWipExpDate() != null) {
                         inventoryRecord.setShelfLifeWipExpirationDate(record.getShelfLifeWipExpDate());
-                    } else if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null) {
+                    } else if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getShelfLifeDaysWip() > 0L) {
                         Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentUTCDate(), inventoryRecord.getShelfLifeDaysWip().intValue());
                         inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
