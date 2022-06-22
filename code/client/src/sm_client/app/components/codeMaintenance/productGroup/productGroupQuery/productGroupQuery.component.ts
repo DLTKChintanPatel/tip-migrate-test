@@ -66,7 +66,7 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
                 } else {
                     this.domain.originalGridData = data.productGroupList;
                     this.domain.currentRecordIndex = -1;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.navToListTab();
                 }
             } );

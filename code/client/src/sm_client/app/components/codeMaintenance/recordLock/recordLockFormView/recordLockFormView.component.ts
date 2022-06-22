@@ -1,0 +1,137 @@
+// LINT_TAG 24ACF5808A4D3D4DD86FA954BBC3C9EC953C89F5404EA01C223AF50DE2EEC40F
+'use strict';
+import $log from 'hlog';
+import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+
+import DataService from "../../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import lodash from 'lodash';
+import {RecordLockDomain} from "../recordLock.domain";
+import { RecordLockCommonController } from "../recordLockCommon.controller";
+import { RecordLockFormViewService } from "./recordLockFormView.service";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { GLockFile } from '../../../../common/dataservice/domain/gLockFile.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+
+@Component({
+    selector: 'record-lock-form-view',
+    templateUrl: './recordLockFormView.html',
+})
+
+export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
+    //     this.changeRecordTo(this.domain.currentSelectedRecord); 
+    recordLockFormViewService: RecordLockFormViewService;
+    dataService: DataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    record: GLockFile;
+    focusId: string;
+    warningMessOkClickAction = null;
+    constructor(recordLockFormViewService: RecordLockFormViewService, dataService: DataService,
+        recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+        super("recordLockFormViewService", dataService, uiRouter, recordLockDomain, rootScope);
+    
+        this.recordLockFormViewService = recordLockFormViewService;
+        this.dataService = dataService;
+        this.domain = recordLockDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+        
+        this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+    }
+    
+    ngOnInit(): void {
+        super.onInit();  
+        this.subscribeToEventQueueService(this.domain, 'RECORD_LOCK_RECORD_CHANGED', () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_RECORD_LOCK_CHANGES', () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
+        this.subscribeToEventQueueService(this.domain, 'SAVE_RECORD_LOCK_CHANGES', () => {
+            this.saveData();
+        });
+    }
+    
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    changeRecordTo(record) {
+        setTimeout(() => {
+            this.record = lodash.cloneDeep(record);
+        }, 0);
+    }
+
+    valueChanged() {
+        this.recordIsEdited();
+    }
+
+    saveData() {
+        let params = {
+            "recordLock": {
+                ...this.record,
+                "recordLocked":     this.record.recordLockedValue == true ? 'T' : 'F',
+                "lockedForOffline": this.record.lockedForOfflineValue == true ? 'T' : 'F',
+            }
+        };
+
+        this.recordLockFormViewService.saveOrUpdateRecordLock(params).subscribe(data => {
+            if (data?.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data?.recordLock) {
+                let recordLock = data.recordLock;
+                recordLock.lockDateValue = dateToFrmtDateDetailed(recordLock.lockDate);
+                recordLock.recordLockedValue = recordLock.recordLocked == 'T' ? true : false;
+                recordLock.lockedForOfflineValue = recordLock.lockedForOffline == 'T' ? true : false;
+
+                let index = this.domain.originalGridData.findIndex(row => row.GLockFilePk == recordLock.GLockFilePk);
+                if (index != -1) {
+                    this.domain.originalGridData[index] = recordLock;
+                }
+
+                index = this.domain.currentRecordLockGridResults.findIndex(row => row.GLockFilePk == recordLock.GLockFilePk);
+                if (index != -1) {
+                    this.domain.currentRecordLockGridResults[index] = recordLock;
+                }
+
+                this.domain.currentSelectedRecord = recordLock;
+                this.changeRecordTo(this.domain.currentSelectedRecord);
+                this.clearDomainFlags();
+            }
+        });
+    }
+
+    cleanup ( eventType, transitionInfo ) {
+        $log.info( "cleanup eventType =" + eventType );
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "tip:download":
+                return false;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                return false;
+        }
+        return true;
+    }
+}

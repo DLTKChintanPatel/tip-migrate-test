@@ -1,17 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            stategenericname="vm.gridListGenericName"
-            results="vm.domain.originalGridData"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>     
+            <tip-grid-angular
+                [gridContainer]="gridListContainer"
+                [gridConfig]="correctiveActionCodeGridConfig"
+                [results]="correctiveActionCodeGridData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="correctiveActionCodeGridHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular>    
         </div>
     </div>
 </div>

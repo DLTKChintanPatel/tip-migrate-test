@@ -1,5 +1,6 @@
 // LINT_TAG 6E0BE7B0B98E9144F3BB063C5A5AA8B73DD011C0B2D5CFEA290984970F688C07
 'use strict';
+import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
 import DataService from "../../../../common/dataservice/dataService";
@@ -51,18 +52,6 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
                 };
             }
         }
-    
-
-    //     $scope.$on( '$stateChangeStart', function ( event ) {
-    //         if ( self.domain.recordEdited ) {
-    //             event.preventDefault();
-    //             self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-    //             angular.element('#warningMessPartGroupFormView').modal('show');
-    //         }
-    //         // transitionTo() promise will be rejected with
-    //         // a 'transition prevented' error
-    //     } );
-    // }
 
     ngOnInit(): void {
         super.onInit();
@@ -112,5 +101,25 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
         if (action) {
             action();
         }
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

@@ -1,0 +1,19 @@
+<!-- --ignore-html-conversion -->
+<tip-dm-document-find-form [lang]="vari[0]" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+<div class="modal" #pageInputModal role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{vari[0].OPEN_AT_PAGE}}</h4>
+            </div>
+            <div class="modal-body">
+              <label>{{vari[0].OPEN_AT_PAGE_NO}}</label>
+              <input type="text" validateNumber min="0" max="9999999999" class="form-control" [(ngModel)]="pageNumber" name="none" autocomplete="off"/>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-primary" title="{{vari[0].OK}}" type="button" [disabled]="!pageNumber || pageNumber<1" (click)="actuallySelectDmDocument()">{{vari[0].OK}}</button>
+              <button class="btn btn-primary" title="{{vari[0].CANCEL}}" type="button" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

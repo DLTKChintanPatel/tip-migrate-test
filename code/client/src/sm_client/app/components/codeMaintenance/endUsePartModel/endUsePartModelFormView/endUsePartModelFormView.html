@@ -47,10 +47,12 @@
     </div>
 </div>
 <div class="row">
-    <div class="col-sm-12" style="height:24px;">
-        <!-- TODO: After attachmentbar is migrated -->
-        <!-- <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
-        </attachmentbar> -->
+    <div class="col-md-6 col-sm-12" style="height:24px;">
+        <tip-attachment-bar #commentsAttachment
+            [vari]="vari"
+            [(settings)]="commentsAttachSettings"
+            (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
+        ></tip-attachment-bar>
     </div>
 </div>
 </div>

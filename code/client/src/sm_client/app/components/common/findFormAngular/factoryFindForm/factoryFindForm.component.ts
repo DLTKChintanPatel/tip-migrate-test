@@ -1,0 +1,163 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+
+@Component({
+  selector: 'tip-factory-find-form',
+  templateUrl: './factoryFindForm.html'
+})
+
+export class FactoryFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
+    multiSelect: boolean = false;
+    findFormData: FactoryFindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+    moduleType?: string;
+    isOKDisabled: boolean;
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+
+        this.isOKDisabled = false;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'factoryFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickFactoryOkFunction.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption:   this.lang.FACTORY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'factoryDesc',
+                caption:   this.lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption:   this.lang.APPLIES_TO_AM
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption:   this.lang.APPLIES_TO_IP
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption:   this.lang.APPLIES_TO_RI
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption:   this.lang.APPLIES_TO_NC
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption:   this.lang.APPLIES_TO_CA
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToDm',
+                caption:   this.lang.APPLIES_TO_DM
+            },
+
+        ];
+
+        return columns;
+    }
+
+    findFactoryCodes() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+        let params = {
+            "factoryCode":  this.findFormData.factoryCode,
+            "description":  this.findFormData.description,
+            "moduleType":   this.moduleType,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.angularDataService.getFactoryList( params ).subscribe( data =>{
+            if ( data?.message ) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.gFactoryCodesList;
+                this.findFormComponent.navigateToListTab();
+                if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
+                    this.isOKDisabled = true;
+                }
+            }
+        } );
+    }
+
+    clickFactoryOkFunction() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    factoryGridClickCancel() {
+        this.onCancelClicked.emit();
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(type?: string, multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+        this.moduleType = type;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FactoryFindFormDataType = {
+    factoryCode?: string;
+    description?: string;
+}

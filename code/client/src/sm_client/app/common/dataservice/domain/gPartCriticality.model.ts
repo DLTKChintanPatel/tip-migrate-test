@@ -1,10 +1,10 @@
 import { BaseInterface } from './baseInterface.model';
 
 export class GPartCriticality implements BaseInterface {
-    gPartCriticalityPk?: number;
+    gpartCriticalityPk?: number;
     partCriticalityCode?: string;
     partCriticalityDesc?: string;
-    rStatus?: string;
+    RStatus?: string;
     businessUnit?: string;
     revisedBy?: string;
     dateRevised?: string;

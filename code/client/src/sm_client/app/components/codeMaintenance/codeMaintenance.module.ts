@@ -11,16 +11,38 @@ import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
-import {FracasModule} from "./fracas/fracas.module";
+import { FracasModule } from "./fracas/fracas.module";
 import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
-import {PlanningTypeModule} from '../masterData/General/planningType/planningType.module'
+import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
+import { ProcessCodeModule } from "./processCode/processCode.module";
+import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
+import { ApprRejectModule } from "./apprReject/apprReject.module"
+import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
+import { ProgramCodeModule } from "./programCode/programCode.module";
+import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
+import { ManufacturerModule } from "./manufacturer/manufacturer.module";
+import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module";
+import { WorkShiftModule}  from "./workShift/workShift.module";
+import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
+import { CauseCodeModule } from "./causeCode/causeCode.module";
+import { RecordLockModule } from './recordLock/recordLock.module';
+import { ProjectModule } from "./project/project.module";
+import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
+import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
+import { TaskCodeModule } from "./taskCode1/taskCode.module";
+import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
+import { DepartmentModule } from "./department/department.module";
+import { CustomerTypeModule } from "./customerType/customerType.module";
+import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
+
 
 @NgModule({
   imports: [
@@ -45,6 +67,27 @@ import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentL
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
+    ProcessCodeModule,
+    CriteriaClassificationModule,
+    ApprRejectModule,
+    WorkOrderTypeModule,
+    ProgramCodeModule,
+    CriteriaStatusModule,
+    ManufacturerModule,
+    CorrectiveActionCodeModule,
+    ExportClassificationModule,
+    CauseCodeModule,
+    RecordLockModule,
+    ProjectModule,
+    TmJobTypeModule,
+    TmPersonnelClassModule,
+    TmPersonnelTypeModule,
+    TaskCodeModule,
+    SubscriptionIdentifierModule,
+    DepartmentModule,
+    WorkShiftModule,
+    TitleOccupationModule,
+    CustomerTypeModule,
   ],
   entryComponents: []
 })

@@ -1,0 +1,51 @@
+<!-- --ignore-html-conversion -->
+<div class="btn-group">
+    <button #searchButton type="button" class="glyphicon glyphicon-search noMargin" title="List Attachments"
+        [disabled]="!attachments || attachments.length == 0"
+        (click)="toggleListVisible()"
+        [ngClass]="{'disabled': !attachments || attachments.length == 0, 'enabled': attachments && attachments.length > 0}">
+    </button>
+</div>
+<dx-popover [target]="searchButton" [closeOnOutsideClick]="true" [position]="popOverPosition" [(visible)]="listVisible"
+    style="display:none">
+    <table>
+        <tr>
+            <th class="smallText smallPadding">{{ vari[0].FILE_NAME}}
+            </th>
+            <th class="smallText smallPadding">{{ vari[0].PROPRIETARY}}
+            </th>
+        </tr>
+        <tr *ngFor="let attachment of attachments">
+            <td class="mediumText smallPadding">
+                <a (click)="downloadFile(attachment)"
+                    [ngClass]="{attachment_selected: selectedAttachment == attachment}">{{attachment.filenameShort}}</a>
+                <div style="display: inline-block;" *ngIf="isVisibleDmInfoIcon(attachment)">
+                    <a (click)="showDmInfoInModal(attachment)"><i class="glyphicon glyphicon-info-sign"></i></a>
+                </div>
+            </td>
+
+            <td class="centerText smallText smallPadding">{{attachment.proprietary == 'T' ? 'Y' : 'N'}}</td>
+        </tr>
+    </table>
+</dx-popover>
+
+<div #dmInfo class="modal zindex-for-attachment-warning-modal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary btn-md" style="float: right;"
+                            data-dismiss="modal">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+                <div class="row" *ngFor="let item of dmModalData">
+                    <div class="col-sm-4">
+                        <label>{{item.name}}</label>
+                    </div>
+                    <div class="col-sm-8"> {{item.value}} </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

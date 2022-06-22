@@ -1,0 +1,328 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormLocationCodeRequestDTO } from "../../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model";
+import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.component";
+
+@Component({
+  selector: 'tip-location-find-form',
+  templateUrl: './locationFindForm.html'
+})
+
+export class LocationFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
+
+    findFormParams: any;
+    loginIdType: string;
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'locationFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption":   this.lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locateCodeDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToAm',
+                "caption":            this.lang.APPLIES_TO_AM,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCa',
+                "caption":            this.lang.APPLIES_TO_CA,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCh',
+                "caption":            this.lang.APPLIES_TO_CH,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToDm',
+                "caption":            this.lang.APPLIES_TO_DM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToGt',
+                "caption":            this.lang.APPLIES_TO_GT,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToIp',
+                "caption":            this.lang.APPLIES_TO_IP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToNc',
+                "caption":            this.lang.APPLIES_TO_NC,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToRi',
+                "caption":            this.lang.APPLIES_TO_RI,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSn',
+                "caption":            this.lang.APPLIES_TO_SN,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToTm',
+                "caption":            this.lang.APPLIES_TO_TM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToTm == 'T' || data.appliesToTm == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'primaryLocationContact',
+                "caption":   this.lang.PRIMARY_CONTACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'secondaryLocationContact',
+                "caption":   this.lang.SECONDARY_CONTACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateLocationContact',
+                "caption":   this.lang.ALTERNATE_CONTACT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'useLocToBinLocRel',
+                "caption":            this.lang.USE_LOCATION_TO_BIN_LOCATION_RELATION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useLocToBinLocRel == 'T' || data.useLocToBinLocRel == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            },
+
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+
+        let params : FindFormLocationCodeRequestDTO = {
+            "locationCode":          this.findFormData.locationCode,
+            "description":           this.findFormData.description,
+            "moduleType":            this.findFormParams.moduleType,
+            "businessUnit":          this.userData.businessUnit,
+            "primaryContact":        this.findFormData.primaryContact,
+            "alternateContact":      this.findFormData.alternateContact,
+            "secondaryContact":      this.findFormData.secondaryContact,
+            "useContractToLocation": (this.findFormParams?.useContractToLocation == "T") ? "T" : "F",
+            "contract":              (this.findFormParams?.contract) ? this.findFormParams.contract : "",
+        };
+
+        this.angularDataService.getLocationList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.locationCodesList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.onCancelClicked.emit();
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(findFormParams?: any, multiSelect?: boolean) {
+        this.clearFields();
+	    this.findFormParams = findFormParams;
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    primaryContact() {
+        this.loginIdType = 'primary';
+        this.loginIdFindFormComponent.showFindForm();
+    }
+
+    secondaryContact() {
+        this.loginIdType = 'secondary';
+        this.loginIdFindFormComponent.showFindForm();
+    }
+
+    alternateContact() {
+        this.loginIdType = 'alternate';
+        this.loginIdFindFormComponent.showFindForm();
+    }
+
+    loginIdFindFormGridClickOK(rowData) {
+        if (this.loginIdType) {
+            if (this.loginIdType == 'primary') {
+                this.findFormData.primaryContact = rowData[0].loginId;
+            } else if (this.loginIdType == 'secondary') {
+                this.findFormData.secondaryContact = rowData[0].loginId;
+            } else if (this.loginIdType == 'alternate') {
+                this.findFormData.alternateContact = rowData[0].loginId;
+            }
+            this.loginIdType = null;
+        }
+    }
+}
+
+type FindFormDataType = {
+    locationCode?: string;
+    description?: string;
+    primaryContact?: string;
+    secondaryContact?: string;
+    alternateContact?: string;
+}

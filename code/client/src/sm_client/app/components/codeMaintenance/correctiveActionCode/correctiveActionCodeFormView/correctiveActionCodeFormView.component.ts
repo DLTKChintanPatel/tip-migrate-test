@@ -1,0 +1,156 @@
+'use strict';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
+import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
+import { CorrectiveActionCodeFormViewService } from './correctiveActionCodeFormView.service';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+
+@Component({
+    selector: 'corrective-action-code-form-view',
+    templateUrl: './correctiveActionCodeFormView.html'
+})
+export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
+    correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;
+    dataSerice: DataService;
+    domain: CorrectiveActionCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    correctiveActionCodeMRUValues: any;
+    record: GCaCode;
+    newRecord: GCaCode;
+    readOnly: boolean;
+
+    constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('correctiveActionCodeFormView', dataService, uiRouter, correctiveActionCodeDomain, rootScope);
+        this.correctiveActionCodeFormViewService = correctiveActionCodeFormViewService;
+        this.dataService = dataService;
+        this.domain = correctiveActionCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        } else {
+            this.createNewRecord();
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", (event) => {
+            if (this.record.correctCode && this.record.correctCode != "") {
+                this.saveData(this.record);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage(this.vari[0].ENTER_CORRECTIVE_CATION_CODE), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "CREATE_DATA", (event) => {
+            this.createNewRecord();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", (event) => {
+            this.setRecord(this.domain.currentSelectedRecord);
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    createNewRecord() {
+        this.record = {
+            businessUnit:    this.domain.newRecord ? this.userData.businessUnit : null,
+            ncTrace:         "F",
+            caTrace:         "F",
+            chTrace:         "F",
+            appliesToFracas: "F",
+            appliesToSpr:    "F",
+            correctCode:     null,
+            correctLongDesc: null,
+            RStatus:         null,
+            revisedBy:       null,
+            dateRevised:     null,
+        };
+    }
+
+    setRecord(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
+    }
+
+    saveData(record) {
+        let params = {
+            "isNew":            this.domain.newRecord,
+            "correctiveRecord": record,
+            "businessUnit":     this.userData.businessUnit,
+            "isReactivating":   false
+        };
+
+        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
+            .then( data => {
+                $log.info( 'saveUpdateCorrectiveActionCode: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let correctiveRecord = data.correctiveRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(correctiveRecord);
+                        this.domain.gridDataResults.push(correctiveRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+                    } else {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, correctiveRecord);
+                        }
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = correctiveRecord;
+                    }
+                    this.domain.currentSelectedRecord = correctiveRecord;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent('RECORD_CHANGED');
+                }
+            } );
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm(date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

@@ -50,7 +50,7 @@
         </div>
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <dx-check-box id="appliesToRskViewer" [(value)]="domain.queryData.appliesToRsk" (focus)="helpModalListener(vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')"></dx-check-box>&nbsp;
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToRskViewer" [(value)]="domain.queryData.appliesToRsk" (focus)="helpModalListener(vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')"></dx-check-box>&nbsp;
                 <label>{{vari[0].APPLIES_TO_RSK}}</label>
             </div>
         </div>

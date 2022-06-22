@@ -1,0 +1,22 @@
+<!-- --ignore-html-conversion -->
+<div class="row margin-btn-rows">
+    <div class="pull-right">
+
+        <div *ngIf="forTab == 'query'">
+            <button type="button" class="btn btn-default" [attr.title]="lang.CLEAR" (click)="clearClicked()">{{lang.CLEAR}}</button>
+            <button type="button" class="btn btn-default" (click)="cancelClicked()" [attr.title]="lang.CANCEL">{{lang.CANCEL}}</button>
+            <button type="button" class="btn btn-primary" (click)="queryClicked()" [attr.title]="lang.QUERY">{{lang.QUERY}}</button>
+        </div>
+
+        <div *ngIf="forTab == 'list'">
+            <button class="btn btn-default " type="button" (click)="cancelClicked()" [attr.title]="lang.CANCEL">
+                <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
+            </button>
+            <button type="button" class="btn btn-primary" (click)="okClicked()" [disabled]="isOkDisable" [attr.title]="lang.OK">
+                <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
+            </button>
+        </div>
+
+    </div>
+    <ng-content select="[list]"></ng-content>
+</div>

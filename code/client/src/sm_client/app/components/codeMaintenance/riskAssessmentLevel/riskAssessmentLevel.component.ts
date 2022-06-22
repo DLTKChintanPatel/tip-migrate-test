@@ -31,6 +31,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
         this.uiRouter = uiRouter;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType == 'E' ? false : true;
+        this.domain.businessUnit = this.userData.businessUnit;
     }
     
     ngOnInit(): void {

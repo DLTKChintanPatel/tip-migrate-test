@@ -31,7 +31,6 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
         this.endUsePartModelService = endUsePartModelService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
-        this.domain.allAttachmentBarSettings = [];
         
         rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();

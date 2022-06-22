@@ -1,18 +1,13 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-                gridcontainer="vm.workShiftGridContainer"
-                gridconfig="vm.workShiftGridConfig"
-                results="vm.workShiftListData"
-                stategenericname="vm.workShiftGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.workShiftGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular [gridContainer]="workShiftGridContainer" 
+                              [gridConfig]="workShiftGridConfig"
+                              [results]="domain.originalGridData"
+                              [stateGenericName]="workShiftGenericName"
+                              [gridHelper]="workShiftGridHelper" 
+                              [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>

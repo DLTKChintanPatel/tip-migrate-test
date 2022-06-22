@@ -1,7 +1,7 @@
 // LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
 import $log from 'hlog';
-import { ProductGroupCommonController } from '../ProductGroupCommon.controller';
+import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
@@ -82,7 +82,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmProductGroup953 && this.userData.menuAccessMap.MDfrmProductGroup953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

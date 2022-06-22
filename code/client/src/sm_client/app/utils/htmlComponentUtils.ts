@@ -31,3 +31,21 @@ export function unhideBackgroundTab(tabElementId) {
         });
     }, 0);
 }
+
+export function showTabContent(element: any) {
+    addClassToElement(element, "active");
+    ($(element) as any).css("display", "block");
+}
+
+export function hideTabContent(element: any) {
+    removeClassFromElement(element, "active");
+    ($(element) as any).css("display", "none");
+}
+
+export function addClassToElement(element: any, className: string) {
+    ($(element) as any).addClass(className);
+}
+
+export function removeClassFromElement(element: any, className: string) {
+    ($(element) as any).removeClass(className);
+}

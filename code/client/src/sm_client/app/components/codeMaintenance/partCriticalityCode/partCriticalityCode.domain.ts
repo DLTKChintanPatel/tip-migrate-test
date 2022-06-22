@@ -5,6 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import $log from '../../../../scripts/hiram-logger.js';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
+import { GPartCriticality } from '../../../common/dataservice/domain/gPartCriticality.model.js';
 
 const AP = new WeakMap();
 
@@ -19,9 +20,9 @@ export type PartCriticalityCodeDomainEventType =
 export class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
-    currentSelectedRecord: any;
-    originalGridData: any;
-    originalGridDataResults: any;
+    currentSelectedRecord: GPartCriticality;
+    originalGridData: (GPartCriticality)[];
+    originalGridDataResults: (GPartCriticality)[];
     isScreenReadOnly: boolean;
     query: {active: boolean, usingChildren: boolean, partCriticalityCode: string, partCriticalityDesc: string };
     currentRecordIndex: number;

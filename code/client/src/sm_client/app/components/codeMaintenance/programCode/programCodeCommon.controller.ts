@@ -1,0 +1,36 @@
+'use strict';
+
+import BaseComponentController from "../../baseComponent.controller";
+import DataService from "../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import {UIRouter} from "@uirouter/core";
+import {ProgramCodeDomain} from "./programCode.domain";
+
+export class ProgramCodeCommonController extends BaseComponentController {
+    uiRouter: UIRouter;
+    domain: ProgramCodeDomain;
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, programCodeDomain: ProgramCodeDomain,
+                messageDialogBoxService: MessageDialogBoxService, rootScope: any) {
+        super(name, dataService, uiRouter, programCodeDomain, rootScope);
+        this.uiRouter = uiRouter;
+        this.domain = programCodeDomain;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmProgram953", "NOT_AUTHORIZED");
+        this.domain.viewOnly = !(this.userData?.menuAccessMap?.MDfrmProgram953?.accessType == "E");
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodelist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodequery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodeformview');
+    }
+
+}

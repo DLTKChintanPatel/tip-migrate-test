@@ -1,4 +1,4 @@
-// LINT_TAG EF5E419ED753F3EE8B8DF7A296732A6766A766780736711709557318117EF2CD
+// LINT_TAG E9972AC91C742B3233F84D789D040245125D36E5C498A9FB00AC8671A16F66FF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,20 +18,14 @@ import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import causeCode from './causeCode/causeCode';
-import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import dispositionCode from './dispositionCode/dispositionCode';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
-import taskCode from './taskCode/taskCode';
-import workOrderType from './workOrderType/workOrderType';
+// import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
-import department from './department/department';
-import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
-import workShift from './workShift/workShift';
-import titleOccupation from './titleOccupation/titleOccupation';
-import recordLock from './recordLock/recordLock';
+// import workShift from './workShift/workShift';
+// import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
@@ -39,7 +33,6 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
-import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import mdTaskCode from './mdTaskCode/mdTaskCode';
@@ -61,10 +54,9 @@ import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
-import manufacturer from './manufacturer/manufacturer';
+// import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
-import criteriaStatus from './criteriaStatus/criteriaStatus';
-import project from './project/project';
+
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
@@ -72,7 +64,7 @@ import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
 import environment from './environment/environment';
-import customerType from './customerType/customerType';
+// import customerType from './customerType/customerType';
 import eventLocation from "./eventLocation/eventLocation";
 import manufacturerSite from "./manufacturerSite/manufacturerSite";
 import sourceCode from './sourceCode/sourceCode';
@@ -81,8 +73,6 @@ import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
-//import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
-import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -103,28 +93,20 @@ let codemaintenance = angular.module('app.codemaintenance', [
     surveyApproval.name,
     specificInstruction.name,
     // binLocation.name,
-    causeCode.name,
-    correctiveActionCode.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,
-    taskCode.name,
+    // taskCode.name,
     customerMaster.name,
-    workOrderType.name,
-    processCode.name,
-    programCode.name,
-    titleOccupation.name,
-    department.name,
-    subscriptionIdentifier.name,
-    workShift.name,
-    recordLock.name,
+    // processCode.name,
+    // workShift.name,
+    // recordLock.name,
     warehouse.name,
     // factoryCode.name,
     commodityCode.name,
     locationCode.name,
     partGroup.name,
     exportLicense.name,
-    exportClassification.name,
     assetStatus.name,
     keyword.name,
     assetCategory.name,
@@ -140,10 +122,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
-    manufacturer.name,
-    criteriaClassification.name,
-    criteriaStatus.name,
-    project.name,
     standardText.name,
     inspectionLevel.name,
     sampleAdjust.name,
@@ -152,7 +130,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     costWorkType.name,
     environment.name,
     eventLocation.name,
-    customerType.name,
+    // customerType.name,
     manufacturerSite.name,
     sourceCode.name,
     repairOrder.name,
@@ -160,8 +138,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    //mdCategoryCode.name,
-    apprReject.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
     changeClassification.name,

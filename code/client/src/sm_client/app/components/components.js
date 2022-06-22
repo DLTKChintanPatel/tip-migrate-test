@@ -1,4 +1,4 @@
-// LINT_TAG AB9593D150810A4CDD86A76389D7005538B93E8E867647FE053EC9808D26DB27
+// LINT_TAG A9FD2BC3DF4DA55DBB74F64B2D6531C9EE9AFC799449CE81F421BFA38B7F08E5
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -16,7 +16,7 @@ import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/pro
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
-import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
+// import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
@@ -76,7 +76,6 @@ import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocRe
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
-import './codeMaintenance/department/department';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
@@ -248,7 +247,7 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    'dayofweek',
+    // 'dayofweek',
     'app.ncescalation',
     'app.caescalation',
     'app.cataskplantemplate',

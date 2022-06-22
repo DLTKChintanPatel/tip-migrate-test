@@ -51,8 +51,6 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         this.dataService = dataService;
         this.vari = this.dataService.languageObject;
         this.setAccess();
-
-        this.domain.createMapSource();
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -92,7 +90,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
 
     }
 

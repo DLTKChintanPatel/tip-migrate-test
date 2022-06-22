@@ -1,0 +1,39 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_PERSONNEL_CLASS}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findPersonnelClassList()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="personnelClassGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPersonnelClassList()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div id="findPersonnelClassQuery" class="tabcontent white-bk" style="display: block;"
+        (keyup)="$event.keyCode == 13">
+        <div class="row">
+            <div class="col-sm-3">
+                <label >{{ lang.PERSONNEL_CLASS }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findForm.personnelClass" capitalize="true" name="personnelClass" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{ lang.DESCRIPTION }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findForm.personnelClassDesc"  name="personnelClassDesc" autocomplete="off"/>
+            </div>
+        </div>  
+    </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && personnelClassGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="personnelClassGridClickCancel()"
+            (onOkClicked)="personnelClassGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

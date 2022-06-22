@@ -1,0 +1,103 @@
+// LINT_TAG 9DAD8EF721530CAEA842C1E3D5E95C38CFEE5C0E97EDB3A62A183A11A6B5CBC4
+'use strict';
+import $log from 'hlog';
+import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import DataService from "../../../../common/dataservice/dataService";
+import {UIRouter} from "@uirouter/angular";
+import {ExportClassificationDomain} from "../exportClassification.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {ExportClassificationFormViewService} from "./exportClassificationFormView.service";
+import lodash from "lodash";
+
+@Component({
+    selector: 'export-classification-form-view',
+    templateUrl: './exportClassificationFormView.html',
+})
+
+export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{
+    exportClassificationFormViewService: ExportClassificationFormViewService;
+    dataService: DataService;
+    domain: ExportClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    record: any;
+    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,dataService: DataService, uiRouter : UIRouter,
+                @Inject('$rootScope') rootScope: any, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("exportClassificationFormView", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, rootScope);
+
+        this.exportClassificationFormViewService = exportClassificationFormViewService;
+        this.domain = exportClassificationDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit() {
+        super.onInit();
+
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        }
+        if (this.domain.recordEdited) {
+            this.record = {
+                "businessUnit":        this.userData.businessUnit
+            };
+        }
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'VALIDATE_SAVE_DATA', () => {
+            if (this.record.exportClassification && this.record.exportClassification != "") {
+                this.domain.dispatchEvent("SAVE_DATA", {record: this.record});
+            } else {
+                let warningMessage = this.getVariMessage("ENTER_EXPORT_CLASSIFICATION");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
+            this.record = [];
+            this.record = {
+                "businessUnit":        this.userData.businessUnit
+            };
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        })
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}

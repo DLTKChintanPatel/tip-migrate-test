@@ -89,7 +89,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

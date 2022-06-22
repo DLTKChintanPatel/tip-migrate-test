@@ -1,4 +1,4 @@
-// LINT_TAG C5719B8C3488C455E630BCA98FAD4DE6EC2BB1D0612FCE6354D219713302DB1D
+// LINT_TAG 3795E8CF370FDE8A72623A3822BD9845550BF5B47296FCF0D376CD1E0CFE6251
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -65,6 +65,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         scope.hasAttachments = ( newValue.length > 0 );
     } );
 
+    thisScope.isDriveLink = (attachment) => {
+        return attachment && attachment.filename && attachment.filename.substring(1, 3) === ':\\';
+    };
     thisScope.doUploadSavedFiles = () => {
         return $q((resolve, reject) => {
             $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(updated => {

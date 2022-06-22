@@ -1,0 +1,13 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8 font-weight-bold">
+            <h5> <strong>{{ lang[title]}}</strong></h5>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <ng-content select="[headerButtonRow]"></ng-content>
+        </div>
+    </div>
+</div>
+
+<ng-content select="[tabs]"></ng-content>

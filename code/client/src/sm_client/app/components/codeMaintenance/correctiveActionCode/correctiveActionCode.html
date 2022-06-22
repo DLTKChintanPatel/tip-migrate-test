@@ -1,19 +1,20 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].CORRECTIVE_ACTION_CODE}}</h4>
+            <h4>{{ vari[0].CORRECTIVE_ACTION_CODE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>                  
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord?.RStatus == 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
             </div>
         </div>
     </div>
@@ -21,41 +22,25 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.correctiveactioncode.correctiveactioncodequery" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.correctiveactioncode.correctiveactioncodequery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.correctiveactioncode.correctiveactioncodelist" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.correctiveactioncode.correctiveactioncodelist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.correctiveactioncode.correctiveactioncodeformview" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.correctiveactioncode.correctiveactioncodeformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].CORRECTIVE_ACTION_CODE}}
+                    {{vari[0].CORRECTIVE_ACTION_CODE}}
                 </a>
             </li>
         </ul>
         <ui-view></ui-view>
-    </div>
-</div>
-
-
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
     </div>
 </div>

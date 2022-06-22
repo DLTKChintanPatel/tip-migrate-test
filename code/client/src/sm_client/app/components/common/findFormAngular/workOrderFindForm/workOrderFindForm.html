@@ -1,0 +1,222 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_WORK_ORDER}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findWorkOrder()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workOrderGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findWorkOrder()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.WORK_ORDER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.workOrder" list="woList"  name="none" capitalize="true" autocomplete="off"/>
+                    <datalist id="woList">
+                        <option *ngFor="let woData of workOrderMRUValues" value="{{woData}}">
+                    </datalist>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.PART_NUMBER}}</label>
+                    <input type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
+                    <datalist id="workOrderPnList">
+                        <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
+                    </datalist>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.PART_REVISION}}</label>
+                    <input type="text" class="form-control" maxlength = "20" [(ngModel)]="findFormData.partRevision" [disabled] = "findFormData.disablePartRevision"  name="none" autocomplete="off"/>
+                </div>
+            </div> 
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.SERIAL_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.serialnum"  name="none" autocomplete="off"/>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.PROJECT}}</label>
+                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.project"
+                        name="none" autocomplete="off"> <span (click)="openProjectFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.CONTRACT}}</label>
+                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.contract"
+                        name="none" autocomplete="off"> <span (click)="openContractFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.PRIORITY}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.priority"  name="none" autocomplete="off"/>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.WORK_ORDER_TYPE}}</label>
+                    <select class="form-control" [(ngModel)]="findFormData.workOrderType">
+                        <option *ngFor="let temp of typeList">{{temp.id}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.ACCT_CLASS_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.acctClassCode"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.ORDER_QUANTITY}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.orderQty" />
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.ROUTE_RELEASED}}</label>
+                    <dx-check-box id="routeReleased" [(ngModel)]="findFormData.routeReleased" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.WORK_ORDER_STATUS}}</label>
+                    <button type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
+                    <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="findFormData.workOrderStatus">
+                        <option value="REL">{{lang.NC_STATUS_REL}}</option>
+                        <option value="WIP">{{lang.WIP}}</option>
+                        <option value="CLS" [disabled]="findFormData.excludeClsWorkOrders">{{lang.NC_STATUS_CLS}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.PLANNER}}</label>
+                    <div class="input-group add-on" style="width: 100%;">
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.planner"  name="none" autocomplete="off"/>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownFormPlanner()">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.SUBJOB_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.subjobNum"  name="none" autocomplete="off"/>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.CUSTOMER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.customerId"  name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.WORKORDER_PRIORITY}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.woPriority" />
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.WORKORDER_OFFSET}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.woOffset" />
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.WORK_SUPERVISOR}}</label>
+                    <div class="input-group add-on" style="width: 100%;">
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.workSupervisor"  name="none" autocomplete="off"/>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownFormWorkSupervisor()">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.PLAN_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.planNumber" />
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.PLAN_REVISION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="findFormData.planRevision" />
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.ALTERNATE}}</label>
+                    <input type="text" maxlength = "60" class="form-control" [(ngModel)]="findFormData.alternate" [disabled] = "OriginalfindFormData?.alternate || findFormData.disableAlternate"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.ROUTE_TEMPLATE}}</label>
+                    <input type="text" class="form-control" [disabled]="findFormData.disableRouteCodeUsed" [(ngModel)]="findFormData.templateRouteCodeUsed"  name="none" autocomplete="off"/>
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.ROUTE_TEMPLATE_REV}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="findFormData.templateRouteRevUsed" />
+                </div>
+                <div class="col-sm-4">
+                    <label>{{lang.ROUTING_TYPE}}</label>
+                    <select [(ngModel)]="findFormData.routeType" class="form-control">
+                        <option *ngFor="let temp of routeTypes">{{temp.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.DATE_ADDED_TO_SYSTEM}}</label>
+                </div>
+                <div class="col-sm-4">
+                    <input type="date" class="form-control" [(ngModel)]="findFormData.adddate" />
+                </div>
+                <div class="col-sm-4">
+                    <input type="date" class="form-control" [(ngModel)]="findFormData.adddate2" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.DATE_RELEASED}}</label>
+                </div>
+                <div class="col-sm-4">
+                    <input type="date" class="form-control" [(ngModel)]="findFormData.jobdate" />
+                </div>
+                <div class="col-sm-4">
+                    <input type="date" class="form-control" [(ngModel)]="findFormData.jobdate2" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-4">
+                    <label>{{lang.DATE_COMPLETE_SCHED}}</label>
+                </div>
+                <div class="col-sm-4">
+                    <input type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate" />
+                </div>
+                <div class="col-sm-4">
+                    <input type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate2" />
+                </div>
+            </div>
+
+            <div class = "row margin-btn-rows">
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="lotCode">{{lang.LOT_CODE}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.lotCode">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label>{{lang.ROUTING_NUMBER}}</label>
+                    <input type="text" class="form-control"
+                    [(ngModel)]="findFormData.routeNumber"
+                    validate-number="true"
+                    min="1" max="9999999999"
+                    [disabled]="findFormData.disableRouteNumber">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickWorkOrderOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="workOrderGridClickCancel()"
+            (onOkClicked)="clickWorkOrderOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
+
+<tip-contract-find-form 
+    [lang]="lang" (onOkClicked)="contractFindFormGridClickOK($event)" (onCancelClicked)="contractFindFormGridClickCancel($event)"> 
+</tip-contract-find-form>
+
+<tip-project-find-form
+    [lang]="lang" (onOkClicked)="projectFindFormGridClickOK($event)" (onCancelClicked)="projectFindFormClickCancel($event)">
+</tip-project-find-form>

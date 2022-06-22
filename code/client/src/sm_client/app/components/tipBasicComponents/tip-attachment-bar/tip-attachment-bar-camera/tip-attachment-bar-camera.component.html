@@ -1,0 +1,43 @@
+<!-- --ignore-html-conversion -->
+<div class="btn-group">
+    <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" (click)="captureImage()"
+        [disabled]="settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate"
+        [ngClass]="{'disabled': settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate, 'enabled': !settings.isViewOnly && isCameraAvailable && !settings.useDmTemplate}">
+    </button>
+</div>
+<div #cameraModal class="modal camera-modal overflow-scroll" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{vari[0].CAPTURE_IMAGE_OR_VIDEO}}</h4>
+            </div>
+            <div class="modal-body">
+                <label [hidden]="state.useFallback">{{vari[0].PREVIEW}}</label>
+                <video [hidden]="state.useFallback" #previewVideo width="320" height="240" autoplay></video>
+                <label [hidden]="!state.showImage && !state.showVideo">{{vari[0].CAPTURED}}</label>
+                <canvas #imageCanvas width="320" height="240" [hidden]="!state.showImage"></canvas>
+                <video #recordVideo width="320" height="240" autoplay controls [hidden]="!state.showVideo"></video>
+                <label>{{vari[0].FILENAME}}</label><input type="text" class="form-control " [(ngModel)]="modalInput"
+                    name="none" autocomplete="off" />
+                <label [hidden]="state.useFallback">{{vari[0].SELECT_CAMERA}}</label><select class="form-control"
+                    [hidden]="state.useFallback" [(ngModel)]="selectedDevice" (change)="deviceChange()">
+                    <option *ngFor="let device of devices" [value]="device" [selected]="device == selectedDevice">{{device.label}}</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" title="{{vari[0].RECORD_VIDEO}}" type="button"
+                    [hidden]="state.recording" (click)="startRecord()"><i
+                        class="glyphicon glyphicon-record"></i></button>
+                <button class="btn btn-primary" title="{{vari[0].STOP_RECORDING_VIDEO}}" type="button"
+                    [hidden]="!state.recording" (click)="stopRecord()"><i
+                        class="glyphicon glyphicon-stop"></i></button>
+                <button class="btn btn-primary" title="{{vari[0].CAPTURE_IMAGE}}" type="button"
+                    [hidden]="state.useFallback" (click)="imageCapture()"><i
+                        class="glyphicon glyphicon-camera"></i></button>
+                <button class="btn btn-primary" title="{{vari[0].OK}}" type="button"
+                    [disabled]="!state.captured || !modalInput" (click)="okButtonClicked()">{{vari[0].OK}}</button>
+                <button class="btn btn-primary" title="{{vari[0].CANCEL}}" type="button" (click)="cancelButtonClicked()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

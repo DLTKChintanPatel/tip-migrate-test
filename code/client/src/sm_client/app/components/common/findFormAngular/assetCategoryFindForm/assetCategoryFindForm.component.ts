@@ -1,0 +1,124 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCategory.model';
+
+@Component({
+  selector: 'tip-asset-category-find-form',
+  templateUrl: './assetCategoryFindForm.html'
+})
+
+export class AssetCategoryFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<CaCategory[]>();
+    multiSelect: boolean = false;
+    findFormData: AssetCategoryFindFormType;
+    assetCategoryMRUValues: string[];
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<CaCategory> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.angularDataService = angularDataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.assetCategoryMRUValues = this.dataService.getMRUList("caCategoryMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "asstCatFindFormGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getCaCategoryListGridColumns(), 
+                                            this.multiSelect, this.assetCategoryGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getCaCategoryListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'caCategory',
+                "caption":   this.lang.CATEGORY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caCategoryDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            }
+        ];
+
+        return columns;
+    }
+
+    findAssetCategory() {
+        if (this.findFormData.assetCategory) {
+            this.dataService.addMRUEntry("caCategoryMRU", this.findFormData.assetCategory);
+        }
+
+        this.gridInfo.gridData = [];
+
+        let params = {
+            "caCategory":     this.findFormData.assetCategory || null,
+            "caCategoryDesc": this.findFormData.assetCategoryDesc || null,
+            "businessUnit":   this.userData.businessUnit,
+            "RStatus":        'A'
+        };
+
+        this.angularDataService.getCaCategoryListByQuery(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.caCategoryList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    assetCategoryGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    assetCategoryGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type AssetCategoryFindFormType = {
+    assetCategory?: string;
+    assetCategoryDesc?: string;
+}

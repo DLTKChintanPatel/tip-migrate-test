@@ -32,7 +32,6 @@ export class PlanningTypeDomain extends EventQueueService<PlanningTypeDomainEven
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
-    mapSource?: DataSource;
     recordEdited: boolean;
     newRecord: boolean;
     jumpToListTab: number;
@@ -83,12 +82,6 @@ export class PlanningTypeDomain extends EventQueueService<PlanningTypeDomainEven
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
     }
 
     clear () {

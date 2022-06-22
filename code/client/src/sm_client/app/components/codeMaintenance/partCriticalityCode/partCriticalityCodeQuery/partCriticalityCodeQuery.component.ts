@@ -33,6 +33,10 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject
+
+        if(!rootScope.previousState.name.includes('app.codemaintenance.partcriticalitycode')) {
+            this.domain.clear();
+        }
     }
 
     ngOnInit(): void {

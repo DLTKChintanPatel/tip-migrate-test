@@ -42,7 +42,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer",
   MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName",
 
- //MD > Product Code
+ //MD > Product Group
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
   
@@ -61,6 +61,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD Part Group
   PART_GROUP_LIST_GRID_CONTAINER = 'partGroupListGridContainer',
   PART_GROUP_LIST_GRID_GENERIC_NAME = 'partGroupListGridGenericName',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_CONTAINER = 'partGroupClauseCodeRelationGridContainer',
+  PART_GROUP_CLAUSE_CODE_RELATION_GRID_GENERIC_NAME = 'partGroupClauseCodeRelationGridGenericName',
+
 
   // MD Planning Type
   PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
@@ -73,7 +76,73 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //END USE PART MODEL LOGINID LIST GRID
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer",
   END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName",
+  // MD Project
+  PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER = "projectCodeMaintenanceGridContainer",
+  PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME =  "projectCodeMaintenanceGridGenericName",
 
+   //MD Job Type
+   TM_JOB_TYPE_LIST_GRID_CONTAINER = "tmJobTypeListGridContainer",
+   TM_JOB_TYPE_LIST_GRID_GENERIC_NAME = "tmJobTypeListGridGenericName",
+
+  // MD > Process Code
+  PROCESS_CODE_GRID_CONTAINER = 'processCodeGridContainer',
+  PROCESS_CODE_GRID_GENERIC_NAME = 'processCodeGridGenericName',
+  //MD > Criteria Classification
+  CRITERIA_CLASSIFICATION_GRID_CONTAINER = "criteriaClassificationGridContainer",
+  CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME = "criteriaClassificationGridGenericName",
+
+  //MD > Approval Reject Reason
+  APPR_REJECT_LIST_GRID_CONTAINER = "apprRejectGridContainer",
+  APPR_REJECT_LIST_GRID_GENERIC_NAME = "apprRejectGridGenericName",
+
+  // MD Work Order Type
+  WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer",
+  WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName",
+
+  // MD Program Code
+  MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer",
+  MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName",
+
+  // MD Manufacturer
+  MD_MANUFACTURER_GRID_CONTAINER = 'mdManufacturerGridContainer',
+  MD_MANUFACTURER_GRID_GENERIC_NAME = 'mdManufacturerGridGenericName',
+
+  // AC > Export Classification
+  EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer",
+  EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification",
+  
+  // MD > Cause Code
+  MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer",
+  MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName",
+
+  // AC > Record Lock
+  AC_RECORD_LOCK_LIST_GRID_CONTAINER ='acRecordLockGridContainter',
+  MD_AC_RECORD_LOCK_LIST_GRID_GENERIC_NAME = 'acRecordLockGridGenericName',
+
+  // MD > Personnel Class
+  TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer",
+  TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName",
+
+  
+  //AC > TM Personnel Type
+  TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
+  TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
+
+  // AC > Department
+  DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer",
+  DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList",
+
+  // AC Work Shift
+  WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",
+  WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift",
+
+  // CH Customer Type
+  CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER = 'chCustomerTypeListGridContainer',
+  CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME = 'chCustomerTypeListGridGenericName',
+
+  // AC > Title/Occupation
+  TITLE_OCCUPATION_LIST_GRID_CONTAINER = 'titleOccupationListGridContainer',
+  TITLE_OCCUPATION_LIST_GENERIC_NAME = 'titleOccupationListGenericName',
 
 }
 
@@ -88,4 +157,17 @@ export enum MESSAGE_DIALOG_BOX {
   WIPE = "Wipe",
   KEEP = "Keep",
   WIPEKEEPCANCEL = "WipeKeepCancel"
+}
+
+export enum CODE_MAINTENANCE_TABS {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW = "formView"
+}
+
+export enum DOMAIN_EVENT_TYPES {
+  RECORD_CHANGED =  "RECORD_CHANGED",
+  CREATE_RECORD =   "CREATE_RECORD",
+  CANCEL_CHANGES =  "CANCEL_CHANGES",
+  SAVE_CHANGES =    "SAVE_CHANGES"
 }

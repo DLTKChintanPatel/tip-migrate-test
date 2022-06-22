@@ -1,0 +1,157 @@
+// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+
+import lodash from 'lodash';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { RecordLockCommonController } from './recordLockCommon.controller';
+import { RecordLockService } from './recordLock.service';
+import { RecordLockDomain } from './recordLock.domain';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+
+@Component({
+    selector: 'record-lock',
+    templateUrl: './recordLock.html',
+})
+
+export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {
+    recordLockService: RecordLockService;
+    dataService: DataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    confirmDelete: any;
+    constructor(recordLockService: RecordLockService, dataService: DataService,
+        recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+            super('recordLock', dataService, uiRouter, recordLockDomain, rootScope);
+
+            this.recordLockService = recordLockService;
+            this.dataService = dataService;
+            this.domain = recordLockDomain;
+            this.messageDialogBoxService = messageDialogBoxService;
+            this.uiRouter = uiRouter;
+            this.vari = this.dataService.languageObject;
+
+            this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
+
+            if (!this.rootScope.previousState.name.includes("app.codemaintenance.recordlock")) {
+                this.domain.clear();
+            }
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    prevRecord() {
+        if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentRecordLockGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentRecordLockGridResults.length - 1;
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    disableNext() {
+        return this.domain.recordEdited || !this.domain.currentRecordLockGridResults.length || this.domain.currentRecordIndex == this.domain.currentRecordLockGridResults.length - 1;
+    }
+
+    disablePrev() {
+        return this.domain.recordEdited || !this.domain.currentRecordLockGridResults.length || !this.domain.currentRecordIndex || this.domain.currentRecordIndex == 0;
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent('RECORD_LOCK_RECORD_CHANGED');
+    }
+
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        let params = {
+            "recordLock": {
+                ...this.domain.currentSelectedRecord
+            }
+        };
+
+        this.recordLockService.deleteRecordLock(params).subscribe(data => {
+            if (data?.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+                this.domain.dispatchEvent('DELETE_DATA');
+            }
+        });
+    }
+
+    removeFromGrid() {
+        this.domain.currentRecordLockGridResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !lodash.isEqual(record, this.domain.currentSelectedRecord));
+        if (this.domain.currentRecordLockGridResults.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = {};
+        } else if (this.domain.currentRecordIndex == this.domain.currentRecordLockGridResults.length) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        } else {
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    cancelChanges() {
+        this.clearDomainFlags();
+        this.domain.dispatchEvent('CANCEL_RECORD_LOCK_CHANGES');
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    saveChanges() {
+        this.domain.dispatchEvent('SAVE_RECORD_LOCK_CHANGES');
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+}

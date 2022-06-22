@@ -1,41 +1,42 @@
 <!-- --ignore-html-conversion -->
-<div class=" white-bk" style="padding:20px">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+            <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COUNTRY_CODE}}</label>
+                    <input type="text" maxlength="3" [disabled]="!domain.newRecord || record.rstatus == 'I'" class="form-control input-sm"
+                    [(ngModel)]="record.countryCode" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:0')"/>
+                </div>
+            </div>
+        </div>
         <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vari[0].COUNTRY_CODE}}</label>
-                <input type="text" maxlength="3" [disabled]="!domain.newRecord || record.rstatus == 'I'" class="form-control input-sm"
-                [(ngModel)]="record.countryCode" (change)="valueChanged()" capitalize="true" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:0')"/>
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COUNTRY_NAME}}</label>
+                    <input type="text" maxlength="20" [disabled]="readOnly || record.rstatus == 'I'" class="form-control input-sm" [(ngModel)]="record.countryName"
+                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_NAME, 'Description', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:1')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:2')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModifiedValue" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:3')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vari[0].COUNTRY_NAME}}</label>
-                <input type="text" maxlength="20" [disabled]="readOnly || record.rstatus == 'I'" class="form-control input-sm" [(ngModel)]="record.countryName"
-                (change)="valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_NAME, 'Description', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:1')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" (change)="valueChanged()" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:2')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModifiedValue" (change)="valueChanged()" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:3')" />
-            </div>
-        </div>
-    </div>
-
-</div>
+</tip-code-maintenance-form-view>

@@ -1,0 +1,151 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormChangeManagementListRequestDTO } from '../../../../common/dataservice/dto/findFormChangeManagementRequestDTO.model';
+
+@Component({
+  selector: 'tip-change-management-find-form',
+  templateUrl: './changeManagementFindForm.html'
+})
+
+export class ChangeManagementFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: ChangeManagementFindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'changeManagementFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.changeManagementGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'cmnumber',
+                caption:   this.lang.CM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'cmSummary',
+                caption:   this.lang.SUMMARY
+            },
+            {
+                alignment: 'center',
+                dataField: 'cmType',
+                caption:   this.lang.CM_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'cmStyle',
+                caption:   this.lang.CM_STYLE
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption:   this.lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'cmSupplier',
+                caption:   this.lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT
+            }
+        ];
+
+        return columns;
+    }
+
+    findChangeManagement() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+        let params : FindFormChangeManagementListRequestDTO = {
+            cmnumber:     this.findFormData.cmnumber,
+            cmSummary:    this.findFormData.cmSummary,
+            cmType:       this.findFormData.cmType,
+            cmStyle:      this.findFormData.cmStyle,
+            partNumber:   this.findFormData.partNumber,
+            cmSupplier:   this.findFormData.cmSupplier,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.angularDataService.findChangeManagement(params).subscribe(data => {
+                if (data?.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    this.gridInfo.gridData = data.changeManagementList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    changeManagementGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    changeManagementGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type ChangeManagementFindFormDataType = {
+    cmnumber?: string;
+    cmSummary?: string;
+    cmType?: string;
+    cmStyle?: string;
+    partNumber?: string;
+    cmSupplier?: string;
+}

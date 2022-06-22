@@ -1,4 +1,3 @@
-// LINT_TAG D7610D7935DB3F3FFC5F3F39C9048DE30329547592F7B2B87CA1C8BA1C5A3396
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
@@ -30,6 +29,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
         this.uiRouter = uiRouter;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmWorkCenter953.accessType == 'E' ? false : true;
+        this.domain.businessUnit = this.userData.businessUnit;
     }
 
     ngOnInit(): void {

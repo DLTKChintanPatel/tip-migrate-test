@@ -1,0 +1,126 @@
+// LINT_TAG 1DAC036F2D0ABA5CD9071FE22AB8432644C2E033EE2B9AE1DD22B6C94099B0CF
+'use strict';
+import $log from 'hlog';
+import moment from 'moment';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import { UIRouter } from '@uirouter/core';
+import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
+import { RecordLockCommonController } from '../recordLockCommon.controller';
+import { RecordLockQueryService } from './recordLockQuery.service';
+import { RecordLockDomain } from '../recordLock.domain';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import { RecordLockQueryRequestDTO } from '../../../../common/dataservice/dto/recordLockQueryRequestDTO.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+
+@Component({
+    selector: 'record-lock-query',
+    templateUrl: './recordLockQuery.html',
+})
+
+export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {
+    recordLockQueryService: RecordLockQueryService;
+    dataService: DataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(recordLockQueryService: RecordLockQueryService, dataService: DataService,
+        recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+        super('recordLockQuery', dataService, uiRouter, recordLockDomain, rootScope);
+        
+        this.recordLockQueryService = recordLockQueryService;
+        this.dataService = dataService;
+        this.domain = recordLockDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        if(!rootScope.previousState.name.includes('app.codemaintenance.recordlock')) {
+            this.domain.clear();
+        }
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            recordLocked: true,
+            includeChild: false,
+            lockDateTo: null,
+            lockDateFrom: null,
+            lockSn: null,
+            lockValue: null,
+            lockBy: null,
+            moduleCode: null,
+            lockedForOffline: null,
+        };
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+
+        let lockDateTo = lodash.cloneDeep(this.domain.queryData.lockDateTo);
+        let lockDateFrom = lodash.cloneDeep(this.domain.queryData.lockDateFrom);
+
+        if (lockDateFrom && !lockDateTo) {
+            lockDateTo = lockDateFrom;
+        } else if (!lockDateFrom && lockDateTo) {
+            lockDateFrom = lockDateTo;
+        }
+        
+        lockDateFrom = lockDateFrom ? new Date(lockDateFrom) : null;
+        lockDateTo = lockDateTo ? (moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate()) : null;
+
+        let params : RecordLockQueryRequestDTO  = {
+            lockSn:           this.domain.queryData.lockSn,
+            lockValue:        this.domain.queryData.lockValue,
+            lockBy:           this.domain.queryData.lockBy,
+            lockDateFrom:     lockDateFrom,
+            lockDateTo:       lockDateTo,
+            moduleCode:       this.domain.queryData.moduleCode,
+            recordLocked:     this.domain.queryData.recordLocked == undefined ? undefined : (this.domain.queryData.recordLocked ? 'T' : 'F'),
+            lockedForOffline: this.domain.queryData.lockedForOffline == undefined ? undefined : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),
+            businessUnit:     this.userData.businessUnit,
+            includeChildBU:   this.domain.queryData.includeChild
+        };
+
+        this.recordLockQueryService.getRecordLockQueryResult( params ).subscribe( data => {
+            $log.info( 'recordLockList: ', data );
+            if ( data?.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let modifiedData = data.recordLockList.map(row => {
+                    row.lockDateValue = dateToFrmtDateDetailed(row.lockDate);
+                    row.recordLockedValue = row.recordLocked == 'T' ? true : false;
+                    row.lockedForOfflineValue = row.lockedForOffline == 'T' ? true : false;
+                    return row;
+                });
+                this.domain.originalGridData = modifiedData;
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = {};
+                this.uiRouter.stateService.go('app.codemaintenance.recordlock.recordlocklist');
+            }
+        } );
+    }
+
+    dateChanged(dateField) {
+        if (this.domain.queryData.lockDateFrom  && this.domain.queryData.lockDateTo && this.domain.queryData.lockDateFrom  > this.domain.queryData.lockDateTo) {
+            this.domain.queryData[dateField] = null;
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+}
+
