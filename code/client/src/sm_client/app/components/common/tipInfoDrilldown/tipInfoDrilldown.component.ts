@@ -7,13 +7,13 @@ import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
 import Enums from '../enums';
-import { INFO_DRILLDOWN_TYPE } from "../../../components/common/enums-angular";
+import { INFO_DRILLDOWN_TYPE } from "../enums-angular";
 import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
 
 @Component({
-  selector: 'tip-info-drill-down-form',
-  templateUrl: './tipInfoDrilldownForm.html'
+  selector: 'tip-info-drill-down',
+  templateUrl: './tipInfoDrilldown.html'
 })
 export class TipInfoDrilldownComponent implements AfterViewInit {
 	
@@ -51,7 +51,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
         });
 	}
 
-	showFindForm(): void {
+	showInfoDrilldownModal(): void {
 		($(this.infoDrilldownModal.nativeElement) as any).modal('show');
 	}
 
@@ -76,7 +76,6 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
         }
     }
 
-
     showInfoDrilldown(caption: string, params: InfoDrilldownRequestDTO): void {
         $log.info("showInfoDrilldown");
         this.clearData();
@@ -88,7 +87,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.infoDrilldownData = data.items;
-                this.showFindForm();
+                this.showInfoDrilldownModal();
             }
         });
     }
