@@ -6,6 +6,7 @@ import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormB
 import { ReceiverFindFormComponent } from "./receiverFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipInfoDrilldownModule } from '../../tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
     imports: [
@@ -14,7 +15,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         BrowserModule,
         DxCheckBoxModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
+        TipInfoDrilldownModule
     ],
     declarations: [
         ReceiverFindFormComponent
