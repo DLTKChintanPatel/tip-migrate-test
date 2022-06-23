@@ -171,3 +171,18 @@ export enum DOMAIN_EVENT_TYPES {
   CANCEL_CHANGES =  "CANCEL_CHANGES",
   SAVE_CHANGES =    "SAVE_CHANGES"
 }
+
+export enum INFO_DRILLDOWN_TYPE {
+  ASSIGNTO =     0,
+  ITEMMASTER =   1,
+  BUYER =        2,
+  PLANNER =      3,
+  SUPERVISOR =   4,
+  PARTNUMBER =   5,
+  WORKORDER =    6,
+  SPCCRITERIA =  7,
+  SUPPLIER =     8,
+  COMMODITY =    9,
+  CUSTOMER =     10,
+  MANUFACTURER = 11,
+};

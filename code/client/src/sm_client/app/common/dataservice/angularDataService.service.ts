@@ -333,6 +333,8 @@ import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
 import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
 import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
 import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
+import { InfoDrilldownRequestDTO } from './dto/infoDrilldownRequestDTO.model';
+import { InfoDrilldownResponseDTO } from './dto/infoDrilldownResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1352,6 +1354,10 @@ export class AngularDataService {
 
     getPreventionControlList(params: PreventionControlListRequestDTO) {
         return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
+    }
+
+    getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
+        return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
     }
 }
 
