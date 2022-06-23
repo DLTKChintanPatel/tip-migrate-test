@@ -363,6 +363,8 @@ import {ManufacturingPlanListResponseDTO} from "./dto/manufacturingPlanListRespo
 import {ManufacturingPlanListRequestDTO} from "./dto/manufacturingPlanListRequestDTO.model";
 import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
 import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
+import { ComplaintFindFormRequestDTO } from './dto/complaintFindFormRequestDTO.model';
+import { ComplaintFindFormResponseDTO } from './dto/complaintFindFormResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1444,5 +1446,9 @@ export class AngularDataService {
 
     findNonconformanceListFindForm(params : FindFormNCRequestDTO) {
         return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
+    }
+
+    findFormGetComplaintList(params : ComplaintFindFormRequestDTO) {
+        return this.doPut<ComplaintFindFormResponseDTO>('find/getComplaintList', params).pipe(map(response => response.body));
     }
 }

@@ -353,13 +353,13 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     drilldownPlanner(index) {
-        // let datagrid = getGridInstance(this.workOrderListGridContainer);
-        // let key = datagrid.getKeyByRowIndex(index);
-        // if (key) {
-        //     datagrid.byKey(key).then(data => {
-        //         this.viewInfoDrilldown(data.planner, this.lang.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
-        //     });
-        // }
+        let dataGrid = this.findFormGridComponent.getGridInstance();
+        let key = dataGrid.getKeyByRowIndex(index);
+        if(key) {
+            dataGrid.byKey(key).then(data => {
+                this.infoDrilldownComponent.viewInfoDrilldown(data.planner, this.lang.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
+            })
+        }
     }
 
     drilldownFormPlanner() {

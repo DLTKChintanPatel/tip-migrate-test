@@ -1,0 +1,157 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_COMPLAINT}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findComplaint()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="complaintGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findComplaint()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.CH_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" list="chNumberMRUListFindForm" max-length="6" capitalize="true" [(ngModel)]="findFormData.chnumber"  name="none" autocomplete="off"/>
+                <datalist id="chNumberMRUListFindForm">
+                    <option *ngFor="let mruData of chNumberMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.SUMMARY}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.chSummary"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.CH_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase " maxlength="2" [(ngModel)]="findFormData.chType" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.CUSTOMER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.customerNumber" name="none" autocomplete="off"/>
+                <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label class="wrap-lablel" [attr.title]="lang.DATE_CREATED">{{lang.DATE_CREATED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <div class="row margin-btn-rows form-inline">
+                    <label class="wrap-lablel">{{lang.DATE_FROM}}</label>
+                    <input type="date" class="form-control" (change)="dateChanged('chDateCreatFrom')" [(ngModel)]="findFormData.chDateCreatFrom" />
+                    <label class="wrap-lablel">{{lang.DATE_TO}}</label>
+                    <input type="date" class="form-control" (change)="dateChanged('chDateCreatTo')" [(ngModel)]="findFormData.chDateCreatTo" />
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label class="wrap-lablel" [attr.title]="lang.DATE_MODIFIED">{{lang.DATE_MODIFIED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <div class="row margin-btn-rows form-inline">
+                        <label class="wrap-lablel">{{lang.DATE_FROM}}</label>
+                        <input type="date" class="form-control" (change)="dateChanged('dateModifiedFrom')" [(ngModel)]="findFormData.dateModifiedFrom" />
+                        <label class="wrap-lablel">{{lang.DATE_TO}}</label>
+                        <input type="date" class="form-control" (change)="dateChanged('dateModifiedTo')" [(ngModel)]="findFormData.dateModifiedTo" />
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" list="partNumberMRUListFindForm" max-length="40" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off"/>
+                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+                <datalist id="partNumberMRUListFindForm">
+                    <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PRODUCT_GROUP}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" maxlength="16" [(ngModel)]="findFormData.productGroup"  name="none" autocomplete="off"/>
+                <span (click)="openProductGroupFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PROJECT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/>
+                <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PROGRAM_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" capitalize="true" class="form-control input-sm" max-length="40" [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/>
+                <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && complaintGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="complaintGridClickCancel()"
+            (onOkClicked)="complaintGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
+
+<tip-part-number-find-form 
+    [lang]="lang" (onOkClicked)="partNumberClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-part-number-find-form>
+
+<tip-product-group-find-form 
+    [lang]="lang" (onOkClicked)="productClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-product-group-find-form>
+
+<tip-project-find-form 
+    [lang]="lang" (onOkClicked)="projectClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-project-find-form>
+
+<tip-program-find-form 
+    [lang]="lang" (onOkClicked)="programClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-program-find-form>
+
+<tip-customer-find-form 
+    [lang]="lang" (onOkClicked)="customerClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-customer-find-form>
