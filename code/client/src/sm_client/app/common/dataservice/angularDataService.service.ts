@@ -322,22 +322,23 @@ import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseD
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
+import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.mode';
 import { FindFormCorrectiveActionRequestDTO } from './dto/findFormCorrectiveActionRequestDTO.model';
 import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiveActionListResponseDTO.model';
 import { GetGWorkOrderOperationStepsListRequestDTO } from './dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { GetGWorkOrderOperationStepsListResponseDTO } from './dto/getGWorkOrderOperationStepsListResponseDTO.model';
-// import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
 import { GetTmJobCodeListRequestDTO } from './dto/getTmJobCodeListRequestDTO.model';
 import { GetTmJobCodeListResponseDTO } from './dto/getTmJobCodeListResponseDTO.model';
 import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
 import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
 import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
 import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
-import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.mode';
 import { FindFormInspectionSkillLevelRequestDTO } from './dto/findFormInspectionSkillLevelRequestDTO.model';
 import { InspectionSkillLevelResponseDTO } from './dto/inspectionSkillLevelResponseDTO.model';
 import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignRequestDTO.model';
 import { FindFormSerialAssignResponseDTO } from './dto/findFormSerialAssignResponseDTO.model';
+import { GtCommCodeReponseListDTO } from './dto/gtCommCodeReponseListDTO.model';
+import { GtCommCodeRequestDTO } from './dto/gtCommCodeRequestDTO.model';
 
 
 @Injectable({
@@ -1337,11 +1338,6 @@ export class AngularDataService {
         return this.doPut<GetGWorkOrderOperationStepsListResponseDTO>('find/getWorkOrderOperationStepsListFindForm', params).pipe(map(response => response.body));
     }
 
-    // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
-    //     return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
-    //         map(response => response.body)
-    //     );
-    //  }
     getTmJobCodeList(params: GetTmJobCodeListRequestDTO) {
         return this.doPut<GetTmJobCodeListResponseDTO>('tm/getTmJobCodeList', params).pipe(map(response => response.body));
     }
@@ -1377,8 +1373,11 @@ export class AngularDataService {
         );
     }
     
-
-
+    listProcedureCode(params: GtCommCodeRequestDTO) {
+        return this.doPut<GtCommCodeReponseListDTO>("cm/getProcedureCode", params).pipe(
+            map(response => response.body)
+        );
+    }
        
 }
 
