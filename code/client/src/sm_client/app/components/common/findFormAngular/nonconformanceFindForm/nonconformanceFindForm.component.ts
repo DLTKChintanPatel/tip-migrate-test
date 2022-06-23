@@ -302,7 +302,6 @@ export class NonconformanceFindFormComponent implements OnInit {
     }
 
     nonconformanceGridClickCancel() {
-        this.clearFields();
         this.findFormComponent.hideFindForm();
     }
 
@@ -460,6 +459,7 @@ export class NonconformanceFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
