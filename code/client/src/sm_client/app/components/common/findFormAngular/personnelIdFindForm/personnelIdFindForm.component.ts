@@ -45,9 +45,6 @@ export class PersonnelIdFindFormComponent implements OnInit {
     ngOnInit(): void {
         this.prepareGridInfo();
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-    }
-
-    ngAfterViewInit(): void {
         this.ignoreFld = "";
         if (lodash.get(this.stateInfoService.getTransitionInfo(),"currentState","").includes("app.accesscontrol.loginid")) {
             this.ignoreFld = "LOGINID";

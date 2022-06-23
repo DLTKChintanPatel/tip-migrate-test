@@ -1,6 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import lodash from 'lodash';
 export type StateInfo = {
     previousState: string,
     currentState: string,
@@ -37,13 +38,10 @@ export class StateInfoService {
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
         });
     }
-    // deregisterAllEvents() {
-    //     const deregisterFunctions = [this.deregisterTransitionOnSuccess]
-    //     deregisterFunctions
-    //         .filter(func => Boolean(func))
-    //         .forEach(func => func());
-    //     this.eventQueueServiceSubscriptions
-    //         .filter(subscription => !subscription.closed)
-    //         .forEach(subscription => subscription.unsubscribe())
-    // }
+    getCurrentState() {
+        return lodash.get(this.stateInfo,"currentState","");
+    }
+    getPreviousState() {
+        return lodash.get(this.stateInfo,"previousState","");
+    }
 }
