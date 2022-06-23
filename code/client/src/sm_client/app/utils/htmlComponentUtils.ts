@@ -49,3 +49,21 @@ export function addClassToElement(element: any, className: string) {
 export function removeClassFromElement(element: any, className: string) {
     ($(element) as any).removeClass(className);
 }
+
+/**
+ * Remove tabIndex property from all the modal that has negative tabIndex. One must call the returned function when the effect is no longer needed.
+ * 
+ * @returns function to restore all the modals negative tabIndex from which tabIndex was removed
+ */
+export function removeNegativeTabIndexFromExistingModals() {
+    // the default tab index for uibModal is -1.
+    // If there is some opened modal with tab index
+    // then no input element in uibModal can be focused
+    // To resolve this, we are removing the tabIndex attributes from them
+    // and will restore them later when the modal get closed
+    const tabIndexedElements = $('.modal:visible[tabIndex=-1]');
+    tabIndexedElements.removeAttr('tabindex');
+    return () => {
+        tabIndexedElements.attr('tabindex', -1);
+    }
+}

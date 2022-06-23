@@ -1,11 +1,13 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
 import Enums from 'src/sm_client/app/components/common/enums';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
+import { first } from 'rxjs/operators'
 
 const FILE_URL_PREFIX = "file:///"
 
@@ -14,24 +16,34 @@ const FILE_URL_PREFIX = "file:///"
   templateUrl: './tip-attachment-bar-link-url.component.html',
   styleUrls: ['./tip-attachment-bar-link-url.component.scss']
 })
-export class TipAttachmentBarLinkUrlComponent implements OnInit {
+export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string;
   enums: Enums
   allPromisesUsedForSave: Promise<any>[] = [];
+  modalRef: BsModalRef<unknown>;
+  restoreTabIndex: Function;
+
   @Input() vari: any[];
   @Input() forFileUrl?: boolean;
   @Input() settings?: TipAttachmentSettings;
   @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
-  @ViewChild('inputModal') inputModal: ElementRef;
-  constructor(private messageDialogService: MessageDialogBoxService, private tipAttachmentBarService: TipAttachmentBarService) {
+  @ViewChild('inputModal') inputModal: TemplateRef<any>;
+
+  constructor(private messageDialogService: MessageDialogBoxService, private tipAttachmentBarService: TipAttachmentBarService, private bsModalService: BsModalService) {
     this.enums = new Enums();
+  }
+  ngOnDestroy(): void {
+    if (this.restoreTabIndex) {
+      this.restoreTabIndex();
+    }
   }
 
   ngOnInit(): void {
   }
 
   okClicked() {
-    hideModal(this.inputModal.nativeElement);
+    this.modalRef.hide();
+
     if (this.forFileUrl) {
       this.linkFileChecks();
     } else {
@@ -40,12 +52,26 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   }
 
   cancelClicked() {
-    hideModal(this.inputModal.nativeElement);
+    this.modalRef.hide();
   }
 
   showModal() {
     this.url = "";
-    showModal(this.inputModal.nativeElement);
+    this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+    this.modalRef = this.bsModalService.show(this.inputModal, {
+      class: "modal-sm",
+      keyboard: true,
+      ignoreBackdropClick: true,
+      animated: false
+    });
+    this.modalRef.onHidden
+      .pipe(first())
+      .subscribe(() => {
+        if (this.restoreTabIndex) {
+          this.restoreTabIndex();
+        }
+        this.restoreTabIndex = null;
+      });
   }
 
   linkUrlChecks() {

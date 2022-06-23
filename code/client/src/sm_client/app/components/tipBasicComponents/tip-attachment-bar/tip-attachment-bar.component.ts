@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewC
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 
-export type TipAttachmentModuleType = "RI" | "G";
+export type TipAttachmentModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME";
 export interface TipAttachmentCoreSetting {
   /**
    * The unique identifier for the attachment group, generally stored in table _GRP_TO_ATTACH
@@ -113,8 +113,8 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
 })
 export class TipAttachmentBarComponent implements OnChanges {
     @Input() settings: TipAttachmentSettings;
-    @Output() settingsChange = new EventEmitter<TipAttachmentSettings>();
     // So far only viewing doc property will be updated by this output.
+    @Output() settingsChange = new EventEmitter<TipAttachmentSettings>();
     @Input() vari: any
 
     @Output() saveAttachmentGrp = new EventEmitter<number>()
