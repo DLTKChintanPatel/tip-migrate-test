@@ -34,10 +34,10 @@
 	Extra button/icons:
 		ValidationSetup - UI Config
 		Machine, Accept - Data Segment
-		drillDownInfo
-		Download Icon
-		Delete - UI Config
-		External Link
+		drillDownInfo (drilldownClickEvent)
+		Download Icon (ngDownloadEvent)
+		Delete - UI Config (deleteClickEvent)
+		External Link (externalLinkEvent)
 	Available events (Except the button/icons above): 
 		ngClickEvent
 		ngChangeEvent
@@ -81,8 +81,8 @@
 <!-- input: Text input field (lowercase)
 	Extra button/icons:
 		ValidationSetup - UI Config
-		drillDownInfo
-		Download Icon
+		drillDownInfo (drilldownClickEvent)
+		Download Icon (ngDownloadEvent)
 	Available events (Except the button/icons above): 
 		ngClickEvent
 		ngChangeEvent
@@ -113,8 +113,8 @@
 <!-- input: Text input field (mixed case)
 	Extra button/icons:
 		ValidationSetup - UI Config
-		drillDownInfo
-		Download Icon
+		drillDownInfo (drilldownClickEvent)
+		Download Icon (ngDownloadEvent)
 	Available events (Except the button/icons above): 
 		ngClickEvent
 		ngChangeEvent
@@ -145,7 +145,7 @@
 <!-- input: Text input field (with dropdown options)
 	Extra button/icons:
 		ValidationSetup - UI Config
-		drillDownInfo
+		drillDownInfo (drilldownClickEvent)
 	Available events (Except the button/icons above): 
 		ngClickEvent
 		ngChangeEvent
@@ -171,6 +171,227 @@
 			<datalist id="listOfAvailableData">
 				<option *ngFor="let listData of element.dataSource[element.optionValues]; let i = index" value="{{listData}}"></option>
 			</datalist>
+		</div>
+	</div>
+</div>
+
+<!-- input: Text input field with find form option
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		External link (externalLinkEvent)
+		drillDownInfo (drilldownClickEvent)
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'searchableinput' && element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
+				class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" (blur)="element.ngBlurEvent && element.ngBlurEvent()" capitalize="{{element.isReadOnly}}" 
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()" autocomplete="off" 
+				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent()"
+				 style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" 
+				 [ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && !element.showSearch}">
+				<i class="fa fa-external-link"></i>
+			</span>
+			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent()" 
+				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
+				style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
+				<i class="fa fa-ellipsis-v"></i></span>
+		</div>
+	</div>
+</div>
+
+<!-- input: Text input field with find form option (lowercase)
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		drillDownInfo (drilldownClickEvent)
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'lowercasesearchableinput'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
+				toLowerCase="true" class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, 
+				{'tip-red-background': element.isImportant}]" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" 
+				(blur)="element.ngBlurEvent && element.ngBlurEvent()" [readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13  && element.ngEnterEvent && element.ngEnterEvent()" 
+				autocomplete="off" name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent()" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent()" 
+				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+		</div>
+	</div>
+</div>
+
+<!-- input: Text input field with find form option (mixed case)
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		drillDownInfo (drilldownClickEvent)
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'mixedcasesearchableinput'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}"
+				[ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" (blur)="element.ngBlurEvent && element.ngBlurEvent()" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()" autocomplete="off" name="{{element.id}}" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent()" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent()" 
+				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+		</div>
+	</div>
+</div>
+
+<!-- input: Text input field with find form option and remove button
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		remove button (removeEvent)
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'searchableinputwithremovebutton'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
+				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" (blur)="element.ngBlurEvent && element.ngBlurEvent()" 
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()" autocomplete="off" 
+				name="{{element.id}}"  (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent()" 
+				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+			<span (click)="element.removeEvent && element.removeEvent()" *ngIf="element.showRemove && element.showSearch === false" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" 
+				class="form-control-feedback glyphicon glyphicon-remove absolute-icon-middle-right">
+			</span>
+			<span (click)="element.removeEvent && element.removeEvent()" 
+				*ngIf="element.showRemove && (element.showSearch === null || element.showSearch == undecided || element.showSearch)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 65px)" class="form-control-feedback glyphicon glyphicon-remove">
+			</span>
+		</div>
+	</div>
+</div>
+
+<!-- input: Text input field with find form option and remove button
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		add button (ngClickEvent2)
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'searchableinputwithaddbutton'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
+				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" (blur)="element.ngBlurEvent && element.ngBlurEvent()" 
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()" autocomplete="off" 
+				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;" 
+				class="form-control-feedback" [ngClass]="{'icon-position-2': element.isAddButtonEnable, 'icon-position-1': !element.isAddButtonEnable}">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+			<span *ngIf="element.isAddButtonEnable" (click)="element.isAddButtonEnable && element.ngClickEvent2 && element.ngClickEvent2()" 
+				style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
+				<i class="glyphicon glyphicon-plus"></i>
+			</span>
+		</div>
+	</div>
+</div>
+
+<!-- input: Text input field with find form option and status
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		clear button (clearEvent)
+		External link (externalLinkEvent)
+		status field
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+-->
+<div *ngIf="element.elementType == 'searchableInputWithStatus'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
+				class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}]" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" (blur)="element.ngBlurEvent && element.ngBlurEvent()" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()" autocomplete="off" name="{{element.id}}" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" style="width: 75%;clear:both;"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent()" 
+				style="pointer-events: auto;cursor:pointer;left: calc(75% - 63px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+			<span (click)="element.ngClickEvent && element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(75% - 37px);" class="form-control-feedback">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+			<span [hidden]="element.isDrilldown || !element.externalLinkEvent || !element.dataSource[element.bindValue]" 
+				(click)="element.externalLinkEvent && element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(75% - 63px);" class="form-control-feedback">
+				<i class="fa fa-external-link"></i>
+			</span>
+			<span style="width:0px;"></span>
+			<input type="text" readonly class="form-control form-control-feedback" style="padding: 0px; width:15%; left: calc(73%); margin-top: 1px;" 
+				value="{{element.dataSource[element.bindValue2]}}" />
+			<span [hidden]="!element.clearEvent" (click)="element.clearEvent && element.clearEvent(element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(86%); border-radius: 4px;margin-top: 1px;" class="form-control-feedback">
+				<i class="fa fa-eraser"></i>
+			</span>
 		</div>
 	</div>
 </div>
@@ -210,6 +431,47 @@
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, '{{element.className}}': element.className, 'tip-red-background': element.drawRedBackGround }" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" [readonly]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"/>
+		</div>
+	</div>
+</div>
+
+<!-- input: Number input field with find form option
+	Extra button/icons:
+		ValidationSetup - UI Config
+		Ellipsis for find form (ngClickEvent)
+		External link (externalLinkEvent)
+	Available events (Except the button/icons above): 
+		ngChangeEvent
+		ngBlurEvent
+		ngEnterEvent
+		externalLinkEvent
+	Additional Properties:
+		min, max for validateNumber
+		integerLen, floatLen
+-->
+<div *ngIf="(element.elementType == 'searchablenumber' || element.elementType == 'numbersearchable') && element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tip-qa-ui-label element="element" lang="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}" 
+				[(ngModel)]="element.dataSource[element.bindValue]" (keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
+				(input)="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()" 
+				(blur)="element.ngBlurEvent && element.ngBlurEvent()" [readonly]="element.isReadOnly" 
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()" 
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent()" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" 
+				[ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && !element.showSearch}">
+				<i class="fa fa-external-link"></i>
+			</span>
+			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent()" 
+				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
+				style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
 		</div>
 	</div>
 </div>

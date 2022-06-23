@@ -38,6 +38,8 @@ export type TipQaUiElement = {
     typeCodeSetup?: boolean; 
     showLabel?: boolean; 
     showCheckbox?: boolean; 
+    showRemove?: boolean; 
+    isAddButtonEnable?: boolean; 
     maxlength?: number;
     numMinValue?: number;
     numMaxValue?: number;
@@ -47,6 +49,7 @@ export type TipQaUiElement = {
     floatLen?: number;
     dataSource?: object;
     bindValue?: string;
+    bindValue2?: string;
     optionValues?: string;
     cssClass?: string;
     helpdoc_key?: string;
@@ -73,6 +76,8 @@ export type TipQaUiElement = {
     typeCodeChangeEvent?: TipQaUiEvent;   
     ngClickEvent2?: TipQaUiEvent;  
     ngChangeCheckboxEvent?: TipQaUiEvent;  
+    removeEvent?: TipQaUiEvent;  
+    clearEvent?: TipQaUiEvent;  
 }
 
 export type TipQaDropDownSelectOptions = {
