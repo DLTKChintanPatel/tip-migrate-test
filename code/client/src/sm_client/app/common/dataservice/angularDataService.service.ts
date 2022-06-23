@@ -339,6 +339,10 @@ import { PersonnelIdFindFormRequestDTO } from './dto/personnelIdFindFormRequestD
 import { PersonnelIdFindFormResponseListDTO } from './dto/personnelIdFindFormResponseListDTO.model';
 import { InfoDrilldownRequestDTO } from './dto/infoDrilldownRequestDTO.model';
 import { InfoDrilldownResponseDTO } from './dto/infoDrilldownResponseDTO.model';
+import { PotentialAreasOfImpactResponseDTO } from './dto/potentialAreasOfImpactResponseDTO.model';
+import { PotentialAreasOfImpactRequestDTO } from './dto/potentialAreasOfImpactRequestDTO.model';
+import { SubscriptionIdentFindFormRequestDTO } from './dto/subscriptionIdentFindFormRequestDTO.model';
+import { SubscriptionIdentFindFormResponseDTO } from './dto/subscriptionIdentFindFormResponseDTO.model';
 
 
 @Injectable({
@@ -1363,6 +1367,18 @@ export class AngularDataService {
 
     getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
         return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
+    }
+
+    getPotentialAreasOfImpactList(params: PotentialAreasOfImpactRequestDTO) {
+        return this.doPut<PotentialAreasOfImpactResponseDTO>('rsk/getPotentialAreasOfImpactList', params).pipe(map(response => response.body));
+    }
+
+    findSubscriptionIdentifierList(params: SubscriptionIdentFindFormRequestDTO) {
+        return this.doPut<SubscriptionIdentFindFormResponseDTO>('find/subscriptionIdent', params).pipe(map(response => response.body));
+    }
+
+    findWorkOrderOperationStepsList(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.doPut<GetGWorkOrderOperationStepsListResponseDTO>('find/getWorkOrderOperationStepsListFindForm', params).pipe(map(response => response.body));
     }
     findPersonnelTitleList(params: PersonnelTitleFindFormRequestDTO) {
         return this.doPut<PersonnelTitleFindFormResponseDTO>('find/personnelTitle', params).pipe(map(response => response.body));
