@@ -333,8 +333,13 @@ import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
 import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
 import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
 import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
+import { PersonnelTitleFindFormRequestDTO } from './dto/personnelTitleFindFormRequestDTO.model';
+import { PersonnelTitleFindFormResponseDTO } from './dto/personnelTitleFindFormResponseDTO.model';
+import { PersonnelIdFindFormRequestDTO } from './dto/personnelIdFindFormRequestDTO.model';
+import { PersonnelIdFindFormResponseListDTO } from './dto/personnelIdFindFormResponseListDTO.model';
 import { InfoDrilldownRequestDTO } from './dto/infoDrilldownRequestDTO.model';
 import { InfoDrilldownResponseDTO } from './dto/infoDrilldownResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -1358,6 +1363,12 @@ export class AngularDataService {
 
     getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
         return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
+    }
+    findPersonnelTitleList(params: PersonnelTitleFindFormRequestDTO) {
+        return this.doPut<PersonnelTitleFindFormResponseDTO>('find/personnelTitle', params).pipe(map(response => response.body));
+    }
+    findPersonnelIdList(params: PersonnelIdFindFormRequestDTO) {
+        return this.doPut<PersonnelIdFindFormResponseListDTO>('find/getPersonnelIdList', params).pipe(map(response => response.body));
     }
 }
 
