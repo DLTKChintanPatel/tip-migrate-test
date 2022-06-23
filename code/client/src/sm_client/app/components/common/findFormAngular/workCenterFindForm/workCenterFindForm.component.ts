@@ -17,6 +17,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class WorkCenterFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -105,6 +106,7 @@ export class WorkCenterFindFormComponent implements OnInit {
     }
 
     workCenterGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 

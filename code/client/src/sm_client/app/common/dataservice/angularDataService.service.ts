@@ -361,6 +361,8 @@ import {GtCommCritResponseDTO} from "./dto/gtCommCritResponseDTO.model";
 import {GtCommCritRequestDTO} from "./dto/gtCommCritRequestDTO.model";
 import {ManufacturingPlanListResponseDTO} from "./dto/manufacturingPlanListResponseDTO.model";
 import {ManufacturingPlanListRequestDTO} from "./dto/manufacturingPlanListRequestDTO.model";
+import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
+import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -567,7 +569,7 @@ export class AngularDataService {
 
     /** Begin Date Services */
     //Convert date object into detailed date string (mm/dd/yyyy)
-    dateToFrmtDate(dateObj: Date) : string | null {
+    dateToFrmtDate(dateObj: Date) : string | undefined {
         if (dateObj) {
             let date = new Date(dateObj);
             let str = "" + (date.getMonth() + 1);
@@ -581,7 +583,7 @@ export class AngularDataService {
             let frmtDate = (month + '/' + day + '/' + year);
             return frmtDate;
         } else {
-            return null;
+            return undefined;
         }
     }
 
@@ -1439,7 +1441,8 @@ export class AngularDataService {
     getManufacturingPlanList (params : ManufacturingPlanListRequestDTO) {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
+
+    findNonconformanceListFindForm(params : FindFormNCRequestDTO) {
+        return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
+    }
 }
-
- 
-
