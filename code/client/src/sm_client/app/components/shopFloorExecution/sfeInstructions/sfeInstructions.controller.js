@@ -1,4 +1,4 @@
-// LINT_TAG 177C3DA6525657C9164DD6258FAD673B1914273D3C30B58EF05B92B35C6DE5A9
+// LINT_TAG EBF388EE799DF2CA368D2EF601BE26F1078333F0265450BA41BAE536FE6ED8AD
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -138,6 +138,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
+            /*There has been another get instruction api call for operation completion process on shopFloorExecution.controller
+            (method name: loadInstCustomElements()), any parameter chagnes made to this request object should be reflected to that
+            method also to keep things consistent */
             let request = {
                 "operationCode":          this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "opcodeRevision":         this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
@@ -151,9 +154,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 "businessUnit":           this.userData.businessUnit,
                 'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
                 'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
-                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(),
-                "changeEventNumber":      this.isCurrentSelectedWorkOrderInProcessOfChangeEvent() ? this.domain.selectedWorkOrderData.changeEventNum - 1 : this.domain.selectedWorkOrderData.changeEventNum,
-                'isFromSFEInstruction':   true
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(this.domain.selectedWorkOrderData),
+                "changeEventNumber":      this.getChangeEventNumberForFetchingSpecInst(this.domain.selectedWorkOrderData),
+                'isFromSFEInstruction':   true,
+                'goperationHistPk':       this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
             };
 
             this.instructionService.getSFEInstructionData( request )

@@ -1,4 +1,4 @@
-// LINT_TAG 60DAD7D8DEA9FDA2E81E8CC98057E1F36980B1788F39E4D254A3A61D247EB59C
+// LINT_TAG 9CF1B1D6261E68DFEDD4B9CB8D21A5FC5CC401A9F58D9ECF7FFA6BE9B322D9E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1596,8 +1596,19 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    isCurrentSelectedWorkOrderInProcessOfChangeEvent() {
-        return this.domain.selectedWorkOrderData.planApprovalStatus != "APPROVED";
+    isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData) {
+        if (this.objectIsEmpty(workOrderData)) {
+            workOrderData = lodash.get(this, "domain.selectedWorkOrderData", null);
+        }
+        return workOrderData && workOrderData.planApprovalStatus != "APPROVED";
+    }
+
+    getChangeEventNumberForFetchingSpecInst(workOrderData) {
+        if (this.objectIsEmpty(workOrderData)) {
+            workOrderData = lodash.get(this, "domain.selectedWorkOrderData", null);
+        }
+        let changeEventNum = lodash.get(workOrderData, "changeEventNum", 0);
+        return this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData) ? changeEventNum - 1 : changeEventNum;
     }
 
     loadWoOperationsList(selectedWorkOrderData, thisScope, fromNotification, reselect = true) {
@@ -6252,21 +6263,25 @@ class ShopFloorExecutionController extends ComponentController {
             (currentGridRecordObj.manufacturingPlanRequired != "T"
             || (currentGridRecordObj.planNumber
                 && currentGridRecordObj.planRevision))) {
+            /* This request object should always be consistent with instruction fetching api call for sfe instruction screen
+            located on sfeInstruction.controller file inside the method getSpecificInstructions */
             let request = {
-                "operationCode":        operationStepObj.operationCode,
-                "partNumber":           workOrderObj.partNumber,
-                "partRevision":         workOrderObj.partRevision,
-                "workOrder":            operationStepObj.workOrder,
-                "stepOrder":            operationStepObj.stepOrder,
-                "subStepOrder":         operationStepObj.stepOrderSub,
-                "routeCode":            workOrderObj.templateRouterCodeUsed,
-                "routeNumber":          workOrderObj.templateRouteNumberUsed,
-                "businessUnit":         this.userData.businessUnit,
-                'planNumber':           currentGridRecordObj.planNumber ? currentGridRecordObj.planNumber : null,
-                'planRevision':         currentGridRecordObj.planRevision ? currentGridRecordObj.planRevision : null,
-                'isFromSFEInstruction': true,
-                'opcodeRevision':       operationStepObj.opcodeRevision,
-                'goperationHistPk':     operationStepObj.goperationHistPk
+                "operationCode":          operationStepObj.operationCode,
+                "partNumber":             workOrderObj.partNumber,
+                "partRevision":           workOrderObj.partRevision,
+                "workOrder":              operationStepObj.workOrder,
+                "stepOrder":              operationStepObj.stepOrder,
+                "subStepOrder":           operationStepObj.stepOrderSub,
+                "routeCode":              workOrderObj.templateRouterCodeUsed,
+                "routeNumber":            workOrderObj.templateRouteNumberUsed,
+                "businessUnit":           this.userData.businessUnit,
+                'planNumber':             operationStepObj.planNumber,
+                'planRevision':           operationStepObj.planRevision,
+                'isFromSFEInstruction':   true,
+                'opcodeRevision':         operationStepObj.opcodeRevision,
+                'goperationHistPk':       operationStepObj.goperationHistPk,
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderObj),
+                'changeEventNumber':      this.getChangeEventNumberForFetchingSpecInst(workOrderObj)
             };
 
             return this.shopFloorExecutionService.getSFEInstructionData( request )
@@ -6274,6 +6289,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
+                        this.domain.messageDialogBoxService.show(this.getVariMessage(data.mesasge), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.instructionData && data.instructionData.length > 0) {
                             for (var a = 0; a < data.instructionData.length; a++) {
