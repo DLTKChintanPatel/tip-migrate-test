@@ -1,4 +1,4 @@
-// LINT_TAG 866BE68B5C6DAE828A4441E38EB69E8319FCF6059DE5E918CF2D016E7F7189F6
+// LINT_TAG 89FAD4DF21E7B6F74CC0EFAA2DAE943671B96FF0A623C4BC7D7532906CA26062
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,7 @@ class SFEClockController extends ComponentController {
         this.sfeClockGridData = [];
         this.sfeClockgridCanEdit = false;
         this.sfeMultiClockScreenViewOnly = false;
-        this.multiClockedInPendingData = {};
+        this.multiClockedInPendingData = [];
         $log.info("SFEClockController: ", scthis);
     }
 
@@ -508,7 +508,7 @@ class SFEClockController extends ComponentController {
 
     sfeMultiClockSaveAllInternalClockInRecord(clockInDataList) {
         if (clockInDataList == null) {
-            clockInDataList = {};
+            clockInDataList = [];
         }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
         return Promise.all(promises)
@@ -534,8 +534,10 @@ class SFEClockController extends ComponentController {
                 } else {
                     angular.element('#sfeClockMultiModal').modal('hide');
                     this.refreshMultiClockState();
+                    this.checkState(parentScope.userData.businessUnitObj.allowClockMultipleOp === 'T' ? true : false);
                     if (this.deferred) {
-                        const userId = clockInDataList[0].loginid;
+                        const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
+
                         this.deferred.resolve({
                             "userId":    userId,
                             "message":   null,
