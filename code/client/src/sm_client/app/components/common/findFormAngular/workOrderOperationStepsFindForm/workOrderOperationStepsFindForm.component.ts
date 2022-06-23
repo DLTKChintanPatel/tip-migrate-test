@@ -1,0 +1,133 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormGWorkOrderOperationStepsDTO } from '../../../../common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
+
+@Component({
+  selector: 'tip-work-order-operation-steps-find-form',
+  templateUrl: './workOrderOperationStepsFindForm.html'
+})
+export class WorkOrderOperationStepsFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<FindFormGWorkOrderOperationStepsDTO[]>();
+    multiSelect: boolean = false;
+    findFormData: WorkOrderOperationStepsFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    lookUpParams: any;
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "workOrderOperationStepsListGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getWorkOrderOperationStepsListGridColumns(), 
+                this.multiSelect, 
+                this.workOrderOperationStepsGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getWorkOrderOperationStepsListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   this.lang.STEP_ORDER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   this.lang.SUB_STEP_ORDER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   this.lang.OPERATION_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   this.lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    findWorkOrderOperationSteps() {
+        this.gridInfo.gridData = [];
+        let params = {
+            "workOrder":     this.lookUpParams.workOrder,
+            "operationCode": this.findFormData.operationCode,
+            "operationDesc": this.findFormData.operationDesc,
+            "businessUnit":  this.userData.businessUnit,
+            "appliesToSn":   'T'
+        };
+        this.angularDataService.findWorkOrderOperationStepsList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.operationCodeList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    workOrderOperationStepsGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    workOrderOperationStepsGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+        this.lookUpParams = {};
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(lookUpParams: any, multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+        this.lookUpParams = lookUpParams;
+    }
+}
+
+type WorkOrderOperationStepsFindFormType = {
+    operationCode?: string;
+    operationDesc?: string;
+}

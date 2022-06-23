@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_POTENTIAL_AREA_OF_IMPACT}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findPotentialAreasOfImpact()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="potentialAreasOfImpactGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findPotentialAreasOfImpact()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="PotentialAreasOfImpact">{{lang.POTENTIAL_AREA_OF_IMPACT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" list="potentialAreasOfImpactMRUList" [(ngModel)]="findFormData.potentialAreasOfImpact"  name="none" autocomplete="off"/>
+                <datalist id="potentialAreasOfImpactMRUList">
+                    <option *ngFor="let potentialAreasOfImpactMRUData of potentialAreasOfImpactMRUValues" [value]="potentialAreasOfImpactMRUData"></option>
+                </datalist>
+            </div>
+        </div>
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && potentialAreasOfImpactGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="potentialAreasOfImpactGridClickCancel()" 
+            (onOkClicked)="potentialAreasOfImpactGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

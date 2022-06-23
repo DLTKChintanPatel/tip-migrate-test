@@ -333,6 +333,16 @@ import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
 import { KeywordResponseDTO } from './dto/keywordResponseDTO.model';
 import { PreventionControlListRequestDTO } from './dto/preventionControlListRequestDTO.model';
 import { PreventionControlListResponseDTO } from './dto/preventionControlListResponseDTO.model';
+import { PersonnelTitleFindFormRequestDTO } from './dto/personnelTitleFindFormRequestDTO.model';
+import { PersonnelTitleFindFormResponseDTO } from './dto/personnelTitleFindFormResponseDTO.model';
+import { PersonnelIdFindFormRequestDTO } from './dto/personnelIdFindFormRequestDTO.model';
+import { PersonnelIdFindFormResponseListDTO } from './dto/personnelIdFindFormResponseListDTO.model';
+import { InfoDrilldownRequestDTO } from './dto/infoDrilldownRequestDTO.model';
+import { InfoDrilldownResponseDTO } from './dto/infoDrilldownResponseDTO.model';
+import { PotentialAreasOfImpactResponseDTO } from './dto/potentialAreasOfImpactResponseDTO.model';
+import { PotentialAreasOfImpactRequestDTO } from './dto/potentialAreasOfImpactRequestDTO.model';
+import { SubscriptionIdentFindFormRequestDTO } from './dto/subscriptionIdentFindFormRequestDTO.model';
+import { SubscriptionIdentFindFormResponseDTO } from './dto/subscriptionIdentFindFormResponseDTO.model';
 import { FindFormInspectionSkillLevelRequestDTO } from './dto/findFormInspectionSkillLevelRequestDTO.model';
 import { InspectionSkillLevelResponseDTO } from './dto/inspectionSkillLevelResponseDTO.model';
 import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignRequestDTO.model';
@@ -1355,7 +1365,28 @@ export class AngularDataService {
     getPreventionControlList(params: PreventionControlListRequestDTO) {
         return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
     }
-   getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+ getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
+        return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
+    }
+
+    getPotentialAreasOfImpactList(params: PotentialAreasOfImpactRequestDTO) {
+        return this.doPut<PotentialAreasOfImpactResponseDTO>('rsk/getPotentialAreasOfImpactList', params).pipe(map(response => response.body));
+    }
+
+    findSubscriptionIdentifierList(params: SubscriptionIdentFindFormRequestDTO) {
+        return this.doPut<SubscriptionIdentFindFormResponseDTO>('find/subscriptionIdent', params).pipe(map(response => response.body));
+    }
+
+    findWorkOrderOperationStepsList(params: GetGWorkOrderOperationStepsListRequestDTO) {
+        return this.doPut<GetGWorkOrderOperationStepsListResponseDTO>('find/getWorkOrderOperationStepsListFindForm', params).pipe(map(response => response.body));
+    }
+    findPersonnelTitleList(params: PersonnelTitleFindFormRequestDTO) {
+        return this.doPut<PersonnelTitleFindFormResponseDTO>('find/personnelTitle', params).pipe(map(response => response.body));
+    }
+    findPersonnelIdList(params: PersonnelIdFindFormRequestDTO) {
+        return this.doPut<PersonnelIdFindFormResponseListDTO>('find/getPersonnelIdList', params).pipe(map(response => response.body));
+    }
+  getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
         return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
             map(response => response.body)
         );
@@ -1378,7 +1409,6 @@ export class AngularDataService {
             map(response => response.body)
         );
     }
-       
 }
 
  
