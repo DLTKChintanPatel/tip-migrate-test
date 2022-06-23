@@ -8,21 +8,23 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li #queryTabMenuItem role="presentation" class="tablinks active" >
+                    <li #queryTabMenuItem role="presentation" class="tablinks active" [hidden]="gridOnlyFindForm">
                         <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab()">
                             {{lang["QUERY"]}}
                         </a>
                     </li>
-                    <li #listTabMenuItem role="presentation" class="tablinks" >
+                    <li #listTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm">
                         <a [attr.title]="lang['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab()">
                             {{lang["LIST"]}}
                         </a>
                     </li>
-                    <li *ngIf="additionalTab" #additionalTabMenuItem role="presentation" class="tablinks" >
+                    <li #additionalTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm || !additionalTab">
                         <a [attr.title]="additionalTabTitle" class="inner_tab wrap-lablel" (click)="navigateToAdditionalTab()">
                             {{additionalTabTitle}}
                         </a>
                     </li>
+                    
+                    <li #gridOnlyMenuItem role="presentation" class="tablinks" [hidden]="!gridOnlyFindForm"></li>
                 </ul>
                 <div #queryTab class="tabcontent white-bk" style="display: block;">
                     <ng-content select="[query]"></ng-content>
@@ -36,6 +38,9 @@
                     <ng-content select="[additionalTab]"></ng-content>
                 </div>
 
+                <div #gridOnly class="tabcontent white-bk" style="display: block;">
+                    <ng-content select="[gridOnly]"></ng-content>
+                </div>
             </div>
         </div>
     </div>
