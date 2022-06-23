@@ -343,7 +343,24 @@ import { PotentialAreasOfImpactResponseDTO } from './dto/potentialAreasOfImpactR
 import { PotentialAreasOfImpactRequestDTO } from './dto/potentialAreasOfImpactRequestDTO.model';
 import { SubscriptionIdentFindFormRequestDTO } from './dto/subscriptionIdentFindFormRequestDTO.model';
 import { SubscriptionIdentFindFormResponseDTO } from './dto/subscriptionIdentFindFormResponseDTO.model';
-
+import {GtInventoryListRequestDTO} from "./dto/gtInventoryListRequestDTO.model";
+import {GtInventoryListResponseDTO} from "./dto/gtInventoryListResponseDTO.model";
+import {GtConsumablesListRequestDTO} from "./dto/gtConsumablesListRequestDTO.model";
+import {GtConsumablesListResponseDTO} from "./dto/gtConsumablesListResponseDTO.model";
+import {FindFormDispositionResponseDTO} from "./dto/findFormDispositionResponseDTO.model";
+import {FindFormDispositionCodeRequestDTO} from "./dto/findFormDispositionCodeRequestDTO.model";
+import {FindFormRepairOrderResponseDTO} from "./dto/findFormRepairOrderResponseDTO.model";
+import {FindFormRepairOrderRequestDTO} from "./dto/findFormRepairOrderRequestDTO.model";
+import {RiCommonCritListResponseDTO} from "./dto/riCommonCritListResponseDTO.model";
+import {RiCommonCritQueryRequestDTO} from "./dto/riCommonCritQueryRequestDTO.model";
+import {FindFormCommonCriteriaRequestDTO} from "./dto/findFormCommonCriteriaRequestDTO.model";
+import {FindFormAmCommonCriteriaResponseDTO} from "./dto/findFormAmCommonCriteriaResponseDTO.model";
+import {FindFormIpCommonCriteriaResponseDTO} from "./dto/findFormIpCommonCriteriaResponseDTO.model";
+import {FindFormIpCommonCriteriaRequestDTO} from "./dto/findFormIpCommonCriteriaRequestDTO.model";
+import {GtCommCritResponseDTO} from "./dto/gtCommCritResponseDTO.model";
+import {GtCommCritRequestDTO} from "./dto/gtCommCritRequestDTO.model";
+import {ManufacturingPlanListResponseDTO} from "./dto/manufacturingPlanListResponseDTO.model";
+import {ManufacturingPlanListRequestDTO} from "./dto/manufacturingPlanListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -1385,6 +1402,42 @@ export class AngularDataService {
     }
     findPersonnelIdList(params: PersonnelIdFindFormRequestDTO) {
         return this.doPut<PersonnelIdFindFormResponseListDTO>('find/getPersonnelIdList', params).pipe(map(response => response.body));
+    }
+
+    getConsumableInventoryList(params : GtInventoryListRequestDTO) {
+        return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params).pipe(map(response => response.body));
+    }
+
+    getConsumableItemList(params: GtConsumablesListRequestDTO) {
+        return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params).pipe(map(response => response.body));
+    }
+
+    findDispositionCodeList(params : FindFormDispositionCodeRequestDTO) {
+        return this.doPut<FindFormDispositionResponseDTO>('find/getDispositionCode', params).pipe(map(response => response.body));
+    }
+
+    findRepairOrderList(params : FindFormRepairOrderRequestDTO) {
+        return this.doPut<FindFormRepairOrderResponseDTO>('find/getRepairOrder', params).pipe(map(response => response.body));
+    }
+
+    getRiCommonCriteriaList(params : RiCommonCritQueryRequestDTO) {
+        return this.doPut<RiCommonCritListResponseDTO>("ri/commonCriteriaQuery", params).pipe(map(response => response.body));
+    }
+
+    findCommonCriteriaAmList(params : FindFormCommonCriteriaRequestDTO) {
+        return this.doPut<FindFormAmCommonCriteriaResponseDTO>('find/getAmCommonCriteriaList', params).pipe(map(response => response.body));
+    }
+
+    findCommonCriteriaIpList(params : FindFormIpCommonCriteriaRequestDTO) {
+        return this.doPut<FindFormIpCommonCriteriaResponseDTO>('find/getIpCommonCriteriaList', params).pipe(map(response => response.body));
+    }
+
+    findCommonCriteriaList(params : GtCommCritRequestDTO) {
+        return this.doPut<GtCommCritResponseDTO>('cm/getCommonCalibration', params).pipe(map(response => response.body));
+    }
+
+    getManufacturingPlanList (params : ManufacturingPlanListRequestDTO) {
+        return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
 }
 

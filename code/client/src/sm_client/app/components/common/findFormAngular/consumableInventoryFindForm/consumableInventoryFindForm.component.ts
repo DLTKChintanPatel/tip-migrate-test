@@ -1,0 +1,156 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GtInventoryListRequestDTO } from "../../../../common/dataservice/dto/gtInventoryListRequestDTO.model";
+import { GtInventory } from "../../../../common/dataservice/domain/gtInventory.model";
+
+@Component({
+  selector: 'tip-consumable-inventory-find-form',
+  templateUrl: './consumableInventoryFindForm.html'
+})
+
+export class ConsumableInventoryFindFormComponent implements OnInit {
+	@Input() lang: any;
+	@Input() qtyOnHand?: boolean;
+    @Output() onOkClicked= new EventEmitter<GtInventory[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+
+    qtyOnHandGreaterThanZero: boolean;
+    consumableInventoryMRUList: string[];
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo();
+        this.consumableInventoryMRUList = this.dataService.getMRUList("consumableInventoryMRU");
+        this.qtyOnHandGreaterThanZero = this.qtyOnHand ? this.qtyOnHand : false;
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'consumableInventoryFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'itemNumber',
+                "caption":   this.lang.CONSUMABLE_ITEM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   this.lang.STOCK_ROOM_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reorder',
+                "caption":   this.lang.REORDER_POINT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyOnHand',
+                "caption":   this.lang.QUANTITY_ON_HAND
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'unitOfMeasure',
+                "caption":   this.lang.UNIT_OF_MEASURE
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'lastActivity',
+                "format":    'MM/dd/yyyy',
+                "caption":   this.lang.DATE_LAST_ACTIVE
+            }
+        ];
+
+        return columns;
+    }
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+        if (this.findFormData.itemNumber) {
+            this.dataService.addMRUEntry("consumableInventoryMRU", this.findFormData.itemNumber);
+        }
+        let params : GtInventoryListRequestDTO = {
+            ...this.findFormData,
+            "rStatus":                  "A",
+            "qtyOnHandGreaterThanZero": this.qtyOnHandGreaterThanZero,
+            "businessUnit":             this.userData.businessUnit
+        };
+
+        this.angularDataService.getConsumableInventoryList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.consumableInventoryList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    itemNumber?: string;
+    itemDesc?: string;
+    location?: string;
+    reorder?: number;
+    qtyOnHand?: number;
+    unitOfMeasure?: string;
+    lastActivity?: Date;
+}

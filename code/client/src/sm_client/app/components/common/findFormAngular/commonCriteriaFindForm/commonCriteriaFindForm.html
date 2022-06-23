@@ -1,0 +1,46 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_COMMON_CRITERIA}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.COMMON_CRITERIA_CODE}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input maxlength="20" type="text" class="form-control input-sm" style="text-transform: uppercase" list="commonCriteriaMRUList"
+                       [(ngModel)]="findFormData.critCode" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="commonCriteriaMRUList">
+                    <option *ngFor="let mruData of commonCriteriaMRUValues" value="{{mruData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input maxlength="30" type="text" class="form-control input-sm " [(ngModel)]="findFormData.critDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row" *ngIf="moduleType != 'AM'">
+            <div class="col-sm-4">
+                <label>{{lang.CLASSIFICATION_CODE}}</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.classification" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>
