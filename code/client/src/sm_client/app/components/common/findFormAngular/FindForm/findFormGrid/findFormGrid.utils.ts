@@ -7,7 +7,7 @@ export class FindFormGridUtils {
 
     }
 
-    getDefaultFindFormGridConfig(gridContainer?: string, columns?: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function) {
+    getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, getMemoAttachmentAction?: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);   
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
@@ -23,12 +23,21 @@ export class FindFormGridUtils {
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
+                if (getMemoAttachmentAction) {
+                    let rowdata = e.component.getSelectedRowsData()[0];
+                    if (rowdata) {
+                        getMemoAttachmentAction(rowdata);
+                    }
+                }
             }
         };
-        if (gridDoubleClickAction) {
+        if (gridDoubleClickAction || getMemoAttachmentAction) {
             gridConfig.onRowClick = (e) => {
                 if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    if (gridDoubleClick(e)) {
+                    if (getMemoAttachmentAction) {
+                        getMemoAttachmentAction(e.data);
+                    }
+                    if (gridDoubleClick(e) && gridDoubleClickAction) {
                         gridDoubleClickAction(e.component.getSelectedRowsData());
                     }
                 }
