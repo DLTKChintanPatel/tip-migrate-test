@@ -1,0 +1,108 @@
+// LINT_TAG C04D7CA849F43A7A6A19C66C0D17882F0D4CBBE7E6EE9EA3F81E7AC17D26E17A
+'use strict';
+import $log from 'hlog';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
+import Enums from '../enums';
+import { INFO_DRILLDOWN_TYPE } from "../../../components/common/enums-angular";
+import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
+
+@Component({
+  selector: 'tip-info-drill-down-form',
+  templateUrl: './tipInfoDrilldownForm.html'
+})
+export class TipInfoDrilldownComponent implements AfterViewInit {
+	
+	@Input() modalTitle: string;
+	@Input() lang: any;
+	@Input() ignoreDrag: boolean = false;
+	@Input() ignoreResize: boolean = false;
+	@ViewChild('infoDrilldownModal', { static: false }) infoDrilldownModal: ElementRef;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    infoDrilldownData: (KeyValueDTO)[] = [];
+    formCaption: string;
+    warningMessage: string;
+
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.dataService = dataService;
+		this.angularDataService = angularDataService;
+		this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = dataService.getUser().getUserData();
+    }
+
+	ngAfterViewInit(): void {
+		if (!this.ignoreResize) {
+			($(this.infoDrilldownModal.nativeElement).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
+		}
+		if (!this.ignoreDrag) {
+			($(this.infoDrilldownModal.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
+		}
+        $(this.infoDrilldownModal.nativeElement).on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+	}
+
+	showFindForm(): void {
+		($(this.infoDrilldownModal.nativeElement) as any).modal('show');
+	}
+
+    clearData(): void {
+        this.infoDrilldownData = [];
+    }
+
+    getDisabled(): boolean {
+        if (objectIsEmpty(this.infoDrilldownData)) {
+            this.clearData();
+            return true;
+        } 
+        return false;
+    }
+
+    getLangTrans(key): string {
+        // do not display untranslatable values, this may be a number like the row, used to simulate a blank "name"
+        if (this.lang.hasOwnProperty(key)) {
+            return this.lang[key];
+        } else {
+            return '';
+        }
+    }
+
+
+    showInfoDrilldown(caption: string, params: InfoDrilldownRequestDTO): void {
+        $log.info("showInfoDrilldown");
+        this.clearData();
+        this.formCaption = caption;
+
+        this.angularDataService.getInfoDrilldownData(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.infoDrilldownData = data.items;
+                this.showFindForm();
+            }
+        });
+    }
+
+    viewInfoDrilldown(value: string, caption: string, type: Enums["INFO_DRILLDOWN_TYPE"] | INFO_DRILLDOWN_TYPE) {
+        //caption is the title for said drilldown
+        if (!isNullOrEmpty(value) && type != null) {
+            let params: InfoDrilldownRequestDTO = {
+                "drilldownValue": value,
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
+            };
+            this.showInfoDrilldown(caption, params);
+        }
+    }
+
+}
