@@ -1,4 +1,4 @@
-// LINT_TAG 3B0245CF5861E26715A252778A8C708E1D86C97D5B12227CB1C1027EE21C96AC
+// LINT_TAG 91482815518170E71BF922CDC6BA36A7312C437CE1E7A020DC60E2056B083273
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,6 +181,7 @@ import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -471,6 +472,9 @@ public class LookupService {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    DateUtils dateUtils;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -835,7 +839,7 @@ public class LookupService {
         return response;
     }
 
-    public FindFormRepairOrderResponseDTO getRepairOrderList(FindFormRepairOrderRequestDTO req) {
+    public FindFormRepairOrderResponseDTO getRepairOrderList(FindFormRepairOrderRequestDTO req) throws Exception {
         FindFormRepairOrderResponseDTO response = new FindFormRepairOrderResponseDTO();
 
         String bu = userInfo.getBusinessUnit();
@@ -875,19 +879,31 @@ public class LookupService {
             criteria.add(str);
         }
         if (req.getDateCreated() != null) {
-            String str = "G_REPAIR_ORDERS.DATE_CREATED = '" + req.getDateCreated() + "'";
+            String convertedDateString = dateUtils.convertDateToString(req.getDateCreated(), "yyyy-MM-dd HH:mm:ss.SSS");
+            String addOneDay = dateUtils.convertDateToString(DateUtils.addDay(req.getDateCreated(), 1), "yyyy-MM-dd HH:mm:ss.SSS");
+
+            String str = "G_REPAIR_ORDERS.DATE_CREATED >= '" + convertedDateString + "' AND G_REPAIR_ORDERS.DATE_CREATED < '" + addOneDay + "' ";
             criteria.add(str);
         }
         if (req.getDateClosed() != null) {
-            String str = "G_REPAIR_ORDERS.DATE_CLOSED = '" + req.getDateClosed() + "'";
+            String convertedDateString = dateUtils.convertDateToString(req.getDateClosed(), "yyyy-MM-dd HH:mm:ss.SSS");
+            String addOneDay = dateUtils.convertDateToString(DateUtils.addDay(req.getDateClosed(), 1), "yyyy-MM-dd HH:mm:ss.SSS");
+
+            String str = "G_REPAIR_ORDERS.DATE_CLOSED >= '" + convertedDateString + "' AND G_REPAIR_ORDERS.DATE_CLOSED < '" + addOneDay + "' ";
             criteria.add(str);
         }
         if (req.getResolveByDate() != null) {
-            String str = "G_REPAIR_ORDERS.RESOLVE_BY_DATE = '" + req.getResolveByDate() + "'";
+            String convertedDateString = dateUtils.convertDateToString(req.getResolveByDate(), "yyyy-MM-dd HH:mm:ss.SSS");
+            String addOneDay = dateUtils.convertDateToString(DateUtils.addDay(req.getResolveByDate(), 1), "yyyy-MM-dd HH:mm:ss.SSS");
+
+            String str = "G_REPAIR_ORDERS.RESOLVE_BY_DATE >= '" + convertedDateString + "' AND G_REPAIR_ORDERS.RESOLVE_BY_DATE < '" + addOneDay + "' ";
             criteria.add(str);
         }
         if (req.getPromiseDate() != null) {
-            String str = "G_REPAIR_ORDERS.PROMISE_DATE = '" + req.getPromiseDate() + "'";
+            String convertedDateString = dateUtils.convertDateToString(req.getPromiseDate(), "yyyy-MM-dd HH:mm:ss.SSS");
+            String addOneDay = dateUtils.convertDateToString(DateUtils.addDay(req.getPromiseDate(), 1), "yyyy-MM-dd HH:mm:ss.SSS");
+
+            String str = "G_REPAIR_ORDERS.PROMISE_DATE >= '" + convertedDateString + "' AND G_REPAIR_ORDERS.PROMISE_DATE < '" + addOneDay + "' ";
             criteria.add(str);
         }
         if (req.getUnitOfMeasure() != null) {
