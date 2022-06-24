@@ -373,6 +373,10 @@ import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListReques
 import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
 import { AuditFindFormRequestDTO } from './dto/auditFindFormRequestDTO.model';
 import { AuditFindFormResponseDTO } from './dto/auditFindFormResponseDTO.model';
+import { AmPassFailCodesRequestDTO } from './dto/AmPassFailCodesRequestDTO.model';
+import { AmPassFailCodesResponseDTO } from './dto/AmPassFailCodesResponseDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from './dto/AmPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveResponseDTO } from './dto/AmPassFailCodeSaveResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1452,6 +1456,7 @@ export class AngularDataService {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
 
+
     findNonconformanceListFindForm(params : FindFormNCRequestDTO) {
         return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
     }
@@ -1478,5 +1483,13 @@ export class AngularDataService {
 
     getAuditListFindForm(params : AuditFindFormRequestDTO) {
         return this.doPut<AuditFindFormResponseDTO>('find/getAuditListForFindForm', params).pipe(map(response => response.body));
+    }
+
+    getAmPassFailCodes(params: AmPassFailCodesRequestDTO) {
+        return this.doPut<AmPassFailCodesResponseDTO>('audit/amPassFailCodes', params);
+    }
+
+    saveAmPassFailCode(params: AmPassFailCodeSaveRequestDTO) {
+        return this.doPut<AmPassFailCodeSaveResponseDTO>('audit/saveAmPassFailCode', params);
     }
 }
