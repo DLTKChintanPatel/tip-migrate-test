@@ -1,0 +1,190 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" [additionalTab]="true" [additionalTabTitle]="lang.OPERATION_STEP_RELATION"  modalTitle="{{lang.FIND_ROUTE_CODE}}" >
+    <div query (keyup)="$event.keyCode == 13 && findRouteCode()">
+        <div class="row margin-btn-rows" style="margin-bottom: 5px">
+            <div class="col-md-3">
+                <label>{{ lang.ROUTE_CODE }}</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" [(ngModel)]="routeCodeRowData.routeCode" readonly>
+            </div>
+        </div>
+        <div class="pull-right">
+            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="routeCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findRouteCode()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.ROUTE_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.routeCode"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.ROUTING_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.routingNumber"  name="none" autocomplete="off"/>
+            </div>
+        </div>  
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>  
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.MRP_REVISION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.mrpRevision"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.ALTERNATE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength = "60" class="form-control input-sm " [(ngModel)]="findFormData.alternate"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.HOST_ORGANIZATION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.hostOrganization"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.ORIGINAL_ROUTE_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.originalRouteCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.NC_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" list="ncNumberMRUList" class="form-control input-sm " [(ngModel)]="findFormData.ncNumber"  name="none" autocomplete="off"/>
+                <datalist id="ncNumberMRUList">
+                    <option *ngFor="let ncNumberMRUData of ncNumberMRUValues" value="{{ncNumberMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>  
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.ROUTING_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <select type="text" class="form-control input-sm " [(ngModel)]="findFormData.routingType" >
+                    <option value="P">{{lang.PRIMARY}}</option>
+                    <option value="S">{{lang.STANDARD}}</option>
+                    <option value="R">{{lang.REWORK}}</option>
+                    <option value="O">{{lang.OTHER}}</option>
+                </select>
+            </div>
+        </div>   
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.ROUTING_RELEASED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="findFormData.routingReleased"></div>
+            </div>
+        </div>    
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PLAN_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="number" validate-number max="9999999999" class="form-control input-sm " [(ngModel)]="findFormData.planNumber" [disabled]="isPlanNumberDisabled()" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PLAN_REVISION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="number" validate-number max="9999999999" class="form-control input-sm " [(ngModel)]="findFormData.planRevision" />
+            </div>
+        </div>     
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" list="partNumberMRUList" class="form-control input-sm " [(ngModel)]="findFormData.partNumber" capitalize="true" />
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+            </div>
+        </div>    
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_REVISION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " maxlength = "20" [(ngModel)]="findFormData.partRevision" capitalize="true" />
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && routeCodeGridClickOK()">
+        <div class="row margin-btn-rows" style="margin-bottom: 5px">
+            <div class="col-md-3">
+                <label>{{ lang.ROUTE_CODE }}</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" [(ngModel)]="routeCodeRowData.routeCode" readonly>
+            </div>
+        </div>
+        <div class="pull-right">
+            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="routeCodeGridClickCancel()"
+            (onOkClicked)="routeCodeGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="listGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+    <div additionalTab>
+        <div class="row margin-btn-rows" style="margin-bottom: 5px">
+            <div class="col-md-3">
+                <label>{{ lang.ROUTE_CODE }}</label>
+            </div>
+            <div class="col-md-8">
+                <input type="text" class="form-control" [(ngModel)]="routeCodeRowData.routeCode" readonly>
+            </div>
+        </div>
+        <div class="pull-right">
+            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+        <find-form-grid [gridInfo]="relationGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

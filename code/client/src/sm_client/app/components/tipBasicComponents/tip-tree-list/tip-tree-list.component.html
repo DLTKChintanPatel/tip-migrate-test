@@ -1,0 +1,84 @@
+<!-- --ignore-html-conversion -->
+<dx-tree-list 
+    [id]="treeListContainer" 
+    [dataSource]="results"
+    [columns]="treeListConfig.columns"
+    [allowColumnReordering]="treeListConfig.allowColumnReordering"
+    [allowColumnResizing]="treeListConfig.allowColumnResizing"
+    [cacheEnabled]="treeListConfig.cacheEnabled"
+    [columnAutoWidth]="treeListConfig.columnAutoWidth"
+    [columnResizingMode]="treeListConfig.columnResizingMode"
+    [customizeColumns]="treeListConfig.customizeColumns"
+    [focusedRowEnabled]="treeListConfig.focusedRowEnabled"
+    [height]="treeListConfig.height"
+    [keyExpr]="treeListConfig.keyExpr"
+    [parentIdExpr]="treeListConfig.parentIdExpr"
+    [autoExpandAll]="treeListConfig.autoExpandAll"
+    [showRowLines]="treeListConfig.showRowLines"
+    [rowAlternationEnabled]="treeListConfig.rowAlternationEnabled"
+    [wordWrapEnabled]="treeListConfig.wordWrapEnabled"
+    (onCellClick)="treeListConfig.onCellClick && treeListConfig.onCellClick($event)"
+    (onContextMenuPreparing)="treeListConfig.onContextMenuPreparing && treeListConfig.onContextMenuPreparing($event)"
+    (onContentReady)="treeListConfig.onContentReady && treeListConfig.onContentReady($event)"
+    (onEditorPreparing)="treeListConfig.onEditorPreparing && treeListConfig.onEditorPreparing($event)"
+    (onEditingStart)="treeListConfig.onEditingStart && treeListConfig.onEditingStart($event)"
+    (onExporting)="treeListConfig.onExporting && treeListConfig.onExporting($event)"
+    (onInitNewRow)="treeListConfig.onInitNewRow && treeListConfig.onInitNewRow($event)"
+    (onRowClick)="treeListConfig.onRowClick && treeListConfig.onRowClick($event)"
+    (onRowInserted)="treeListConfig.onRowInserted && treeListConfig.onRowInserted($event)"
+    (onRowInserting)="treeListConfig.onRowInserting && treeListConfig.onRowInserting($event)"
+    (onRowRemoved)="treeListConfig.onRowRemoved && treeListConfig.onRowRemoved($event)"
+    (onSelectionChanged)="treeListConfig.onSelectionChanged && treeListConfig.onSelectionChanged($event)">
+
+    <dxo-column-chooser *ngIf="treeListConfig.columnChooser" [enabled]="treeListConfig.columnChooser.enabled"
+        [height]="treeListConfig.columnChooser.height" [width]="treeListConfig.columnChooser.width"
+        [mode]="treeListConfig.columnChooser.mode" [emptyPanelText]="treeListConfig.columnChooser.emptyPanelText">
+    </dxo-column-chooser>
+    
+    <dxo-editing *ngIf="treeListConfig.editing" [mode]="treeListConfig.editing.mode" [allowUpdating]="treeListConfig.editing.allowUpdating">
+    </dxo-editing>
+
+    <dxo-filter-row *ngIf="treeListConfig.filterRow" [visible]="treeListConfig.filterRow.visible">
+    </dxo-filter-row>
+
+    <dxo-header-filter *ngIf="treeListConfig.headerFilter" [visible]="treeListConfig.headerFilter.visible"
+        [allowSearch]="treeListConfig.headerFilter.allowSearch">
+    </dxo-header-filter>
+
+    <dxo-sorting *ngIf="treeListConfig.sorting" [mode]="treeListConfig.sorting.mode">
+    </dxo-sorting>
+
+    <dxo-selection *ngIf="treeListConfig.selection" [mode]="treeListConfig.selection.mode">
+    </dxo-selection>
+
+    <dxo-paging *ngIf="treeListConfig.paging" [enabled]="treeListConfig.paging.enabled">
+    </dxo-paging>
+
+    <dxo-scrolling *ngIf="treeListConfig.scrolling" [mode]="treeListConfig.scrolling.mode"
+        [showScrollbar]="treeListConfig.scrolling.showScrollbar" [useNative]="treeListConfig.scrolling.useNative"
+        [scrollByContent]="treeListConfig.scrolling.scrollByContent" [scrollByThumb]="treeListConfig.scrolling.scrollByThumb">
+    </dxo-scrolling>
+    <dxo-state-storing *ngIf="treeListConfig.stateStoring" [enabled]="treeListConfig.stateStoring.enabled"
+        [savingTimeout]="treeListConfig.stateStoring.savingTimeout" [type]="treeListConfig.stateStoring.type"
+        [customLoad]="treeListConfig.stateStoring.customLoad" [customSave]="treeListConfig.stateStoring.customSave">
+    </dxo-state-storing>
+    <dxo-toolbar *ngIf="treeListConfig.toolbar" [items]="treeListConfig.toolbar.items"></dxo-toolbar>
+    <ng-content></ng-content>
+    
+    <ng-container *ngIf="templates">
+        <ng-container *ngFor="let template of templates">
+            <div *dxTemplate="let options of template.templateName">
+                <ng-template
+                    [ngTemplateOutlet]="template.template"
+                    [ngTemplateOutletContext]="{options: options}">
+                </ng-template>
+            </div>
+        </ng-container>
+    </ng-container>
+</dx-tree-list>
+<div id="{{treeListContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">
+    <p style="display: inline"> {{lang.RECORDS}}: </p><input id="{{treeListContainer}}recordNum" type="text"
+        class="form-control input-sm" readonly style="display: inline; width: 70px;">
+</div>
+
+<tip-list-common-config [container]="treeListContainer" [listHelper]="treeHelper" [lang]="lang" listType="tree"></tip-list-common-config>

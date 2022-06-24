@@ -9,6 +9,8 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
+import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
   selector: 'tip-receiver-find-form',
@@ -28,6 +30,7 @@ export class ReceiverFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldownComponent : TipInfoDrilldownComponent;
     
     parentScope?: any;
     isSupplierReadOnly: boolean;
@@ -282,15 +285,14 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     viewInfoDrilldown ( value, caption, type ) {
-        //caption is the title for said drilldown
         if ( !this.isNullOrEmpty( value ) && type != null ) {
             let userData = this.dataService.getUser().getUserData();
-            let params = {
+            let params : InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            // showInfoDrilldown( this, caption, params ); //MUST MIGRATE INFO DRILLDOWN BEFORE UNCOMMENT
+            this.infoDrilldownComponent.showInfoDrilldown( caption, params );
         }
     }
 

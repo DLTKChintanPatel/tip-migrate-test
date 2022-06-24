@@ -361,6 +361,16 @@ import {GtCommCritResponseDTO} from "./dto/gtCommCritResponseDTO.model";
 import {GtCommCritRequestDTO} from "./dto/gtCommCritRequestDTO.model";
 import {ManufacturingPlanListResponseDTO} from "./dto/manufacturingPlanListResponseDTO.model";
 import {ManufacturingPlanListRequestDTO} from "./dto/manufacturingPlanListRequestDTO.model";
+import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
+import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
+import { ComplaintFindFormRequestDTO } from './dto/complaintFindFormRequestDTO.model';
+import { ComplaintFindFormResponseDTO } from './dto/complaintFindFormResponseDTO.model';
+import { FindFormRouteCodeRequestDTO } from './dto/findFormRouteCodeRequestDTO.model';
+import { FindFormRouteCodeResponseDTO } from './dto/findFormRouteCodeResponseDTO.model';
+import { GetRouteOperationStepsForMassUpdateRequestDTO } from './dto/getRouteOperationStepsForMassupdateRequestDTO.model';
+import { GetRouteOperationStepsForMassUpdateReponseDTO } from './dto/getRouteOperationStepsForMassUpdateResponseDTO.model';
+import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListRequestDTO.model';
+import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
 import { AmPassFailCodesRequestDTO } from './dto/AmPassFailCodesRequestDTO.model';
 import { AmPassFailCodesResponseDTO } from './dto/AmPassFailCodesResponseDTO.model';
 import { AmPassFailCodeSaveRequestDTO } from './dto/AmPassFailCodeSaveRequestDTO.model';
@@ -571,7 +581,7 @@ export class AngularDataService {
 
     /** Begin Date Services */
     //Convert date object into detailed date string (mm/dd/yyyy)
-    dateToFrmtDate(dateObj: Date) : string | null {
+    dateToFrmtDate(dateObj: Date) : string | undefined {
         if (dateObj) {
             let date = new Date(dateObj);
             let str = "" + (date.getMonth() + 1);
@@ -585,7 +595,7 @@ export class AngularDataService {
             let frmtDate = (month + '/' + day + '/' + year);
             return frmtDate;
         } else {
-            return null;
+            return undefined;
         }
     }
 
@@ -1444,6 +1454,31 @@ export class AngularDataService {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
 
+
+    findNonconformanceListFindForm(params : FindFormNCRequestDTO) {
+        return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
+    }
+
+    findFormGetComplaintList(params : ComplaintFindFormRequestDTO) {
+        return this.doPut<ComplaintFindFormResponseDTO>('find/getComplaintList', params).pipe(map(response => response.body));
+    }
+
+    findRouteCodeList(params: FindFormRouteCodeRequestDTO) {
+        return this.doPut<FindFormRouteCodeResponseDTO>('find/getRouteCodes', params).pipe(map(response => response.body));
+    }
+
+    getRouteOpStepRelForWorkInstrcutionMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetRouteOperationStepsForMassUpdateReponseDTO>('getRouteOpStepRelForWorkInstrcutionMassUpdate', params).pipe(map(response => response.body));
+    }
+
+    findTaskCodeList(params: FindFormTaskCodeListRequestDTO) {
+        return this.doPut<FindFormTaskCodeListResponseDTO>('find/getTaskCodeList', params).pipe(map(response => response.body));
+    }
+
+    getMDTaskCode(params: GTaskCodeRequestDTO) {
+        return this.doPut<DmTaskCodeResponseDTO>("dm/getDMTaskCode", params).pipe(map(response => response.body));
+    }
+
     getAmPassFailCodes(params: AmPassFailCodesRequestDTO) {
         return this.doPut<AmPassFailCodesResponseDTO>('audit/amPassFailCodes', params);
     }
@@ -1451,8 +1486,4 @@ export class AngularDataService {
     saveAmPassFailCode(params: AmPassFailCodeSaveRequestDTO) {
         return this.doPut<AmPassFailCodeSaveResponseDTO>('audit/saveAmPassFailCode', params);
     }
-
 }
-
- 
-

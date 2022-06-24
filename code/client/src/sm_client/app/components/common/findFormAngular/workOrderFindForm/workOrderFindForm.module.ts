@@ -8,6 +8,7 @@ import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module
 import { DxCheckBoxModule } from "devextreme-angular";
 import { ContractFindFormModule } from '../contractFindForm/contractFindForm.module';
 import { ProjectFindFormModule } from '../projectFindForm/projectFindForm.module';
+import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { ProjectFindFormModule } from '../projectFindForm/projectFindForm.module
         DxCheckBoxModule,
         ContractFindFormModule,
         ProjectFindFormModule,
+        TipInfoDrilldownModule,
     ],
     declarations: [
         WorkOrderFindFormComponent
