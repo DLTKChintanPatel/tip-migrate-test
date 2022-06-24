@@ -18,6 +18,7 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
 export class PartGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GPartGroup[]>();
+    @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: PartGroupFindFormType;
     userData: any;
@@ -96,6 +97,7 @@ export class PartGroupFindFormComponent implements OnInit {
     }
 
     partGroupGridClickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
