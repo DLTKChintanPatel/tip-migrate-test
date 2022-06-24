@@ -4,6 +4,7 @@ import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
+import lodash from 'lodash';
 import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
@@ -19,6 +20,7 @@ import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../commo
 export class RouteCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() previousState: string;
+    @Input() launchExternalTypeList : string[] = [];
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -46,7 +48,7 @@ export class RouteCodeFindFormComponent implements OnInit {
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
-        // this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
         this.routeCodeRowData = {};
@@ -359,8 +361,7 @@ export class RouteCodeFindFormComponent implements OnInit {
                 planRevision:           this.routeCodeRowData.planRevision,
                 businessUnit:           this.userData.businessUnit,
                 mrpRouteRev:            this.routeCodeRowData.mrpRouteRev,
-                // launchExternalTypeList: parentScope.launchExternalTypeList
-                launchExternalTypeList: [],
+                launchExternalTypeList: this.launchExternalTypeList,
             };
             this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).subscribe(data => {
                     if (data?.message) {
@@ -371,6 +372,28 @@ export class RouteCodeFindFormComponent implements OnInit {
                     }
                 });
         }
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        let self = this;
+        if (!self.userData.interfaceProfileListForCurrentBU) {
+            let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
+            return response.then(result => {
+                if (result.data) {
+                    this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(result.data.interfaceProfileToBuDTO);
+                    return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                }
+            });
+        } else {
+            return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+        }
+    }
+
+    getBUIntegratedInterfaceInfoFromDBPromise() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getInterFaceProfile(params);
     }
 
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {
