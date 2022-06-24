@@ -463,7 +463,8 @@ public class WorkOrderService {
                             && ("WCL".equals(nc.getNcStatus())
                             || ("WCA".equals(nc.getNcStatus()) && "F".equals(nt.getMoveCcaToCls())))) {
 
-                        if(nc.getReworkOperationCode().equals(item.getOperationCode())
+                        if(!isNullorEmpty(nc.getReworkOperationCode())
+                                && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
                             reworkCnt++;
@@ -471,8 +472,7 @@ public class WorkOrderService {
                         continue nextNc;
                     }
 
-                    if(!isNullorEmpty(nc.getHoldOperationCode())
-                            && ("SPR".equals(nc.getNcStatus())
+                    if(("SPR".equals(nc.getNcStatus())
                             || "WPD".equals(nc.getNcStatus())
                             || "WD".equals(nc.getNcStatus())
                             || "WA".equals(nc.getNcStatus())
@@ -483,7 +483,8 @@ public class WorkOrderService {
                         if ("VD".equals(nc.getNcStatus())){
                             continue nextNc;
                         }
-                        if(nc.getHoldOperationCode().equals(item.getOperationCode())
+                        if(!isNullorEmpty(nc.getHoldOperationCode())
+                                && nc.getHoldOperationCode().equals(item.getOperationCode())
                                 && nc.getHoldStepOrder() == item.getStepOrder()
                                 && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
                             holdCnt++;
@@ -493,7 +494,8 @@ public class WorkOrderService {
 
                 } // end of serialized
 
-                if("CLS".equals(nc.getNcStatus())
+                if(!isNullorEmpty(nc.getOperationCode())
+                        && "CLS".equals(nc.getNcStatus())
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
                         && nc.getStepOrderSub() == item.getStepOrderSub()) {
