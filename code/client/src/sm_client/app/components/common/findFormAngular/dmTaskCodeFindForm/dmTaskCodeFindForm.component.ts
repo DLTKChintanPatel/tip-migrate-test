@@ -45,7 +45,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         this.prepareEditorConfig();
     }
 
-    prepareGridInfo() {
+    prepareGridInfo(): void {
         this.gridInfo = {
             "gridContainer":    "taskCodeListGridContainer",
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
@@ -59,7 +59,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         }
     }
 
-    getMemoTextAndAttachment (data) {
+    getMemoTextAndAttachment (data: any): void {
         if (data) {
             this.attachmentSettings.attachmentGrp = data.attachGrpTaskPlan;
             this.attachmentSettings.businessUnit = data.businessUnit;
@@ -67,7 +67,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         }
     }
 
-    filterGridColumns(columns) {
+    filterGridColumns(columns: TipGridColumn[]): void {
         let activeModuleColumn = '';
         let columnsToDelete = [
             'appliesToDM',
@@ -91,8 +91,6 @@ export class DmTaskCodeFindFormComponent implements OnInit {
                 columns.splice(index, 1);
             }
         });
-
-        return columns;
     }
 
     getDmTaskCodeListGridColumns() {
@@ -174,24 +172,24 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         triStateCheckBoxToggled(event);
     }
 
-    prepareAttachmentSettings() {
+    prepareAttachmentSettings(): void {
         this.attachmentSettings = FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData);
     }
     
-    prepareEditorConfig() {
+    prepareEditorConfig(): void {
         this.editorConfig = FindFormTextAttachmentUtils.getDefaultFindFormTextEditorConfig();
     }
 
-    dmTaskCodeGridClickOK() {
+    dmTaskCodeGridClickOK(): void {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
     }
 
-    dmTaskCodeGridClickCancel() {
+    dmTaskCodeGridClickCancel(): void {
         this.findFormComponent.hideFindForm();
     }
 
-    clearFields() {
+    clearFields(): void {
         this.findFormData = {};
         this.gridInfo.gridData = [];
         if (this.fromDmModule) {
@@ -203,24 +201,21 @@ export class DmTaskCodeFindFormComponent implements OnInit {
         }
     }
 
-    isOkDisable() {
+    isOkDisable(): boolean {
         return !(this.gridInfo?.gridData?.length > 0);
     }
 
-    showFindForm(fromModule: string, multiSelect?: boolean) {
+    showFindForm(fromModule: string, multiSelect?: boolean): void {
         this.findFormComponent.showFindForm();
-        this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
         if (fromModule == 'DM') {
             this.fromDmModule = true;
-            this.findFormData.appliesToDM = true;
         } else if (fromModule == 'APQ') {
             this.fromAPQModule = true;
-            this.findFormData.appliesToAPQ = true;
         }  else if (fromModule == 'CM') {
             this.fromCmModule = true;
-            this.findFormData.appliesToCM = true;
         }
+        this.clearFields();
         this.filterGridColumns(this.gridInfo.gridConfig.columns);
     }
 }
