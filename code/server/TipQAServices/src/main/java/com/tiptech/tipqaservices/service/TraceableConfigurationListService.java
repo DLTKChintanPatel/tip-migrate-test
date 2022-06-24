@@ -890,7 +890,7 @@ public class TraceableConfigurationListService {
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         SnSetupDTO snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
-        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false, snSetup.getSubstWorkOrder());
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO, false, snSetup.getSubstWorkOrder(), null);
         return responseDTO;
     }
 

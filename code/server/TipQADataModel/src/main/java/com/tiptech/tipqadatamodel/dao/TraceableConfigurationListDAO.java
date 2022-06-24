@@ -1,8 +1,9 @@
-// LINT_TAG 5C44750D6D92BBE9B7ECD82FD71B5C1BE469E980805945972DD2F0C012844810
+// LINT_TAG 58E9285CF90747799EEA14F1A6C8A61DED211152A2C10E01702A8C23A579429E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
@@ -27,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -603,7 +606,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface, String substWO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO, boolean isFromInterface, String substWO, AgentInfoDTO agentInfo) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
         List<String> buList = new ArrayList();
@@ -731,7 +734,13 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                                    snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                                }
                             }
-
+                            
+                            GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
+                            if (itemMaster != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) 
+                                    && itemMaster.getShelfLife() > 0) {
+                                snLowerLevel.setTraceByShelfLife("T");
+                            }
+                            
                             SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
                             snBomLowerExt = bomLower.getSnBomLowerExt();
                             if(snBomLowerExt != null) {
@@ -838,6 +847,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                                 snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
                                 snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                             }
+                        }
+
+                        GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
+                        if (itemMaster != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
+                                && itemMaster.getShelfLife() > 0) {
+                            snLowerLevel.setTraceByShelfLife("T");
                         }
 
                         SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
