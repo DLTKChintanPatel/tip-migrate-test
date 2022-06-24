@@ -1,4 +1,4 @@
-// LINT_TAG 143321C2763B9C9AE8D3CEBE34079DB36E1228652B02E134216F56EAEDCABF8A
+// LINT_TAG 9854A0D31CF9C46E40DFA9A61151E3A5041419C55F9A4650B8CDA700AF767FE5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -57,7 +57,8 @@ public class GRepairOrdersDAO extends BaseDAO {
         sb.append( "G_REPAIR_ORDERS.QTY_SHIPPED, \n" );
         sb.append( "G_REPAIR_ORDERS.QTY_IN_WIP, \n" );
         sb.append( "G_REPAIR_ORDERS.DATE_MODIFIED, \n" );
-        sb.append( "G_REPAIR_ORDERS.WHO_MODIFIED \n" );
+        sb.append( "G_REPAIR_ORDERS.WHO_MODIFIED, \n" );
+        sb.append( "G_REPAIR_ORDERS.PROMISE_DATE \n" );
         sb.append( "FROM G_REPAIR_ORDERS \n" );
 
         sb.append( "WHERE G_REPAIR_ORDERS.R_STATUS = 'A' \n" );
@@ -105,6 +106,7 @@ public class GRepairOrdersDAO extends BaseDAO {
             dto.setQtyInWip((BigDecimal) item[15]);
             dto.setDateModified((Date) item[16]);
             dto.setWhoModified((String) item[17]);
+            dto.setPromiseDate((Date) item[18]);
             response.add( dto );
         }
 

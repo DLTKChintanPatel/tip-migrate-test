@@ -1,10 +1,9 @@
-// LINT_TAG 5D38EBAF249729F4E421DD2EB0FC86A360E3BFFA17325CD2958DC0AD43DDE773
+// LINT_TAG 92279F59F734C1CB3AA573E1E74BE90728506633A9574A6A9F3E08C61AF4DB7
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -787,6 +786,12 @@ public class DateUtils {
 
     public Date getCurrentBuTimeZoneDate(String businessUnit) {
         return convertToBuTimeZone(getCurrentUTCDate(), businessUnitDAO.getBuTimeZone(businessUnit));
+    }
+
+    public String convertDateToString(Date calenderDate, String format) {
+        SimpleDateFormat convertedFormat = new SimpleDateFormat(format);
+        String convertedDateString = convertedFormat.format(calenderDate);
+        return convertedDateString;
     }
 }
 
