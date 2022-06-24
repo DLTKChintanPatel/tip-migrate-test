@@ -1,0 +1,35 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
+
+@Component({
+  selector: 'tip-list-common-config',
+  templateUrl: './tip-list-common-config.component.html',
+  styleUrls: ['./tip-list-common-config.component.scss']
+})
+export class TipListCommonConfigComponent implements OnInit {
+  @Input() listHelper: TipDxListHelper;
+  @Input() lang: any;
+  @Input() container: string;
+  @Input() listType: "grid" | "tree";
+
+  typeSpecificLangKeys:any = {};
+  constructor() { }
+
+  ngOnInit(): void {
+    if(this.listType === "grid") {
+      this.typeSpecificLangKeys = {
+        SAVE_CONFIG_AS: "SAVE_GRID_CONFIG_AS"
+      }
+    } else { 
+      this.typeSpecificLangKeys = {
+        SAVE_CONFIG_AS: "SAVE_TREE_LIST_CONFIG_AS"
+      }
+    }
+  }
+
+  closeModal ( modal:string ) {
+    hideModal( '#' + modal );
+  }
+
+}

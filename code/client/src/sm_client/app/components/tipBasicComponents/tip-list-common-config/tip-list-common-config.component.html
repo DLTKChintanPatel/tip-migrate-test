@@ -1,0 +1,97 @@
+<!-- --ignore-html-conversion -->
+<!-- Save Grid Config modal -->
+<div class="modal" id="{{container}}Config" tabindex="-1" style="z-index: 3000;" role="dialog"
+    data-backdrop="static" *ngIf="listHelper && listHelper.selectedLayoutConfig">
+    <div class="modal-dialog" role="document" style="width:225px; margin-top: 160px; margin-bottom: 5px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div>
+                            <label title="{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}" class="wrap-lablel"
+                                style="width:95px">{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}:</label>
+                            <input type="text" maxlength="20" class="form-control"
+                                (change)="listHelper.selectedLayoutConfig.canEdit = 'true'"
+                                [(ngModel)]="listHelper.selectedLayoutConfig.configName" name="none"
+                                autocomplete="off" />
+                        </div>
+                        <div>
+                            <input type="checkbox"
+                                [(ngModel)]="listHelper.selectedLayoutConfig.isPublic"
+                                [disabled]="(!listHelper.selectedLayoutConfig.canEdit && !listHelper.selectedLayoutConfig.hasSecGroups) || !listHelper.selectedLayoutConfig.canEdit || !listHelper.selectedLayoutConfig.hasSecGroups">
+                            <label title="{{lang.PUBLIC}}">{{lang.PUBLIC}}</label>
+                        </div>
+                        <label title="{{lang.SECURITY_GROUPS}}" class="wrap-lablel"
+                            style="width:95px">{{lang.SECURITY_GROUPS}}</label>
+                        <div class="grid-save-dialog">
+                            <div *ngFor="let keyValue of listHelper.securityGroups | keyvalue">
+                                <input type="checkbox"
+                                    [(ngModel)]="listHelper.securityGroups[keyValue.key]"
+                                    [disabled]="!listHelper.selectedLayoutConfig.canEdit || !listHelper.selectedLayoutConfig.isPublic">
+                                {{keyValue.key}}<br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"
+                    (click)="closeModal(container+'Config')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary"
+                    [disabled]="!listHelper.selectedLayoutConfig.canEdit"
+                    (click)="listHelper.saveGridConfigOkClick(false)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" *ngIf="listHelper" id="{{container}}Warn" tabindex="-1" style="z-index: 5000;" role="dialog"
+    data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{listHelper.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="closeModal(container+'Warn')"
+                    title="{{lang.OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{lang.OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Delete alert Modal -->
+<div class="modal" id="{{container}}DeletePrompt" tabindex="-1" style="z-index: 4000;" role="dialog"
+    data-backdrop="static" *ngIf="listHelper">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{listHelper.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"
+                    (click)="closeModal(container+'DeletePrompt')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary"
+                    (click)="listHelper.onGridConfigDeleteClick(true)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- save alert Modal -->
+<div class="modal" id="{{container}}SavePrompt" tabindex="-1" style="z-index: 4000;" role="dialog"
+    data-backdrop="static" *ngIf="listHelper">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{listHelper.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"
+                    (click)="closeModal(container+'SavePrompt')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary"
+                    (click)="listHelper.saveGridConfigOkClick(true)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

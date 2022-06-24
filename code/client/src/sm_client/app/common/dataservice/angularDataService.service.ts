@@ -369,6 +369,8 @@ import { FindFormRouteCodeRequestDTO } from './dto/findFormRouteCodeRequestDTO.m
 import { FindFormRouteCodeResponseDTO } from './dto/findFormRouteCodeResponseDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from './dto/getRouteOperationStepsForMassupdateRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateReponseDTO } from './dto/getRouteOperationStepsForMassUpdateResponseDTO.model';
+import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListRequestDTO.model';
+import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1462,5 +1464,13 @@ export class AngularDataService {
 
     getRouteOpStepRelForWorkInstrcutionMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetRouteOperationStepsForMassUpdateReponseDTO>('getRouteOpStepRelForWorkInstrcutionMassUpdate', params).pipe(map(response => response.body));
+    }
+
+    findTaskCodeList(params: FindFormTaskCodeListRequestDTO) {
+        return this.doPut<FindFormTaskCodeListResponseDTO>('find/getTaskCodeList', params).pipe(map(response => response.body));
+    }
+
+    getMDTaskCode(params: GTaskCodeRequestDTO) {
+        return this.doPut<DmTaskCodeResponseDTO>("dm/getDMTaskCode", params).pipe(map(response => response.body));
     }
 }
