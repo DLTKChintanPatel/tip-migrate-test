@@ -5202,6 +5202,13 @@ a.title, a > span.title {
   cursor: pointer;
 }
 
+.overflow-y-hidden {
+  overflow-y: hidden !important;
+}
+.camera-modal-dialog {
+  width: 360px !important;
+}
+
 [hidden] {
   display: none !important;
 }

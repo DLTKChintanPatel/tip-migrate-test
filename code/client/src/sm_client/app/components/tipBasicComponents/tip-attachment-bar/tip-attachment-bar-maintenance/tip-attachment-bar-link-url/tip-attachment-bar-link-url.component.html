@@ -1,18 +1,14 @@
 <!-- --ignore-html-conversion -->
-<div #inputModal class="modal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-sm">
-        <div class="modal-content">
-            <div class="modal-header">
-                {{forFileUrl ? vari[0].ENTER_A_FILE_ADDRESS : vari[0].ENTER_A_WEB_ADDRESS}}
-            </div>
-            <div class="modal-body">
-                {{vari[0].URL}}
-                <input type="text" class="form-control" [(ngModel)]="url" name="none" autocomplete="off" />
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button" (click)="okClicked()">{{vari[0].OK}}</button>
-                <button class="btn btn-primary" type="button" (click)="cancelClicked()">{{vari[0].CANCEL}}</button>
-            </div>
-        </div>
+<ng-template #inputModal>
+    <div class="modal-header">
+        {{forFileUrl ? vari[0].ENTER_A_FILE_ADDRESS : vari[0].ENTER_A_WEB_ADDRESS}}
     </div>
-</div>
+    <div class="modal-body">
+        {{vari[0].URL}}
+        <input type="text" class="form-control" [(ngModel)]="url" name="none" autocomplete="off" />
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-primary" type="button" (click)="okClicked()">{{vari[0].OK}}</button>
+        <button class="btn btn-primary" type="button" (click)="cancelClicked()">{{vari[0].CANCEL}}</button>
+    </div>
+</ng-template>

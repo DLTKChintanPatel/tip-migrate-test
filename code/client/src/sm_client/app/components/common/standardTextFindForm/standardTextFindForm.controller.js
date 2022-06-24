@@ -137,8 +137,8 @@ class StandardTextFindFormController extends ComponentController {
 
         return this.dataService.copyAttachments( copyAttachmentsDTO )
             .then( result => {
-                this.attachmentGrp = result.data;
                 if (result.data) {
+                    this.attachmentGrp = result.data;
                     this.attachmentGrpUpdated = true;
                 }
             } );
@@ -195,7 +195,6 @@ class StandardTextFindFormController extends ComponentController {
     }
 
     getEditorConfig() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = 'true';

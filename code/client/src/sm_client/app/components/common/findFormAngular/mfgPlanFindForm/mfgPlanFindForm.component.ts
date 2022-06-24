@@ -1,0 +1,163 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GManufacturingPlan } from "../../../../common/dataservice/domain/gManufacturingPlan.model";
+import { ManufacturingPlanListRequestDTO } from "../../../../common/dataservice/dto/manufacturingPlanListRequestDTO.model";
+
+@Component({
+  selector: 'tip-mfg-plan-find-form',
+  templateUrl: './mfgPlanFindForm.html'
+})
+
+export class MfgPlanFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<GManufacturingPlan[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'mfgPlanFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   this.lang.PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   this.lang.PART_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mrbRevision',
+                "caption":   this.lang.MRB_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   this.lang.ALTERNATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planNumber',
+                "caption":   this.lang.PLAN_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   this.lang.PLAN_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planningApprovalType',
+                "caption":   this.lang.PLANNING_APPROVAL_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+        let params : ManufacturingPlanListRequestDTO = {
+            "partNumber":           this.findFormData.partNumber,
+            "partRevision":         this.findFormData.partRevision,
+            "mrbRevision":          this.findFormData.mrbRevision,
+            "alternate":            this.findFormData.alternate,
+            "planNumber":           this.findFormData.planNumber,
+            "planRevision":         this.findFormData.planRevision,
+            "planningApprovalType": this.findFormData.planningApprovalType,
+            "rStatus":              'A',
+            "businessUnit":         this.userData.businessUnit,
+            "planApprovalStatus":   this.findFormData.planApprovalStatus,
+            "useCase":              this.findFormData.useCase
+        };
+        this.angularDataService.getManufacturingPlanList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.manufacturingPlanList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(params?: any, multiSelect?: boolean) {
+	    this.findFormData.planApprovalStatus = params?.planApprovalStatus ? params.planApprovalStatus : null;
+	    this.findFormData.useCase = params?.useCase ? params.useCase : null;
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    partNumber?: string;
+    partRevision?: string;
+    mrbRevision?: string;
+    alternate?: string;
+    planNumber?: number;
+    planRevision?: number;
+    planningApprovalType?: string;
+    planApprovalStatus?: string
+    useCase?: string
+}

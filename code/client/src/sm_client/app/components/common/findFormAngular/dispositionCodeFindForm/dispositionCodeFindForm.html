@@ -1,0 +1,110 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_DISPOSITION_CODE}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DISPOSITION_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.disCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.disLongDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.MRP_DISPOSITION_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <select [(ngModel)]="findFormData.mrpDisCode" class="form-control">
+                    <option value=""></option>
+                    <option value="A">{{lang.ACCEPT}}</option>
+                    <option value="D">{{lang.DESTROYED_IN_TEST}}</option>
+                    <option value="M">{{lang.MRB_NCR}}</option>
+                    <option value="P">{{lang.PREVENT_CLOSURE}}</option>
+                    <option value="R">{{lang.RTV}}</option>
+                    <option value="T">{{lang.TEMPORARY}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11">
+                <div class="pull-right">
+                    <label style="text-align: right">{{lang.FORCE_FAIL_CHAIN_ON_DISPOSITION}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box id="dispositionCodeForceFailChain" [(value)]="findFormData.forceFailChain" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11">
+                <div class="pull-right">
+                    <label style="text-align: right">{{lang.FORCE_POP_UP_COMP_ASSOCIATED_TO_NC}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box id="forcePopupComplete" [(value)]="findFormData.forcePopupComplete" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11">
+                <div class="pull-right">
+                    <label style="text-align: right">{{lang.PROMPT_USER_FOR_TRAC_CONFIG}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box id="promptForConfigUpdate" [(value)]="findFormData.promptForConfigUpdate" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11">
+                <div class="pull-right">
+                    <label style="text-align: right">{{lang.DEVICE_HISTORY_EXCEPTION_ACCEPTED_RECEIVER}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box id="deviceHistoryCheck" [(value)]="findFormData.deviceHistoryCheck" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11">
+                <div class="pull-right">
+                    <label style="text-align: right">{{lang.USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box id="useForRework" [(value)]="findFormData.useForRework" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11">
+                <div class="pull-right">
+                    <label style="text-align: right">{{lang.DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <dx-check-box id="markNoNaAppr" [(value)]="findFormData.markNoNaAppr" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

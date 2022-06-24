@@ -6,6 +6,7 @@ import { CriteriaStatusFormView } from './criteriaStatusFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     FormsModule,
     GridModule,
     TipAttributeDirectivesModule,
+    TipInfoDrilldownModule,
     UIRouterModule.forChild({
       states: [
         criteriaStatusFormViewState

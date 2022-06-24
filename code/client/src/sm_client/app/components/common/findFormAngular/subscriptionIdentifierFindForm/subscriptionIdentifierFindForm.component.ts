@@ -1,0 +1,126 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubscriptionIdent.model';
+
+@Component({
+  selector: 'tip-subscription-identifier-find-form',
+  templateUrl: './subscriptionIdentifierFindForm.html'
+})
+export class SubscriptionIdentifierFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<GSubscriptionIdent[]>();
+    multiSelect: boolean = false;
+    findFormData: SubscriptionIdentifierFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.userData = dataService.getUser().getUserData();
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    "subscriptionIdentifierFindFormGridContainer",
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                this.gridInfo.gridContainer, 
+                this.getSubscriptionIdentifierListGridColumns(), 
+                this.multiSelect, 
+                this.subscriptionIdentifierGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getSubscriptionIdentifierListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'subscriptionIdent',
+                "caption":   this.lang.SUBSCRIPTION_IDENTIFIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subscriptionDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'tipDefault',
+                "caption":            this.lang.TIP_DEFAULT,
+                "calculateCellValue": function (data) {
+                    return data.tipDefault == 'T' ? true : false;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            },
+        ];
+
+        return columns;
+    }
+
+    findSubscriptionIdentifier() {
+        this.gridInfo.gridData = [];
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "subscriptionIdent": this.findFormData.subscriptionIdent,
+            "subscriptionDesc":  this.findFormData.subscriptionDesc
+        };
+        this.angularDataService.findSubscriptionIdentifierList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.subscriptionIdentList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    subscriptionIdentifierGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    subscriptionIdentifierGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type SubscriptionIdentifierFindFormType = {
+    subscriptionIdent?: string;
+    subscriptionDesc?: string;
+}

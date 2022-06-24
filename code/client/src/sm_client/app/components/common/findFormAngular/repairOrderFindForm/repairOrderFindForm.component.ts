@@ -1,0 +1,248 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GRepairOrders } from "../../../../common/dataservice/domain/gRepairOrders.model";
+import { FindFormRepairOrderRequestDTO } from "../../../../common/dataservice/dto/findFormRepairOrderRequestDTO.model";
+import {dateToFrmtDate} from "../../../../utils/dateUtils";
+
+@Component({
+  selector: 'tip-repair-order-find-form',
+  templateUrl: './repairOrderFindForm.html'
+})
+
+export class RepairOrderFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<GRepairOrders[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+
+    partNumberMRUValues: string[];
+    customerNumberMRUValues: string[];
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'repairOrderFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'repairNumber',
+                "caption":   this.lang.REPAIR_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   this.lang.PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   this.lang.PART_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   this.lang.SERIAL_NUMBERS,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'problemDescription',
+                "caption":   this.lang.PROBLEM_DESC,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   this.lang.LAST_OPERATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   this.lang.CUSTOMER_NUM,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serviceRequestNumber',
+                "caption":   this.lang.SERVICE_REQ_NUM,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'requestType',
+                "caption":   this.lang.REQUEST_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCreated',
+                "caption":   this.lang.DATE_CREATED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateClosed',
+                "caption":   this.lang.DATE_CLOSED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'resolveByDate',
+                "caption":   this.lang.RESOLVE_BY_DATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'promiseDate',
+                "caption":   this.lang.PROMISE_DATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'unitOfMeasure',
+                "caption":   this.lang.UNIT_OF_MESURE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   this.lang.QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyReceived',
+                "caption":   this.lang.QTY_RECEIVED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyShipped',
+                "caption":   this.lang.QTY_SHIPPED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyInWip',
+                "caption":   this.lang.QTY_IN_WIP,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   this.lang.DATE_MODIFIED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   this.lang.WHO_MODIFIED,
+            },
+
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+        if (this.findFormData.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.findFormData.partNumber);
+        }
+        if (this.findFormData.customerNumber) {
+            this.dataService.addMRUEntry('customerNumberMRU', this.findFormData.customerNumber);
+        }
+
+        let params : FindFormRepairOrderRequestDTO = {
+            "repairNumber":         this.findFormData.repairNumber,
+            "partNumber":           this.findFormData.partNumber,
+            "partRevision":         this.findFormData.partRevision,
+            "serialNumber":         this.findFormData.serialNumber,
+            "problemDescription":   this.findFormData.problemDescription,
+            "customerNumber":       this.findFormData.customerNumber,
+            "serviceRequestNumber": this.findFormData.serviceRequestNumber,
+            "requestType":          this.findFormData.requestType,
+            "dateCreated":          dateToFrmtDate(this.findFormData.dateCreated),
+            "dateClosed":           dateToFrmtDate(this.findFormData.dateClosed),
+            "resolveByDate":        dateToFrmtDate(this.findFormData.resolveByDate),
+            "promiseDate":          dateToFrmtDate(this.findFormData.promiseDate),
+            "unitOfMeasure":        this.findFormData.unitOfMeasure,
+            "quantity":             this.findFormData.quantity,
+            "qtyReceived":          this.findFormData.qtyReceived,
+            "qtyShipped":           this.findFormData.qtyShipped,
+            "qtyInWip":             this.findFormData.qtyInWip,
+            "businessUnit":         this.userData.businessUnit
+        };
+        this.angularDataService.findRepairOrderList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.repairOrderList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    repairNumber?: string;
+    partNumber?: string;
+    partRevision?: string;
+    serialNumber?: string;
+    problemDescription?: string;
+    customerNumber?: string;
+    serviceRequestNumber?: string;
+    requestType?: string;
+    dateCreated?: Date;
+    dateClosed?: Date;
+    resolveByDate?: Date;
+    promiseDate?: Date;
+    unitOfMeasure?: string;
+    quantity?: number;
+    qtyReceived?: number;
+    qtyShipped?: number;
+    qtyInWip?: number;
+}
