@@ -361,6 +361,10 @@ import {GtCommCritResponseDTO} from "./dto/gtCommCritResponseDTO.model";
 import {GtCommCritRequestDTO} from "./dto/gtCommCritRequestDTO.model";
 import {ManufacturingPlanListResponseDTO} from "./dto/manufacturingPlanListResponseDTO.model";
 import {ManufacturingPlanListRequestDTO} from "./dto/manufacturingPlanListRequestDTO.model";
+import { AmPassFailCodesRequestDTO } from './dto/AmPassFailCodesRequestDTO.model';
+import { AmPassFailCodesResponseDTO } from './dto/AmPassFailCodesResponseDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from './dto/AmPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveResponseDTO } from './dto/AmPassFailCodeSaveResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1439,6 +1443,15 @@ export class AngularDataService {
     getManufacturingPlanList (params : ManufacturingPlanListRequestDTO) {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
+
+    getAmPassFailCodes(params: AmPassFailCodesRequestDTO) {
+        return this.doPut<AmPassFailCodesResponseDTO>('audit/amPassFailCodes', params);
+    }
+
+    saveAmPassFailCode(params: AmPassFailCodeSaveRequestDTO) {
+        return this.doPut<AmPassFailCodeSaveResponseDTO>('audit/saveAmPassFailCode', params);
+    }
+
 }
 
  
