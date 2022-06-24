@@ -1215,7 +1215,7 @@ public class GageAndToolService {
     public GtMasterResponseDTO saveOrUpdateGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
         GtMaster gtMaster = null;
-        String loginid = req.isFromInterface() ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
+        String loginid = (req.isFromInterface() || isNull(userInfo.getLoginId())) ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
