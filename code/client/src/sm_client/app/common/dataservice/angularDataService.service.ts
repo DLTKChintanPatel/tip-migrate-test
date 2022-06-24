@@ -365,6 +365,10 @@ import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
 import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
 import { ComplaintFindFormRequestDTO } from './dto/complaintFindFormRequestDTO.model';
 import { ComplaintFindFormResponseDTO } from './dto/complaintFindFormResponseDTO.model';
+import { FindFormRouteCodeRequestDTO } from './dto/findFormRouteCodeRequestDTO.model';
+import { FindFormRouteCodeResponseDTO } from './dto/findFormRouteCodeResponseDTO.model';
+import { GetRouteOperationStepsForMassUpdateRequestDTO } from './dto/getRouteOperationStepsForMassupdateRequestDTO.model';
+import { GetRouteOperationStepsForMassUpdateReponseDTO } from './dto/getRouteOperationStepsForMassUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1450,5 +1454,13 @@ export class AngularDataService {
 
     findFormGetComplaintList(params : ComplaintFindFormRequestDTO) {
         return this.doPut<ComplaintFindFormResponseDTO>('find/getComplaintList', params).pipe(map(response => response.body));
+    }
+
+    findRouteCodeList(params: FindFormRouteCodeRequestDTO) {
+        return this.doPut<FindFormRouteCodeResponseDTO>('find/getRouteCodes', params).pipe(map(response => response.body));
+    }
+
+    getRouteOpStepRelForWorkInstrcutionMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetRouteOperationStepsForMassUpdateReponseDTO>('getRouteOpStepRelForWorkInstrcutionMassUpdate', params).pipe(map(response => response.body));
     }
 }
