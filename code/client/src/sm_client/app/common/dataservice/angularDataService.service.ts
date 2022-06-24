@@ -365,6 +365,8 @@ import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
 import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
 import { ComplaintFindFormRequestDTO } from './dto/complaintFindFormRequestDTO.model';
 import { ComplaintFindFormResponseDTO } from './dto/complaintFindFormResponseDTO.model';
+import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListRequestDTO.model';
+import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1450,5 +1452,13 @@ export class AngularDataService {
 
     findFormGetComplaintList(params : ComplaintFindFormRequestDTO) {
         return this.doPut<ComplaintFindFormResponseDTO>('find/getComplaintList', params).pipe(map(response => response.body));
+    }
+
+    findTaskCodeList(params: FindFormTaskCodeListRequestDTO) {
+        return this.doPut<FindFormTaskCodeListResponseDTO>('find/getTaskCodeList', params).pipe(map(response => response.body));
+    }
+
+    getMDTaskCode(params: GTaskCodeRequestDTO) {
+        return this.doPut<DmTaskCodeResponseDTO>("dm/getDMTaskCode", params).pipe(map(response => response.body));
     }
 }
