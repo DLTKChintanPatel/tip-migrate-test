@@ -1,4 +1,4 @@
-// LINT_TAG C5A376AF1E402D669181E1913A04F76DE7106C0C47C4B7858F9F5AD7462FB126
+// LINT_TAG 55A9C65B82F85A272A0356A5A72AA174C46FB63256AE00A190F5AB6057554DA7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1051,7 +1051,8 @@ public class ItemDAO extends BaseDAO {
         sb.append("and UL_SERIAL_NUMBER not in (Select SERIALNUM  ");
         sb.append("    from SN_TRANS_HIST  ");
         sb.append("    where BUSINESS_UNIT = :BUSINESS_UNIT  ");
-        sb.append("    and OPERATION = :SCRAP_OPERATION) ");
+        sb.append("    and OPERATION = :SCRAP_OPERATION ");
+        sb.append("    and SERIALNUM IS NOT NULL) ");
 
         if (isConfigComplete.length() > 0) {
             sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
