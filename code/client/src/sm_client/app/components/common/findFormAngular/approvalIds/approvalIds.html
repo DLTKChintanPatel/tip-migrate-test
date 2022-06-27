@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="Approval Ids" >
+
+    <div>
+        <!--query fields html starts-->
+        <div class="modal2" id="approvalIds" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+            <div class="modal-dialog" role="document" style="margin-top: 160px;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-center">{{lang.FIND_LOGIN_ID}}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && approvalIdsOkClick()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="approvalIdsCancelClick()"
+            (onOkClicked)="approvalIdsOkClick()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>
