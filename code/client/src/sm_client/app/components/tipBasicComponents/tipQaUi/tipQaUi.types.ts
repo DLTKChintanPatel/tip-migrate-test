@@ -1,4 +1,6 @@
 import LocalizationService from "src/sm_client/app/common/localizationService/localizationService";
+import { TipGridConfig } from "../grid/grid.types";
+import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 
@@ -13,6 +15,7 @@ export type TipQaUiElement = {
     drawRedBorder?: boolean;
     drawRedBackGround?: boolean;
     isReadOnly?: boolean;
+    savedReadOnly?: boolean;
     embeddedHtml?: boolean;
     isLockIconVisible?: boolean;
     isRequiredIconVisible?: boolean;
@@ -40,6 +43,14 @@ export type TipQaUiElement = {
     showCheckbox?: boolean; 
     showRemove?: boolean; 
     isAddButtonEnable?: boolean; 
+    disableResize?: boolean; 
+    showStampUnStampButton?: boolean; 
+    isAvailableForMtbfReportingEnabled?: boolean; 
+    isDeleteEnabled?: boolean; 
+    isAddEnabled?: boolean; 
+    showSpcDataEntryGrid?: boolean; 
+    updateElement?: boolean; 
+    isRequiredCheckboxDisabled?: boolean; 
     maxlength?: number;
     numMinValue?: number;
     numMaxValue?: number;
@@ -50,27 +61,54 @@ export type TipQaUiElement = {
     dataSource?: object;
     bindValue?: string;
     bindValue2?: string;
+    bindValue3?: string;
+    inputBindValue?: string;
     optionValues?: string;
     cssClass?: string;
     helpdoc_key?: string;
     validationType?: string;
+    codePropertyName?: string;
+    descriptionPropertyName?: string;
+    trueValue?: string;
+    falseValue?: string;
+    assetInputType?: string;
+    duration?: number;
+    minDuration?: number;
+    maxDuration?: number;
+    minimum?: number;
+    maximum?: number;
+    target?: number;
+    sampleQty?: number;
+    sampleSize?: number;
+    spcCritSn?: number;
+    methodDesc?: string;
     bindCheckboxValue?: boolean;
-    dropdownselection?: string; 
+    dropdownselection?: string | TipQaDropDownSelectOptions[]; 
+    radioGroupOptions?: string[] | TipQaRadioGroupOptions[]; 
     className?: string; 
     displayCheckBoxLabelID?: string; 
-    uniqueGroups?: string[]; 
-    groupedSelectionOptions?: GroupedSelectionOptions[]; 
+    displayButtonID?: string; 
+    gridContainer?: string; 
+    genericName?: string; 
+    gridConfig?: TipGridConfig<any>;
+    spcDataEntryListContainer?: string; 
+    spcDataEntryGenericName?: string; 
+    spcDataEntryListConfig?: TipGridConfig<any>;
+    spcDataEntryList?: any[];
+    attachmentSettings?: TipAttachmentSettings;
+    subElements?: TipQaUiElement[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 
-    disableMachineEvent?: TipQaUiEvent;   
+    disableMachineEvent?: (element?: TipQaUiElement) => boolean;  
     acceptPolingValueEvent?: TipQaUiEvent;   
     ngChangeEvent?: TipQaUiEvent;   
     ngBlurEvent?: TipQaUiEvent;   
     drilldownClickEvent?: TipQaUiEvent;   
     ngDownloadEvent?: TipQaUiEvent;   
-    deleteClickEvent?: TipQaUiEvent;   
     externalLinkEvent?: TipQaUiEvent;   
+    addClickEvent?: TipQaUiEvent;   
+    deleteClickEvent?: TipQaUiEvent;   
     labelMouseEnterEvent?: TipQaUiEvent;   
     labelMouseLeaveEvent?: TipQaUiEvent;   
     typeCodeChangeEvent?: TipQaUiEvent;   
@@ -78,6 +116,15 @@ export type TipQaUiElement = {
     ngChangeCheckboxEvent?: TipQaUiEvent;  
     removeEvent?: TipQaUiEvent;  
     clearEvent?: TipQaUiEvent;  
+    zoomMemoEvent?: TipQaUiEvent;  
+    allOpenEvent?: TipQaUiEvent;  
+    ngFocusEvent?: TipQaUiEvent;   
+    startStampClickEvent?: TipQaUiEvent;   
+    stopStampClickEvent?: TipQaUiEvent;   
+    startSessionEvent?: TipQaUiEvent;   
+    viewPastResultsEvent?: TipQaUiEvent;   
+    startDateFieldChangeEvent?: (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void; 
+    stopDateFieldChangeEvent?: (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void; 
 }
 
 export type TipQaDropDownSelectOptions = {
@@ -85,10 +132,14 @@ export type TipQaDropDownSelectOptions = {
     name?: string;
     disabled?: boolean;
     group?: string;
-    [key: string]: any;
 };
 
 export type GroupedSelectionOptions = {
     groupName?: string;
     values?: TipQaDropDownSelectOptions[]; 
+};
+
+export type TipQaRadioGroupOptions = {
+    displayValue?: string;
+    displayKey?: string;
 };

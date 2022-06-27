@@ -1,4 +1,4 @@
-<div style="float: right;" *ngIf="element.typeCodeSetup" [ngClass]="{'div-not-active': element.isViewOnlyUser }">
+<div style="float: right;" *ngIf="element.typeCodeSetup && !element.embeddedHtml" [ngClass]="{'div-not-active': element.isViewOnlyUser }">
     <i class="fa fa-lock" [attr.title]="lang.V_TYPE_LOCKED" (click)="lockIconClicked()" style="margin: 0px 5px;"
         [ngClass]="{'active':element.isLocked == true, 'inactive':element.isLocked == false}" *ngIf="element.isLockIconVisible"></i>
     <i class="fa fa-eye" [attr.title]="lang.V_TYPE_LOOKUP" (click)="lookUpIconClicked()" style="margin: 0px 5px;"
@@ -14,3 +14,20 @@
     <i class="fa fa-truck" [attr.title]="lang.V_TYPE_APPLIES_TO_SI" (click)="appliesToSiIconCLicked()" style="margin: 0px 5px;"
         [ngClass]="{'active':element.appliesToSi == true, 'inactive':element.appliesToSi == false}" *ngIf="element.isAppliesToSiIconVisible"></i>
 </div>
+
+<span style="float: right;" *ngIf="element.typeCodeSetup && element.embeddedHtml" [ngClass]="{'div-not-active': element.isViewOnlyUser }">
+    <i class="fa fa-lock" [attr.title]="lang.V_TYPE_LOCKED" (click)="lockIconClicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.isLocked == true, 'inactive':element.isLocked == false}" *ngIf="element.isLockIconVisible"></i>
+    <i class="fa fa-eye" [attr.title]="lang.V_TYPE_LOOKUP" (click)="lookUpIconClicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.validationType == 'L', 'inactive':element.validationType != 'L'}" *ngIf="element.isLookupIconVisible"></i>
+    <i class="fa fa-check-circle-o" [attr.title]="lang.V_TYPE_ALLOW_NULL" (click)="allowNullIconCLicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.validationType == 'N', 'inactive':element.validationType != 'N'}" *ngIf="element.isNullIconVisible"></i>
+    <i class="fa fa-registered" [attr.title]="lang.V_TYPE_REQUIRED" (click)="requiredIconCLicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.forceRequired == true, 'inactive':element.forceRequired == false}" *ngIf="element.isRequiredIconVisible"></i>
+    <i class="fa fa-share" [attr.title]="lang.V_TYPE_FLOW_OVER" (click)="flowOverIconCLicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.canFlowOver == true, 'inactive':element.canFlowOver == false}" *ngIf="element.isFlowOverIconVisible"></i>
+    <i class="fa fa-shield" [attr.title]="lang.V_TYPE_VALIDATE" (click)="validateIconCLicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.validationType == 'V', 'inactive':element.validationType != 'V'}" *ngIf="element.isValidationIconVisible"></i>
+    <i class="fa fa-truck" [attr.title]="lang.V_TYPE_APPLIES_TO_SI" (click)="appliesToSiIconCLicked()" style="margin: 0px 5px;"
+        [ngClass]="{'active':element.appliesToSi == true, 'inactive':element.appliesToSi == false}" *ngIf="element.isAppliesToSiIconVisible"></i>
+</span>

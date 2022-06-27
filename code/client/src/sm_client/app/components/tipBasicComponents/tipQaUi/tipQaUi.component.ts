@@ -1,10 +1,9 @@
-import { Component, EventEmitter, Inject, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
+import { Component, Inject, Input, OnInit} from '@angular/core';
 import { showHelpForm } from '../../common/modalHelpDoc/helpForm.controller';
-import { TipQaDropDownSelectOptions, TipQaUiElement } from './tipQaUi.types';
+import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tipQaUi.types';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils'; 
-
-
+import DataService from '../../../common/dataservice/dataService';
+import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 
@@ -20,24 +19,21 @@ export class TipQaUiComponent implements OnInit{
     @Input() pageScope: any;
     name: string;
     rootScope: any;
+    uniqueGroups: string[]; 
+    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
+    checkBoxValue: boolean;
+    vari: Array<Map<string, string>>
     
-    constructor(@Inject('$rootScope') rootScope: any) {
+    constructor(@Inject('$rootScope') rootScope: any, dataService: DataService) {
         this.name = 'tipQaUi';
         this.rootScope = rootScope;
+        this.vari = dataService.returnLanguage();
     }
 
     ngOnInit(): void {
-        if (this.element.dropdownselection && this.element.dataSource[this.element.dropdownselection] 
-                && this.element.dataSource[this.element.dropdownselection].length > 0) {
-            this.prepareGroupedByDropDownList(); 
-        }
-    }
-
-    checkBoxToggled (event: Event) {
-        triStateCheckBoxToggled(event);
-        if (this.element.ngChangeEvent) {
-            this.element.ngChangeEvent(event, this.element);
-        }
+        this.setDropDownSelection();
+        this.setCheckBoxValue();
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
@@ -97,18 +93,57 @@ export class TipQaUiComponent implements OnInit{
         }
     }
 
-    dateToFrmtDateDetailedCorrectHours(dateObj) {
-        dateToFrmtDateDetailed(dateObj);
+    setDropDownSelection(): void {
+        if (this.element.dropdownselection) {
+            if (this.isString(this.element.dropdownselection)) {
+                if (this.element.dataSource[this.element.dropdownselection as string] && this.element.dataSource[this.element.dropdownselection as string].length > 0) {
+                    this.dropDownSelectionOptions = this.element.dataSource[this.element.dropdownselection as string];
+                }
+            } else {
+                this.dropDownSelectionOptions = this.element.dropdownselection as TipQaDropDownSelectOptions[];
+            }
+            this.prepareGroupedByDropDownList();
+        }
     }
 
-    prepareGroupedByDropDownList() {
-        if ('group' in this.element.dataSource[this.element.dropdownselection][0]) {
-            this.element.uniqueGroups = [...new Set((this.element.dataSource[this.element.dropdownselection] as TipQaDropDownSelectOptions[]).map(item => item.group))];
-            this.element.groupedSelectionOptions =  this.element.uniqueGroups.map(group => ({
+    prepareGroupedByDropDownList(): void {
+        if (this.dropDownSelectionOptions.length > 0 && 'group' in this.dropDownSelectionOptions[0]) {
+            this.uniqueGroups = [...new Set((this.dropDownSelectionOptions as TipQaDropDownSelectOptions[]).map(item => item.group))];
+            this.groupedSelectionOptions =  this.uniqueGroups.map(group => ({
                 name: group,
-                values: this.element.dataSource[this.element.dropdownselection].filter(d => d.group === group)
+                values: this.dropDownSelectionOptions.filter(d => d.group === group)
             }));
         }
     }
+
+    dropDownHasGroups(): boolean {
+        return this.groupedSelectionOptions && this.groupedSelectionOptions.length > 1;
+    }
+
+    isString(value: any): boolean {
+        return typeof value === 'string' || value instanceof String;
+    }
     
+    checkBoxToggled(event: Event) {
+        triStateCheckBoxToggled(event);
+        this.element.dataSource[this.element.bindValue] = this.checkBoxValue == null ? undefined : this.checkBoxValue ? "T" : "F";
+        if (this.element.ngChangeEvent) {
+            this.element.ngChangeEvent(event, this.element);
+        }
+        if (this.element.ngClickEvent) {
+            this.element.ngClickEvent(event, this.element);
+        }
+
+    }
+
+    setCheckBoxValue(): void {
+        if (this.element.elementType.includes("checkbox")) {
+            this.checkBoxValue = this.element.dataSource[this.element.bindValue] == null ? undefined : 
+                (this.element.dataSource[this.element.bindValue] == "T" || this.element.dataSource[this.element.bindValue] == true) ? true : false;
+        }
+    }
+
+    dateToFrmtDateDetailedCorrectHours(dateObj) {
+        dateToFrmtDateDetailed(dateObj);
+    }
 }

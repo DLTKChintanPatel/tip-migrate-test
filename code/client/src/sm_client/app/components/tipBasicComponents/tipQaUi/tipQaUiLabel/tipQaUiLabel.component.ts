@@ -13,7 +13,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
     @Output() elementChange = new EventEmitter();
     @Input() parentSelector: string;
-    @Input() lang: any;
+    @Input() lang: Map<string, string>;
     @Input() siblingSelectorToNegate: string;
     @Input() extraSpace: string;
     @Input() alternateLabelId: string;
