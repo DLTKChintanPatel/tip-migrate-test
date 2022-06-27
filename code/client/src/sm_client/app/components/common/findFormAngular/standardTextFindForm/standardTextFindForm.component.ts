@@ -19,8 +19,8 @@ import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachmen
 
 export class StandardTextFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() businessUnit: string;
-    @Input() module: string;
+    @Input() businessUnit: string = "PRD";
+    @Input() module: string = "appliesToAmResult";
     @Output() onOkClicked= new EventEmitter<StandardTextFindFormOkClickEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -113,15 +113,6 @@ export class StandardTextFindFormComponent implements OnInit {
             "copyToAttachmentDTO":   this.copyToAttachmentDTO
         };
 
-        // return this.angularDataService.copyAttachments( copyAttachmentsDTO )
-        //     .subscribe( result => {
-        //         if (result.data) {
-        //             return result.data;
-        //         } else {
-        //             return 0;
-        //         }
-        //     } );
-
     return this.angularDataService.copyAttachments(copyAttachmentsDTO);
     }
 
@@ -148,27 +139,20 @@ export class StandardTextFindFormComponent implements OnInit {
     }
 
     clickOK() {
+
+        let rowdata = this.findFormGridComponent.getSelectedRows();
+
         let okClickEvent : StandardTextFindFormOkClickEvent = {
             "memoText":             this.memoText,
             "attachmentGrp":        0,
-            "attachmentGrpUpdated": false
+            "attachmentGrpUpdated": false,
+            ...rowdata[0]
         }
-        // if ( this.attachmentSettings.attachmentGrp ) {
-        //     this.copyAttachments().subcribe(data => {
-        //         if (data) {
-        //             okClickEvent.attachmentGrp = data;
-        //             okClickEvent.attachmentGrpUpdated = true;
-        //         }
-        //         this.onOkClicked.emit(okClickEvent);
-        //     });
-        // } else {
-        //     this.onOkClicked.emit(okClickEvent);
-        // }
 
         if(this.attachmentSettings.attachmentGrp ) {
             this.copyAttachments().subscribe(res => {
                 if(res.copyToAttachmentDTO) {
-                 okClickEvent.attachmentGrp = res.copyToAttachmentDTO.attachmentGrp;
+                 okClickEvent.attachmentGrp = res.copyFromAttachmentDTO.attachmentGrp;
                  okClickEvent.attachmentGrpUpdated = true;
                 }
                 this.onOkClicked.emit(okClickEvent);
@@ -189,6 +173,7 @@ export class StandardTextFindFormComponent implements OnInit {
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
+        this.memoText = "";
     }
 
     showFindForm(multiSelect?: boolean, copyToAttachmentDTO?: any) {

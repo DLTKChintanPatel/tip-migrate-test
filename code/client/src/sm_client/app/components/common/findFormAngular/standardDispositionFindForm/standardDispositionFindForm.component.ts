@@ -129,35 +129,19 @@ export class StandardDispositionFindFormComponent implements OnInit {
             "copyToAttachmentDTO":   this.copyToAttachmentDTO
         };
 
-        // return this.angularDataService.copyAttachments( copyAttachmentsDTO )
-        //     .subscribe( result => {
-        //         if (result.data) {
-        //             return result.data;
-        //         } else {
-        //             return 0;
-        //         }
-        //     } );
-
     return this.angularDataService.copyAttachments(copyAttachmentsDTO);
     }
 
     clickOK() {
+
+        let rowdata = this.findFormGridComponent.getSelectedRows();
+
         let okClickEvent : StandardDispositionFindFormOkClickEvent = {
             "memoText":             this.memoText,
             "attachmentGrp":        0,
-            "attachmentGrpUpdated": false
+            "attachmentGrpUpdated": false,
+            ...rowdata[0]
         }
-        // if ( this.attachmentSettings.attachmentGrp ) {
-        //     this.copyAttachments().subcribe(data => {
-        //         if (data) {
-        //             okClickEvent.attachmentGrp = data;
-        //             okClickEvent.attachmentGrpUpdated = true;
-        //         }
-        //         this.onOkClicked.emit(okClickEvent);
-        //     });
-        // } else {
-        //     this.onOkClicked.emit(okClickEvent);
-        // }
 
         if(this.attachmentSettings.attachmentGrp ) {
             this.copyAttachments().subscribe(res => {
@@ -181,6 +165,7 @@ export class StandardDispositionFindFormComponent implements OnInit {
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
+        this.memoText = "";
     }
 
     showFindForm(multiSelect?: boolean) {
@@ -216,7 +201,7 @@ type FindFormDataType = {
 }
 
 type StandardDispositionFindFormOkClickEvent = {
-    memoText: string;
-    attachmentGrp: number;
-    attachmentGrpUpdated: boolean;
+    memoText?: string;
+    attachmentGrp?: number;
+    attachmentGrpUpdated?: boolean;
 }
