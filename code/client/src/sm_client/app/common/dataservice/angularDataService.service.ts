@@ -393,6 +393,7 @@ import { FindOperationRequestDTO } from './dto/findOperationRequestDTO.model';
 import { FindOperationResponseDTO } from './dto/findOperationResponseDTO.model';
 import { GridConfigDTO } from './dto/gridConfigDTO.model';
 import { GridConfigUpdateResponseDTO } from './dto/gridConfigUpdateResponseDTO.model';
+import { AttachmentCopyRequestDTO } from './dto/attachmentCopyRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1547,6 +1548,31 @@ export class AngularDataService {
         this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
             map(response => response.body)
         )
+    }
+
+
+    getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+        return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getStandardRemarkMemo(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('memo', params, true).pipe(
+            map(response => response.body)
+        );
+    }
+
+    copyAttachments(params:AttachmentCopyRequestDTO) {
+        return this.doPut<AttachmentCopyRequestDTO>('copyAttachments',params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(
+            map(response => response.body)
+        );
     }
 
 }
