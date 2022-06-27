@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -11,7 +11,6 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DocumentReassingmentComponent } from '../documentReassignment/documentReassignment.component';
 
 @Component({
   selector: 'tip-person-approval-group-find-form',
@@ -26,6 +25,7 @@ export class PersonApprovalGroupFindFormComponent implements OnInit {
     @Input() forceCloseOperationWhenNoData: boolean;
     @Input() parentScope: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     assigneeFindForm: PersonApprGrpFindFormDataType;
     dataService: DataService;
@@ -38,7 +38,6 @@ export class PersonApprovalGroupFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
-    @ViewChild(DocumentReassingmentComponent) documentReassingmentComponent : DocumentReassingmentComponent
 
     loginIdMRUValues: string[];
     approvalGroupMRUValues: string[];
@@ -249,7 +248,7 @@ export class PersonApprovalGroupFindFormComponent implements OnInit {
     }
 
     assigneeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
@@ -279,9 +278,13 @@ export class PersonApprovalGroupFindFormComponent implements OnInit {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else {
-            this.documentReassingmentComponent.showFindForm();
+            this.assigneeModelClickCancel();
         }
         this.isFromCC = false;
+    }
+    assigneeModelClickCancel() {
+        this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {

@@ -474,6 +474,10 @@ export class DocumentReassingmentComponent implements OnInit {
             } );
         }
     }
+
+    assigneeGridClickCancel() {
+        this.showFindForm();
+    }
     getAppIds() {
         this.approvalIdsComponent.getAppIds();
         this.approvalIdsComponent.showFindForm();
