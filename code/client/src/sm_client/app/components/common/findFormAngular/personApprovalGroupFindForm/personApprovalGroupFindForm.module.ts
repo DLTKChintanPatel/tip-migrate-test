@@ -7,7 +7,7 @@ import { PersonApprovalGroupFindFormComponent } from "./personApprovalGroupFindF
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 import { CommonModule } from '@angular/common'; 
-import { DocumentReassingmentModule } from "../documentReassignment/documentReassignment.module";
+
 
 @NgModule({
     imports: [
@@ -18,7 +18,6 @@ import { DocumentReassingmentModule } from "../documentReassignment/documentReas
         FindFormGridModule,
         TipInfoDrilldownModule,
         CommonModule,
-        DocumentReassingmentModule
     ],
     declarations: [
         PersonApprovalGroupFindFormComponent
