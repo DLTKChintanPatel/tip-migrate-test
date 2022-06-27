@@ -41,6 +41,10 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     ngOnInit(): void {
         super.onInit(this.domain);
 
+        if (!this.domain.isBuIndependent() && this.domain.getCurrentSelectedRecord() && this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit) {
+            this.domain.setViewOnly(true);
+        }
+
         if (this.domain.isNewRecord()) {
             this.changeRecordTo(this.domain.getNewRecord(this.userData));
         } else {
