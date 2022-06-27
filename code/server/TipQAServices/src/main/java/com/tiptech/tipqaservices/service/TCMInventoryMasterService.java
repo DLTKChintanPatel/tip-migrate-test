@@ -1,4 +1,4 @@
-// LINT_TAG 1DF776D9062DF41460840C37A5B2AE1A9D3A3E61358616EE761E67510CAE6993
+// LINT_TAG 27C27CA7CF31CC42021C9B078369C13F5C72B9B665FAEA1900447391171B6FD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2107,10 +2107,12 @@ public class TCMInventoryMasterService {
         List<Pair<String, JasperPrint>> jasperList = new ArrayList<>();
         List<String> transactionIdList = request.getTransactionIdList();
         long start = System.currentTimeMillis();
+        Pair<String, JasperPrint> resultPair;
 
         if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
             for(String transactionId : transactionIdList) {
-                jasperList.add(fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request));
+                resultPair = fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request);
+                jasperList.add(resultPair);
             }
         }
         
@@ -2119,7 +2121,8 @@ public class TCMInventoryMasterService {
             bondingMaterialLabelDTO.setBusinessUnit(request.getBusinessUnit());
             for (String transactionSerial : request.getTransactionOutSnList()) {
                 bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
-                jasperList.add(temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO));
+                resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO);
+                jasperList.add(resultPair);
                 
             }
         }
