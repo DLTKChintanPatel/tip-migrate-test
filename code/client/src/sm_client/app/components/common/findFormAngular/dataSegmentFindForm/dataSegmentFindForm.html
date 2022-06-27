@@ -11,7 +11,7 @@
                 <div class="equal-margin">
                     <label>{{lang.SEGMENT_TYPE }}</label>
                     <select class="form-control" [(ngModel)]="findFormData.segmentType">
-                        <option *ngFor="let segment of segmentTypeList" [ngValue]="segment.id">{{segment.name}}</option>
+                        <option *ngFor="let segment of segmentTypeList" [value]="segment.id">{{segment.name}}</option>
                     </select>
                 </div>
                 <div class="equal-margin">

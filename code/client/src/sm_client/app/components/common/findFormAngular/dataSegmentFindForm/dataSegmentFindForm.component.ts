@@ -11,7 +11,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-
+import { isNullOrEmpty } from './../../../../utils/objectUtils';
 @Component({
   selector: 'tip-data-segment-find-form',
   templateUrl: './dataSegmentFindForm.html'
@@ -32,11 +32,13 @@ export class DataSegmentFindFormComponent implements OnInit {
     embeddedHtml: boolean;
     segmentTypeList: { id: string; name: any; }[];
     fromEmbeded: boolean;
+    moduleList: string[];
     
 	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.findFormData = {};
         this.fromModule = {};
         this.userData = dataService.getUser().getUserData();
+        this.moduleList = ['NC', 'CA', 'AM', 'CH', 'DM', 'IP', 'RI', 'SN', 'GT', 'SR', 'APQ', 'RSK', 'FME', 'CM'];
 	}
 
     ngOnInit(): void {
@@ -284,10 +286,6 @@ export class DataSegmentFindFormComponent implements OnInit {
             });
     }
 
-    identify(index: number, item: { id: number; }): number{
-        return item.id; 
-    }
-
     updateElementType(customElements: CustomElementDTO[]): void {
         customElements.forEach(element => {
             if (element.elementType == 'datetime') {
@@ -355,37 +353,16 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     setDefaultValues() {
-        this.findFormData.appliesToAM = this.fromModule.AM ? true : undefined;
-        this.findFormData.appliesToDM = this.fromModule.DM ? true : undefined;
-        this.findFormData.appliesToGT = this.fromModule.GT ? true : undefined;
-        this.findFormData.appliesToSN = this.fromModule.SN ? true : undefined;
-        this.findFormData.appliesToCA = this.fromModule.CA ? true : undefined;
-        this.findFormData.appliesToNC = this.fromModule.NC ? true : undefined;
-        this.findFormData.appliesToCH = this.fromModule.CH ? true : undefined;
-        this.findFormData.appliesToRI = this.fromModule.RI ? true : undefined;
-        this.findFormData.appliesToIP = this.fromModule.IP ? true : undefined;
-        this.findFormData.appliesToSR = this.fromModule.SR ? true : undefined;
-        this.findFormData.appliesToAPQ = this.fromModule.APQ ? true : undefined;
-        this.findFormData.appliesToCM = this.fromModule.CM ? true : undefined;
-        this.findFormData.appliesToRSK = this.fromModule.RSK ? true : undefined;
-        this.findFormData.appliesToFME = this.fromModule.FME ? true : undefined;
+        this.moduleList.forEach(module => {
+            this.findFormData['appliesTo' + module] = this.fromModule[module] ? true : undefined;
+        });
         this.findFormData.appliesToFleetManagement = this.fromModule.FleetManagement ? true : undefined;
-        if (this.findFormData.appliesToAM || this.findFormData.appliesToDM || this.findFormData.appliesToGT || this.findFormData.appliesToSN || 
-            this.findFormData.appliesToCA || this.findFormData.appliesToNC || this.findFormData.appliesToCH || this.findFormData.appliesToRI || 
-            this.findFormData.appliesToIP || this.findFormData.appliesToSR || this.findFormData.appliesToAPQ || this.findFormData.appliesToRSK || 
-            this.findFormData.appliesToFME || this.findFormData.appliesToFleetManagement || this.forEventType || this.findFormData.appliesToCM) {
-            this.findFormData.appliesToOperation = undefined;
-        } else if (this.fromModule.IM) {
-            this.findFormData.appliesToOperation = false;
-        }
-        if (this.findFormData.appliesToAM || this.findFormData.appliesToDM || this.findFormData.appliesToGT || this.findFormData.appliesToSN || 
-            this.findFormData.appliesToCA || this.findFormData.appliesToNC || this.findFormData.appliesToCH || this.findFormData.appliesToRI ||
-            this.findFormData.appliesToIP || this.findFormData.appliesToSR || this.findFormData.appliesToAPQ || this.findFormData.appliesToRSK ||
-            this.findFormData.appliesToFME || this.findFormData.appliesToOperation || this.forEventType || this.findFormData.appliesToCM) {
-            this.findFormData.appliesToFleetManagement = undefined;
-        } else if (this.fromModule.IM) {
-            this.findFormData.appliesToFleetManagement = false;
-        }
+        this.findFormData.appliesToOperation = this.checkAppliesTo(this.findFormData.appliesToFleetManagement) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
+        this.findFormData.appliesToFleetManagement = this.checkAppliesTo(this.findFormData.appliesToOperation) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
+    }
+
+    checkAppliesTo(param: boolean): boolean {
+        return param || !isNullOrEmpty(this.forEventType) || this.moduleList.some((module) => this.findFormData['appliesTo' + module]);
     }
 
     isOkDisable() {
@@ -403,22 +380,11 @@ export class DataSegmentFindFormComponent implements OnInit {
         }
         this.fromModule.SpecificInstruction = fromSpecificInstruction;
         this.fromModule.OperationCode = fromOperationCode;
-        this.fromModule.NC = params && params.appliesTo == 'NC';
-        this.fromModule.CA = params && params.appliesTo == 'CA';
-        this.fromModule.AM = params && params.appliesTo == 'AM';
-        this.fromModule.CH = params && params.appliesTo == 'CH';
-        this.fromModule.DM = params && params.appliesTo == 'DM';
-        this.fromModule.IP = params && params.appliesTo == 'IP';
-        this.fromModule.RI = params && params.appliesTo == 'RI';
-        this.fromModule.SN = params && params.appliesTo == 'SN';
-        this.fromModule.GT = params && params.appliesTo == 'GT';
-        this.fromModule.SR = params && params.appliesTo == 'SR';
-        this.fromModule.APQ = params && params.appliesTo == 'APQ';
-        this.fromModule.RSK = params && params.appliesTo == 'RSK';
-        this.fromModule.FME = params && params.appliesTo == 'FME';
-        this.fromModule.IM = params && params.appliesTo == 'IM';
-        this.fromModule.CM = params && params.appliesTo == 'CM';
         this.fromModule.FleetManagement = params && params.appliesTo == 'fleetManagement';
+        this.moduleList.forEach(module => {
+            this.fromModule[module] = params && params.appliesTo == module;
+        });
+        this.fromModule.IM = params && params.appliesTo == 'IM';
         this.disableAppliesToOperation = params && params.disableAppliesToOperation;
         this.forEventType = params && params.forEventType ? params.forEventType : null;
         this.forEventBusinessUnit = params && params.forEventBusinessUnit ? params.forEventBusinessUnit : null;
