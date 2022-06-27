@@ -23,7 +23,7 @@
             (onOkClicked)="clickOK()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
-        <find-form-text-attachment></find-form-text-attachment>
-    </div>
+        <find-form-text-attachment [lang]="lang" [editorConfig]="editorConfig" [attachmentSettings]="attachmentSettings" [(memoText)]="memoText">
+        </div>
 
 </find-form>
