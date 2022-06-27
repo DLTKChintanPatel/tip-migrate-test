@@ -383,6 +383,8 @@ import { validationAssignToDataResponseDTO } from './dto/validationAssignToDataR
 import { NcBaseDTO } from './dto/ncBaseDTO.model';
 import { ApprGroupsRequestDTO } from './dto/apprGroupsRequestDTO.model';
 import { ApprGroupsOverviewResponseDTO } from './dto/apprGroupsOverviewResponseDTO.model';
+import { FindCustomElementsRequestDTO } from './dto/findCustomElementsRequestDTO.model';
+import { FindCustomElementsResponseDTO } from './dto/findCustomElementsResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1510,5 +1512,9 @@ export class AngularDataService {
     }
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
+    }
+
+    findCustomElement(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
     }
 }
