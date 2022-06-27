@@ -1,4 +1,4 @@
-// LINT_TAG 569B7DAC3F20A4625EF507948AFBF97BD7E57D1B50013D09758A33B442C57E61
+// LINT_TAG 27C27CA7CF31CC42021C9B078369C13F5C72B9B665FAEA1900447391171B6FD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,14 +167,13 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.SortedMap;
 import java.util.StringJoiner;
-import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import static java.lang.Long.max;
@@ -2105,7 +2104,7 @@ public class TCMInventoryMasterService {
             throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
-        SortedMap<String, JasperPrint> sortedJasperPrint = new TreeMap<>();
+        List<Pair<String, JasperPrint>> jasperList = new ArrayList<>();
         List<String> transactionIdList = request.getTransactionIdList();
         long start = System.currentTimeMillis();
         Pair<String, JasperPrint> resultPair;
@@ -2113,7 +2112,7 @@ public class TCMInventoryMasterService {
         if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
             for(String transactionId : transactionIdList) {
                 resultPair = fillMaterialLabelForInTransactions(compiledReportFilePath, transactionId, request);
-                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
+                jasperList.add(resultPair);
             }
         }
         
@@ -2123,12 +2122,20 @@ public class TCMInventoryMasterService {
             for (String transactionSerial : request.getTransactionOutSnList()) {
                 bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
                 resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO);
-                sortedJasperPrint.put(resultPair.getKey(), resultPair.getValue());
+                jasperList.add(resultPair);
+                
             }
         }
+
+        jasperList.sort(new Comparator<Pair<String, JasperPrint>>() {
+            @Override
+            public int compare(Pair<String, JasperPrint> pair1, Pair<String, JasperPrint> pair2) {
+                return pair1.getKey().compareTo(pair2.getKey()) <= 0 ? -1 : 1;
+            }
+        });
         
-        for (Map.Entry<String, JasperPrint> inventoryJasperPair : sortedJasperPrint.entrySet()) {
-            reportList.add(inventoryJasperPair.getValue());
+        for (Pair<String, JasperPrint> jasperInventoryPair : jasperList) {
+            reportList.add(jasperInventoryPair.getValue());
         }
 
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
