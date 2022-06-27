@@ -365,8 +365,18 @@ import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
 import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
 import { ComplaintFindFormRequestDTO } from './dto/complaintFindFormRequestDTO.model';
 import { ComplaintFindFormResponseDTO } from './dto/complaintFindFormResponseDTO.model';
+import { FindFormRouteCodeRequestDTO } from './dto/findFormRouteCodeRequestDTO.model';
+import { FindFormRouteCodeResponseDTO } from './dto/findFormRouteCodeResponseDTO.model';
+import { GetRouteOperationStepsForMassUpdateRequestDTO } from './dto/getRouteOperationStepsForMassupdateRequestDTO.model';
+import { GetRouteOperationStepsForMassUpdateReponseDTO } from './dto/getRouteOperationStepsForMassUpdateResponseDTO.model';
 import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListRequestDTO.model';
 import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
+import { AuditFindFormRequestDTO } from './dto/auditFindFormRequestDTO.model';
+import { AuditFindFormResponseDTO } from './dto/auditFindFormResponseDTO.model';
+import { AmPassFailCodesRequestDTO } from './dto/AmPassFailCodesRequestDTO.model';
+import { AmPassFailCodesResponseDTO } from './dto/AmPassFailCodesResponseDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from './dto/AmPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveResponseDTO } from './dto/AmPassFailCodeSaveResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1446,6 +1456,7 @@ export class AngularDataService {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
 
+
     findNonconformanceListFindForm(params : FindFormNCRequestDTO) {
         return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
     }
@@ -1454,11 +1465,31 @@ export class AngularDataService {
         return this.doPut<ComplaintFindFormResponseDTO>('find/getComplaintList', params).pipe(map(response => response.body));
     }
 
+    findRouteCodeList(params: FindFormRouteCodeRequestDTO) {
+        return this.doPut<FindFormRouteCodeResponseDTO>('find/getRouteCodes', params).pipe(map(response => response.body));
+    }
+
+    getRouteOpStepRelForWorkInstrcutionMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetRouteOperationStepsForMassUpdateReponseDTO>('getRouteOpStepRelForWorkInstrcutionMassUpdate', params).pipe(map(response => response.body));
+    }
+
     findTaskCodeList(params: FindFormTaskCodeListRequestDTO) {
         return this.doPut<FindFormTaskCodeListResponseDTO>('find/getTaskCodeList', params).pipe(map(response => response.body));
     }
 
     getMDTaskCode(params: GTaskCodeRequestDTO) {
         return this.doPut<DmTaskCodeResponseDTO>("dm/getDMTaskCode", params).pipe(map(response => response.body));
+    }
+
+    getAuditListFindForm(params : AuditFindFormRequestDTO) {
+        return this.doPut<AuditFindFormResponseDTO>('find/getAuditListForFindForm', params).pipe(map(response => response.body));
+    }
+
+    getAmPassFailCodes(params: AmPassFailCodesRequestDTO) {
+        return this.doPut<AmPassFailCodesResponseDTO>('audit/amPassFailCodes', params);
+    }
+
+    saveAmPassFailCode(params: AmPassFailCodeSaveRequestDTO) {
+        return this.doPut<AmPassFailCodeSaveResponseDTO>('audit/saveAmPassFailCode', params);
     }
 }

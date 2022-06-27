@@ -5,6 +5,7 @@ import { FormsModule } from "@angular/forms";
 
 import { DxDataGridModule } from "devextreme-angular";
 import { GridComponent } from "./grid.component";
+import { TipListCommonConfigModule } from "../tip-list-common-config/tip-list-common-config.module";
 
 @NgModule({
     imports: [
@@ -12,6 +13,7 @@ import { GridComponent } from "./grid.component";
         CommonModule,
         FormsModule,
         DxDataGridModule,
+        TipListCommonConfigModule
     ],
     declarations: [GridComponent],
     exports: [

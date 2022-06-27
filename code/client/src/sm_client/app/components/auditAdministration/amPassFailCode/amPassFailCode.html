@@ -1,90 +1,11 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{vm.vari[0].PASS_FAIL_CODES}}</h4>
-        </div>
-        <div class="col-md-8 col-sm-8">
-            <div class="pull-right">
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].REACTIVATE}}" 
-                    ng-disabled="vm.domain.readOnly || vm.domain.currentAmPfRecord.businessUnit != vm.userData.businessUnit"
-                    ng-if="vm.domain.currentAmPfRecord && vm.domain.currentAmPfRecord.rStatus == 'I'"
-                    ng-click="vm.reactivateAmPfCode()">
-                    {{vm.vari[0].REACTIVATE}}
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()"
-                    ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()"
-                    ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()"
-                    ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()"
-                    ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-                &nbsp;
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}"
-                    ng-disabled="(vm.domain.recordChanged == true || vm.domain.readOnly)"
-                    ng-hide="vm.domain.currentAmPfRecord.rStatus == 'I'"
-                    ng-click="vm.addAmPassFailCode()">
-                    <i class="glyphicon glyphicon-plus noMargin"></i>
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}"
-                    ng-disabled="(vm.objectIsEmpty(vm.domain.currentAmPfRecord) || vm.domain.recordChanged == true  || vm.domain.readOnly || vm.domain.notCurBU || vm.domain.currentAmPfRecord.rStatus == 'I')"
-                    ng-hide="vm.domain.currentAmPfRecord.rStatus == 'I'"
-                    ng-click="vm.clickDelete()">
-                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}"
-                    ng-disabled="vm.domain.recordChanged == false || vm.domain.readOnly"
-                    ng-hide="vm.domain.currentAmPfRecord.rStatus == 'I'"
-                    ng-click="vm.saveAmPassFailCode()">
-                    <i class="glyphicon glyphicon-ok noMargin"></i>
-                </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}"
-                    ng-disabled="vm.domain.recordChanged == false || vm.domain.readOnly" 
-                    ng-hide="vm.domain.currentAmPfRecord.rStatus == 'I'"
-                    ng-mousedown="vm.cancelChanges()">
-                    <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
-            </div>
+<tip-code-maintenance title="PASS_FAIL_CODES" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-        </div>
-    </div>
-</div>
-<div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tabquery">
-        <li id="amPfCodeQuery" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="am_pf_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel"
-                ui-sref="app.ampassfailcode.ampassfailcodequery" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].QUERY}}
-            </a>
-        </li>
-        <li id="amPfCodeList" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="am_pf_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                ui-sref="app.ampassfailcode.ampassfailcodelist" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].LIST}}
-            </a>
-        </li>
-        <li id="amPfCodeForm" role="presentation" ui-sref-active="active" style="max-width:15em">
-            <a id="am_pf_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
-                ui-sref="app.ampassfailcode.ampassfailcodeform" aria-controls="tab_disposition"
-                role="tab" ng-if="vm.domain.currentAmPfRecord && vm.domain.currentAmPfRecord.businessUnit">
-                {{vm.vari[0].FORM}}
-            </a>
-            <a id="am_pf_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
-                aria-controls="tab_disposition" role="tab"
-                ng-if="!vm.domain.currentAmPfRecord || !vm.domain.currentAmPfRecord.businessUnit">
-                {{vm.vari[0].FORM}}
-            </a>
-        </li>
-    </ul>
-</div>
-<ui-view></ui-view>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

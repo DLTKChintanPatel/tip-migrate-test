@@ -23,6 +23,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    previousState: string;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
 
     constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
@@ -40,6 +41,10 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         if(!rootScope.previousState.name.includes('app.codemaintenance.manufacturer')) {
             this.domain.clear();
         }
+
+        this.previousState = rootScope.previousState.name;
+
+        console.log(rootScope.previousState.name);
     }
 
     ngOnInit(): void {
