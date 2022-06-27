@@ -3,10 +3,13 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
-import { PersonApprovalGroupFindFormComponent } from "./personApprovalGroupFindForm.component";
+import { ReassigneeFindFormComponent } from "./reassigneeFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 import { CommonModule } from '@angular/common'; 
+import { ApprovalIdsModule } from "../approvalIds/approvalIds.module";
+import { CommodityFindFormModule } from "../commodityFindForm/commodityFindForm.module";
+import { ModelNumberFindFormModule } from "../modelNumberFindForm/modelNumberFindForm.module";
 
 
 @NgModule({
@@ -18,14 +21,17 @@ import { CommonModule } from '@angular/common';
         FindFormGridModule,
         TipInfoDrilldownModule,
         CommonModule,
+        ApprovalIdsModule,
+        CommodityFindFormModule,
+        ModelNumberFindFormModule
     ],
     declarations: [
-        PersonApprovalGroupFindFormComponent
+        ReassigneeFindFormComponent
     ],
     exports: [
-        PersonApprovalGroupFindFormComponent
+        ReassigneeFindFormComponent
     ]
 })
-class PersonApprovalGroupFindFormModule { }
+class ReassigneeFindFormModule { }
 
-export { PersonApprovalGroupFindFormModule };
+export { ReassigneeFindFormModule };
