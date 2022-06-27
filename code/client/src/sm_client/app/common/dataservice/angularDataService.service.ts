@@ -385,6 +385,10 @@ import { ApprGroupsRequestDTO } from './dto/apprGroupsRequestDTO.model';
 import { ApprGroupsOverviewResponseDTO } from './dto/apprGroupsOverviewResponseDTO.model';
 import { ListDMDocumentsResponseDTO } from './dto/listDmDocumentsResponseDTO.model';
 import { ListDMDocumentsRequestDTO } from './dto/listDmDocumentsRequestDTO.model';
+import { AmObjectiveCommentsRequestDTO } from './dto/amObjectiveCommentsRequestDTO.model';
+import { AmObjectiveCommentsResponseDTO } from './dto/amObjectiveCommentsResponseDTO.model';
+import { FindStandardTextRequestDTO } from './dto/findStandardTextRequestDTO.model';
+import { FindStandardTextResponseDTO } from './dto/findStandardTextResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1518,5 +1522,17 @@ export class AngularDataService {
 
     findDmDocumentList(params: ListDMDocumentsRequestDTO) {
         return this.doPut<ListDMDocumentsResponseDTO>('find/dmDocuments', params).pipe(map(response => response.body));
+    }
+
+    findMemoTextListAM(params: AmObjectiveCommentsRequestDTO) {
+        return this.doPut<AmObjectiveCommentsResponseDTO>('audit/amObjectiveComments', params).pipe(map(response => response.body));
+    }
+
+    findStandardText(params: FindStandardTextRequestDTO) {
+        return this.doPut<FindStandardTextResponseDTO>('find/findStandardText', params).pipe(map(response => response.body));
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoText', params);
     }
 }

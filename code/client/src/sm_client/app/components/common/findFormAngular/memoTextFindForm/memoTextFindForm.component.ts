@@ -1,0 +1,182 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormTextAttachmentComponent } from '../FindForm/findFormTextAttachment/findFormTextAttachment.component';
+import { FindFormTextAttachmentUtils } from '../FindForm/findFormTextAttachment/findFormTextAttachment.utils';
+import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+
+@Component({
+  selector: 'tip-memo-text-find-form',
+  templateUrl: './memoTextFindForm.html'
+})
+
+export class MemoTextFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Input() isStandardText: boolean = false;
+    @Input() moduleType: string | undefined;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(FindFormTextAttachmentComponent) findFormTextAttachmentComponent : FindFormTextAttachmentComponent; // To access components 
+    
+    modalTitle: string;
+    attachmentSettings: TipAttachmentSettings;
+    editorConfig: any;
+    memoText: string;
+    memoResponseObj: MemoRequestDTO;
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+        this.prepareAttachmentSettings();
+        this.prepareEditorConfig();
+
+        if(this.isStandardText) this.modalTitle = this.lang.SELECT_STANDARD_TEXT;
+        else this.modalTitle = this.lang.FIND_AUDIT_OBJECTIVE_COMMENT;
+    }
+
+    prepareAttachmentSettings() {
+        this.attachmentSettings = FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData);
+    }
+    
+    prepareEditorConfig() {
+        this.editorConfig = FindFormTextAttachmentUtils.getDefaultFindFormTextEditorConfig();
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'memoTextFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.memoTextGridClickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'shortDesc',
+                caption:   this.lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    findMemoText() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+        let params = {
+            description:  this.findFormData.description,
+            businessUnit: this.userData.businessUnit,
+            moduleType: this.moduleType,
+        };
+        if (this.moduleType == 'AM') {
+            params.moduleType = undefined;
+            this.angularDataService.findMemoTextListAM(params).subscribe(data =>{
+                if (data?.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.objectiveComments;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+        } else if (this.moduleType) {
+            this.angularDataService.findStandardText(params).subscribe(data =>{
+                if (data?.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.objectiveComments;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+        }
+    }
+
+    getMemoText(memoTextRowData) {
+        let params : MemoRequestDTO = {
+            businessUnit: memoTextRowData.businessUnit,
+            rStatus:      "A",
+        };
+        //Memo Text related to module AM
+        if (this.moduleType == 'AM') {
+            params.moduleType = "AM";
+            params.mtsn =   memoTextRowData.objCommentMtsn;
+        } else if (this.moduleType) {
+            params.moduleType = "G";
+            params.mtsn = memoTextRowData.standardTextMtsn;
+        }
+        this.dataService.getMemoText(params).then(data =>{
+            if (data.data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.memoText = data.data.text;
+                this.memoResponseObj = data.data;
+                this.attachmentSettings.attachmentGrp = memoTextRowData.attachmentGrp;
+            }
+        });
+    }
+
+    memoTextGridClickOK() {
+        this.onOkClicked.emit([this.memoResponseObj])
+        this.findFormComponent.hideFindForm();
+    }
+
+    getMemoTextAndAttachment(rowData) {
+        this.getMemoText(rowData);
+    }
+
+    memoTextGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    description?: string;
+}
