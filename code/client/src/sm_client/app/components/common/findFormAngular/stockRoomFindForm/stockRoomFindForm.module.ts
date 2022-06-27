@@ -12,7 +12,7 @@ import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
     ],
     declarations: [
         StockRoomFindFormComponent

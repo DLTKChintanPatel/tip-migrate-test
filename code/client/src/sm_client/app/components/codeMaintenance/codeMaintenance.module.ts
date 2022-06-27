@@ -41,7 +41,8 @@ import { TaskCodeModule } from "./taskCode1/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
-import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
+import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
+import { AmPassFailCodeModule } from "../auditAdministration/amPassFailCode/amPassFailCode.module";
 
 
 @NgModule({
@@ -88,6 +89,7 @@ import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
     WorkShiftModule,
     TitleOccupationModule,
     CustomerTypeModule,
+    AmPassFailCodeModule
   ],
   entryComponents: []
 })

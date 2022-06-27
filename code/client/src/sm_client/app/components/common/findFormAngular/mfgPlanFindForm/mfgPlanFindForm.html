@@ -1,0 +1,79 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" modalTitle={{lang.FIND_MANUFACTURING_PLAN}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partNumber"
+                       capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PART_REVISION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partRevision" maxlength = "20"
+                       capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.MRB_REVISION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.mrbRevision"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.ALTERNATE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength = "60" class="form-control input-sm " [(ngModel)]="findFormData.alternate" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PLAN_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " validateNumber [(ngModel)]="findFormData.planNumber"
+                       name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PLAN_REVISION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " validateNumber maxlength="9" [(ngModel)]="findFormData.planRevision"
+                       name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PLANNING_APPROVAL_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" maxlength="50" [(ngModel)]="findFormData.planningApprovalType"
+                       capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

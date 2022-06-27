@@ -127,7 +127,7 @@
                         <span>
                             <input type="text" class="form-control" readonly [(ngModel)]="record.whoModified" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:17')" >
-                            <span (click)="showInfoDrilldownFrom(record.whoModified, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
+                            <span (click)="showInfoDrilldown(record.whoModified, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="glyphicon glyphicon-info-sign"> </i>
                             </span>
@@ -188,4 +188,4 @@
     </div>
 </div>
 
-<tip-info-drill-down-form [lang]="vari[0]"></tip-info-drill-down-form>
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>

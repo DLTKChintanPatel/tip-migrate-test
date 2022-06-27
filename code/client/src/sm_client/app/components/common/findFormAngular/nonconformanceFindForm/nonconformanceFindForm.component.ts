@@ -1,0 +1,499 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+
+import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
+import { ReceiverFindFormComponent } from '../receiverFindForm/receiverFindForm.component';
+import { WorkOrderFindFormComponent } from '../workOrderFindForm/workOrderFindForm.component';
+import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.component';
+import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
+import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component'; //
+import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
+import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
+import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
+import { ProcessFindFormComponent } from '../processFindForm/processFindForm.component'
+import { WorkCenterFindFormComponent } from '../workCenterFindForm/workCenterFindForm.component'; 
+import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
+import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
+import { FindFormNCRequestDTO } from '../../../../common/dataservice/dto/findFormNcRequestDTO.model';
+
+@Component({
+  selector: 'tip-nonconformance-find-form',
+  templateUrl: './nonconformanceFindform.html'
+})
+
+export class NonconformanceFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+    @ViewChild(PartNumberFindFormComponent) partNumberFindForm : PartNumberFindFormComponent;
+    @ViewChild(ReceiverFindFormComponent) receiverFindForm : ReceiverFindFormComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm : WorkOrderFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) supplierFindForm : SupplierFindFormComponent;
+    @ViewChild(CommodityFindFormComponent) commodityFindForm : CommodityFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) factoryFindForm : FactoryFindFormComponent;
+    @ViewChild(LocationFindFormComponent) locationFindForm : LocationFindFormComponent;
+    @ViewChild(CustomerFindFormComponent) customerFindForm : CustomerFindFormComponent;
+    @ViewChild(ProcessFindFormComponent) processCodeFindForm : ProcessFindFormComponent;
+    @ViewChild(WorkCenterFindFormComponent) workCenterFindForm : WorkCenterFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) projectFindForm : ProjectFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) programFindForm : ProgramFindFormComponent;
+    @ViewChild(PartCriticalityFindFormComponent) partCriticalityFindForm : PartCriticalityFindFormComponent;
+    @ViewChild(ProductGroupFindFormComponent) productGroupFindForm : ProductGroupFindFormComponent;
+
+    moduleType?: string;
+    caNumberMRUValues: string[];
+    partNumberMRUValues: string[];
+    receiverNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    supplierMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    customerMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+
+        this.moduleType = 'NC'
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'nonconformanceFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.nonconformanceGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'ncnumber',
+                caption:   this.lang.NC_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncPn',
+                caption:   this.lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRecNum',
+                caption:   this.lang.RECEIVER_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption:   this.lang.WORK_ORDER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncSupplier',
+                caption:   this.lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncSummary',
+                caption:   this.lang.SUMMARY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncCommodity',
+                caption:   this.lang.COMMODITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncFactoryCode',
+                caption:   this.lang.FACTORY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncLocation',
+                caption:   this.lang.LOCATION_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerNumber',
+                caption:   this.lang.CUSTOMER_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processCode',
+                caption:   this.lang.PROCESS_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'workCenter',
+                caption:   this.lang.WORK_CENTER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'workCenterDesc',
+                caption:   this.lang.WORK_CENTER_DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncDateCreat',
+                dataType:  'date',
+                caption:   this.lang.DATE_CREATED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncDateCls',
+                dataType:  'date',
+                caption:   this.lang.DATE_CLOSED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                dataType:  'date',
+                caption:   this.lang.DATE_MODIFIED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncProject',
+                caption:   this.lang.PROJECT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncProgramcode',
+                caption:   this.lang.PROGRAM_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncPartCriticality',
+                caption:   this.lang.PART_CRITICALITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'productGroup',
+                caption:   this.lang.PRODUCT_GROUP,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
+            },
+
+        ];
+
+        return columns;
+    }
+
+    findNonconformance() {
+        // Add query method here
+        if (this.findFormData.dateCreatedFrom && !this.findFormData.dateCreatedTo) {
+            this.findFormData.dateCreatedTo = this.findFormData.dateCreatedFrom;
+        }
+
+        if (this.findFormData.dateClosedFrom && !this.findFormData.dateClosedTo) {
+            this.findFormData.dateClosedTo = this.findFormData.dateClosedFrom;
+        }
+
+        if (this.findFormData.dateModifiedFrom && !this.findFormData.dateModifiedTo) {
+            this.findFormData.dateModifiedTo = this.findFormData.dateModifiedFrom;
+        }
+
+        this.gridInfo.gridData = [];
+
+        if ( this.findFormData.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
+        }
+        if ( this.findFormData.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+        }
+        if ( this.findFormData.ncNumber ) {
+            this.dataService.addMRUEntry( "ncNumberMRU", this.findFormData.ncNumber );
+        }
+        if ( this.findFormData.receiverNumber ) {
+            this.dataService.addMRUEntry( "receiverNumberMRU", this.findFormData.receiverNumber );
+        }
+        if ( this.findFormData.supplierNumber ) {
+            this.dataService.addMRUEntry( "supplierMRU", this.findFormData.supplierNumber );
+        }
+        if ( this.findFormData.commodityCode ) {
+            this.dataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
+        }
+        if ( this.findFormData.customer ) {
+            this.dataService.addMRUEntry( "customerNumberMRU", this.findFormData.customer );
+        }
+        if ( this.findFormData.workCenter ) {
+            this.dataService.addMRUEntry( "workCenterMRU", this.findFormData.workCenter );
+        }
+
+        let params : FindFormNCRequestDTO = {
+            ncNumber:            this.findFormData.ncNumber,
+            partNumber:          this.findFormData.partNumber,
+            receiverNumber:      this.findFormData.receiverNumber,
+            workOrder:           this.findFormData.workOrder,
+            supplier:            this.findFormData.supplierNumber,
+            summary:             this.findFormData.summary,
+            commodityCode:       this.findFormData.commodityCode,
+            factoryCode:         this.findFormData.factoryCode,
+            locationCode:        this.findFormData.locationCode,
+            customer:            this.findFormData.customer,
+            processCode:         this.findFormData.processCode,
+            workCenter:          this.findFormData.workCenter,
+            dateCreatedFrom:     this.findFormData.dateCreatedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedFrom) : undefined,
+            dateCreatedTo:       this.findFormData.dateCreatedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedTo) : undefined,
+            dateClosedFrom:      this.findFormData.dateClosedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateClosedFrom) : undefined,
+            dateClosedTo:        this.findFormData.dateClosedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateClosedTo) : undefined,
+            dateModifiedFrom:    this.findFormData.dateModifiedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateModifiedFrom) : undefined,
+            dateModifiedTo:      this.findFormData.dateModifiedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateModifiedTo) : undefined,
+            project:             this.findFormData.project,
+            programCode:         this.findFormData.programCode,
+            partCriticalityCode: this.findFormData.partCriticalityCode,
+            productGroup:        this.findFormData.productGroup,
+            businessUnit:        this.dataService.getUser().getUserData().businessUnit,
+            workCenterDesc:      this.findFormData.workCenterDesc
+        };
+
+        this.angularDataService.findNonconformanceListFindForm(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.nonconformanceList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    nonconformanceGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    nonconformanceGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    childFindFormClickCancel(data?: any) : void {
+        this.findFormComponent.showFindForm();
+    }
+
+    openPartNumberFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.partNumberFindForm.showFindForm(true);
+    }
+
+    openReceiverNumberFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.receiverFindForm.showFindForm();
+    }
+
+    openWorkOrderFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.workOrderFindForm.showFindForm(true);
+    }
+
+    openSupplierFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.supplierFindForm.showFindForm();
+    }
+
+    openCommodityCodeFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.commodityFindForm.showFindForm();
+    }
+
+    openFactoryCodeFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.factoryFindForm.showFindForm(this.moduleType);
+    }
+
+    openLocationCodeFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.locationFindForm.showFindForm({"moduleType": this.moduleType});
+    }
+
+    openCustomerFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.customerFindForm.showFindForm(this.moduleType);
+    }
+
+    openProcessCodeFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.processCodeFindForm.showFindForm();
+    }
+
+    openWorkCenterFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.workCenterFindForm.showFindForm();
+    }
+
+    openProjectFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.projectFindForm.showFindForm();
+    }
+
+    openProgramCodeFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.programFindForm.showFindForm(null);
+    }
+
+    openPartCriticalityCodeFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.partCriticalityFindForm.showFindForm();
+    }
+
+    openProductGroupFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.productGroupFindForm.showFindForm();
+    }
+
+    /** Begin Find Form Ok Click Handlers */
+    partNumberFindFormClickOk(data) : void {
+        this.findFormData.partNumber = data[0].partNumber;
+        this.findFormData.partCriticalityCode = data[0].partCriticalityCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    receiverFindFormClickOk(data) : void {
+        this.findFormData.receiverNumber = data[0].receiverNum;
+        this.findFormComponent.showFindForm();
+    }
+
+    workOrderFindFormClickOk(data) : void {
+        this.findFormData.workOrder = data[0].workOrder;
+        this.findFormComponent.showFindForm();
+    }
+
+    supplierFindFormClickOk(data) : void {
+        this.findFormData.supplierNumber = data[0].supplierNumber;
+        this.findFormComponent.showFindForm();
+    }
+
+    commodityFindFormClickOk(data) : void {
+        this.findFormData.commodityCode = data[0].commRefNum;
+        this.findFormComponent.showFindForm();
+    }
+
+    factoryFindFormClickOk(data) : void {
+        this.findFormData.factoryCode = data[0].factoryCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    locationFindFormClickOk(data) : void {
+        this.findFormData.locationCode = data[0].locateCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    customerFindFormClickOk(data) : void {
+        this.findFormData.customer = data[0].customer;
+        this.findFormComponent.showFindForm();
+    }
+
+    processCodeFindFormClickOk(data) : void {
+        this.findFormData.processCode = data[0].processCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    workCenterFindFormClickOk(data) : void {
+        this.findFormData.workCenter = data[0].workCenter;
+        this.findFormComponent.showFindForm();
+    }
+
+    projectFindFormClickOk(data) : void {
+        this.findFormData.project = data[0].project;
+        this.findFormData.contract = data[0].contract;
+        this.findFormData.priorityRating = data[0].priorityRating;
+        this.findFormComponent.showFindForm();
+    }
+
+    programFindFormClickOk(data) : void {
+        this.findFormData.programCode = data[0].programCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    partCriticalityClickOk(data) : void {
+        this.findFormData.partCriticalityCode = data[0].partCriticalityCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    productGroupFindFormClickOk(data) : void {
+        this.findFormData.productGroup = data[0].productGroup;
+        this.findFormComponent.showFindForm();
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    ncNumber?: string;
+    partNumber?: string;
+    receiverNumber?: string;
+    workOrder?: string;
+    supplier?: string;
+    contract?: string;
+    priorityRating?: number;
+    supplierNumber?: string;
+    summary?: string;
+    commodityCode?: string;
+    factoryCode?: string;
+    locationCode?: string;
+    customer?: string;
+    processCode?: string;
+    workCenter?: string;
+    dateCreatedFrom?: Date;
+    dateCreatedTo?: Date;
+    dateClosedFrom?: Date;
+    dateClosedTo?: Date;
+    dateModifiedFrom?: Date;
+    dateModifiedTo?: Date;
+    project?: string;
+    programCode?: string;
+    partCriticalityCode?: string;
+    productGroup?: string;
+    workCenterDesc?: string;
+}

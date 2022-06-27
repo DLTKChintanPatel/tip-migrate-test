@@ -1,2 +1,17 @@
 <!-- --ignore-html-conversion -->
-<!-- Will do after dx-html-editor and attachment bar is done -->
+<div class="row">
+    <div class="col-sm-12">
+        <dx-html-editor #findFormHtmlEditor
+            [(value)]="memoText"
+            [readOnly]="!editable"
+        ></dx-html-editor>
+    </div>
+    <div class="col-sm-12">
+        <tip-attachment-bar 
+            #findFormAttachment
+            [vari]="vari"
+            [(settings)]="attachmentSettings" 
+            (saveAttachmentGrp)="attachmentSaveEvent($event)"
+        ></tip-attachment-bar>
+    </div>
+</div>

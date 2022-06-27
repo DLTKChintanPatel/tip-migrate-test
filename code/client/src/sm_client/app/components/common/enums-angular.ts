@@ -144,6 +144,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TITLE_OCCUPATION_LIST_GRID_CONTAINER = 'titleOccupationListGridContainer',
   TITLE_OCCUPATION_LIST_GENERIC_NAME = 'titleOccupationListGenericName',
 
+  // AM > Pass FAil Code
+  AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
+  AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
