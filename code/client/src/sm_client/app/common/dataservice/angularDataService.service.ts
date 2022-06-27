@@ -1533,6 +1533,6 @@ export class AngularDataService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('getMemoText', params);
+        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(map(response => response.body));
     }
 }

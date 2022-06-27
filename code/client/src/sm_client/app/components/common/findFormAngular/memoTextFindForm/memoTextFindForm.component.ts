@@ -37,8 +37,8 @@ export class MemoTextFindFormComponent implements OnInit {
     modalTitle: string;
     attachmentSettings: TipAttachmentSettings;
     editorConfig: any;
-    memoText: string;
-    memoResponseObj: MemoRequestDTO;
+    memoText: string | undefined;
+    memoResponseObj: MemoRequestDTO | null;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -136,13 +136,13 @@ export class MemoTextFindFormComponent implements OnInit {
             params.moduleType = "G";
             params.mtsn = memoTextRowData.standardTextMtsn;
         }
-        this.dataService.getMemoText(params).then(data =>{
-            if (data.data.message) {
+        this.angularDataService.getMemoText(params).subscribe(data =>{
+            if (data?.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.memoText = data.data.text;
-                this.memoResponseObj = data.data;
+                this.memoText = data?.text;
+                this.memoResponseObj = data;
                 this.attachmentSettings.attachmentGrp = memoTextRowData.attachmentGrp;
             }
         });
