@@ -1,4 +1,4 @@
-// LINT_TAG 28ACC1FB569625C9875D7AB3AB5812B0731249D06C7107F28B2B3247E438E4B1
+// LINT_TAG E1A89081E3E9D99A07CA845EA03653E72BFB984D2AF78E7AA984FED87EF12F80
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1667,14 +1667,13 @@ public class TcmInventoryDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
         sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
-        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList) ");
-        sql.append(" AND STATUS_TYPE = 'IN' ");
+        sql.append(" WHERE STATUS_TYPE = 'IN' ");
+        sql.append(" AND " + getInClause("TRANSACTION_SN", transactionSnList));
         sql.append(" AND BUSINESS_UNIT IN (:buList) ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameterList("transactionSnList", transactionSnList);
+
         query.setParameterList("buList", buList);
 
         List<Object> queryResponse = query.list();
