@@ -349,7 +349,10 @@ import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignReques
 import { FindFormSerialAssignResponseDTO } from './dto/findFormSerialAssignResponseDTO.model';
 import { GtCommCodeReponseListDTO } from './dto/gtCommCodeReponseListDTO.model';
 import { GtCommCodeRequestDTO } from './dto/gtCommCodeRequestDTO.model';
-
+import { FindOperationRequestDTO } from './dto/findOperationRequestDTO.model';
+import { FindOperationResponseDTO } from './dto/findOperationResponseDTO.model';
+import { GridConfigDTO } from './dto/gridConfigDTO.model';
+import { GridConfigUpdateResponseDTO } from './dto/gridConfigUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1409,6 +1412,40 @@ export class AngularDataService {
             map(response => response.body)
         );
     }
+
+    findOperationList(params:FindOperationRequestDTO) {
+        return this.doPut<FindOperationResponseDTO>('find/findOperationList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+
+    updateGridLayoutConfig(params: GridConfigDTO) {
+
+        this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
+            map(response => response.body)
+        )
+    }
+
+    // updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
+    //     if (gridSetting.selectedRowKeys) {
+    //         delete gridSetting.selectedRowKeys;
+    //     }
+    //     var settings = JSON.stringify(gridSetting);
+    //     const params = {
+    //         "loginId":         user.getLoginId(),
+    //         "businessUnit":    user.getUserData().businessUnit,
+    //         "screenName":      gridName,
+    //         "gUserSettingsPk": gUserSettingsPk,
+    //         "configName":      configName,
+    //         "ldata":           settings,
+    //         "isPublic":        isPublic,
+    //         "securityGroups":  securityGroups,
+    //         "whereFrom":       whereFrom
+    //     };
+    //     this.gridLayoutConfigCache = {};
+    //     return this.doPut('updateGridLayout', params, true);
+    // }
 }
 
  
