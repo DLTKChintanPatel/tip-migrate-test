@@ -383,6 +383,8 @@ import { validationAssignToDataResponseDTO } from './dto/validationAssignToDataR
 import { NcBaseDTO } from './dto/ncBaseDTO.model';
 import { ApprGroupsRequestDTO } from './dto/apprGroupsRequestDTO.model';
 import { ApprGroupsOverviewResponseDTO } from './dto/apprGroupsOverviewResponseDTO.model';
+import { ListDMDocumentsResponseDTO } from './dto/listDmDocumentsResponseDTO.model';
+import { ListDMDocumentsRequestDTO } from './dto/listDmDocumentsRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1501,6 +1503,7 @@ export class AngularDataService {
     findAssigneeList(params: FindAssigneeRequestDTO) {
         return this.doPut<FindAssigneeResponseDTO>('find/Assignee', params).pipe(map(response => response.body));
     }
+    
     validateAssignToData(params: NcBaseDTO, hideLoadPanel?) {
         if (hideLoadPanel) {
             return this.doPut<validationAssignToDataResponseDTO>('nc/validateAssignTo', params, hideLoadPanel).pipe(map(response => response.body));
@@ -1508,7 +1511,12 @@ export class AngularDataService {
             return this.doPut<validationAssignToDataResponseDTO>('nc/validateAssignTo', params).pipe(map(response => response.body));
         }
     }
+
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
+    }
+
+    findDmDocumentList(params: ListDMDocumentsRequestDTO) {
+        return this.doPut<ListDMDocumentsResponseDTO>('find/dmDocuments', params).pipe(map(response => response.body));
     }
 }

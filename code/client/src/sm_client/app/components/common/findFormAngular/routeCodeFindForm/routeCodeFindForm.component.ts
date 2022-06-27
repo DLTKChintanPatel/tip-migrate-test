@@ -352,7 +352,7 @@ export class RouteCodeFindFormComponent implements OnInit {
 
     loadRouteCodeStepOperations() {
         if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
-            let params : GetRouteOperationStepsForMassUpdateRequestDTO= {
+            let params : GetRouteOperationStepsForMassUpdateRequestDTO = {
                 routeCode:              this.routeCodeRowData.routeCode,
                 routeRev:               this.routeCodeRowData.routeRev,
                 routeNumber:            this.routeCodeRowData.routeNumber,

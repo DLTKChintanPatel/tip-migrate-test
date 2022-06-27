@@ -18,6 +18,7 @@ import { FindFormDepartmentListRequestDTO } from "../../../../common/dataservice
 export class DepartmentFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -103,6 +104,7 @@ export class DepartmentFindFormComponent implements OnInit {
     }
 
     clickCancel() {
+        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
     }
 
