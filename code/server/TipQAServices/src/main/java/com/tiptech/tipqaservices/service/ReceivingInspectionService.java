@@ -1,4 +1,4 @@
-// LINT_TAG 40DE7038717A98EB220EC4C5EC027D7A9383A7C344E64266F3E86F404A4A459F
+// LINT_TAG CA68F4990E0C79148218EF25E1E397EBE59F527F096D948050FB643443BF2C32
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2327,10 +2327,6 @@ public class ReceivingInspectionService {
         response.setRiCommCritList(clist);
 
         return response;
-    }
-
-    private void addCriteriaRows(Session session, boolean doSave, RiResult riResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList, List<String> buList) throws Throwable {
-        addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList, false, false);
     }
 
     private void addCriteriaRows(Session session, boolean doSave, ReceiverResult receiverResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList, List<String> buList, boolean fromInitiation, boolean isFromInterface) throws Throwable {
@@ -5573,42 +5569,54 @@ public class ReceivingInspectionService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), req.getInspOrigin());
 
-        long critSn = -1L;
-        for(RICriteriaRecordDTO dto : riCriteriaRecordList) {
-            if (dto.getCritSn() <= critSn) {
-                critSn = dto.getCritSn() - 1L;
-            }
+        ReceiverResult exist;
+
+        if ("S".equals(req.getInspOrigin())) {
+            exist = riResultDAO.getRiSrcResult(req.getAddAfter());
+        } else {
+            exist = riResultDAO.getRiResult(req.getAddAfter());
         }
 
-        RiResult exist = riResultDAO.getRiResult(req.getAddAfter());
+        long critSn = -1L;
         long order = 0;
         String critCode = "";
         if(exist != null) {
             order = (exist.getCritCodeOrder() != null ? exist.getCritCodeOrder() : 0);
             critCode = exist.getCritCode();
+            for(RICriteriaRecordDTO dto : riCriteriaRecordList) {
+                if (critCode.equals(dto.getCritCode()) && dto.getCritSn() >= critSn) {
+                    critSn = dto.getCritSn() + 1L;
+                }
+            }
         }
         order++;
 
-        RiResult riResult = new RiResult();
-        riResult.setCritCode(critCode);
-        riResult.setCritSn(critSn);
-        riResult.setCritRev(1L);
-        riResult.setRisn(req.getRisn());
-        riResult.setBusinessUnit(req.getBusinessUnit());
-        riResult.setCritCodeOrder(order);
-        riResult.setFaiComplete("F");
-        riResult.setIntCritType("N");
-        riResult.setOriginatingBusinessUnit(req.getBusinessUnit());
-        riResult.setResultAttachmentGrp(0L);
-        riResult.setRevision(1L);
-        riResult.setCritType("X");
-        riResult.setSampleSize(BigDecimal.ONE);
-        riResult.setRejectQty(BigDecimal.ZERO);
+        ReceiverResult receiverResult;
 
-        riResult.setBlankCritDesc(req.getBlankCritDesc());
-        riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
+        if ("S".equals(req.getInspOrigin())) {
+            receiverResult = new RiSrcResult();
+        } else {
+            receiverResult = new RiResult();
+        }
 
-        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, riResult.getCritCode(), riResult.getCritSn(), "X", "A", null, false);
+        receiverResult.setCritCode(critCode);
+        receiverResult.setCritSn(critSn);
+        receiverResult.setCritRev(1L);
+        receiverResult.setBusinessUnit(req.getBusinessUnit());
+        receiverResult.setCritCodeOrder(order);
+        receiverResult.setFaiComplete("F");
+        receiverResult.setIntCritType("N");
+        receiverResult.setOriginatingBusinessUnit(req.getBusinessUnit());
+        receiverResult.setResultAttachmentGrp(0L);
+        receiverResult.setRevision(1L);
+        receiverResult.setCritType("X");
+        receiverResult.setSampleSize(BigDecimal.ONE);
+        receiverResult.setRejectQty(BigDecimal.ZERO);
+
+        receiverResult.setBlankCritDesc(req.getBlankCritDesc());
+        receiverResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
+
+        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, receiverResult.getCritCode(), receiverResult.getCritSn(), "X", "A", null, false);
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -5617,9 +5625,19 @@ public class ReceivingInspectionService {
             tx.setTimeout(1000);
 
             long newInstMtsn = memosDAO.updateMemo(session, "RI", req.getBlankInstText(), req.getBusinessUnit(), 0L);
-            riResult.setBlankInstMtsn(newInstMtsn);
+            receiverResult.setBlankInstMtsn(newInstMtsn);
 
+            if ("S".equals(req.getInspOrigin())) {
+                RiSrcResult riSrcResult = new RiSrcResult();
+                copyProperties(receiverResult, riSrcResult);
+                riSrcResult.setSrcsn(req.getRisn());
+                riResultDAO.saveRiSrcResult(session, riSrcResult);
+            } else {
+                RiResult riResult = new RiResult();
+                copyProperties(receiverResult, riResult);
+                riResult.setRisn(req.getRisn());
             riResultDAO.saveRiResult(session, riResult);
+            }
             riResultDAO.saveRiNumResult(session, riNumResult);
 
             tx.commit();
@@ -5635,11 +5653,11 @@ public class ReceivingInspectionService {
         }
 
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
-        copyProperties(riResult, dto);
+        copyProperties(receiverResult, dto);
         copyProperties(riNumResult, dto);
-        dto.setAttachmentGrp(riResult.getInstAttachmentGrp());
-        dto.setInstMtsn(riResult.getBlankInstMtsn());
-        dto.setCritDesc(riResult.getBlankCritDesc());
+        dto.setAttachmentGrp(receiverResult.getInstAttachmentGrp());
+        dto.setInstMtsn(receiverResult.getBlankInstMtsn());
+        dto.setCritDesc(receiverResult.getBlankCritDesc());
 
         List<RICriteriaRecordDTO> critList = new ArrayList<>();
         critList.add(dto);
@@ -5661,8 +5679,6 @@ public class ReceivingInspectionService {
         if(gBusinessUnit.getParentBu() != null) {
             buList.add(gBusinessUnit.getParentBu());
         }
-
-        long ordCnt = receivingDAO.getMaxCritCodeOrder(session, req.getRisn(), req.getBusinessUnit()) + 10;
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
         RiCommCrit newCrit = req.getCommonCriteria();
@@ -5691,27 +5707,46 @@ public class ReceivingInspectionService {
 
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
 
-        RiResult riResult = new RiResult();
-        riResult.setFaiComplete("F");
-        riResult.setIntCritType("N");
-        riResult.setResultAttachmentGrp(0L);
-        riResult.setRevision(1L);
-        if(!isNull(newSpecCrit)) {
-            riResult.setCritType("S");
-            riResult.setCritSn(!isNull(req.getSpecificCriteria().getCritSn()) ? req.getSpecificCriteria().getCritSn() : 0L);
+        long ordCnt = receivingDAO.getMaxCritCodeOrder(session, req.getRisn(), req.getBusinessUnit(), "S".equals(riRecord.getInspOrigin())) + 10;
+
+        ReceiverResult receiverResult;
+
+        if ("S".equals(riRecord.getInspOrigin())) {
+            receiverResult = new RiSrcResult();
         } else {
-            riResult.setCritType("I");
-            riResult.setCritSn(!isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L);
+            receiverResult = new RiResult();
+        }
+
+        receiverResult.setFaiComplete("F");
+        receiverResult.setIntCritType("N");
+        receiverResult.setResultAttachmentGrp(0L);
+        receiverResult.setRevision(1L);
+        if(!isNull(newSpecCrit)) {
+            receiverResult.setCritType("S");
+            receiverResult.setCritSn(!isNull(req.getSpecificCriteria().getCritSn()) ? req.getSpecificCriteria().getCritSn() : 0L);
+        } else {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()), riRecord.getInspOrigin());
+            receiverResult.setCritType("I");
+            long critSn = !isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L;
+            String critCode = req.getCommonCriteria().getCritCode();
+            for(RICriteriaRecordDTO critRecord : riCriteriaRecordList) {
+                if (critCode.equals(critRecord.getCritCode()) && critRecord.getCritSn() >= critSn) {
+                    critSn = critRecord.getCritSn() + 1L;
+                }
+            }
+            receiverResult.setCritSn(critSn);
+            dto.setCritSn(critSn);
         }
 
         List<RiNumResult> numList = new ArrayList<>();
 
         boolean doSave = true;
-        addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList);
+        addCriteriaRows(session, doSave, receiverResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList, false, false);
 
         for(RiNumResult numRes : numList) {
             RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
-            copyProperties(riResult, critRec);
+            copyProperties(receiverResult, critRec);
 
             critRec.setSerialNum(numRes.getSerialNum());
             critRec.setPiece(numRes.getPiece());
@@ -5760,13 +5795,26 @@ public class ReceivingInspectionService {
     public SuccessDTO deleteCriteria(RIDeleteCriteriaRequestDTO req) throws Throwable {
         SuccessDTO response = new SuccessDTO();
 
-        RiResult riResult = riResultDAO.getRiResult(req.getRiResultPk());
-        if(riResult == null) {
+        RiResult riResult ;
+        RiSrcResult riSrcResult;
+        ReceiverResult receiverResult;
+
+        if ("S".equals(req.getInspOrigin())) {
+            riSrcResult = riResultDAO.getRiSrcResult(req.getRiResultPk());
+            receiverResult = new RiSrcResult();
+            copyProperties(riSrcResult, receiverResult);
+        } else {
+            riResult = riResultDAO.getRiResult(req.getRiResultPk());
+            receiverResult = new RiResult();
+            copyProperties(riResult, receiverResult);
+        }
+
+        if(receiverResult == null) {
             //already gone
             response.setSuccess(true);
             return response;
         }
-        String critType = riResult.getCritType();
+        String critType = receiverResult.getCritType();
         if(!"I".equals(critType) && !"X".equals(critType)) {
             response.setMessage("ONLY_INSERT_CRIT_CAN_DELETE");
             return response;
@@ -5779,13 +5827,13 @@ public class ReceivingInspectionService {
             try {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
-                if(!"X".equals(critType)) {
-                    int cnt = riResultDAO.deleteNumResults(session, req.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), userInfo.getLoginId());
+                if(!"X".equals(critType) || ("X".equals(critType) && receiverResult.getCritSn() > 0)) {
+                    int cnt = riResultDAO.deleteNumResults(session, req.getBusinessUnit(), receiverResult.getCritCode(), receiverResult.getCritSn(), userInfo.getLoginId());
                     if(cnt < 1) {
                         response.setMessage("NO_MEASURE_ROWS_FOUND");
                     }
                 }
-                riResultDAO.deleteRiResult(session, riResult, userInfo.getLoginId());
+                riResultDAO.deleteRiResult(session, receiverResult, userInfo.getLoginId(), req.getInspOrigin());
                 tx.commit();
                 response.setSuccess(true);
             } catch (Throwable e) {
