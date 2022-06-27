@@ -50,7 +50,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   /**
    * Alternate of ngClass
    */
-  @Input() classObj?: any;
+  @Input() cssClassMap?: any;
   /**
    * If true, then the date box will be read-only
    */
