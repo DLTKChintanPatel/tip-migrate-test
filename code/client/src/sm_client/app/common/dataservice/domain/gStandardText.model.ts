@@ -30,4 +30,7 @@ export interface GStandardText extends BaseInterface {
     appliesToCaFollowup?: string;
     RStatus?: string;
     standartText?: string;
+    // non db field
+    // messagenum?: string;
+    // standMessMtsn?: number;
 }

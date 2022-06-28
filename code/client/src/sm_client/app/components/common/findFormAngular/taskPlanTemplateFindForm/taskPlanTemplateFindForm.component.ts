@@ -9,8 +9,6 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
-import { getGridInstance, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import lodash from 'lodash';
 
 @Component({
   selector: 'tip-task-plan-template-find-form',

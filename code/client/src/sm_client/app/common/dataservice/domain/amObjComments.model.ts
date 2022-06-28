@@ -1,12 +1,12 @@
 import { BaseInterface } from "./baseInterface.model";
 
-export interface AmObjComments extends BaseInterface {
-    amObjCommentsPk?: number;
-    uniquesn?: number;
+export class AmObjComments implements BaseInterface {
     shortDesc?: string;
     objCommentMtsn?: number;
-    whoModified?: string;
+    amObjCommentsPk?: number;
+    uniquesn?: number;
     dateModified?: string;
+    whoModified?: string;
+    rStatus?: string;
     businessUnit?: string;
-    RStatus?: string;
 }

@@ -85,8 +85,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     removeFromGrid() {
-        let currentGridResults = this.domain.getCurrentGridResults()
-        this.domain.setCurrentGridResults(currentGridResults.splice(this.domain.getCurrentRecordIndex(), 1));
+        this.domain.getCurrentGridResults().splice(this.domain.getCurrentRecordIndex(), 1);
         this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);

@@ -15,6 +15,7 @@ export class FindFormComponent implements AfterViewInit {
 	@Input() additionalTab: boolean = false;
 	@Input() additionalTabTitle: string;
 	@Input() gridOnlyFindForm: boolean = false;
+	@Input() modalClass: string = "modal";
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;

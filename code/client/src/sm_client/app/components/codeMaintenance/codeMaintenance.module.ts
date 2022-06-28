@@ -42,9 +42,8 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
-import { AmPassFailCodeModule } from "../auditAdministration/amPassFailCode/amPassFailCode.module";
+import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
-
 
 @NgModule({
   imports: [
@@ -92,6 +91,7 @@ import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
     CustomerTypeModule,
     AmPassFailCodeModule,
     MdTaskCodeModule,
+    DetectionControlModule
   ],
   entryComponents: []
 })

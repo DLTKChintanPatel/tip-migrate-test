@@ -1,24 +1,20 @@
-<div class="white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.activeQuery"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '05ba6c8352be43b66cb97cf21900d17f7802c0b6c862f0c0979812bcfa3d1b61:0')" ></div>                
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}</button>
-                <!-- <button class="btn btn-md btn-primary" ng-click="alert();">{{vm.vari[0].OK}}</button> -->
-                <button class="btn btn-md btn-primary" ng-click="vm.runQuery()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row" (keyup)="$event.keyCode == 13 && queryData()">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.descQuery"
+                        autocomplete="off" name="none"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '05ba6c8352be43b66cb97cf21900d17f7802c0b6c862f0c0979812bcfa3d1b61:1')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.runQuery()">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.descQuery"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '05ba6c8352be43b66cb97cf21900d17f7802c0b6c862f0c0979812bcfa3d1b61:1')" />
-            </div>
-        </div>
-    </div>
-</div>
+
+</tip-code-maintenance-query>

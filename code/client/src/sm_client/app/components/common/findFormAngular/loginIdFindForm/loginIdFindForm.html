@@ -87,7 +87,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="options?.value"
-           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownLoginId(options.rowIndex)"></i>
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownLoginId(options.value)"></i>
     </div>
 </ng-template>
 
@@ -95,7 +95,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="options?.value"
-           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownBuyer(options.rowIndex)"></i>
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownBuyer(options.value)"></i>
     </div>
 </ng-template>
 
@@ -103,6 +103,8 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="options?.value"
-           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownPlanner(options.rowIndex)"></i>
+           class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownPlanner(options.value)"></i>
     </div>
 </ng-template>
+
+<tip-info-drill-down [lang]="lang"></tip-info-drill-down>

@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AmPassFailCodeSaveRequestDTO } from '../../../common/dataservice/dto/AmPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from '../../../common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
 import { map } from 'rxjs/operators';
 
 @Injectable({

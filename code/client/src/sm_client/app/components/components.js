@@ -1,4 +1,4 @@
-// LINT_TAG A9FD2BC3DF4DA55DBB74F64B2D6531C9EE9AFC799449CE81F421BFA38B7F08E5
+// LINT_TAG 1E455CC28964914169E944CBFA7086048B1EC69B2AFD5986A42E240902D2B5AA
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -102,7 +102,7 @@ import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
-import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
+// import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -209,7 +209,7 @@ import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
-import detectionControl from './codeMaintenance/detectionControl/detectionControl';
+// import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
@@ -305,7 +305,7 @@ export default angular.module('app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
-    'app.auditobjectivecomments',
+    // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     'app.amescalation',
     'app.riparameters',
@@ -436,7 +436,7 @@ export default angular.module('app.components', [
     fmeVoid.name,
     fmeEscalation.name,
     fmeProcessReportType.name,
-    detectionControl.name,
+    // detectionControl.name,
     preventionControl.name,
     failureMode.name,
     cmType.name,

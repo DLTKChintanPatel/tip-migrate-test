@@ -6,6 +6,7 @@ import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormB
 import { LoginIdFindFormComponent } from "./loginIdFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -15,6 +16,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
+        TipInfoDrilldownModule,
     ],
     declarations: [
         LoginIdFindFormComponent
