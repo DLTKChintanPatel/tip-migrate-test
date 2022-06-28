@@ -1,4 +1,4 @@
-// LINT_TAG CA68F4990E0C79148218EF25E1E397EBE59F527F096D948050FB643443BF2C32
+// LINT_TAG C957014FEB5F3630CA8217B35CF8474AA103E9ECCFE0D65CD01F14EB9CF232E4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3871,6 +3871,9 @@ public class ReceivingInspectionService {
                 }
                 if(riCritRecord.getInstMtsn() != null && riCritRecord.getInstMtsn() != 0) {
                     riCritRecord.setInstMtsn(memoService.copyMemo("RI", riCritRecord.getInstMtsn(), riCritRecord.getBusinessUnit(), "RI", request.getBusinessUnit()));
+                }
+                if(riCritRecord.getApprovedBy() != null) {
+                    riCritRecord.setDateApproved(utilDAO.getCurrentUTCDate());
                 }
                 riCritRecord.setRiCriteriaPk(0);
                 riCritRecord.setBusinessUnit(request.getBusinessUnit());
