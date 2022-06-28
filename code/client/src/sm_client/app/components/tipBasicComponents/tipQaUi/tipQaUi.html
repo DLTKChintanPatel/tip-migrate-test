@@ -424,8 +424,7 @@
             <label class="pull-right" [hidden]="(!element.tempNumMinValue && !element.tempNumMaxValue) || !element.guiElementsPk" 
 				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">{{lang.MIN}}:{{element.tempNumMinValue}}/{{lang.W_MAX}}:{{element.tempNumMaxValue}}</label>
             <input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}"
-				[(ngModel)]="element.dataSource[element.bindValue]" integerLen="{{element.integerLen}}" floatLen="{{element.floatLen}}" 
-				(input)="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" 
+				[(ngModel)]="element.dataSource[element.bindValue]" makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" (click)="element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, '{{element.className}}': element.className, 'tip-red-background': element.drawRedBackGround }" 
@@ -457,7 +456,7 @@
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" (keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
-				(input)="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" 
+				makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
@@ -1384,11 +1383,11 @@
 				<div class="row">
 					<div class="col-sm-12">
 						<tip-grid-angular
-							gridContainer="element.gridContainer"
-							gridConfig="element.gridConfig"
-							results="element.results"
-							stateGenericName="element.genericName"
-							lang="lang">
+							[gridContainer]="element.gridContainer"
+							[gridConfig]="element.gridConfig"
+							[results]="element.results"
+							[stateGenericName]="element.genericName"
+							[lang]="lang">
 						</tip-grid-angular>
 					</div>
 				</div>
@@ -1483,8 +1482,8 @@
 						[gridContainer]="element.spcDataEntryListContainer"
 						[gridConfig]="element.spcDataEntryListConfig"
 						[results]="element.spcDataEntryList"
-						stateGenericName="element.spcDataEntryGenericName"
-						lang="lang">
+						[stateGenericName]="element.spcDataEntryGenericName"
+						[lang]="lang">
 					</tip-grid-angular>
 				</div>
 			</div>
@@ -2441,11 +2440,11 @@
 		<span>
 			<span class="equal-margin" style="width: 100%;">
 				<tip-grid-angular
-					gridContainer="element.spcDataEntryListContainer"
-					gridConfig="element.spcDataEntryListConfig"
-					results="element.spcDataEntryList"
-					stateGenericName="element.spcDataEntryGenericName"
-					lang="lang">
+					[gridContainer]="element.spcDataEntryListContainer"
+					[gridConfig]="element.spcDataEntryListConfig"
+					[results]="element.spcDataEntryList"
+					[stateGenericName]="element.spcDataEntryGenericName"
+					[lang]="lang">
 				</tip-grid-angular>
 			</span>
 		</span>
