@@ -1,4 +1,4 @@
-// LINT_TAG C7EDF668C6CD519D4615B2F8F7F858095BA8D2F2278B1270583EC6CB4804EAF7
+// LINT_TAG 10217C476C44E5DC88AAFD4EFD190B24F8B06D7F560A77974092EC06E7067D4A
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -735,6 +735,11 @@ class WOOpStepRelController extends WorkInstructionController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
+
+        gridConfig.scrolling = {
+            "mode": "standard",
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
