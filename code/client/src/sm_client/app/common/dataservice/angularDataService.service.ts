@@ -409,6 +409,14 @@ import { GridConfigListDTO } from './dto/gridConfigListDTO.model';
 import { GridConfigDeleteResponseDTO } from './dto/gridConfigDeleteResponseDTO.model';
 import { GridConfigDeleteRequestDTO } from './dto/gridConfigDeleteRequestDTO.model';
 import { GetGridLayoutRequestDTO } from './dto/getGridLayoutRequestDTO.model';
+import { StandardTextListRequestDTO } from "./dto/standardTextListRequestDTO.model";
+import { StandardTextListResponseDTO } from "./dto/standardTextListResponseDTO.model";
+import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.model";
+import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
+import {TCMInventoryListFindFormResponseDTO} from "./dto/tcmInventoryListFindFormResponseDTO.model";
+import {TCMInventoryFindFormQueryRequestDTO} from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
+import {TcmInventoryStatusByStatusTypeRequestDTO} from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
+import {TcmInventoryStatusByStatusTypeResponseDTO} from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -1375,8 +1383,8 @@ export class AngularDataService {
         return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModule', params).pipe(map(response => response.body));
     }
 
-    getStandardTextListForCa(params) {
-        return this.doPut('cm/getStandardTextListForCa', params);
+    getStandardTextListForCa(params : StandardTextListRequestDTO) {
+        return this.doPut<StandardTextListResponseDTO>('cm/getStandardTextListForCa', params).pipe(map(response => response.body));
     }
 
     getPartFamilies(params: FindPartNumberRequestDTO) {
@@ -1679,6 +1687,22 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
         return this.doPut<GridConfigDeleteResponseDTO>('deleteGridConfig', params, true).pipe(
             map(response => response.body)
         );
+    }
+
+    getFindFormMemo(memoRequestDto : MemoRequestDTO) {
+        return this.getMemo(memoRequestDto).pipe(map(response => response.body));
+    }
+
+    findAlternatePartList(params : FindFormAltItemRequestDTO) {
+        return this.doPut<FindFormAltItemResponseDTO>('find/getAlternatePart', params).pipe(map(response => response.body));
+    }
+
+    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO) {
+        return this.doPut<TCMInventoryListFindFormResponseDTO>('tcm/TcmInventoryListFindForm', params).pipe(map(response => response.body));
+    }
+
+    getInventoryStatusByStatusType(params : TcmInventoryStatusByStatusTypeRequestDTO) {
+        return this.doPut<TcmInventoryStatusByStatusTypeResponseDTO>("tcm/getInventoryStatusByStatusType", params).pipe(map(response => response.body));
     }
 }
 
