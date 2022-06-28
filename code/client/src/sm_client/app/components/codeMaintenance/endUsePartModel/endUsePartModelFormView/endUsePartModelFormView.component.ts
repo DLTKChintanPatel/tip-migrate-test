@@ -14,7 +14,7 @@ import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'end-use-part-model-form-view',
