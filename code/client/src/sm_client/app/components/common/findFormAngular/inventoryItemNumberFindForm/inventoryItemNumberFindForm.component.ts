@@ -1,0 +1,253 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent } from "../poNumberFindForm/poNumberFindForm.component";
+import { WorkOrderFindFormComponent } from "../workOrderFindForm/workOrderFindForm.component";
+import { ReceiverFindFormComponent } from "../receiverFindForm/receiverFindForm.component";
+import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
+
+@Component({
+  selector: 'tip-inventory-item-number-find-form',
+  templateUrl: './inventoryItemNumberFindForm.html'
+})
+
+export class InventoryItemNumberFindFormComponent implements OnInit {
+	@Input() lang: any;
+	@Input() forcedPartNumber: string;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
+    @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent : PoNumberFindFormComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
+    @ViewChild(ReceiverFindFormComponent) receiverFindFormComponent : ReceiverFindFormComponent;
+
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    inventoryStatusList: string[];
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo();
+        this.getInventoryStatus();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : '';
+        this.findFormData.partNumber = this.forcedPartNumber;
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'inventoryItemNumberFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getInventoryStatus() {
+        let params : TcmInventoryStatusByStatusTypeRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.angularDataService.getInventoryStatusByStatusType(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    let inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                    this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
+                }
+            });
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   this.lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   this.lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'container',
+                "caption":   this.lang.CONTAINER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   this.lang.STORAGE_LOCATION_ASSET_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryStatus',
+                "caption":   this.lang.INVENTORY_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption":   this.lang.PO_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateOfInventory',
+                "dataType":  'date',
+                "caption":   this.lang.DATE_OF_INVENTORY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   this.lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   this.lang.RECEIVER_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   this.lang.PART_NUMBER
+            },
+
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+        if ( this.findFormData.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
+        }
+        if ( this.findFormData.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+        }
+        let params : TCMInventoryFindFormQueryRequestDTO = {
+            "inventoryItemNumber": this.findFormData.inventoryItemNumber,
+            "lotCode":             this.findFormData.lotCode,
+            "container":           this.findFormData.container,
+            "toolNum":             this.findFormData.toolNum,
+            "inventoryStatus":     this.findFormData.inventoryStatus,
+            "poNumber":            this.findFormData.poNumber,
+            "dateOfInventory":     this.findFormData.dateOfInventory,
+            "workOrder":           this.findFormData.workOrder,
+            "receiverNumber":      this.findFormData.receiverNumber,
+            "partNumber":          this.findFormData.partNumber,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+        };
+        this.angularDataService.findInventoryItemNumberList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.inventoryList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    openPoNumberFindForm() {
+        this.poNumberFindFormComponent.showFindForm();
+    }
+
+    openReceiverFindForm () {
+        this.receiverFindFormComponent.showFindForm();
+    }
+
+    openWorkOrderFindForm () {
+        this.workOrderFindFormComponent.showFindForm();
+    }
+
+    openAssetNumberFindForm() {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+
+    openPartNumberFindForm() {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+
+    poNumberFindFormGridClickOK(data) {
+        this.findFormData.poNumber = data[0].poNumber;
+    }
+
+    receiverFindFormGridClickOK ( selectedRow ) {
+        this.findFormData.receiverNumber = selectedRow.receiverNum;
+    }
+
+    workOrderFindFormGridClickOK ( selectedRow ) {
+        this.findFormData.workOrder = selectedRow.workOrder;
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        this.findFormData.toolNum = selectedRows[0].toolNum;
+    }
+
+    partNumberFindFormGridClickOK(selectedRows) {
+	    this.findFormData.partNumber = selectedRows[0].partNumber;
+    }
+
+}
+
+type FindFormDataType = {
+    inventoryItemNumber?: string;
+    lotCode?: string;
+    toolNum?: string;
+    inventoryStatus?: string;
+    poNumber?: string;
+    container?: string;
+    dateOfInventory?: string;
+    workOrder?: string;
+    receiverNumber?: string;
+    partNumber?: string;
+}
