@@ -397,13 +397,13 @@ class UiLayoutUtils {
 
     /** Prepare lookup map with all the elements for the screen against their id **/
     createAndLoadLookUpMap(allSections: TipQaUiElement[][]) {
-        let lookUpMap: Map<string|number, TipQaUiElement>;
+        let lookUpMap: Map<string|number, TipQaUiElement> = new Map();
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                     if (temp[i]) {
-                        lookUpMap[temp[i].id] = temp[i];
+                        lookUpMap.set(temp[i].id, temp[i]);
                     }
                 }
             }

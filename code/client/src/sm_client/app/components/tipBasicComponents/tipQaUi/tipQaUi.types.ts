@@ -3,6 +3,7 @@ import { TipGridConfig } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
+export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
 
 export type TipQaUiElement = {
     id?: number | string;
@@ -83,6 +84,8 @@ export type TipQaUiElement = {
     spcCritSn?: number;
     methodDesc?: string;
     bindCheckboxValue?: boolean;
+    hasValidInput?: boolean;
+    groupNo?: number;
     dropdownselection?: string | TipQaDropDownSelectOptions[]; 
     radioGroupOptions?: string[] | TipQaRadioGroupOptions[]; 
     className?: string; 
@@ -90,6 +93,7 @@ export type TipQaUiElement = {
     displayButtonID?: string; 
     gridContainer?: string; 
     genericName?: string; 
+    labelOrig?: string; 
     gridConfig?: TipGridConfig<any>;
     spcDataEntryListContainer?: string; 
     spcDataEntryGenericName?: string; 
@@ -97,6 +101,7 @@ export type TipQaUiElement = {
     spcDataEntryList?: any[];
     attachmentSettings?: TipAttachmentSettings;
     subElements?: TipQaUiElement[];
+    results?: any[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 
@@ -123,8 +128,9 @@ export type TipQaUiElement = {
     stopStampClickEvent?: TipQaUiEvent;   
     startSessionEvent?: TipQaUiEvent;   
     viewPastResultsEvent?: TipQaUiEvent;   
-    startDateFieldChangeEvent?: (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void; 
-    stopDateFieldChangeEvent?: (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void; 
+    attachmentSaveEvent?: TipQaUiEvent;   
+    startDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
+    stopDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
 }
 
 export type TipQaDropDownSelectOptions = {

@@ -8,6 +8,7 @@ import { ValidationSetupModule } from "./validationSetup/validationSetup.module"
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from "../tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "../grid/grid.module";
 
 @NgModule({
     imports: [
@@ -18,7 +19,8 @@ import { TipAttachmentBarModule } from "../tip-attachment-bar/tip-attachment-bar
         TipAttributeDirectivesModule,
         ValidationSetupModule,
         DxCheckBoxModule,
-        TipAttachmentBarModule
+        TipAttachmentBarModule,
+        GridModule
     ],
     declarations: [TipQaUiComponent],
     exports: [

@@ -496,11 +496,12 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<div id="{{element.id}}" name="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]"  contenteditable="{{!element.isReadOnly}}" 
-				class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" style="height:83px;overflow-y: auto" 
+			<div id="{{element.id}}" name="{{element.id}}" [contentEditable]="!element.isReadOnly" [textContent]="element.dataSource[element.bindValue]" 
+				(input)="element.dataSource[element.bindValue]=$event.target.textContent" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" style="height:83px;overflow-y: auto" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				(click)="element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" ngDefaultControl>
+				(click)="element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)">
 			</div>			 
 		</div>
 	</div>
@@ -952,12 +953,13 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<div id="{{element.id}}" name="{{element.bindValue}}" [(ngModel)]="element.dataSource[element.bindValue]" contenteditable="{{!element.isReadOnly}}"
+			<div id="{{element.id}}" name="{{element.bindValue}}" [contentEditable]="!element.isReadOnly"
+				[textContent]="element.dataSource[element.bindValue]" (input)="element.dataSource[element.bindValue]=$event.target.textContent"
 				class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" style="height:83px; overflow: auto" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
 				[readonly]="element.isReadOnly" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" ngDefaultControl>
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
 			</div>
 		</div>
 	</div>
@@ -991,11 +993,12 @@
 					style="pointer-events: auto;cursor:pointer;margin-right: 10px">
 				</span>
 			</span>
-			<div id="{{element.id}}" name="{{element.bindValue}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-				contenteditable="true" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			<div id="{{element.id}}" name="{{element.bindValue}}" [contentEditable]="!element.isReadOnly" [textContent]="element.dataSource[element.bindValue]" 
+				(input)="element.dataSource[element.bindValue]=$event.target.textContent" class="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" style="height:83px; overflow: auto" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" ngDefaultControl></div>
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"></div>
 		</div>
 	</div>
 	<div class="row">
@@ -1213,7 +1216,7 @@
 			<label>{{subElement.label}}</label>
 			<input id="{{subElement.id}}" type="text" maxlength="{{subElement.maxlength}}" [(ngModel)]="element.dataSource[subElement.bindValue]" 
 				(click)="subElement.ngClickEvent && subElement.ngClickEvent($event, subElement)" class="form-control" 
-				[ngClass]="{'required-field': subElement.required}" (ngModelChange)="subelement.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				[ngClass]="{'required-field': subElement.required}" (ngModelChange)="subElement.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(blur)="subElement.ngBlurEvent && subElement.ngBlurEvent($event, subElement)" [readonly]="subElement.isReadOnly" capitalize="true" 
 				(focus)="subElement.ngFocusEvent && subElement.ngFocusEvent($event, subElement)"/>
 		</div>
@@ -1477,9 +1480,9 @@
 			<div class="col-sm-12">
 				<div class="equal-margin" style="width: 100%;">
 					<tip-grid-angular
-						gridContainer="element.spcDataEntryListContainer"
-						gridConfig="element.spcDataEntryListConfig"
-						results="element.spcDataEntryList"
+						[gridContainer]="element.spcDataEntryListContainer"
+						[gridConfig]="element.spcDataEntryListConfig"
+						[results]="element.spcDataEntryList"
 						stateGenericName="element.spcDataEntryGenericName"
 						lang="lang">
 					</tip-grid-angular>
@@ -1501,6 +1504,93 @@
 			(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> 
 			{{ lang.ACCEPT }}
 		</button>		
+		</div>
+	</div>
+</div>
+
+
+<div *ngIf="element.elementType == 'receiverInterface' && !element.embeddedHtml" [hidden]="!element.isVisible">
+    <div class="row has-feedback">
+        <div class="col-sm-12">
+            <label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
+				(mouseout)="element.labelMouseLeaveEvent&& element.labelMouseLeaveEvent($event, element)">
+				{{lang[element.displayLabelID] || element.label}}
+			</label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+            <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || element.isInPollingMode" 
+				[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" 
+				(click)="element.machineEvent && element.machineEvent($event, element)"> 
+				{{ lang.MACHINE }}
+			</button>
+            <button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
+				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang.ACCEPT }}</button>
+            <input id="{{element.id}}" [disabled]="element.isLocked" type="text" (click)="element.ngClickEvent(element)" maxlength="{{element.maxlength}}" 
+				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" [capitalize]="element.isReadOnly"
+				(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent() && element.ngEnterEvent($event, element)" 
+				autocomplete="off" name="{{element.id}}"/>
+            <span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+            <span [hidden]="!element.isDownload" (click)="element.ngDownloadEvent && element.ngDownloadEvent($event, element)" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-download-alt"></i>
+			</span>
+            <span [hidden]="!element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" 
+				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="element.deleteClickEvent && element.deleteClickEvent($event, element)">
+			</span>
+            <span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" 
+				(click)="element.externalLinkEvent && element.externalLinkEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" 
+				class="form-control-feedback" [ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && !element.showSearch}">
+				<i class="fa fa-external-link"></i>
+			</span>
+        </div>
+    </div>
+</div>
+
+<!-- <div *ngIf="element.elementType == 'tipDate' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<tipqa-ui-label element="element" lang="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tip-date-field 
+			input-id="{{element.id}}"
+			type="date"
+			max="{{element.max || '2999-12-31'}}"
+			min="{{element.min ||'1753-01-01'}}"
+			[(ngModel)]="element.dataSource[element.bindValue]"
+			(click)="element.ngClickEvent(element)"
+			class-name="form-control" 
+			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+			(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			[readonly]="element.isReadOnly"
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent()"
+			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+			ng-focus="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+			show-message-in-modal="true"></tip-date-field>
+		</div>
+	</div>
+</div> -->
+<div *ngIf="element.elementType == 'tipgrid' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+			<button class="btn pull-right" [attr.title]="vari[0].DELETE" [disabled]="!element.isDeleteEnabled || element.isReadOnly" 
+				(click)="element.deleteClickEvent && element.deleteClickEvent($event, element)"><i class="glyphicon glyphicon-minus noMargin"></i>
+			</button>
+			<button class="btn pull-right" [attr.title]="vari[0].NEW" style="margin-right: 5px;" [disabled]="!element.isAddEnabled || element.isReadOnly" 
+				(click)="element.addClickEvent() && element.addClickEvent($event, element)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+		</div>
+		<div class="col-sm-12">
+			<tip-grid-angular
+				[gridContainer]="element.gridContainer"
+				[gridConfig]="element.gridConfig"
+				[results]="element.dataSource[element.bindValue]"
+				[lang]="lang">
+			</tip-grid-angular>
 		</div>
 	</div>
 </div>
@@ -1995,7 +2085,8 @@
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 		<span id="{{element.id}}" name="{{element.bindValue}}" [(ngModel)]="element.dataSource[element.bindValue]"  
-			contenteditable="{{!element.isViewOnlyUser && !element.isReadOnly}}" class="form-control" ngDefaultControl
+			[contentEditable]="!element.isViewOnlyUser && !element.isReadOnly" [textContent]="element.dataSource[element.bindValue]" 
+			(input)="element.dataSource[element.bindValue]=$event.target.textContent" class="form-control" ngDefaultControl
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" style="height:83px; overflow: auto" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">
@@ -2023,8 +2114,8 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<span id="{{element.id}}" name="{{element.bindValue}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-		contenteditable="{{!element.isViewOnlyUser && !element.isReadOnly}}" class="form-control" ngDefaultControl 
+		<span id="{{element.id}}" name="{{element.bindValue}}" [contentEditable]="!element.isViewOnlyUser && !element.isReadOnly" 
+		[textContent]="element.dataSource[element.bindValue]" (input)="element.dataSource[element.bindValue]=$event.target.textContent" class="form-control"  
 		[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 		[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" style="height:83px;  overflow: auto" 
 		(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
@@ -2206,7 +2297,6 @@
 
 <!-- Radio group options
 	Extra button/icons:
-		ValidationSetup - UI Config
 	Available events (Except the button/icons above): 
 		ngChangeEvent
 		ngClickEvent 
@@ -2337,7 +2427,7 @@
 				<button class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || element.isInPollingMode" 
 					[disabled]="element.disableMachineEvent && element.disableMachineEvent(element)" 
 					(click)="element.machineEvent && element.machineEvent($event, element)"> 
-					{ lang.MACHINE }}
+					{{ lang.MACHINE }}
 				</button>
 				<button class="btn btn-md btn-sm btn-primary" [hidden]="!element.isMachineCapable || !element.isInPollingMode" 
 					(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> 
