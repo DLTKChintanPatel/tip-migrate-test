@@ -3,12 +3,14 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
-import { DocumentReassingmentComponent } from "./documentReassignment.component";
+import { ReassigneeFindFormComponent } from "./reassigneeFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 import { CommonModule } from '@angular/common'; 
 import { ApprovalIdsModule } from "../approvalIds/approvalIds.module";
-import { PersonApprovalGroupFindFormModule } from "../personApprovalGroupFindForm/personApprovalGroupFindForm.module";
+import { CommodityFindFormModule } from "../commodityFindForm/commodityFindForm.module";
+import { ModelNumberFindFormModule } from "../modelNumberFindForm/modelNumberFindForm.module";
+
 
 @NgModule({
     imports: [
@@ -17,18 +19,19 @@ import { PersonApprovalGroupFindFormModule } from "../personApprovalGroupFindFor
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule,
+        TipInfoDrilldownModule,
         CommonModule,
         ApprovalIdsModule,
-        PersonApprovalGroupFindFormModule
+        CommodityFindFormModule,
+        ModelNumberFindFormModule
     ],
     declarations: [
-        DocumentReassingmentComponent
+        ReassigneeFindFormComponent
     ],
     exports: [
-        DocumentReassingmentComponent
+        ReassigneeFindFormComponent
     ]
 })
-class DocumentReassingmentModule { }
+class ReassigneeFindFormModule { }
 
-export { DocumentReassingmentModule };
+export { ReassigneeFindFormModule };

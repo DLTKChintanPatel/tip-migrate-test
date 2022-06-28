@@ -1,21 +1,241 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="Dm Document Find Form" >
+<find-form [lang]="lang"  modalTitle="{{modalTitle}}" >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
-        <!--query fields html starts-->
+
         <div class="row">
-            <div class="col-sm-4">
-                <label>Find Form Field Label</label>
+            <div class="col-sm-3">
+                <label>{{lang.DM_NUMBER}}</label>
             </div>
-            <div class="col-sm-8 input-group add-on">
-                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.findFormValue" name="field" autocomplete="off"/>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" list="dmNumberMRUList" [(ngModel)]="findFormData.dmsn"  name="none" autocomplete="off"/>
+                <datalist id="dmNumberMRUList">
+                    <option *ngFor="let dmNumberMRUData of dmNumberMRUValues" value="{{dmNumberMRUData}}"></option>
+                </datalist>
             </div>
         </div>
-         <!--query fields html ends-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.IDENTIFIER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm" [(ngModel)]="findFormData.identifier"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.TITLE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.title"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DM_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <select class="form-control" [(ngModel)]="findFormData.dmType">
+                    <option *ngFor="let x of dmTypeList" value="{{x}}">{{x}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DM_CATEGORY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <select class="form-control" [(ngModel)]="findFormData.dmCategoryCode">
+                    <option *ngFor="let x of dmCategoryList" value="{{x}}">{{x}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DEPARTMENT_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.departmentNumber"  name="none" autocomplete="off"/>
+                <span (click)="openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.ASSIGNED_TO}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.assignedTo"  name="none" autocomplete="off"/>
+                <span  (click)="openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.OWNER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.owner"  name="none" autocomplete="off"/>
+                <span (click)="openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.AUTHOR}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " tolowercase="true" [(ngModel)]="findFormData.author"  name="none" autocomplete="off"/>
+                <span (click)="openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.CONTRACT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.contract"  name="none" autocomplete="off"/>
+                <span (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PROJECT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/>
+                <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PRIORITY_RATING}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.priorityRating"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.KEYWORD}}</label>
+            </div>
+            <div class="col-sm-9">
+                <select class="form-control" [(ngModel)]="findFormData.keyword">
+                    <option *ngFor="let x of keywordList" value="{{x}}">{{x}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.CUSTOMER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/>
+                <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" id="partNumberInput" list="partNumberMRUList" class="form-control input-sm uppercase" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off"/>
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.REFERENCE_DOCUMENT}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.referenceDocument"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.FACTORY_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.factoryCode"  name="none" autocomplete="off"/>
+                <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.LOCATION_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.locationCode"  name="none" autocomplete="off"/>
+                <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PROGRAM_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/>
+                <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_CREATED_FROM }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCreatedFrom" />
+            </div>
+            <div class="col-sm-1">
+                <label>{{lang.DATE_CREATED_TO }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCreatedTo" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_PERIODIC_REVIEW_FROM }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.datePeriodicReviewFrom" />
+            </div>
+            <div class="col-sm-1">
+                <label>{{lang.DATE_PERIODIC_REVIEW_TO }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.datePeriodicReviewTo" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_RELEASED_FROM }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateReleasedFrom" />
+            </div>
+            <div class="col-sm-1">
+                <label>{{lang.DATE_RELEASED_TO_FIND_FORM }}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateReleasedTo" />
+            </div>
+        </div>
+
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
@@ -27,3 +247,39 @@
     </div>
 
 </find-form>
+
+<tip-department-find-form 
+    [lang]="lang" (onOkClicked)="departmentFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-department-find-form>
+
+<tip-login-id-find-form 
+    [lang]="lang" (onOkClicked)="loginIdFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-login-id-find-form>
+
+<tip-contract-find-form 
+    [lang]="lang" (onOkClicked)="contractFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-contract-find-form>
+
+<tip-project-find-form 
+    [lang]="lang" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-project-find-form>
+
+<tip-customer-find-form 
+    [lang]="lang" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-customer-find-form>
+
+<tip-part-number-find-form 
+    [lang]="lang" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-part-number-find-form>
+
+<tip-factory-find-form 
+    [lang]="lang" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-factory-find-form>
+
+<tip-location-find-form 
+    [lang]="lang" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-location-find-form>
+
+<tip-program-find-form 
+    [lang]="lang" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+</tip-program-find-form>

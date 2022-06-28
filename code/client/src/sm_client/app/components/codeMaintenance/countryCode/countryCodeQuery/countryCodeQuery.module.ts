@@ -8,6 +8,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    OperationFindFormModule,
     UIRouterModule.forChild({
       states: [
         countryCodeQueryState

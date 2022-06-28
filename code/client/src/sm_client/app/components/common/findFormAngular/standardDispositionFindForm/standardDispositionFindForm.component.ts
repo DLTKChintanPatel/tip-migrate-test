@@ -8,6 +8,12 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Properties } from "devextreme/ui/html_editor";
+import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { FindFormTextAttachmentUtils } from '../findForm/findFormTextAttachment/findFormTextAttachment.utils';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+
 
 @Component({
   selector: 'tip-standard-disposition-find-form',
@@ -16,17 +22,23 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class StandardDispositionFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<StandardDispositionFindFormOkClickEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GStandardDisp> = {};
+
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    
+
+    editorConfig: Properties;
+    attachmentSettings: TipAttachmentSettings;
+    memoText: string;
+    copyToAttachmentDTO: AttachmentRequestDTO;
+
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -36,17 +48,28 @@ export class StandardDispositionFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
+        this.prepareAttachmentSettings();
+        this.prepareEditorConfig();
     }
 
     prepareGridInfo() {
         this.gridInfo = {
             "gridContainer":    'standardDispositionFindFormGridContainer',
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickOK.bind(this)),
+                                            this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
             "gridData":         []
         }
     }
+
+    prepareAttachmentSettings() {
+        this.attachmentSettings = FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData);
+    }
+
+    prepareEditorConfig() {
+        this.editorConfig = FindFormTextAttachmentUtils.getDefaultFindFormTextEditorConfig();
+    }
+
 
     getGridColumns() {
         // Add grid columns here
@@ -97,8 +120,43 @@ export class StandardDispositionFindFormComponent implements OnInit {
         });
     }
 
+    copyAttachments() {
+        var copyAttachmentsDTO = {
+            "copyFromAttachmentDTO": {
+                "moduleType": this.attachmentSettings.moduleType,
+                "rStatus": "A",
+                "businessUnit": this.attachmentSettings.businessUnit,
+                "attachmentGrp": this.attachmentSettings.attachmentGrp,
+            },
+            "copyToAttachmentDTO":   this.copyToAttachmentDTO
+        };
+
+    return this.angularDataService.copyAttachments(copyAttachmentsDTO);
+    }
+
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+
+        let rowdata = this.findFormGridComponent.getSelectedRows();
+
+        let okClickEvent : StandardDispositionFindFormOkClickEvent = {
+            "memoText":             this.memoText,
+            "attachmentGrp":        0,
+            "attachmentGrpUpdated": false,
+            ...rowdata[0]
+        }
+
+        if(this.attachmentSettings.attachmentGrp ) {
+            this.copyAttachments().subscribe(res => {
+            if(res) {
+                 okClickEvent.attachmentGrp = res;
+                 okClickEvent.attachmentGrpUpdated = true;
+                }
+                this.onOkClicked.emit(okClickEvent);
+            })
+
+        } else {
+            this.onOkClicked.emit(okClickEvent);
+        }
         this.findFormComponent.hideFindForm();
     }
 
@@ -109,6 +167,7 @@ export class StandardDispositionFindFormComponent implements OnInit {
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
+        this.memoText = "";
     }
 
     showFindForm(multiSelect?: boolean) {
@@ -119,8 +178,32 @@ export class StandardDispositionFindFormComponent implements OnInit {
     isOkDisable() {
         return !(this.gridInfo?.gridData?.length > 0);
     }
+
+    getMemoTextAndAttachment (rowdata) {
+        let param = {
+             "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         rowdata.standDispMtsn,
+            "businessUnit": rowdata.businessUnit
+        };
+        this.attachmentSettings.attachmentGrp = rowdata.attachmentGrp;
+        this.angularDataService.getMemoText( param ).subscribe( data => {
+            if ( data.message ) {
+                this.memoText = "";
+            } else {
+                this.memoText = data.text;
+            }
+        });
+    }
+
 }
 
 type FindFormDataType = {
     shortDesc?: string;
+}
+
+type StandardDispositionFindFormOkClickEvent = {
+    memoText?: string;
+    attachmentGrp?: number;
+    attachmentGrpUpdated?: boolean;
 }

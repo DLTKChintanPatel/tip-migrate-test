@@ -3,11 +3,9 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
-import { PersonApprovalGroupFindFormComponent } from "./personApprovalGroupFindForm.component";
+import { FindFormTextAttachmentModule } from "../FindForm/findFormTextAttachment/findFormTextAttachment.module";
+import { MemoTextFindFormComponent } from "./memoTextFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
-import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
-import { CommonModule } from '@angular/common'; 
-
 
 @NgModule({
     imports: [
@@ -16,16 +14,15 @@ import { CommonModule } from '@angular/common';
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipInfoDrilldownModule,
-        CommonModule,
+        FindFormTextAttachmentModule
     ],
     declarations: [
-        PersonApprovalGroupFindFormComponent
+        MemoTextFindFormComponent
     ],
     exports: [
-        PersonApprovalGroupFindFormComponent
+        MemoTextFindFormComponent
     ]
 })
-class PersonApprovalGroupFindFormModule { }
+class MemoTextFindFormModule { }
 
-export { PersonApprovalGroupFindFormModule };
+export { MemoTextFindFormModule };
