@@ -389,8 +389,6 @@ import { ApprGroupsRequestDTO } from './dto/apprGroupsRequestDTO.model';
 import { ApprGroupsOverviewResponseDTO } from './dto/apprGroupsOverviewResponseDTO.model';
 import { ListDMDocumentsResponseDTO } from './dto/listDmDocumentsResponseDTO.model';
 import { ListDMDocumentsRequestDTO } from './dto/listDmDocumentsRequestDTO.model';
-import { AmObjectiveCommentsRequestDTO } from './dto/amObjectiveCommentsRequestDTO.model';
-import { AmObjectiveCommentsResponseDTO } from './dto/amObjectiveCommentsResponseDTO.model';
 import { FindStandardTextRequestDTO } from './dto/findStandardTextRequestDTO.model';
 import { FindStandardTextResponseDTO } from './dto/findStandardTextResponseDTO.model';
 import { FindCustomElementsRequestDTO } from './dto/findCustomElementsRequestDTO.model';
@@ -1543,7 +1541,7 @@ export class AngularDataService {
     saveAmObjectiveComment(params: AmObjectiveCommentSaveRequestDTO) {
         return this.doPut<AmObjectiveCommentSaveResponseDTO>('audit/saveAmObjectiveComment', params);
     }
- findDmDocumentList(params: ListDMDocumentsRequestDTO) {
+    findDmDocumentList(params: ListDMDocumentsRequestDTO) {
         return this.doPut<ListDMDocumentsResponseDTO>('find/dmDocuments', params).pipe(map(response => response.body));
     }
 
@@ -1562,8 +1560,9 @@ export class AngularDataService {
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
 
-}
- getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
+    }
+    
+    getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
         return this.doPut<InspectionSkillLevelResponseDTO>('find/getInspectionSkillLevelList', params).pipe(
             map(response => response.body)
         );
