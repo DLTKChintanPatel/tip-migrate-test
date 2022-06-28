@@ -1,4 +1,4 @@
-// LINT_TAG C957014FEB5F3630CA8217B35CF8474AA103E9ECCFE0D65CD01F14EB9CF232E4
+// LINT_TAG E0D953F64EBF5443108E9FA2FFB06B09C655D7AA286FD0D4A3C60F5059ECEBCC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4058,14 +4058,14 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
         }
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartCritCode())) {
+        if (isEligibleForValidation(rec, riSetup.getAppliesToSiPartCritCode())) {
             validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
             resultPair = validationService.validatePartCriticality(rec.getPartCriticalityCode(), businessUnit, validationType);
             addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
         }
 
 
-        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartGroup())) {
+        if (isEligibleForValidation(rec, riSetup.getAppliesToSiPartGroup())) {
             validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
             resultPair = validationService.validatePartGroup(rec.getPartGroup(), buList, validationType);
             addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
@@ -10821,5 +10821,15 @@ public class ReceivingInspectionService {
         } else {
             return true;
         }
+    }
+
+    private boolean isEligibleForValidation(RiRecord rec, String appliesToSiField) {
+        boolean response;
+        if ("S".equals(rec.getInspOrigin())) {
+            response = "T".equals(appliesToSiField);
+        } else {
+            response = !"O".equals(rec.getIitype());
+        }
+        return response;
     }
 }
