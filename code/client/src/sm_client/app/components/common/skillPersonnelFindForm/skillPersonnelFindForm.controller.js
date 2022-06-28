@@ -1,6 +1,7 @@
-// LINT_TAG A0312B4AC2B6120169647ADC4D07C1D7D9F9DAD898E3A9A009E45D136919730D
+// LINT_TAG F46AFE255AE7CB94984E45DECAE8201C453DB0A41AA3531F61375C81F23BBCC
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
@@ -123,9 +124,15 @@ class SkillPersonnelFindFormController {
                 "caption":   lang.LOGINID,
             },
             {
-                "alignment": 'center',
-                "dataField": 'skillLevel',
-                "caption":   lang.SKILL_LEVEL,
+                "alignment":    'center',
+                "dataField":    'skillLevel',
+                "caption":      lang.SKILL_LEVEL,
+                "cellTemplate": (container, options) => {
+                    container[0].innerText = options.data.skillLevel;
+                    if (skillParams.isFromSfeDashboard && skillInit.isSkillExpired(options.data.dateSkillExpires)) {
+                        container.addClass('tip-red-background');
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -146,11 +153,21 @@ class SkillPersonnelFindFormController {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
                 "caption":   lang.DATE_SKILL_EXPIRED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang.DATE_SKILL_EXTENDED,
             }
 
         ];
 
         return this.columns;
+    }
+
+    isSkillExpired(dateSkillExpires) {
+        let currentDate = moment();
+        return moment(dateSkillExpires).isBefore(currentDate);
     }
 
     skillPersonnelGridClickOK() {
@@ -177,9 +194,10 @@ class SkillPersonnelFindFormController {
     findSkillPersonnel() {
         this.skillPersonnelListGridData = [];
         let params = {
-            "skillLevel":    skillParams.skillLevel,
-            "businessUnit":  skillParams.businessUnit,
-            "operationType": skillParams.operationType
+            "skillLevel":         skillParams.skillLevel,
+            "businessUnit":       skillParams.businessUnit,
+            "operationType":      skillParams.operationType,
+            "isFromSfeDashboard": skillParams.isFromSfeDashboard
         };
         this.dataService.findSkillPersonnelList(params).then(data =>{
             if (data.data.message) {
@@ -193,14 +211,16 @@ class SkillPersonnelFindFormController {
     }
 }
 
-export function openSkillPersonnelFindForm(pageScope, skillsRequired, businessUnit, operationType) {
+export function openSkillPersonnelFindForm(pageScope, params) {
     self = this;
     parentScope = pageScope;
-    skillParams = {
-        "skillLevel":    skillsRequired,
-        "businessUnit":  businessUnit,
-        "operationType": operationType
-    };
+    skillParams = {};
+    if (params) {
+        skillParams.skillLevel =    params.skillsRequired;
+        skillParams.businessUnit =  params.businessUnit;
+        skillParams.operationType = params.operationType;
+        skillParams.isFromSfeDashboard = params.isFromSfeDashboard;
+    }
     skillInit.initialize();
 }
 
