@@ -7,6 +7,7 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { SkillPersonnelDataDTO } from 'src/sm_client/app/common/dataservice/dto/skillPersonnelDataDTO.model';
 
 @Component({
   selector: 'tip-skill-personnel-find-form',
@@ -24,7 +25,7 @@ export class SkillPersonnelFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<SkillPersonnelDataDTO> = {};
     @ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     

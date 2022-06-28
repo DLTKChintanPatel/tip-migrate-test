@@ -1560,7 +1560,7 @@ export class AngularDataService {
     }
 
     copyAttachments(params:AttachmentCopyRequestDTO) {
-        return this.doPut<AttachmentCopyRequestDTO>('copyAttachments',params).pipe(
+        return this.doPut<number>('copyAttachments',params).pipe(
             map(response => response.body),
         );
     }

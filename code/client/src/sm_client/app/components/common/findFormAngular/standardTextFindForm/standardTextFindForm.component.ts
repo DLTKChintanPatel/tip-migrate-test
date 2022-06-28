@@ -11,6 +11,8 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { StandardRemarkDTO } from 'src/sm_client/app/common/dataservice/dto/standardRemarkDTO.model';
 
 @Component({
   selector: 'tip-standard-text-find-form',
@@ -19,8 +21,8 @@ import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachmen
 
 export class StandardTextFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() businessUnit: string = "PRD";
-    @Input() module: string = "appliesToAmResult";
+    @Input() businessUnit: string;
+    @Input() module: string;
     @Output() onOkClicked= new EventEmitter<StandardTextFindFormOkClickEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -28,11 +30,11 @@ export class StandardTextFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<StandardRemarkDTO> = {};
     editorConfig: Properties;
     attachmentSettings: TipAttachmentSettings;
     memoText: string;
-    copyToAttachmentDTO: any;
+    copyToAttachmentDTO: AttachmentRequestDTO;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -103,7 +105,7 @@ export class StandardTextFindFormComponent implements OnInit {
     }
 
     copyAttachments() {
-        var copyAttachmentsDTO = {
+        const copyAttachmentsDTO = {
             "copyFromAttachmentDTO": {
                 "moduleType": this.attachmentSettings.moduleType,
                 "rStatus": "A",
@@ -151,8 +153,8 @@ export class StandardTextFindFormComponent implements OnInit {
 
         if(this.attachmentSettings.attachmentGrp ) {
             this.copyAttachments().subscribe(res => {
-                if(res.copyToAttachmentDTO) {
-                 okClickEvent.attachmentGrp = res.copyFromAttachmentDTO.attachmentGrp;
+                if(res) {
+                 okClickEvent.attachmentGrp = res;
                  okClickEvent.attachmentGrpUpdated = true;
                 }
                 this.onOkClicked.emit(okClickEvent);

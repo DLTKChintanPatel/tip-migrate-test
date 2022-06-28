@@ -13,6 +13,7 @@ import { MfgPlanFindFormComponent } from '../mfgPlanFindForm/mfgPlanFindForm.com
 import { FindFormSaveQueryComponent } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
 import lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 
 
 @Component({
@@ -30,7 +31,7 @@ export class OperationFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GOperation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(FindFormSaveQueryComponent) saveQueryFindForm : FindFormSaveQueryComponent;

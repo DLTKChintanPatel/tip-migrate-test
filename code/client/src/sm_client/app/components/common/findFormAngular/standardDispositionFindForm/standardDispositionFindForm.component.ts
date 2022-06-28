@@ -11,6 +11,8 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FindFormTextAttachmentUtils } from '../findForm/findFormTextAttachment/findFormTextAttachment.utils';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
 
 
 @Component({
@@ -27,7 +29,7 @@ export class StandardDispositionFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GStandardDisp> = {};
 
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -35,7 +37,7 @@ export class StandardDispositionFindFormComponent implements OnInit {
     editorConfig: Properties;
     attachmentSettings: TipAttachmentSettings;
     memoText: string;
-    copyToAttachmentDTO: any;
+    copyToAttachmentDTO: AttachmentRequestDTO;
 
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
@@ -145,8 +147,8 @@ export class StandardDispositionFindFormComponent implements OnInit {
 
         if(this.attachmentSettings.attachmentGrp ) {
             this.copyAttachments().subscribe(res => {
-            if(res.copyToAttachmentDTO) {
-                 okClickEvent.attachmentGrp = res.copyToAttachmentDTO.attachmentGrp;
+            if(res) {
+                 okClickEvent.attachmentGrp = res;
                  okClickEvent.attachmentGrpUpdated = true;
                 }
                 this.onOkClicked.emit(okClickEvent);
