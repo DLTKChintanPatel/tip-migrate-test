@@ -793,7 +793,7 @@
 		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
 				[ngClass]="{'tipui-checkbox-label-required':element.isRequired}" siblingSelectorToNegate="#{{element.id}}" 
-				extraSpace="{{element.isRequired ? '12': '0'}}">
+				extraSpace="{{element.isRequired ? 12: 0}}">
 			</tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<input id="{{element.id}}" type="checkbox" [(ngModel)]="element.dataSource[element.bindValue]" [readonly]="element.isReadOnly" 
@@ -816,7 +816,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
-				extraSpace="{{element.isRequired ? '49': '37'}}">
+				extraSpace="{{element.isRequired ? 49: 37}}">
 			</tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<dx-check-box id="{{element.id}}" [(value)]="checkBoxValue" (onValueChanged)="checkBoxToggled($event)" 

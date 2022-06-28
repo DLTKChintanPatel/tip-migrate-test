@@ -15,9 +15,10 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() parentSelector: string;
     @Input() lang: Map<string, string>;
     @Input() siblingSelectorToNegate: string;
-    @Input() extraSpace: string;
+    @Input() extraSpace: number;
     @Input() alternateLabelId: string;
     @Input() fontClass: string;
+    
     name: string;
     editable: boolean;
     sortableParent: any;

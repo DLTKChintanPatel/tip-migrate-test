@@ -1,0 +1,9 @@
+<textarea
+    #textAreaElement
+    class="tip-auto-growable-textbox {{className ? className : ''}}"
+    rows="1"
+    [value]="textValue"
+    (ngModelChange)="check(true)"
+    (blur)="focusOut()"
+    (keypress)="blurOnEnter && $event.keyCode == 13 && $event.preventDefault() && focusOut()">
+</textarea>
