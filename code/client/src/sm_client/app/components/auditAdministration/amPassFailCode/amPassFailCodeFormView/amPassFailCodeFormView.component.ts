@@ -10,7 +10,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
-import { AmPassFailCodeSaveRequestDTO } from '../../../../common/dataservice/dto/AmPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 

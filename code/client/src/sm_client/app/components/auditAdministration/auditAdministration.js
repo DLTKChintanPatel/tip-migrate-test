@@ -14,7 +14,7 @@ import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
-import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
+// import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
 import amEscalation from './amEscalation/amEscalation';
 // import amPassFailCode from './amPassFailCode/amPassFailCode';
@@ -28,7 +28,7 @@ let auditadministration = angular.module('app.auditadministration', [
         auditScheduleReport.name,
         auditScheduleCalendarReport.name,
         amType.name,
-        auditObjectiveComments.name,
+        // auditObjectiveComments.name,
         amEscalation.name,
         // amPassFailCode.name
 ])

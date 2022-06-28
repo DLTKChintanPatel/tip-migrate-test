@@ -373,10 +373,14 @@ import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListReques
 import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
 import { AuditFindFormRequestDTO } from './dto/auditFindFormRequestDTO.model';
 import { AuditFindFormResponseDTO } from './dto/auditFindFormResponseDTO.model';
-import { AmPassFailCodesRequestDTO } from './dto/AmPassFailCodesRequestDTO.model';
-import { AmPassFailCodesResponseDTO } from './dto/AmPassFailCodesResponseDTO.model';
-import { AmPassFailCodeSaveRequestDTO } from './dto/AmPassFailCodeSaveRequestDTO.model';
-import { AmPassFailCodeSaveResponseDTO } from './dto/AmPassFailCodeSaveResponseDTO.model';
+import { AmPassFailCodesRequestDTO } from './dto/amPassFailCodesRequestDTO.model';
+import { AmPassFailCodesResponseDTO } from './dto/amPassFailCodesResponseDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from './dto/amPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveResponseDTO } from './dto/amPassFailCodeSaveResponseDTO.model';
+import { AmObjectiveCommentsRequestDTO } from './dto/amObjectiveCommentsRequestDTO.model';
+import { AmObjectiveCommentsResponseDTO } from './dto/amObjectiveCommentsResponseDTO.model';
+import { AmObjectiveCommentSaveRequestDTO } from './dto/amObjectiveCommentSaveRequestDTO.model';
+import { AmObjectiveCommentSaveResponseDTO } from './dto/amObjectiveCommentSaveResponseDTO.model';
 import { FindAssigneeRequestDTO } from './dto/findAssigneeRequestDTO.model';
 import { FindAssigneeResponseDTO } from './dto/findAssigneeResponseDTO.model';
 import { validationAssignToDataResponseDTO } from './dto/validationAssignToDataResponseDTO.model';
@@ -1510,5 +1514,13 @@ export class AngularDataService {
     }
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
+    }
+
+    getObjectiveComments(params: AmObjectiveCommentsRequestDTO) {
+        return this.doPut<AmObjectiveCommentsResponseDTO>('audit/amObjectiveComments', params);
+    }
+
+    saveAmObjectiveComment(params: AmObjectiveCommentSaveRequestDTO) {
+        return this.doPut<AmObjectiveCommentSaveResponseDTO>('audit/saveAmObjectiveComment', params);
     }
 }

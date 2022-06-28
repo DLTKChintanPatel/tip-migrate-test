@@ -1,0 +1,47 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record"
+    (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <!-- Add all formView fields here -->
+    <div id="" class="white-bk">
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="30" class="form-control" [disabled]="readOnly || record.rStatus == 'I'"
+                        [(ngModel)]="record.shortDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        autocomplete="off" name="none"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:0')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input type="text" maxlength="40" class="form-control" readonly [(ngModel)]="record.whoModified"
+                        name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:1')">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input type="datetime" class="form-control" readonly [(ngModel)]="record.dateModified"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:2')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" maxlength="40" class="form-control" readonly [(ngModel)]="record.businessUnit"
+                        name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:3')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{vari[0].COMMENTS}}</label>
+                <dx-html-editor #commentsHtmlEditor [(value)]="record.memoText" [readOnly]="isMemoTextReadOnly()"></dx-html-editor>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>

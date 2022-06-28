@@ -148,6 +148,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
   AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
 
+  // AM > Audit Objective Comments
+  AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
+  AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

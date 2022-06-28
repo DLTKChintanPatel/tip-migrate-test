@@ -102,7 +102,7 @@ import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
-import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
+// import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
@@ -305,7 +305,7 @@ export default angular.module('app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
-    'app.auditobjectivecomments',
+    // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     'app.amescalation',
     'app.riparameters',
