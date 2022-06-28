@@ -1,4 +1,4 @@
-// LINT_TAG C247526FBBFB0817576125635A9AD4E2FEFFD4A7885623B7677452C9D7F3B632
+// LINT_TAG DB5BB84B5FF4EE8AEB31CB44B3B6871BFC00434A592822B132FD227E32451265
 
 'use strict';
 import angular from 'angular';
@@ -21,25 +21,25 @@ import amEscalation from './amEscalation/amEscalation';
 import 'angular-ui-sortable';
 
 let auditadministration = angular.module('app.auditadministration', [
-        'ui.router',
-        'ui.bootstrap',
-        amToCaRelationReport.name,
-        auditCompletionReport.name,
-        auditScheduleReport.name,
-        auditScheduleCalendarReport.name,
-        amType.name,
-        auditObjectiveComments.name,
-        amEscalation.name,
-        // amPassFailCode.name
+    'ui.router',
+    'ui.bootstrap',
+    amToCaRelationReport.name,
+    auditCompletionReport.name,
+    auditScheduleReport.name,
+    auditScheduleCalendarReport.name,
+    amType.name,
+    auditObjectiveComments.name,
+    amEscalation.name,
+    // amPassFailCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.auditadministration', {
-                abstract: true,
-                url: '/auditadministration',
-                template: '<auditadministration></auditadministration>'
+                "abstract": true,
+                "url":      '/auditadministration',
+                "template": '<auditadministration></auditadministration>'
             });
     })
     .directive('auditadministration', auditAdministrationComponent)

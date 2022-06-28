@@ -10,7 +10,7 @@ import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.mod
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
 import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
-import { defer, Observable, throwError } from 'rxjs';
+import { defer, Observable, of, throwError } from 'rxjs';
 import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeListRequestDTO.model';
 import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
@@ -322,11 +322,11 @@ import { GTaskPlanTemplatesResponseDTO } from './dto/gTaskPlanTemplatesResponseD
 import { GtTypeRequestDTO } from './dto/gtTypeRequestDTO.model';
 import { GtTypeResponseDTO } from './dto/gtTypeResponseDTO.model';
 import { TrainingTypeListRequestDTO } from './dto/trainingTypeListRequestDTO.model';
+import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.mode';
 import { FindFormCorrectiveActionRequestDTO } from './dto/findFormCorrectiveActionRequestDTO.model';
 import { FindFormCorrectiveActionListResponseDTO } from './dto/findFormCorrectiveActionListResponseDTO.model';
 import { GetGWorkOrderOperationStepsListRequestDTO } from './dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { GetGWorkOrderOperationStepsListResponseDTO } from './dto/getGWorkOrderOperationStepsListResponseDTO.model';
-// import { TrainingTypeListResponseDTO } from './dto/trainingTypeListResponseDTO.model.ts';
 import { GetTmJobCodeListRequestDTO } from './dto/getTmJobCodeListRequestDTO.model';
 import { GetTmJobCodeListResponseDTO } from './dto/getTmJobCodeListResponseDTO.model';
 import { KeywordRequestDTO } from './dto/keywordRequestDTO.model';
@@ -391,6 +391,22 @@ import { FindStandardTextRequestDTO } from './dto/findStandardTextRequestDTO.mod
 import { FindStandardTextResponseDTO } from './dto/findStandardTextResponseDTO.model';
 import { FindCustomElementsRequestDTO } from './dto/findCustomElementsRequestDTO.model';
 import { FindCustomElementsResponseDTO } from './dto/findCustomElementsResponseDTO.model';
+import { FindFormInspectionSkillLevelRequestDTO } from './dto/findFormInspectionSkillLevelRequestDTO.model';
+import { InspectionSkillLevelResponseDTO } from './dto/inspectionSkillLevelResponseDTO.model';
+import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignRequestDTO.model';
+import { FindFormSerialAssignResponseDTO } from './dto/findFormSerialAssignResponseDTO.model';
+import { GtCommCodeReponseListDTO } from './dto/gtCommCodeReponseListDTO.model';
+import { GtCommCodeRequestDTO } from './dto/gtCommCodeRequestDTO.model';
+import { FindOperationRequestDTO } from './dto/findOperationRequestDTO.model';
+import { FindOperationResponseDTO } from './dto/findOperationResponseDTO.model';
+import { GridConfigDTO } from './dto/gridConfigDTO.model';
+import { GridConfigUpdateResponseDTO } from './dto/gridConfigUpdateResponseDTO.model';
+import { AttachmentCopyRequestDTO } from './dto/attachmentCopyRequestDTO.model';
+import { GridLayoutDTO } from './dto/gridLayoutDTO.model';
+import { GridConfigListDTO } from './dto/gridConfigListDTO.model';
+import { GridConfigDeleteResponseDTO } from './dto/gridConfigDeleteResponseDTO.model';
+import { GridConfigDeleteRequestDTO } from './dto/gridConfigDeleteRequestDTO.model';
+import { GetGridLayoutRequestDTO } from './dto/getGridLayoutRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -398,7 +414,7 @@ import { FindCustomElementsResponseDTO } from './dto/findCustomElementsResponseD
 
 export class AngularDataService {
     dataService: DataService;
-
+    gridLayoutConfigCache: any = {};
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1389,11 +1405,6 @@ export class AngularDataService {
         return this.doPut<GetGWorkOrderOperationStepsListResponseDTO>('find/getWorkOrderOperationStepsListFindForm', params).pipe(map(response => response.body));
     }
 
-    // getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
-    //     return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
-    //         map(response => response.body)
-    //     );
-    //  }
     getTmJobCodeList(params: GetTmJobCodeListRequestDTO) {
         return this.doPut<GetTmJobCodeListResponseDTO>('tm/getTmJobCodeList', params).pipe(map(response => response.body));
     }
@@ -1411,8 +1422,7 @@ export class AngularDataService {
     getPreventionControlList(params: PreventionControlListRequestDTO) {
         return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
     }
-
-    getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
+ getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
         return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
     }
 
@@ -1521,8 +1531,7 @@ export class AngularDataService {
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
     }
-
-    findDmDocumentList(params: ListDMDocumentsRequestDTO) {
+ findDmDocumentList(params: ListDMDocumentsRequestDTO) {
         return this.doPut<ListDMDocumentsResponseDTO>('find/dmDocuments', params).pipe(map(response => response.body));
     }
 
@@ -1540,5 +1549,126 @@ export class AngularDataService {
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
+
+}
+ getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
+        return this.doPut<InspectionSkillLevelResponseDTO>('find/getInspectionSkillLevelList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findSerialAssignList(params: FindFormSerialAssignRequestDTO) {
+        return this.doPut<FindFormSerialAssignResponseDTO>('find/getSerialAssign', params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    listProcedureCode(params: GtCommCodeRequestDTO) {
+        return this.doPut<GtCommCodeReponseListDTO>("cm/getProcedureCode", params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findOperationList(params:FindOperationRequestDTO) {
+        return this.doPut<FindOperationResponseDTO>('find/findOperationList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
+        return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getStandardRemarkMemo(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('memo', params, true).pipe(
+            map(response => response.body)
+        );
+    }
+
+    copyAttachments(params:AttachmentCopyRequestDTO) {
+        return this.doPut<number>('copyAttachments',params).pipe(
+            map(response => response.body),
+        );
+    }
+    
+    
+    updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
+        if (gridSetting.selectedRowKeys) {
+            delete gridSetting.selectedRowKeys;
+        }
+
+        const settings = JSON.stringify(gridSetting);
+        const params = {
+            "loginId":         user.getLoginId(),
+            "businessUnit":    user.getUserData().businessUnit,
+            "screenName":      gridName,
+            "gUserSettingsPk": gUserSettingsPk,
+            "configName":      configName,
+            "ldata":           settings,
+            "isPublic":        isPublic,
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
+        };
+        this.gridLayoutConfigCache = {};
+        return this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
+            map(response => response.body)
+        )
+    }
+
+
+
+    getGridLayout(user, gridName, configName) {
+        if (gridName) {
+            const params = {
+                "loginId":    user ? user.getLoginId() : null,
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName
+            };
+
+            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body),
+                map(data => {
+                    if(data.ldata) return JSON.parse(data.ldata);
+                    else return {};
+                })
+            );
+        } else {
+            return of({});
+        }
+    }
+
+    getGridLayoutConfigList(params: GetGridLayoutRequestDTO) {
+      
+        if (params.screenName) {
+            let key = JSON.stringify(params);
+            if (this.gridLayoutConfigCache[key]) {
+               return of(lodash.cloneDeep(this.gridLayoutConfigCache[key]))
+            } else {
+               return this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(
+                    map(response => {
+                        return response.body;
+                    }),
+                    map(data => {
+                        this.gridLayoutConfigCache[key] = data.gridConfigs;
+                        return data.gridConfigs;
+                    })
+                );
+            }
+        } else {
+            return of();
+        }
+        return of();
+    }
+
+deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
+        this.gridLayoutConfigCache = {};
+        return this.doPut<GridConfigDeleteResponseDTO>('deleteGridConfig', params, true).pipe(
+            map(response => response.body)
+        );
     }
 }
+
+
