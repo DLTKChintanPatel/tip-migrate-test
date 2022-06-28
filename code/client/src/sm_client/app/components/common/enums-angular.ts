@@ -148,6 +148,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
   AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
 
+  // MD > Task Code
+  MD_TASK_CODE_GRID_CONTAINER = 'mdTaskCodeGridContainer',
+  MD_TASK_CODE_GRID_GENERIC_NAME = 'mdTaskCodeGridGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

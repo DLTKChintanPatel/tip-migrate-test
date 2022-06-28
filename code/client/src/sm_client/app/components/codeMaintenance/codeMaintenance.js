@@ -35,7 +35,7 @@ import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
-import mdTaskCode from './mdTaskCode/mdTaskCode';
+// import mdTaskCode from './mdTaskCode/mdTaskCode';
 import changeClassification from './changeClassification/changeClassification';
 import changePriority from './changePriority/changePriority';
 
@@ -134,7 +134,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     manufacturerSite.name,
     sourceCode.name,
     repairOrder.name,
-    mdTaskCode.name,
+    // mdTaskCode.name,
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
