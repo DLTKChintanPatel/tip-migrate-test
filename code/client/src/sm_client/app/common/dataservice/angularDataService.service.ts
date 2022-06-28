@@ -389,6 +389,8 @@ import { AmObjectiveCommentsRequestDTO } from './dto/amObjectiveCommentsRequestD
 import { AmObjectiveCommentsResponseDTO } from './dto/amObjectiveCommentsResponseDTO.model';
 import { FindStandardTextRequestDTO } from './dto/findStandardTextRequestDTO.model';
 import { FindStandardTextResponseDTO } from './dto/findStandardTextResponseDTO.model';
+import { FindCustomElementsRequestDTO } from './dto/findCustomElementsRequestDTO.model';
+import { FindCustomElementsResponseDTO } from './dto/findCustomElementsResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1534,5 +1536,9 @@ export class AngularDataService {
 
     getMemoText(params: MemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(map(response => response.body));
+    }
+
+    findCustomElement(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
     }
 }
