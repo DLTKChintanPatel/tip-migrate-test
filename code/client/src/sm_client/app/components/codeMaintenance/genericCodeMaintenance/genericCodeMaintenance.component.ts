@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 	templateUrl: './genericCodeMaintenance.html'
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-	@Input() titleLabel: string;
+	@Input() title: string;
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
 

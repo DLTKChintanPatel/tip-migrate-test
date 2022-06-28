@@ -383,6 +383,14 @@ import { validationAssignToDataResponseDTO } from './dto/validationAssignToDataR
 import { NcBaseDTO } from './dto/ncBaseDTO.model';
 import { ApprGroupsRequestDTO } from './dto/apprGroupsRequestDTO.model';
 import { ApprGroupsOverviewResponseDTO } from './dto/apprGroupsOverviewResponseDTO.model';
+import { ListDMDocumentsResponseDTO } from './dto/listDmDocumentsResponseDTO.model';
+import { ListDMDocumentsRequestDTO } from './dto/listDmDocumentsRequestDTO.model';
+import { AmObjectiveCommentsRequestDTO } from './dto/amObjectiveCommentsRequestDTO.model';
+import { AmObjectiveCommentsResponseDTO } from './dto/amObjectiveCommentsResponseDTO.model';
+import { FindStandardTextRequestDTO } from './dto/findStandardTextRequestDTO.model';
+import { FindStandardTextResponseDTO } from './dto/findStandardTextResponseDTO.model';
+import { FindCustomElementsRequestDTO } from './dto/findCustomElementsRequestDTO.model';
+import { FindCustomElementsResponseDTO } from './dto/findCustomElementsResponseDTO.model';
 import { FindFormInspectionSkillLevelRequestDTO } from './dto/findFormInspectionSkillLevelRequestDTO.model';
 import { InspectionSkillLevelResponseDTO } from './dto/inspectionSkillLevelResponseDTO.model';
 import { FindFormSerialAssignRequestDTO } from './dto/findFormSerialAssignRequestDTO.model';
@@ -1511,6 +1519,7 @@ export class AngularDataService {
     findAssigneeList(params: FindAssigneeRequestDTO) {
         return this.doPut<FindAssigneeResponseDTO>('find/Assignee', params).pipe(map(response => response.body));
     }
+    
     validateAssignToData(params: NcBaseDTO, hideLoadPanel?) {
         if (hideLoadPanel) {
             return this.doPut<validationAssignToDataResponseDTO>('nc/validateAssignTo', params, hideLoadPanel).pipe(map(response => response.body));
@@ -1518,12 +1527,31 @@ export class AngularDataService {
             return this.doPut<validationAssignToDataResponseDTO>('nc/validateAssignTo', params).pipe(map(response => response.body));
         }
     }
+
     getApprGroupsIds(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>('ac/getApprGroupsIds', params).pipe(map(response => response.body));
     }
+ findDmDocumentList(params: ListDMDocumentsRequestDTO) {
+        return this.doPut<ListDMDocumentsResponseDTO>('find/dmDocuments', params).pipe(map(response => response.body));
+    }
 
+    findMemoTextListAM(params: AmObjectiveCommentsRequestDTO) {
+        return this.doPut<AmObjectiveCommentsResponseDTO>('audit/amObjectiveComments', params).pipe(map(response => response.body));
+    }
 
-    getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
+    findStandardText(params: FindStandardTextRequestDTO) {
+        return this.doPut<FindStandardTextResponseDTO>('find/findStandardText', params).pipe(map(response => response.body));
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(map(response => response.body));
+    }
+
+    findCustomElement(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
+
+}
+ getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
         return this.doPut<InspectionSkillLevelResponseDTO>('find/getInspectionSkillLevelList', params).pipe(
             map(response => response.body)
         );
@@ -1654,8 +1682,4 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
         );
     }
 
-
-}
-
- 
 

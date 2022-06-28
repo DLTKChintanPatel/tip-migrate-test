@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
 
 @Component({
   selector: 'tip-approval-ids',
@@ -17,8 +18,8 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class ApprovalIdsComponent implements OnInit {
 	@Input() lang: any;
     @Input() personOnlyFindForm: boolean;
-    @Input() fromModuleScreen: any;
-    @Input() parentType: any;
+    @Input() fromModuleScreen: string;
+    @Input() parentType: string;
     @Input() showCCLoginFld: boolean;
     @Input() parentScope: any;
     @Input() isApproval: boolean;
@@ -32,10 +33,10 @@ export class ApprovalIdsComponent implements OnInit {
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    newWhoResp: any;
-    appGroup: any;
-    reassignComntText: any;
-    ccLoginId: any;
+    newWhoResp: string;
+    appGroup: GApprGroups;
+    reassignComntText: string;
+    ccLoginId: string;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
@@ -83,103 +84,31 @@ export class ApprovalIdsComponent implements OnInit {
         return result;
     }
 
-    getAppIds() {
-        this.gridInfo.gridData = [];
+    getAppIds(appGroup?) {
+        return new Promise<string>((resolve)=>{ 
+            if (appGroup) this.appGroup = appGroup;
+            this.gridInfo.gridData = [];
 
-        let params = {
-            "approvalGroup": this.appGroup.approvalGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "module":        this.getModuleForScreenName(this.fromModuleScreen),
-            "approval":      this.isApproval
-        };
-        this.angularDataService.getApprGroupsIds(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.approvalGroupRelOverview;
-            }
+            let params = {
+                "approvalGroup": this.appGroup.approvalGroup,
+                "businessUnit":  this.userData.businessUnit,
+                "module":        this.getModuleForScreenName(this.fromModuleScreen),
+                "approval":      this.isApproval
+            };
+            this.angularDataService.getApprGroupsIds(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.approvalGroupRelOverview;
+                }
+                resolve('');
+            });
         });
     }
 
-    reassign() {
-        switch (this.fromModuleScreen) {
-            case "NC":
-            case "NC_APPROVALS":
-            case "NC_APPROVALS_NO_DEFAULT":
-                this.parentScope.reassignNc(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-            case "CH":
-            case "CH_APPROVALS":
-                this.parentScope.reassignCh(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-            case "CA":
-                this.parentScope.reassignCa(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-            case "AM":
-                this.parentScope.reassignAm(this.newWhoResp, this.reassignComntText);
-                break;
-            case "SI":
-                this.parentScope.reassignSi(this.newWhoResp, this.reassignComntText);
-                break;
-            case "DM_CATEGORY_APPROVALS_NOTIFICATION":
-                this.parentScope.reassignPersonGroup(this.newWhoResp, this.reassignComntText);
-                break;
-            case "PLANNING_APPROVAL_TYPE":
-                this.parentScope.reassignPersonGroup(this.newWhoResp, this.reassignComntText);
-                break;
-            case "MASS_CA_NC_COMM":
-                this.parentScope.setAssignToValue(this.newWhoResp);
-                break;
-            case "APQ":
-                this.parentScope.reassignApq(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-            case "RSK":
-                this.parentScope.reassignRsk(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-            case "FME":
-                this.parentScope.reassignFme(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-            case "CM":
-                this.parentScope.reassignCm(this.newWhoResp, this.reassignComntText, this.ccLoginId);
-                break;
-        }
-    }
-
     approvalIdsOkClick() {
-        let assigneeRowData:any = this.findFormGridComponent.getSelectedRows();
-        this.findFormComponent.hideFindForm();
-        if (assigneeRowData) {
-            this.newWhoResp = assigneeRowData.loginid;
-            switch (this.fromModuleScreen) {
-                case "NC_APPROVALS":
-                case "NC_APPROVALS_NO_DEFAULT":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
-                        this.parentScope.createNCApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
-                    }
-                    break;
-                case "CH_APPROVALS":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
-                        this.parentScope.createCHApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
-                    }
-                    break;
-                case "CA_APPROVALS":
-                case "CA_APPROVALS_NO_DEFAULT":
-                    if (this.parentScope.addApprovalGrp || this.parentScope.isCreateApprovalGroup) {
-                        this.parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
-                    }
-                    break;
-                case "MASS_CA_NC_COMM":
-                    this.parentScope.setAssignToValue(this.newWhoResp);
-                    break;
-                case "RI_ASSIGN":
-                    this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
-                    break;
-                default:
-                    this.reassign();
-                    break;
-            }
-        }
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     approvalIdsCancelClick() {
