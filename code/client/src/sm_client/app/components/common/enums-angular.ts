@@ -152,6 +152,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
   AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
 
+  // FME > Detection Control 
+  DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
+  DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

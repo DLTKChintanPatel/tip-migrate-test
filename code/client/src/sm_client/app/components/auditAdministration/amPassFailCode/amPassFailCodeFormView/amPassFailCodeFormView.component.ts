@@ -52,20 +52,22 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
     }
 
     validationCheck() {
-        let result = false;
+        let result = true;
         if (this.record) {
             let rec = this.record;
-            rec.pfCode = rec.pfCode.toUpperCase();
+            rec.pfCode = rec.pfCode?.toUpperCase();
             if (!rec.pfCode) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_PASSFAIL_TO_CONTINUE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#passOrFailCode').focus();
                 });
-                result = true;
+                result = false;
+                return result;
             }
             if (!rec.pfCodeStatus) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_STATUS_TO_CONTINUE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                result = true;
+                result = false;
+                return result;
             }
         }
         return result;
@@ -73,39 +75,37 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     saveData() {
         if (this.validationCheck()) {
-            return;
+            let params: AmPassFailCodeSaveRequestDTO = {
+                "pfCode": this.record.pfCode,
+                "pfCodeDesc": this.record.pfCodeDesc,
+                "pfCodeStatus": this.record.pfCodeStatus,
+                "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
+                "amPfCodesPk": this.record.amPfCodesPk,
+                "businessUnit": this.userData.businessUnit,
+                "reactivate": false
+            };
+            this.amPassFailCodeFormViewService.saveAmPassFailCode(params).subscribe(data => {
+                $log.info("saveAmPassFailCode result: ", data);
+                if (data?.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $('#passOrFailCode').focus();
+                    });
+                } else if (data?.amPfCodesRec) {
+                    this.updateRecordInGrid(data.amPfCodesRec);
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(data.amPfCodesRec);
+                    this.domain.clearFlags();
+                }
+            });
         }
-        let params  : AmPassFailCodeSaveRequestDTO = {
-            "pfCode": this.record.pfCode,
-            "pfCodeDesc": this.record.pfCodeDesc,
-            "pfCodeStatus": this.record.pfCodeStatus,
-            "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
-            "amPfCodesPk": this.record.amPfCodesPk,
-            "businessUnit": this.userData.businessUnit,
-            "reactivate": false
-        };
-        this.amPassFailCodeFormViewService.saveAmPassFailCode(params).subscribe(data => {
-            $log.info("saveAmPassFailCode result: ", data);
-            if (data?.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#passOrFailCode').focus();
-                });
-            } else if (data?.amPfCodesRec) {
-                this.updateRecordInGrid(data.amPfCodesRec);
-                this.codeMaintenanceFormViewComponent.changeRecordTo(data.amPfCodesRec);
-                this.domain.clearFlags();
-
-            }
-        });
     }
 
     updateRecordInGrid(amPfCodeRecord: any) {
         this.domain.setCurrentSelectedRecord(amPfCodeRecord);
         
         let originalGridData = this.domain.getOriginalGridData();
-        let index = originalGridData.findIndex(item => item.pfCode == amPfCodeRecord.pfCode);
+        let index = originalGridData.findIndex(item => item.amPfCodesPk == amPfCodeRecord.amPfCodesPk);
         if (index != -1) {
             originalGridData[index] = amPfCodeRecord;
         } else {
@@ -114,7 +114,7 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
         this.domain.setOriginalGridData(originalGridData);
 
         let currentGridResults = this.domain.getCurrentGridResults();
-        index = currentGridResults.findIndex(item => item.pfCode == amPfCodeRecord.pfCode);
+        index = currentGridResults.findIndex(item => item.amPfCodesPk == amPfCodeRecord.amPfCodesPk);
         if (index != -1) {
             currentGridResults[index] = amPfCodeRecord;
         } else {

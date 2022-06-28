@@ -120,6 +120,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
 
     getNewRecord(userData: any) {
         return {
+            "businessUnit": userData.businessUnit,
             "whoModified": userData.loginId
         };
     }

@@ -417,6 +417,8 @@ import {TCMInventoryListFindFormResponseDTO} from "./dto/tcmInventoryListFindFor
 import {TCMInventoryFindFormQueryRequestDTO} from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
 import {TcmInventoryStatusByStatusTypeRequestDTO} from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import {TcmInventoryStatusByStatusTypeResponseDTO} from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
+import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
+import { DetectionControlUpdateResponseDTO } from './dto/detectionControlUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1270,6 +1272,10 @@ export class AngularDataService {
 
     getDetectionControlList(params: DetectionControlListRequestDTO) {
         return this.doPut<DetectionControlListResponseDTO>('cm/getDetectionControlList', params).pipe(map(response => response.body));
+    }
+
+    saveUpdateDetectionControl(params: DetectionControlUpdateRequestDTO) {
+        return this.doPut<DetectionControlUpdateResponseDTO>('cm/updateSaveDetectionControl', params);
     }
 
     findSupplierList(params: FindSupplierRequestDTO) {

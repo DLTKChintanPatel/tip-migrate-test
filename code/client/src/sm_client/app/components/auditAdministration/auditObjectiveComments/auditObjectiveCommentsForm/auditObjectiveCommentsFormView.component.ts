@@ -76,20 +76,21 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     }
 
     validationCheck() {
-        let result = false;
-        if (this.record) {
+        let result = true;
+        if (this.record ) {
             let rec = this.record;
-            if (rec.businessUnit && rec.shortDesc && rec.businessUnit == this.userData.businessUnit) {
-                result = true;
-            }
-            if (!rec.shortDesc) {
-                let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if ((rec.businessUnit && rec.businessUnit != this.userData.businessUnit) || !rec.shortDesc) {
+                // let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING;
+                // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#DescriptionID').focus();
+                });
+                result = false;
             }
         } else {
-            return true;
+            result = false;
         }
-        return false;
+        return result;
     }
 
     getCommentsMemoText() {
@@ -124,42 +125,39 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
 
     saveData() {
         if (this.validationCheck()) {
-            return;
-        }
-        let params: AmObjectiveCommentSaveRequestDTO = {
-            "shortDesc": this.record.shortDesc,
-            "uniquesn": this.record.uniquesn,
-            "objCommentMtsn": this.record.objCommentMtsn,
-            "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
-            "amObjCommentsPk": this.record.amObjCommentsPk,
-            "businessUnit": this.userData.businessUnit,
-            "dateModified": dateToFrmtDateDetailedWithoutAmPm(this.record.dateModified, true),
-            "whoModified": this.record.whoModified,
-            "commentChanged": this.commentChanged,
-            "memoText": this.commentChanged ? this.record.memoText: "",
-            "reactivate": false
-        }
-        this.auditObjectiveCommentsFormViewService.saveObjComment(params).subscribe(data => {
-            $log.info("saveObjComment result: ", data);
-            if (data?.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                //DUPLICATE_RECORD_IN_OTHER_BU
-                warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.updateRecordInGrid(data?.objectiveComment);
+            let params: AmObjectiveCommentSaveRequestDTO = {
+                "shortDesc": this.record.shortDesc,
+                "uniquesn": this.record.uniquesn,
+                "objCommentMtsn": this.record.objCommentMtsn,
+                "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
+                "amObjCommentsPk": this.record.amObjCommentsPk,
+                "businessUnit": this.userData.businessUnit,
+                "dateModified": dateToFrmtDateDetailedWithoutAmPm(this.record.dateModified, true),
+                "whoModified": this.record.whoModified,
+                "commentChanged": this.commentChanged,
+                "memoText": this.commentChanged ? this.record.memoText : "",
+                "reactivate": false
             }
-        });
-
-
-        this.domain.clearFlags();
+            this.auditObjectiveCommentsFormViewService.saveObjComment(params).subscribe(data => {
+                $log.info("saveObjComment result: ", data);
+                if (data?.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateRecordInGrid(data?.objectiveComment);
+                    this.domain.clearFlags();
+                }
+            });
+        }
     }
 
     updateRecordInGrid(amPfCodeRecord: any) {
         this.domain.setCurrentSelectedRecord(amPfCodeRecord);
         
         let originalGridData = this.domain.getOriginalGridData();
-        let index = originalGridData.findIndex(item => item.shortDesc == amPfCodeRecord.shortDesc);
+        let index = originalGridData.findIndex(item => item.amObjCommentsPk == amPfCodeRecord.amObjCommentsPk);
         if (index != -1) {
             originalGridData[index] = amPfCodeRecord;
         } else {
@@ -168,7 +166,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
         this.domain.setOriginalGridData(originalGridData);
 
         let currentGridResults = this.domain.getCurrentGridResults();
-        index = currentGridResults.findIndex(item => item.shortDesc == amPfCodeRecord.shortDesc);
+        index = currentGridResults.findIndex(item => item.amObjCommentsPk == amPfCodeRecord.amObjCommentsPk);
         if (index != -1) {
             currentGridResults[index] = amPfCodeRecord;
         } else {

@@ -7,7 +7,7 @@
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="30" class="form-control" [disabled]="readOnly || record.rStatus == 'I'"
+                    <input id = "DescriptionID" type="text" maxlength="30" class="form-control" [disabled]="readOnly || record.rStatus == 'I' || record.businessUnit != userData.businessUnit "
                         [(ngModel)]="record.shortDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                         autocomplete="off" name="none"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:0')">
