@@ -1592,13 +1592,7 @@ export class AngularDataService {
             map(response => response.body),
         );
     }
-
-    getMemoText(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(
-            map(response => response.body)
-        );
-    }
-
+    
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
@@ -1647,13 +1641,7 @@ export class AngularDataService {
     }
 
     getGridLayoutConfigList(params: GetGridLayoutRequestDTO) {
-        // const params = {
-        //     "loginId":      user ? user.getLoginId() : null,
-        //     "moduleId":     'WEB',
-        //     "screenName":   gridName,
-        //     "businessUnit": user ? user.getUserData().businessUnit : null,
-        //     "whereFrom":    whereFrom
-        // };
+      
         if (params.screenName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
@@ -1681,5 +1669,6 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
             map(response => response.body)
         );
     }
+}
 
 
