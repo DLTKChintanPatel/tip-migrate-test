@@ -44,6 +44,7 @@ import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
 import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
+import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 
 @NgModule({
   imports: [
