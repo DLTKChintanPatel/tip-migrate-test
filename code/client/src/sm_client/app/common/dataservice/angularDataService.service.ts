@@ -10,7 +10,7 @@ import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.mod
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
 import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
-import { defer, Observable, throwError } from 'rxjs';
+import { defer, Observable, of, throwError } from 'rxjs';
 import { PartCriticalityCodeListRequestDTO } from './dto/partCriticalityCodeListRequestDTO.model';
 import { PartCriticalityCodeListResponseDTO } from './dto/partCriticalityCodeListResponseDTO.model';
 import { PartCriticalityUpdateRequestDTO } from './dto/partCriticalityUpdateRequestDTO.model';
@@ -394,6 +394,11 @@ import { FindOperationResponseDTO } from './dto/findOperationResponseDTO.model';
 import { GridConfigDTO } from './dto/gridConfigDTO.model';
 import { GridConfigUpdateResponseDTO } from './dto/gridConfigUpdateResponseDTO.model';
 import { AttachmentCopyRequestDTO } from './dto/attachmentCopyRequestDTO.model';
+import { GridLayoutDTO } from './dto/gridLayoutDTO.model';
+import { GridConfigListDTO } from './dto/gridConfigListDTO.model';
+import { GridConfigDeleteResponseDTO } from './dto/gridConfigDeleteResponseDTO.model';
+import { GridConfigDeleteRequestDTO } from './dto/gridConfigDeleteRequestDTO.model';
+import { GetGridLayoutRequestDTO } from './dto/getGridLayoutRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -401,7 +406,7 @@ import { AttachmentCopyRequestDTO } from './dto/attachmentCopyRequestDTO.model';
 
 export class AngularDataService {
     dataService: DataService;
-
+    gridLayoutConfigCache: any = {};
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -1542,15 +1547,6 @@ export class AngularDataService {
         );
     }
 
-
-    updateGridLayoutConfig(params: GridConfigDTO) {
-
-        this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
-            map(response => response.body)
-        )
-    }
-
-
     getTmTrainingTypeList(params: TrainingTypeListRequestDTO) {
         return this.doPut<TrainingTypeListResponseDTO>('cm/getTrainingTypeList', params).pipe(
             map(response => response.body)
@@ -1565,7 +1561,7 @@ export class AngularDataService {
 
     copyAttachments(params:AttachmentCopyRequestDTO) {
         return this.doPut<AttachmentCopyRequestDTO>('copyAttachments',params).pipe(
-            map(response => response.body)
+            map(response => response.body),
         );
     }
 
@@ -1574,6 +1570,90 @@ export class AngularDataService {
             map(response => response.body)
         );
     }
+
+    
+    updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
+        if (gridSetting.selectedRowKeys) {
+            delete gridSetting.selectedRowKeys;
+        }
+
+        const settings = JSON.stringify(gridSetting);
+        const params = {
+            "loginId":         user.getLoginId(),
+            "businessUnit":    user.getUserData().businessUnit,
+            "screenName":      gridName,
+            "gUserSettingsPk": gUserSettingsPk,
+            "configName":      configName,
+            "ldata":           settings,
+            "isPublic":        isPublic,
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
+        };
+        this.gridLayoutConfigCache = {};
+        return this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
+            map(response => response.body)
+        )
+    }
+
+
+
+    getGridLayout(user, gridName, configName) {
+        if (gridName) {
+            const params = {
+                "loginId":    user ? user.getLoginId() : null,
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName
+            };
+
+            this.doPut<GridLayoutDTO>('getGridLayout', params, true).pipe(
+                map(response => response.body),
+                map(data => {
+                    if(data.ldata) return JSON.parse(data.ldata);
+                    else return {};
+                })
+            );
+        } else {
+            return of({});
+        }
+    }
+
+    getGridLayoutConfigList(params: GetGridLayoutRequestDTO) {
+        // const params = {
+        //     "loginId":      user ? user.getLoginId() : null,
+        //     "moduleId":     'WEB',
+        //     "screenName":   gridName,
+        //     "businessUnit": user ? user.getUserData().businessUnit : null,
+        //     "whereFrom":    whereFrom
+        // };
+        if (params.screenName) {
+            let key = JSON.stringify(params);
+            if (this.gridLayoutConfigCache[key]) {
+               return of(lodash.cloneDeep(this.gridLayoutConfigCache[key]))
+            } else {
+               return this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(
+                    map(response => {
+                        return response.body;
+                    }),
+                    map(data => {
+                        this.gridLayoutConfigCache[key] = data.gridConfigs;
+                        return data.gridConfigs;
+                    })
+                );
+            }
+        } else {
+            return of();
+        }
+        return of();
+    }
+
+deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
+        this.gridLayoutConfigCache = {};
+        return this.doPut<GridConfigDeleteResponseDTO>('deleteGridConfig', params, true).pipe(
+            map(response => response.body)
+        );
+    }
+
 
 }
 

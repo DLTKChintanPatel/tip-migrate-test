@@ -1,0 +1,36 @@
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
+import { FindFormModule } from "../findForm/findForm.module";
+import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
+import { StandardTextFindFormComponent } from "./standardTextFindForm.component";
+import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
+<<<<<<< HEAD
+import { DxHtmlEditorModule } from "devextreme-angular";
+=======
+import { FindFormTextAttachmentModule } from "../findForm/findFormTextAttachment/findFormTextAttachment.module";
+>>>>>>> feature/17-release-enhancement
+
+@NgModule({
+    imports: [
+        FormsModule,
+        FindFormModule,
+        BrowserModule,
+        FindFormButtonRowModule,
+        FindFormGridModule,
+<<<<<<< HEAD
+        DxHtmlEditorModule
+=======
+        FindFormTextAttachmentModule
+>>>>>>> feature/17-release-enhancement
+    ],
+    declarations: [
+        StandardTextFindFormComponent
+    ],
+    exports: [
+        StandardTextFindFormComponent
+    ]
+})
+class StandardTextFindFormModule { }
+
+export { StandardTextFindFormModule };

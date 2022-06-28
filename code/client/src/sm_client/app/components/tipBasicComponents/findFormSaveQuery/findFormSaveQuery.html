@@ -1,0 +1,98 @@
+<!-- --ignore-html-conversion -->
+
+<div class="row margin-btn-rows">
+    <div class="col-md-3">
+        <button type="button" class="btn btn-primary" (click) = "saveClicked()" id="findFormQuerySave">
+            <i class="fa fa-save" aria-hidden="true"> </i> 
+        </button>
+    </div>
+    <div class="col-md-3">
+        <button type="button" class="btn btn-primary" id="findFormQuerySaveCancel" (click) = "deleteSavedQuery(false)">
+            <i class="fa fa-trash-o" aria-hidden="true"> </i> 
+        </button>
+    </div>
+    <div class="col-md-6">
+        <select [(ngModel)]="selectedQuery" class="form-control" (ngModelChange)="savedQueryChanged()">
+            <option [ngValue]="null" ></option>
+            <option *ngFor="let opt of savedQueries" [ngValue]="opt" >{{opt.configName}}</option>
+        </select>
+    </div>
+</div>
+
+
+<div class="modal2" id="{{findFormName}}" #findFormElement1 tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:225px; margin-top: 160px; margin-bottom: 5px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div>
+                            <label attr.title={{lang.SAVE_QUERY_MODAL_TITLE}} class="wrap-lablel" style="width:95px">{{lang.SAVE_QUERY_MODAL_TITLE}}:</label>
+                            <input type="text" class="form-control" (ngModelChange)="canEdit = true" [(ngModel)]="configName" name="none" autocomplete="off"/> 
+                        </div>
+                        <div>
+                            <input type="checkbox" [(ngModel)]="isPublic" [(disabled)]=" !canEdit || !hasSecGroups">
+                            <label attr.title={{lang.PUBLIC}}>{{lang.PUBLIC}}</label>                           
+                        </div>
+                        <label attr.title={{lang.SECURITY_GROUPS}} class="wrap-lablel" style="width:95px">{{lang.SECURITY_GROUPS}}</label>
+                        <div class="grid-save-dialog">
+                            <div *ngFor="let group of securityGroups">
+                                <input type="checkbox" [(ngModel)]="group.enabled" [(disabled)]="!canEdit || !isPublic"> {{group.group}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm"  (click)="closeModal('saveQueryModal')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" [(disabled)]="!canEdit" (click)="saveQueryModalClickOk(false)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- General warning model -->
+<div class="modal" id="{{findFormName}}Warn" #warnElement tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="closeModal('generalWarningModal')" attr.title={{lang.OK}}><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete alert Modal -->
+<div class="modal" id="{{findFormName}}DeletePrompt" #deletePromptElement  tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" (click)="closeModal('deleteAlertModal')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="deleteSavedQuery(true)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- save alert Modal -->
+<div class="modal" id="{{findFormName}}SavePrompt" #savePromptElement tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" (click)="closeModal('saveAlertModal')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="saveQueryModalClickOk(true)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
