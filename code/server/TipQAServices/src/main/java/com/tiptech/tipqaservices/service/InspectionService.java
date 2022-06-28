@@ -1,4 +1,4 @@
-// LINT_TAG 165E1578644582FD4ABC8D93E8DCB388F233649D490623AFD461D232DA104AA
+// LINT_TAG 6B3CD527B6D3882EE804A1FB14B12775C6A05147692052683EAD9808C7CF3A93
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6447,6 +6447,7 @@ public class InspectionService {
             ipCriteria.setAccountability("C");
             ipCriteria.setCritRev(1L);
             ipCriteria.setCritDate(now);
+            ipCriteria.setConfigurationReportable("F");
 
             if ( !isNullorEmpty(unitOfMeasure)) {
                 ipCriteria.setUnits2(unitOfMeasure);

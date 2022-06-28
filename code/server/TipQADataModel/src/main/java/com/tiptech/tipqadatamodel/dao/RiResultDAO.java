@@ -1,4 +1,4 @@
-// LINT_TAG 4682DDBBC861C02BB5BEF7F1C0ED85A435F424E1802E99231B33383E775CCE2B
+// LINT_TAG 3005C52EF9A63D9E48D2E7628B753757DC1660E8CDBE6D92B956389FBBD1B610
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -348,23 +348,34 @@ public class RiResultDAO extends BaseDAO {
         return res;
     }
 
-    @Transactional
-    public void deleteRiResult(RiResult riResult, String login) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        deleteRiResult(session, riResult, login);
-    }
-
-    public void deleteRiResult(Session session, RiResult riResult, String login) throws Exception {
-        RiResultAudit audit = new RiResultAudit();
-        PropertyHelper.copyProperties(riResult, audit);
-        long rev = audit.getRevision();
-        rev++;
-        audit.setRevision(rev);
-        audit.setLoginId(login);
-        Date now = dateUtils.getCurrentUTCDate();
-        audit.setRevisionDate(now);
-        session.save(audit);
-        session.delete(riResult);
+    public void deleteRiResult(Session session, ReceiverResult receiverResult, String login, String inspOrigin) throws Exception {
+        if ("S".equals(inspOrigin)) {
+            RiSrcResult riSrcResult = new RiSrcResult();
+            BeanUtils.copyProperties(receiverResult, riSrcResult);
+            RiSrcResultAudit audit = new RiSrcResultAudit();
+            PropertyHelper.copyProperties(receiverResult, audit);
+            long rev = audit.getRevision();
+            rev++;
+            audit.setRevision(rev);
+            audit.setLoginId(login);
+            Date now = dateUtils.getCurrentUTCDate();
+            audit.setRevisionDate(now);
+            session.save(audit);
+            session.delete(riSrcResult);
+        } else {
+            RiResult riResult = new RiResult();
+            BeanUtils.copyProperties(receiverResult, riResult);
+            RiResultAudit audit = new RiResultAudit();
+            PropertyHelper.copyProperties(receiverResult, audit);
+            long rev = audit.getRevision();
+            rev++;
+            audit.setRevision(rev);
+            audit.setLoginId(login);
+            Date now = dateUtils.getCurrentUTCDate();
+            audit.setRevisionDate(now);
+            session.save(audit);
+            session.delete(riResult);
+        }
     }
 
     @Transactional

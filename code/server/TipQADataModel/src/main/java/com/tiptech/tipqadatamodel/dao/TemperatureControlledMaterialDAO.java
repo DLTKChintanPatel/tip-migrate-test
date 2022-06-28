@@ -1,9 +1,10 @@
-// LINT_TAG F140EBC1D27FB309512B15839DB24113E82B113B5EE4B297466413784F19DEA5
+// LINT_TAG 256443D9E22FDF2A2B444152D75764B6965F52CB486AC10A04935C1B460F9A9A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
+import com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
@@ -15,8 +16,10 @@ import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Repository(value = "TemperatureControlledMaterialDAO")
 @Transactional
@@ -600,5 +604,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         List<String> records = query.list();
         
         return (records.size() > 0) ? records.get(0) : null;
+   }
+
+   public List<String> getExcludedLocationCodeList(String businessUnit, long revision) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(TcmExcludedLocationCode.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("revision", revision));
+       List<TcmExcludedLocationCode> resultList = (List<TcmExcludedLocationCode>)ca.list();
+       List<String> locateCodeList = resultList.stream().map(item -> item.getLocateCode()).collect(Collectors.toList());
+       return locateCodeList;
    }
 }

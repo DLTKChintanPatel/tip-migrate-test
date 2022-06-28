@@ -1,4 +1,4 @@
-// LINT_TAG 7030E6785193C18F1347590DF24589C81AF19D35468D588BF94E40283AA662F3
+// LINT_TAG E1A89081E3E9D99A07CA845EA03653E72BFB984D2AF78E7AA984FED87EF12F80
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -620,13 +620,25 @@ public class TcmInventoryDAO extends BaseDAO{
         ImMaterialAllocation inventory = (ImMaterialAllocation) querySingle(ImMaterialAllocation.class, conditions);
         return inventory;
     }
-    
+
     @Transactional
     public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getMaterialAllocationByWorkOrder(session, workOrder, businessUnit);
+    }
+
+
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByWorkOrder(Session session, String workOrder, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        List<ImMaterialAllocation> inventory = new ArrayList<>();
+        if(session != null) {
+           inventory =  queryList(ImMaterialAllocation.class, conditions, session);
+        } else {
+            inventory =  queryList(ImMaterialAllocation.class, conditions);
+        }
         return inventory;
     }
 
@@ -1655,14 +1667,13 @@ public class TcmInventoryDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
         sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
-        sql.append(" WHERE TRANSACTION_SN IN (:transactionSnList) ");
-        sql.append(" AND STATUS_TYPE = 'IN' ");
+        sql.append(" WHERE STATUS_TYPE = 'IN' ");
+        sql.append(" AND " + getInClause("TRANSACTION_SN", transactionSnList));
         sql.append(" AND BUSINESS_UNIT IN (:buList) ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameterList("transactionSnList", transactionSnList);
+
         query.setParameterList("buList", buList);
 
         List<Object> queryResponse = query.list();

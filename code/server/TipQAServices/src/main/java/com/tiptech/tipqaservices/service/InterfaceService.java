@@ -1,4 +1,4 @@
-// LINT_TAG F425B7218DED521AC79C49465497122DF1A456705006A953422580822BB6D87A
+// LINT_TAG 912D446B60FED4241AE1D4B0562F9DF648EDF8D4BCD7B22253E8AB6926786284
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,10 +251,12 @@ public class InterfaceService {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
     }
     
-    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) throws SQLException {
+    public InterfaceProfileListResponseDTO getInterfaceProfiles(Session session, String businessUnit) throws SQLException {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
+        List<InterfaceProfileToBuDTO> interfaceProfiles = session != null ?
+                interfaceDAO.getInterfaceProfiles(session, businessUnit)
+                : interfaceDAO.getInterfaceProfiles(businessUnit);
         response.setInterfaceProfileToBuDTO(interfaceProfiles);
         
         return response;
@@ -520,7 +522,7 @@ public class InterfaceService {
             }
             
             if(isChangeStatus){
-                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, userInfo.getTimeZoneInfo().getTimeZone());
+                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, businessUnitDAO.getBuTimeZone(request.getBusinessUnit()));
             }          
         }
 
@@ -1766,7 +1768,8 @@ public class InterfaceService {
                     column.setDataType("number");
                 } else if(("Date").equalsIgnoreCase(dataType)) {
                     // TCS-2030 - setting Date datatype to datetime for gHostTransMaterialTransactions only for now.
-                    if (tableType.equals("gHostTransMaterialTransactions")) {
+                    //if (tableType.equals("gHostTransMaterialTransactions")) {
+                    if (("gHostTransMaterialTransactions").equals(tableType)) {
                         column.setDataType("datetime");
                     } else {
                         column.setDataType("date");
@@ -3411,8 +3414,8 @@ public class InterfaceService {
         return response;
     }
 
-    public boolean isMrpTypePresent(String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
-        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(businessUnit);
+    public boolean isMrpTypePresent(Session session, String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
+        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(session, businessUnit);
         return interfaceProfiles.getInterfaceProfileToBuDTO()
                 .stream()
                 .anyMatch(profile -> profile.getMrpType().equals(mrpType.getValue()));

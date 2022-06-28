@@ -1,4 +1,4 @@
-// LINT_TAG 81CA3E88A2D8D9399D658C9FAE8E9913A2969DCBA36087C1978DA067F92F2024
+// LINT_TAG 77BBB743C87810053856F79A9A3D84B4D642B7F6857D476E9082537D8D4AF014
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1171,7 +1171,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits) ", criteriaRelationTable));
         if(!StringHelper.isNullorEmpty(request.getWarehouse())){
             sql.append("AND (CRT.WAREHOUSE = :warehouse ");
-            sql.append("OR CRT.WAREHOUSE IS NULL) ");   //TODO - temporory code which needs to be fixed properly
+            sql.append("OR CRT.WAREHOUSE IS NULL ");   //TODO - temporory code which needs to be fixed properly
+            sql.append("OR CRT.WAREHOUSE = '') ");
         }
         sql.append("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) \n");
         sql.append(String.format(" AND (CRT.%s = :critObj) \n", criteriaFieldName));

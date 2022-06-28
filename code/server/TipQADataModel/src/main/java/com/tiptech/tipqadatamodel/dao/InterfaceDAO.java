@@ -1,4 +1,4 @@
-// LINT_TAG 8E15CFF40E6E1EFB11D8A29BDF6AB89D1B850D5607995639F1B10541BA3847DD
+// LINT_TAG 6C2207716C254BA368EAA1A8A4C14E0762676B8B1B04B4641FC14A94797B7230
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -215,6 +215,11 @@ public class InterfaceDAO {
     }
 
     public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getInterfaceProfiles(session, businessUnit);
+    }
+
+    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(Session session, String businessUnit) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -235,7 +240,6 @@ public class InterfaceDAO {
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
 		
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
@@ -1514,9 +1518,13 @@ public class InterfaceDAO {
         return timeZoneId;
     }
 
-
     public void convertTimeZoneForGHostTrans(GHostTrans gHostTrans) throws Exception {
-        String timeZoneId = getTimeZoneFromInterfaceProfile(gHostTrans.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
+        convertTimeZoneForGHostTrans(session, gHostTrans);
+    }
+
+    public void convertTimeZoneForGHostTrans(Session session, GHostTrans gHostTrans) throws Exception {
+        String timeZoneId = getTimeZoneFromInterfaceProfile(gHostTrans.getBusinessUnit(), session);
         String []fields = {"dateCompleted", "dateModified"};
         if (!StringHelper.isNullorEmpty(timeZoneId)) {
             dateUtils.convertToBuTimeZoneForObject(gHostTrans, fields, timeZoneId);
@@ -1524,7 +1532,12 @@ public class InterfaceDAO {
     }
 
     public void convertTimeZoneForGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {
-        String timeZoneId = getTimeZoneFromInterfaceProfile(gHostTransDisp.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
+        convertTimeZoneForGHostTransDisp(session, gHostTransDisp);
+    }
+
+    public void convertTimeZoneForGHostTransDisp(Session session, GHostTransDisp gHostTransDisp) throws Exception {
+        String timeZoneId = getTimeZoneFromInterfaceProfile(gHostTransDisp.getBusinessUnit(), session);
         String []fields = {"shelfLifeExpire", "dateModified"};
         if (!StringHelper.isNullorEmpty(timeZoneId)) {
             dateUtils.convertToBuTimeZoneForObject(gHostTransDisp, fields, timeZoneId);

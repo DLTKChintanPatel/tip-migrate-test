@@ -1,4 +1,4 @@
-// LINT_TAG 386FBA1754B87493DD2927462990E5473FC20D65FDB5659E6B00A9AD66EF9008
+// LINT_TAG 22565624F44D8AC8F545C9DEEFF7DEEE72897E74623BF0CFA28EAB4FDF59C712
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -237,9 +237,16 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         }
     }
 
-
-    public GWorkOrderOperationSteps getWOOperationStepsRecord(String workOrder, long routeRev, String operationCode, long stepOrder, long stepOrderSub, String businessUnit){
+    public GWorkOrderOperationSteps getWOOperationStepsRecord(String workOrder, long routeRev, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getWOOperationStepsRecord(session, workOrder, routeRev, operationCode, stepOrder, stepOrderSub, businessUnit);
+    }
+    
+
+    public GWorkOrderOperationSteps getWOOperationStepsRecord(Session session, String workOrder, long routeRev, String operationCode, long stepOrder, long stepOrderSub, String businessUnit){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         StringBuilder SQL_QUERY = new StringBuilder(1024);
         SQL_QUERY.append("SELECT MAX (ROUTE_REV)\n" +
                                 "                  FROM G_WORK_ORDER_OPERATION_STEPS\n" +

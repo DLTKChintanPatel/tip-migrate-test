@@ -1,4 +1,4 @@
-// LINT_TAG 83AF839628468332BA008343E5CD6F42BCFC8CF06490C4E4C946D221981627D6
+// LINT_TAG 92C5759FBF8CF9D50E076AACBFC21A50952954150C031B9A0A363FD936CAC1AE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.*;
@@ -1153,7 +1153,23 @@ public class WorkOrderDAO extends BaseDAO {
                 planRevision,
                 stepOrder, showBatchOp, null);
     }
+
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
+            String workOrder,
+            String businessUnit,
+            List<String> businessUnitList,
+            long routeRev,
+            boolean allowQueryLbu,
+            long planNumber,
+            long planRevision,
+            long stepOrder,
+            String showBatchOp,
+            Long changeEventNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, planNumber, planRevision, stepOrder, showBatchOp, changeEventNumber);
+    }
+
+        public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems( Session session,
             String workOrder,
             String businessUnit,
             List<String> businessUnitList,
@@ -1213,7 +1229,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
         sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
         sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
@@ -1328,7 +1344,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
-            sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
+            sb.append("            AND BUSINESS_UNIT IN (:businessUnitList)\n");
         }
         sb.append("            AND ROUTE_REV <= :routeRev \n");
         if(changeEventNumber != null && changeEventNumber >= 0) {
@@ -1341,7 +1357,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
-            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         }
         if("T".equals(showBatchOp)) {
             sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
@@ -1356,9 +1372,12 @@ public class WorkOrderDAO extends BaseDAO {
 
         //logger.debug(sql);
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("businessUnit", businessUnit);
+        if (allowQueryLbu) {
+            query.setParameter("businessUnit", businessUnit);
+        } else {
+            query.setParameter("businessUnitList", businessUnitList);
+        }
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
         query.setParameter("planNumber", planNumber);
@@ -1476,7 +1495,7 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
 
-    private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
+    private synchronized boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         //TODO change to use StringBuffer for sql creation
         String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
         switch (updateField) {
@@ -1544,9 +1563,12 @@ public class WorkOrderDAO extends BaseDAO {
         return success;
     }
 
-    public boolean updateMfgQtyForWOCompletion(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
+    public boolean updateMfgQtyForWOCompletion(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         boolean success = false;
-        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, null);
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
         return success;
     }
 

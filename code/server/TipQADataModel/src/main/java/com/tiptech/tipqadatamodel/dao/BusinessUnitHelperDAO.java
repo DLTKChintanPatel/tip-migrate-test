@@ -1,4 +1,4 @@
-// LINT_TAG 683C5DF073DF2FB0EC5EA48E48ED7B99DAEC6F00B541B345735B4AB74B92BB78
+// LINT_TAG 8CC7CED6222E8221D5DE0821F8D224C867F2B75AEDC5A14CBFD962B1F369E0CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1600,7 +1600,7 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         
         String[] agentType= 
-        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE", "SRLETTERDIST"};
+        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE", "SRLETTERDIST", "LaborDataSync"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2373,6 +2373,9 @@ public class BusinessUnitHelperDAO {
             case "crons":
             case "reports":
                 agentOptions = null;
+                break;
+            case "labordatasync":
+                agentOptions = "{\"TLaborDataSyncOptions.Data\":{\"Username\":\"\",\"Password\":\"\",\"ApiUrl\":\"\",\"ApiKey\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             default:
                 agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

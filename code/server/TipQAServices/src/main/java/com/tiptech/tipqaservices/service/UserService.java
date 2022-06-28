@@ -1,4 +1,4 @@
-// LINT_TAG 5732831A2E8ACC6B06843BC64E9BC84817CE9B19500568EB0CEA03B1B2D83174
+// LINT_TAG 38DE1A779C515B1438B66D2668B60D9E2AFB73E5C0D324A888EF989F841C5C9E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -595,7 +595,7 @@ public class UserService {
         userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentUTCDate()));
 
         //get Interface Profiles associated with the current BU
-        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(businessUnitName).getInterfaceProfileToBuDTO());
+        userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(null, businessUnitName).getInterfaceProfileToBuDTO());
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;

@@ -1,4 +1,4 @@
-// LINT_TAG C776DE3A643BF827239FBEB30B40C41ACF768AF9EEAD5C12DE7D52D26A5EED4E
+// LINT_TAG D8AFACF4F0B25B6EF23B5114B3B50A0F0AE3C00E1F3F6D2A7981578D6A2CCB36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2033,13 +2033,19 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber) throws IOException, SQLException {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws IOException, SQLException {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
-                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), 
+                    
+                    SnCustomData snCustomDataOld = session != null ?  
+                            customElementDao.getAlreadySnSavedDataForElement(session, elementData.getElementId(), 
                             elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
+                            elementData.getBatchNumber(), elementData.getPieceSequence())
+                            : customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(),
+                            elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(),
                             elementData.getBatchNumber(), elementData.getPieceSequence());
+                    
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
@@ -2049,10 +2055,17 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
                         snCustomDataTrans.setSerialNum(serialnum);
-                        customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
+                        if(session != null) {
+                            customElementDao.saveOrUpdate(session, snCustomDataTrans);
+                        } else {
+                            customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
+                        }
 
                         //Create transaction record for custom data calculation element
-                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber()); //for the time being
+                        SnCustDataCalcHist customData = session != null ? 
+                                customElementDao.getSnCustDataCalcHist(session, elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber())
+                                : customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0, snCustomDataOld.getBatchNumber());
+                        
                         if(customData != null && customData.getCustomDataCalc() != null) {
                             try {
                                 String jsonString = customData.getCustomDataCalc().getSubString(1, (int) customData.getCustomDataCalc().length());
@@ -2066,7 +2079,11 @@ public class CustomDataCaptureService {
                                 newSnCustDataCalcRecord.setSnTransHistSnsn(snTransHistSn);
                                 newSnCustDataCalcRecord.setSerialNum(serialnum);
                                 newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
-                                customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonString);
+                                if(session != null) {
+                                    customElementDao.saveSnCustDataCalcHist(session, newSnCustDataCalcRecord, jsonString);
+                                } else {
+                                    customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonString);
+                                }
                             } catch (SQLException ex) {
                                 java.util.logging.Logger.getLogger(CustomDataCaptureService.class.getName()).log(Level.SEVERE, null, ex);
                                 throw ex;
@@ -2074,7 +2091,7 @@ public class CustomDataCaptureService {
                         }
 
                         //Create corresponding sn_asset_custom_data record for new sn_custom_data
-                        List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(snCustomDataOld.getSnCustomDataPk());
+                        List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, snCustomDataOld.getSnCustomDataPk());
                         if(oldAssetCustomDataList != null && oldAssetCustomDataList.size() > 0) {
                             List<SnAssetCustomData> newSnAssetCustomList = new ArrayList<>();
                             for(SnAssetCustomData assetCustomData : oldAssetCustomDataList) {
@@ -2086,7 +2103,11 @@ public class CustomDataCaptureService {
                                 newAssetCustomData.setDateModified(now);
                                 newSnAssetCustomList.add(newAssetCustomData);
                             }
-                            shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
+                            if(session != null) {
+                                shopFloorDAO.saveOrUpdateObjects(session, newSnAssetCustomList);
+                            } else {
+                                shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
+                            }
                         }
 
                     }
@@ -3575,7 +3596,9 @@ public class CustomDataCaptureService {
         // Lower level Custom Data
         TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn()));
         List<LowerLevelResponseDTO> lowerLevelList = tcGetResponseDTO.getLowerConfigurationList();
-        setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);
+        if (lowerLevelList != null) {
+            setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);
+        }
         response.setLowerLevelList(lowerLevelList);
 
         return response;

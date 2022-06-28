@@ -1,4 +1,4 @@
-// LINT_TAG 2B61080BEBE6B862B929D242CC5DC89FD2FE818F3B2D5CA2263C012D5C575115
+// LINT_TAG 3F90752E85BBA4D100BA68B637E34E56F6A75FC4E78865F339A44C3000893031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -514,7 +514,7 @@ public class ReceivingDAO extends BaseDAO {
         riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
-            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
+            GVendor supplier = gVendorDAO.getActiveGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
             if (supplier != null) {
                 if (supplier.getVLastRec() == null) {
                     supplier.setVLastRec(riRecord.getDateRec());
@@ -3298,22 +3298,22 @@ public class ReceivingDAO extends BaseDAO {
         return max;
     }
 
-    @Transactional
-    public long getMaxCritCodeOrder(long risn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        return getMaxCritCodeOrder(session, risn, businessUnit);
-    }
-
-    public long getMaxCritCodeOrder(Session session, long risn, String businessUnit) {
+    public long getMaxCritCodeOrder(Session session, long risn, String businessUnit, Boolean isSourceInspection) {
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD FROM RI_RESULT \n");
+        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS MAXORD \n");
+        if (isSourceInspection) {
+            sql.append("FROM RI_SRC_RESULT \n");
+            sql.append("WHERE BUSINESS_UNIT = :bu and SRCSN = :sn ");
+        } else {
+            sql.append("FROM RI_RESULT \n");
         sql.append("WHERE BUSINESS_UNIT = :bu and RISN = :sn ");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXORD", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
         query.setParameter("sn", risn);
-        long max = (Long)query.uniqueResult();
+        long max = query.uniqueResult() != null ? (Long)query.uniqueResult() : 0L;
         return max;
     }
 

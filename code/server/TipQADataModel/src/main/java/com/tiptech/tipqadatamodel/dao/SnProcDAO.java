@@ -1,4 +1,4 @@
-// LINT_TAG BB681E8DD58C7F464DD39C8A054073A899E6BF7D3CBDDC5A8C4CA885F4662C8E
+// LINT_TAG D323138B97AC49E24E4EF3A28D8F7C1E2F468CFB3777EFC8C83F7572C4A94498
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,8 +251,13 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public SnTransSnDTO saveSnTransCurrWithBatch ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest, SnTransHistParamsFromSfeDTO sfeParams) throws Exception {
-        SnTransSnDTO response = new SnTransSnDTO();
         Session session = sessionFactory.getCurrentSession();
+        return saveSnTransCurrWithBatch(session, snTransCurr, aRequest, sfeParams);
+    }
+    
+
+    public SnTransSnDTO saveSnTransCurrWithBatch (Session session, SnTransCurr snTransCurr, SnProcRequestDTO aRequest, SnTransHistParamsFromSfeDTO sfeParams) throws Exception {
+        SnTransSnDTO response = new SnTransSnDTO();
         ZNextId zNextId = null;
         snTransCurr.setRevision( snTransCurr.getRevision() + 1L );
         if(snTransCurr.getWhoModified() == null) {
@@ -330,7 +335,7 @@ public class SnProcDAO extends BaseDAO {
                 }
                 snTransHist.setTransHistMtsn(aRequest.getTransHistMtsn());
             }
-            response.setSnTransHistSn(saveSnTransHist(snTransHist));
+            response.setSnTransHistSn(saveSnTransHist(snTransHist, session));
 
         } catch ( Throwable e ) {
             throw e;

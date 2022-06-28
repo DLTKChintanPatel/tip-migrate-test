@@ -1,4 +1,4 @@
-// LINT_TAG 3EE40C6FC3BDF78A302884478B92A72023B0C38A69022A2F0BBC78895274CB01
+// LINT_TAG FBEDBDE664D334D1ED6DE3BC9E05DD58A5F5A4E12392EEF2E581361DA356E49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -267,7 +267,6 @@ public class SfeClockDAO extends BaseDAO {
             zNextIdSfeClock = getNext( "SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN" );
             sfeClockRecord.setClockSn( zNextIdSfeClock.getNextId() );
         }
-        sfeClockRecord.setClockInOutTime( utilDAO.getCurrentUTCDate());
         session.save( sfeClockRecord );
         return true;
     }
@@ -282,7 +281,6 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        sfeClockRecord.setClockInOutTime( dateUtils.getCurrentUTCDate() );
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
@@ -481,9 +479,11 @@ public class SfeClockDAO extends BaseDAO {
         return sfeClockList;
     }
 
-    public List<ExternalClockData> getExternalClockedInDataByLoginId(String loginId, String businessUnit) {
+    public List<ExternalClockData> getExternalClockedInData(String loginId, String businessUnit, String allTimeCharges) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        if ( "F".equals( allTimeCharges ) ) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactType", "I"));
         conditions.add(new QueryCondition(ConditionType.EQ, "clockedOut", "F"));
@@ -511,12 +511,110 @@ public class SfeClockDAO extends BaseDAO {
         return querySingle(ExternalClockData.class, conditions);
     }
 
-    public List<ExternalClockData> getExternalClockDataOffline(String businessUnit) {
+    public List<ExternalClockData> getExternalClockDataOffline(String loginid, String businessUnit, boolean isFromLaborCronSchedule) {
         List<QueryCondition> conditions = new ArrayList<>();
+        if (!isFromLaborCronSchedule) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "externalClockDataPk"));
         return queryList(ExternalClockData.class, conditions, orders);
+    }
+
+    public boolean setLockOnExternalClockRecord(long externalClockDataPk) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE EXTERNAL_CLOCK_DATA SET IS_LOCKED = 'T' \n");
+        sql.append("WHERE IS_LOCKED = 'F' \n");
+        sql.append("AND EXTERNAL_CLOCK_DATA_PK = :externalClockDataPk ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("externalClockDataPk", externalClockDataPk);
+
+        boolean isSuccess = query.executeUpdate() > 0;
+        return isSuccess;
+    }
+
+    public boolean releaseLockOnExternalClockRecord(long externalClockDataPk) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE EXTERNAL_CLOCK_DATA SET IS_LOCKED = 'F' \n");
+        sql.append("WHERE IS_LOCKED = 'T' \n");
+        sql.append("AND EXTERNAL_CLOCK_DATA_PK = :externalClockDataPk ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("externalClockDataPk", externalClockDataPk);
+
+        boolean isSuccess = query.executeUpdate() > 0;
+        return isSuccess;
+    }
+
+    public List<SfeClock> getClockedInRecordsForClockedOutUser(String loginId, Date clockoutTime, String businessUnit) {
+        StringBuilder sb = new StringBuilder( 1048 );
+        sb.append(" SELECT \n");
+        sb.append(" CLOCK_SN, LOGINID, TRANSACT_TYPE, WORK_ORDER, OPERATION_CODE, \n");
+        sb.append(" STEP_ORDER, WORK_CENTER, CLOCK_IN_OUT_TIME, BUSINESS_UNIT, STEP_ORDER_SUB, \n");
+        sb.append(" LABOR_TYPE, REJECT_DOCUMENT, DEPT_NUM, SFE_CLOCK_PK, WORK_SHIFT, CLOCK_FROM_MACHINE \n");
+        sb.append(" FROM SFE_CLOCK sc \n");
+        sb.append(" WHERE sc.TRANSACT_TYPE = 'I' \n");
+        sb.append(" AND sc.LOGINID = :loginId \n");
+        sb.append(" AND sc.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND sc.CLOCK_IN_OUT_TIME < :clockoutTime \n");
+        sb.append(" AND sc.CLOCK_SN = ( \n");
+        sb.append(" SELECT MAX(CLOCK_SN) FROM SFE_CLOCK sc2 \n");
+        sb.append(" 	WHERE sc.LOGINID = sc2.LOGINID  \n");
+        sb.append(" 	AND sc.BUSINESS_UNIT = sc2.BUSINESS_UNIT  \n");
+        sb.append(" 	AND sc.WORK_ORDER = sc2.WORK_ORDER \n");
+        sb.append(" 	AND sc.OPERATION_CODE = sc2.OPERATION_CODE  \n");
+        sb.append(" 	AND sc.STEP_ORDER = sc2.STEP_ORDER  \n");
+        sb.append(" 	AND sc.STEP_ORDER_SUB = sc2.STEP_ORDER_SUB \n");
+        sb.append(" 	GROUP BY LOGINID, BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB ) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("clockoutTime", clockoutTime);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<SfeClock> sfeClockList = new ArrayList<>();
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SfeClock record = new SfeClock(element);
+            sfeClockList.add(record);
+        }
+        return sfeClockList;
+    }
+
+    public List<ExternalClockData> getClockedInExternalClockDataForLaborDataCron(String loginId, String businessUnit, Date clockoutTime) {
+        StringBuilder sql = new StringBuilder( 1048 );
+        sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
+        sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
+        sql.append(" AND ecd.LOGINID = :loginId \n");
+        sql.append(" AND ecd.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND ecd.CLOCK_IN_OUT_TIME < :clockoutTime \n");
+        sql.append(" AND ecd.R_STATUS = 'A' \n");
+        sql.append(" AND ecd.EXTERNAL_CLOCK_DATA_PK IN ( \n");
+        sql.append(" SELECT MAX(EXTERNAL_CLOCK_DATA_PK) FROM EXTERNAL_CLOCK_DATA ecd2 \n");
+        sql.append(" 	WHERE ecd.LOGINID = ecd2.LOGINID  \n");
+        sql.append(" 	AND ecd.BUSINESS_UNIT = ecd2.BUSINESS_UNIT  \n");
+        sql.append(" 	AND ecd.WORK_ORDER = ecd2.WORK_ORDER  \n");
+        sql.append(" 	AND (ecd.OPERATION_CODE = ecd2.OPERATION_CODE OR ecd.OPERATION_CODE IS NULL)  \n");
+        sql.append(" 	AND ecd.STEP_ORDER = ecd2.STEP_ORDER  \n");
+        sql.append(" 	AND ecd.STEP_ORDER_SUB = ecd2.STEP_ORDER_SUB  \n");
+        sql.append(" 	GROUP BY LOGINID, BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB )\n");
+        sql.append(" ORDER BY ecd.EXTERNAL_CLOCK_DATA_PK \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ExternalClockData.class);
+        query.setParameter("loginId", loginId);
+        query.setParameter("clockoutTime", clockoutTime);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<ExternalClockData> externalClockDataList = query.list();
+        return externalClockDataList;
     }
 }
