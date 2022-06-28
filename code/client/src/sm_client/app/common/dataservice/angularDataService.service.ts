@@ -407,6 +407,8 @@ import { GridConfigListDTO } from './dto/gridConfigListDTO.model';
 import { GridConfigDeleteResponseDTO } from './dto/gridConfigDeleteResponseDTO.model';
 import { GridConfigDeleteRequestDTO } from './dto/gridConfigDeleteRequestDTO.model';
 import { GetGridLayoutRequestDTO } from './dto/getGridLayoutRequestDTO.model';
+import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
+import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1663,9 +1665,15 @@ export class AngularDataService {
         return of();
     }
 
-deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
+    deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
         this.gridLayoutConfigCache = {};
         return this.doPut<GridConfigDeleteResponseDTO>('deleteGridConfig', params, true).pipe(
+            map(response => response.body)
+        );
+    }
+
+    findRecordLockList(params: RecordLockFindFormRequestDTO) {
+        return this.doPut<RecordLockFindFormResponseDTO>('find/recordLock', params).pipe(
             map(response => response.body)
         );
     }

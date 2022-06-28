@@ -1,0 +1,189 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import lodash from 'lodash';
+import moment from 'moment';
+import { GLockFile } from 'src/sm_client/app/common/dataservice/domain/gLockFile.model';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+
+
+@Component({
+  selector: 'tip-record-lock-find-form',
+  templateUrl: './recordLockFindForm.html'
+})
+
+export class RecordLockFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findForm: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<GLockFile> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findForm = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'recordLockFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'lockSn',
+                "caption":   this.lang.SEQUENCE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lockValue',
+                "caption":   this.lang.LOCK_VALUE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lockBy',
+                "caption":   this.lang.LOCKED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lockDate',
+                "dataType":  'date',
+                "caption":   this.lang.DATE_LOCKED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'moduleCode',
+                "caption":   this.lang.MODULE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'recordLocked',
+                "caption":   this.lang.LOCK_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lockedForOffline',
+                "caption":   this.lang.LOCKED_FOR_OFFLINE
+            }
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+       
+        let lockDateTo = lodash.cloneDeep(this.findForm.lockDateTo);
+        let lockDateFrom = lodash.cloneDeep(this.findForm.lockDateFrom);
+
+        if (lockDateFrom && !lockDateTo) {
+            lockDateTo = lockDateFrom;
+        } else if (!lockDateFrom && lockDateTo) {
+            lockDateFrom = lockDateTo;
+        }
+
+        lockDateTo = lockDateTo ? moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
+        let params = {
+            "lockSn":           this.findForm.lockSn,
+            "lockValue":        this.findForm.lockValue,
+            "lockBy":           this.findForm.lockBy,
+            "lockDateFrom":     lockDateFrom,
+            "lockDateTo":       lockDateTo,
+            "moduleCode":       this.findForm.moduleCode,
+            "recordLocked":     this.findForm.recordLocked == null ? null : (this.findForm.recordLocked ? 'T' : 'F'),
+            "lockedForOffline": this.findForm.lockedForOffline == null ? null : (this.findForm.lockedForOffline ? 'T' : 'F'),
+            "businessUnit":     this.userData.businessUnit,
+        };
+
+        this.angularDataService.findRecordLockList(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.lockFileList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findForm = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    dateChanged(dateField?: string) {
+        if (this.findForm.lockDateFrom && this.findForm.lockDateTo && this.findForm.lockDateFrom > this.findForm.lockDateTo) {
+            let warningMessage = this.lang['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] ? this.lang['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] : 'FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE';
+            this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.findForm[dateField] = null;
+            });
+        }
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+}
+
+type FindFormDataType = {
+    lockSn?: number;
+    lockValue?: string;
+    lockBy?: string;
+    moduleCode?: string;
+    recordLocked?: string;
+    lockedForOffline?: string;
+    lockDateTo?: Date;
+    lockDateFrom?: Date;
+}
