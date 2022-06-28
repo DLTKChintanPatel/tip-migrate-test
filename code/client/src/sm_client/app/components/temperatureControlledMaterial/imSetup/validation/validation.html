@@ -11,6 +11,40 @@
 							<li><label ng-attr-title="{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:2')" >{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}</label></li>
 							<li><label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:3')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label></li>
 						</ul>
+						<div class="row">
+							<div class="col-md-6" ng-attr-title="{{vm.vari[0].EXCLUDE_LOCATIONS_FROM_MATERIAL_CONSUMPTION}}">
+								{{vm.vari[0].EXCLUDE_LOCATIONS_FROM_MATERIAL_CONSUMPTION}}:
+							</div>
+							<div class="col-md-6">
+								<div class="pull-right">
+									<button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isFieldReadOnly() || vm.domain.isAddingNewLocateCode" ng-click="vm.insertMultipleLocationCode()">
+										{{vm.vari[0].INSERT_MULTIPLE}}
+									</button>
+									<button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isFieldReadOnly() || vm.domain.isAddingNewLocateCode" ng-click="vm.addLocationCode()">
+										<i class="glyphicon glyphicon-plus noMargin"></i>
+									</button>
+									<button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isFieldReadOnly() || !vm.allSelectedLocation.length" ng-click="vm.deleteLocationCode()">
+										<i class="glyphicon glyphicon-minus noMargin"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class='col-md-12'>
+								<tipgrid 
+									gridcontainer="vm.gridContainer"
+									gridconfig="vm.gridConfig"
+									results="vm.domain.excludedLocationGridData"
+									stategenericname="vm.genericName"
+									selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
+									lang="vm.vari[0]"
+									securitygroups= "vm.securityGroups"
+									savestate="vm.saveGridConfigOkClick" 
+									deletestate="vm.onGridConfigDeleteClick"
+									pagescope="vm">
+								</tipgrid>
+							</div>
+						</div>
 					</div>
 					<div class="col-md-8">
 						<div class="row margin-btn-rows">
@@ -78,3 +112,4 @@
 </div>
 
 <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>

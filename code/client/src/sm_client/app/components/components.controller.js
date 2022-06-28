@@ -1,4 +1,4 @@
-// LINT_TAG FFD444AF8712F122FC6CE3103E1E10A113BDC5D5403E7DD362CACEB38655BD10
+// LINT_TAG B012D85B15C1BB10C2490035456A7CA81961A239EDFD6123C9EBFE1E9811A61D
 /**
  * Base controller class
  */
@@ -158,6 +158,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
@@ -166,6 +169,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal2').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal3').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
@@ -173,6 +179,9 @@ class ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('div.modal3').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 
@@ -3072,6 +3081,7 @@ class ComponentController {
     }
 
     getSFEUrlFromSFEMenuItem(menuItem) {
+        let sfeLoadUrl = "";
         for (let item of menuItem) {
             if (item.menuName != this.vari[0].SET_UP) {
                 sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);

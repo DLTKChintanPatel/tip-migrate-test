@@ -1,4 +1,4 @@
-// LINT_TAG 1CD156D1603FB84F0F30D8BFF4DC4E3D1AE0E5954A49FFA2796EB384408FFEDF
+// LINT_TAG DBAF63ED4AA712C073EC6F26C16BA70DA8EF4A1C82908744442B50CAE4A51DC2
 'use strict';
 
 import $log from 'hlog';
@@ -31,6 +31,9 @@ class ConsumableItemFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#consumableItemQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.consumableItemListGridConfig = this.getConsumableItemListGridConfig();
         this.consumableItemListGridData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG 92D9F626BBDFCAC973E6304F977CE7847C45369F620DE5D1E76FFF447D4AFE26
+// LINT_TAG 731D70906059E1304062C18DB47C465A7819EBE3A5CF8F2C6E4B4E9F037381DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,7 +12,7 @@ class TraceableConfigurationController extends ComponentController {
         this.domain = traceableconfigurationdomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
-        this.timeout = $timeout;
+        this.$timeout = $timeout;
 
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -217,6 +217,7 @@ class TraceableConfigurationController extends ComponentController {
                             } );
                         } else {
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                            self.$timeout(() => {}, 0);
                             // reject( self.warningMessage );
                         }
                     } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 490AE62BB9014D9B4B33A096A0D2C1A436FE11632B4DF0C1EDBC1119187BAF83
+// LINT_TAG 7426598BF030351FEBE3E9A6A48E7456380F9C07FB06D6AEA61DDE09ED8837A1
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,9 @@ class ImSetupDomain {
         this.allAttachmentBarSettings = [];
         this.actualCommentsText = "";
         this.commentsTextUpdated = false;
+        this.excludedLocationGridData = [];
+        this.previousExcludedLocationGridData = [];
+        this.isAddingNewLocateCode = false;
     }
 
     getDefaultSetup() {

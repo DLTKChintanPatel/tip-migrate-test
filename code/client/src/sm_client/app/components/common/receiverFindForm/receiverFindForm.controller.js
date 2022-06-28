@@ -1,4 +1,4 @@
-// LINT_TAG 529D54266F3F3E83B8357EC5EB543D5F1F9C48E63072141C6FF8469229BC92AC
+// LINT_TAG B59E91436B0C2DF789AACB8CED1FE122946283161CC261B54EB67BB35722BAD3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -36,6 +36,9 @@ class ReceiverFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#receiverQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.receiverListGridConfig = this.getReceiverListGridConfig();
         this.receiverListGridData = [];

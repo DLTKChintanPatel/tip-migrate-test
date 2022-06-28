@@ -1,4 +1,4 @@
-// LINT_TAG 8EA21C97C4361A7A4154C1C2F6249C0585A192D524E6945FB9E42AB239E3A7B5
+// LINT_TAG 57DF02FA0639E9A4D928AEF68BD11B738911B585694708CDC4441A29BC984F17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -39,6 +39,9 @@ class LinkedCaCreationPromptController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         this.caTypeDiscrpancyLoaded = false;

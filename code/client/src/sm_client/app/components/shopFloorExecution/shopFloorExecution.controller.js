@@ -1,4 +1,4 @@
-// LINT_TAG 3CE0EFC0489D37EFA7AF2E2713649311E77753877AE11B787FF2D2810ED7C62F
+// LINT_TAG 9CF1B1D6261E68DFEDD4B9CB8D21A5FC5CC401A9F58D9ECF7FFA6BE9B322D9E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1598,8 +1598,19 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    isCurrentSelectedWorkOrderInProcessOfChangeEvent() {
-        return this.domain.selectedWorkOrderData.planApprovalStatus != "APPROVED";
+    isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData) {
+        if (this.objectIsEmpty(workOrderData)) {
+            workOrderData = lodash.get(this, "domain.selectedWorkOrderData", null);
+        }
+        return workOrderData && workOrderData.planApprovalStatus != "APPROVED";
+    }
+
+    getChangeEventNumberForFetchingSpecInst(workOrderData) {
+        if (this.objectIsEmpty(workOrderData)) {
+            workOrderData = lodash.get(this, "domain.selectedWorkOrderData", null);
+        }
+        let changeEventNum = lodash.get(workOrderData, "changeEventNum", 0);
+        return this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData) ? changeEventNum - 1 : changeEventNum;
     }
 
     loadWoOperationsList(selectedWorkOrderData, thisScope, fromNotification, reselect = true) {
@@ -1612,7 +1623,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "workOrder":              selectedWorkOrderData.workOrder,
                 "routeRev":               selectedWorkOrderData.routeRev,
                 "businessUnit":           selectedWorkOrderData.businessUnit,
-                "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+                "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
                 "partNumber":             selectedWorkOrderData.partNumber,
                 "planNumber":             selectedWorkOrderData.planNumber,
                 "planRevision":           selectedWorkOrderData.planRevision,
@@ -2116,7 +2127,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    validateSupervisor(scope = this, validateSuperviseOverride) {
+    validateSupervisor(scope = this, validateSuperviseOverride ) {
         if (scope.supervisorLoginId && scope.supervisorPassword) {
             let params = {
                 "loginId":                   scope.supervisorLoginId,
@@ -2898,7 +2909,7 @@ class ShopFloorExecutionController extends ComponentController {
         let elementIdList = this.getPieceLevelElementList();
         if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                 "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -4387,7 +4398,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":     groupManagementInfo.workOrder,
             "routeRev":      groupManagementInfo.routeRev,
             "businessUnit":  this.userData.businessUnit,
-            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
             "partNumber":    groupManagementInfo.partNumber,
             "planNumber":    groupManagementInfo.planNumber,
             "planRevision":  groupManagementInfo.planRevision
@@ -4401,6 +4412,13 @@ class ShopFloorExecutionController extends ComponentController {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
+
+        if (!this.domain.workOrderSerializable) {
+            if (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
 
         if (!this.ignoreActionItemValidationWhenCompleting) {
             let actionItem = this.getAnyOpenActionItem();
@@ -5186,7 +5204,7 @@ class ShopFloorExecutionController extends ComponentController {
             let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit,
+                    "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                     "stepSn":       stepSn
                 };
                 this.shopFloorExecutionService.getWorkOrderOperationStep(params).then(data => {
@@ -5316,7 +5334,9 @@ class ShopFloorExecutionController extends ComponentController {
             "allocationToCure":       this.failedMatAllocs,
             "groupNumber":            groupNumber
         };
+        console.log("updating completion QTY:", params);
         this.dataService.updateCompletionQuantities(params).then(data => {
+            console.log("qty completion response:", data);
             if (data.data.message == "NOT_SAVED") {
                 this.warningMessage = "NOT_SAVED";
                 angular.element("#warningModalParent").modal("show");
@@ -6251,21 +6271,25 @@ class ShopFloorExecutionController extends ComponentController {
             (currentGridRecordObj.manufacturingPlanRequired != "T"
             || (currentGridRecordObj.planNumber
                 && currentGridRecordObj.planRevision))) {
+            /* This request object should always be consistent with instruction fetching api call for sfe instruction screen
+            located on sfeInstruction.controller file inside the method getSpecificInstructions */
             let request = {
-                "operationCode":        operationStepObj.operationCode,
-                "partNumber":           workOrderObj.partNumber,
-                "partRevision":         workOrderObj.partRevision,
-                "workOrder":            operationStepObj.workOrder,
-                "stepOrder":            operationStepObj.stepOrder,
-                "subStepOrder":         operationStepObj.stepOrderSub,
-                "routeCode":            workOrderObj.templateRouterCodeUsed,
-                "routeNumber":          workOrderObj.templateRouteNumberUsed,
-                "businessUnit":         this.userData.businessUnit,
-                'planNumber':           currentGridRecordObj.planNumber ? currentGridRecordObj.planNumber : null,
-                'planRevision':         currentGridRecordObj.planRevision ? currentGridRecordObj.planRevision : null,
-                'isFromSFEInstruction': true,
-                'opcodeRevision':       operationStepObj.opcodeRevision,
-                'goperationHistPk':     operationStepObj.goperationHistPk
+                "operationCode":          operationStepObj.operationCode,
+                "partNumber":             workOrderObj.partNumber,
+                "partRevision":           workOrderObj.partRevision,
+                "workOrder":              operationStepObj.workOrder,
+                "stepOrder":              operationStepObj.stepOrder,
+                "subStepOrder":           operationStepObj.stepOrderSub,
+                "routeCode":              workOrderObj.templateRouterCodeUsed,
+                "routeNumber":            workOrderObj.templateRouteNumberUsed,
+                "businessUnit":           this.userData.businessUnit,
+                'planNumber':             operationStepObj.planNumber,
+                'planRevision':           operationStepObj.planRevision,
+                'isFromSFEInstruction':   true,
+                'opcodeRevision':         operationStepObj.opcodeRevision,
+                'goperationHistPk':       operationStepObj.goperationHistPk,
+                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderObj),
+                'changeEventNumber':      this.getChangeEventNumberForFetchingSpecInst(workOrderObj)
             };
 
             return this.shopFloorExecutionService.getSFEInstructionData( request )
@@ -6273,6 +6297,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
+                        this.domain.messageDialogBoxService.show(this.getVariMessage(data.mesasge), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.instructionData && data.instructionData.length > 0) {
                             for (var a = 0; a < data.instructionData.length; a++) {
@@ -6738,8 +6763,9 @@ class ShopFloorExecutionController extends ComponentController {
 
         if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
-                "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                "businessUnit": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.businessUnit :
+                    this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
+                "stepSn": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
                 let message = data.message;
@@ -6837,15 +6863,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedElementsDataAll(snTransHistSn, groupManagementInfo, fromCompletion) {
-        let stepSn;
+        let stepSn, businessUnit;
         if (groupManagementInfo) {
             stepSn = groupManagementInfo.stepSn;
+            businessUnit = groupManagementInfo.businessUnit;
         } else {
             stepSn = this.domain.currentOperationInfo.woOperationStepRecord.stepSn;
+            businessUnit = this.domain.currentOperationInfo.woOperationStepRecord.businessUnit;
         }
         if (stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": businessUnit,
                 "stepSn":       stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -7398,9 +7426,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMinStepSn(groupManagementInfo) {
         let stepSn = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn;
+        let businessUnit = this.objectIsEmpty(groupManagementInfo) ?
+            this.domain.currentOperationInfo.woOperationStepRecord.businessUnit : groupManagementInfo.businessUnit;
         if (stepSn) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": businessUnit,
                 "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -9079,7 +9109,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit
             };
 
             this.dataService.getOperationNotes(request)
@@ -11020,7 +11050,6 @@ class ShopFloorExecutionController extends ComponentController {
             opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
             this.operationFindFormSelect = 'TCC';
         }
-        angular.element( '#OperationFind' ).modal( 'show' );
         openOperationFindForm ( this, opFindParams );
     }
 
@@ -17148,10 +17177,12 @@ class ShopFloorExecutionController extends ComponentController {
 
             let stepSn = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn
                 : (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+            let businessUnit = !this.objectIsEmpty(groupManagementInfo) ?
+                groupManagementInfo.businessUnit : this.domain.currentOperationInfo.woOperationStepRecord.businessUnit;
 
             if (stepSn) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit,
+                    "businessUnit": businessUnit,
                     "stepSn":       this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : groupManagementInfo.stepSn
                 };
                 return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
@@ -18096,7 +18127,17 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#createGroupModal').modal('hide');
         this.initializeOrResetSerializedGroupcreationValues();
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig(this);
+        this.domain.rowIdentifierForGroupCreationRow = 0;
         angular.element('#createGroupBySelectSerialModal').modal('show');
+        this.verifyAndPrePopulateOpCodeOnSerialGroupCreatePrompt();
+    }
+
+    verifyAndPrePopulateOpCodeOnSerialGroupCreatePrompt() {
+        let operationCode = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord.operationCode", null);
+        if (!this.isNullOrEmpty(operationCode)) {
+            this.domain.opCodeForGroup = operationCode;
+            this.verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, false, true);
+        }
     }
 
     initializeOrResetSerializedGroupcreationValues() {
@@ -18123,7 +18164,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, notForVerify) {
+    verifyOpCodeAndFetchValidStepsListForGroupCreation(operationCode, notForVerify, skipSwowingInvalidMessage) {
         let deferred = this.$q.defer();
 
         if (this.domain.serializedGroupOpVerified) {
@@ -18142,14 +18183,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService.verifyOpAndGetStepsListForGroupCreation(params).then(data => {
             let message = data.data.message;
             if (message) {
-                this.domain.serializedGroupOpVerified = false;
-                this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    if (message == "PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION") {
-                        this.domain.opCodeForGroup = "";
-                        angular.element('#createGroupBySerialOpCode').focus();
-                    }
-                    deferred.resolve();
-                });
+                this.manageValidationFailureForGroupManagementCreationOpCode(message, skipSwowingInvalidMessage, deferred);
             } else if (data.data.stepsInfoList && data.data.stepsInfoList.length > 0) {
                 this.domain.selectedOperationRecordForGroupCreation = data.data.operationRecord;
                 this.domain.groupCreationStepsCandidateDetailInfo = data.data.stepsInfoList;
@@ -18162,6 +18196,32 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
         return deferred.promise;
+    }
+
+    manageValidationFailureForGroupManagementCreationOpCode(warningMessage, skipShowingInvalidMessage, deferred) {
+        this.domain.serializedGroupOpVerified = false;
+        if (warningMessage == "PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION") {
+            if (skipShowingInvalidMessage) {
+                //If the flag is on, we are not gonna show the message but take necessary action
+                this.takeActionForInvalidGroupManagementCreationOpCode();
+                deferred.resolve();
+            } else {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.takeActionForInvalidGroupManagementCreationOpCode();
+                    deferred.resolve();
+                });
+            }
+        } else {
+            //For any other failure or exception
+            this.domain.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                deferred.resolve();
+            });
+        }
+    }
+
+    takeActionForInvalidGroupManagementCreationOpCode() {
+        this.domain.opCodeForGroup = "";
+        angular.element('#createGroupBySerialOpCode').focus();
     }
 
     opCodeForGroupCreationChange() {
@@ -18181,15 +18241,18 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":    "",
             "serialNumber": "",
             "stepOrder":    "",
-            "stepOrderSub": ""
+            "stepOrderSub": "",
+            "identifier":   this.domain.rowIdentifierForGroupCreationRow
         };
         this.domain.sfeSerialListingForGroupCreationGridData.push(emptyRow);
+        this.domain.rowIdentifierForGroupCreationRow += 1;
         this.domain.currentSelectedSerailListingForGroupCreationIdx = this.domain.sfeSerialListingForGroupCreationGridData.length - 1;
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
         this.domain.focusWorkOrderCell = true;
         this.domain.newRowWoCellFocusCount = 0;
         let dataGrid = getGridInstance(this.domain.sfeSerialListingForGroupCreationGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSerialListingForGroupCreationRow, false);
+        dataGrid.refresh();
     }
 
     deleteSerializedGroupCreationRow(datagrid, rowKeys, gridInfoObj) {
@@ -18738,9 +18801,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     carriageReturnPressed(scope = this, id, modalId) {
+        let isValidate = false;
         let idsOnCurrentModal = [];
         let currentModalAction = function() {};
         if (modalId === 'supervisorOverride') {
+            isValidate = true;
             idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
             currentModalAction = scope.validateSupervisor;
         } else if (modalId === 'witnessAuthenticate') {
@@ -18754,7 +18819,7 @@ class ShopFloorExecutionController extends ComponentController {
                 break;
             case idsOnCurrentModal[1]:
             case idsOnCurrentModal[2]:
-                currentModalAction(scope);
+                currentModalAction(scope, isValidate);
                 break;
             default:
                 $("#" + idsOnCurrentModal[0]).trigger("focus");
@@ -18763,9 +18828,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     tabPressed(scope = this, id, modalId) {
+        let isValidate = false;
         let idsOnCurrentModal = [];
         let currentModalAction = function() {};
         if (modalId === 'supervisorOverride') {
+            isValidate = true;
             idsOnCurrentModal = [ "loginIdInput", "passwordInput", "authenticateSupervisor" ];
             currentModalAction = scope.validateSupervisor;
         } else if (modalId === 'witnessAuthenticate') {
@@ -18777,7 +18844,7 @@ class ShopFloorExecutionController extends ComponentController {
             case idsOnCurrentModal[1]:
                 break;
             case idsOnCurrentModal[2]:
-                currentModalAction(scope);
+                currentModalAction(scope, isValidate);
                 break;
             default:
                 break;

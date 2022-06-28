@@ -1,4 +1,4 @@
-// LINT_TAG A69C45C5FB5530B26202DEF84F8F672D5323932254DE2295B0603F5C8AAF0F88
+// LINT_TAG 89FAD4DF21E7B6F74CC0EFAA2DAE943671B96FF0A623C4BC7D7532906CA26062
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,7 @@ class SFEClockController extends ComponentController {
         this.sfeClockGridData = [];
         this.sfeClockgridCanEdit = false;
         this.sfeMultiClockScreenViewOnly = false;
-        this.multiClockedInPendingData = {};
+        this.multiClockedInPendingData = [];
         $log.info("SFEClockController: ", scthis);
     }
 
@@ -340,7 +340,7 @@ class SFEClockController extends ComponentController {
 
             let gridInstance = getGridInstance( this.sfeClockGridContainer );
             if ( gridInstance ) {
-                gridInstance.deselectRows(rows);
+                gridInstance.clearSelection();
                 gridInstance.repaint();
             }
 
@@ -395,13 +395,33 @@ class SFEClockController extends ComponentController {
         return this.sfeClockGridData.filter(row => row.modified && row.onFlag);
     }
 
+    getModifiedClockOnLaborDataList() {
+        return this.sfeClockGridData.filter(row => row.modified && row.onFlag && row.timeChargeType === 'L');
+    }
+
+    getModifiedClockOnNonLaborDataList() {
+        return this.sfeClockGridData.filter(row => row.modified && row.onFlag && row.timeChargeType != 'L');
+    }
+
     getModifiedClockOffDataList() {
         return this.sfeClockGridData.filter(row => row.modified && !row.onFlag);
     }
 
+    getModifiedClockOffLaborDataList() {
+        return this.sfeClockGridData.filter(row => row.modified && !row.onFlag && row.timeChargeType === 'L');
+    }
+
+    getModifiedClockOffNonLaborDataList() {
+        return this.sfeClockGridData.filter(row => row.modified && !row.onFlag && row.timeChargeType != 'L');
+    }
+
     sfeMultiClockSaveForExternal() {
-        const externalClockInDataList = this.getModifiedClockOnDataList();
-        const externalClockOutDataList = this.getModifiedClockOffDataList();
+        const externalClockInDataList = this.getModifiedClockOnNonLaborDataList();
+        const externalClockOutDataList = this.getModifiedClockOffNonLaborDataList();
+        if (lodash.isEmpty(externalClockInDataList)
+            && lodash.isEmpty(externalClockOutDataList)) {
+            return Promise.resolve(false);
+        }
         let params = {
             "externalClockInDataList":  externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
@@ -443,8 +463,8 @@ class SFEClockController extends ComponentController {
     }
 
     async sfeMultiClockSaveForInternal() {
-        const clockInDataList = this.getModifiedClockOnDataList();
-        const clockOutDataList = this.getModifiedClockOffDataList();
+        const clockInDataList = this.getModifiedClockOnLaborDataList();
+        const clockOutDataList = this.getModifiedClockOffLaborDataList();
         if (clockOutDataList.length &&
             !await this.sfeMultiClockSaveInternalClockOffRecords(clockOutDataList)) {
             return false;
@@ -487,8 +507,8 @@ class SFEClockController extends ComponentController {
     }
 
     sfeMultiClockSaveAllInternalClockInRecord(clockInDataList) {
-        if (isNull(clockInDataList)) {
-            clockInDataList = {};
+        if (clockInDataList == null) {
+            clockInDataList = [];
         }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
         return Promise.all(promises)
@@ -514,8 +534,10 @@ class SFEClockController extends ComponentController {
                 } else {
                     angular.element('#sfeClockMultiModal').modal('hide');
                     this.refreshMultiClockState();
+                    this.checkState(parentScope.userData.businessUnitObj.allowClockMultipleOp === 'T' ? true : false);
                     if (this.deferred) {
-                        const userId = clockInDataList[0].loginid;
+                        const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
+
                         this.deferred.resolve({
                             "userId":    userId,
                             "message":   null,
@@ -551,13 +573,22 @@ class SFEClockController extends ComponentController {
         $log.info("sfeClockMultiOK");
         let sfeClockPromise = Promise.resolve(false);
         const clockedInRecords = this.getModifiedClockOnDataList().length;
+        let clockDataSavePromises = [];
+
         if (this.isForExternalDataSend) {
-            sfeClockPromise = this.sfeMultiClockSaveForExternal();
+            //from application header clock button
+            clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
+            if (this.userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt == 'T') {
+                clockDataSavePromises.push(this.sfeMultiClockSaveForExternal());
+            }
         } else {
-            sfeClockPromise = this.sfeMultiClockSaveForInternal();
+            clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
         }
-        sfeClockPromise.then(reload => {
-            if (reload) {
+
+        Promise.all(clockDataSavePromises).then(reloads => {
+            let reloadClockGrid = false;
+            reloads.forEach(reload => reloadClockGrid = reloadClockGrid || reload);
+            if (reloadClockGrid) {
                 this.refreshMultiClockState();
                 $('#sfeClockMultiModal').modal('hide');
                 if (this.deferred) {
@@ -1152,12 +1183,21 @@ class SFEClockController extends ComponentController {
                         this.deferred.resolve(val);
                     } else {
                         self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
+                        self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
                         self.openMultiClockModal();
                     }
                 });
             }
         }
         return this.deferred.promise;
+    }
+
+    setDefaultTimeChargeTypeForSfeClock(sfeClockGridData) {
+        if (!lodash.isEmpty(sfeClockGridData)) {
+            sfeClockGridData.forEach(clockData => {
+                clockData.timeChargeType = 'L';
+            });
+        }
     }
 
     clockOn(multiFlag) {

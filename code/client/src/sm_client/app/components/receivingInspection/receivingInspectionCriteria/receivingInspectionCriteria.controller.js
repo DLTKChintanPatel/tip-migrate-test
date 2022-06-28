@@ -1,4 +1,4 @@
-// LINT_TAG D2FB4CD1BBBF24F2CFCA9EB9D5B7D6DD694EF51FBB4036DE81705808CAFDD77E
+// LINT_TAG ED497F56B4EC3AC309DE27E06AD2651A4EBCB5B4E27EE6D068B4A5277B9CF050
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1267,6 +1267,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                                 this.changeSelectedRow();
                                 this.tryAutoExpandInstructions();
+                                this.loadData();
                             }
                         });
                     }
@@ -1293,6 +1294,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         }
                         this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                         this.changeSelectedRow();
+                        this.loadData();
                     }
                 }
             });
@@ -1362,6 +1364,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "businessUnit":   this.userData.businessUnit,
             "risn":           this.inspectionData.riRecord.risn,
             "riResultPk":     this.domain.currentSelectedRICriteria.riResultPk,
+            "inspOrigin":     this.inspectionData.riRecord.inspOrigin
         };
 
         this.receivingInspectionCriteriaService.riDeleteCriteria(params).then(data => {
