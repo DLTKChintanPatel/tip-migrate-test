@@ -60,9 +60,33 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
         // Add your save data logic here
 
         // use following methods to update/push data in grid and change record after saving
-        this.codeMaintenanceFormViewComponent.updateRecordInGrid(record);
+        this.updateRecordInGrid(record);
         this.codeMaintenanceFormViewComponent.changeRecordTo(record);
         this.domain.clearFlags();
+    }
+
+    updateRecordInGrid(record: any) {
+        this.domain.setCurrentSelectedRecord(record);
+        
+        let originalGridData = this.domain.getOriginalGridData();
+        // change key value below to find index
+        let index = originalGridData.findIndex(item => item.countryCode == record.countryCode);
+        if (index != -1) {
+            originalGridData[index] = record;
+        } else {
+            originalGridData.push(record);
+        }
+        this.domain.setOriginalGridData(originalGridData);
+
+        let currentGridResults = this.domain.getCurrentGridResults();
+        // change key value below to find index
+        index = currentGridResults.findIndex(item => item.countryCode == record.countryCode);
+        if (index != -1) {
+            currentGridResults[index] = record;
+        } else {
+            currentGridResults.push(record);
+        }
+        this.domain.setCurrentGridResults(currentGridResults);
     }
 
     cleanup(eventType, transitionInfo?) {
