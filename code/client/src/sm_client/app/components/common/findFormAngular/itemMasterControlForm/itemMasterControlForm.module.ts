@@ -6,6 +6,7 @@ import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormB
 import { ItemMasterControlFindFormComponent } from "./itemMasterControlForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 import { FindFormTextAttachmentModule } from "../findForm/findFormTextAttachment/findFormTextAttachment.module";
+import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -15,6 +16,7 @@ import { FindFormTextAttachmentModule } from "../findForm/findFormTextAttachment
         FindFormButtonRowModule,
         FindFormGridModule,
         FindFormTextAttachmentModule,
+        TipInfoDrilldownModule,
     ],
     declarations: [
         ItemMasterControlFindFormComponent

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
@@ -10,6 +10,8 @@ import { FindFormTextAttachmentUtils } from '../FindForm/findFormTextAttachment/
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { map } from 'rxjs/operators';
+import log from 'hlog';
+import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
   selector: 'tip-item-master-control-find-form',
@@ -29,6 +31,9 @@ export class ItemMasterControlFindFormComponent implements OnInit {
     attachmentSettings: TipAttachmentSettings;
     editorConfig: Properties;
     memoText: string;
+	@ViewChild('itemMasterControlModal', { static: false }) formElement: ElementRef;
+	@ViewChild('showControlMessage', { static: false }) controlMessageElement: ElementRef;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     
 	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.itemMasterHoldData = {}
@@ -94,16 +99,16 @@ export class ItemMasterControlFindFormComponent implements OnInit {
     }
 
     btnYesClick () {
-        showModal("#itemMasterControlModal");
+        showModal(this.formElement.nativeElement);
     }
 
     clickOK() {
         this.onOkClicked.emit();
-        hideModal("#itemMasterControlModal");
+        hideModal(this.formElement.nativeElement);
     }
 
     clickCancel() {
-        hideModal("#itemMasterControlModal");
+        hideModal(this.formElement.nativeElement);
     }
 
     clearFields() {
@@ -115,27 +120,24 @@ export class ItemMasterControlFindFormComponent implements OnInit {
     }
 
     drilldownRevisedBy() {
-        // Need to do it later when drillDown will be available for Angular
-        // this.viewInfoDrilldown(this.itemMasterHoldData.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy() {
-        // Need to do it later when drillDown will be available for Angular
-        // this.viewInfoDrilldown(this.itemMasterHoldData.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy() {
-        // Need to do it later when drillDown will be available for Angular
-        // this.viewInfoDrilldown(this.itemMasterHoldData.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.itemMasterHoldData.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    showFindForm(passedPartNumber: string, holdCheckEnums: any[], showItemHoldWarning: boolean) {
+    showFindForm(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean) {
         this.clearFields();
-        showModal("#itemMasterControlModal");
+        showModal(this.formElement.nativeElement);
         this.getItemMasterHold(passedPartNumber, holdCheckEnums, showItemHoldWarning);
     }
 
-    getItemMasterHold(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean,): void {
+    getItemMasterHold(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean): void {
         let holdCheckEnum = null;
         if ( holdCheckEnums && holdCheckEnums.length > 0 ) {
             holdCheckEnum = holdCheckEnums[0];
@@ -156,7 +158,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
                     this.itemMasterHoldData = data.gItemMasterHold;
                     this.updateViews();
                     if ( holdCheckEnum == null ) {
-                        showModal("#itemMasterControlModal");
+                        showModal(this.formElement.nativeElement);
                     } else if ( this.itemMasterHoldData ) {
                         holdCheckEnums.forEach(holdCheckEnum => {
                             let isHoldError = this.isHoldCheckError( holdCheckEnum );
@@ -165,7 +167,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
                             }
                         });
                         if ( showItemHoldWarning && result.length > 0 ) {
-                            showModal("#showControlMessage");
+                            showModal(this.controlMessageElement.nativeElement);
                         }
                     }
                     if (this.itemMasterHoldData == null) {
@@ -175,7 +177,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             });
     }
 
-    isHoldCheckError ( holdCheckEnum: number ) {
+    isHoldCheckError ( holdCheckEnum: number ): boolean {
         switch ( holdCheckEnum ) {
             case this.enums.ITEM_MASTER_HOLD.CLOSEWORKORDER:
                 return ( this.itemMasterHoldData.holdWoClose == 'T' );
@@ -208,7 +210,8 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             case this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:
                 return ( this.itemMasterHoldData.holdBeginSfeOperation == 'T' );
             default:
-                throw "Invalid ITEM_MASTER_HOLD enum ";
+                log.error("Invalid ITEM_MASTER_HOLD enum ");
+                return false;
         }
     }
 }

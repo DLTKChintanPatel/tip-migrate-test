@@ -1,5 +1,5 @@
 <!-- Item Master Control Form -->
-<div class="modal" id="itemMasterControlModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #itemMasterControlModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -113,13 +113,13 @@
                         <label for="revision">{{lang.REVISION}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="revision" readonly [ngModel]="itemMasterHoldData.revision" name="revision" name="revision" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #revision readonly [ngModel]="itemMasterHoldData.revision" name="revision" name="revision" autocomplete="off">
                     </div>
                     <div class="col-md-2">
                         <label for="whoModified">{{lang.REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly [ngModel]="itemMasterHoldData.whoModified" name="whoModified" name="whoModified" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #whoModified readonly [ngModel]="itemMasterHoldData.whoModified" name="whoModified" name="whoModified" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownRevisedBy()">
                             <i class="glyphicon glyphicon-info-sign"></i>
                         </span>
@@ -128,7 +128,7 @@
                         <label for="dateModified">{{lang.DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly [ngModel]="itemMasterHoldData.dateModified" name="dateModified" name="dateModified" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #dateModified readonly [ngModel]="itemMasterHoldData.dateModified" name="dateModified" name="dateModified" autocomplete="off">
                     </div>
                 </div>
 
@@ -137,13 +137,13 @@
                         <label for="businessUnit">{{lang.BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly [ngModel]="itemMasterHoldData.businessUnit" name="businessUnit" name="businessUnit" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #businessUnit readonly [ngModel]="itemMasterHoldData.businessUnit" name="businessUnit" name="businessUnit" autocomplete="off">
                     </div>
                     <div class="col-sm-2">
                         <label for="whoHeld">{{lang.HELD_BY}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly [ngModel]="itemMasterHoldData.whoHeld" name="whoHeld" name="whoHeld" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #whoHeld readonly [ngModel]="itemMasterHoldData.whoHeld" name="whoHeld" name="whoHeld" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownHeldBy()">
                             <i class="glyphicon glyphicon-info-sign"></i>
                         </span>
@@ -152,7 +152,7 @@
                         <label for="dateHeld">{{lang.DATE_HELD}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly [ngModel]="itemMasterHoldData.dateHeld" name="dateHeld" name="dateHeld" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #dateHeld readonly [ngModel]="itemMasterHoldData.dateHeld" name="dateHeld" name="dateHeld" autocomplete="off">
                     </div>
                 </div>
 
@@ -167,7 +167,7 @@
                         <label for="whoReleased">{{lang.RELEASED_BY}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly [ngModel]="itemMasterHoldData.whoReleased" name="whoReleased" name="whoReleased" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #whoReleased readonly [ngModel]="itemMasterHoldData.whoReleased" name="whoReleased" name="whoReleased" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownReleasedBy()">
                             <i class="glyphicon glyphicon-info-sign"></i>
                         </span>
@@ -176,7 +176,7 @@
                         <label for="dateReleased">{{lang.DATE_RELEASED}}</label>
                     </div>
                     <div class="col-sm-2 input-group add-on">
-                        <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly [ngModel]="itemMasterHoldData.dateReleased" name="dateReleased" name="dateReleased" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" #dateReleased readonly [ngModel]="itemMasterHoldData.dateReleased" name="dateReleased" name="dateReleased" autocomplete="off">
                     </div>
                 </div>
                 <find-form-text-attachment [lang]="lang" [editorConfig]="editorConfig" [attachmentSettings]="attachmentSettings" [(memoText)]="memoText"></find-form-text-attachment>
@@ -194,7 +194,7 @@
 </div>
 
 <!-- Show Control form model -->
-<div class="modal" id="showControlMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #showControlMessage tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -216,4 +216,4 @@
     </div>
 </div>
 
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->
+<tip-info-drill-down [lang]="lang"></tip-info-drill-down>
