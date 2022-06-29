@@ -1,0 +1,86 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {PreventionControlService} from './preventionControl.service';
+import {PreventionControlDomain} from './preventionControl.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import $log from 'hlog';
+
+@Component({
+	selector: 'prevention-control',
+    templateUrl: './preventionControl.html'
+  })
+export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
+    preventionControlService: PreventionControlService;
+    dataService: DataService;
+    vari: any[];
+    domain: PreventionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(preventionControlService: PreventionControlService, dataService: DataService,
+        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("preventionControl", dataService, uiRouter, preventionControlDomain, rootScope);
+
+        this.domain = preventionControlDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.preventionControlService = preventionControlService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PREVENTION_CONTROL);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params = {
+            "isNew":            false,
+            "preventionControl": this.domain.currentSelectedRecord,
+            "businessUnit":     this.userData.businessUnit,
+            "reactivate":       isReactivating
+        };
+        params.preventionControl.RStatus = isReactivating ? "A" : "I";
+        this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {
+            $log.info("delete result: ", data);
+            if (data?.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+                this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+}

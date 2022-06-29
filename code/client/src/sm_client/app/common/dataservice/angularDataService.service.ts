@@ -426,6 +426,8 @@ import { ItemMasterHoldRequestDTO } from './dto/itemMasterHoldRequestDTO.model';
 import { ItemMasterHoldResponseDTO } from './dto/itemMasterHoldResponseDTO.model';
 import { FailureModeUpdateResponseDTO } from './dto/failureModeUpdateResponseDTO.model';
 import { FailureModeUpdateRequestDTO } from './dto/failureModeUpdateRequestDTO.model';
+import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdateRequestDTO.model';
+import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1479,6 +1481,11 @@ export class AngularDataService {
     getPreventionControlList(params: PreventionControlListRequestDTO) {
         return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
     }
+
+    saveUpdatePreventionControl(params: PreventionControlUpdateRequestDTO) {
+        return this.doPut<PreventionControlUpdateResponseDTO>('cm/updateSavePreventionControl', params);
+    }
+
     getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
         return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
     }

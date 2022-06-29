@@ -43,8 +43,6 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
 
         if (!this.domain.isBuIndependent() && this.domain.getCurrentSelectedRecord() && this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit) {
             this.domain.setViewOnly(true);
-        } else {
-            this.domain.setViewOnly(false);
         }
 
         if (this.domain.isNewRecord()) {

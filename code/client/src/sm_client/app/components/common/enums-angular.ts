@@ -160,9 +160,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
   DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
 
-  //Failure Mode List Grid
+  //FME > Failure Mode List Grid
   FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer',
   FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName',
+
+  // FME > Prevention Control List Grid
+  PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
+  PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
