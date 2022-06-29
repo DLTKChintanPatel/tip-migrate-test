@@ -1,4 +1,4 @@
-// LINT_TAG 5F1A692807871A3E74E9D87A085341835ED0F91AFE076F5C89D026D748E9A2BF
+// LINT_TAG 89CC6776449E583E5CC7C6EFDA82EB3CCD468B9E184A3E92A608F1335563E105
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityDataDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorDataDTO;
@@ -142,8 +142,11 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("SELECT ai.loginId, ai.FIRSTNAME + ' ' + ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
+        String concatOperator = "+";
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            concatOperator = "||";
+        }
+        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
                 "INNER JOIN (\n" +
                 "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
@@ -187,7 +190,11 @@ public class SFEDashboardDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
 
-        sql.append("select ai.LOGINID , ai.FIRSTNAME + ' ' + ai.LASTNAME as OPERATOR_NAME from AC_IDS ai \n" +
+        String concatOperator = "+";
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            concatOperator = "||";
+        }
+        sql.append("select ai.LOGINID , ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME from AC_IDS ai \n" +
                 "LEFT JOIN AC_IDS_BUM aib on ai.LOGINID = aib.LOGINID \n" +
                 "WHERE aib.SUPERVISOR =:loginId");
 
