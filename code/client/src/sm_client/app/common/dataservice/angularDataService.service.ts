@@ -422,6 +422,8 @@ import { DetectionControlUpdateResponseDTO } from './dto/detectionControlUpdateR
 import { GetNotificationTemplateRequestDTO } from './dto/getNotificationTemplateRequestDTO.model';
 import { GetNotificationTemplateResponseDTO } from './dto/getNotificationTemplateResponseDTO.model';
 import { SaveNotificationTemplateDTO } from './dto/saveNotificationTemplateDTO.model';
+import { ItemMasterHoldRequestDTO } from './dto/itemMasterHoldRequestDTO.model';
+import { ItemMasterHoldResponseDTO } from './dto/itemMasterHoldResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1753,6 +1755,10 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     saveNotificationTemplate(params: SaveNotificationTemplateDTO) {
         return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/saveNotificationTemplate", params).pipe(map(response => response.body));
+    }
+
+    getItemMasterHold(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldResponseDTO>('getItemMasterOnHold', params).pipe(map(response => response.body));
     }
 }
 
