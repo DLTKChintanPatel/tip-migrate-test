@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div #findFormElement class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div #findFormElement [className]="modalClass" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -8,16 +8,23 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li #queryTabMenuItem role="presentation" class="tablinks active" >
-                        <a [attr.title]="lang.QUERY" class="inner_tab wrap-lablel " (click)="navigateToQueryTab()">
-                            {{lang.QUERY}}
+                    <li #queryTabMenuItem role="presentation" class="tablinks active" [hidden]="gridOnlyFindForm">
+                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab()">
+                            {{lang["QUERY"]}}
                         </a>
                     </li>
-                    <li #listTabMenuItem role="presentation" class="tablinks" >
-                        <a [attr.title]="lang.LIST" class="inner_tab wrap-lablel " (click)="navigateToListTab()">
-                            {{lang.LIST}}
+                    <li #listTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm">
+                        <a [attr.title]="lang['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab()">
+                            {{lang["LIST"]}}
                         </a>
                     </li>
+                    <li #additionalTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm || !additionalTab">
+                        <a [attr.title]="additionalTabTitle" class="inner_tab wrap-lablel" (click)="navigateToAdditionalTab()">
+                            {{additionalTabTitle}}
+                        </a>
+                    </li>
+                    
+                    <li #gridOnlyMenuItem role="presentation" class="tablinks" [hidden]="!gridOnlyFindForm"></li>
                 </ul>
                 <div #queryTab class="tabcontent white-bk" style="display: block;">
                     <ng-content select="[query]"></ng-content>
@@ -25,6 +32,14 @@
         
                 <div #listTab class="tabcontent white-bk" style="display: block;">
                     <ng-content select="[list]"></ng-content>
+                </div>
+
+                <div *ngIf="additionalTab" #additionalTab class="tabcontent white-bk" style="display: block;">
+                    <ng-content select="[additionalTab]"></ng-content>
+                </div>
+
+                <div #gridOnly class="tabcontent white-bk" style="display: block;">
+                    <ng-content select="[gridOnly]"></ng-content>
                 </div>
             </div>
         </div>

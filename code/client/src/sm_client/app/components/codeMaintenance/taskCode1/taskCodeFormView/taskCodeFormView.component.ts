@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TaskCodeFormViewService } from './taskCodeFormView.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TaskCodeDomain } from '../taskCode.domain';
@@ -11,6 +11,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import {UIRouter} from '@uirouter/angular';
 import lodash from "lodash"
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
+import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 
 @Component({
 	selector: 'appr-reject-form-view',
@@ -27,6 +28,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 	memoText: string;
 	memoTextEdited: boolean;
 	taskCodeAttachSettings: TaskCodeAttachSettings;
+    @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
+
 
     
 
@@ -151,7 +154,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.NCfrmNcTaskCode188 && this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.NCfrmNcTaskCode188 && this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit ) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;
@@ -172,15 +175,13 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         if (this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit) {
             //Do nothing
         } else {
-            // openSkillLevelFindForm(this);
-            // angular.element("#skillLevelQuery").modal("show");
-        }
+            this.skillLevelFindFormComponent.showFindForm();        }
     }
-
-    skillLevelFindFormGridClickOK(result) {
-        this.record.skillLevel = result.skillLevel;
-        // angular.element("#skillLevelQuery").modal("hide");
-    }
+     
+    findFormOkClicked(rows) {
+      this.record.skillLevel = rows[0].skillLevel;
+      this.domain.recordIsEdited();
+     }
 
     // getEditorConfig() {
     //     let this = this;

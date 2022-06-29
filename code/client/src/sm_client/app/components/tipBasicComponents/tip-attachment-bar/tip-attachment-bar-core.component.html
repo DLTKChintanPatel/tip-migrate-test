@@ -6,10 +6,19 @@
             [vari]="vari"
             [settings]="settings"
             (saveAttachment)="saveAttachment($event)"
+            (deleteAttachment)="deleteAttachment($event)"
             [attachments]="attachments">
         </tip-attachment-bar-maintenance>
-        <tip-attachment-bar-camera [settings]="settings"></tip-attachment-bar-camera>
-        <tip-attachment-bar-list [attachments]="attachments" [vari]="vari" (onOpen)="hideMaintenance()"></tip-attachment-bar-list>        
-        &nbsp;<tip-attachment-bar-content [attachments]="attachments" [vari]="vari"></tip-attachment-bar-content>
+        <tip-attachment-bar-camera 
+            [uniqueId]="uniqueId"
+            [settings]="settings"
+            [vari]="vari"
+            [attachments]="attachments"
+            (saveAttachment)="saveAttachment($event)"
+            (onOpen)="hideMaintenance()">
+        </tip-attachment-bar-camera>
+        <tip-attachment-bar-list [attachments]="attachments" [vari]="vari" (onOpen)="hideMaintenance()" (downloadAttachment)="downloadAttachment($event)"></tip-attachment-bar-list>        
+        &nbsp;<tip-attachment-bar-content [attachments]="attachments" [vari]="vari" (downloadAttachment)="downloadAttachment($event)"></tip-attachment-bar-content>
     </div>
 </div>
+<tip-download-file [vari]="vari"></tip-download-file>

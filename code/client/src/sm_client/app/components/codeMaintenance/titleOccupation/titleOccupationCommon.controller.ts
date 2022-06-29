@@ -1,0 +1,54 @@
+
+import DataService from '../../../common/dataservice/dataService';
+
+import { UIRouter } from '@uirouter/angular';
+import { TitleOccupationDomain } from './titleOccupation.domain';
+import BaseComponentController from '../../baseComponent.controller';
+
+export class TitleOccupationCommonController extends BaseComponentController {
+    domain: TitleOccupationDomain;
+
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, titleOccupationDomain: TitleOccupationDomain, rootScope: any) {
+        super(name, dataService, uiRouter, titleOccupationDomain, rootScope);
+
+        this.domain = titleOccupationDomain;
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.isCreatingNewTitleOccupation = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedTitleOccupationRecord = record;
+        this.domain.dispatchEvent('TITLE_OCCUPATION_RECORD_CHANGED');
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationlist');
+    }
+
+    navToQueryTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationquery');
+    }
+
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationdetails');
+    }
+
+    setAccess() {
+        let accessType = this.userData.menuAccessMap.ACfrmAcPersonnelTitle330.accessType;
+        if (accessType == 'E') {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    
+}

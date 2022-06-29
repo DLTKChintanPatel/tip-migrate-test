@@ -117,7 +117,7 @@ export class FindingCodeCommonController extends BaseComponentController {
         if (index != -1) {
             this.domain.originalGridDataResults.splice(index, 1);
         }
-        this.domain.createMapSource();
+
         if (this.domain.originalGridDataResults.length > 0) {
             if (this.domain.originalGridDataResults.length == this.domain.currentRecordIndex) {
                 this.domain.currentRecordIndex--;

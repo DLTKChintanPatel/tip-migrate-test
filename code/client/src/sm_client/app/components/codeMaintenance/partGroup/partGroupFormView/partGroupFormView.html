@@ -5,7 +5,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PART_GROUP}}</label><span class="red-color" [hidden]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true">*</span>
                 <input type="text" maxlength="20" id="partGroup" [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true"
-                class="form-control" [(ngModel)]="record.partGroup" (change)="domain.recordIsEdited()" capitalize="true" name="partGroup" autocomplete="off"
+                class="form-control" [(ngModel)]="record.partGroup" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="partGroup" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '53b110505719b2a4dc628c66a517be9663e2210d48d1a618fc789aea1a9f5631:0')">
             </div>
         </div>
@@ -15,7 +15,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.partGroupDesc" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.partGroupDesc" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '53b110505719b2a4dc628c66a517be9663e2210d48d1a618fc789aea1a9f5631:1')">
                 </div>
             </div>

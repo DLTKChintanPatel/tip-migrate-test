@@ -1,9 +1,13 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
 import Enums from 'src/sm_client/app/components/common/enums';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
+import { first } from 'rxjs/operators'
 
 const FILE_URL_PREFIX = "file:///"
 
@@ -12,24 +16,34 @@ const FILE_URL_PREFIX = "file:///"
   templateUrl: './tip-attachment-bar-link-url.component.html',
   styleUrls: ['./tip-attachment-bar-link-url.component.scss']
 })
-export class TipAttachmentBarLinkUrlComponent implements OnInit {
+export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string;
   enums: Enums
   allPromisesUsedForSave: Promise<any>[] = [];
+  modalRef: BsModalRef<unknown>;
+  restoreTabIndex: Function;
+
   @Input() vari: any[];
   @Input() forFileUrl?: boolean;
   @Input() settings?: TipAttachmentSettings;
-  @Output() saveAttachment = new EventEmitter<any>();
-  @ViewChild('inputModal') inputModal: ElementRef;
-  constructor(private messageDialogService: MessageDialogBoxService, private tipAttachmentBarService: TipAttachmentBarService) {
+  @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
+  @ViewChild('inputModal') inputModal: TemplateRef<any>;
+
+  constructor(private messageDialogService: MessageDialogBoxService, private tipAttachmentBarService: TipAttachmentBarService, private bsModalService: BsModalService) {
     this.enums = new Enums();
+  }
+  ngOnDestroy(): void {
+    if (this.restoreTabIndex) {
+      this.restoreTabIndex();
+    }
   }
 
   ngOnInit(): void {
   }
 
   okClicked() {
-    hideModal(this.inputModal.nativeElement);
+    this.modalRef.hide();
+
     if (this.forFileUrl) {
       this.linkFileChecks();
     } else {
@@ -38,12 +52,26 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   }
 
   cancelClicked() {
-    hideModal(this.inputModal.nativeElement);
+    this.modalRef.hide();
   }
 
   showModal() {
     this.url = "";
-    showModal(this.inputModal.nativeElement);
+    this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+    this.modalRef = this.bsModalService.show(this.inputModal, {
+      class: "modal-sm",
+      keyboard: true,
+      ignoreBackdropClick: true,
+      animated: false
+    });
+    this.modalRef.onHidden
+      .pipe(first())
+      .subscribe(() => {
+        if (this.restoreTabIndex) {
+          this.restoreTabIndex();
+        }
+        this.restoreTabIndex = null;
+      });
   }
 
   linkUrlChecks() {
@@ -59,7 +87,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
   }
 
   linkCommonChecks(url) {
-    let params = {
+    let params: AttachmentUpdateRequestDTO = {
       "updateKind": "Insert",
       "moduleType": this.settings.moduleType,
       "filename": url,
@@ -73,23 +101,21 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit {
       "attachment": "",
       "proprietary": "F"
     };
-    if (this.settings.allowProprietary && this.settings.canShowProprietary) {
-      this.messageDialogService.show(this.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.YESNO, this.vari[0].WARNING).then((res) => {
-        params.proprietary = res == this.enums.MESSAGE_DIALOG_BOX.YES ? "T" : "F";
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari)
+      .then((proprietary: string) => {
+        params.proprietary = proprietary;
         this.linkUrl(params);
       });
-    } else {
-      this.linkUrl(params);
-    }
   }
 
-  linkUrl(params) {
+  linkUrl(params: AttachmentUpdateRequestDTO) {
     const promise = this.tipAttachmentBarService.linkUrl(params)
       .then(response => {
         params.atSn = response.atSn;
         params.atRev = response.atRev;
         params.attachmentGrp = response.attachmentGrp;
-        this.saveAttachment.emit(params);
+        const attachment = this.tipAttachmentBarService.convertUploadRequestToExtendedAttachment(params);
+        this.saveAttachment.emit(attachment);
       })
       .catch(err => {
         let message = err.message ? err.message : err;

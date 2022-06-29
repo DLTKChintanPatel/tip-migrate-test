@@ -1,21 +1,25 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { ActionQueryState } from './actionQuery.state';
+import { actionQueryState } from './actionQuery.state';
 import { ActionQuery } from './actionQuery.component';
-import { DxCheckBoxModule } from 'devextreme-angular';
-import { CommonModule } from '@angular/common'; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
-    FormsModule,
-    DxCheckBoxModule,
     CommonModule,
+    FormsModule,
     TipAttributeDirectivesModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({
       states: [
-        ActionQueryState
+        actionQueryState
       ]
     }),
   ],

@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CapitalizeDirective } from "./capitalize/capitalize.directive";
 import { ToLowerCaseDirective } from "./toLowerCase/toLowerCase.directive";
 import { TipTrueFalseValueDirective } from "./tipTrueFalseValue/tipTrueFalseValue.directive";
+import { ValidateNumber } from "./validateNumber/validateNumber.directive";
+import { MakeValidFloatingPointData } from "./makeValidFloatingPointData/makeValidFloatingPointData.directive";
 
 @NgModule({
     imports: [
@@ -12,12 +14,16 @@ import { TipTrueFalseValueDirective } from "./tipTrueFalseValue/tipTrueFalseValu
     declarations: [
         CapitalizeDirective, 
         TipTrueFalseValueDirective, 
-        ToLowerCaseDirective
+        ToLowerCaseDirective,
+        ValidateNumber,
+        MakeValidFloatingPointData
     ],
     exports: [
         CapitalizeDirective,
         TipTrueFalseValueDirective,
-        ToLowerCaseDirective
+        ToLowerCaseDirective,
+        ValidateNumber,
+        MakeValidFloatingPointData
     ]
 })
 class TipAttributeDirectivesModule { }

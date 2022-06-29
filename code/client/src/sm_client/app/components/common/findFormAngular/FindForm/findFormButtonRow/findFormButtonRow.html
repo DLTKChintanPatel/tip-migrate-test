@@ -8,15 +8,15 @@
             <button type="button" class="btn btn-primary" (click)="queryClicked()" [attr.title]="lang.QUERY">{{lang.QUERY}}</button>
         </div>
 
-        <div *ngIf="forTab == 'list'">
+        <div *ngIf="forTab == 'list' || forTab == 'gridOnly'">
             <button class="btn btn-default " type="button" (click)="cancelClicked()" [attr.title]="lang.CANCEL">
                 <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
             </button>
-            <button type="button" class="btn btn-primary" (click)="okClicked()" [attr.title]="lang.OK">
+            <button type="button" class="btn btn-primary" (click)="okClicked()" [disabled]="isOkDisable" [attr.title]="lang.OK">
                 <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
             </button>
         </div>
 
     </div>
-    <ng-content select="[list]"></ng-content>
+    <ng-content></ng-content>
 </div>

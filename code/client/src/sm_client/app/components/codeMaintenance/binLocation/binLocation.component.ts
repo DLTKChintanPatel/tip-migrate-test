@@ -123,7 +123,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -166,7 +166,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                                     this.domain.saveCancel();
                                     this.domain.dispatchEvent('DELETE_DATA');
                                 } else {
-                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.currentSelectedRecord = {};
                                     this.domain.saveCancel();
                                     this.navToQueryTab();
                                 }

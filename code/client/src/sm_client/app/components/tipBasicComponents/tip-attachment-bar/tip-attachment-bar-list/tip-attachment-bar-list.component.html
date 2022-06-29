@@ -28,3 +28,19 @@
         </tr>
     </table>
 </dx-popover>
+<ng-template #dmInfo>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-sm-12">
+                <button type="button" class="btn btn-primary btn-md" style="float: right;"
+                    (click)="modalRef.hide()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+        <div class="row" *ngFor="let item of dmModalData">
+            <div class="col-sm-4">
+                <label>{{item.name}}</label>
+            </div>
+            <div class="col-sm-8"> {{item.value}} </div>
+        </div>
+    </div>
+</ng-template>

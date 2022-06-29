@@ -1,60 +1,97 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import lodash from 'lodash'
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
+import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
+import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
+import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
+import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import Enums from '../../common/enums';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { TipCameraAttachmentRef } from './tip-attachment-bar-camera/tip-attachment-bar-camera.component';
+import { ExtendedTipAttachment } from './tip-attachment-bar-core.component';
+import { TipAttachmentFileRef } from './tip-attachment-bar-maintenance/tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
+import { TipAttachmentSettings } from './tip-attachment-bar.component';
 
+type SaveEachAttachmentResponse = (attachment: ExtendedTipAttachment) => any
+const ONE_MEGABYTE = 1048576;
 @Injectable({
   providedIn: 'root'
 })
 export class TipAttachmentBarService {
   enums = new Enums();
-  constructor(private http: HttpClient, private dataService: DataService, private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) { 
+  constructor(private http: HttpClient, private dataService: DataService, private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
   }
 
   getBaseApiUrl() {
     return this.dataService.API_BASE_URL;
   }
 
-  getAttachmentList(queryData) {
+  getAttachmentList(queryData: AttachmentRequestDTO) {
     let url = this.getBaseApiUrl() + "getAttachmentList";
     let queryJson = JSON.stringify(queryData);
-    return this.http.put<any[]>(url, queryJson, { observe: 'response' })
+    return this.http.put<AttachmentResponseDTO[]>(url, queryJson, { observe: 'response' })
   }
 
-  loadDmAttachment(attachment, authenticated) {
-    let params = {
+  updateAttachment(queryData: AttachmentUpdateRequestDTO) {
+    let url = this.getBaseApiUrl() + "updateAttachment";
+    let queryJson = JSON.stringify(queryData);
+    return this.http.put<AttachmentResponseDTO>(url, queryJson, { observe: 'response' })
+  }
+
+
+  updateAttachmentWithMultipart(file, uploadRequestDTO: AttachmentUpdateRequestDTO) {
+    return this.angularDataService.updateAttachmentWithMultipart(file, uploadRequestDTO, false).toPromise();
+  }
+
+  loadDmAttachment(attachment: AttachmentResponseDTO, authenticated) {
+    let params: DMDocumentQueryRequestDTO = {
       "dmsn": attachment.dmsn,
       "isForAttachmentBar": 'T',
       "businessUnit": attachment.dmsnBusinessUnit,
       "authenticated": authenticated,
     };
-    return this.dataService.retriveDMDocuments(params).then(data => {
-      if (data.data.resultList && attachment.docRev) {
-        data.data.resultList = data.data.resultList.filter(item => item.docRev == attachment.docRev);
+    return this.angularDataService.retriveDMDocuments(params).toPromise().then(data => {
+      if (data.body.resultList && attachment.docRev) {
+        data.body.resultList = data.body.resultList.filter(item => item.docRev == attachment.docRev);
       }
-      if (data.data.resultList && data.data.resultList.length > 0) {
-        data.data.resultList.sort(this.compareDocRevs);
-        let attachmentExtra = lodash.cloneDeep(attachment);
-        attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
-        attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
-        attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
-        attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
-        attachmentExtra.filenameShort = data.data.resultList[0].filename;
-        attachmentExtra.docRev = data.data.resultList[0].docRev;
-        attachmentExtra.docTitle = data.data.resultList[0].docTitle;
-        attachmentExtra.documentRevision = data.data.resultList[0].documentRevision;
-        attachmentExtra.documentIdentifier = data.data.resultList[0].documentIdentifier;
-        if (data.data.resultList[0].filename || data.data.resultList[0].dmStatus == 'REL') {
-          attachmentExtra.filename = data.data.resultList[0].filename;
+      if (data.body.resultList && data.body.resultList.length > 0) {
+        data.body.resultList.sort(this.compareDocRevs);
+        let attachmentExtra: ExtendedTipAttachment = {
+          filenameShort: data.body.resultList[0].filename,
+          ...lodash.cloneDeep(attachment)
+        };
+        this.fillExtendedAttachmentWithDmInfo(attachmentExtra, data.body.resultList[0]);
+        attachmentExtra.latestDmStatus = data.body.resultList[0].latestDmStatus;
+        attachmentExtra.isDmTemplate = data.body.resultList[0].isFillInTemplate == 'T';
+        if (data.body.resultList[0].filename || data.body.resultList[0].dmStatus == 'REL') {
+          attachmentExtra.filename = data.body.resultList[0].filename;
         }
         return [attachmentExtra];
       } else {
         return [];
       }
     });
+  }
+
+  fillExtendedAttachmentWithDmInfo(extendedAttachment: ExtendedTipAttachment, dmRecord: DMDocumentDTO | DmDocumentResultDTO) {
+    extendedAttachment.dmStatus = dmRecord.dmStatus;
+    extendedAttachment.docSuperseded = dmRecord.docSuperseded;
+    extendedAttachment.docTitle = dmRecord.docTitle;
+    extendedAttachment.docRev = dmRecord.docRev;
+    extendedAttachment.documentRevision = dmRecord.documentRevision;
+    extendedAttachment.documentIdentifier = dmRecord.documentIdentifier;
+  }
+
+  applyDmTemplate(params: ApplyDMTemplateRequestDTO) {
+    return this.angularDataService.applyDmTemplate(params).pipe(
+      map(response => response.body)
+    )
   }
 
   compareDocRevs(a, b) {
@@ -92,25 +129,18 @@ export class TipAttachmentBarService {
     }
   }
 
-  linkUrl(params) {
-    //var jsonData = JSON.stringify(attachmentUploadDTO);
-    var jsonData = JSON.stringify(params);
-
-    var url = this.getBaseApiUrl() + "updateAttachment";
-
-    return this.http.put<any>(url, jsonData, { observe: "response" })
-      .toPromise()
-      .then(function (response) {
-        if (response.body.attachmentGrp != null && response.body.attachmentGrp > 0) {
-          return response.body;
-        }
-        throw response.body.message
-      });
+  linkUrl(params: AttachmentUpdateRequestDTO) {
+    return this.updateAttachment(params).toPromise().then((response) => {
+      if (response.body.attachmentGrp != null && response.body.attachmentGrp > 0) {
+        return response.body;
+      }
+      throw response.body.message
+    })
   }
 
-  redirectToUrl(attachment, vari) {
-    if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') === 0) {
-        window.open(attachment.filename);
+  redirectToUrl(attachment: ExtendedTipAttachment, vari) {
+    if (this.isAttachmentWebLink(attachment)) {
+      window.open(attachment.filename);
     } else {
       this.copyToClipboard(attachment, vari);
     }
@@ -121,7 +151,7 @@ export class TipAttachmentBarService {
     document.body.appendChild(textArea);
     let filename = attachment.filename;
     if (!filename.includes('file:///')) {
-        filename = `file:///${filename}`;
+      filename = `file:///${filename}`;
     }
     textArea.value = filename;
     textArea.focus();
@@ -131,4 +161,326 @@ export class TipAttachmentBarService {
 
     this.messageDialogBoxService.show(filename, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].PATH_COPIED_TO_CLIPBOARD + ":");
   }
+
+  
+  downloadFileAsLegacy(aFile: ExtendedTipAttachment, settings: TipAttachmentSettings) { // not same
+    let url = this.angularDataService.getBaseApiUrl() + "downloadAttachment";
+
+    if (aFile.page != null) {
+      url = url + `#page=${aFile.page}`;
+    }
+
+    let form = document.createElement("form");
+    form.method = "POST";
+    form.action = url;
+    form.encoding = "application/x-www-form-urlencoded";
+
+    if (aFile.page != null) {
+      form.target = "_blank";
+    }
+    if (!aFile.dmsn) {
+      aFile.dmsn = 0;
+    }
+
+    let hiddenField = document.createElement("input");
+    hiddenField.setAttribute("type", "hidden");
+    hiddenField.setAttribute("name", "moduleType");
+    hiddenField.setAttribute("value", settings.moduleType);
+    form.appendChild(hiddenField);
+
+    let keys: (keyof ExtendedTipAttachment)[] = ["atSn","atRev","businessUnit","dmsn","docRev","dmsnBusinessUnit"];
+
+    if(aFile.page != null) {
+      keys.push("page");
+    }
+
+    keys.forEach(key => {
+      hiddenField = document.createElement("input");
+      hiddenField.setAttribute("type", "hidden");
+      hiddenField.setAttribute("name", key);
+      hiddenField.setAttribute("value", aFile[key] + '');
+      form.appendChild(hiddenField);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+  }
+
+  async checkDmRecordBeforeDownload(attachment: ExtendedTipAttachment, vari) {
+    const header = vari[0].DOWNLOADING_DM_DOCUMENT;
+    let messageAction = this.enums.MESSAGE_DIALOG_BOX.YESNO;
+    let message = null; 
+    if (attachment.dmStatus == 'VD') {
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;
+      } else if (attachment.dmStatus == 'OBS') {
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
+      } else if (attachment.docSuperseded == 'T') {
+        message = vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED;
+      } else if (attachment.dmsn && attachment.latestDmStatus != 'REL') {
+        message = vari[0].DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${attachment.dmsn}`);
+    }
+    
+    let action = this.enums.MESSAGE_DIALOG_BOX.YES;
+    if(message) {
+      action = await this.messageDialogBoxService.show(message, messageAction, header);
+    }
+    return action == this.enums.MESSAGE_DIALOG_BOX.YES;
+  }
+
+  async warmDmTemplate(attachment: ExtendedTipAttachment, vari) {
+    if (attachment.storeDoc != 'T' || !attachment.isDmTemplate) {
+      return;
+    }
+    await this.messageDialogBoxService.show(vari[0].LINKED_DM_TEMPLATE_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].DOWNLOADING_LINKED_DM_TEMPLATE);
+  }
+
+  async uploadSecuredFileSystemFile(aFile, existingAttachments: ExtendedTipAttachment[], settings: TipAttachmentSettings, next: (attachmentGrp: number) => any) {
+    if (existingAttachments.findIndex(attachment => attachment.filename == aFile.filename) != -1) {
+      const file = await aFile.fileHandle.getFile()
+      if (file.lastModified != aFile.initialLastModified) {
+        const attachmentUploadDTO: AttachmentUpdateRequestDTO = {};
+        attachmentUploadDTO.updateKind = "Update";
+        attachmentUploadDTO.atSn = aFile.atSn;
+        attachmentUploadDTO.atRev = aFile.atRev;
+        attachmentUploadDTO.moduleType = settings.moduleType;
+        attachmentUploadDTO.filename = aFile.filename;
+        attachmentUploadDTO.attachmentGrp = settings.attachmentGrp;
+        attachmentUploadDTO.storeFile = "T";
+        attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.dmsn = 0;
+        attachmentUploadDTO.businessUnit = aFile.businessUnit;
+        attachmentUploadDTO.docViewed = "F";
+        attachmentUploadDTO.proprietary = aFile.proprietary;
+        attachmentUploadDTO.reuseAttachGrp = settings.reuseAttachGrp ? settings.reuseAttachGrp : false;
+        const response = await this.angularDataService.updateAttachmentWithMultipart(file, attachmentUploadDTO, false).toPromise();
+        next(response.body.attachmentGrp);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // code for uploading file
+
+  doAllTheFilesHaveAllowedTypes(fileList: TipAttachmentFileRef[], settings: TipAttachmentSettings, vari: any[]) {
+    if (settings.allowedFileTypes && settings.allowedFileTypes.length > 0) { // check if all of the files have allowed type
+      let showExtensionWarning = false;
+      fileList.forEach(file => {
+        let filenameSplit = file.name.split(".");
+        let fileExtension = filenameSplit[filenameSplit.length - 1];
+        showExtensionWarning = showExtensionWarning || (settings.allowedFileTypes.indexOf(fileExtension) == -1);
+      });
+
+      if (showExtensionWarning) {
+        let message = settings.invalidFileMessage ? settings.invalidFileMessage : vari[0].SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
+
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":");
+        return false;
+      }
+    }
+    return true;
+  }
+
+  doAllTheFilesPassSizeLimit(fileList: TipAttachmentFileRef[], isImageOrVideo: boolean, settings: TipAttachmentSettings, vari: any[]) {
+
+    let showAttachmentSizeWarning = false;
+    let showingAttachmentWarningForSize = 0;
+
+    if (settings.maxAttachmentSize > 0) { // check if any of the attachment exceeds limit
+      fileList.forEach(file => {
+        if (file.fileRef && file.fileRef.size > settings.maxAttachmentSize * ONE_MEGABYTE) {
+          showAttachmentSizeWarning = true;
+          showingAttachmentWarningForSize = file.fileRef.size;
+        }
+      });
+    }
+
+    if (showAttachmentSizeWarning) {
+      let message;
+      if (!isImageOrVideo) {
+        message = vari[0].FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+      } else {
+        message = vari[0].FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+      }
+
+      let size = showingAttachmentWarningForSize;
+      message = message.replace('%1%', `${Math.ceil(size / ONE_MEGABYTE)}`);
+      message = message.replace('%2%', `${settings.maxAttachmentSize}`);
+      this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":");
+      return false;
+    }
+    return true;
+  }
+
+  updateAttachmentDTOForEachFile(fileList: TipAttachmentFileRef[], proprietary: string) { // populate request dto for all files which are new files
+    fileList.forEach(file => {
+      if (!file.attachmentDTO) {
+        file.attachmentDTO = { updateKind: "Insert", proprietary: proprietary };
+      }
+    });
+  }
+
+  uploadFileChecks(isImageOrVideo: boolean,
+    fileRefList: TipAttachmentFileRef[],
+    cameraAttachment: TipCameraAttachmentRef,
+    settings: TipAttachmentSettings,
+    vari: any[],
+    existingAttachments: ExtendedTipAttachment[],
+    onSaveEachAttachment: SaveEachAttachmentResponse) {
+    let fileRefExist = fileRefList && fileRefList.length > 0;
+    //User presses cancel on the file dialog the fileRef can be null.
+    if (!fileRefExist && !cameraAttachment.fileData) {
+      return;
+    }
+
+    let fileList = []; // will hold the files in this function
+
+    if (!isImageOrVideo) {
+      fileList = [...fileRefList];
+    } else {
+      fileList.push({ "name": cameraAttachment.name, "fileRef": cameraAttachment.fileData });
+    }
+
+    if (!this.doAllTheFilesHaveAllowedTypes(fileList, settings, vari)
+      || !this.doAllTheFilesPassSizeLimit(fileList, isImageOrVideo, settings, vari)) {
+      return;
+    }
+
+    let newFileNamesCount = 0;
+    let showExistingFileWarning = false;
+
+    fileList.forEach((file) => {
+      // check if any of the filename match existing files
+      // if found then user can continue the file upload as update or Else will cancel the upload operation for all files
+      const existingAttachment = existingAttachments.find(r => r.filename == file.name);
+      if (existingAttachment) {
+        const attachmentUploadDTO: AttachmentUpdateRequestDTO = {...existingAttachment};
+        attachmentUploadDTO.updateKind = "Update";
+        showExistingFileWarning = true;
+        file.attachmentDTO = lodash.cloneDeep(attachmentUploadDTO);
+      } else {
+        // attachmentUploadDTO.updateKind = "Insert";
+        newFileNamesCount++;
+      }
+    });
+
+    let existingFileWarningPromise = Promise.resolve(true);
+
+    if (showExistingFileWarning) {
+      existingFileWarningPromise = this.messageDialogBoxService.show(
+        vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT,
+        this.enums.MESSAGE_DIALOG_BOX.YESNO,
+        vari[0].WARNING + ":")
+        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+    }
+
+    existingFileWarningPromise.then(allowUpdate => {
+      if (allowUpdate) {
+
+        if (newFileNamesCount > 0) { // we need to do Proprietary check for the new files
+          this.doProprietaryCheck(settings, vari)
+            .then(proprietary => {
+              this.updateAttachmentDTOForEachFile(fileList, proprietary);
+              this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment)
+            })
+        } else {
+          this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment)
+        }
+      }
+    });
+  }
+
+  uploadFileRefList(fileRefList: TipAttachmentFileRef[],
+    settings: TipAttachmentSettings,
+    vari: any[],
+    onSaveEachAttachment: SaveEachAttachmentResponse) { // will upload one file at a time
+    if (fileRefList && fileRefList.length > 0) {
+      let fileObj = fileRefList.pop(); // stack; LIFO
+      if (fileObj.attachmentDTO) {
+        const attachmentUploadDTO = fileObj.attachmentDTO;
+        attachmentUploadDTO.attachment = undefined;
+        this.uploadFile(attachmentUploadDTO, fileObj.fileRef, fileObj.name, settings, vari, onSaveEachAttachment).then(() => {
+          this.uploadFileRefList(fileRefList, settings, vari, onSaveEachAttachment);
+        });
+      }
+    }
+  }
+
+  uploadFile(attachmentUploadDTO: AttachmentUpdateRequestDTO,
+    attachmentFile: File,
+    fileName: string,
+    settings: TipAttachmentSettings,
+    vari: any[],
+    onSaveEachAttachment: SaveEachAttachmentResponse) {
+    attachmentUploadDTO.moduleType = settings.moduleType;
+    if (!attachmentUploadDTO.updateKind) {
+      attachmentUploadDTO.updateKind = "Insert";
+    }
+    attachmentUploadDTO.filename = fileName;
+    attachmentUploadDTO.attachmentGrp = settings.attachmentGrp;
+    attachmentUploadDTO.storeFile = "T";
+    attachmentUploadDTO.storeDoc = "F";
+    attachmentUploadDTO.dmsn = 0;
+    attachmentUploadDTO.businessUnit = settings.businessUnit;
+    attachmentUploadDTO.docViewed = "F";
+    attachmentUploadDTO.reuseAttachGrp = settings.reuseAttachGrp ? settings.reuseAttachGrp : false;
+
+    return this.updateAttachmentWithMultipart(attachmentFile, attachmentUploadDTO) // using dataService to enable the loading screen
+      .then(response => {
+        if (response.body.attachmentGrp != null && response.body.attachmentGrp > 0) {
+          attachmentUploadDTO.atSn = response.body.atSn;
+          attachmentUploadDTO.atRev = response.body.atRev;
+          attachmentUploadDTO.attachmentGrp = response.body.attachmentGrp;
+          onSaveEachAttachment(this.convertUploadRequestToExtendedAttachment(attachmentUploadDTO))
+        } else {
+          this.showGenericErrorInModal(response.body.message, vari)
+        }
+      });
+  }
+
+  isAttachmentWebLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO | ExtendedTipAttachment) {
+    return attachment.filename.startsWith('http://')
+    || attachment.filename.startsWith('https://')
+    || attachment.filename.indexOf('ftp://');
+  }
+
+  isAttachmentLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {
+    return this.isAttachmentWebLink(attachment)
+      || attachment.filename.indexOf('file:///');
+  }
+
+  generateFileNameShortForNonDm(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {
+    let filenameShort = attachment.filename
+    if (this.isAttachmentLink(attachment)) {
+      let parts = attachment.filename.split('/');
+      filenameShort = parts[parts.length - 1];
+    }
+    return filenameShort;
+  }
+
+  convertUploadRequestToExtendedAttachment(attachmentUploadDTO: AttachmentUpdateRequestDTO): ExtendedTipAttachment {
+    return {
+      ...attachmentUploadDTO,
+      isDmTemplate: false,
+      filenameShort: this.generateFileNameShortForNonDm(attachmentUploadDTO),
+      index: 0
+    }
+  }
+
+  doProprietaryCheck(settings: TipAttachmentSettings, vari: any[]) {
+    if (settings.allowProprietary && settings.canShowProprietary) {
+      return this.messageDialogBoxService.show(
+        vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED,
+        this.enums.MESSAGE_DIALOG_BOX.YESNO,
+        vari[0].WARNING + ":"
+      ).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES ? "T" : "F");
+    }
+    return Promise.resolve("F")
+  }
+
+  showGenericErrorInModal(message: string, vari) {
+    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":")
+  }
+
 }

@@ -1,0 +1,531 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { KeywordRequestDTO } from '../../../../common/dataservice/dto/keywordRequestDTO.model';
+import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
+
+import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
+import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
+import { DepartmentFindFormComponent } from '../departmentFindForm/departmentFindForm.component';
+import { LoginIdFindFormComponent } from '../loginIdFindForm/loginIdFindForm.component';
+import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
+import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
+import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component';
+import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
+import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
+import { ListDMDocumentsRequestDTO } from '../../../../common/dataservice/dto/listDmDocumentsRequestDTO.model';
+
+@Component({
+  selector: 'tip-dm-document-find-form',
+  templateUrl: './dmDocumentFindForm.html'
+})
+
+export class DmDocumentFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Input() findFillInTemplates: boolean = false;
+    @Input() moduleType: string = "";
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+
+    @ViewChild(PartNumberFindFormComponent) partNumberFindForm : PartNumberFindFormComponent;
+    @ViewChild(LocationFindFormComponent) locationFindForm : LocationFindFormComponent;
+    @ViewChild(DepartmentFindFormComponent) departmentFindForm : DepartmentFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
+    @ViewChild(CustomerFindFormComponent) customerFindForm : CustomerFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) projectFindForm : ProjectFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) factoryFindForm : FactoryFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) programFindForm : ProgramFindFormComponent;
+    @ViewChild(ContractFindFormComponent) contractFindForm : ContractFindFormComponent;
+    
+    modalTitle: string;
+    loginIdFind: string;
+    partNumberMRUValues: string[];
+    dmNumberMRUValues: string[];
+    dmTypeList: string[];
+    keywordList: string[];
+    dmCategoryList: string[];
+    showDmDocumentFindForm: boolean;
+    findDmDocumentQuery: boolean;
+    findDmDocumentQueryResult: boolean;
+    additionalInfo?: { useCase?: any };
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+    }
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+	
+        if(this.findFillInTemplates) this.modalTitle = this.lang.FIND_DM_TEMPLATE;
+        else this.modalTitle = this.lang.FIND_DM_DOCUMENT;
+        this.showDmDocumentFindForm = false;
+        this.findDmDocumentQuery = true;
+        this.findDmDocumentQueryResult = false;        
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
+        this.populateDMTypeList();
+        this.populateKeywordList();
+        this.populateDMCategoryList();
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'dmDocumentFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'dmsn',
+                caption:   this.lang.DM_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'docTitle',
+                caption:   this.lang.TITLE
+            },
+            {
+                alignment: 'center',
+                dataField: 'documentIdentifier',
+                caption:   this.lang.IDENTIFIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'releasedFileName',
+                caption:   this.lang.DOCUMENT
+            },
+            {
+                alignment: 'center',
+                dataField: 'parentDocument',
+                caption:   this.lang.PARENT_DOCUMENT
+            },
+            {
+                alignment: 'center',
+                dataField: 'documentRevision',
+                caption:   this.lang.DOCUMENT_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmTypeCode',
+                caption:   this.lang.DM_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmCategory',
+                caption:   this.lang.DM_CATEGORY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmReferenceDoc',
+                caption:   this.lang.REFERENCE_DOCUMENT
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoResp',
+                caption:   this.lang.ASSIGNED_TO
+            },
+            {
+                alignment: 'center',
+                dataField: 'docAuthor',
+                caption:   this.lang.AUTHOR
+            },
+            {
+                alignment: 'center',
+                dataField: 'owner',
+                caption:   this.lang.OWNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'deptNumber',
+                caption:   this.lang.DEPARTMENT_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmStatus',
+                caption:   this.lang.STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'docSuperseded',
+                caption:   this.lang.DOC_SUPERESED
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'docReviewDate',
+                caption:   this.lang.DOC_REVIEW_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCreate',
+                caption:   this.lang.DATE_CREATED
+            },
+            {
+                alignment: 'center',
+                dataField: 'contract',
+                caption:   this.lang.CONTRACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption:   this.lang.PROJECT
+            },
+            {
+                alignment: 'center',
+                dataField: 'priorityRating',
+                caption:   this.lang.PRIORITY_RATING
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateReleased',
+                caption:   this.lang.DATE_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'documentStoredAs',
+                caption:   this.lang.DOCUMENT_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption:   this.lang.FACTORY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'location',
+                caption:   this.lang.LOCATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'programCode',
+                caption:   this.lang.PROGRAM_CODE
+            }
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        // Add query method here
+        this.showDmDocumentFindForm = true;
+        this.findDmDocumentQuery = false;
+        this.findDmDocumentQueryResult = true;
+
+        this.gridInfo.gridData = [];
+        if (this.findFormData.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+        }
+        if (this.findFormData.dmsn) {
+            this.dataService.addMRUEntry('dmNumberMRU', this.findFormData.dmsn);
+        }
+
+        if (this.findFormData.dateCreatedFrom && !this.findFormData.dateCreatedTo) {
+            this.findFormData.dateCreatedTo = this.findFormData.dateCreatedFrom;
+        }
+        if (this.findFormData.datePeriodicReviewFrom && !this.findFormData.datePeriodicReviewTo) {
+            this.findFormData.datePeriodicReviewTo = this.findFormData.datePeriodicReviewFrom;
+        }
+        if (this.findFormData.dateReleasedFrom && !this.findFormData.dateReleasedTo) {
+            this.findFormData.dateReleasedTo = this.findFormData.dateReleasedFrom;
+        }
+
+        let params : ListDMDocumentsRequestDTO= {
+            businessUnit:           this.dataService.getUser().getUserData().businessUnit,
+            loginId:                this.dataService.getUser().getUserData().loginId,
+            dmsn:                   this.findFormData.dmsn ? this.findFormData.dmsn : undefined,
+            title:                  this.findFormData.title ? this.findFormData.title : undefined,
+            dmType:                 this.findFormData.dmType ? this.findFormData.dmType : undefined,
+            dmCategoryCode:         this.findFormData.dmCategoryCode ? this.findFormData.dmCategoryCode : undefined,
+            referenceDocument:      this.findFormData.referenceDocument ? this.findFormData.referenceDocument : undefined,
+            factoryCode:            this.findFormData.factoryCode ? this.findFormData.factoryCode : undefined,
+            locationCode:           this.findFormData.locationCode ? this.findFormData.locationCode : undefined,
+            keyword:                this.findFormData.keyword ? this.findFormData.keyword : undefined,
+            findFillInTemplates:    this.findFillInTemplates,
+            identifier:             this.findFormData.identifier ? this.findFormData.identifier : undefined,
+            departmentNumber:       this.findFormData.departmentNumber ? this.findFormData.departmentNumber : undefined,
+            programCode:            this.findFormData.programCode ? this.findFormData.programCode : undefined,
+            customer:               this.findFormData.customer ? this.findFormData.customer : undefined,
+            partNumber:             this.findFormData.partNumber ? this.findFormData.partNumber : undefined,
+            assignedTo:             this.findFormData.assignedTo ? this.findFormData.assignedTo : undefined,
+            owner:                  this.findFormData.owner ? this.findFormData.owner : undefined,
+            author:                 this.findFormData.author ? this.findFormData.author : undefined,
+            contract:               this.findFormData.contract ? this.findFormData.contract : undefined,
+            project:                this.findFormData.project ? this.findFormData.project : undefined,
+            priorityRating:         this.findFormData.priorityRating ? this.findFormData.priorityRating : undefined,
+            dateCreatedFrom:        this.findFormData.dateCreatedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedFrom) : undefined,
+            dateCreatedTo:          this.findFormData.dateCreatedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedTo) : undefined,
+            datePeriodicReviewFrom: this.findFormData.datePeriodicReviewFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.datePeriodicReviewFrom) : undefined,
+            datePeriodicReviewTo:   this.findFormData.datePeriodicReviewTo ? this.angularDataService.dateToFrmtDate(this.findFormData.datePeriodicReviewTo) : undefined,
+            dateReleasedFrom:       this.findFormData.dateReleasedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateReleasedFrom) : undefined,
+            dateReleasedTo:         this.findFormData.dateReleasedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateReleasedTo) : undefined,
+            useCase:                this.additionalInfo?.useCase
+        };
+
+        this.angularDataService.findDmDocumentList( params ).subscribe( data => {
+            if ( data?.message ) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                this.showDmDocumentFindForm = false;
+                this.findDmDocumentQuery = true;
+                this.findDmDocumentQueryResult = false;
+            } else {
+                this.gridInfo.gridData = data.dmDocumentList;
+                this.findFormComponent.navigateToListTab();
+            }
+        } );
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    cancel () {
+        this.showDmDocumentFindForm = false;
+        this.findDmDocumentQuery = true;
+        this.findDmDocumentQueryResult = false;
+    }
+
+    childFindFormClickCancel(data?: any) : void {
+        this.findFormComponent.showFindForm();
+    }
+
+    openDepartmentFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.departmentFindForm.showFindForm();
+    }
+
+    openAssignedToFindForm() : void {
+        this.loginIdFind = "assignedTo";
+        this.findFormComponent.hideFindForm();
+        this.loginIdFindForm.showFindForm(false);
+    }
+
+    openOwnerFindForm() : void {
+        this.loginIdFind = "owner";
+        this.findFormComponent.hideFindForm();
+        this.loginIdFindForm.showFindForm(false);
+    }
+
+    openAuthorFindForm() : void {
+        this.loginIdFind = "author";
+        this.findFormComponent.hideFindForm();
+        this.loginIdFindForm.showFindForm(false);
+    }
+
+    openContractFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.contractFindForm.showFindForm();
+    }
+
+    openProjectFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.projectFindForm.showFindForm();
+    }
+
+    openCustomerFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.customerFindForm.showFindForm();
+    }
+
+    openPartNumberFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.partNumberFindForm.showFindForm(false);
+    }
+
+    openFactoryFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.factoryFindForm.showFindForm();
+    }
+
+    openLocationFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.locationFindForm.showFindForm({ moduleType: this.moduleType });
+    }
+
+    openProgramFindForm() : void {
+        this.findFormComponent.hideFindForm();
+        this.programFindForm.showFindForm();
+    }
+
+    departmentFindFormClickOk(data?: any) : void {
+        this.findFormData.departmentNumber = data[0].deptNumber;
+        this.findFormComponent.showFindForm();
+    }
+
+    loginIdFindFormClickOk(data?: any) : void {
+        switch(this.loginIdFind) {
+            case "assignedTo":
+                this.findFormData.assignedTo = data[0].loginId;
+                break;
+            case "owner":
+                this.findFormData.owner = data[0].loginId;
+                break;
+            case "author":
+                this.findFormData.author = data[0].loginId;
+                break;
+            default:
+                console.log(this.loginIdFind + 'is not a valid value for loginIdFind');
+                break;
+        }
+        this.findFormComponent.showFindForm();
+    }
+
+    contractFindFormClickOk(data?: any) : void {
+        this.findFormData.contract = data[0].contract;
+        this.findFormComponent.showFindForm();
+    }
+
+    projectFindFormClickOk(data?: any) : void {
+        this.findFormData.project = data[0].project;
+        this.findFormData.contract = data[0].contract;
+        this.findFormData.priorityRating = data[0].priorityRating;
+        this.findFormComponent.showFindForm();
+    }
+
+    customerFindFormClickOk(data?: any) : void {
+        this.findFormData.customer = data[0].customer;
+        this.findFormComponent.showFindForm();
+    }
+
+    partNumberFindFormClickOk(data?: any) : void {
+        this.findFormData.partNumber = data[0].partNumber;
+        this.findFormComponent.showFindForm();
+    }
+
+    factoryFindFormClickOk(data?: any) : void {
+        this.findFormData.factoryCode = data[0].factoryCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    locationFindFormClickOk(data?: any) : void {
+        this.findFormData.locationCode = data[0].locateCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    programFindFormClickOk(data?: any) : void {
+        this.findFormData.programCode = data[0].programCode;
+        this.findFormComponent.showFindForm();
+    }
+
+    populateDMTypeList () {
+        this.dmTypeList = [ "" ].concat(this.userData.allowDenyMap.DMTypesView);
+    }
+
+    populateKeywordList () {
+        this.keywordList = [ "" ];
+
+        let params : KeywordRequestDTO = {
+            rStatus:      "A",
+            businessUnit: this.userData.businessUnit
+        };
+        this.angularDataService.getKeywordList(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let keywordListData = data.gKeywordList;
+                for (var i = 0; i < keywordListData.length; i++) {
+                    this.keywordList.push(keywordListData[i].keyword);
+                }
+            }
+        });
+    }
+
+    populateDMCategoryList () {
+        this.dmCategoryList = [ "" ];
+
+        let params : DMCategoryRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            rStatus:      "A"
+        };
+
+        this.angularDataService.getDmCategoryList(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let dmCategoryListData = data.dmCategoryList;
+                for (var i = 0; i < dmCategoryListData.length; i++) {
+                    this.dmCategoryList.push(dmCategoryListData[i].dmCategory);
+                }
+            }
+        });
+    }
+
+    showFindForm(additionalInfo?: {}, multiSelect?: boolean) {
+        this.clearFields();
+        this.additionalInfo = additionalInfo;
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    dmsn?: number;
+    title?: string;
+    dmType?: string;
+    dmCategoryCode?: string;
+    referenceDocument?: string;
+    factoryCode?: string;
+    locationCode?: string;
+    keyword?: string;
+    identifier?: string;
+    departmentNumber?: string;
+    programCode?: string;
+    customer?: string;
+    partNumber?: string;
+    assignedTo?: string;
+    owner?: string;
+    author?: string;
+    contract?: string;
+    project?: string;
+    priorityRating?: string;
+    dateCreatedFrom?: Date;
+    dateCreatedTo?: Date;
+    datePeriodicReviewFrom?: Date;
+    datePeriodicReviewTo?: Date;
+    dateReleasedFrom?: Date;
+    dateReleasedTo?: Date;
+}

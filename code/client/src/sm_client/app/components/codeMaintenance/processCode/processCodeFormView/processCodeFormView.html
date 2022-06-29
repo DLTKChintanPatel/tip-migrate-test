@@ -5,7 +5,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PROCESS_CODE}}</label>
                 <input type="text" maxlength="20" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true"
-                    class="form-control uppercase" [(ngModel)]="record.processCode" (change)="domain.recordIsEdited()"
+                    class="form-control uppercase" [(ngModel)]="record.processCode" (ngModelChange)="domain.recordIsEdited()"
                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:0')" >
             </div>
         </div>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control" [(ngModel)]="record.processDesc" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    class="form-control" [(ngModel)]="record.processDesc" (changModelChangenge)="domain.recordIsEdited()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:1')" >
             </div>
         </div>
@@ -25,7 +25,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].SPECIFICATION}}</label>
                 <input type="text" maxlength="20" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control uppercase" [(ngModel)]="record.processSpec" (change)="domain.recordIsEdited()"
+                    class="form-control uppercase" [(ngModel)]="record.processSpec" (ngModelChange)="domain.recordIsEdited()"
                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SPECIFICATION, 'Specification', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:2')" >
             </div>
         </div>
@@ -35,7 +35,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].SPECIFICATION_REVISION}}</label>
                 <input type="text" maxlength="4" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control" [(ngModel)]="record.processSRev" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    class="form-control" [(ngModel)]="record.processSRev" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SPECIFICATION_REVISION, 'Specification_Revision', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:3')" >
             </div>
         </div>
@@ -45,7 +45,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PROCESS_CATEGORY_CODE}}</label>
                 <input type="text" maxlength="10" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control" [(ngModel)]="record.processCategory" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    class="form-control" [(ngModel)]="record.processCategory" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:4')" >
             </div>
         </div>
@@ -55,7 +55,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].INTERNAL_SPECIFICATION}}</label>
                 <input type="text" maxlength="30" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control uppercase" [(ngModel)]="record.processIntS" (change)="domain.recordIsEdited()"
+                    class="form-control uppercase" [(ngModel)]="record.processIntS" (ngModelChange)="domain.recordIsEdited()"
                     capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INTERNAL_SPECIFICATION, 'Internal_Specification', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:5')">
             </div>
         </div>
@@ -65,7 +65,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
                 <input type="text" maxlength="4" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control" [(ngModel)]="record.processIntSRev" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    class="form-control" [(ngModel)]="record.processIntSRev" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].INTERNAL_SPECIFICATION_REVISION, 'Internal_Specification_Revision', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:6')" >
             </div>
         </div>
@@ -74,7 +74,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
-                <select class="form-control" [(ngModel)]="record.customerApproval" (change)="domain.recordIsEdited()"
+                <select class="form-control" [(ngModel)]="record.customerApproval" (ngModelChange)="domain.recordIsEdited()"
                 [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit" (focus)="helpModalListener(vari[0].CUSTOMER_APPROVAL_REQUIRED, 'Customer_Approval_Required', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:7')">
                         <option value="Yes">{{vari[0].YES}}</option>
                         <option value="No">{{vari[0].NO}}</option>
@@ -88,7 +88,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].SPECIAL_PROCESSES}}</label>
                 <input type="text" maxlength="30" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.rstatus == 'I' || record.businessUnit != userData.businessUnit"
-                    class="form-control" [(ngModel)]="record.specialProcess" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                    class="form-control" [(ngModel)]="record.specialProcess" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].SPECIAL_PROCESSES, 'Special_Processes', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:8')">
             </div>
         </div>
@@ -102,7 +102,7 @@
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_AM}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()"
                                             [(ngModel)]="record.appliesToAm" (focus)="helpModalListener(vari[0].APPLIES_TO_AM, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:9')" />
                                     </div>
                                 </div>
@@ -113,7 +113,7 @@
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_CA}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()"
                                             [(ngModel)]="record.appliesToCa" (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:10')" />
                                     </div>
                                 </div>
@@ -124,7 +124,7 @@
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_IP}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()"
                                             [(ngModel)]="record.appliesToIp" (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:11')"/>
                                     </div>
                                 </div>
@@ -135,7 +135,7 @@
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()"
                                             [(ngModel)]="record.appliesToNcCreate" (focus)="helpModalListener(vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:12')" />
                                     </div>
                                 </div>
@@ -146,7 +146,7 @@
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()"
                                             [(ngModel)]="record.appliesToNcIdent" (focus)="helpModalListener(vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:13')"/>
                                     </div>
                                 </div>
@@ -157,7 +157,7 @@
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
                                         <label>{{vari[0].APPLIES_TO_SR}}</label>
-                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()"
+                                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()"
                                             [(ngModel)]="record.appliesToSr" (focus)="helpModalListener(vari[0].APPLIES_TO_SR, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:14')" />
                                     </div>
                                 </div>

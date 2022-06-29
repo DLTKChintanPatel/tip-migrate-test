@@ -1,15 +1,3 @@
 <!-- --ignore-html-conversion -->
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class='col-xs-12'>
-            <tip-grid-angular 
-                [gridContainer]="actionGridContainer"
-                [gridConfig]="actionGridConfig"
-                [results]="domain.originalGridData"
-                [stateGenericName]="actionListGridGenericName"
-                [gridHelper]="actionGridHelper"
-                [lang]="vari[0]">
-            </tip-grid-angular>
-        </div>
-    </div>
-</div>
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

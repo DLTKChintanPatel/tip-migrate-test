@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { CriteriaClassificationFormViewState } from './criteriaclassificationFormView.state';
-import { CriteriaClassificationFormView } from './criteriaclassificationFormView.component';
+import { CriteriaClassificationFormViewState } from './criteriaClassificationFormView.state';
+import { CriteriaClassificationFormView } from './criteriaClassificationFormView.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common'; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';

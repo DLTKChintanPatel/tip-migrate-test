@@ -13,11 +13,11 @@ import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controll
 import { CriteriaStatusUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { showModal } from '../../../../utils/htmlComponentUtils';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -41,6 +41,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     criteriaStatusAuditTrailGridConfig: TipGridConfig<any>;
     criteriaStatusAuditTrailGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, dataService: DataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
@@ -277,7 +278,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         return gridConfig;
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
+    showInfoDrilldown(fieldData, caption, type) {
         if (!this.record.whoModified) {
             return;
         }
@@ -287,8 +288,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
-            // Info Drill Down is commented out until it is implemented for Angular
-            // showInfoDrilldown(this, caption, params);
+            this.infoDrilldown.showInfoDrilldown(caption, params);
         }
     }
 

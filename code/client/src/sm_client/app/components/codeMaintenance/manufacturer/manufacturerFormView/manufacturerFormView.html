@@ -7,7 +7,7 @@
                     <label>{{vari[0].MANUFACTURER}}</label>
                     <span class="required">*</span>
                     <input type="text" id="manufacturer" class="form-control" capitalize="true" [(ngModel)]="record.manufacturer" [disabled]='!domain.newRecord'
-                        (change)="recordIsEdited()" maxlength='25'  name="manufacturer" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='25'  name="manufacturer" autocomplete="off"
                         (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:0')" />
                 </div>
             </div>
@@ -16,7 +16,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.manufacturerDesc" [disabled]='isFieldReadOnly()'
-                        (change)="recordIsEdited()" maxlength='40'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='40'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:1')" />
                 </div>
             </div>
@@ -25,22 +25,22 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].ADDRESS}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.add1" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:2')" />
                     <input type="text" class="form-control" style="margin-top:5px" [(ngModel)]="record.add2" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:3')" />
                     <input type="text" class="form-control" style="margin-top:5px" [(ngModel)]="record.add3" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:4')" />
                     <input type="text" class="form-control" style="margin-top:5px" [(ngModel)]="record.add4" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='35'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='35'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:5')" />
                     <input type="text" class="form-control" style="margin-top:5px" [(ngModel)]="record.add5" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='35'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='35'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:6')" />
                     <input type="text" class="form-control" style="margin-top:5px" [(ngModel)]="record.add6" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='35'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='35'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ADDRESS, 'Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:7')" />
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].CITY}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.city" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='30'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='30'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].CITY, 'City', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:8')" />
                 </div>
             </div>
@@ -58,7 +58,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].PROVINCE}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.province" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='25'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='25'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PROVINCE, 'Province', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:9')" />
                 </div>
             </div>
@@ -67,7 +67,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].COUNTY}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.county" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='25'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='25'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].COUNTY, 'County', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:10')" />
                 </div>
             </div>
@@ -76,7 +76,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].STATE}}</label>
                     <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.state" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='2'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='2'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].STATE, 'State', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:11')" />
                 </div>
             </div>
@@ -85,7 +85,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].ZIP_CODE}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.zip" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='20'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='20'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ZIP_CODE, 'Zip', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:12')" />
                 </div>
             </div>
@@ -95,7 +95,7 @@
                     <label>{{vari[0].COUNTRY}}</label>
                     <span class="required">*</span>
                     <input type="text" id="countryCode" class="form-control" capitalize="true" [(ngModel)]="record.country" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='30'  name="countryCode" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='30'  name="countryCode" autocomplete="off"
                         (focus)="helpModalListener(vari[0].COUNTRY, 'Country', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:13')" />
                     <span (click)="openCountryCodeFindForm()" [hidden]="isFieldReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback">
@@ -109,7 +109,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]="true"
-                        (change)="recordIsEdited()" maxlength='3'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='3'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:14')" />
                 </div>
             </div>
@@ -117,7 +117,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].PHONE_NUMBER}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.phone" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='32'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='32'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PHONE_NUMBER, 'Phone', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:15')" />
                 </div>
             </div>
@@ -126,7 +126,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].FAX_NUMBER}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.fax" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='32'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='32'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].FAX_NUMBER, 'Fax', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:16')" />
                 </div>
             </div>
@@ -135,7 +135,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].ENTERPRISE_IDENTIFIER}}</label>
                     <input type="text" class="form-control" capitalize="true" [(ngModel)]="record.enterpriseIdentifier" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='40'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='40'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:17')" />
                 </div>
             </div>
@@ -144,7 +144,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].ISSUING_AGENCY_CODE}}</label>
                     <select class="form-control" [(ngModel)]="record.issuingAgencyCode" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:18')" >
+                        (ngModelChange)="recordIsEdited()" (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:18')" >
                         <option value="{{option}}" *ngFor="let option of issuingAgencyCodeOptions">{{option}}</option>
                     </select>
                 </div>
@@ -153,7 +153,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].WWW_ADDRESS}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.www" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='80'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].WWW_ADDRESS, 'Web_Site_Address', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:19')" />
                 </div>
             </div>
@@ -161,7 +161,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].CAGE_CODE}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.cageCode" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='5'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='5'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].CAGE_CODE, 'Cage_Code', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:20')" />
                 </div>
             </div>
@@ -169,7 +169,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DODAAC}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.doDaac" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='25'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='25'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DODAAC, 'Issuing_Agency_Code', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:21')" />
                 </div>
             </div>
@@ -177,7 +177,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DUNS}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.duns" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='12'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='12'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DUNS, 'Issuing_Agency_Code', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:22')"/>
                 </div>
             </div>
@@ -185,7 +185,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].CAOADP}}</label>
                     <input type="text" class="form-control" [(ngModel)]="record.caoAdp" [disabled]="isFieldReadOnly()"
-                        (change)="recordIsEdited()" maxlength='60'  name="none" autocomplete="off"
+                        (ngModelChange)="recordIsEdited()" maxlength='60'  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].CAOADP, 'Issuing_Agency_Code', 'beb640e1d01045885bb8ea4c673ca8337cf3dbc6bf6b67cecda0afbf2baabe5c:23')" />
                 </div>
             </div>
@@ -193,7 +193,10 @@
     </div>
 </div>
 
-<!-- <tipcountrycodefindform lang="vari[0]" pagescope="vm"></tipcountrycodefindform> -->
+
+<tip-country-code-find-form 
+    [lang]="vari[0]" (onOkClicked)="countryCodeGridClickOK($event)"> 
+</tip-country-code-find-form>
 
 <div class="modal" id="warningManufacturerForm" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

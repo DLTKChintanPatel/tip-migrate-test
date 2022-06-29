@@ -1,45 +1,106 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
+import { first } from 'rxjs/operators'
+
+type NameValue = {
+  name: string,
+  value: any
+}
 
 @Component({
   selector: 'tip-attachment-bar-list',
   templateUrl: './tip-attachment-bar-list.component.html',
   styleUrls: ['./tip-attachment-bar-list.component.scss']
 })
-export class TipAttachmentBarListComponent implements OnInit {
+export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
   @Input() vari: any;
-  @Input() attachments: any[]
+  @Input() attachments: ExtendedTipAttachment[]
   @Output() onOpen = new EventEmitter<any>()
+  @Output() downloadAttachment = new EventEmitter<ExtendedTipAttachment>()
+
+  @ViewChild('dmInfo') dmInfo: TemplateRef<any>;
+
   selectedAttachment: any;
   listVisible: boolean = false;
   popOverPosition: PositionConfig;
+  dmModalData: NameValue[] = [];
+  modalRef: BsModalRef;
+  restoreTabIndex: Function;
 
-  constructor() {
+  constructor(private bsModalService: BsModalService) {
     this.popOverPosition = {
       my: 'left top',
       at: 'left bottom',
       collision: 'fit flip'
     }
   }
+  ngOnDestroy(): void {
+    if (this.restoreTabIndex) {
+      this.restoreTabIndex();
+    }
+  }
 
   ngOnInit(): void {
   }
 
-  downloadFile(attachment) {
+  downloadFile(attachment: ExtendedTipAttachment) {
     this.selectedAttachment = attachment;
+    this.listVisible = false;
+    this.downloadAttachment.emit(attachment);
   }
 
-  showDmInfoInModal(attachment) {
-    
+  showDmInfoInModal(attachment: ExtendedTipAttachment) {
+    this.listVisible = false;
+    this.dmModalData = [
+      {
+        "name": this.vari[0].DM_NUMBER,
+        "value": attachment.dmsn
+      },
+      {
+        "name": this.vari[0].DM_REVISION,
+        "value": attachment.docRev
+      },
+      {
+        "name": this.vari[0].DOCUMENT_REVISION,
+        "value": attachment.documentRevision
+      },
+      {
+        "name": this.vari[0].TITLE,
+        "value": attachment.docTitle
+      },
+      {
+        "name": this.vari[0].IDENTIFIER,
+        "value": attachment.documentIdentifier
+      }];
+
+
+    this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+    this.modalRef = this.bsModalService.show(this.dmInfo, {
+      class: "modal-md",
+      keyboard: true,
+      ignoreBackdropClick: true,
+      animated: false
+    });
+    this.modalRef.onHidden
+      .pipe(first())
+      .subscribe(() => {
+        if (this.restoreTabIndex) {
+          this.restoreTabIndex();
+        }
+        this.restoreTabIndex = null;
+      });
   }
 
   isVisibleDmInfoIcon(attachment) {
-      return (attachment.dmsn != undefined && attachment.dmsn != null && attachment.dmsn != 0);
+    return (attachment.dmsn != undefined && attachment.dmsn != null && attachment.dmsn != 0);
   }
 
   toggleListVisible() {
     this.listVisible = !this.listVisible;
-    if(this.listVisible) {
+    if (this.listVisible) {
       this.onOpen.emit();
     }
   }

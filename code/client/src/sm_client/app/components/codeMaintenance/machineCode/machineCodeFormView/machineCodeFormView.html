@@ -4,21 +4,21 @@
         <div class="col-md-6 col-sm-12">
             <label>{{vari[0].MACHINE}}</label>
             <input type="text" maxlength="6" class="form-control" [(ngModel)]="record.machine" [disabled]='domain.isScreenReadOnly || !domain.newRecord'
-            (change)="dataModified()" capitalize="true" name="none" autocomplete="off"
+            (ngModelChange)="dataModified()" capitalize="true" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '4d1604673888fa7a7a68d5f1edabdd059d2d5b71a2caef1510d5a75eafc65d80:0')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" maxlength="40" [(ngModel)]="record.machineDesc" [disabled]='domain.isScreenReadOnly' (change)="dataModified()" name="none"
+            <input type="text" class="form-control" maxlength="40" [(ngModel)]="record.machineDesc" [disabled]='domain.isScreenReadOnly' (ngModelChange)="dataModified()" name="none"
             autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4d1604673888fa7a7a68d5f1edabdd059d2d5b71a2caef1510d5a75eafc65d80:1')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-12">
             <label>{{vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' (change)="dataModified()" name="none" autocomplete="off"
+            <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' (ngModelChange)="dataModified()" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '4d1604673888fa7a7a68d5f1edabdd059d2d5b71a2caef1510d5a75eafc65d80:2')" />
         </div>
     </div>

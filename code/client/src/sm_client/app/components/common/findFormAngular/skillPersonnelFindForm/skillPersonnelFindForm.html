@@ -1,0 +1,18 @@
+<!-- --ignore-html-conversion -->
+
+<div #findFormElement class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5  class="modal-title text-center">{{lang.FIND_SKILL_PERSONNEL}}</h5>
+                <ng-content select="header"></ng-content>
+            </div>
+            <div class="modal-body">
+                <find-form-button-row [lang]="lang" forTab="list"  (onCancelClicked)="clickCancel()" 
+                (onOkClicked)="clickOK()">
+            </find-form-button-row>
+            <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+            </div>
+        </div>
+    </div>
+</div>

@@ -145,7 +145,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         } else {
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
-        this.domain.createMapSource();
+
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
     }
 

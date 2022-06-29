@@ -1,8 +1,14 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import lodash from 'lodash';
 import { PositionConfig } from 'devextreme/animation/position';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
+import { TipAttachmentBarService } from '../tip-attachment-bar.service';
+import { TipAttachmentBarFileInsertComponent } from './tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
 import { TipAttachmentBarLinkUrlComponent } from './tip-attachment-bar-link-url/tip-attachment-bar-link-url.component';
+import { TipAttachmentBarDmInsertComponent } from './tip-attachment-bar-dm-insert/tip-attachment-bar-dm-insert.component';
+import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
+import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
 
 export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "linkFile" | "linkDm" | "linkDmTemplate" | "";
 
@@ -15,19 +21,22 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Input() vari: any[];
   @Input() settings: TipAttachmentSettings;
   @Input() attachments: any[];
+  @ViewChild(TipAttachmentBarFileInsertComponent) fileInsertComponent: TipAttachmentBarFileInsertComponent;
   @ViewChild(TipAttachmentBarLinkUrlComponent) urlModal: TipAttachmentBarLinkUrlComponent;
+  @ViewChild(TipAttachmentBarDmInsertComponent) dmInsertComponent: TipAttachmentBarDmInsertComponent;
   maintenanceVisible: boolean = false;
   popOverPosition: PositionConfig;
   showDelete: boolean = false;
   maintenanceType: TipAttachmentMaintenanceType;
   userData: any;
   businessUnitObj: any;
-  selectedAttachment: any;
+  selectedAttachment?: ExtendedTipAttachment;
   forFileUrl: boolean= false;
   @Input() uniqueId: string;
-  @Output() saveAttachment = new EventEmitter<any>();
+  @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
+  @Output() deleteAttachment = new EventEmitter<ExtendedTipAttachment>();
 
-  constructor(dataService: DataService) {
+  constructor(dataService: DataService, private attachmentService: TipAttachmentBarService) {
     this.maintenanceType = "";
     this.popOverPosition = {
       my: 'left top',
@@ -43,12 +52,14 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  toggleMaintenance() {
-    this.maintenanceVisible = !this.maintenanceVisible;
+  setDefaults() {
+    this.maintenanceType = "";
+    this.showDelete = false;
   }
 
-  hideMaintenance() {
-    this.maintenanceVisible = false;
+  toggleMaintenance() {
+    this.setDefaults();
+    this.maintenanceVisible = !this.maintenanceVisible;
   }
 
   okMaintenanceMenu() {
@@ -57,21 +68,22 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
     if (this.maintenanceType == "remove") {
       this.showDelete = true;
     } else if (this.maintenanceType == "insert") {
-      // doInsert();
+      this.doInsert();
     } else if (this.maintenanceType == "linkUrl") {
       this.doLinkUrl(false);
     } else if (this.maintenanceType == "linkFile") {
       this.doLinkUrl(true);
     } else if (this.maintenanceType == "linkDm") {
-      // doLinkDm();
+      this.doLinkDm();
     } else if (this.maintenanceType == "linkDmTemplate") {
-      // doLinkDmTemplate();
+      this.doLinkDmTemplate();
     }
   }
   
   closeMaintenanceMenu() {
     console.log("closed")
-    this.maintenanceVisible = false;
+    this.maintenanceVisible = false
+    this.setDefaults();
   }
   
   selectFile(attachment) {
@@ -79,13 +91,37 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   }
   
   deleteFile() {
-    console.log("delete", this.selectedAttachment)
+    const params: AttachmentUpdateRequestDTO = {...lodash.cloneDeep(this.selectedAttachment)};
+    params.updateKind = "Delete";
+    params.moduleType = this.settings.moduleType;
+    this.closeMaintenanceMenu();
+    this.attachmentService.updateAttachment(params)
+      .subscribe(response => {
+        params.attachmentGrp = response.body.attachmentGrp;
+        this.selectedAttachment = null;
+        this.deleteAttachment.emit(this.attachmentService.convertUploadRequestToExtendedAttachment(params));
+      });
+  }
+
+  doInsert() {
+    this.maintenanceVisible = false;
+    this.fileInsertComponent.openInput();
   }
   
   doLinkUrl(forFileUrl) {
     this.maintenanceVisible = false;
     this.forFileUrl = forFileUrl;
     this.urlModal.showModal();
+  }
+
+  doLinkDm() {
+    this.closeMaintenanceMenu();
+    this.dmInsertComponent.open(false);
+  }
+
+  doLinkDmTemplate() {
+    this.closeMaintenanceMenu();
+    this.dmInsertComponent.open(true);
   }
 
   saveAttachmentTrigger($event) {

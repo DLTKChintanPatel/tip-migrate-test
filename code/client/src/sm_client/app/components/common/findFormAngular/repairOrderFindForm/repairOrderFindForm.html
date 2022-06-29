@@ -1,0 +1,163 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" modalTitle={{lang.FIND_REPAIR_ORDER}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.REPAIR_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.repairNumber" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.partNumber" list="repairNumberPnList" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="repairNumberPnList">
+                    <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PART_REVISION}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="text" class="form-control input-sm " maxlength = "20" [(ngModel)]="findFormData.partRevision" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.SERIAL_NUMBER}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.serialNumber" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.PROBLEM_DESC}}</label>
+            </div>
+            <div class="col-sm-9">
+                <textarea style="width:100%;" class="form-control input-sm " rows="5" [(ngModel)]="findFormData.problemDescription"></textarea>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.CUSTOMER_NUM}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " list="repairNumberCustList" [(ngModel)]="findFormData.customerNumber"
+                       capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="repairNumberCustList">
+                    <option *ngFor="let custData of customerNumberMRUValues" value="{{custData}}"></option>
+                </datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.SERVICE_REQ_NUM}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.serviceRequestNumber"
+                       capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.REQUEST_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.requestType"
+                       capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_CREATED}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.dateCreated" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DATE_CLOSED}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.dateClosed" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.RESOLVE_BY_DATE}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.resolveByDate" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.PROMISE_DATE}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.promiseDate" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.UNIT_OF_MESURE}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.unitOfMeasure"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.QUANTITY}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="number" validateNumber class="form-control input-sm " [(ngModel)]="findFormData.quantity"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.QTY_RECEIVED}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="number" validateNumber class="form-control input-sm " [(ngModel)]="findFormData.qtyReceived"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.QTY_SHIPPED}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="number" validateNumber class="form-control input-sm " [(ngModel)]="findFormData.qtyShipped"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.QTY_IN_WIP}}</label>
+            </div>
+            <div class="col-sm-4">
+                <input type="number" validateNumber class="form-control input-sm " [(ngModel)]="findFormData.qtyInWip"  name="none" autocomplete="off"/>
+            </div>
+        </div>`
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

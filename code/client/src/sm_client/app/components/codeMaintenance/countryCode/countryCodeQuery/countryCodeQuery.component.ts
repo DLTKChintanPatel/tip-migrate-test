@@ -1,28 +1,35 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.service';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
-import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
-
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 @Component({
 	selector: 'country-code-query',
 	templateUrl: './countryCodeQuery.html'
   })
-export class CountryCodeQuery extends CountryCodeCommonController implements OnInit, OnDestroy {
+export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
     dataService: DataService;
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
+
+    
 
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -42,14 +49,6 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    clearQuery(){
-        this.domain.queryData = {
-            active: true,
-            countryName: null,
-            countryCode: null
-        };
     }
 
     queryData(){
@@ -75,8 +74,18 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist");
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
     }
+
+    openFindForm() {
+        this.operationFindFormComponent.showFindForm();
+     }
+  
+     
+    findFormOkClicked(rows) {
+      this.domain.queryData.countryName = rows[0].skillLevel;
+     }
+
 }

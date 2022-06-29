@@ -40,8 +40,12 @@ import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tm
 import { TaskCodeModule } from "./taskCode1/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 import { DepartmentModule } from "./department/department.module";
+import { CustomerTypeModule } from "./customerType/customerType.module";
+import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
+import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
+import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
+import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
-
 
 @NgModule({
   imports: [
@@ -85,6 +89,11 @@ import { ApqVoidModule } from "./apqVoid/apqVoid.module";
     SubscriptionIdentifierModule,
     DepartmentModule,
     WorkShiftModule,
+    TitleOccupationModule,
+    CustomerTypeModule,
+    AmPassFailCodeModule,
+    MdTaskCodeModule,
+    DetectionControlModule,
     ApqVoidModule
   ],
   entryComponents: []

@@ -1,18 +1,16 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { ActionListState } from './actionList.state';
+
+import { actionListState } from './actionList.state';
 import { ActionList } from './actionList.component';
-import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { FormsModule } from "@angular/forms";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
-    GridModule,
+    GenericCodeMaintenanceListModule,
     UIRouterModule.forChild({
       states: [
-        ActionListState
+        actionListState
       ]
     }),
   ],

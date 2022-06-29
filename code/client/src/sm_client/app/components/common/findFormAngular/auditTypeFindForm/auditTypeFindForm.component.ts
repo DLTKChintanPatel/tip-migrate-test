@@ -1,0 +1,142 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AmTypeFindFormRequestDTO } from '../../../../common/dataservice/dto/amTypeFindFormRequestDTO.model';
+import { AmType } from '../../../../common/dataservice/domain/amType.model';
+
+@Component({
+  selector: 'tip-audit-type-find-form',
+  templateUrl: './auditTypeFindForm.html'
+})
+
+export class AuditTypeFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: AuditTypeFindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<AmType> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.angularDataService = angularDataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'auditTypeFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.auditTypeGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[]= [
+            {
+                alignment: 'center',
+                dataField: 'auditTypeCode',
+                caption:   this.lang.AUDIT_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'typeDesc',
+                caption:   this.lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'typeRev',
+                caption:   this.lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption:   this.lang.REVISED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'revDate',
+                dataType:  'date',
+                caption:   this.lang.DATE_REVISED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'typeAdmin',
+                caption:   this.lang.ADMINISTRATOR,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT,
+            },
+
+        ];
+
+        return columns;
+    }
+
+    findAuditType() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+        let params : AmTypeFindFormRequestDTO = {
+            auditTypeCode: this.findFormData.auditType,
+            typeDesc:      this.findFormData.description,
+            businessUnit:  this.userData.businessUnit,
+        };
+
+        this.angularDataService.findAuditTypeList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.auditTypeList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    auditTypeGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    auditTypeGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type AuditTypeFindFormDataType = {
+    auditType?: string;
+    description?: string;
+}

@@ -1,0 +1,116 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { BinLocationDTO } from '../../../../common/dataservice/domain/binLocationDTO.model';
+
+@Component({
+  selector: 'tip-bin-location-find-form',
+  templateUrl: './binLocationFindForm.html'
+})
+
+export class BinLocationFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.angularDataService = angularDataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'binLocationFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.binLocationClickOk.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns : TipGridColumn[]= [
+            {
+                alignment: 'center',
+                dataField: 'binLocationCode',
+                caption:   this.lang.BIN_LOCATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'binLocationCodeDesc',
+                caption:   this.lang.DESCRIPTION
+            }
+
+        ];
+        return columns;
+    }
+
+    findBinLocs() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+        let params : BinLocationDTO = {
+            binLocationCode:     this.findFormData.binLocationCode,
+            binLocationCodeDesc: this.findFormData.binLocationCodeDesc,
+            locationCode:        ""
+        };
+        this.angularDataService.findBinLocList( params ).subscribe( data =>{
+            if ( data?.message ) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.list;
+                this.findFormComponent.navigateToListTab();
+            }
+        } );
+    }
+
+    binLocationClickOk() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    binLocationClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    binLocationCode?: string;
+    binLocationCodeDesc?: string;
+}

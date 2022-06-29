@@ -1,0 +1,44 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_NC_TASK_CODE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findNcTaskCode()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="ncTaskCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findNcTaskCode()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.TASK_CODE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.taskCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.taskDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.SKILL_LEVEL}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" maxlength="10" class="form-control input-sm uppercase" [(ngModel)]="findFormData.skillLevel"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+    <div list (keyup)="$event.keyCode == 13 && ncTaskCodeGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="ncTaskCodeGridClickCancel()" 
+            (onOkClicked)="ncTaskCodeGridClickOK()" [isOkDisable]="isOkDisable()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-text-attachment [lang]="lang" [editorConfig]="editorConfig"  
+            [attachmentSettings]="attachmentSettings" [(memoText)]="memoText">
+        </find-form-text-attachment>
+    </div>
+
+</find-form>

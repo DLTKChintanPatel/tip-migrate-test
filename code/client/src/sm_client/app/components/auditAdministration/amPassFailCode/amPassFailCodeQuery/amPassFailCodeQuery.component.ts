@@ -1,0 +1,89 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AmPassFailCodeQueryService } from './amPassFailCodeQuery.service';
+import {AmPassFailCodeDomain} from '../amPassFailCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodesRequestDTO.model';
+
+
+@Component({
+	selector: 'am-pass-fail-code-query',
+	templateUrl: './amPassFailCodeQuery.html'
+  })
+export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
+    amPassFailCodeQueryService: AmPassFailCodeQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: AmPassFailCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, dataService: DataService, 
+        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("amPassFailCodeQuery", dataService, uiRouter, amPassFailCodeDomain, rootScope);
+        
+        this.amPassFailCodeQueryService = amPassFailCodeQueryService;
+        this.dataService = dataService;
+        this.domain = amPassFailCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params: AmPassFailCodesRequestDTO = {
+            pfCode : this.domain.queryData.pfCodeQuery,
+            rStatus: this.domain.queryData.active == true ? "A" : "I",
+            pfCodeDesc : this.domain.queryData.pfCodeDescQuery,
+            pfCodeStatus:this.domain.queryData.pfCodeStatQuery,
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.queryData.usingChildren
+        };
+        this.amPassFailCodeQueryService.getAmPassFailCodes(params).subscribe(data => {
+            $log.info("getAmPassFailCodes results: ", data);
+            if (data?.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                 this.domain.originalGridData = data?.amPfCodes;
+
+                if (this.domain.originalGridData && this.domain.originalGridData.length) {
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                } else {
+                    this.domain.currentRecordIndex = -1;
+                }
+                if (data?.maxExceeded) {
+                    let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                }
+                this.uiRouter.stateService.go('app.ampassfailcode.ampassfailcodelist');
+            }
+        });
+    }
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.queryData = {
+            usingChildren: false
+        };
+    }
+}

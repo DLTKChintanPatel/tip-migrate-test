@@ -1,8 +1,7 @@
 // LINT_TAG B16734025D5901F0414D152F4D5841DF07ABA09F835A0D1D2CCA422FFB59071B
 'use strict';
-import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import $log from 'hlog';
-import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import DataService from '../../../../common/dataservice/dataService';
 import { ManufacturerQueryService } from './manufacturerQuery.service';
@@ -10,6 +9,7 @@ import {ManufacturerDomain} from '../manufacturer.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { UIRouter } from '@uirouter/core';
+import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 
 @Component({
     selector: 'manufacturer-query',
@@ -23,6 +23,9 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    previousState: string;
+    @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
+
     constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
@@ -38,6 +41,10 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         if(!rootScope.previousState.name.includes('app.codemaintenance.manufacturer')) {
             this.domain.clear();
         }
+
+        this.previousState = rootScope.previousState.name;
+
+        console.log(rootScope.previousState.name);
     }
 
     ngOnInit(): void {
@@ -98,14 +105,12 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     queryIssuingDisabled() { 
         return this.domain.screenReadOnly && true 
     }
-    // NEED TO IMPLEMENT FIND FORM
+
     openCountryCodeFindForm() {
-        // angular.element('#countryCodeQuery').modal('show');
-        // openCountryCodeFindForm(this);
+        this.countryCodeFindFormComponent.showFindForm();
     }
 
-    countryCodeFindFormGridClickOK(data) {
-        // angular.element('#countryCodeQuery').modal('hide');
-        // this.domain.queryData.country = data[0].countryCode;
+    countryCodeGridClickOK(data) {
+        this.domain.queryData.country = data[0].countryCode;
     }
 }

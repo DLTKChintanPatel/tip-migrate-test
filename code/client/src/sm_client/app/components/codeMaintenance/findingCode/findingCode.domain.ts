@@ -33,7 +33,6 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
-    mapSource?: DataSource;
     newRecord?: boolean;
     constructor() {
         super();
@@ -82,12 +81,6 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
-    }
 
     clear () {
         this.recordEdited = false;
@@ -100,7 +93,7 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
             "active":       true,
             "includeChild": false
         };
-        //this.mapSource = {};
+
     }
 
     getBooleanFields() {

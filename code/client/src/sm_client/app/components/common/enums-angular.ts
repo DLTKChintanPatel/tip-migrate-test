@@ -136,8 +136,33 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer",
   WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift",
 
+  // CH Customer Type
+  CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER = 'chCustomerTypeListGridContainer',
+  CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME = 'chCustomerTypeListGridGenericName',
+
+  // AC > Title/Occupation
+  TITLE_OCCUPATION_LIST_GRID_CONTAINER = 'titleOccupationListGridContainer',
+  TITLE_OCCUPATION_LIST_GENERIC_NAME = 'titleOccupationListGenericName',
+
+  // AM > Pass FAil Code
+  AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
+  AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
+
+  // MD > Task Code
+  MD_TASK_CODE_GRID_CONTAINER = 'mdTaskCodeGridContainer',
+  MD_TASK_CODE_GRID_GENERIC_NAME = 'mdTaskCodeGridGenericName',
+
+  // AM > Audit Objective Comments
+  AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
+  AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
+
+  // FME > Detection Control 
+  DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
+  DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
+
   //APQ > APQ Void
   APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -152,3 +177,31 @@ export enum MESSAGE_DIALOG_BOX {
   KEEP = "Keep",
   WIPEKEEPCANCEL = "WipeKeepCancel"
 }
+
+export enum CODE_MAINTENANCE_TABS {
+  QUERY =     "query",
+  LIST =      "list",
+  FORM_VIEW = "formView"
+}
+
+export enum DOMAIN_EVENT_TYPES {
+  RECORD_CHANGED =  "RECORD_CHANGED",
+  CREATE_RECORD =   "CREATE_RECORD",
+  CANCEL_CHANGES =  "CANCEL_CHANGES",
+  SAVE_CHANGES =    "SAVE_CHANGES"
+}
+
+export enum INFO_DRILLDOWN_TYPE {
+  ASSIGNTO =     0,
+  ITEMMASTER =   1,
+  BUYER =        2,
+  PLANNER =      3,
+  SUPERVISOR =   4,
+  PARTNUMBER =   5,
+  WORKORDER =    6,
+  SPCCRITERIA =  7,
+  SUPPLIER =     8,
+  COMMODITY =    9,
+  CUSTOMER =     10,
+  MANUFACTURER = 11,
+};

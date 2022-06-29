@@ -1,0 +1,131 @@
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "../../common/enums-angular";
+import { CodeMaintenanceGridInfo } from "./genericCodeMaintenance.types";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import $log from 'hlog';
+import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
+
+export class GenericCodeMaintenanceUtils {
+    constructor() {
+
+    }
+
+
+    /**
+    * @param  baseUrl  the state url of the parent module, i.e. countryCode.module
+    * @param  formViewTitle  the title of the formView tab shown in the screen
+    * @returns tab info for 3 tabs - query, list, form view
+    */
+    static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + "formview",
+                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+            }
+        ]
+    }
+
+    /**
+    * @param  gridInfo  CodeMaintenanceGridInfo, it contains the gridContainer and gridGenericName
+    * @param  dataService  injected DataService to the module
+    * @param  domain  the domain of the module
+    * @param  changeSelectedRow method which is to be called when row selection is changed
+    * @param  columns  column list for the module grid
+    * @param  navToTab  method which is used to navigate to a tab
+    * @returns gridInfo which contains necessary info for a code maintenance grid
+    */
+    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
+            domain: CodeMaintenanceDomainInterface<T, R>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
+                
+        gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());
+        gridInfo.gridDataSource  = new TipGridDataSource(
+            domain.getOriginalGridData.bind(domain),
+            domain.getCurrentGridResults.bind(domain),
+            domain.getCurrentSelectedRecord.bind(domain),
+            domain.getCurrentRecordIndex.bind(domain),
+            domain.setCurrentGridResults.bind(domain),
+            domain.setCurrentSelectedRecord.bind(domain),
+            domain.setCurrentRecordIndex.bind(domain)
+        )
+        gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo, columns, changeSelectedRow, domain, navToTab);
+        return gridInfo;
+    }
+
+    /**
+    * @param  gridInfo  CodeMaintenanceGridInfo, it contains the gridContainer, gridGenericName, gridHelper, gridDataSource
+    * @param  columns  column list for the module grid
+    * @param  changeSelectedRow  method which is to be called when row selection is changed
+    * @param  domain  the domain of the module
+    * @param  navToTab  method which is used to navigate to a tab
+    * @returns  gridConfig  default grid configuration for a code maintenance grid
+    */
+    static getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],  
+            changeSelectedRow: (record?: T) => any, domain: CodeMaintenanceDomainInterface<T, R>, navToTab: Function) {
+        let gridConfig = GridComponent.getGridDefaultConfig(gridInfo.gridContainer);
+        gridConfig.columns = columns;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.export = {
+            "enabled": true,
+            "fileName": "DataFile",
+            "allowExportSelectedData": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual',
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+             $log.info('onContentReady');
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: changeSelectedRow
+            });
+            gridInfo.gridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: changeSelectedRow
+            });
+            e.component.endUpdate();
+            gridInfo.gridDataSource.storeState(e.component, domain.setGridSetting.bind(domain))
+        };
+
+        gridConfig.stateStoring = gridInfo.gridHelper.initGridStateStoring(domain.getGridSetting());
+        gridConfig.toolbar = gridInfo.gridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    domain.clearFlags();
+                    navToTab(CODE_MAINTENANCE_TABS.FORM_VIEW);
+                } else {
+                    domain.setCurrentSelectedRecord(e.data);
+                    domain.setCurrentRecordIndex(domain.getCurrentGridResults().indexOf(e.data));
+                    changeSelectedRow();
+                }
+            }
+        };
+
+        return gridConfig;
+    }
+}

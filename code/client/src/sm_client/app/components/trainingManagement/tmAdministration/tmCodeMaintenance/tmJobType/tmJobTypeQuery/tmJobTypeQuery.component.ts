@@ -30,6 +30,7 @@ import $log from 'hlog';
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
+        this.setAccess();
     }
     ngOnInit(): void {
         super.onInit();

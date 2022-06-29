@@ -9,6 +9,7 @@ import dxDateBox from 'devextreme/ui/date_box';
 import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
+import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 
 export type TipGridDxTemplates = {
     templateName: string,
@@ -28,7 +29,6 @@ export class GridComponent implements OnInit{
   @Input() gridHelper?: GridHelper;
   @Input() templates?: TipGridDxTemplates[]
   @ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
-  warningMessage: string;
   
   constructor() {
     
@@ -103,10 +103,10 @@ export class GridComponent implements OnInit{
                 columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
                     console.info( 'colum chooser open event' );
                     // updateColumnChooserData(gridInstance);
-                    initDragging( gridInstance, f.component.content() );
+                    TipDxListHelper.initDragging( gridInstance, f.component.content() );
                 } );
             } else {
-                initDragging( gridInstance, columnChooserView._popupContainer.content() );
+                TipDxListHelper.initDragging( gridInstance, columnChooserView._popupContainer.content() );
             }
             // $(".recordNumInfoSelector").hide();
             if (gridContainer != '{{vm.gridcontainer}}') {
@@ -243,72 +243,6 @@ export class GridComponent implements OnInit{
   }
   
 }
-
-function getColumnIndex ( columns, dataIndex ) {
-    for ( let i = 0; i < columns.length; i++ ) {
-        if ( columns[i].index == dataIndex ) {
-            return i;
-        }
-    }
-}
-
-function initDragging ( gridInstance, popupContent ) {
-    ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
-        "cursor": "move",
-        "helper": 'clone',
-        "scroll": true,
-        "start":  function ( event, ui ) {
-            var $originalRow = $( this ),
-                $clonedRow = ui.helper;
-            var $originalRowCells = $originalRow.children(),
-                $clonedRowCells = $clonedRow.children();
-            for ( var i = 0; i < $originalRowCells.length; i++ ) {
-                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-            }
-            $clonedRow
-                .width( $originalRow.width() )
-                .addClass( 'drag-helper' );
-        }
-    } );
-
-    ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).droppable( {
-        "hoverClass": 'column-chooser-drop-hover',
-        "drop":       function ( event, ui ) {
-            gridInstance.beginUpdate();
-            let columnChooserView = gridInstance.getView( "columnChooserView" );
-            let visibleColumns = columnChooserView._columnsController._columns;
-            let draggingRowKey = getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
-            let targetRowKey = getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
-
-            let draggingIndex = null;
-            let targetIndex = null;
-            let draggingColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
-            let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
-
-            draggingIndex = draggingRowKey;
-            targetIndex = targetRowKey;
-            var draggingDirection = ( targetColumn.visibleIndex < draggingColumn.visibleIndex ) ? 1 : -1;
-            var moveTo = lodash.cloneDeep( visibleColumns[targetColumn.visibleIndex] );
-            for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
-                if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) ) {
-                    let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
-                    visibleColumns[dataIndex].visibleIndex = updatedIndex;
-                }
-            }
-            visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
-            visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
-            let allOptions = gridInstance.option();
-            allOptions.customizeColumns( visibleColumns, true );
-            columnChooserView._updateList( true );
-            gridInstance.option("columns", visibleColumns);
-            gridInstance.endUpdate();
-            gridInstance.refresh();
-
-            // gridInstance.repaint();
-        }
-    } );
-}
-
 
 export function gridDoubleClick ( e ) {
   // $log.info( 'gridDoubleClick' );

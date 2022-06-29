@@ -1,22 +1,17 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.key == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-    <div class="row">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DETECTION_CONTROL}}">{{vm.vari[0].DETECTION_CONTROL}}</label>
-                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.detectionControl" name="none" autocomplete="off" >
+                <label class="wrap-lablel" attr.title ="{{vari[0].DETECTION_CONTROL}}">{{vari[0].DETECTION_CONTROL}}</label>
+                <input type="text" maxlength="30" class="form-control uppercase"[(ngModel)]="domain.queryData.detectionControl" name="none" autocomplete="off" >
             </div>
         </div>
+
     </div>
-</div>
+    
+</tip-code-maintenance-query>

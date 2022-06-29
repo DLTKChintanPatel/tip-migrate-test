@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_AUDIT_TYPE}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findAuditType()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="auditTypeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findAuditType()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="AuditType">{{lang.AUDIT_TYPE}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm "  [(ngModel)]="findFormData.auditType"  name="none" autocomplete="off"/>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="AuditType">{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9">
+                <input type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && auditTypeGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="auditTypeGridClickCancel()"
+            (onOkClicked)="auditTypeGridClickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

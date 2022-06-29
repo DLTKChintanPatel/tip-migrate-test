@@ -1,24 +1,25 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.service';
 import { CountryCodeDomain } from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import lodash from 'lodash';
-import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-import $log from 'hlog';
 import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 
 @Component({
     selector: 'country-code-form-view',
     templateUrl: './countryCodeFormView.html'
 })
-export class CountryCodeFormView extends CountryCodeCommonController implements OnInit, OnDestroy {
+export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;
     dataService: DataService;
     domain: CountryCodeDomain;
@@ -29,6 +30,8 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     vari: any[];
     readOnly: boolean;
 
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
     constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -37,54 +40,16 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         this.countryCodeFormViewService = countryCodeFormViewService;
         this.domain = countryCodeDomain;
         this.dataService = dataService;
-
-        this.newCountryCodeRecord = {
-            "whoModified": this.userData.loginId
-        };
-
-        if (this.domain.newRecord) {
-            this.changeRecordTo(this.newCountryCodeRecord);
-        } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }
-        this.vari = this.dataService.languageObject;
-
-        this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "COUNTRY_CODE_RECORD_CHANGED", () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        });
-
-        this.subscribeToEventQueueService(this.domain, "CREATE_COUNTRY_CODE_RECORD", () => {
-            this.changeRecordTo(this.newCountryCodeRecord);
-        });
-
-        this.subscribeToEventQueueService(this.domain, "CANCEL_COUNTRY_CODE_CHANGES", () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        });
-
-        this.subscribeToEventQueueService(this.domain, "SAVE_COUNTRY_CODE_CHANGES", () => {
-            this.saveButtonClicked();
-        });
-
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    changeRecordTo(record) {
-        this.record = record ? lodash.cloneDeep(record) : {};
-        this.readOnly = objectIsEmpty(record) && !this.domain.newRecord
-    }
-
-    valueChanged() {
-        this.recordIsEdited();
     }
 
     validationCheck() {
@@ -96,17 +61,10 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         return false;
     }
 
-    saveButtonClicked() {
-        setTimeout(() => {
-            this.saveData();
-        }, 200);
-    }
-
     saveData() {
         if (this.validationCheck()) {
             return;
         }
-
         let params: SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.record,
@@ -116,7 +74,6 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 
         this.countryCodeFormViewService.saveOrUpdateCountryCode(params)
             .subscribe(data => {
-                let self = this;
                 if (data.message) {
                     let message = data.message;
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -124,26 +81,16 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
                 } else if (data.gCountryCode) {
                     let countryCodeRecord = data.gCountryCode;
                     countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
-                    let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                    if (index != -1) {
-                        self.domain.originalGridData[index] = countryCodeRecord;
-                    } else {
-                        self.domain.originalGridData.push(countryCodeRecord);
-                    }
-
-                    index = self.domain.currentCountryCodeGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                    if (index != -1) {
-                        self.domain.currentCountryCodeGridResults[index] = countryCodeRecord;
-                    } else {
-                        self.domain.currentCountryCodeGridResults.push(countryCodeRecord);
-                    }
-                    self.domain.currentSelectedRecord = countryCodeRecord;
-                    self.changeRecordTo(countryCodeRecord);
-                    this.clearDomainFlags();
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(countryCodeRecord, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(countryCodeRecord);
+                    this.domain.clearFlags();
                 }
             });
     }
 
+    filterBy(record: GCountryCode, item: GCountryCode) {
+        return record.countryCode == item.countryCode;
+    }
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -163,5 +110,10 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
                 break;
         }
         return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }

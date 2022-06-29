@@ -13,6 +13,8 @@ import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber
 import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'end-use-part-model-form-view',
@@ -28,6 +30,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     endUsePartModelService: EndUsePartModelService;
     commentsAttachSettings?: TipAttachmentSettings;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    memoLoading: boolean;
 
     constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, dataService: DataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -63,6 +67,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.changeRecordTo(this.domain.currentSelectedRecord);
             this.setMemoAndAttachment();
         }
+        this.setEditorConfig()
     }
 
     ngOnInit(): void {
@@ -137,33 +142,29 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             );
     }
 
-    getEditorConfig() {
-        // TODO: after dx-html-editor is migrated in a directive
-        // let self = this;
-        // let editorConfig = this.getDefaultHtmlEditorConfig();
-        // editorConfig.height = 350;
-        // editorConfig.onContentReady = (e) => {
-        //     let instance = e.component;
-        //     let quillInstane = instance.getQuillInstance();
-        //     quillInstane.on('text-change', function(delta, oldDelta, source) {
-        //         if (source == 'user') {
-        //             if (!self.memoLoading) {
-        //                 self.commentsUpdated();
-        //             }
-        //         }
-        //     });
-        // };
-        // editorConfig.readOnly = 'vm.isFieldReadOnly()';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.commentsText',
-        //     "readOnly": 'vm.isFieldReadOnly()',
-        //     "disabled": 'false'
-        // };
-        // return editorConfig;
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    if (!this.memoLoading) {
+                        this.commentsUpdated();
+                    }
+                }
+            });
+        }
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
 
     setCommentsElement(memoHtml) {
+        this.memoLoading = true;
         this.commentsText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
     }
 
     commentsUpdated() {

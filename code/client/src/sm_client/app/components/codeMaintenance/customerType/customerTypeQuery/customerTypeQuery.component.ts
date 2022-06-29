@@ -1,0 +1,84 @@
+// LINT_TAG AD71D4C785453DD6572D712D65E0624597B5B2876D78C9849029F918E6C5A368
+'use strict';
+import $log from 'hlog';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { UIRouter } from '@uirouter/core';
+import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
+import { CustomerTypeQueryService } from './customerTypeQuery.service';
+import { CustomerTypeDomain } from '../customerType.domain';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import { CustomerTypeListRequestDTO } from '../../../../common/dataservice/dto/customerTypeListRequestDTO.model';
+
+@Component({
+    selector: 'customer-type-query',
+    templateUrl: './customerTypeQuery.html',
+})
+
+export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
+    customerTypeQueryService: CustomerTypeQueryService;
+    dataService: DataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(customerTypeQueryService: CustomerTypeQueryService, dataService: DataService,
+        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
+        super('customerTypeQuery', dataService, uiRouter, customerTypeDomain, rootScope);
+        
+        this.customerTypeQueryService = customerTypeQueryService;
+        this.dataService = dataService;
+        this.domain = customerTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+
+        if(!rootScope.previousState.name.includes('app.codemaintenance.customertype')) {
+            this.domain.clear();
+        }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.queryData = {
+            active:        true,
+            usingChildren: false,
+            customerType: "",
+            customerTypeDesc: "",
+        };
+    }
+
+    queryData() {
+        $log.info('queryData');
+        let params : CustomerTypeListRequestDTO= {
+            customerType:     this.domain.queryData.customerType,
+            customerTypeDesc: this.domain.queryData.customerTypeDesc,
+            rStatus:          this.domain.queryData.active == true ? "A" : "I",
+            businessUnit:     this.userData.businessUnit,
+            queryLbu:         this.domain.queryData.usingChildren
+        };
+        this.customerTypeQueryService.getCustomerTypeList(params)
+            .subscribe(data => {
+                $log.info('customerTypeList: ', data);
+                if ( data?.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.customerTypeList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.uiRouter.stateService.go('app.codemaintenance.customertype.customertypelist');
+                }
+            } );
+    }
+}

@@ -1,3 +1,4 @@
+import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 
@@ -6,16 +7,24 @@ import { showTabContent, hideTabContent, addClassToElement, removeClassFromEleme
   templateUrl: './findForm.html'
 })
 export class FindFormComponent implements AfterViewInit {
-	// @Input() name: string;
+	
 	@Input() modalTitle: string;
-	@Input() lang: any;
+	@Input() lang: Map<string, string>;
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
+	@Input() additionalTab: boolean = false;
+	@Input() additionalTabTitle: string;
+	@Input() gridOnlyFindForm: boolean = false;
+	@Input() modalClass: string = "modal";
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;
 	@ViewChild('queryTabMenuItem', { static: false }) queryTabMenuElement: ElementRef;
 	@ViewChild('listTabMenuItem', { static: false }) listTabMenuElement: ElementRef;
+	@ViewChild('additionalTab', { static: false }) additionalTabElement: ElementRef;
+	@ViewChild('additionalTabMenuItem', { static: false }) additionalTabMenuElement: ElementRef;
+	@ViewChild('gridOnly', { static: false }) gridOnlyElement: ElementRef;
+	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
 	constructor() {
 		
@@ -36,7 +45,8 @@ export class FindFormComponent implements AfterViewInit {
 	}
 
 	showFindForm() {
-		this.navigateToQueryTab();
+		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
+		else this.navigateToQueryTab();
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
@@ -44,17 +54,82 @@ export class FindFormComponent implements AfterViewInit {
 		($(this.findFormElement.nativeElement) as any).modal('hide');
 	}
 
-	navigateToQueryTab() {
+	private hideListTab() {
 		hideTabContent(this.listTabElement.nativeElement);
-		showTabContent(this.queryTabElement.nativeElement);
 		removeClassFromElement(this.listTabMenuElement.nativeElement, 'active');
+	}
+
+	private hideQueryTab() {
+		hideTabContent(this.queryTabElement.nativeElement);
+		removeClassFromElement(this.queryTabMenuElement.nativeElement, 'active');
+	}
+
+	private hideAdditionalTab() {
+		hideTabContent(this.additionalTabElement.nativeElement);
+		removeClassFromElement(this.additionalTabMenuElement.nativeElement, 'active');
+	}
+
+	private showListTab() {
+		showTabContent(this.listTabElement.nativeElement);
+		addClassToElement(this.listTabMenuElement.nativeElement, 'active');
+	}
+
+	private showQueryTab() {
+		showTabContent(this.queryTabElement.nativeElement);
 		addClassToElement(this.queryTabMenuElement.nativeElement, 'active');
 	}
 
-	navigateToListTab() {
-		hideTabContent(this.queryTabElement.nativeElement);
-		showTabContent(this.listTabElement.nativeElement);
-		removeClassFromElement(this.queryTabMenuElement.nativeElement, 'active');
-		addClassToElement(this.listTabMenuElement.nativeElement, 'active');
+	private showAdditionalTab() {
+		showTabContent(this.additionalTabElement.nativeElement);
+		addClassToElement(this.additionalTabMenuElement.nativeElement, 'active');
 	}
+
+	private showGridOnly() : void {
+		showTabContent(this.gridOnlyElement.nativeElement);
+		addClassToElement(this.gridOnlyMenuElement.nativeElement, 'active');
+	}
+
+	navigateToQueryTab() {
+		if(!this.gridOnlyFindForm) {
+			if (this.additionalTab) {
+				this.hideAdditionalTab();
+			}
+			this.hideListTab();
+			this.showQueryTab();
+		} else {
+			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
+		}
+	}
+
+	navigateToListTab() {
+		if(!this.gridOnlyFindForm) {
+			if (this.additionalTab) {
+				this.hideAdditionalTab();
+			}
+			this.hideQueryTab();
+			this.showListTab();
+		} else {
+			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
+		}
+	}
+
+	navigateToAdditionalTab() {
+		if(!this.gridOnlyFindForm && this.additionalTab) {
+			this.hideQueryTab();
+			this.hideListTab();
+			this.showAdditionalTab();
+		} else {
+			$log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
+		}
+	}
+
+	private populateGridOnlyFindForm() : void {
+		this.hideQueryTab();
+		this.hideListTab();
+		if (this.additionalTab) {
+			this.hideAdditionalTab();
+		}
+		this.showGridOnly();
+	}
+
 }

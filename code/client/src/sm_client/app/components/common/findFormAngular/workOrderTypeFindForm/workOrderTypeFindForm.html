@@ -1,0 +1,62 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle={{lang.FIND_WORK_ORDER_TYPE}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.WORK_ORDER_TYPE}}</label>
+                    <input type="text" maxlength="60" class="form-control" [(ngModel)]="findFormData.workOrderType" name="none" capitalize="true"
+                           autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{lang.DESCRIPTION}}</label>
+                    <input type="text" maxlength="120" class="form-control" [(ngModel)]="findFormData.workOrderTypeDesc" name="none" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="autoAssignSerialNumbers" [(value)]="findFormData.autoAssignSerialNumbers" (onValueChanged)="checkBoxToggled($event)">
+                    </dx-check-box>
+                    <label>{{lang.AUTO_ASSIGN_SERIAL_NUMBERS}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="suppressAutoCreateTc" [(value)]="findFormData.suppressAutoCreateTc" (onValueChanged)="checkBoxToggled($event)">
+                    </dx-check-box>
+                    <label>{{lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="updateUID" [(value)]="findFormData.updateUidOnReassign" (onValueChanged)="checkBoxToggled($event)">
+                    </dx-check-box>
+                    <label>{{lang.UPDATE_UID_ON_REASSIGN}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>

@@ -9,6 +9,9 @@ import { TipAttachmentBarCameraComponent } from './tip-attachment-bar-camera/tip
 import { TipAttachmentBarListComponent } from './tip-attachment-bar-list/tip-attachment-bar-list.component';
 import { TipAttachmentBarContentComponent } from './tip-attachment-bar-content/tip-attachment-bar-content.component';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
+import { TipAttachmentBarFileInsertComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
+import { TipAttachmentBarDmInsertModule } from './tip-attachment-bar-maintenance/tip-attachment-bar-dm-insert/tip-attachment-bar-dm-insert.module';
+import { TipDownloadFileModule } from '../tip-download-file/tip-download-file.module';
 
 
 
@@ -20,12 +23,15 @@ import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.compone
     TipAttachmentBarCameraComponent,
     TipAttachmentBarListComponent,
     TipAttachmentBarContentComponent,
-    TipAttachmentBarCoreComponent
+    TipAttachmentBarCoreComponent,
+    TipAttachmentBarFileInsertComponent
   ],
   imports: [
     CommonModule,
     FormsModule,
     DxPopoverModule,
+    TipAttachmentBarDmInsertModule,
+    TipDownloadFileModule
   ],
   exports: [
     TipAttachmentBarComponent

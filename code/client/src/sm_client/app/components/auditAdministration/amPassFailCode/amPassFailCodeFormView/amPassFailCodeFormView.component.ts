@@ -1,0 +1,154 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { AmPassFailCodeFormViewService } from './amPassFailCodeFormView.service';
+import { AmPassFailCodeDomain } from '../amPassFailCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
+import { AmPassFailCodeSaveRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+
+
+@Component({
+    selector: 'am-pass-fail-code-form-view',
+    templateUrl: './amPassFailCodeFormView.html'
+})
+export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+    amPassFailCodeFormViewService: AmPassFailCodeFormViewService;
+    dataService: DataService;
+    domain: AmPassFailCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newAmPassFailCodeRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, dataService: DataService,
+        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("amPassFailCodeFormView", dataService, uiRouter, amPassFailCodeDomain, rootScope)
+
+        this.amPassFailCodeFormViewService = amPassFailCodeFormViewService;
+        this.domain = amPassFailCodeDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        let result = true;
+        if (this.record) {
+            let rec = this.record;
+            rec.pfCode = rec.pfCode?.toUpperCase();
+            if (!rec.pfCode) {
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_PASSFAIL_TO_CONTINUE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#passOrFailCode').focus();
+                });
+                result = false;
+                return result;
+            }
+            if (!rec.pfCodeStatus) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_STATUS_TO_CONTINUE;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                result = false;
+                return result;
+            }
+        }
+        return result;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            let params: AmPassFailCodeSaveRequestDTO = {
+                "pfCode": this.record.pfCode,
+                "pfCodeDesc": this.record.pfCodeDesc,
+                "pfCodeStatus": this.record.pfCodeStatus,
+                "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
+                "amPfCodesPk": this.record.amPfCodesPk,
+                "businessUnit": this.userData.businessUnit,
+                "reactivate": false
+            };
+            this.amPassFailCodeFormViewService.saveAmPassFailCode(params).subscribe(data => {
+                $log.info("saveAmPassFailCode result: ", data);
+                if (data?.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $('#passOrFailCode').focus();
+                    });
+                } else if (data?.amPfCodesRec) {
+                    this.updateRecordInGrid(data.amPfCodesRec);
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(data.amPfCodesRec);
+                    this.domain.clearFlags();
+                }
+            });
+        }
+    }
+
+    updateRecordInGrid(amPfCodeRecord: any) {
+        this.domain.setCurrentSelectedRecord(amPfCodeRecord);
+        
+        let originalGridData = this.domain.getOriginalGridData();
+        let index = originalGridData.findIndex(item => item.amPfCodesPk == amPfCodeRecord.amPfCodesPk);
+        if (index != -1) {
+            originalGridData[index] = amPfCodeRecord;
+        } else {
+            originalGridData.push(amPfCodeRecord);
+        }
+        this.domain.setOriginalGridData(originalGridData);
+
+        let currentGridResults = this.domain.getCurrentGridResults();
+        index = currentGridResults.findIndex(item => item.amPfCodesPk == amPfCodeRecord.amPfCodesPk);
+        if (index != -1) {
+            currentGridResults[index] = amPfCodeRecord;
+        } else {
+            currentGridResults.push(amPfCodeRecord);
+        }
+        this.domain.setCurrentGridResults(currentGridResults);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    dateToFrmtDateDetailed(date) {
+        return dateToFrmtDateDetailed(date);
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}
