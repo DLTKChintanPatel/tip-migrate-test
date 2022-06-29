@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 
 @Component({
     selector: 'action-form-view',
@@ -82,33 +83,16 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
                     $('#actionCode').focus();
                 });
             } else if (data.actionCode) {
-                this.updateRecordInGrid(data.actionCode);
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode, this.filterBy.bind(this));
                 this.codeMaintenanceFormViewComponent.changeRecordTo(data.actionCode);
                 this.domain.clearFlags();
             }
         });
     }
 
-    updateRecordInGrid(record: any) {
-        this.domain.setCurrentSelectedRecord(record);
-        
-        let originalGridData = this.domain.getOriginalGridData();
-        let index = originalGridData.findIndex(item => item.actionCode == record.actionCode);
-        if (index != -1) {
-            originalGridData[index] = record;
-        } else {
-            originalGridData.push(record);
-        }
-        this.domain.setOriginalGridData(originalGridData);
-
-        let currentGridResults = this.domain.getCurrentGridResults();
-        index = currentGridResults.findIndex(item => item.actionCode == record.actionCode);
-        if (index != -1) {
-            currentGridResults[index] = record;
-        } else {
-            currentGridResults.push(record);
-        }
-        this.domain.setCurrentGridResults(currentGridResults);
+    
+    filterBy(record: GActionCodes, item: GActionCodes) {
+        return item.actionCode == record.actionCode;
     }
 
     cleanup(eventType, transitionInfo?) {
