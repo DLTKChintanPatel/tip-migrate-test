@@ -1651,6 +1651,10 @@ export class AngularDataService {
             map(response => response.body),
         );
     }
+
+    updateMDTaskCode(params: SaveOrUpdateDmTaskCodeRequestDTO) {
+        return this.doPut<SaveOrUpdateDmTaskCodeResponseDTO>("dm/updateDMTaskCode", params);
+    }
     
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {

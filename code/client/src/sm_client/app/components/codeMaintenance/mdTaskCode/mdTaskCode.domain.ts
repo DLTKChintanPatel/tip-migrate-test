@@ -30,9 +30,11 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     tabInfoList: TabInfo[];
     viewOnly: boolean;
 
+    // app.controller not migrated, hard coding to mock coming from DM until migration of app.controller is complete. MUST BE REMOVED UPON FULL MIGRATION.
+    fromModule: string = 'DM';
     constructor () {
         super();
-        this.buIndependent = false;
+        this.buIndependent = true;
         this.menuAccessKey = 'MDfrmGTaskCodes953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.mdtaskcode", "TASK_CODE");
         this.clear();
@@ -118,7 +120,16 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            businessUnit:             userData.businessUnit,
+            appliesToDM:              this.fromModule == 'DM' ? 'T' : 'F',
+            appliesToCM:              'F',
+            taskPlanCompletion:       "P",
+            revisedBy:                userData.loginId,
+            appliesToAPQ:             this.fromModule == 'APQ' ? 'T' : 'F',
+            header:                   'F',
+            riskAssesmentRequired:    'F',
+            alwScheduleStatImpactApq: 'F',
+            taskApprovalRequired:     'F'
         };
     }
 
@@ -161,13 +172,11 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
         };
 
         // app controller is not yet migrated, hardcoding "coming from DM" until migration is complete.
-        this.queryData.appliesToDM = true;
-
-        // if (this.fromModule == 'DM') {
-        //     this.queryData.appliesToDM = true;
-        // } else if (this.domain.fromModule == 'APQ') {
-        //     this.domain.queryData.appliesToAPQ = true;
-        // } 
+        if (this.fromModule == 'DM') {
+            this.queryData.appliesToDM = true;
+        } else if (this.fromModule == 'APQ') {
+            this.queryData.appliesToAPQ = true;
+        } 
     }
 }
 

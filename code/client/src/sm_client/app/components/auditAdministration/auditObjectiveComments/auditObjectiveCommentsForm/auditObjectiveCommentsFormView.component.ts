@@ -184,7 +184,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
                 this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
             )
         );
-    }s
+    }
 
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
