@@ -73,15 +73,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     reactivateSelectedRecord() {
-        // let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        // warningMessage = warningMessage.replace("%1%", this.vari[0].COUNTRY_CODE);
-        // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        //     .then(response => {
-        //         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-        //             this.onReactivate.emit();
-        //         }
-        //     });
-            this.onReactivate.emit();
+        this.onReactivate.emit();
     }
 
     removeFromGrid() {
@@ -97,7 +89,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
-    createNewCountryCode() {
+    createNewRecord() {
         this.domain.setRecordEdited(true);
         this.domain.setNewRecord(true);
         this.navToTab('formView');

@@ -30,7 +30,7 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(dataService: DataService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeList", dataService, uiRouter, rootScope);
+        super("genericList", dataService, uiRouter, rootScope);
 
         this.uiRouter = uiRouter;
         this.dataService = dataService;

@@ -15,7 +15,7 @@ export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenance
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-    	super("countryCodeFormView", dataService, uiRouter, rootScope);
+    	super("genericQuery", dataService, uiRouter, rootScope);
   	}
 
 	ngOnInit(): void {

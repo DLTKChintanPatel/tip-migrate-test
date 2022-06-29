@@ -29,7 +29,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     readOnly: boolean;
 
     constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeFormView", dataService, uiRouter, rootScope)
+        super("genericCodeMaintenanceFormView", dataService, uiRouter, rootScope)
 
         this.dataService = dataService;
 
