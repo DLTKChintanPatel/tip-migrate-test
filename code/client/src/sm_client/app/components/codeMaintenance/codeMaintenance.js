@@ -1,4 +1,4 @@
-// LINT_TAG E9972AC91C742B3233F84D789D040245125D36E5C498A9FB00AC8671A16F66FF
+// LINT_TAG 47D0B3EE55E5B8C0594AEEC6028CD1CB5D225C87F96435E1507F9819977613BF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,7 +36,6 @@ import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
-import changeClassification from './changeClassification/changeClassification';
 import changePriority from './changePriority/changePriority';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -140,7 +139,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
-    changeClassification.name,
     changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

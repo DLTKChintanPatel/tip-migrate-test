@@ -163,6 +163,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Failure Mode List Grid
   FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer',
   FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName',
+
+  //Change Classification grid
+  CHANGE_CLASSIFICATION_GRID_CONTAINER = 'cmChangeClassificationListGridContainer',
+  CHANGE_CLASSIFICATION_GRID_GENERIC_NAME = 'cmChangeClassificationListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
