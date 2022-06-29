@@ -20,7 +20,7 @@
 </div>
 
 
-<div class="modal2" id="{{findFormName}}" #findFormElement1 tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="{{findFormName}}" #saveQueryElement tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="width:225px; margin-top: 160px; margin-bottom: 5px;">
         <div class="modal-content">
             <div class="modal-body">
@@ -44,7 +44,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm"  (click)="closeModal('saveQueryModal')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm"  (click)="closeSaveQueryModal()">{{lang.CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" [(disabled)]="!canEdit" (click)="saveQueryModalClickOk(false)">{{lang.OK}}</button>
             </div>
         </div>
@@ -54,28 +54,28 @@
 
 
 <!-- General warning model -->
-<div class="modal" id="{{findFormName}}Warn" #warnElement tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="{{findFormName}}Warn" #warnElement tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="closeModal('generalWarningModal')" attr.title={{lang.OK}}><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+                <button type="button" class="btn btn-primary" (click)="closeWarnModal()" attr.title={{lang.OK}}><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Delete alert Modal -->
-<div class="modal" id="{{findFormName}}DeletePrompt" #deletePromptElement  tabindex="-1" role="dialog" data-backdrop="static" >
+<div class="modal2" id="{{findFormName}}DeletePrompt" #deletePromptElement  tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="closeModal('deleteAlertModal')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm" (click)="closeDeleteModal()">{{lang.CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" (click)="deleteSavedQuery(true)">{{lang.OK}}</button>
             </div>
         </div>
@@ -83,14 +83,14 @@
 </div>
 
 <!-- save alert Modal -->
-<div class="modal" id="{{findFormName}}SavePrompt" #savePromptElement tabindex="-1" role="dialog" data-backdrop="static" >
+<div class="modal2" id="{{findFormName}}SavePrompt" #savePromptElement tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" (click)="closeModal('saveAlertModal')">{{lang.CANCEL}}</button>
+                <button type="button" class="btn-sm" (click)="closeSaveModal()">{{lang.CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" (click)="saveQueryModalClickOk(true)">{{lang.OK}}</button>
             </div>
         </div>
