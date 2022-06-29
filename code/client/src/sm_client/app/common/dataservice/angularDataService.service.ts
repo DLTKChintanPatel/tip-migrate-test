@@ -419,6 +419,9 @@ import {TcmInventoryStatusByStatusTypeRequestDTO} from "./dto/tcmInventoryStatus
 import {TcmInventoryStatusByStatusTypeResponseDTO} from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
 import { DetectionControlUpdateResponseDTO } from './dto/detectionControlUpdateResponseDTO.model';
+import { GetNotificationTemplateRequestDTO } from './dto/getNotificationTemplateRequestDTO.model';
+import { GetNotificationTemplateResponseDTO } from './dto/getNotificationTemplateResponseDTO.model';
+import { SaveNotificationTemplateDTO } from './dto/saveNotificationTemplateDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1743,6 +1746,13 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getInventoryStatusByStatusType(params : TcmInventoryStatusByStatusTypeRequestDTO) {
         return this.doPut<TcmInventoryStatusByStatusTypeResponseDTO>("tcm/getInventoryStatusByStatusType", params).pipe(map(response => response.body));
+    }
+    getNotificationTemplates(params: GetNotificationTemplateRequestDTO) {
+        return this.doPut<GetNotificationTemplateResponseDTO>("notificationTemplate/getNotificationTemplates", params).pipe(map(response => response.body));
+    }
+
+    saveNotificationTemplate(params: SaveNotificationTemplateDTO) {
+        return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/saveNotificationTemplate", params).pipe(map(response => response.body));
     }
 }
 
