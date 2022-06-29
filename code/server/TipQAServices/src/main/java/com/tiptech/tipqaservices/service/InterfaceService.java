@@ -1,4 +1,4 @@
-// LINT_TAG 912D446B60FED4241AE1D4B0562F9DF648EDF8D4BCD7B22253E8AB6926786284
+// LINT_TAG AC89488B3710647AD4D52A1771325A68451852CBE1E6DCB2F5DFD0AD3FB3527F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,6 +245,12 @@ public class InterfaceService {
     
     @Autowired
     private ThreadExecutorService executorService;
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
@@ -730,7 +736,7 @@ public class InterfaceService {
             String errorMsgHeader = commonMessage;
             TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailMsg, emailConfig, errorMsgHeader, successMessage, today, true, false, false, true);
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             emailSendingFuture.get();

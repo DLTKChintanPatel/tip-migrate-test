@@ -1,4 +1,4 @@
-// LINT_TAG 60D4EDCAA27807D30BAF3E3C48CA6FDE4CFF2FC7F618069A3271D55FE4A0E767
+// LINT_TAG 15FDA1456524DF8F08F0F7D18725E89011548413583146BDDB7D90A0E88728E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,12 @@ public class InterfaceReportsService extends InterfaceERPService {
     
     @Autowired
     private ThreadExecutorService executorService;
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
     
 
     @Override
@@ -234,7 +240,7 @@ public class InterfaceReportsService extends InterfaceERPService {
                     "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning", 
                     agentDetail.getAgentOptions().tRIWarningOptions.pageContent, false,""
             );
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             response = emailSendingFuture.get().booleanValue();

@@ -1,4 +1,4 @@
-// LINT_TAG 4D5E4313349AC9B5A2B6548C7866631FC0C0F8070D4C6FC7FD2887575A485E93
+// LINT_TAG 1AFE32650CEB10C9000F5A6E2EAD186884B645735175B627F1A3A47D91D0DA8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -109,6 +110,15 @@ public class NotificationService {
     
     @Autowired
     private ThreadExecutorService executorService;
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    EmailMsgWebDAO emailMsgWebDAO;
     
     public final long RETRY_LIMIT = 3;
     
@@ -208,7 +218,7 @@ public class NotificationService {
             }
             SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(emailOptions, toEmail, emailOptions.smtpUserName, emailOptions.smtpUserName, emailSubject,
                     emailBody, "", dateUtils.getCurrentUTCDate(), true, false, true);
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
             ExecutorService executor = executorService.getInstance();
             executor.submit(emailSendingService);
         } catch (Exception e) {
@@ -327,7 +337,7 @@ public class NotificationService {
 //        msg.addHeader("Content-Transfer-Encoding", "8bit");
         SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(null, toEmail, fromEmail, userName, subject, body, null, sentDate, false, 
                 false, true);
-        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session);
+        EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, session, notificationService, notificationTemplateService, emailMsgWebDAO);
         ExecutorService executor = executorService.getInstance();
         executor.submit(emailSendingService);
     }
