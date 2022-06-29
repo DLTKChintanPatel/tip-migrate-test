@@ -46,6 +46,7 @@ import { DetectionControlModule } from "./detectionControl/detectionControl.modu
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
+import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 
 @NgModule({
@@ -96,6 +97,7 @@ import { PreventionControlModule } from "./PreventionControl/preventionControl.m
     MdTaskCodeModule,
     DetectionControlModule,
     FailureModeModule,
+    ChangeClassificationModule,
     PreventionControlModule
   ],
   entryComponents: []

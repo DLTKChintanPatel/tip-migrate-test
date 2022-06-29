@@ -164,6 +164,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer',
   FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName',
 
+  //Change Classification grid
+  CHANGE_CLASSIFICATION_GRID_CONTAINER = 'cmChangeClassificationListGridContainer',
+  CHANGE_CLASSIFICATION_GRID_GENERIC_NAME = 'cmChangeClassificationListGenericName',
+
   // FME > Prevention Control List Grid
   PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
   PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
