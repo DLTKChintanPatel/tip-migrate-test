@@ -211,7 +211,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 import preventionControl from './codeMaintenance/preventionControl/preventionControl';
-import failureMode from './codeMaintenance/failureMode/failureMode';
+// import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
@@ -438,7 +438,7 @@ export default angular.module('app.components', [
     fmeProcessReportType.name,
     // detectionControl.name,
     preventionControl.name,
-    failureMode.name,
+    // failureMode.name,
     cmType.name,
     changeManagement.name,
     events.name,

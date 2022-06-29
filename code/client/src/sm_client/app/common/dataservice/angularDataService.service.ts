@@ -424,6 +424,8 @@ import { GetNotificationTemplateResponseDTO } from './dto/getNotificationTemplat
 import { SaveNotificationTemplateDTO } from './dto/saveNotificationTemplateDTO.model';
 import { ItemMasterHoldRequestDTO } from './dto/itemMasterHoldRequestDTO.model';
 import { ItemMasterHoldResponseDTO } from './dto/itemMasterHoldResponseDTO.model';
+import { FailureModeUpdateResponseDTO } from './dto/failureModeUpdateResponseDTO.model';
+import { FailureModeUpdateRequestDTO } from './dto/failureModeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1374,6 +1376,10 @@ export class AngularDataService {
     }
     getFailureModeList(params: FailureModeListRequestDTO) {
         return this.doPut<FailureModeListResponseDTO>('cm/getFailureModeList', params).pipe(map(response => response.body));
+    }
+
+    saveUpdateFailureMode(params: FailureModeUpdateRequestDTO) {
+        return this.doPut<FailureModeUpdateResponseDTO>('cm/updateSaveFailureMode', params);
     }
 
     findWorkOrderList(params: SfeFindWorkOrderListRequestDTO) {
