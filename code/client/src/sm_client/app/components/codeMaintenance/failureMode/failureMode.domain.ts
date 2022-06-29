@@ -36,7 +36,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
 
     constructor () {
         super();
-        this.buIndependent = false;
+        this.buIndependent = true;
         // Set your menu access param key here
         this.menuAccessKey = 'FMEfrmFmeFailureMode1103';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.failuremode", "FAILURE_MODE");

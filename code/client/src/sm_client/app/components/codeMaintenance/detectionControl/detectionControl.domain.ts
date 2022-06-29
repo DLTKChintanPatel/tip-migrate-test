@@ -36,7 +36,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     constructor () {
         super();
-        this.buIndependent = false;
+        this.buIndependent = true;
         this.menuAccessKey = 'FMEfrmFmeDetectionControl1103';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.detectioncontrol", "DETECTION_CONTROL");
         this.clear();
