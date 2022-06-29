@@ -1,4 +1,4 @@
-// LINT_TAG 58E9285CF90747799EEA14F1A6C8A61DED211152A2C10E01702A8C23A579429E
+// LINT_TAG 976C10F9E98E6B3BBAE1C738301654670A25E5E74CA058F1FA1A4F5F3162FE8F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -340,7 +340,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
             sql.append("\n");
         }
-        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+        if(!qOptions.getCriteria().contains("  SN_UPPER_LEVEL.R_STATUS = 'I' ")){
+            sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        }
 
         for(String crit : qOptions.getCriteria()) {
             String critWithoutTrailingWhiteSpace = crit.trim();
