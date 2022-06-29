@@ -1,42 +1,46 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-sm-2">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHANGE_CLASSIFICATION}}">{{vm.vari[0].CHANGE_CLASSIFICATION}}</label>
-                <input id="Change_Classification" type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" ng-model="vm.record.changeClassification" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off" />
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].CHANGE_CLASSIFICATION}}</label>
+                    <input id="Change_Classification" type="text" maxlength="20" [disabled]="domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true"
+                           class="form-control uppercase" [(ngModel)]="record.changeClassification" (change)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="none" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="255" [disabled]="readOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                           class="form-control" [(ngModel)]="record.changeClassificationDesc" (change)="codeMaintenanceFormViewComponent.recordIsEdited()" autocomplete="off"  name="none" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" />
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="255" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
-                class="form-control" ng-model="vm.record.changeClassificationDesc" ng-change="vm.domain.recordIsEdited()" autocomplete="off"  name="none" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" />
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" />
-            </div>
-        </div>
-    </div>
-</div>
+
+</tip-code-maintenance-form-view>

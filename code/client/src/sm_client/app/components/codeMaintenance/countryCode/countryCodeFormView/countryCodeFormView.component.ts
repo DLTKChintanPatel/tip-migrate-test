@@ -13,6 +13,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 
 @Component({
     selector: 'country-code-form-view',
@@ -80,33 +81,15 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                 } else if (data.gCountryCode) {
                     let countryCodeRecord = data.gCountryCode;
                     countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
-                    this.updateRecordInGrid(countryCodeRecord);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(countryCodeRecord, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(countryCodeRecord);
                     this.domain.clearFlags();
                 }
             });
     }
 
-    updateRecordInGrid(record: any) {
-        this.domain.setCurrentSelectedRecord(record);
-        
-        let originalGridData = this.domain.getOriginalGridData();
-        let index = originalGridData.findIndex(item => item.countryCode == record.countryCode);
-        if (index != -1) {
-            originalGridData[index] = record;
-        } else {
-            originalGridData.push(record);
-        }
-        this.domain.setOriginalGridData(originalGridData);
-
-        let currentGridResults = this.domain.getCurrentGridResults();
-        index = currentGridResults.findIndex(item => item.countryCode == record.countryCode);
-        if (index != -1) {
-            currentGridResults[index] = record;
-        } else {
-            currentGridResults.push(record);
-        }
-        this.domain.setCurrentGridResults(currentGridResults);
+    filterBy(record: GCountryCode, item: GCountryCode) {
+        return record.countryCode == item.countryCode;
     }
 
     cleanup(eventType, transitionInfo?) {

@@ -343,24 +343,24 @@ import { PotentialAreasOfImpactResponseDTO } from './dto/potentialAreasOfImpactR
 import { PotentialAreasOfImpactRequestDTO } from './dto/potentialAreasOfImpactRequestDTO.model';
 import { SubscriptionIdentFindFormRequestDTO } from './dto/subscriptionIdentFindFormRequestDTO.model';
 import { SubscriptionIdentFindFormResponseDTO } from './dto/subscriptionIdentFindFormResponseDTO.model';
-import {GtInventoryListRequestDTO} from "./dto/gtInventoryListRequestDTO.model";
-import {GtInventoryListResponseDTO} from "./dto/gtInventoryListResponseDTO.model";
-import {GtConsumablesListRequestDTO} from "./dto/gtConsumablesListRequestDTO.model";
-import {GtConsumablesListResponseDTO} from "./dto/gtConsumablesListResponseDTO.model";
-import {FindFormDispositionResponseDTO} from "./dto/findFormDispositionResponseDTO.model";
-import {FindFormDispositionCodeRequestDTO} from "./dto/findFormDispositionCodeRequestDTO.model";
-import {FindFormRepairOrderResponseDTO} from "./dto/findFormRepairOrderResponseDTO.model";
-import {FindFormRepairOrderRequestDTO} from "./dto/findFormRepairOrderRequestDTO.model";
-import {RiCommonCritListResponseDTO} from "./dto/riCommonCritListResponseDTO.model";
-import {RiCommonCritQueryRequestDTO} from "./dto/riCommonCritQueryRequestDTO.model";
-import {FindFormCommonCriteriaRequestDTO} from "./dto/findFormCommonCriteriaRequestDTO.model";
-import {FindFormAmCommonCriteriaResponseDTO} from "./dto/findFormAmCommonCriteriaResponseDTO.model";
-import {FindFormIpCommonCriteriaResponseDTO} from "./dto/findFormIpCommonCriteriaResponseDTO.model";
-import {FindFormIpCommonCriteriaRequestDTO} from "./dto/findFormIpCommonCriteriaRequestDTO.model";
-import {GtCommCritResponseDTO} from "./dto/gtCommCritResponseDTO.model";
-import {GtCommCritRequestDTO} from "./dto/gtCommCritRequestDTO.model";
-import {ManufacturingPlanListResponseDTO} from "./dto/manufacturingPlanListResponseDTO.model";
-import {ManufacturingPlanListRequestDTO} from "./dto/manufacturingPlanListRequestDTO.model";
+import { GtInventoryListRequestDTO } from "./dto/gtInventoryListRequestDTO.model";
+import { GtInventoryListResponseDTO } from "./dto/gtInventoryListResponseDTO.model";
+import { GtConsumablesListRequestDTO } from "./dto/gtConsumablesListRequestDTO.model";
+import { GtConsumablesListResponseDTO } from "./dto/gtConsumablesListResponseDTO.model";
+import { FindFormDispositionResponseDTO } from "./dto/findFormDispositionResponseDTO.model";
+import { FindFormDispositionCodeRequestDTO } from "./dto/findFormDispositionCodeRequestDTO.model";
+import { FindFormRepairOrderResponseDTO } from "./dto/findFormRepairOrderResponseDTO.model";
+import { FindFormRepairOrderRequestDTO } from "./dto/findFormRepairOrderRequestDTO.model";
+import { RiCommonCritListResponseDTO } from "./dto/riCommonCritListResponseDTO.model";
+import { RiCommonCritQueryRequestDTO } from "./dto/riCommonCritQueryRequestDTO.model";
+import { FindFormCommonCriteriaRequestDTO } from "./dto/findFormCommonCriteriaRequestDTO.model";
+import { FindFormAmCommonCriteriaResponseDTO } from "./dto/findFormAmCommonCriteriaResponseDTO.model";
+import { FindFormIpCommonCriteriaResponseDTO } from "./dto/findFormIpCommonCriteriaResponseDTO.model";
+import { FindFormIpCommonCriteriaRequestDTO } from "./dto/findFormIpCommonCriteriaRequestDTO.model";
+import { GtCommCritResponseDTO } from "./dto/gtCommCritResponseDTO.model";
+import { GtCommCritRequestDTO } from "./dto/gtCommCritRequestDTO.model";
+import { ManufacturingPlanListResponseDTO } from "./dto/manufacturingPlanListResponseDTO.model";
+import { ManufacturingPlanListRequestDTO } from "./dto/manufacturingPlanListRequestDTO.model";
 import { FindFormNCRequestDTO } from './dto/findFormNcRequestDTO.model';
 import { FindFormNCResponseDTO } from './dto/findFormNcResponseDTO.model';
 import { ComplaintFindFormRequestDTO } from './dto/complaintFindFormRequestDTO.model';
@@ -413,13 +413,25 @@ import { StandardTextListRequestDTO } from "./dto/standardTextListRequestDTO.mod
 import { StandardTextListResponseDTO } from "./dto/standardTextListResponseDTO.model";
 import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.model";
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
-import {TCMInventoryListFindFormResponseDTO} from "./dto/tcmInventoryListFindFormResponseDTO.model";
-import {TCMInventoryFindFormQueryRequestDTO} from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
-import {TcmInventoryStatusByStatusTypeRequestDTO} from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
-import {TcmInventoryStatusByStatusTypeResponseDTO} from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
+import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
+import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
+import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
 import { DetectionControlUpdateResponseDTO } from './dto/detectionControlUpdateResponseDTO.model';
-
+import { GetNotificationTemplateRequestDTO } from './dto/getNotificationTemplateRequestDTO.model';
+import { GetNotificationTemplateResponseDTO } from './dto/getNotificationTemplateResponseDTO.model';
+import { SaveNotificationTemplateDTO } from './dto/saveNotificationTemplateDTO.model';
+import { ItemMasterHoldRequestDTO } from './dto/itemMasterHoldRequestDTO.model';
+import { ItemMasterHoldResponseDTO } from './dto/itemMasterHoldResponseDTO.model';
+import { FailureModeUpdateResponseDTO } from './dto/failureModeUpdateResponseDTO.model';
+import { FailureModeUpdateRequestDTO } from './dto/failureModeUpdateRequestDTO.model';
+import { ChangeClassificationUpdateRequestDTO } from "./dto/changeClassificationUpdateRequestDTO.model";
+import { ChangeClassificationUpdateResponseDTO } from "./dto/changeClassificationUpdateResponseDTO.model";
+import { ChangeClassificationListRequestDTO } from "./dto/changeClassificationListRequestDTO.model";
+import { ChangeClassificationListResponseDTO } from "./dto/changeClassificationListResponseDTO.model";
+import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdateRequestDTO.model';
+import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1371,6 +1383,10 @@ export class AngularDataService {
         return this.doPut<FailureModeListResponseDTO>('cm/getFailureModeList', params).pipe(map(response => response.body));
     }
 
+    saveUpdateFailureMode(params: FailureModeUpdateRequestDTO) {
+        return this.doPut<FailureModeUpdateResponseDTO>('cm/updateSaveFailureMode', params);
+    }
+
     findWorkOrderList(params: SfeFindWorkOrderListRequestDTO) {
         return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/findWorkOrderList', params).pipe(map(response => response.body));
     }
@@ -1468,6 +1484,11 @@ export class AngularDataService {
     getPreventionControlList(params: PreventionControlListRequestDTO) {
         return this.doPut<PreventionControlListResponseDTO>('cm/getPreventionControlList', params).pipe(map(response => response.body));
     }
+
+    saveUpdatePreventionControl(params: PreventionControlUpdateRequestDTO) {
+        return this.doPut<PreventionControlUpdateResponseDTO>('cm/updateSavePreventionControl', params);
+    }
+
     getInfoDrilldownData(params: InfoDrilldownRequestDTO) {
         return this.doPut<InfoDrilldownResponseDTO>('find/getInfoDrilldown', params).pipe(map(response => response.body));
     }
@@ -1747,6 +1768,25 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getInventoryStatusByStatusType(params : TcmInventoryStatusByStatusTypeRequestDTO) {
         return this.doPut<TcmInventoryStatusByStatusTypeResponseDTO>("tcm/getInventoryStatusByStatusType", params).pipe(map(response => response.body));
+    }
+    getNotificationTemplates(params: GetNotificationTemplateRequestDTO) {
+        return this.doPut<GetNotificationTemplateResponseDTO>("notificationTemplate/getNotificationTemplates", params).pipe(map(response => response.body));
+    }
+
+    saveNotificationTemplate(params: SaveNotificationTemplateDTO) {
+        return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/saveNotificationTemplate", params).pipe(map(response => response.body));
+    }
+
+    getItemMasterHold(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldResponseDTO>('getItemMasterOnHold', params).pipe(map(response => response.body));
+    }
+
+    saveUpdateChangeClassification(params : ChangeClassificationUpdateRequestDTO) {
+        return this.doPut<ChangeClassificationUpdateResponseDTO>('cm/updateSaveChangeClassification', params);
+    }
+
+    getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
+        return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
     }
 }
 
