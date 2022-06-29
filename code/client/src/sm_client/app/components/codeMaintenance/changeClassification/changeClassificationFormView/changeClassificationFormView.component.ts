@@ -11,6 +11,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import {ChangeClassificationUpdateRequestDTO} from "../../../../common/dataservice/dto/changeClassificationUpdateRequestDTO.model";
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'change-classification-form-view',
@@ -100,6 +101,9 @@ export class ChangeClassificationFormView extends BaseComponentController implem
         // return item.countryCode == record.countryCode;
     }
 
+    dateToFrmtDateDetailedWithoutAmPm(date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
