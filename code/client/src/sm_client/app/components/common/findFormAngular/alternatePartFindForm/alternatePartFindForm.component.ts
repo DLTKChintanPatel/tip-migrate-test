@@ -1,0 +1,281 @@
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
+import {FindFormGridUtils} from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { dateToFrmtDate } from "../../../../utils/dateUtils";
+import { GAltItem } from "../../../../common/dataservice/domain/gAltItem.model";
+import { FindFormAltItemRequestDTO } from "../../../../common/dataservice/dto/findFormAltItemRequestDTO.model";
+import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
+import { ManufacturerFindFormComponent } from "../manufacturerFindForm/manufacturerFindForm.component";
+import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
+
+@Component({
+  selector: 'tip-alternate-part-find-form',
+  templateUrl: './alternatePartFindForm.html'
+})
+
+export class AlternatePartFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<GAltItem[]>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
+    @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent : ManufacturerFindFormComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
+
+    partNumberMRUValues: string [];
+    supplierMRUValues: string [];
+    supplierPartNumberMRUValues: string [];
+    supplierPartRevisionMRUValues: string [];
+    manufacturerMRUValues: string [];
+    manufacturerPartNumberMRUValues: string [];
+    manufacturerPartRevisionMRUValues: string [];
+    alternatePartRowData: {
+        partNumber: string,
+        supplierPartNumber: string,
+        mfgPartNumber: string
+    };
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.alternatePartRowData = {
+            partNumber: "",
+            supplierPartNumber: "",
+            mfgPartNumber: ""
+        };
+        this.prepareGridInfo();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierPartNumberMRUValues = this.dataService.getMRUList("supplierPartNumberMRU");
+        this.supplierPartRevisionMRUValues = this.dataService.getMRUList("supplierPartRevisionMRU");
+        this.manufacturerMRUValues = this.dataService.getMRUList("manufacturerMRU");
+        this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
+        this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'alternatePartFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this), this.setHeaderField.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    setHeaderField(rowData) {
+	    this.alternatePartRowData = rowData;
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   this.lang.PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altPartSeqNo',
+                "caption":   this.lang.SN,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'preferredPart',
+                "caption":   this.lang.PREFERRED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   this.lang.SUPPLIER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplierPartNumber',
+                "caption":   this.lang.SUPPLIER_PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   this.lang.MANUFACTURER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mfgPartNumber',
+                "caption":   this.lang.MANUFACTURER_PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mfgPartRev',
+                "caption":   this.lang.MANUFACTURER_PART_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   this.lang.HOST_ORGANIZATION,
+            },
+            {
+                "alignment":     'center',
+                "dataField":     'hostLastImportDate',
+                "caption":       this.lang.HOST_LAST_IMPORT_DATE,
+                "customizeText": cellInfo => dateToFrmtDate(cellInfo.value)
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      this.lang.REVISED_BY,
+                "cellTemplate": 'revisedByViewTemplate'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   this.lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+        if (this.findFormData.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+        }
+        if (this.findFormData.supplier) {
+            this.dataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
+        }
+        if (this.findFormData.supplierPartNumber) {
+            this.dataService.addMRUEntry("supplierPartNumberMRU", this.findFormData.supplierPartNumber);
+        }
+        if (this.findFormData.supplierPartRevision) {
+            this.dataService.addMRUEntry("supplierPartRevisionMRU", this.findFormData.supplierPartRevision);
+        }
+        if (this.findFormData.manufacturer) {
+            this.dataService.addMRUEntry("manufacturerMRU", this.findFormData.manufacturer);
+        }
+        if (this.findFormData.manufacturerPartNumber) {
+            this.dataService.addMRUEntry("manufacturerPartNumberMRU", this.findFormData.manufacturerPartNumber);
+        }
+        if (this.findFormData.manufacturerPartRevision) {
+            this.dataService.addMRUEntry("manufacturerPartRevisionMRU", this.findFormData.manufacturerPartRevision);
+        }
+
+        let params : FindFormAltItemRequestDTO = {
+            "partNumber":          this.findFormData.partNumber,
+            "preferredPart":       prepareCheckboxParams(this.findFormData, "preferred"),
+            "supplier":            this.findFormData.supplier,
+            "supplierPartNumber":  this.findFormData.supplierPartNumber,
+            "supplierPartRev":     this.findFormData.supplierPartRevision,
+            "manufacturer":        this.findFormData.manufacturer,
+            "mfgPartNumber":       this.findFormData.manufacturerPartNumber,
+            "mfgPartRev":          this.findFormData.manufacturerPartRevision,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+        };
+        this.angularDataService.findAlternatePartList(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.altItemList;
+                if (this.isOkDisable()) {
+                    this.clearAlternatePartHeaderField();
+                }
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+        this.clearAlternatePartHeaderField();
+    }
+
+    clearAlternatePartHeaderField() {
+        this.alternatePartRowData = {
+            partNumber: "",
+            supplierPartNumber: "",
+            mfgPartNumber: ""
+        };
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    drilldownRevisedBy(value) {
+	    this.infoDrilldown.viewInfoDrilldown(value, this.lang.REVISED_BY, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    checkBoxToggled(event : any) : void {
+        triStateCheckBoxToggled(event);
+    }
+
+    queryPartNumber () {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+
+    partNumberFindFormGridClickOK (rows) {
+        this.findFormData.partNumber = rows[0].partNumber;
+    }
+
+    queryManufacturer() {
+        this.manufacturerFindFormComponent.showFindForm();
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        this.findFormData.manufacturer = rows[0].manufacturer ? rows[0].manufacturer : "";
+    }
+}
+
+type FindFormDataType = {
+    partNumber?: string;
+    supplier?: string;
+    preferred?: boolean;
+    supplierPartNumber?: string;
+    supplierPartRevision?: string;
+    manufacturer?: string;
+    manufacturerPartNumber?: string;
+    manufacturerPartRevision?: string;
+}

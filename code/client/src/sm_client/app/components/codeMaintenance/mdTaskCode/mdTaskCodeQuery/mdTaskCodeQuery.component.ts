@@ -1,0 +1,88 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import $log from "hlog";
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
+import {MdTaskCodeDomain} from '../mdTaskCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { GTaskCodeRequestDTO } from "../../../../common/dataservice/dto/gTaskCodeReqeustDTO.model";
+
+@Component({
+	selector: 'md-task-code-query',
+	templateUrl: './mdTaskCodeQuery.html'
+  })
+export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
+    mdTaskCodeQueryService: MdTaskCodeQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: MdTaskCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, dataService: DataService, 
+        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("mdTaskCodeQuery", dataService, uiRouter, mdTaskCodeDomain, rootScope);
+        
+        this.mdTaskCodeQueryService = mdTaskCodeQueryService;
+        this.dataService = dataService;
+        this.domain = mdTaskCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'queryData' );
+        let params : GTaskCodeRequestDTO = {
+            taskCode:                 this.domain.queryData.taskCode,
+            taskDesc:                 this.domain.queryData.taskDesc,
+            appliesToDM:              this.domain.queryData.appliesToDM ? this.domain.queryData.appliesToDM === true ? "T" : "F" : this.domain.queryData.appliesToDM === false ? "F" : undefined,
+            rStatus:                  this.domain.queryData.active == true ? "A" : "I",
+            businessUnit:             this.userData.businessUnit,
+            taskPlanCompletion:       this.domain.queryData.exportType,
+            appliesToAPQ:             this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : undefined,
+            appliesToCM:              this.domain.queryData.appliesToCM ? this.domain.queryData.appliesToCM === true ? "T" : "F" : this.domain.queryData.appliesToCM === false ? "F" : undefined,
+            header:                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : undefined,
+            riskAssesmentRequired:    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : undefined,
+            alwScheduleStatImpactApq: this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : undefined,
+            queryLbu:                 this.domain.queryData.usingChildren,
+            taskApprovalRequired:     this.domain.queryData.taskApprovalRequired ? this.domain.queryData.taskApprovalRequired === true ? "T" : "F" : this.domain.queryData.taskApprovalRequired === false ? "F" : undefined,
+        };
+        this.mdTaskCodeQueryService.getMDTaskCode( params )
+            .subscribe( data => {
+                $log.info( 'getTaskCodeList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.dmTaskCodeList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+    checkBoxToggled(event: any) : void {
+        triStateCheckBoxToggled(event);
+    }
+
+}

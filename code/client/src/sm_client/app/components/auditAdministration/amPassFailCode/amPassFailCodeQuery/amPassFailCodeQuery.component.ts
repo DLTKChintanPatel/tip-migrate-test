@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/AmPassFailCodesRequestDTO.model';
+import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodesRequestDTO.model';
 
 
 @Component({

@@ -1,4 +1,4 @@
-export function makeModalResizableAndDraggable(selector: string) {
+export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
     ($(selector).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
     $(selector).on('show.bs.modal', function () {

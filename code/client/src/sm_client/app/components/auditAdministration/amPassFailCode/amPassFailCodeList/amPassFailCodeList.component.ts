@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCod
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component'; 
 import BaseComponentController from '../../../baseComponent.controller';
-import { AmPfCodes } from '../../../../common/dataservice/domain/AmPfCodes.model';
+import { AmPfCodes } from '../../../../common/dataservice/domain/amPfCodes.model';
 
 @Component({
 	selector: 'am-pass-fail-code-list',

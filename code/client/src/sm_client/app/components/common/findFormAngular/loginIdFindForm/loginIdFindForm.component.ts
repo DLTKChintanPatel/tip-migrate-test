@@ -11,7 +11,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import {FindFormLoginIdRequestDTO} from "../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import BaseComponentController from "../../../baseComponent.controller";
 import {UIRouter} from "@uirouter/angular";
-import {getGridInstance} from "../../../grid/grid.controller";
+import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 
 @Component({
   selector: 'tip-login-id-find-form',
@@ -31,6 +31,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown : TipInfoDrilldownComponent;
 
     additionalParams: any;
     supervisorFixed: boolean;
@@ -196,21 +197,20 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
         return !(this.gridInfo?.gridData?.length > 0);
     }
 
-    drilldownLoginId(index) {
-        this.messageDialogBoxService.show("NOT IMPLEMENTED YET\nInfo LoginID DrilDown with index " + this.gridInfo.gridData[index].loginId, new Enums().MESSAGE_DIALOG_BOX.OK);
+    drilldownLoginId(value) {
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang.LOGIN_ID, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownBuyer(index) {
-
-        this.messageDialogBoxService.show("NOT IMPLEMENTED YET\nInfo LoginID DrilDown with index " + this.gridInfo.gridData[index].partBuyer, new Enums().MESSAGE_DIALOG_BOX.OK);
+    drilldownBuyer(value) {
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang.BUYER, new Enums().INFO_DRILLDOWN_TYPE.BUYER);
     }
 
-    drilldownPlanner(index) {
-        this.messageDialogBoxService.show("NOT IMPLEMENTED YET\nInfo LoginID DrilDown with index " + this.gridInfo.gridData[index].partPlanner, new Enums().MESSAGE_DIALOG_BOX.OK);
-
+    drilldownPlanner(value) {
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
     }
+
     drilldownSupervisor() {
-        this.messageDialogBoxService.show("DrillDown Component is not Migrated yet", new Enums().MESSAGE_DIALOG_BOX.OK);
+        this.infoDrilldown.viewInfoDrilldown(this.findFormData.supervisor, this.lang.SUPERVISOR, new Enums().INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 }
 

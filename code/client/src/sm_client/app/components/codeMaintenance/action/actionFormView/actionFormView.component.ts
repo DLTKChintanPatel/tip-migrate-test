@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 
 @Component({
     selector: 'action-form-view',
@@ -82,13 +83,17 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
                     $('#actionCode').focus();
                 });
             } else if (data.actionCode) {
-                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode);
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode, this.filterBy.bind(this));
                 this.codeMaintenanceFormViewComponent.changeRecordTo(data.actionCode);
                 this.domain.clearFlags();
             }
         });
     }
 
+    
+    filterBy(record: GActionCodes, item: GActionCodes) {
+        return item.actionCode == record.actionCode;
+    }
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);

@@ -9,12 +9,12 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 	templateUrl: './genericCodeMaintenance.html'
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-	@Input() title: string;
+	@Input() titleLabel: string;
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeFormView", dataService, uiRouter, rootScope);
+        super("genericFormView", dataService, uiRouter, rootScope);
     }
 
     ngOnInit(): void {

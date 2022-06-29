@@ -16,7 +16,7 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
 	@Input() lang: Map<string, string>;
 
     constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-    	super("countryCodeFormView", dataService, uiRouter, rootScope);
+    	super("genericCodeMaintenanceTabs", dataService, uiRouter, rootScope);
   	}
 
 	ngOnInit(): void {

@@ -1,4 +1,4 @@
-// LINT_TAG DB5BB84B5FF4EE8AEB31CB44B3B6871BFC00434A592822B132FD227E32451265
+// LINT_TAG 68DBDFEFAC83DC26788E1C7AC574B98B52E52CB9BB03780ED36BCB4ACC7ED13C
 
 'use strict';
 import angular from 'angular';
@@ -14,7 +14,7 @@ import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
-import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
+// import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
 import amEscalation from './amEscalation/amEscalation';
 // import amPassFailCode from './amPassFailCode/amPassFailCode';
@@ -28,7 +28,7 @@ let auditadministration = angular.module('app.auditadministration', [
     auditScheduleReport.name,
     auditScheduleCalendarReport.name,
     amType.name,
-    auditObjectiveComments.name,
+    // auditObjectiveComments.name,
     amEscalation.name,
     // amPassFailCode.name
 ])

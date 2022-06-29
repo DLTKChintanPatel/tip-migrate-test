@@ -148,6 +148,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
   AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
 
+  // MD > Task Code
+  MD_TASK_CODE_GRID_CONTAINER = 'mdTaskCodeGridContainer',
+  MD_TASK_CODE_GRID_GENERIC_NAME = 'mdTaskCodeGridGenericName',
+
+  // AM > Audit Objective Comments
+  AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
+  AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
+
+  // FME > Detection Control 
+  DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
+  DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
