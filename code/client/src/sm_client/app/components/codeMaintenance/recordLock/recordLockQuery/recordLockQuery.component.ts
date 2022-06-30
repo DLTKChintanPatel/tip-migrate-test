@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
@@ -29,8 +30,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     vari: any[];
     constructor(recordLockQueryService: RecordLockQueryService, dataService: DataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super('recordLockQuery', dataService, uiRouter, recordLockDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super('recordLockQuery', dataService, uiRouter, recordLockDomain, tipSharedService);
         
         this.recordLockQueryService = recordLockQueryService;
         this.dataService = dataService;
@@ -39,7 +40,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!rootScope.previousState.name.includes('app.codemaintenance.recordlock')) {
+        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.recordlock')) {
             this.domain.clear();
         }
     }

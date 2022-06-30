@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -8,8 +9,8 @@ export class BinLocationCommonController extends BaseComponentController {
 
     domain: BinLocationDomain
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, binLocationDomain: BinLocationDomain, rootScope: any) {
-        super(name, dataService, uiRouter, binLocationDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, binLocationDomain, tipSharedService);
         this.domain = binLocationDomain;
     }
 

@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { CauseCodeFormViewService } from './causeCodeFormView.service';
@@ -31,9 +32,9 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
 
     constructor(causeCodeFormViewService: CauseCodeFormViewService, dataService: DataService,
         causeCodeDomain: CauseCodeDomain, causeCodeService: CauseCodeService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("causeCodeFormView", dataService, uiRouter, causeCodeDomain, rootScope)
+        super("causeCodeFormView", dataService, uiRouter, causeCodeDomain, tipSharedService);
         
         this.causeCodeFormViewService = causeCodeFormViewService;
         this.causeCodeService = causeCodeService;

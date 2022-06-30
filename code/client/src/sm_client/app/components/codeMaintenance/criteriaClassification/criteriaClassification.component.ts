@@ -3,6 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 // import $log from 'hlog';
 import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -25,23 +26,21 @@ import lodash from "lodash"
     uiRouter: UIRouter;
     userData: any;
     criteriaClassificationService: CriteriaClassificationService;
-    rootScope: any;
 
     
-    constructor(criteriaClassificationService: CriteriaClassificationService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('criteriaClassification', dataService, uiRouter, criteriaClassificationDomain, rootScope);
+    constructor(criteriaClassificationService: CriteriaClassificationService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('criteriaClassification', dataService, uiRouter, criteriaClassificationDomain, tipSharedService);
         this.domain = criteriaClassificationDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.criteriaClassificationService = criteriaClassificationService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.rootScope = rootScope;
 
         super.activate();
         super.setAccess();
 
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

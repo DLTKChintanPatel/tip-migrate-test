@@ -4,6 +4,7 @@ import $log from 'hlog';
 import {FracasCommonController} from "../fracasCommon.controller";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasFormViewService} from "./fracasFormView.service";
@@ -24,9 +25,9 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
     vari: any[];
     record: any;
     constructor(fracasFormViewService: FracasFormViewService, dataService: DataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
 
-        super("fracasFormView", dataService, uiRouter, fracasDomain, messageDialogBoxService, rootScope);
+        super("fracasFormView", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasFormViewService = fracasFormViewService;
         this.domain = fracasDomain;
 

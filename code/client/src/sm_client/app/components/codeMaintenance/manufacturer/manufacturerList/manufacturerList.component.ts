@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
@@ -37,8 +38,8 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(manufacturerListService: ManufacturerListService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('manufacturerList', dataService, uiRouter, manufacturerDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('manufacturerList', dataService, uiRouter, manufacturerDomain, tipSharedService);
         
         this.manufacturerListService = manufacturerListService;
         this.dataService = dataService;

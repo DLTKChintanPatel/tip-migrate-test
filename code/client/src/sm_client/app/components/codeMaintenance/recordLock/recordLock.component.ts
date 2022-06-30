@@ -5,6 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RecordLockCommonController } from './recordLockCommon.controller';
@@ -27,8 +28,8 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
     confirmDelete: any;
     constructor(recordLockService: RecordLockService, dataService: DataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('recordLock', dataService, uiRouter, recordLockDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('recordLock', dataService, uiRouter, recordLockDomain, tipSharedService);
 
             this.recordLockService = recordLockService;
             this.dataService = dataService;
@@ -39,7 +40,7 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
 
             this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
 
-            if (!this.rootScope.previousState.name.includes("app.codemaintenance.recordlock")) {
+            if (!this.tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.recordlock")) {
                 this.domain.clear();
             }
 

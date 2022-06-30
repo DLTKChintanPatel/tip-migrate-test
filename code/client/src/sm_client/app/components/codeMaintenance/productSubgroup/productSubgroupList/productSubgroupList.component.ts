@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { gridDoubleClick } from '../../../grid/grid.controller';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -35,8 +36,8 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     productSubgroupGridHelper: GridHelper;
     productSubgroupGridDataSource: TipGridDataSource<any>;
     constructor(productSubgroupListService: ProductSubgroupListService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupList', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('productSubgroupList', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
         this.productSubgroupListService = productSubgroupListService;
         this.dataService = dataService;

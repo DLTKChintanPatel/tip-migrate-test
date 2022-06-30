@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
@@ -27,8 +28,8 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
     constructor(defectCodeQueryService: DefectCodeQueryService, dataService: DataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("defectCodeQuery", dataService, uiRouter, defectCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("defectCodeQuery", dataService, uiRouter, defectCodeDomain, tipSharedService);
 
         this.defectCodeQueryService = defectCodeQueryService;
         this.domain = defectCodeDomain;

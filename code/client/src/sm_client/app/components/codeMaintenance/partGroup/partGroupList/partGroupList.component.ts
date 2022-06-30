@@ -3,6 +3,7 @@
 import { OnInit, OnDestroy, AfterViewInit, Inject, Component, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {gridDoubleClick } from './../../../grid/grid.controller';
 import { PartGroupListService } from './partGroupList.service';
@@ -36,8 +37,8 @@ export class PartGroupList extends PartGroupCommonController implements OnInit, 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(partGroupListService: PartGroupListService, dataService: DataService,
         partGroupDomain: PartGroupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('partGroupList', dataService, uiRouter, partGroupDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('partGroupList', dataService, uiRouter, partGroupDomain, tipSharedService);
 
         this.partGroupListService = partGroupListService;
         this.dataService = dataService;

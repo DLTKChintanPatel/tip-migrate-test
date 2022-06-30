@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { gridDoubleClick } from './../../../grid/grid.controller';
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {ProgramCodeDomain} from "../programCode.domain";
@@ -35,8 +36,8 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
     programCodeGridHelper: GridHelper;
     programCodeGridDataSource: TipGridDataSource<any>;
     constructor(programCodeListService : ProgramCodeListService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeList", dataService, uiRouter, programCodeDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("programCodeList", dataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeListService = programCodeListService;
         this.domain = programCodeDomain;
 

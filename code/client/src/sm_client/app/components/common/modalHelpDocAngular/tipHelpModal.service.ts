@@ -54,7 +54,7 @@ export class TipHelpModalService {
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
-    angularHelpModalListener(name, helpPage, element?) {
+    helpModalListener(name, helpPage, element?) {
         this.map.set(18, false);        //The keys Alt (18) and F1 (112).
         this.map.set(112, false);
         this.name = name;

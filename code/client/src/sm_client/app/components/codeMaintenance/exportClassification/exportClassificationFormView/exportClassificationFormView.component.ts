@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
@@ -24,8 +25,8 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     vari: any[];
     record: any;
     constructor(exportClassificationFormViewService: ExportClassificationFormViewService,dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationFormView", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("exportClassificationFormView", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
         this.exportClassificationFormViewService = exportClassificationFormViewService;
         this.domain = exportClassificationDomain;

@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -9,8 +10,8 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
     domain: CodeMaintenanceDomainInterface<any, any>;
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, rootScope: any) {
-        super(name, dataService, uiRouter, null, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, null, tipSharedService);
     }
 
     onInit(domain?: CodeMaintenanceDomainInterface<any, any>) {

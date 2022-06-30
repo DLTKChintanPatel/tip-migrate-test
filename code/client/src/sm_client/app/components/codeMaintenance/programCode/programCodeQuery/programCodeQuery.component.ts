@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -24,8 +25,8 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     uiRouter: UIRouter;
     vari: any[];
     constructor(programCodeQueryService: ProgramCodeQueryService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeQuery", dataService, uiRouter, programCodeDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("programCodeQuery", dataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeQueryService = programCodeQueryService;
         this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

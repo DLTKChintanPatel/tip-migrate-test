@@ -4,6 +4,7 @@ import $log from 'hlog';
 import {WorkShiftFormViewService} from './workShiftFormView.service';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {WorkShiftDomain} from "../workShift.domain";
@@ -26,8 +27,8 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     vari: any[];
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, dataService: DataService, uiRouter : UIRouter,
-            @Inject('$rootScope') rootScope: any, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftFormView", dataService, uiRouter, workShiftDomain, messageDialogBoxService, rootScope);
+            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("workShiftFormView", dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftFormViewService = workShiftFormViewService;
         this.domain = workShiftDomain;
         this.dataService = dataService;

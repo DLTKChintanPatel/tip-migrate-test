@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { ActionListService } from './actionList.service';
 import {ActionDomain, ActionDomainEventTypes} from '../action.domain';
@@ -28,8 +29,8 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
 
     constructor(actionListService: ActionListService, dataService: DataService,
         actionDomain: ActionDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("actionList", dataService, uiRouter, actionDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("actionList", dataService, uiRouter, actionDomain, tipSharedService);
 
         this.actionListService = actionListService;
 

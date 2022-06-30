@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -24,8 +25,8 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     vari: any[];
     record: any;
     constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, dataService: DataService,uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeFormView", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("complaintCodeFormView", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeFormViewService = complaintCodeFormViewService;
         this.domain = complaintCodeDomain;
         this.dataService = dataService;

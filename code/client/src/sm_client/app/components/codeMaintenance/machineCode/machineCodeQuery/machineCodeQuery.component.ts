@@ -11,6 +11,7 @@ import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 
 @Component({
@@ -27,8 +28,8 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, dataService: DataService,
         machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super('machineCodeQuery', dataService, uiRouter, machineCodeQueryDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super('machineCodeQuery', dataService, uiRouter, machineCodeQueryDomain, tipSharedService);
 
         this.machineCodeQueryService = machineCodeQueryService;
         this.dataService = dataService;
@@ -37,7 +38,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!rootScope.previousState.name.includes('app.codemaintenance.machinecode')) {
+        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.machinecode')) {
             this.domain.clear();
         }
     }

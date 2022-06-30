@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { MdTaskCodeListService } from './mdTaskCodeList.service';
 import {MdTaskCodeDomain, MdTaskCodeDomainEventTypes} from '../mdTaskCode.domain';
@@ -28,8 +29,8 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
 
     constructor(mdTaskCodeListService: MdTaskCodeListService, dataService: DataService,
         mdTaskCodeDomain: MdTaskCodeDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdTaskCodeList", dataService, uiRouter, mdTaskCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdTaskCodeList", dataService, uiRouter, mdTaskCodeDomain, tipSharedService);
 
         this.mdTaskCodeListService = mdTaskCodeListService;
 

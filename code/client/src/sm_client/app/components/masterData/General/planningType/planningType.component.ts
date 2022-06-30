@@ -3,6 +3,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
@@ -26,8 +27,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     readOnly: boolean;
     constructor(planningTypeService: PlanningTypeService, dataService: DataService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("planningType", planningTypeService,dataService,messageDialogBoxService, uiRouter, planningTypeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("planningType", planningTypeService,dataService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -35,7 +36,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

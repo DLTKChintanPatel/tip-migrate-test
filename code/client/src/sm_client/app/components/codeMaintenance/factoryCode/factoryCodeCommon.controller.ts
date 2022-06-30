@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 
 import { UIRouter } from "@uirouter/core";
@@ -7,8 +8,8 @@ import BaseComponentController from "../../baseComponent.controller";
 export class FactoryCodeCommonController extends BaseComponentController {
     domain: FactoryCodeDomain;
     constructor(name: string, dataService: DataService, uiRouter: UIRouter,
-        factoryCodeDomain: FactoryCodeDomain, rootScope: any){
-            super(name, dataService, uiRouter, factoryCodeDomain, rootScope);
+        factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService){
+            super(name, dataService, uiRouter, factoryCodeDomain, tipSharedService);
 
             this.domain = factoryCodeDomain;
     }

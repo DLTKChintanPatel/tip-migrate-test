@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { PreventionControlListService } from './preventionControlList.service';
 import {PreventionControlDomain, PreventionControlDomainEventTypes} from '../preventionControl.domain';
@@ -28,8 +29,8 @@ export class PreventionControlList extends BaseComponentController implements On
 
     constructor(preventionControlListService: PreventionControlListService, dataService: DataService,
         preventionControlDomain: PreventionControlDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("preventionControlList", dataService, uiRouter, preventionControlDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("preventionControlList", dataService, uiRouter, preventionControlDomain, tipSharedService);
 
         this.preventionControlListService = preventionControlListService;
 

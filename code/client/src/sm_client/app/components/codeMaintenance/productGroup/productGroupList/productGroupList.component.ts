@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProductGroupListService } from './productGroupList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -38,9 +39,9 @@ export class ProductGroupList extends ProductGroupCommonController implements On
     
     
 
-    constructor(productGroupListService: ProductGroupListService, dataService: DataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any ) {
+    constructor(productGroupListService: ProductGroupListService, dataService: DataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         
-        super('productGroupList', dataService, uiRouter, productgroupdomain, rootScope);
+        super('productGroupList', dataService, uiRouter, productgroupdomain, tipSharedService);
         
         this.productGroupListService = productGroupListService;
 

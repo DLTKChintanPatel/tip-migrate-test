@@ -5,6 +5,7 @@ import { FindingCodeQueryService } from './findingCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,8 +25,8 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     constructor(findingCodeQueryService: FindingCodeQueryService, dataService: DataService, 
-        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-            super("findingCodeQuery",findingCodeQueryService, dataService,messageDialogBoxService, uiRouter, findingCodeDomain, rootScope);
+        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+            super("findingCodeQuery",findingCodeQueryService, dataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
             this.findingCodeQueryService = findingCodeQueryService;
             this.dataService = dataService;
             this.domain = findingCodeDomain;

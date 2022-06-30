@@ -3,6 +3,7 @@
 import BaseComponentController from "../../baseComponent.controller";
 import {UIRouter} from "@uirouter/core";
 import {ExportClassificationDomain} from "./exportClassification.domain";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
@@ -10,8 +11,8 @@ export class ExportClassificationCommonController extends BaseComponentControlle
     uiRouter: UIRouter;
     domain: ExportClassificationDomain;
     constructor(name: string, dataService: DataService, uiRouter: UIRouter, exportClassificationDomain: ExportClassificationDomain,
-                messageDialogBoxService: MessageDialogBoxService, rootScope: any) {
-        super(name, dataService, uiRouter, exportClassificationDomain, rootScope);
+                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, exportClassificationDomain, tipSharedService);
         this.uiRouter = uiRouter;
         this.domain = exportClassificationDomain;
     }

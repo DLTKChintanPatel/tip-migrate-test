@@ -3,6 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { TmPersonnelTypeCommonController } from './tmPersonnelTypeCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -21,8 +22,8 @@ import lodash from 'lodash';
     tmPersonnelTypeService: TmPersonnelTypeService;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeService: TmPersonnelTypeService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('tmPersonnelType', dataService, uiRouter, tmPersonnelTypeDomain, rootScope);
+    constructor(tmPersonnelTypeService: TmPersonnelTypeService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('tmPersonnelType', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
         this.domain = tmPersonnelTypeDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -34,7 +35,7 @@ import lodash from 'lodash';
         super.activate();
         super.setAccess();
        
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }
