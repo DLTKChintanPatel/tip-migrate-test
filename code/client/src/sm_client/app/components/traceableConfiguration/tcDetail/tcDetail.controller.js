@@ -2895,8 +2895,8 @@ class TcDetailController extends TraceableConfigurationController {
                     row.dateConfirmed = typeof row.dateConfirmed != 'string' ? this.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                     row.dateModified = typeof row.dateModified != 'string' ? this.dateToFrmtDate(row.dateModified) : row.dateModified;
                     row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? this.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
-                    row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? this.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                    row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? this.dateToFrmtDateDetailedWithoutAmPm(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                    row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? this.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                    row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? this.dateToFrmtDateDetailedWithoutAmPm(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                 }
                 let params = {
                     "loginId":                this.userData.loginId,
