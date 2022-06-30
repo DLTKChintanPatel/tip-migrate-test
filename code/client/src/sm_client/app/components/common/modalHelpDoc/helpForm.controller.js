@@ -3,6 +3,8 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { environment } from '../../../../../environments/environment';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 const NUMBER_OF_LINES = 3;
 
@@ -53,6 +55,9 @@ class HelpFormController {
         let helpDocRoot = "../../tipqa-help";
         if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        if (!environment.production && !isNullOrEmpty(environment.nonProductionHelpDocRoot)) {
+            helpDocRoot = environment.nonProductionHelpDocRoot;
         }
         return helpDocRoot;
     }
@@ -216,7 +221,8 @@ class HelpFormController {
     //Open the Madcap web help page in a new tab. This method is called from a button press in the html.
     openHelp() {
         let helpDocRoot = this.getHelpDocRoot();
-        window.open(helpDocRoot + '/mchelp.html?docId=' + fileHelpPage, '_blank');
+        let helpDocAppExt = environment.helpDocAppPathExt;
+        window.open(helpDocRoot + helpDocAppExt + fileHelpPage, '_blank');
         // FMCOpenHelp(fileHelpPage, null, null, null, null);
     }
 

@@ -59,7 +59,8 @@ class BaseComponentController {
     deregisterLanguageListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
-    private eventQueueServiceSubscriptions: Subscription[]
+    private eventQueueServiceSubscriptions: Subscription[];
+    cleanUpHelpDocEvents: Function;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, domain: DomainInterface|null, rootScope: any) {
         USER.set(this, dataService.getUser());
@@ -159,7 +160,10 @@ class BaseComponentController {
             .forEach(func => func());
         this.eventQueueServiceSubscriptions
             .filter(subscription => !subscription.closed)
-            .forEach(subscription => subscription.unsubscribe())
+            .forEach(subscription => subscription.unsubscribe());
+        if (this.cleanUpHelpDocEvents) {
+                this.cleanUpHelpDocEvents();
+            }
     }
 
     initModal() {
@@ -919,12 +923,17 @@ class BaseComponentController {
         }
 
         if (scope) {
-            scope.$on('$destroy', () => {       //Destroy any listeners when a new page is loaded.
+            this.cleanUpHelpDocEvents = () => {       //Destroy any listeners when a new page is loaded.
                 document.removeEventListener("keydown", helpEventListener);
                 document.removeEventListener("keyup", helpEventListenerKeyup);
                 map = null;
                 currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
-            });                                                     //create a listiner right off the bat without gaining focus of something else before it.
+            };                                                     //create a listiner right off the bat without gaining focus of something else before it.
+            scope.$on('$destroy', () => {       //Destroy any listeners when a new page is loaded.
+                this.cleanUpHelpDocEvents();
+            });
+        } else {
+            this.cleanUpHelpDocEvents = null;
         }
     }
 
