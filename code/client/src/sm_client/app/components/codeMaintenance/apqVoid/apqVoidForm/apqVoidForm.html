@@ -3,7 +3,7 @@
     <div id="NcVoidFormParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <div class="tipitem margin-betn-divs" [(ngModel)]="criticalView">
+                <div class="tipitem margin-betn-divs">
                     <!-- <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in criticalView">
                         <tipqaui element="element" lang="vari[0]"></tipqaui>
                     </div> -->
@@ -29,9 +29,13 @@
             <div class="modal-body">
                 <!-- TODO: After dx-html-editor is migrated -->
                 <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div> -->
+                <dx-html-editor #commentsHtmlEditor
+                    [(value)]="query.voidComment"
+                    [readOnly]="false"
+                ></dx-html-editor>
                 <tip-attachment-bar #commentsAttachment
                     [vari]="vari"
-                    [settings]="commentsAttachSettings"
+                    [(settings)]="commentsAttachSettings"
                     (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
                 ></tip-attachment-bar>
             </div>

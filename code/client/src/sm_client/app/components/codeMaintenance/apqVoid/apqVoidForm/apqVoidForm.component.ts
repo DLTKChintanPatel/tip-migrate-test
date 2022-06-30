@@ -11,6 +11,8 @@ import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import $log from 'hlog';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'apq-void-form-view',
@@ -34,6 +36,7 @@ import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBas
     criticalView: any;
     commentsAttachSettings?: TipAttachmentSettings;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     constructor(apqVoidFormService: ApqVoidFormService, dataService: DataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -60,6 +63,7 @@ import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBas
 
     ngAfterViewInit(): void {
         this.setMemoAndAttachment();
+        this.setEditorConfig();
     }
 
     initialize() {
@@ -306,6 +310,24 @@ import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBas
             }
         });
     }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            // let instance = e.component;
+            // let quillInstane = instance.getQuillInstance();
+            // quillInstane.on('text-change', (delta, oldDelta, source) => {
+            //     if (source == 'user') {
+            //         if (!this.memoLoading) {
+            //             this.commentsUpdated();
+            //         }
+            //     }
+            // });
+        }
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
 
     // getEditorConfig() {
     //     let self = this;
