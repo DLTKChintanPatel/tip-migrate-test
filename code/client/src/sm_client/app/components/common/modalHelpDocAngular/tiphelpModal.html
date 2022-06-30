@@ -24,7 +24,7 @@
                             {{vari[0]?.CLOSE}}
                         </button>
                     </div>
-                    <button #moreInfoButton id="moreInfoButton" type="button" class="btn btn-primary" data-dismiss="modal" (click)="openHelp()">
+                    <button [disabled]="disableMoreInfoButton" id="moreInfoButton" type="button" class="btn btn-primary" data-dismiss="modal" (click)="openHelp()">
                         {{vari[0]?.MORE_INFORMATION}}
                     </button>
                 </div>

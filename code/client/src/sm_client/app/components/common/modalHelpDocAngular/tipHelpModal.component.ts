@@ -1,8 +1,7 @@
 // LINT_TAG 24EC2296AA17B358074A282758938609DDBF8A2C3E660B06384F5BBEA6E9E0BF
 
 import $log from 'hlog';
-import {ContentChild, OnInit, OnDestroy, AfterViewInit, Component, ElementRef, ViewChild, TemplateRef, Renderer2 } from '@angular/core';
-import { addClassToElement, removeClassFromElement } from '../../../utils/htmlComponentUtils';
+import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild, TemplateRef } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
 import { Subscription } from 'rxjs';
@@ -32,7 +31,6 @@ export class TipHelpModalComponent implements OnInit, OnDestroy, AfterViewInit {
     disableMoreInfoButton: boolean;
     hasVideo: boolean;
     @ViewChild('helpModal', { static: false }) helpModal: TemplateRef<any>;
-    @ViewChild('moreInfoButton', { static: false }) moreInfoButton: ElementRef<any>;
 
     restoreTabIndex: Function;
     modalRef: BsModalRef;
@@ -43,9 +41,7 @@ export class TipHelpModalComponent implements OnInit, OnDestroy, AfterViewInit {
     bsModalService: BsModalService;
 
 	constructor(dataService: DataService, angularDataService: AngularDataService, 
-         bsModalService: BsModalService, tipHelpModalService: TipHelpModalService,
-         private renderer: Renderer2
-        ) {
+         bsModalService: BsModalService, tipHelpModalService: TipHelpModalService) {
 		this.dataService = dataService;
         this.angularDataService = angularDataService;
         this.tipHelpModalService = tipHelpModalService;
@@ -243,20 +239,6 @@ export class TipHelpModalComponent implements OnInit, OnDestroy, AfterViewInit {
             this.fileData = dataOfFile;
             this.modifySourcePathForVideoFiles();
             displayInfo = false;
-            
-            // document.getElementById("moreInfoButton").disabled = this.disableMoreInfoButton;     //Sets the more info button to enabled or disabled.
-            // ($(this.moreInfoButton.elementRef) as any).disabled = this.disableMoreInfoButton;     //Sets the more info button to enabled or disabled.
-            // this.openModal();
-            if (this.disableMoreInfoButton) {
-                // addClassToElement('moreInfoButton', 'disabled');
-                // let booleanString = this.disableMoreInfoButton ? 'true' : 'false';
-                // document.getElementById('moreInfoButton').setAttribute('disabled', booleanString);
-                this.renderer.addClass(document.getElementById('moreInfoButton'), 'disabled');
-            } else {
-                // removeClassFromElement('moreInfoButton', 'disabled');
-                // document.getElementById('moreInfoButton').removeAttribute('disabled');
-                this.renderer.removeClass(document.getElementById('moreInfoButton'), 'disabled');
-            }
             
             this.openModal();
             
