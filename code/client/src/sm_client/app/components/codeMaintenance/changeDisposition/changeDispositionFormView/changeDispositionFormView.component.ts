@@ -9,7 +9,6 @@ import BaseComponentController, { StateTransitionInfo } from '../../../baseCompo
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain/cmChangeDisposition.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'changeDisposition-form-view',
@@ -40,10 +39,6 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    dateToFrmtDateDetailedWithoutAmPm(date: any) {
-        return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
     validationCheck() {
