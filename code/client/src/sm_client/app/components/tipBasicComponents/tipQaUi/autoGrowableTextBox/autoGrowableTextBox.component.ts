@@ -1,12 +1,9 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'auto-growable-text-box',
+  selector: 'tip-auto-growable-text-box',
   templateUrl: './autoGrowableTextBox.html'
 })
-
-
-
 export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, OnChanges {
     @Input() elementId: string | number;
     @Input() maxWidth: number;
@@ -26,8 +23,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
     previousParentWidth : number = 0;
     inputMaxWidth: number;
     inputMinWidth: number;
-    testSubject: HTMLElement;
-    input: HTMLTextAreaElement;
+    testSubject: any;
+    input: any;
 
 
 
@@ -54,17 +51,17 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
     }
 
     getWidthOfParentElement(): number {
-        if (this.textAreaElement.nativeElement) {
-            return this.getParentElement().offsetWidth;
+        if (this.textAreaElement) {
+            return this.getParentElement().width();
         }
         return 0;
     }
 
-    getParentElement(): HTMLElement{
-        if (this.parentSelector) {
-            return (this.textAreaElement.nativeElement as HTMLTextAreaElement).closest(this.parentSelector);
+    getParentElement() {
+        if (this.parentSelector && this.input) {
+            return this.input.closest(this.parentSelector);
         }
-        return (this.textAreaElement.nativeElement as HTMLTextAreaElement).parentElement;
+        return this.input.parent;
     }
 
     getInputMaxWidth(): number {
@@ -76,31 +73,32 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
     }
 
     initialize(): void {
-            this.input = this.textAreaElement.nativeElement;
+            this.input = $(this.textAreaElement.nativeElement);
             this.inputMaxWidth = this.getInputMaxWidth();
             this.inputMinWidth = this.getInputMinWidth();
-            this.testSubject = new HTMLElement();
-            this.testSubject.style.position = 'absolute';
-            this.testSubject.style.display = 'none';
-            this.testSubject.style.left = "-9999";
-            this.testSubject.style.top = "-9999";
-            this.testSubject.style.width = "auto";
-            this.testSubject.style.whiteSpace = "nowrap";
-            this.testSubject.style.fontSize = this.input.style.fontSize;
-            this.testSubject.style.fontFamily = this.input.style.fontFamily;
-            this.testSubject.style.fontWeight = this.input.style.fontWeight;
-            this.testSubject.style.letterSpacing = this.input.style.letterSpacing;
-            this.input.parentElement.insertBefore(this.testSubject, this.input);
-            this.input.focus();
+            this.testSubject = $('<tester/>').css({
+                "position":      'absolute',
+                "display":       'none',
+                "top":           -9999,
+                "left":          -9999,
+                "width":         'auto',
+                "fontSize":      this.input.css('fontSize'),
+                "fontFamily":    this.input.css('fontFamily'),
+                "fontWeight":    this.input.css('fontWeight'),
+                "letterSpacing": this.input.css('letterSpacing'),
+                "whiteSpace":    'nowrap'
+            });
+            this.testSubject.insertAfter(this.input);
+            this.input.trigger('focus');
             this.check(false);
     }
 
     getSiblingSelectorWidth(): number {
         const parentElement = this.getParentElement();
         if (this.siblingSelectorToNegate && parentElement) {
-            let sibling: HTMLElement = parentElement.querySelector(this.siblingSelectorToNegate);
-            if (sibling) {
-                return sibling.offsetWidth;
+            let sibling = parentElement.find(this.siblingSelectorToNegate);
+            if (sibling.length > 0) {
+                return sibling.outerWidth(true);
             }
         }
         return 0;
@@ -137,43 +135,46 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
         if (this.onFocusOut) {
             this.onFocusOut.emit();
         }
+
     }
 
     check(fromNgChange: boolean): void {
         let input = this.input;
-        let val = input.value;
+        let val = input.val();
         let newLineExist = typeof val == "string" && val.match(/(?:\r\n|\r|\n)/g);
-        if (this.blurOnEnter && newLineExist && this.hasOwnProperty("ngModel")) {
+        if (this.blurOnEnter && newLineExist && this.textValueChange) {
             val = val.replace(/(?:\r\n|\r|\n)/g, ' ');
             this.textValue = val;
+            // this.textValueChange.emit(this.textValue);
         }
         // Enter new content into testSubject
         let escaped = val.replace(/&/g, '&amp;')
             .replace(/\s/g, '&nbsp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;');
-        this.testSubject.innerHTML = escaped;
+        this.testSubject.html(escaped);
         // Calculate new width + whether to change
-        const existingPadding = input.offsetWidth - parseInt(input.style.width);
+        const existingPadding = input.innerWidth() - input.width();
         const extraSpace = 2;
-        let testerWidth = this.testSubject.offsetWidth;
+        let testerWidth = this.testSubject.width();
         let testerWidthWithPaddingAndExtra = testerWidth + existingPadding + extraSpace;
         let newTotalWidth = testerWidthWithPaddingAndExtra >= this.inputMinWidth ? testerWidthWithPaddingAndExtra : this.inputMinWidth;
         let newWidth = newTotalWidth - existingPadding;
-        let currentWidth = parseInt(input.style.width);
+        let currentWidth = input.width();
         let inputMaxWidth = this.inputMaxWidth - extraSpace; // Text area take 2px extra space
         let isValidWidthChange = (newWidth < currentWidth && newTotalWidth >= this.inputMinWidth) ||
             (newTotalWidth > this.inputMinWidth && newTotalWidth < inputMaxWidth);
 
         // Animate width
         if (isValidWidthChange) {
-            input.style.width = newWidth + "px";
+            input.width(newWidth);
         } else if (newTotalWidth >= inputMaxWidth) {
-            input.style.width = (inputMaxWidth - existingPadding) + "px";
+            input.width(inputMaxWidth - existingPadding);
         }
 
-        input.style.height = "20px";
-        input.style.height = (input.scrollHeight) + "px";
+        let element = input.get(0);
+        element.style.height = "20px";
+        element.style.height = (element.scrollHeight) + "px";
         if (fromNgChange) {
             this.textValueChange.emit(val);
         }

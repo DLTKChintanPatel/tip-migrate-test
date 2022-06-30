@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import lodash from 'lodash';
 import { TipQaUiElement } from '../tipqaUi.types';
 
@@ -11,13 +11,15 @@ import { TipQaUiElement } from '../tipqaUi.types';
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
-    @Output() elementChange = new EventEmitter();
+    // @Output() elementChange = new EventEmitter();
     @Input() parentSelector: string;
     @Input() lang: Map<string, string>;
     @Input() siblingSelectorToNegate: string;
     @Input() extraSpace: number;
     @Input() alternateLabelId: string;
     @Input() fontClass: string;
+
+    @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
     
     name: string;
     editable: boolean;
@@ -44,34 +46,33 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         }
     }
 
-    initialize() {
+    initialize(): void {
         this.setDisplayLabelId();
     }
 
-    setDisplayLabelId() {
+    setDisplayLabelId(): void {
         this.displayLabelId = this.alternateLabelId ? this.alternateLabelId : this.element.displayLabelID;
     }
 
-    deNull(str) {
+    deNull(str: string): string {
         return str ? str : '';
     }
 
-    startLabelEdit($event) {
+    startLabelEdit($event: Event) {
         if (this.element.labelEditEnabled && this.element.localizationService) {
-            if ($event && $event.target) {
-                let labelElement = $event.target;
-                this.sortableParent = $(labelElement).closest('[ui-sortable]');
-                // without disabling sortable element, blur event does not work properly
+            if (this.editableLabelElement.nativeElement) {
+                let labelElement : HTMLLabelElement = this.editableLabelElement.nativeElement;
+                this.sortableParent = labelElement.closest('[ui-sortable]');
                 if (this.sortableParent && this.sortableParent.sortable) {
                     this.sortableParent.sortable('disable');
                 }
-                $event.stopPropagation();
+                $event.stopImmediatePropagation();
                 this.editable = true;
             }
         }
     }
 
-    finishLabelEdit() {
+    finishLabelEdit(): void {
         if (this.sortableParent) {
             this.sortableParent.sortable('enable');
             this.sortableParent = null;
@@ -86,4 +87,8 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         this.editable = false;
     }
     
+    textValueChanged(newLabel: string): void {
+        this.element.localizationService.modifiedLang[this.displayLabelId] = newLabel;
+        this.element.localizationService.modifyingLabel(this.displayLabelId);
+    }
 }
