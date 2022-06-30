@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
+import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
@@ -31,6 +32,31 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
 
     ngOnInit(): void {
         super.onInit(this.domain);
+    }
+
+    checkBusinessUnit() {
+        return (!this.domain.isBuIndependent() && this.domain?.getCurrentSelectedRecord()?.businessUnit && this.domain?.getCurrentSelectedRecord()?.businessUnit != this.userData?.businessUnit);
+    }
+
+    isNewDisable() {
+        return this.domain.isRecordEdited() || this.domain.isViewOnly();
+    }
+    
+    isDeleteDisable() {
+        return this.domain.isRecordEdited() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+            || this.checkBusinessUnit();
+    }
+    
+    isSaveDisable() {
+        return !this.domain.isRecordEdited() || this.domain.isViewOnly();
+    }
+    
+    isCancelDisable() {
+        return !this.domain.isRecordEdited();
+    }
+    
+    isReactiveDisable() {
+        return this.domain.isViewOnly() || this.checkBusinessUnit();
     }
 
 	prevRecord() {
