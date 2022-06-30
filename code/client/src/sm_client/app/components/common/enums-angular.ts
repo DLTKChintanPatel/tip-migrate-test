@@ -171,6 +171,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // FME > Prevention Control List Grid
   PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
   PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
+
+  //CM > Change Disposition grid
+  CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
+  CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

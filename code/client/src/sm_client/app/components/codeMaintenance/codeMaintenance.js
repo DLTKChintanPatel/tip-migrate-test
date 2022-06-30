@@ -1,4 +1,4 @@
-// LINT_TAG 47D0B3EE55E5B8C0594AEEC6028CD1CB5D225C87F96435E1507F9819977613BF
+// LINT_TAG 73D59BB284EEA79E8C9A862157D76C5F2C85D5CF2D563A907EFCB22FC2E1AFB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -73,7 +73,6 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
-import changeDisposition from './changeDisposition/changeDisposition';
 
 import 'angular-ui-sortable';
 
@@ -138,7 +137,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     popupCodeSetup.name,
     assetFamily.name,
     potentialAreasOfImpact.name,
-    changeDisposition.name,
     changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

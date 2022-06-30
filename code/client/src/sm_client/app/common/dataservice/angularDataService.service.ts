@@ -432,6 +432,10 @@ import { ChangeClassificationListRequestDTO } from "./dto/changeClassificationLi
 import { ChangeClassificationListResponseDTO } from "./dto/changeClassificationListResponseDTO.model";
 import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdateRequestDTO.model';
 import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
+import { ChangeDispositionUpdateRequestDTO } from './dto/changeDispositionUpdateRequestDTO.model';
+import { ChangeDispositionUpdateResponseDTO } from './dto/changeDispositionUpdateResponseDTO.model';
+import { ChangeDispositionListRequestDTO } from './dto/changeDispositionListRequestDTO.model';
+import { ChangeDispositionListResponseDTO } from './dto/changeDispositionListResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1787,6 +1791,14 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangeDisposition(params: ChangeDispositionUpdateRequestDTO) {
+        return this.doPut<ChangeDispositionUpdateResponseDTO>('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params: ChangeDispositionListRequestDTO) {
+        return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
 }
 

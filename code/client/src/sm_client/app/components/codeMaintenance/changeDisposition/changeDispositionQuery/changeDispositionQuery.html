@@ -1,31 +1,26 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
-                <label>{{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].CHANGE_DISPOSITION}}</label>
+                    <input type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.changeDisposition" autocomplete="off" name="changeDispositionCode" capitalize="true"
+                    (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Change_Disposition')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" maxlength="2255" [(ngModel)]="domain.queryData.changeDispositionDesc" autocomplete="off"  name="changeDispositionCodeDesc"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-2">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHANGE_DISPOSITION}}">{{vm.vari[0].CHANGE_DISPOSITION}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.changeDisposition" name="none" autocomplete="off" capitalize="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_DISPOSITION, 'Change_Disposition')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.queryData.changeDispositionDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

@@ -48,6 +48,7 @@ import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPa
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
+import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
 
 @NgModule({
   imports: [
@@ -98,7 +99,8 @@ import { PreventionControlModule } from "./PreventionControl/preventionControl.m
     DetectionControlModule,
     FailureModeModule,
     ChangeClassificationModule,
-    PreventionControlModule
+    PreventionControlModule,
+    ChangeDispositionModule,
   ],
   entryComponents: []
 })

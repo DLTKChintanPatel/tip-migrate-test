@@ -1,48 +1,45 @@
-// LINT_TAG AA3EDE15DC2FF288EE14E1AF3A25260348257AE5188828CBE9539FAEDA65DB6B
 'use strict';
+import { Injectable } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class changeDispositionListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+  providedIn: 'root',
+})
+export class ChangeDispositionListService {
+    constructor() {
     }
 
-    getListGridColumns(lang) {
-        let columns = [
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'changeDisposition',
-                "caption":   lang.CHANGE_DISPOSITION
+                "caption":   lang["CHANGE_DISPOSITION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'changeDispositionDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataType":  'date',
-                "caption":   lang.DATE_REVISED,
+                "caption":   lang["DATE_REVISED"],
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
             }
-        ];
+        ]
         return columns;
-    }
-
-    static factory ( dataService ) {
-        return new changeDispositionListService( dataService );
     }
 }
 
-changeDispositionListService.factory.$inject = [ 'dataService' ];
-export default changeDispositionListService;
