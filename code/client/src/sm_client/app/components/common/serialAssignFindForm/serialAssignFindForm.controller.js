@@ -1,8 +1,8 @@
-// LINT_TAG 1DEC5EB9B9FB932E6DC237BE281C97DB49245281E632B1980BE674A114627139
+// LINT_TAG CF20B1EB629A768D17C58A1072E52B9B2F488DEB8955163678EED76CBA7B84A9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import {registerEventToFocusBackModalOnceFrontModalHide} from '../../components.controller';
+import { registerEventToFocusBackModalOnceFrontModalHide } from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
@@ -30,6 +30,9 @@ class SerialAssignFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#serialAssignQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.serialAssignListGridConfig = this.getSerialAssignListGridConfig();
         this.serialAssignListGridData = [];

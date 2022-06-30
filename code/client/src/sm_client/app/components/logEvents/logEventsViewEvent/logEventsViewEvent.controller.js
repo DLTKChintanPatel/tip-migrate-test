@@ -1,4 +1,4 @@
-// LINT_TAG 8CF1B47E81BAA5237B0819933DF754FF3EFAE86D765EED13B5E36B05A740EE94
+// LINT_TAG E97E07D7DC3853843E7ED05C2B65112759FE82AEFF87BED7004BCE082590DD9C
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -83,6 +83,9 @@ class LogEventsViewEventController extends LogEventsController {
                     'max-height': '100%'
                 });
             });
+            $('#eventDetails').on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
+            });
 
             $('#infoModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $('#infoModal').find('.modal-dialog').draggable({ "handle": '.modal-body' });
@@ -90,6 +93,9 @@ class LogEventsViewEventController extends LogEventsController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $('#infoModal').on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }, 0);
     }

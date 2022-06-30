@@ -1,4 +1,4 @@
-// LINT_TAG 5CE0299BE3F5477AB1FAD3DA4A6DD3BF2DE75643C64E16D143563359CA044D26
+// LINT_TAG A962E0EB7FF7CAFF13C5F3EC758ED447EB75CC3F2FDD4FB189F6DEC16221A702
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -537,6 +537,7 @@ class TraceableBOMController extends ComponentController {
                             this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.length - 1;
                         }
                         this.domain.traceableBOMUpperListOriginalGridData = this.domain.traceableBOMUpperListGridData.slice();
+                        this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice(); //this line add to select row after updating value through Modify key data.
                         if (data.lowerLevels) {
                             this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
                             this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
@@ -640,7 +641,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
-            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {

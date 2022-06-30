@@ -1,4 +1,4 @@
-// LINT_TAG 7EF26BBAD11C5FAC0F7D413F2EDEDBF260DF110EBB160E4C137D5EF6508D67CE
+// LINT_TAG 30C74E385B746F5E5C2CC14629F800B320A1FCEF1656582627DED56983B2EA9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,7 +44,7 @@ class ncClosureController extends NonconformanceController {
             this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
             this.setLanguageFromUiConfiguration();
         }
-        this.defaultContacts = [];
+        this.domain.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
         this.ncLineItemOrig = {};
@@ -1186,9 +1186,9 @@ class ncClosureController extends NonconformanceController {
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        this.domain.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            this.domain.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }

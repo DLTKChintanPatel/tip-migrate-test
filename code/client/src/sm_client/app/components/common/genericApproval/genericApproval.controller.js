@@ -1,4 +1,4 @@
-// LINT_TAG 66FD1255DCCED466FB31201D9E73FC0ADCA53E01DE9D8976B0E0DCA4F2F5A080
+// LINT_TAG E54FF2C9730C08545D0C85AEDBC86B8A14B44BEB438C859D4F511048CF87C1F3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -89,6 +89,9 @@ class GaApprovalsController extends ComponentController {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
+            });
+            $(id).on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
             });
         }
         super.activate();
@@ -280,6 +283,9 @@ class GaApprovalsController extends ComponentController {
     }
 
     readyForApproval() {
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+            return;
+        }
         let d = $.Deferred();
         if (!this.planApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
@@ -378,7 +384,7 @@ class GaApprovalsController extends ComponentController {
         let newApproval = {
             "planItem":     this.planItem,
             "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
+            "specInstSn":   this.specInstSn ? this.specInstSn : 0,
             "planNumber":   this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.businessUnit,

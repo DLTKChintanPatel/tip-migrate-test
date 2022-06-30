@@ -1,4 +1,4 @@
-// LINT_TAG 9D691CF860E6E53013F75C3B5D5A441348104508FCA0C7794E1F5D7051798AB2
+// LINT_TAG E3680F752C904885EDE7A03D203E56EA54E6E6A0EDA6D67067D1E27798FAD9AD
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -522,6 +522,18 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataField": 'remHandlingLifeMinCure',
                 "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES_AT_CURE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType":  'datetime',
+                "caption":   lang.DATE_OF_TRANSACTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionSn',
+                "dataType":  'number',
+                "caption":   lang.TRANSACTION_SN
+            }
         ];
         return columns;
     }

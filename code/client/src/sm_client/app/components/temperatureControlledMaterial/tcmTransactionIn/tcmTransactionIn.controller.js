@@ -1,4 +1,4 @@
-// LINT_TAG 75B4219400B958D5DC375514BA54A89CEED3C0A1F6D96C8BDA7F6F45F242561C
+// LINT_TAG 9FE3C52E9A63FDACDC1AE9C1C188EB97B7F009C3C929FFC6A60BD6E4380286A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -12,7 +12,7 @@ import { openAssetNumberFindForm } from './../../common/assetNumberFindForm/asse
 import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-
+import lodash from 'lodash';
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -53,10 +53,12 @@ class TcmTransactionInController extends ComponentController {
         this.nextId = 1;
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfig();
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
-        this.getAllocationStatusList();
+        this.getInventoryOutStatusByStatusType();
+        //this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
         this.loadGtLocationList();
@@ -108,7 +110,7 @@ class TcmTransactionInController extends ComponentController {
         return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
-    getAllocationStatusList() {
+    /*getAllocationStatusList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      "A"
@@ -122,7 +124,7 @@ class TcmTransactionInController extends ComponentController {
                 }).sort() : [];
             }
         });
-    }
+    }*/
 
     getInventoryStatusByStatusType() {
         let params = {
@@ -135,6 +137,26 @@ class TcmTransactionInController extends ComponentController {
             } else {
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
                     if (row.defaultForNew === 'T') {
+                        this.currentRecord.inventoryStatus = row.title;
+                    }
+                    return row.title;
+                }).sort() : [];
+            }
+        });
+    }
+
+    getInventoryOutStatusByStatusType() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+        };
+        this.tcmTransactionInService.getInventoryStatusByStatusType(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.inventoryOutStatusListData = data.inventoryStatusList ? data.inventoryStatusList.sort() : [];
+                this.inventoryOutStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
+                    if (row.defaultForNew === 'T' && this.currentRecord && !this.currentRecord.transactIn ) {
                         this.currentRecord.inventoryStatus = row.title;
                     }
                     return row.title;
@@ -163,7 +185,7 @@ class TcmTransactionInController extends ComponentController {
             "inventoryStatus":     '',
             "toolNum":             '',
             "workOrder":           '',
-            "allocationStatus":    '',
+            //"allocationStatus":    '',
             "storageType":         '',
             "partNumber":          ''
         };
@@ -233,13 +255,20 @@ class TcmTransactionInController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.height = 450;
+        gridConfig.height = 550;
+        gridConfig.columnFixing = {
+            "enabled": true,
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !self.screenReadOnly,
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
@@ -308,84 +337,114 @@ class TcmTransactionInController extends ComponentController {
             }
         };
 
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        gridConfig.onEditingStart = (e) => {
+            if (e.column && e.column.dataField == 'transactionIn' && this.currentRecord.transactionType != 'Inventory') {
+                e.cancel = true;
+            }
+        };
         return gridConfig;
     }
 
     getGridColumns() {
         let lang = this.vari[0];
-        let columns = [ {
-            "alignment": 'center',
-            "dataField": 'parentWorkOrder',
-            "caption":   lang.WORK_ORDER,
-            "visible":   false
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'workOrder',
-            "caption":   lang.CHILD_WORK_ORDER,
-            "visible":   false
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'allocationStatus',
-            "caption":   lang.ALLOCATION_STATUS,
-            "visible":   false
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'inventoryItemNumber',
-            "caption":   lang.INVENTORY_ITEM_NUMBER
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'inventoryStatus',
-            "caption":   lang.INVENTORY_STATUS
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'partNumber',
-            "caption":   lang.PART_NUMBER
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'partDesc',
-            "caption":   lang.DESCRIPTION
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'lotCode',
-            "caption":   lang.LOT_CODE
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'container',
-            "caption":   lang.CONTAINER
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'shelfLifeExpirationDate',
-            "caption":      lang.SHELF_EXPIRATION_DATE,
-            "allowEditing": false,
-            "format":       'MM/dd/yyyy hh:mm',
-            "dataType":     'date'
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'remainingRoomMinutes',
-            "caption":   lang.REMAINING_ROOM_MINUTES
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'preReleaseNumber',
-            "caption":   lang.PRE_RELEASE_NUMBER
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'shelfLifeWipExpirationDate',
-            "dataType":     'datetime',
-            "allowEditing": false,
-            "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
-        },
+        let columns = [
+            {
+                "alignment":     'center',
+                "dataField":     'transactionIn',
+                "dataType":      'boolean',
+                "caption":       lang.TRANSACTION_IN,
+                "allowEditing":  true,
+                "fixed":         true,
+                "fixedPosition": 'left'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'parentWorkOrder',
+                "allowEditing": false,
+                "caption":      lang.WORK_ORDER,
+                "visible":      false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "allowEditing": false,
+                "caption":      lang.CHILD_WORK_ORDER,
+                "visible":      false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'allocationStatus',
+                "allowEditing": false,
+                "caption":      lang.ALLOCATION_STATUS,
+                "visible":      false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'inventoryItemNumber',
+                "allowEditing": false,
+                "caption":      lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'inventoryStatus',
+                "allowEditing": false,
+                "caption":      lang.INVENTORY_STATUS
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "allowEditing": false,
+                "caption":      lang.PART_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partDesc',
+                "allowEditing": false,
+                "caption":      lang.DESCRIPTION
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "allowEditing": false,
+                "caption":      lang.LOT_CODE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'container',
+                "allowEditing": false,
+                "caption":      lang.CONTAINER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'shelfLifeExpirationDate',
+                "caption":      lang.SHELF_EXPIRATION_DATE,
+                "allowEditing": false,
+                "format":       'MM/dd/yyyy hh:mm',
+                "dataType":     'date'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'remainingRoomMinutes',
+                "allowEditing": false,
+                "caption":      lang.REMAINING_ROOM_MINUTES
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'preReleaseNumber',
+                "allowEditing": false,
+                "caption":      lang.PRE_RELEASE_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'shelfLifeWipExpirationDate',
+                "dataType":     'date',
+                "allowEditing": false,
+                "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
         ];
         return columns;
     }
@@ -427,10 +486,10 @@ class TcmTransactionInController extends ComponentController {
     }
 
     submitTransactions(validateAssetNumber = true) {
-        if (this.currentRecord.inventoryStatus && (
-            this.currentRecord.transactionType != 'WorkOrder' ||
-                this.currentRecord.allocationStatus
-        )) {
+        if (!this.validateTransactionStatus()) {
+            return;
+        }
+        if (this.currentRecord.inventoryStatus) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
                     this.validateStockRoomLocation().then(res => {
@@ -446,7 +505,8 @@ class TcmTransactionInController extends ComponentController {
                                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                                 "loginId":                   this.userData.loginId,
                                 "validateAssetNumber":       validateAssetNumber,
-                                "stockRoomLocation":         this.currentRecord.stockRoomLocation
+                                "stockRoomLocation":         this.currentRecord.stockRoomLocation,
+                                "transactionOutDTO":         this.prepareTransactionOutDTO()
                             };
                             this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
                                 if (data.message) {
@@ -472,8 +532,10 @@ class TcmTransactionInController extends ComponentController {
                                         this.showWarningMessage(data.message);
                                     }
                                 } else {
-                                    if (data.transactionPkList && this.tcmSetup.autoGenLabel == 'T') {
-                                        this.printSheet(data.transactionPkList);
+                                    if (this.tcmSetup.autoGenLabel == 'T') {
+                                        if (data.transactionPkList || data.transactionOutSnList) {
+                                            this.printSheet(data.transactionPkList, data.transactionOutSnList);
+                                        }
                                     }
                                     this.resetScreen();
                                 }
@@ -483,6 +545,18 @@ class TcmTransactionInController extends ComponentController {
                 }
             });
         }
+    }
+
+    validateTransactionStatus() {
+        if (this.allowInStatus() && this.isNullOrEmptyZeroAsNotNull(this.currentRecord.inventoryStatus)) {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_INVENTORY_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (this.allowOutStatus() && this.isNullOrEmptyZeroAsNotNull(this.currentRecord.inventoryOutStatus)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_AN_INVENTORY_OUT_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     validateStockRoomLocation() {
@@ -554,8 +628,7 @@ class TcmTransactionInController extends ComponentController {
 
     canSubmit() {
         return this.screenReadOnly == false && this.transactionGridData && this.transactionGridData.length &&
-            this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
+            this.currentRecord.inventoryStatus ;
     }
 
     openInventoryItemNumberFindForm() {
@@ -684,6 +757,7 @@ class TcmTransactionInController extends ComponentController {
                 row.id = this.nextId++;
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber && transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
+                    row.transactionIn = true;
                     this.transactionGridData.push(row);
                 }
             });
@@ -697,6 +771,7 @@ class TcmTransactionInController extends ComponentController {
                     transaction.inventoryItemNumber == row.inventoryItemNumber &&
                     transaction.workOrder == row.workOrder);
                 if (findIndex == -1) {
+                    row.transactionIn = true;
                     this.transactionGridData.push(row);
                 }
             });
@@ -712,6 +787,27 @@ class TcmTransactionInController extends ComponentController {
 
     inventoryStatusChanged() {
 
+    }
+
+    inventoryOutStatusDisabled () {
+        let disabledInventoryOutStatus = (lodash.get(this.currentRecord, "transactionType", "") != "Inventory")
+                    || !this.allowOutStatus();
+        if (disabledInventoryOutStatus) {
+            this.currentRecord.inventoryOutStatus = "";
+        }
+        return disabledInventoryOutStatus;
+    }
+
+    allowOutStatus() {
+        return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
+            return (transData.transactionIn == false);
+        });
+    }
+
+    allowInStatus() {
+        return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
+            return (transData.transactionIn == true);
+        });
     }
 
     valueChanged(event, fieldName) {
@@ -750,9 +846,9 @@ class TcmTransactionInController extends ComponentController {
         this.currentRecord.workOrder = '';
     }
 
-    allocationStatusChanged() {
+    /**allocationStatusChanged() {
 
-    }
+    }*/
 
     ///
     prevRecord() {
@@ -829,13 +925,14 @@ class TcmTransactionInController extends ComponentController {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) && this.transactionGridData.length;
     }
 
-    printSheet(transactionPkList) {
-        let transactionIdList = transactionPkList.map(id => id.toString());
+    printSheet(transactionPkList, transactionSnListOut) {
+        let transactionIdList = transactionPkList ? transactionPkList.map(id => id.toString()) : null;
+        let transactionOutSnList = transactionSnListOut ? transactionSnListOut.map(sn => sn.toString()) : null;
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "transactionIdList": transactionIdList,
-            "transactionId":     null,
-            "rStatus":           null,
+            "businessUnit":         this.userData.businessUnit,
+            "transactionIdList":    transactionIdList,
+            "transactionOutSnList": transactionOutSnList,
+            "rStatus":              null
         };
         return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
     }
@@ -1068,6 +1165,23 @@ class TcmTransactionInController extends ComponentController {
         } else {
             this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
             this.gtLocationList.unshift({});
+        }
+    }
+
+    prepareTransactionOutDTO() {
+        let selectedInventoryOutStatus =  this.inventoryOutStatusListData.filter((data)=> data.title == this.currentRecord.inventoryOutStatus)[0];
+        let transactionOutRecords = this.transactionGridData.filter(row => !row.transactionIn);
+        if (transactionOutRecords && transactionOutRecords.length > 0) {
+            return {
+                "containerTransacCB": selectedInventoryOutStatus != null ? selectedInventoryOutStatus.dfltOpnCntnrTransVal : null,
+                "inventoryList":      this.transactionGridData.filter(row => !row.transactionIn),
+                "inventoryStatus":    this.currentRecord.inventoryOutStatus,
+                "locationCode":       this.currentRecord.locationCode,
+                "businessUnit":       this.userData.businessUnit,
+                "loginId":            this.userData.loginId
+            };
+        } else {
+            return null;
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F625B07D936D68E945BEE33314D6E51BC5B14602157E6F8D19FF4160A09A0DDC
+// LINT_TAG AE745C996562F8D5A360CCD7E2E2EB67D087F1B892C4C5D9E60DFD77376F66A3
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -90,7 +90,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
             "transactionBy":     this.record.transactionBy,
             "showSqlQuery":      this.record.showSqlQuery,
             "businessUnit":      this.userData.businessUnit,
-            "isReportTypePDF": this.domain.reportType.value == "PDF"
+            "isReportTypePDF":   this.domain.reportType.value == "PDF"
         };
 
         return params;

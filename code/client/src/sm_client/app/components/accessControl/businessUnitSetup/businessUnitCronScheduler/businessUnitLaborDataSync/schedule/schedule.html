@@ -1,0 +1,169 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-7 col-md-7">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT}}">{{vm.vari[0].AGENT}}</label>
+                </div>
+                <div class="col-md-3">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentType"
+                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT, 'AGENT', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:0')"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:1')">
+                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                </div>
+                <div class="col-md-3 has-feedback">
+                    <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
+                        ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()" name="none"
+                        maxlength="8"
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator')"><span ng-hide="vm.screenIsViewOnly"
+                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                        class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly"
+                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.valueChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_TYPE, 'Schedule_Type', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:3')" >
+                        <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                </div>
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Weekly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDay"
+                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:4')" >
+                            <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div> 
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                    <div class="col-md-2"  style="padding-left: 0;">   
+                        <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDate" ng-change="vm.valueChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:5')" >
+                            <option ng-repeat="select in vm.monthList" ng-value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>    
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Minutes' || vm.interfaceAgentOptionsData.ScheduleType == 'Hours'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <input ng-disabled="vm.screenIsViewOnly" type="text" validate-number class="form-control" ng-change="vm.hourMinuteTimeValidation()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:6')" >
+                    </div>
+                </div>  
+                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Daily' || vm.interfaceAgentOptionsData.ScheduleType == 'Weekly' || vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                    <div class="col-md-3" style="padding-left: 0;">
+                        <input ng-disabled="vm.screenIsViewOnly" type="time" class="form-control" ng-model="vm.ScheduleTime"
+                            style="color: rgb(153, 153, 153);" ng-change="vm.valueChanged()" step="1"
+                            ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:7')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ErrorLoggingName"
+                    ng-focus="vm.helpModalListener(vm.vari[0].LOGGING_LEVEL, 'LOGGING_LEVEL', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:8')" >
+                            <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
+                </div>
+                <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                    <input type="text" validate-number class="form-control" min="1" max="9999999999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeLog"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'PURGE_LOG_ENTRIES_OLDER_THAN', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:9')" ></div>
+                </div>
+                <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
+                </div>
+                <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                    <input type="text" validate-number class="form-control" min="0" max="9999999999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:10')" ></div>
+                </div>
+                <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
+                    <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8" style="text-align:right;">
+                    {{vm.vari[0].PURGE_IMMEDIATELY}}
+                </div>
+            </div>
+        </div>    
+        <div class="col-sm-4 col-md-4">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus"
+                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_STATUS, 'AGENT_STATUS', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:11')" />    
+                </div>
+                <div class="col-md-2">
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime"
+                    ng-focus="vm.helpModalListener(vm.vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:12')" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}" ng-focus="vm.helpModalListener(vm.vari[0].AGENT, 'Next_Start_Time', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:13')" >{{vm.vari[0].NEXT_START_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"
+                    ng-focus="vm.helpModalListener(vm.vari[0].NEXT_START_TIME, 'NEXT_START_TIME', '226ffcf6935f63826dedee4dd55d845a89a9e13f542ddc80316f3639a8a9b246:14')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row text-right">
+        <button class="btn btn-default"
+            ng-disabled="vm.screenIsViewOnly"
+            ng-click="vm.cancelChanges()"
+            ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+        <button class="btn btn-default"
+            ng-disabled="vm.screenIsViewOnly || !vm.domain.recordEdited"
+            ng-click="vm.saveChanges()"
+            ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+    </div>
+</div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 85901DD97EE5F10FCE82A6AB94F98B71EC5BE87AA1B5D9E484388237FCAC8A33
+// LINT_TAG FEE2E7C1D5F480B81D8F469D1F705E781D02770F884BD7E1A0E0BA85FB4CF9E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,6 +23,9 @@ class DesignAuthorityFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#designAuthorityQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.designAuthorityListGridConfig = this.getDesignAuthorityListGridConfig();
         this.designAuthorityListGridData = [];

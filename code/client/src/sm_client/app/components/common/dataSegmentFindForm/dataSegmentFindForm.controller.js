@@ -1,8 +1,8 @@
-// LINT_TAG F27B149E5560A4BF7C44F17DD65D11482EFD198AB242294DDA4DFC2DFC43AFBC
+// LINT_TAG A8B4A5F95BAAB2E2723189EBFBCDE6DE0ED9392D334D470EBC8EB48E42011CFF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import {registerEventToFocusBackModalOnceFrontModalHide} from '../../components.controller';
+import { registerEventToFocusBackModalOnceFrontModalHide } from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var lookupParams = {};
@@ -61,6 +61,9 @@ class DataSegmentFindFormController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('#dataSegmentQuery').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
         this.dataSegmentListGridData = [];
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0], fromEngr);

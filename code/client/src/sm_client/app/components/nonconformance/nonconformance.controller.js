@@ -1,4 +1,4 @@
-// LINT_TAG 9835E204266967D5D45FE8C072207AACF31E2EA71912FC126549E51BC2A8FAD0
+// LINT_TAG 43EC3A87A6C4054E20344F9271D68B2C5B56A6133470B5DA731254B4B383D21C
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1160,6 +1160,7 @@ class NonconformanceController extends ComponentController {
                 lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
         }
     }
 
@@ -1352,7 +1353,7 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
+            if (this.userData.restrictSupplier && this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && (!this.domain.defaultContacts || this.domain.defaultContacts.length == 0)) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
@@ -2226,12 +2227,7 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = null;
-                    if (!this.domain.isShopFloorNc) {
-                        stateToGo = 'app.nonconformance.ncdisposition';
-                    } else {
-                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
-                    }
+                    let stateToGo = this.domain.stateToReturn;
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -3970,7 +3966,7 @@ class NonconformanceController extends ComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
         this.ncWorkflowUpdated = false;
-        this.scope.$emit("UPDATE_STEP_NC_STATUS");
+        this.ncscope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {

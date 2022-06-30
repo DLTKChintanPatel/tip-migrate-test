@@ -6,8 +6,7 @@
         <div class="col-md-8 col-sm-8 text-right">
             <button type="button" class="btn btn-primary" ng-disabled="!vm.canSubmit() || vm.screenReadOnly === true"
                 ng-click="vm.submitTransactions()">{{vm.vari[0].SUBMIT}}</button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.transactionGridData.length == 0"
-                ng-mousedown="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
+            <button type="button" class="btn btn-primary" ng-mousedown="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
         </div>
     </div>
 </div>
@@ -103,7 +102,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-4">
+        <div class="col-md-6">
             <div class="equal-margin">
                 <label >{{vm.vari[0].LOCATION_CODE}}</label>
                 <input id="locationCode" type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
@@ -112,7 +111,7 @@
                     ng-class="{'required-field': vm.isValidationRequired()}" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding" >{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
@@ -144,17 +143,6 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
-                <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
-            </span>
-            <select class="form-control" ng-class="{'required-field': vm.currentRecord.transactionType != 'Inventory'}" ng-change="vm.allocationStatusChanged()"
-                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly === true"
-                ng-options = "type for type in vm.allocationStatusList"
-                ng-disabled="vm.screenReadOnly"
-                ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')">
-            </select>
-        </div>
     </div> 
     <div class="row" style="margin-top: 20px">
         <div class="col-md-4 col-sm--4">
@@ -180,8 +168,16 @@
     </div>
     <div class="row margin-btn-rows">
         <div class='col-xs-12'>
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig"
-                results="vm.transactionGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+            <tipgrid gridcontainer="vm.gridListContainer" 
+                     gridconfig="vm.gridListConfig"
+                     stategenericname="vm.gridListGenericName"
+                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
+                     results="vm.transactionGridData"
+                     lang="vm.vari[0]"
+                     securitygroups= "vm.securityGroups"
+                     savestate="vm.saveGridConfigOkClick"
+                     deletestate="vm.onGridConfigDeleteClick"
+                     pagescope="vm"></tipgrid>
         </div>
     </div>
 </div>

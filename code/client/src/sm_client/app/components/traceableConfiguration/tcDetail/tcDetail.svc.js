@@ -1,4 +1,4 @@
-// LINT_TAG B1341767FDEAF3574FF90AD8E0B5A5C5F44B36DE3F28E480B359B65C48F872FF
+// LINT_TAG B36367536C276342F5515D2FE1E01A1010F0B409A3764D2C2DCFF2B7DAAC4CC6
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -429,7 +429,7 @@ class tcDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'traceByShelfLife',
-                "allowEditing":       false,
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "visible":            !massDataEntryActivation,
                 "caption":            lang.TRACE_BY_SHELF_LIFE,
                 "dataType":           'boolean',

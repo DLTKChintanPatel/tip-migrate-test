@@ -1,4 +1,4 @@
-// LINT_TAG AB79D7908497E6AFE753F60764AB463B0CC760F462AFE3898402477EC67E99AA
+// LINT_TAG 706D2183A7D055945D31EE4425094AC8624AB8593EB1EF095B24E4D03865496F
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -317,7 +317,7 @@ class dmProcessController extends ComponentController {
         this.createDm.risn = row.risn ? row.risn : null;
         this.createDm.poNumber = row.poNumber ? row.poNumber : null;
         this.createDm.poLine = row.lineNumber ? row.lineNumber : null;
-        this.createDm.releaseNum = row.releaseNum ? row.releaseNum : null;
+        this.createDm.releaseNum = row.releaseNum ? row.releaseNum : 0;
         this.createDocRevision();
     }
 
@@ -946,7 +946,10 @@ class dmProcessController extends ComponentController {
         }
     }
 
-    processDm(loginId) {
+    processDm(loginId, isUpdateButtonClicked) {
+        if (isUpdateButtonClicked) {
+            this.dmProcessValid.childCheckConfirmed = true;
+        }
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "dmsn":                    this.domain.dmData.dmRecord.dmsn,
@@ -995,7 +998,7 @@ class dmProcessController extends ComponentController {
                     //fill in child docs
                     let childDocsFailureList = [];
                     for (var i = 0;i < data.data.childDocsFailures.length;i++) {
-                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                        childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                     }
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
@@ -1059,7 +1062,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
+                            childDocsFailureList.push("\n" + data.data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.data.childDocsFailures[i].childErrMsg));
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());

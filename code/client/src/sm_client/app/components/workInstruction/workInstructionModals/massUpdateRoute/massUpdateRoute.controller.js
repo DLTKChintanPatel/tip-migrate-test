@@ -161,7 +161,7 @@ class MassUpdateRouteController {
                 "routingSequenceId": this.currentRouteCode.routingSequenceId,
                 "planNumber":        this.currentRouteCode.planNumber,
                 "planRevision":      this.currentRouteCode.planRevision,
-                "businessUnit":      this.userData.businessUnit
+                "businessUnit":      this.currentRouteCode.businessUnit ? this.currentRouteCode.businessUnit : this.userData.businessUnit
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {

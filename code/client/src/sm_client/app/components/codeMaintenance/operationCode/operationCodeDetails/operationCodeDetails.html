@@ -289,7 +289,7 @@
                     <label>{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.appliesToTc != 'T'" ng-true-value="'T'" ng-false-value="'F'"
+                    <input type="checkbox" style="margin-left: 35px;" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.appliesToTc != 'T'" ng-true-value="'T'" ng-false-value="'F'"
                     ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS, 'Limit_Access_to_Config_recs', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:16')" />
                     <label>{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
                 </div>

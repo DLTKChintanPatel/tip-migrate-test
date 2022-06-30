@@ -1,4 +1,4 @@
-// LINT_TAG 2CC7724087C674636B387B0BDF02EDF85EF9C3B40A11CE1930271BAB72742493
+// LINT_TAG 26ED50C4CFF3F01588B9D1EBC0E7154A24F64582076B390F5139F7BF5F26C3C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3407,6 +3407,10 @@ class DataService {
 
     getConfirmationChildNcSaving(params) {
         return this.doPut('nc/confirmChildNcSave', params);
+    }
+
+    getConfirmationChildNcSavingForDiscrepancy(params) {
+        return this.doPut('nc/confirmChildNcSaveforDiscrepancy', params);
     }
 
     saveNcDisposition(params) {
@@ -11095,6 +11099,14 @@ class DataService {
 
     checkWhoRespInternal(params) {
         return this.doPut('checkWhoRespInternal', params);
+    }
+
+    getExcludedLocationCodeList(params) {
+        return this.doPut('tcm/getExcludedLocationCodeList', params);
+    }
+
+    getParentAndChildBuList(params) {
+        return this.doPut('getParentAndChildBuList', params);
     }
 
     static factory($q, $http, restService) {

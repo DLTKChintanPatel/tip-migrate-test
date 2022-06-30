@@ -1,4 +1,4 @@
-// LINT_TAG D1038DC45207FE5E1E339EA4C80E31DA39A69FCAD3AB32B22F5D5C3A672BA9C4
+// LINT_TAG ABD7D0A42315E961412E28B59513099D6EC0A61690E06C2C3B1A655EC12C4682
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2715,7 +2715,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.autoScanOngoing = false;
             this.autoScans = [];
             this.showHideAutoScanPrompt(true);
-        } else {
+        } else if (!this.manualMode) {
             this.nextPage();
         }
     }

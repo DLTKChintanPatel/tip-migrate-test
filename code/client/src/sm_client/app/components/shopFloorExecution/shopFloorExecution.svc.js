@@ -1,4 +1,4 @@
-// LINT_TAG A982C33F2EE559BA2119A343F08FBD9C0E70350A2905EAFED13FC92F5F46C41C
+// LINT_TAG 1625FACFD507E3B844701702BC089CB69776116F2985692D7B1858432053A55A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1267,6 +1267,16 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment": "center",
+                "dataField": 'locatorId',
+                "caption":   lang.LOCATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locationDescription',
+                "caption":   lang.LOCATION_DESC
+            },
+            {
+                "alignment": "center",
                 "dataField": 'row',
                 "caption":   lang.ROW
             },
@@ -1295,6 +1305,7 @@ class ShopFloorExecutionService {
                 "dataField": 'lotNumber',
                 "caption":   lang.LOT_CODE
             },
+
             {
                 "alignment": "center",
                 "dataField": 'expirationDate',
@@ -1335,8 +1346,7 @@ class ShopFloorExecutionService {
                     let cellvalue = (data.commonStockFl === 'Y' || data.commonStockFl === true) ? true : false;
                     return cellvalue;
                 },
-            }
-
+            },
         ];
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2793C071869574203FEB2AB81C5960AFD4158DCC473ED0EA7B79168CE7286E06
+// LINT_TAG FA77B40B79E7720941C64EA1555AE236BDB5D3919458A03426E588F8000839E7
 'use strict';
 import $log from 'hlog';
 
@@ -545,6 +545,18 @@ class ncListService {
                 "dataField": 'ncQtyInsp',
                 "dataType":  'number',
                 "caption":   lang.INSPECTED_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncEndItemSn',
+                "dataType":  'string',
+                "caption":   lang.END_ITEM_SN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncModelNumber',
+                "dataType":  'string',
+                "caption":   lang.NC_MODEL_NUMBER
             }
         ];
         return columns;

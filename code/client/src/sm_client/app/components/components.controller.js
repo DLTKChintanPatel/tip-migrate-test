@@ -1,4 +1,4 @@
-// LINT_TAG 92D5AC0DB1B41B26609D2DF50BC79C7849B163A1E98849EB4C7C5A60E537CA0
+// LINT_TAG B012D85B15C1BB10C2490035456A7CA81961A239EDFD6123C9EBFE1E9811A61D
 /**
  * Base controller class
  */
@@ -158,6 +158,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
@@ -166,6 +169,9 @@ class ComponentController {
                 'max-height': '100%'
             });
         });
+        $('div.modal2').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
+        });
 
         $('div.modal3').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
@@ -173,6 +179,9 @@ class ComponentController {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
+        });
+        $('div.modal3').on('shown.bs.modal', function () {
+            $(document).off('focusin.modal');
         });
     }
 
@@ -3072,6 +3081,7 @@ class ComponentController {
     }
 
     getSFEUrlFromSFEMenuItem(menuItem) {
+        let sfeLoadUrl = "";
         for (let item of menuItem) {
             if (item.menuName != this.vari[0].SET_UP) {
                 sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
@@ -3185,6 +3195,48 @@ class ComponentController {
         } else {
             this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
         }
+    }
+
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages = [];
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            this.showWarningForOpStepList(warningMessages);
+            return false;
+        }
+        return true;
+    }
+
+    showWarningForOpStepList(warningMessages) {
+        let warningMessage = warningMessages[0];
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+            warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
+        }
+        this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
