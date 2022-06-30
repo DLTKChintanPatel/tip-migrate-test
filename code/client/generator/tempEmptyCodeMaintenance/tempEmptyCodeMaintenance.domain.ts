@@ -21,7 +21,7 @@ export class TempEmptyCodeMaintenanceDomain extends EventQueueService<TempEmptyC
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: { active: boolean; }; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +54,8 @@ export class TempEmptyCodeMaintenanceDomain extends EventQueueService<TempEmptyC
 
     clear () {
         this.queryData = {
-            active: true
+            active: true,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -159,7 +160,8 @@ export class TempEmptyCodeMaintenanceDomain extends EventQueueService<TempEmptyC
 
     clearQueryData(){
         this.queryData = {
-            active: true
+            active: true,
+            usingChildren : false
         };
     }
 

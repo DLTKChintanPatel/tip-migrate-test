@@ -58,7 +58,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   /**
    * The title that will be shown when hover
    */
-  @Input() title?: string;
+  @Input() elementTitle?: string;
   /**
    * The value of the date field. Two way binding supported.
    */

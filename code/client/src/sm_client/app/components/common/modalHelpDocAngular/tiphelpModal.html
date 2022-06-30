@@ -1,0 +1,35 @@
+
+<!-- --ignore-html-conversion -->
+<!--Modal For Help-->
+    <!-- <div class="modal" id="helpmodal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document"> -->
+            <ng-template #helpModal>
+            <div class="modal-content"  style="margin: 1px; padding: 1px;">
+                <div class="modal-header"  style="margin: 1px; padding: 15px;">
+                    <h3 class="modal-title" id="modalLabel" style="margin: 0px; padding: 0px;">
+                        {{modalName}} {{vari[0]?.INFORMATION}}
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="resetFocus()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </h3>
+                </div>
+                <div class="modal-body" style="margin: 1px; padding: 15px; padding-bottom: 9px;">
+                    <h4 style="margin: 0px; padding: 0px;">
+                        <div contenteditable="false" [innerHTML]="fileData"></div>
+                    </h4>
+                </div>
+                <div class="modal-footer">
+                    <div class="pull-left">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="resetFocus()">
+                            {{vari[0]?.CLOSE}}
+                        </button>
+                    </div>
+                    <button [disabled]="disableMoreInfoButton" id="moreInfoButton" type="button" class="btn btn-primary" data-dismiss="modal" (click)="openHelp()">
+                        {{vari[0]?.MORE_INFORMATION}}
+                    </button>
+                </div>
+            </div>
+        </ng-template>
+        <!-- </div>
+    </div> -->
+<!--End Modal-->

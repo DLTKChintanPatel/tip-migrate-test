@@ -6,7 +6,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title="{{vari[0].DETECTION_CONTROL}}">{{vari[0].DETECTION_CONTROL}}</label>
                     <input id="detectionControl" type="text" maxlength="255"
-                    [disabled]="domain.viewOnly || record.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                    [disabled]="readOnly || record.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                     class="form-control" [(ngModel)]="record.detectionControl" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" >
                 </div>
             </div>

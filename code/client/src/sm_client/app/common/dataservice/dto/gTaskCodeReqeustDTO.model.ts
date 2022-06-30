@@ -5,7 +5,7 @@ export interface GTaskCodeRequestDTO extends BaseRequestDTO {
     taskDesc?: string,
     taskPlanMtsn?: string,
     attachGrpTaskPlan?: number,
-    RStatus?: string,
+    rstatus?: string,
     businessUnit?: string,
     appliesToDM?: string,
     taskPlanCompletion?: string,

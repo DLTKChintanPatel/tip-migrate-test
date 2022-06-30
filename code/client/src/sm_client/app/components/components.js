@@ -1,4 +1,4 @@
-// LINT_TAG 828BC3BF5DDB65597F08202C1D922328ADD47E00B3C5C72B514BE3C4A6C4E6CC
+// LINT_TAG 9AA49ED205443CF75A4818DE7C201EDDA6C12BD43BF983DC0A5BF0D5F2D57317
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -210,8 +210,8 @@ import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
-import preventionControl from './codeMaintenance/preventionControl/preventionControl';
-import failureMode from './codeMaintenance/failureMode/failureMode';
+// import preventionControl from './codeMaintenance/preventionControl/preventionControl';
+// import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
@@ -437,8 +437,8 @@ export default angular.module('app.components', [
     fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,
-    preventionControl.name,
-    failureMode.name,
+    // preventionControl.name,
+    // failureMode.name,
     cmType.name,
     changeManagement.name,
     events.name,

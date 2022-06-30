@@ -1,10 +1,12 @@
 import { BaseInterface } from "./baseInterface.model";
 
-export class GTaskCode implements BaseInterface{
+export interface GTaskCode extends BaseInterface {
     taskCode?: string;
     taskDesc?: string;
     taskPlanMtsn?: number;
     attachGrpTaskPlan?: number;
+    RStatus?: string;
+    businessUnit?: string;
     appliesToDM?: string;
     taskPlanCompletion?: string;
     stringTaskPlanMtsn?: string;
@@ -16,7 +18,4 @@ export class GTaskCode implements BaseInterface{
     alwScheduleStatImpactApq?: string;
     appliesToCM?: string;
     taskApprovalRequired?: string;
-    RStatus?: string;
-    businessUnit?: string;
-    
 }

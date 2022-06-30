@@ -45,6 +45,9 @@ import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
 import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
+import { FailureModeModule } from "./failureMode/failureMode.module";
+import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
+import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 
 @NgModule({
   imports: [
@@ -92,7 +95,10 @@ import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPa
     CustomerTypeModule,
     AmPassFailCodeModule,
     MdTaskCodeModule,
-    DetectionControlModule
+    DetectionControlModule,
+    FailureModeModule,
+    ChangeClassificationModule,
+    PreventionControlModule
   ],
   entryComponents: []
 })

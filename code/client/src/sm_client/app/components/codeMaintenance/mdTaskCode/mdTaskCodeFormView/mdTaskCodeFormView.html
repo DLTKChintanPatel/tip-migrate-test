@@ -39,7 +39,7 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                            <input type="text" maxlength="50" class="form-control input-sm" value="{{mdTaskCodeFormViewService.angularDataService.dateToFrmtDateDetailedWithoutAmPm(record.dateModified)}}" readonly name="none"
+                            <input type="text" maxlength="50" class="form-control input-sm" value="{{mdTaskCodeFormViewService.angularDataService.dateToFrmtDateDetailedWithoutAmPm(dateModified)}}" readonly name="none"
                             autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:4')" >
                         </div>
                     </div>
@@ -50,22 +50,19 @@
         <div class="row">
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input id="appliesToDmViewer" type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly" [(ngModel)]="record.appliesToDM" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')">
+                    <dx-check-box id="appliesToDmViewer" [(value)]="record.appliesToDM" (onValueChanged)="checkBoxHelper($event)" [disabled]="readOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')"></dx-check-box>
                     <label [attr.title]="vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT">{{vari[0].APPLIES_TO_DM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input id="appliesToCmViewer" type="checkbox" (change)="appliesToCMChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly" [(ngModel)]="record.appliesToCM">
+                    <dx-check-box id="appliesToCmViewer" [(value)]="record.appliesToCM" (onValueChanged)="checkBoxHelper($event)" [disabled]="readOnly"></dx-check-box>
                     <label [attr.title]="vari[0].APPLIES_TO_CHANGE_MANAGEMENT">{{vari[0].APPLIES_TO_CM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input id="appliesToApqViewer" type="checkbox" (change)="appliesToAPQChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly" [(ngModel)]="record.appliesToAPQ" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')">
+                    <dx-check-box id="appliesToApqViewer" [(value)]="appliesToAPQ" (onValueChanged)="appliesToAPQChanged($event)" [disabled]="readOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')"></dx-check-box>
                     <label [attr.title]="vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY">{{vari[0].APPLIES_TO_APQ}}</label>
                 </div>
             </div>
@@ -99,29 +96,25 @@
                         <div class="col-md-12 col-sm-12 padding-0">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <input id="header" type="checkbox" (change)="headerChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly || !record.appliesToAPQ" [(ngModel)]="record.header">
+                                    <dx-check-box id="header" [(value)]="record.header" [disabled]="readOnly || !record.appliesToAPQ" (onValueChanged)="headerChanged($event)"></dx-check-box>
                                     <label [attr.title]="vari[0].HEADER">{{vari[0].HEADER}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <input id="riskAssesmentRequired" type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly || !record.appliesToAPQ || record.header" [(ngModel)]="record.riskAssesmentRequired">
+                                    <dx-check-box id="riskAssesmentRequired" [(value)]="riskAssesmentRequired" [disabled]="readOnly || !record.appliesToAPQ || record.header" (onValueChanged)="checkBoxHelper($event)"></dx-check-box>
                                     <label [attr.title]="vari[0].RISK_ASSESMENT_REQUIRED">{{vari[0].RISK_ASSESMENT_REQUIRED}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <input id="alwScheduleStatImpactApq" type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly || !record.appliesToAPQ" [(ngModel)]="record.alwScheduleStatImpactApq">
+                                    <dx-check-box id="alwScheduleStatImpactApq" [(value)]="alwScheduleStatImpactApq" [disabled]="readOnly || !record.appliesToAPQ"  (onValueChanged)="checkBoxHelper($event)"></dx-check-box>
                                     <label [attr.title]="vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS">{{vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <input id="taskApprovalRequired" type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                        disabled="readOnly || !record.appliesToAPQ || record.header" [(ngModel)]="record.taskApprovalRequired">
+                                    <dx-check-box id="taskApprovalRequired" [(value)]="taskApprovalRequired" [disabled]="readOnly || !record.appliesToAPQ || record.header" (onValueChanged)="checkBoxHelper($event)"></dx-check-box>
                                     <label [attr.title]="vari[0].TASK_APPROVAL_REQUIRED">{{vari[0].TASK_APPROVAL_REQUIRED}}</label>
                                 </div>
                             </div>
@@ -129,6 +122,22 @@
                     </fieldset>
                 </div>
             </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>{{vari[0].TASK_INSTRUCTIONS}}</label>
+                    <dx-html-editor #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly"></dx-html-editor>
+                </div>
+            </div>
+            <!-- <div class="row">
+                <div class="col-md-6 col-sm-12" style="height:24px;">
+                    <tip-attachment-bar #taskAttachments
+                        [vari]="vari"
+                        [(settings)]="tasksAttachSettings"
+                        (saveAttachmentGrp)="taskAttachmentSaveEvent($event)">
+                    </tip-attachment-bar>
+                </div>
+            </div> -->
         </div>
     </div>
 </tip-code-maintenance-form-view>

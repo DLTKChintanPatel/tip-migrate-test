@@ -65,8 +65,6 @@ export class DetectionControlQuery extends BaseComponentController implements On
                 } else {
                     this.domain.queryData.activeQuery = this.domain.queryData.active;
                     this.domain.originalGridData = data?.detectionControlList;
-                    // this.domain.currentRecordIndex = null;
-                    // this.domain.currentSelectedRecord = null;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });

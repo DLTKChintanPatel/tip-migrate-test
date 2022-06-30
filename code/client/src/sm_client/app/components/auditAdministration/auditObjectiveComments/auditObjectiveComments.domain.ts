@@ -36,7 +36,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmObjectiveComments398';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.auditobjectivecomments", "AUDIT_OBJECTIVE_COMMENTS");
         this.clear();
