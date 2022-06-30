@@ -1,4 +1,4 @@
-// LINT_TAG 23B84C041574D41C9AC7FED375B3537E6483BC4413B22A872F6FC446646A59F8
+// LINT_TAG ADF7F40563C94EAEC10257AECA1CC5547F3C670996E5FC99A985D6ED1E71ED1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,7 +77,7 @@ public class StgRoutingDAO extends BaseDAO{
         
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", childParentBuList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+//        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("routeCode", routeCode));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
@@ -111,18 +111,24 @@ public class StgRoutingDAO extends BaseDAO{
         }
         
         if (Objects.isNull(routing)) {
-            routing = new GRouteCode();
-            routing.setRouteCode(routeCode);
-            routing.setRoutingSequenceId(routingSequenceId);
-            routing.setRouteNumber(routeNumber);
-            routing.setRouteRev(1);  // new route
-            routing.setBusinessUnit(currentBu);
-            routing.setRStatus("A");
-            routing.setPlanNumber(0L);
-            routing.setPlanRevision(0L);
-            routing.setRouteType("S");
-            routing.setRouteReleased("T");
+             routing = initializeRouting(routeCode, routingSequenceId,routeNumber, currentBu);
         }
+        return routing;
+    }
+
+    public GRouteCode initializeRouting(String routeCode, Long routingSequenceId, long routeNumber,  String currentBu){
+        GRouteCode   routing = new GRouteCode();
+        routing.setRouteCode(routeCode);
+        routing.setRoutingSequenceId(routingSequenceId);
+        routing.setRouteNumber(routeNumber);
+        routing.setRouteRev(1);  // new route
+        routing.setBusinessUnit(currentBu);
+        routing.setRStatus("A");
+        routing.setPlanNumber(0L);
+        routing.setPlanRevision(0L);
+        routing.setRouteType("S");
+        routing.setRouteReleased("T");
+
         return routing;
     }
 
