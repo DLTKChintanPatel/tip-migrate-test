@@ -1,4 +1,4 @@
-// LINT_TAG 6BB4A6EB59D2698DFC1DA40C20F504AFDE9D59D2F232A6F2F7489B597DBEE32A
+// LINT_TAG 66D04D7C461C108327A2A81E0121E4EF96D9CE601AA1A346E6939042F54235CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,9 +172,11 @@ public class WorkOrderController {
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request) {
         WorkOrderOperationsListResponseDTO response = null;
         try {
+            logger.error("TWJ-8149: Started Fetching Operation List.");
             if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
                 response = workOrderService.getWorkOrderOperationsList(request);
             }
+            logger.error("TWJ-8149: Completed Fetching Operation List.");
         } catch (Throwable th) {
             response = new WorkOrderOperationsListResponseDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -422,9 +424,11 @@ public class WorkOrderController {
     public WoOpStepRelResponseDTO getWoOpStepRel ( @RequestBody WoOpStepRelRequestDTO req ) {
         WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
         try {
+            logger.error("TWJ-8149: Started API call from MD Work Order.");
             if (req != null) {
                 response = workOrderService.getWoOpStepRel( req );
             }
+            logger.error("TWJ-8149: End API call from MD Work Order.");
         } catch ( Exception e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
