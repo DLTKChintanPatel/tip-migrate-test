@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { DetectionControlQueryService } from './detectionControlQuery.service';
@@ -27,8 +28,8 @@ export class DetectionControlQuery extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(detectionControlQueryService: DetectionControlQueryService, dataService: DataService, 
-        detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("detectionControlQuery", dataService, uiRouter, detectionControlDomain, rootScope);
+        detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("detectionControlQuery", dataService, uiRouter, detectionControlDomain, tipSharedService);
         
         this.detectionControlQueryService = detectionControlQueryService;
         this.dataService = dataService;

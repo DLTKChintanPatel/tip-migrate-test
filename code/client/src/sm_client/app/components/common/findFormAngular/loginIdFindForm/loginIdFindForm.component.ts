@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
@@ -37,8 +38,8 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService,
-                uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-	    super("loginIdFindForm", dataService, uiRouter, null, rootScope );
+                uiRouter : UIRouter, tipSharedService: TipSharedService) {
+	    super("loginIdFindForm", dataService, uiRouter, null, tipSharedService);
 		this.findFormData = {}
         this.dataService = dataService;
         this.userData = dataService.getUser().getUserData();

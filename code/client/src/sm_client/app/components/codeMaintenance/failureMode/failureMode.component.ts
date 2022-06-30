@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -27,8 +28,8 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
 
     constructor(failureModeService: FailureModeService, dataService: DataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("failureMode", dataService, uiRouter, failureModeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("failureMode", dataService, uiRouter, failureModeDomain, tipSharedService);
 
         this.domain = failureModeDomain;
         this.dataService = dataService;

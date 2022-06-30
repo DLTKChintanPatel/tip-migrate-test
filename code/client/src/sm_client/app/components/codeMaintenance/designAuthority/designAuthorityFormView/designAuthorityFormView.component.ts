@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { UIRouter } from "@uirouter/angular";
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,21 +26,19 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
     vari: any[];
     record: GDesignAuthority;
     newRecord: GDesignAuthority;
     readOnly: boolean;
 
-    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('designAuthorityFormView', dataService, uiRouter, designAuthorityDomain, rootScope);
+    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('designAuthorityFormView', dataService, uiRouter, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityFormViewService = designAuthorityFormViewService;
         this.dataService = dataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
         this.vari = this.dataService.languageObject;
 
         this.setCurrentRecord();

@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -27,8 +28,8 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("countryCode", dataService, uiRouter, countryCodeDomain, tipSharedService);
 
         this.domain = countryCodeDomain;
         this.dataService = dataService;
@@ -38,7 +39,7 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        if (!rootScope.previousState.name.includes("app.codemaintenance.countrycode")) {
+        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.countrycode")) {
             this.domain.clear();
         }
     }

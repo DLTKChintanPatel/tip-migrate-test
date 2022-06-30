@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { FailureModeQueryService } from './failureModeQuery.service';
@@ -27,8 +28,8 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(failureModeQueryService: FailureModeQueryService, dataService: DataService, 
-        failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("failureModeQuery", dataService, uiRouter, failureModeDomain, rootScope);
+        failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("failureModeQuery", dataService, uiRouter, failureModeDomain, tipSharedService);
         
         this.failureModeQueryService = failureModeQueryService;
         this.dataService = dataService;

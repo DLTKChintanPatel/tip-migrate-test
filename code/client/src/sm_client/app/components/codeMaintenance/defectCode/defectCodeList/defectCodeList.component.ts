@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { DefectCodeListService } from './defectCodeList.service';
 import { DefectCodeDomain } from '../defectCode.domain';
@@ -37,8 +38,8 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
 
     constructor(defectCodeListService: DefectCodeListService, dataService: DataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("defectCodeList", dataService, uiRouter, defectCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("defectCodeList", dataService, uiRouter, defectCodeDomain, tipSharedService);
         
         this.defectCodeListService = defectCodeListService;
         this.domain = defectCodeDomain;

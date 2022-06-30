@@ -3,6 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { EndUsePartModelService } from './endUsePartModel.service'
 import { EndUsePartModelCommonController } from './endUsePartModelCommon.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -23,8 +24,8 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
 
     constructor(endUsePartModelService: EndUsePartModelService, dataService: DataService,
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("endUsePartModel", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("endUsePartModel", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         this.domain = endUsePartModelDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -32,7 +33,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

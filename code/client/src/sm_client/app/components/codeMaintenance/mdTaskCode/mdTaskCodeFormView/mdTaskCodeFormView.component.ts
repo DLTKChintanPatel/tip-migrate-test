@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild, ViewChildren } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { MdTaskCodeFormViewService } from './mdTaskCodeFormView.service';
@@ -55,8 +56,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     commentChanged: boolean;
     constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, dataService: DataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdTaskCodeFormView", dataService, uiRouter, mdTaskCodeDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("mdTaskCodeFormView", dataService, uiRouter, mdTaskCodeDomain, tipSharedService)
 
         this.mdTaskCodeFormViewService = mdTaskCodeFormViewService;
         this.domain = mdTaskCodeDomain;

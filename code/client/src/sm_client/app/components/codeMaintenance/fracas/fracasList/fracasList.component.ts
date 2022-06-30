@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { gridDoubleClick } from './../../../grid/grid.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
@@ -36,8 +37,8 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(fracasListService: FracasListService, dataService: DataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("fracasList", dataService, uiRouter, fracasDomain, messageDialogBoxService, rootScope);
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("fracasList", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasListService = fracasListService;
         this.domain = fracasDomain;
 

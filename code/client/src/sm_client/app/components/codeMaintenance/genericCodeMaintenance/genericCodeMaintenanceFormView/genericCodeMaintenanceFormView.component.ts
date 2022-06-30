@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,8 +29,8 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     newRecord: any;
     readOnly: boolean;
 
-    constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("genericCodeMaintenanceFormView", dataService, uiRouter, rootScope)
+    constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericCodeMaintenanceFormView", dataService, uiRouter, tipSharedService);
 
         this.dataService = dataService;
 
@@ -40,10 +41,6 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
 
     ngOnInit(): void {
         super.onInit(this.domain);
-
-        if (!this.domain.isBuIndependent() && this.domain.getCurrentSelectedRecord() && this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit) {
-            this.domain.setViewOnly(true);
-        }
 
         if (this.domain.isNewRecord()) {
             this.changeRecordTo(this.domain.getNewRecord(this.userData));

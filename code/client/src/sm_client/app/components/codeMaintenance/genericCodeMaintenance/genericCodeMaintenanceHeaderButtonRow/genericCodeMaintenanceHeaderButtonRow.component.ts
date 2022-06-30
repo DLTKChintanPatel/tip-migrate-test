@@ -2,12 +2,14 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
+import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
@@ -24,13 +26,38 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(dataService: DataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, @Inject('$rootScope') rootScope: any) {
-        super("codeMaintenanceHeaderButtonRow", dataService, uiRouter, rootScope);
+    constructor(dataService: DataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super("codeMaintenanceHeaderButtonRow", dataService, uiRouter, tipSharedService);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit(this.domain);
+    }
+
+    checkBusinessUnit() {
+        return (!this.domain.isBuIndependent() && this.domain?.getCurrentSelectedRecord()?.businessUnit && this.domain?.getCurrentSelectedRecord()?.businessUnit != this.userData?.businessUnit);
+    }
+
+    isNewDisable() {
+        return this.domain.isRecordEdited() || this.domain.isViewOnly();
+    }
+    
+    isDeleteDisable() {
+        return this.domain.isRecordEdited() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+            || this.checkBusinessUnit();
+    }
+    
+    isSaveDisable() {
+        return !this.domain.isRecordEdited() || this.domain.isViewOnly();
+    }
+    
+    isCancelDisable() {
+        return !this.domain.isRecordEdited();
+    }
+    
+    isReactiveDisable() {
+        return this.domain.isViewOnly() || this.checkBusinessUnit();
     }
 
 	prevRecord() {

@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
  import {UIRouter} from '@uirouter/angular';
 import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
@@ -6,8 +7,8 @@ import BaseComponentController from '../../baseComponent.controller';
  
 export class CorrectiveActionCodeCommonController extends BaseComponentController {
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, correctiveActionCodeDomain: CorrectiveActionCodeDomain, rootScope: any) {
-        super(name, dataService, uiRouter, correctiveActionCodeDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
     }
 
     navToListTab() {

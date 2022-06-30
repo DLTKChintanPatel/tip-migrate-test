@@ -2,6 +2,7 @@
 'use strict';
 import {ExportClassificationCommonController} from "./exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -21,8 +22,8 @@ export class ExportClassification extends ExportClassificationCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor(exportClassificationService: ExportClassificationService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('exportClassification', dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('exportClassification', dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationService = exportClassificationService;
         this.domain = exportClassificationDomain;
         this.dataService = dataService;

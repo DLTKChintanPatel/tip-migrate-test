@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationDetailsService } from './titleOccupationDetails.service';
@@ -36,9 +37,9 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
 
     constructor(titleOccupationDetailsService: TitleOccupationDetailsService, dataService: DataService,
         titleOccupationDomain: TitleOccupationDomain, titleOccupationService: TitleOccupationService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("titleOccupationDetails", dataService, uiRouter, titleOccupationDomain, rootScope)
+        super("titleOccupationDetails", dataService, uiRouter, titleOccupationDomain, tipSharedService)
         
         this.titleOccupationDetailsService = titleOccupationDetailsService;
         this.titleOccupationService = titleOccupationService;

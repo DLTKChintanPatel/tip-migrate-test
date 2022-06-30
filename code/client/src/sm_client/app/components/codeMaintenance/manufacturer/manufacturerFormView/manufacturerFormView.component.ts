@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
@@ -32,8 +33,8 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
     constructor(manufacturerFormViewService: ManufacturerFormViewService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super("manufacturerFormView", dataService, uiRouter, manufacturerDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("manufacturerFormView", dataService, uiRouter, manufacturerDomain, tipSharedService);
     
         this.manufacturerFormViewService = manufacturerFormViewService;
         this.dataService = dataService;

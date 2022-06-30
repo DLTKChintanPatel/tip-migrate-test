@@ -1,6 +1,7 @@
 // LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
 'use strict';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -23,8 +24,8 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     uiRouter: UIRouter;
     vari: any[];
     constructor(departmentQueryService: DepartmentQueryService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentquery", dataService, uiRouter, departmentDomain, messageDialogBoxService, rootScope)
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("departmentquery", dataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentQueryService = departmentQueryService;
         this.domain = departmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;

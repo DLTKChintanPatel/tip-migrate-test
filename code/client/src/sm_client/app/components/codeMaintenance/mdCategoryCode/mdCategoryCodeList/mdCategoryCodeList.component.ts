@@ -3,6 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -41,8 +42,8 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(mdCategoryCodeListService: MDCategoryCodeListService, dataService: DataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdCategoryCodeList", mdCategoryCodeListService,dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdCategoryCodeList", mdCategoryCodeListService,dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.mdCategoryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
         this.mdCategoryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
         this.mdCategoryCodeListService = mdCategoryCodeListService;
@@ -58,7 +59,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
         });

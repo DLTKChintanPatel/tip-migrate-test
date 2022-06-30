@@ -9,6 +9,7 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
 import { GPlanningApprovalType } from 'src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model';
@@ -56,9 +57,9 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-		uiRouter: UIRouter, @Inject('$rootScope') rootScope: any, private messageDialogBoxService: MessageDialogBoxService) {
+		uiRouter: UIRouter, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
 
-		super("planningApprovalTypeFormView", dataService, uiRouter, planningApprovalTypeDomain, rootScope);
+		super("planningApprovalTypeFormView", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
 
 		this.readOnly = this.domain.screenIsViewOnly;
 

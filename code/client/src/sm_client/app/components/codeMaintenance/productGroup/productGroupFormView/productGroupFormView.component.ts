@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,11 +24,10 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     productGroupFormViewService: ProductGroupFormViewService;
     domain: ProductGroupDomain;
     record: ChProductGroup;
-    rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupFormViewService: ProductGroupFormViewService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('productGroupFormView', dataService, uiRouter, productGroupDomain, rootScope);
+    constructor(productGroupFormViewService: ProductGroupFormViewService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('productGroupFormView', dataService, uiRouter, productGroupDomain, tipSharedService);
 
         this.productGroupFormViewService = productGroupFormViewService;
         this.domain = productGroupDomain;

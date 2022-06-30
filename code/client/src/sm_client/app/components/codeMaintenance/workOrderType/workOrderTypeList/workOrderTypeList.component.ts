@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { gridDoubleClick } from './../../../grid/grid.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -35,8 +36,8 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     workOrderTypeGridHelper: GridHelper;
     workOrderTypeGridDataSource: TipGridDataSource<any>;
     constructor(workOrderTypeListService: WorkOrderTypeListService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeList", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("workOrderTypeList", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
 
         this.workOrderTypeListService = workOrderTypeListService;
         this.dataService = dataService;

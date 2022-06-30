@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { DetectionControlFormViewService } from './detectionControlFormView.service';
@@ -31,8 +32,8 @@ export class DetectionControlFormView extends BaseComponentController implements
 
     constructor(detectionControlFormViewService: DetectionControlFormViewService, dataService: DataService,
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("detectionControlFormView", dataService, uiRouter, detectionControlDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("detectionControlFormView", dataService, uiRouter, detectionControlDomain, tipSharedService);
 
         this.detectionControlFormViewService = detectionControlFormViewService;
         this.domain = detectionControlDomain;

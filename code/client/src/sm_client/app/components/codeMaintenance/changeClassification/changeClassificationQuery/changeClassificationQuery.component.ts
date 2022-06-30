@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { ChangeClassificationQueryService } from './changeClassificationQuery.service';
@@ -28,8 +29,8 @@ export class ChangeClassificationQuery extends BaseComponentController implement
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(changeClassificationQueryService: ChangeClassificationQueryService, dataService: DataService, 
-        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeClassificationQuery", dataService, uiRouter, changeClassificationDomain, rootScope);
+        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeClassificationQuery", dataService, uiRouter, changeClassificationDomain, tipSharedService);
         
         this.changeClassificationQueryService = changeClassificationQueryService;
         this.dataService = dataService;

@@ -6,6 +6,7 @@ import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FactoryCodeListService } from './factoryCodeList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -36,8 +37,8 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(factoryCodeListService: FactoryCodeListService, dataService: DataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('factoryCodeList', dataService, uiRouter, factoryCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('factoryCodeList', dataService, uiRouter, factoryCodeDomain, tipSharedService);
         
         this.factoryCodeListService = factoryCodeListService;
         this.dataService = dataService;

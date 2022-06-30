@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 import BaseComponentController from "../../baseComponent.controller";
 
@@ -7,8 +8,8 @@ import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 export class PartCriticalityCodeCommonController extends BaseComponentController {
     domain: PartCriticalityCodeDomain;
     
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, partCriticalityCodeDomain: PartCriticalityCodeDomain, rootScope: any) {
-        super(name, dataService, uiRouter, partCriticalityCodeDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, partCriticalityCodeDomain: PartCriticalityCodeDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.domain = partCriticalityCodeDomain;
     }

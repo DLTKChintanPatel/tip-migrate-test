@@ -3,6 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { SubscriptionIdentifierDomain } from './subscriptionIdentifier.domain';
@@ -21,8 +22,8 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
     uiRouter: UIRouter;
     
     constructor(subscriptionIdentifierService: SubscriptionIdentifierService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('subscriptionIdentifier', dataService, uiRouter, subscriptionIdentifierDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('subscriptionIdentifier', dataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.dataService = dataService;
         this.domain = subscriptionIdentifierDomain;

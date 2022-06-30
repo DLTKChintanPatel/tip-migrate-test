@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import { UIRouter } from '@uirouter/angular';
@@ -26,8 +27,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     vari: any[];
     constructor(factoryCodeService: FactoryCodeService, dataService: DataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('factoryCode', dataService, uiRouter, factoryCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('factoryCode', dataService, uiRouter, factoryCodeDomain, tipSharedService);
 
             this.factoryCodeService = factoryCodeService;
             this.dataService = dataService;

@@ -12,6 +12,7 @@ import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRow
 import { getTreeListInstance } from './components/treeList/treeList.controller';
 import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
 import { runMultiClock } from './components/common/sfeClock/sfeClock.controller';
+import { environment } from '../../environments/environment';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -6746,6 +6747,9 @@ class AppController extends ComponentController {
         let helpDocRoot = "../../tipqa-help";
         if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        if (!environment.production) {
+            helpDocRoot = environment.nonProductionHelpDocRoot;
         }
         window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
     }

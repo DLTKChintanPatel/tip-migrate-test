@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {RecordLockDomain} from '../recordLock.domain';
@@ -37,8 +38,8 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(recordLockListService: RecordLockListService, dataService: DataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('recordLockList', dataService, uiRouter, recordLockDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('recordLockList', dataService, uiRouter, recordLockDomain, tipSharedService);
         
         this.recordLockListService = recordLockListService;
         this.dataService = dataService;

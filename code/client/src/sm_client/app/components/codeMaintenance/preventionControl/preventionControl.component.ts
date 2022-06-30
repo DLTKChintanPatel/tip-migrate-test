@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -27,8 +28,8 @@ export class PreventionControl extends BaseComponentController implements OnInit
 
     constructor(preventionControlService: PreventionControlService, dataService: DataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("preventionControl", dataService, uiRouter, preventionControlDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("preventionControl", dataService, uiRouter, preventionControlDomain, tipSharedService);
 
         this.domain = preventionControlDomain;
         this.dataService = dataService;

@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import PartGroupDomain from "../partGroup.domain";
@@ -27,8 +28,8 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
     warningMessOkClickAction: any;
     constructor(partGroupFormViewService: PartGroupFormViewService, dataService: DataService,
         partGroupDomain: PartGroupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-            super('partGroupFormView', dataService, uiRouter, partGroupDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            super('partGroupFormView', dataService, uiRouter, partGroupDomain, tipSharedService);
 
             this.partGroupFormViewService = partGroupFormViewService;
             this.dataService = dataService;

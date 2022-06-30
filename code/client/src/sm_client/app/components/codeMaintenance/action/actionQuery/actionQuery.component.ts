@@ -3,6 +3,7 @@
 
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { ActionQueryService } from './actionQuery.service';
@@ -29,8 +30,8 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(actionQueryService: ActionQueryService, dataService: DataService, 
-        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("actionQuery", dataService, uiRouter, actionDomain, rootScope);
+        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("actionQuery", dataService, uiRouter, actionDomain, tipSharedService);
         
         this.actionQueryService = actionQueryService;
         this.dataService = dataService;

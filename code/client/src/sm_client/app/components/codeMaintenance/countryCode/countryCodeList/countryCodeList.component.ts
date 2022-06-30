@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { CountryCodeListService } from './countryCodeList.service';
 import {CountryCodeDomain, CountryCodeDomainEventTypes} from '../countryCode.domain';
@@ -28,8 +29,8 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
 
     constructor(countryCodeListService: CountryCodeListService, dataService: DataService,
         countryCodeDomain: CountryCodeDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("countryCodeList", dataService, uiRouter, countryCodeDomain, tipSharedService);
 
         this.countryCodeListService = countryCodeListService;
 

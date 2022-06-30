@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -26,8 +27,8 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
 
     constructor(criteriaStatusService: CriteriaStatusService, dataService: DataService,
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("criteriaStatus", dataService, uiRouter, criteriaStatusDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("criteriaStatus", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.domain = criteriaStatusDomain;
         this.dataService = dataService;
@@ -37,7 +38,7 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        if (!rootScope.previousState.name.includes("app.codemaintenance.criteriastatus")) {
+        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.criteriastatus")) {
             this.domain.clear();
         }
     }

@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,11 +24,10 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     criteriaClassificationFormViewService: CriteriaClassificationFormViewService;
     domain: CriteriaClassificationDomain;
     record: GClassCode;
-    rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('criteriaClassificationFormView', dataService, uiRouter, criteriaClassificationDomain, rootScope);
+    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('criteriaClassificationFormView', dataService, uiRouter, criteriaClassificationDomain, tipSharedService);
        
         this.criteriaClassificationFormViewService = criteriaClassificationFormViewService;
         this.domain = criteriaClassificationDomain;

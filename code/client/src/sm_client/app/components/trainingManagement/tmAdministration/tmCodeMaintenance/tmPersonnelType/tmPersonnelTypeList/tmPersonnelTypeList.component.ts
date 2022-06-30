@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../../common/dataservice/dataService';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -36,8 +37,8 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     
 
 
-    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any ) {
-        super('tmPersonnelTypeList', dataService, uiRouter, tmPersonnelTypeDomain, rootScope);
+    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+        super('tmPersonnelTypeList', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
         
 
         this.tmPersonnelTypeListService = tmPersonnelTypeListService;

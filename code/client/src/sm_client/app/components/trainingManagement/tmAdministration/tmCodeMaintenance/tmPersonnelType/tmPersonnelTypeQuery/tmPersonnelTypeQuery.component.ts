@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  TmPersonnelTypeQueryService } from './tmPersonnelTypeQuery.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../../common/dataservice/dataService';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -21,14 +22,14 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
 
    
-    constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('tmPersonnelTypeQueryService', dataService, uiRouter, tmPersonnelTypeDomain, rootScope);
+    constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('tmPersonnelTypeQueryService', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
       
         this.tmPersonnelTypeQueryService = tmPersonnelTypeQueryService;
         this.domain = tmPersonnelTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
     }
