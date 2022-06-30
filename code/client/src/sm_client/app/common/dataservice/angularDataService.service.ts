@@ -434,6 +434,8 @@ import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdate
 import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
 import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
 import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
+import { SkillClassificationUpdateRequestDTO } from './dto/skillClassificationUpdateRequestDTO.model';
+import { SkillClassificationUpdateResponseDTO } from './dto/skillClassificationUpdateResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1795,6 +1797,10 @@ export class AngularDataService {
         return this.doPut<RecordLockFindFormResponseDTO>('find/recordLock', params).pipe(
             map(response => response.body)
         );
+    }
+
+    saveUpdateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
+        return this.doPut<SkillClassificationUpdateResponseDTO>('cm/updateSaveSkillClassification', params);
     }
 }
 

@@ -171,6 +171,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // FME > Prevention Control List Grid
   PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
   PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
+
+  //TM > Skill Classification
+  TM_SKILL_CLASSIFICATION_GRID_CONTAINER = "tmSkillClassificationListGridContainer",
+  TM_SKILL_CLASSIFICATION_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName",
+
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -1,4 +1,4 @@
-// LINT_TAG 2F5A66732B435F69AFC1E1626A673A0C82CA5B9FA487C8A30DC077BB0529C1F
+// LINT_TAG A78B368198286A7BDB9B340D5FFC2ACF60FAFB32CC0E308B366F65927506F3F9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3526,8 +3526,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmGInspSkillClass575'),
                                         "name":       lang.SKILL_CLASSIFICATION,
-                                        "url":        "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
-                                        "parentName": "app.trainingmanagement.tmskillclassification",
+                                        "url":        "app.codemaintenance.tmskillclassification.tmskillclassificationquery",
+                                        "parentName": "app.codemaintenance.tmskillclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmGInspSkillClass575 ? this.userData.menuAccessMap.TMfrmGInspSkillClass575.accessType : "N"
                                     },
                                     {

@@ -1,4 +1,4 @@
-// LINT_TAG A4506B395BD286D74606CBA8851F688D818F7F9EA58FBC5639CB3516F98EDD4D
+// LINT_TAG 27F6FDE3CED055B9A800B208251CD0F9F27331273FA3FBF5757107E8E60125AF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,6 @@ import trainingManagementService from './trainingManagement.svc';
 import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
-import tmSkillClassification from './tmAdministration/tmCodeMaintenance/tmSkillClassification/tmSkillClassification';
 import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
 import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
 import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
@@ -34,7 +33,6 @@ let trainingManagementComponent = function () {
 let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
-    tmSkillClassification.name,
     tmTrainingMethod.name,
     tmSurveyFollowUpFreq.name,
     tmRoomSetup.name,
