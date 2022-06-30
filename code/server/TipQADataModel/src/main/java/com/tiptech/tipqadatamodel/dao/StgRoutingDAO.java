@@ -1,4 +1,4 @@
-// LINT_TAG D261C85BCF186A4DC3FAC0729FA2326807F26AE60CB205A18C934A144C9833
+// LINT_TAG 23B84C041574D41C9AC7FED375B3537E6483BC4413B22A872F6FC446646A59F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,13 +70,13 @@ public class StgRoutingDAO extends BaseDAO{
         return response;
     }
     
-    public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber,  String businessUnit, String mrpRouteRev, String alternate){
+    public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber, String currentBu, String mrpRouteRev, String alternate, List<String> childParentBuList){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
 //                .setProjection(Projections.max("routeRev"));
         
         Criteria cr = session.createCriteria(GRouteCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", childParentBuList));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("routeCode", routeCode));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
@@ -96,8 +96,19 @@ public class StgRoutingDAO extends BaseDAO{
             cr.add(Restrictions.isNull("alternate"));
         }
         cr.addOrder(Order.desc("routeRev"));
-        cr.setMaxResults(1);
-        GRouteCode routing = (GRouteCode) cr.uniqueResult();
+
+       List<GRouteCode> routingList =  cr.list();
+
+        GRouteCode routing = null;
+        if (!Objects.isNull(routingList) && !routingList.isEmpty()) {
+            routing = routingList.get(0);
+            for (GRouteCode gRoute: routingList) {
+                if (currentBu.equals(gRoute.getBusinessUnit())) {
+                    routing = gRoute;
+                    break;
+                }
+            }
+        }
         
         if (Objects.isNull(routing)) {
             routing = new GRouteCode();
@@ -105,7 +116,7 @@ public class StgRoutingDAO extends BaseDAO{
             routing.setRoutingSequenceId(routingSequenceId);
             routing.setRouteNumber(routeNumber);
             routing.setRouteRev(1);  // new route
-            routing.setBusinessUnit(businessUnit);
+            routing.setBusinessUnit(currentBu);
             routing.setRStatus("A");
             routing.setPlanNumber(0L);
             routing.setPlanRevision(0L);

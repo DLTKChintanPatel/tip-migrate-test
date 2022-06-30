@@ -1,4 +1,4 @@
-// LINT_TAG 8A665135195F68C3EC516830E95A55AA0A5112B1F2D28F67A3C78153482F0B5C
+// LINT_TAG 35F72FB20CD5E9DD2DE02674FBEC476E69C59006511747E81311947FF4CE1CD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5671,6 +5671,7 @@ public class InterfaceToTipQaDataService {
             }
 
             Collections.sort(stgRoutingList, StgRouting.routingAgentRecordComparator);
+            List<String> childParentbuList = businessUnitService.getChildParentBusinessUnitList( businessUnit );
 
             for (StgRouting stgRouting : stgRoutingList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -5690,7 +5691,16 @@ public class InterfaceToTipQaDataService {
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),
                         routeNumber,
                         businessUnit, stgRouting.getMrpRouteRev(),
-                        stgRouting.getAlternate());
+                        stgRouting.getAlternate(), childParentbuList);
+                boolean routeCodeExistInOtherBu = !(businessUnit.equals(gRouting.getBusinessUnit())) && "A".equals(gRouting.getRStatus());
+                if(routeCodeExistInOtherBu){
+                    stgRouting.setrStatus("E");
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "A duplicate Routing exists in the database", logs);
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), "A duplicate Routing exists in the database", stgRouting);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgRouting, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                    stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
+                    continue;
+                }
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(
                         stgRouting.getRouteCode(),
                         routeNumber,
