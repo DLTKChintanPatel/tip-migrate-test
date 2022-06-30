@@ -387,7 +387,15 @@ public class WorkOrderService {
         // Update route revision
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
+        logger.error("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
+        logger.error("TWJ-8149: Completed Fetching Operation List.");
+        logger.error("TWJ-8149: Total Record Fetched: " + resultList.size());
+        if(!isNull(resultList) && resultList.size() > 0) {
+            for(WorkOrderOperationsResponseDTO opStep: resultList) {
+                logger.error("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
+            }
+        }
 //        if(resultList != null && resultList.size() > 0){
 //            resultList = resultList.stream()
 //                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
@@ -581,6 +589,12 @@ public class WorkOrderService {
         response.setWorkOrderOperationsList(resultList);
         response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
+        if(!isNull(resultList) && resultList.size() > 0) {
+            logger.error("TWJ-8149: Finally total Op Step Remains: " + resultList.size());
+            for(WorkOrderOperationsResponseDTO opStep: resultList) {
+                logger.error("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
+            }
+        }
         return response;
 
     }
@@ -1336,7 +1350,14 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
+            logger.error("TWJ-8149: Started fetching Operation Steps.");
             WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            logger.error("TWJ-8149: Ended fetching Operation Steps.");
+            logger.error("TWJ-8149: List of operation steps below:");
+            for(WoOpStepResultDTO opStep: WoOpStepRelList) {
+                logger.error("TWJ-8149: Step Order " + opStep.getStepOrder() + " Sub Step Order: " + opStep.getStepOrderSub());
+            }
+            logger.error("TWJ-8149: Ended List.");
         }
 
         if (WoOpStepRelList != null && WoOpStepRelList.size() > 0) {

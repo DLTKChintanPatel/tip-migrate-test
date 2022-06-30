@@ -1,4 +1,4 @@
-// LINT_TAG 4CE508D1301B648560FA6AAD813E57B8D3A8C525A6E6F6857594E8EF876F7A30
+// LINT_TAG 5410AB0E55CCDBFAB7DFDDDF930A23F80FD6750B83B0FF11F00BDCD1026DBEB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,9 +34,6 @@ public class UserSettingsService {
     
     @Autowired
     private GUserSettingsDAO gUserSettingDAO;
-    
-    @Autowired
-    private UserInfo userInfo;
     
     public UserSettingsResponseDTO getUserPreferences(UserSettingsRequestDTO request) throws Exception{
         final String settingType = "4";
@@ -218,17 +215,5 @@ public class UserSettingsService {
 
     public boolean checkWhoRespInternal(UserLoginRequestDTO request) {
         return gUserSettingDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
-    }
-    
-    public boolean isValidRecordForSupplierRestrictedUser(String supplier, String siteCode, String whoResp, String businessUnit, String siteCodeEnabled) {
-        boolean isWhoRespSupplierRestricted = gUserSettingDAO.checkWhoRespInternal(whoResp, businessUnit);
-        if(isWhoRespSupplierRestricted) {
-            boolean isValid = userInfo.getSuppliers().contains(supplier);
-            if(isValid && "T".equals(siteCodeEnabled)) {
-                isValid = userInfo.getSiteCodesBySupplierNum().get(supplier).contains(siteCode);
-            }
-            return isValid;
-        }
-        return false;
     }
 }
