@@ -12,7 +12,6 @@ import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controll
 import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { CriteriaStatusListRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusListRequestDTO.model';
 import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
-import { TipHelpModalService } from '../../../common/modalHelpDocAngular/tipHelpModal.service';
 
 @Component({
 	selector: 'criteria-status-query',
@@ -26,17 +25,15 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    tipHelpModalService: TipHelpModalService;
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, dataService: DataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, tipHelpModalService: TipHelpModalService) {
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
         super("criteriaStatusQuery", dataService, uiRouter, criteriaStatusDomain, rootScope);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.tipHelpModalService = tipHelpModalService;
     }
 
     ngOnInit(): void {
@@ -100,9 +97,5 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
-    }
-
-    helpModalListener(caption, title, id) {
-        this.tipHelpModalService.angularHelpModalListener(caption, title, id);
     }
 }
