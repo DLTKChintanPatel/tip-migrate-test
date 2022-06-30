@@ -74,8 +74,8 @@ export class TaskCodeCommonController extends BaseComponentController {
         this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodequery');
     }
 
-    navToFormViewTab(params) {
-        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview', params, { "reload": 'app.codemaintenance.taskcode.taskcodeformview' });
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview');
     }
 
    

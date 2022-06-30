@@ -19,7 +19,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 
 @Component({
-	selector: 'appr-reject-list',
+	selector: 'task-code--list',
 	templateUrl: './taskCodeList.html'
 })
 export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {

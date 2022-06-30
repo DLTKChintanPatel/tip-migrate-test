@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {UIRouter} from '@uirouter/angular';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
-	selector: 'appr-reject-query',
+	selector: 'task-code-query',
 	templateUrl: './taskCodeQuery.html'
 })
 
@@ -62,7 +62,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };
-        this.taskCodeQueryService.getDMTaskCode( params )
+        this.taskCodeQueryService.getTaskCodeList( params )
             .subscribe( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
