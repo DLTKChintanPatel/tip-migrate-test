@@ -34,13 +34,17 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         super.onInit(this.domain);
     }
 
+    checkBusinessUnit() {
+        return (!this.domain.isBuIndependent() && this.domain?.getCurrentSelectedRecord()?.businessUnit && this.domain?.getCurrentSelectedRecord()?.businessUnit != this.userData?.businessUnit);
+    }
+
     isNewDisable() {
         return this.domain.isRecordEdited() || this.domain.isViewOnly();
     }
     
     isDeleteDisable() {
         return this.domain.isRecordEdited() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
-            || (!this.domain.isBuIndependent() && this.domain?.getCurrentSelectedRecord()?.businessUnit && this.domain?.getCurrentSelectedRecord()?.businessUnit != this.userData?.businessUnit);
+            || this.checkBusinessUnit();
     }
     
     isSaveDisable() {
@@ -52,7 +56,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
     
     isReactiveDisable() {
-        return this.domain.isViewOnly() || (!this.domain.isBuIndependent() && this.domain?.getCurrentSelectedRecord()?.businessUnit != this.userData?.businessUnit);
+        return this.domain.isViewOnly() || this.checkBusinessUnit();
     }
 
 	prevRecord() {
