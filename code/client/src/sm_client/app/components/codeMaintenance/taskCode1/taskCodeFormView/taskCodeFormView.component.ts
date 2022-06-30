@@ -29,7 +29,6 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
     commentEdited: boolean;
-	memoText: string;
     commentsText: string;
     commentsAttachSettings?: TipAttachmentSettings;
     memoLoading: boolean = false;
@@ -225,7 +224,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             "revisedBy":               this.userData.loginId
         };
         this.commentEdited = false;
-        this.memoText = "";
+        this.commentsText = "";
         this.isViewOnly();
     }
 
