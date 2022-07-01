@@ -29,16 +29,13 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    mapSource = [];
-    active: boolean;
-    saveDataDisable: boolean;
     usingChildren : boolean;
 
     constructor () {
         super();
         this.buIndependent = false;    
         this.menuAccessKey = 'TMfrmGInspSkillClass575';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tmskillclassification", "TM_SKILL_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tmskillclassification", "SKILL_CLASSIFICATION");
         this.clear();
     }
 
@@ -58,10 +55,8 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.mapSource = [];
-        this.active = true;
-        this.saveDataDisable = true;
-        this.usingChildren = false;
+        this.currentSelectedRecord = {};
+        this.currentRecordIndex = -1;
     }
 
     getOriginalGridData() {
@@ -164,23 +159,6 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
         this.queryData = {
             active: true
         };
-    }
-
-    createRecord() {
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
-    }
-
-    recordIsEdited() {
-        this.recordEdited = true;
-        this.saveDataDisable = false;
-    }
-
-    saveCancel() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
     }
 
 }

@@ -16,7 +16,7 @@ export class TmSkillClassificationService {
     this.angularDataService = angularDataService;
   }
 
-  saveUpdateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
+  deleteOrReactivateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
     return this.angularDataService.saveUpdateTmSkillClassification(params).pipe(
       map(response => response.body)
     )

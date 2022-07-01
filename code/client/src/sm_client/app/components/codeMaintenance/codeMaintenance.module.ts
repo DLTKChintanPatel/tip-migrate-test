@@ -49,6 +49,7 @@ import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
+import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
 
 @NgModule({
   imports: [
@@ -100,7 +101,8 @@ import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClas
     FailureModeModule,
     ChangeClassificationModule,
     PreventionControlModule,
-    TmSkillClassificationModule
+    TmSkillClassificationModule,
+    TmSurveyFollowUpFreqModule,
   ],
   entryComponents: []
 })

@@ -436,6 +436,10 @@ import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO
 import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
 import { SkillClassificationUpdateRequestDTO } from './dto/skillClassificationUpdateRequestDTO.model';
 import { SkillClassificationUpdateResponseDTO } from './dto/skillClassificationUpdateResponseDTO.model';
+import { SurveyFollowUpListRequestDTO } from './dto/surveyFollowUpListRequestDTO.model';
+import { SurveyFollowUpListResponseDTO } from './dto/surveyFollowUpListResponseDTO.model';
+import { SurveyFollowUpUpdateRequestDTO } from './dto/surveyFollowUpUpdateRequestDTO.model';
+import { SurveyFollowUpUpdateResponseDTO } from './dto/surveyFollowUpUpdateResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1802,6 +1806,16 @@ export class AngularDataService {
     saveUpdateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
         return this.doPut<SkillClassificationUpdateResponseDTO>('cm/updateSaveSkillClassification', params);
     }
+
+    getTmSurveyFollowUpFreqList(params: SurveyFollowUpListRequestDTO) {
+        return this.doPut<SurveyFollowUpListResponseDTO>('cm/getSurveyFollowUpList', params);
+    }
+
+    saveUpdateTmSurveyFollowUpFreq(params: SurveyFollowUpUpdateRequestDTO) {
+        return this.doPut<SurveyFollowUpUpdateResponseDTO>('cm/updateSaveSurveyFollowUp', params);
+    }
+
+
 }
 
 

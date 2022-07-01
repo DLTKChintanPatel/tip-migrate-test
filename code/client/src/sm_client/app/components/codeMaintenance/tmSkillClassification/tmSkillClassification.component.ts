@@ -64,7 +64,7 @@ export class TmSkillClassification extends BaseComponentController implements On
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TM_SKILL_CLASSIFICATION);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -87,14 +87,13 @@ export class TmSkillClassification extends BaseComponentController implements On
             "businessUnit":              this.userData.businessUnit
         };
         params.skillClassificationRecord.RStatus = isReactivating == true ? "A" : "I";
+        params.skillClassificationRecord.dateRevised = null;
 
-        this.tmSkillClassificationService.saveUpdateTmSkillClassification( params )
+        this.tmSkillClassificationService.deleteOrReactivateTmSkillClassification( params )
             .subscribe( data => {
                 // $log.info( 'saveUpdateTmSkillClassification: ', data );
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then((response) => {
-
-                    })
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();
                 }

@@ -47,13 +47,6 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(this.record) && !this.domain.isNewRecord());
-    }
-
-    ngAfterViewInit(): void {
-        if(!objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.codeMaintenanceFormViewComponent.changeRecordTo(this.domain.currentSelectedRecord);
-        }
     }
 
     ngOnDestroy(): void {
@@ -63,7 +56,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
     validationCheck() {
         if (!this.record.skillClass || !this.record.skillClass.trim()) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_SKILL_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#actionCode').focus();
+                $('#skillClass').focus();
             });
             return true;
         }
@@ -78,33 +71,29 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
         if (this.validationCheck()) {
             return;
         }
-       
-        let record = lodash.cloneDeep(this.record);
-        record.businessUnit = this.userData.businessUnit
         let params = {
             "isNew":                     this.domain.newRecord,
-            "skillClassificationRecord": record,
+            "skillClassificationRecord": this.record,
             "businessUnit":              this.userData.businessUnit
         };
-
         this.tmSkillClassificationFormViewService.saveUpdateTmSkillClassification( params )
             .subscribe( data => {
                 $log.info( 'saveUpdateTmSkillClassification: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
-                    // DUPLICATE_RECORD_IN_OTHER_BU
                     message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
-                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-                    this.codeMaintenanceFormViewComponent.changeRecordTo(record);
+                    this.record = lodash.cloneDeep(data.skillClassificationRecord);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                     this.domain.clearFlags();
                 }
             } );
     
     }
 
-    filterBy(record, item) {
+    filterBy(record: GInspSkillClass, item: GInspSkillClass) {
          return item.skillClass == record.skillClass;
     }
 
@@ -131,6 +120,6 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit;
     }
 }

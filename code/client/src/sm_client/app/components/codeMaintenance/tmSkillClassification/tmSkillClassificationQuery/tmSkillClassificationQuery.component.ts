@@ -61,12 +61,9 @@ export class TmSkillClassificationQuery extends BaseComponentController implemen
                 if ( data.message ) {
                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.skillClassificationList;
-                    this.domain.currentGridResults = data.skillClassificationList;
-                    for (let item of this.domain.originalGridData) {
-                        item.dateRevised = new Date(item.dateRevised);
-                    }
-                    this.domain.currentRecordIndex = null;
+                    this.domain.setOriginalGridData(data.skillClassificationList);
+                    this.domain.setCurrentGridResults(data.skillClassificationList);
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }

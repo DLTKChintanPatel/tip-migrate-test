@@ -5,7 +5,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title={{vari[0].SKILL_CLASSIFICATION}} >{{vari[0].SKILL_CLASSIFICATION}}</label>
-                    <input type="text" maxlength="20" [disabled]="readOnly || domain.newRecord != true" class="form-control uppercase" [(ngModel)]="record.skillClass" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_CLASSIFICATION, 'Skill_Classification_Code', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:0')">
+                    <input type="text" id="skillClass" maxlength="20" [disabled]="readOnly || domain.newRecord != true" class="form-control uppercase" [(ngModel)]="record.skillClass" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_CLASSIFICATION, 'Skill_Classification_Code', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:0')">
                 </div>
             </div>
         </div>
@@ -13,7 +13,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" [disabled]="readOnly || domain.queryData.active == false" class="form-control" [(ngModel)]="record.skillClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:1')">
+                    <input type="text" maxlength="50" [disabled]="readOnly" class="form-control" [(ngModel)]="record.skillClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:1')">
                 </div>
             </div>
         </div>

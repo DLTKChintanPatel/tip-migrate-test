@@ -1,4 +1,4 @@
-// LINT_TAG A78B368198286A7BDB9B340D5FFC2ACF60FAFB32CC0E308B366F65927506F3F9
+// LINT_TAG AA2D3ED8461536622A98A6A7501333319EDDE3C2A4C84A0B5D4B068623BA8677
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3533,8 +3533,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMSurveyFrequency575'),
                                         "name":       lang.SURVEY_FOLLOWUP_FREQUENCY,
-                                        "url":        "app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
-                                        "parentName": "app.trainingmanagement.tmsurveyfollowupfreq",
+                                        "url":        "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
+                                        "parentName": "app.codemaintenance.tmsurveyfollowupfreq",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSurveyFrequency575 ? this.userData.menuAccessMap.TMfrmTMSurveyFrequency575.accessType : "N"
                                     },
                                     {
