@@ -1,4 +1,4 @@
-// LINT_TAG 27F6FDE3CED055B9A800B208251CD0F9F27331273FA3FBF5757107E8E60125AF
+// LINT_TAG 8ABE6C06346B1A85E0FE05796CF7307376B9A3525A17B747266CF413C1101DDC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,6 @@ import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
 import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
-import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
 import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
 import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/tmTrainingType';
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
@@ -34,7 +33,6 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
     tmTrainingMethod.name,
-    tmSurveyFollowUpFreq.name,
     tmRoomSetup.name,
     tmTrainingType.name,
     tmSetup.name,
