@@ -1,4 +1,4 @@
-// LINT_TAG E6E1D7EC8872C34C6B330B3CFB8AF345E2C11BDD0208C78D5292B8DC59DE86F2
+// LINT_TAG AF51EC4CF1D89910142D3A3500D957A44F4043BADDE2FBA98FA8C7CEA333002
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +11,7 @@ import 'angular-ui-sortable';
 import agentLog from './agentLog/agentLog';
 import options from './options/options';
 import schedule from './schedule/schedule';
+import maintainence from './maintainence/maintainence.js';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let businessUnitLaborDataSync = angular.module( 'app.businessUnitLaborDataSync', [
@@ -19,6 +20,7 @@ let businessUnitLaborDataSync = angular.module( 'app.businessUnitLaborDataSync',
     agentLog.name,
     options.name,
     schedule.name,
+    maintainence.name,
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
