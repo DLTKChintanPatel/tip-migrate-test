@@ -1,4 +1,4 @@
-// LINT_TAG 604ABC1EE8048080A89BBB9DBCAECC538CD58F82C59C41637C80FFB155349468
+// LINT_TAG C870983C11628EC749F7F0A985129FECCD6886793E6C4F9A52B638E027DE733B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,8 +80,8 @@ public class GtStockRoomDAO extends BaseDAO {
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-         if (!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+         if (!StringHelper.isNullorEmpty(req.getRStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
         }
         cr.addOrder(Order.asc("stockRoom"));
 

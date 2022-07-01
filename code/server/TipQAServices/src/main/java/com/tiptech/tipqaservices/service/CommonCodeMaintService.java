@@ -1,4 +1,4 @@
-// LINT_TAG B002CC6E32E1544DF9F414EDCB032FFC23AC79EF5736551FCA41E5E0C5BA27EE
+// LINT_TAG 3F601B73CDCD98A187AB2056F24E21AADC3EE078602ACB029E7D9EE495C1FB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3893,7 +3893,7 @@ public class CommonCodeMaintService {
             GtStockRoomResponseDTO gtStockRoomResponseDTO = new GtStockRoomResponseDTO();
             gtStockRoomResponseDTO.setStockRoom(sr.getStockRoom());
             gtStockRoomResponseDTO.setStockRoomDesc(sr.getStockRoomDesc());
-            gtStockRoomResponseDTO.setStatus(sr.getRStatus());
+            gtStockRoomResponseDTO.setRStatus(sr.getRStatus());
             gtStockRoomResponseDTO.setBusinessUnit(sr.getBusinessUnit());
             GtStockRoomExt ext = gtStockRoomDAO.getStockRoomExt(sr.getStockRoom(), req.getBusinessUnit(), businessUnits);
             if(ext != null) {
@@ -3930,7 +3930,7 @@ public class CommonCodeMaintService {
         GtStockRoom gtStockRoom;
         if (req.isIsNew()) {
             gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
-                    req.getBusinessUnit(), req.getStatus());
+                    req.getBusinessUnit(), req.getRStatus());
             dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
         } else {
             gtStockRoom = codeMaintenanceUtilDAO.querySingleCode(
@@ -3943,7 +3943,7 @@ public class CommonCodeMaintService {
             dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
         }
         copyProperties(dto, response);
-        response.setStatus(dto.getRStatus());
+        response.setRStatus(dto.getRStatus());
         
         return response;
     }
@@ -3951,7 +3951,7 @@ public class CommonCodeMaintService {
     public GtStockRoomResponseDTO deleteStockRoom(GtStockRoomRequestDTO req) throws Exception {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
 
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRStatus())) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtStockRoom.class,
                     "stockRoom",
@@ -3978,7 +3978,7 @@ public class CommonCodeMaintService {
         /* if (gtStockRoom != null) {
          * gtStockRoomDAO.deleteStockRoom(gtStockRoom); } return response; */
         if(gtStockRoom != null) {
-            gtStockRoom.setRStatus(req.getStatus());
+            gtStockRoom.setRStatus(req.getRStatus());
             gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
             GtStockRoomExt ext = new GtStockRoomExt(gtStockRoom.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), gtStockRoom.getBusinessUnit());
             gtStockRoomDAO.saveOrUpdate(ext);
