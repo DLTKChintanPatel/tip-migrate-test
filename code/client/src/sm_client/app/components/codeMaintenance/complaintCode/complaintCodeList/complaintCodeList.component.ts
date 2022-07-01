@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import { gridDoubleClick } from './../../../grid/grid.controller';
 import {ComplaintCodeListService} from "./complaintCodeList.service";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -36,8 +37,8 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
     constructor(complaintCodeListService: ComplaintCodeListService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any,) {
-        super("complaintCodeList", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,) {
+        super("complaintCodeList", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeListService = complaintCodeListService;
         this.dataService = dataService;
         this.domain = complaintCodeDomain;

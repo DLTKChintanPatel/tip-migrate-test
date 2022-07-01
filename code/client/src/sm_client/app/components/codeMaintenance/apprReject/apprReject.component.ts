@@ -3,6 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { ApprRejectCommonController } from './apprRejectCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -23,10 +24,9 @@ import lodash from "lodash"
     uiRouter: UIRouter;
     userData: any;
     apprRejectService: ApprRejectService;
-    rootScope: any;
    
-    constructor(apprRejectService: ApprRejectService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('apprReject', dataService, uiRouter, apprRejectDomain, rootScope);
+    constructor(apprRejectService: ApprRejectService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('apprReject', dataService, uiRouter, apprRejectDomain, tipSharedService);
         this.domain = apprRejectDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -38,7 +38,7 @@ import lodash from "lodash"
         super.setAccess();
 
        
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

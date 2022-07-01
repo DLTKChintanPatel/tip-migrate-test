@@ -3,6 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
@@ -21,8 +22,8 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
     uiRouter: UIRouter;
 
     constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('riskAssessmentLevelQuery', dataService, uiRouter, riskAssessmentLevelDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevelQuery', dataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelQueryService = riskAssessmentLevelQueryService;
         this.dataService = dataService;
         this.domain = riskAssessmentLevelDomain;

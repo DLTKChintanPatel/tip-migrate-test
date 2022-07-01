@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
+import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
+
 
 @NgModule({
   imports: [
@@ -11,6 +13,7 @@ import { NonconformanceModule } from "./nonconformance/nonconformance.module";
     CodeMaintenanceModule,
     MasterDataModule,
     NonconformanceModule,
+    AuditAdministrationModule
   ],
   entryComponents: []
 })

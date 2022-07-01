@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -25,8 +26,8 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
 
     constructor(actionService: ActionService, dataService: DataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("action", dataService, uiRouter, actionDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("action", dataService, uiRouter, actionDomain, tipSharedService);
 
         this.domain = actionDomain;
         this.dataService = dataService;

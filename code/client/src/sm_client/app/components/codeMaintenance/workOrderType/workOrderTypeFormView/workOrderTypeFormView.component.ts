@@ -1,6 +1,7 @@
 // LINT_TAG C9E06F00FD3A78E90806F8615301A8B29258408AAB1D8C967562575509DFD369
 'use strict';
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -25,8 +26,8 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
     vari: any[];
     record: any;
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeFormView", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, rootScope)
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("workOrderTypeFormView", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService)
 
         this.workOrderTypeFormViewService = workOrderTypeFormViewService;
         this.domain = workOrderTypeDomain;

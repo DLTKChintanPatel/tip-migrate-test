@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
@@ -25,8 +26,8 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     uiRouter: UIRouter;
 
     constructor(defectLocationQueryService: DefectLocationQueryService, dataService: DataService, 
-        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("defectLocationQuery", dataService, uiRouter, defectLocationDomain, rootScope);
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("defectLocationQuery", dataService, uiRouter, defectLocationDomain, tipSharedService);
         
         this.defectLocationQueryService = defectLocationQueryService;
         this.dataService = dataService;

@@ -2,6 +2,7 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -33,8 +34,8 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     workCenterGridData: GWorkCenter [];
 
     constructor(workCenterListService: WorkCenterListService, dataService: DataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('workCenterList', dataService, uiRouter, workCenterDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('workCenterList', dataService, uiRouter, workCenterDomain, tipSharedService);
         this.workCenterListService = workCenterListService;
         this.dataService = dataService;
         this.domain = workCenterDomain;

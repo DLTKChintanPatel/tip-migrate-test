@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { TmPersonnelTypeDomain } from './tmPersonnelType.domain'
@@ -8,8 +9,8 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
 
     domain: TmPersonnelTypeDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, tmPersonnelTypeDomain: TmPersonnelTypeDomain, rootScope: any) {
-        super(name, dataService, uiRouter, tmPersonnelTypeDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
         this.domain = tmPersonnelTypeDomain;
     }
 

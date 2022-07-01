@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -24,8 +25,8 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     uiRouter: UIRouter;
     vari: any[];
     constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeQuery", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("workOrderTypeQuery", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeQueryService = workOrderTypeQueryService;
         this.dataService = dataService;
         this.domain = workOrderTypeDomain;

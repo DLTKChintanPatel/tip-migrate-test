@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { CauseCodeListService } from './causeCodeList.service';
 import { CauseCodeDomain } from '../causeCode.domain';
@@ -36,8 +37,8 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
 
     constructor(causeCodeListService: CauseCodeListService, dataService: DataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("causeCodeList", dataService, uiRouter, causeCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("causeCodeList", dataService, uiRouter, causeCodeDomain, tipSharedService);
         
         this.causeCodeListService = causeCodeListService;
         this.domain = causeCodeDomain;

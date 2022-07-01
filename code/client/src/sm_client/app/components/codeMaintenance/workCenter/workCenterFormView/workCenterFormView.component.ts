@@ -3,6 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -27,8 +28,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     readOnly: boolean;
 
     constructor(workCenterFormViewService: WorkCenterFormViewService, dataService: DataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('workCenterFormView', dataService, uiRouter, workCenterDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('workCenterFormView', dataService, uiRouter, workCenterDomain, tipSharedService);
         this.workCenterFormViewService = workCenterFormViewService;
         this.dataService = dataService;
         this.domain = workCenterDomain;

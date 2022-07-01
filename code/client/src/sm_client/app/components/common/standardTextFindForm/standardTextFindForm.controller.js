@@ -1,4 +1,4 @@
-// LINT_TAG D0604FEE937DBE9E89E0FDBCE751EEDE82D3BE25753B934F72506367A73450DB
+// LINT_TAG 945EADD5C073A4CB7742FF16BD87142C2C336583777AE306633C80CF7CD87DA3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -137,8 +137,8 @@ class StandardTextFindFormController extends ComponentController {
 
         return this.dataService.copyAttachments( copyAttachmentsDTO )
             .then( result => {
-                this.attachmentGrp = result.data;
                 if (result.data) {
+                    this.attachmentGrp = result.data;
                     this.attachmentGrpUpdated = true;
                 }
             } );
@@ -195,7 +195,6 @@ class StandardTextFindFormController extends ComponentController {
     }
 
     getEditorConfig() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = 'true';

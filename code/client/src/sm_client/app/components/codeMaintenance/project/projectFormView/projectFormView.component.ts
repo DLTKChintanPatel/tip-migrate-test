@@ -1,6 +1,7 @@
 // LINT_TAG F242A00F74344DAC240163BC47DB5F81D47B9B6AD940FDC3CF6BFE496BB6A15B
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectFormViewService } from './projectFormView.service';
@@ -34,8 +35,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     focusId: string;
     constructor(projectFormViewService: ProjectFormViewService, dataService: DataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("projectFormView",projectFormViewService, dataService, messageDialogBoxService,uiRouter, projectDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("projectFormView",projectFormViewService, dataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
         this.projectFormViewService = projectFormViewService;
         this.dataService = dataService;
         this.domain = projectDomain;
@@ -61,7 +62,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
         let newProjectRecord = {

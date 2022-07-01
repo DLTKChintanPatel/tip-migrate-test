@@ -5,6 +5,7 @@ import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeQueryService } from './processCodeQuery.service';
 import {ProcessCodeDomain} from '../processCode.domain';
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -26,8 +27,8 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     vari: any[];
     constructor(processCodeQueryService: ProcessCodeQueryService, dataService: DataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super('factoryCodeQuery', dataService, uiRouter, processCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super('factoryCodeQuery', dataService, uiRouter, processCodeDomain, tipSharedService);
         
         this.processCodeQueryService = processCodeQueryService;
         this.dataService = dataService;
@@ -36,7 +37,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!rootScope.previousState.name.includes('app.codemaintenance.processcode')) {
+        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.processcode')) {
             this.domain.clear();
         }
     }

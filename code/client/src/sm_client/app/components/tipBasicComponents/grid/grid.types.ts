@@ -1,6 +1,7 @@
 import { DxDataGridComponent } from "devextreme-angular";
 import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, ExportingEvent, InitNewRowEvent, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, SelectionChangedEvent } from "devextreme/ui/data_grid"
+import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0]
 
@@ -58,17 +59,9 @@ export type ScrollingConfig = {
     scrollByContent?: DxoScrollingComponent["scrollByContent"];
     scrollByThumb?: DxoScrollingComponent["scrollByThumb"];
 }
-export type StateStoringConfig = {
-    enabled?: DxoStateStoringComponent["enabled"];
-    savingTimeout?: DxoStateStoringComponent["savingTimeout"];
-    type?: DxoStateStoringComponent["type"];
-    customLoad?: DxoStateStoringComponent["customLoad"];
-    customSave?: DxoStateStoringComponent["customSave"];
-}
+export type StateStoringConfig = CommonStateStoringConfig;
 
-export type ToolbarConfig = {
-    items?: DxoToolbarComponent["items"]
-}
+export type ToolbarConfig = CommonToolbarConfig;
 export type TipGridConfig<TRowData> = {
     // Grid types
     dataSource?: DxDataGridComponent["dataSource"];

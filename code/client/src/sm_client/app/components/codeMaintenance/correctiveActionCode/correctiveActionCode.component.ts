@@ -2,6 +2,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
@@ -20,8 +21,8 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     uiRouter: UIRouter;
     
     constructor(correctiveActionCodeService: CorrectiveActionCodeService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('correctiveActionCode', dataService, uiRouter, correctiveActionCodeDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('correctiveActionCode', dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeService = correctiveActionCodeService;
         this.dataService = dataService;
         this.domain = correctiveActionCodeDomain;

@@ -1,4 +1,4 @@
-
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -13,8 +13,8 @@ export class EndUsePartModelCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, dataService: DataService, uiRouter : UIRouter, endUsePartModelDomain: EndUsePartModelDomain, 
-            rootScope: any, messageDialogBoxService: MessageDialogBoxService) {
-        super(name, dataService, uiRouter, endUsePartModelDomain, rootScope);
+            tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
+        super(name, dataService, uiRouter, endUsePartModelDomain, tipSharedService);
 
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;

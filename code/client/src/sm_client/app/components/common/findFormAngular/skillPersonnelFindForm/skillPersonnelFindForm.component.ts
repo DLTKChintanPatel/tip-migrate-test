@@ -1,0 +1,137 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { SkillPersonnelDataDTO } from 'src/sm_client/app/common/dataservice/dto/skillPersonnelDataDTO.model';
+
+@Component({
+  selector: 'tip-skill-personnel-find-form',
+  templateUrl: './skillPersonnelFindForm.html'
+})
+
+export class SkillPersonnelFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Input() skillLevel: string;
+    @Input() businessUnit: string;
+    @Input() operationType: string;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<SkillPersonnelDataDTO> = {};
+    @ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'skillPersonnelFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption":   this.lang.LOGINID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   this.lang.SKILL_LEVEL,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rstatus',
+                "caption":   this.lang.RSTATUS,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateSkillObtained',
+                "caption":   this.lang.DATE_SKILL_OBTAINED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateSkillExpires',
+                "caption":   this.lang.DATE_SKILL_EXPIRED,
+            }
+
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+
+        this.gridInfo.gridData = [];
+       
+        let params = {
+            "skillLevel":    this.skillLevel,
+            "businessUnit":  this.businessUnit,
+            "operationType": this.operationType
+        };
+
+        this.angularDataService.findSkillPersonnelList(params).subscribe(data =>{
+            if (data.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.skillPersonnelList;
+                ($(this.findFormElement.nativeElement) as any).modal('show');
+            }
+        });
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.hideFindForm();
+    }
+
+    clickCancel() {
+        this.hideFindForm();
+    }
+
+    clearFields() {
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.multiSelect = multiSelect ? multiSelect : false;
+        this.queryFindFormData();
+	}
+
+	hideFindForm() {
+		($(this.findFormElement.nativeElement) as any).modal('hide');
+	}
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+

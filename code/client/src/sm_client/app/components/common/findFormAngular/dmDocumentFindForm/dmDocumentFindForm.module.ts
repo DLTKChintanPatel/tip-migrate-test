@@ -6,13 +6,32 @@ import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormB
 import { DmDocumentFindFormComponent } from "./dmDocumentFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 
+import { PartNumberFindFormModule } from '../partNumberFindForm/partNumberFindForm.module';
+import { LocationFindFormModule } from '../locationFindForm/locationFindForm.module';
+import { DepartmentFindFormModule } from '../departmentFindForm/departmentFindForm.module';
+import { LoginIdFindFormModule } from '../loginIdFindForm/loginIdFindForm.module';
+import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.module';
+import { ProjectFindFormModule } from '../projectFindForm/projectFindForm.module';
+import { FactoryFindFormModule } from '../factoryFindForm/factoryFindForm.module';
+import { ProgramFindFormModule } from '../programFindForm/programFindForm.module';
+import { ContractFindFormModule } from '../contractFindForm/contractFindForm.module';
+
 @NgModule({
     imports: [
         FormsModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
+        PartNumberFindFormModule,
+        LocationFindFormModule,
+        DepartmentFindFormModule,
+        LoginIdFindFormModule,
+        CustomerFindFormModule,
+        ProjectFindFormModule,
+        FactoryFindFormModule,
+        ProgramFindFormModule,
+        ContractFindFormModule,
     ],
     declarations: [
         DmDocumentFindFormComponent

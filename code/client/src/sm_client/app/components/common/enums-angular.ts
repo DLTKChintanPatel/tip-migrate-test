@@ -144,6 +144,37 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TITLE_OCCUPATION_LIST_GRID_CONTAINER = 'titleOccupationListGridContainer',
   TITLE_OCCUPATION_LIST_GENERIC_NAME = 'titleOccupationListGenericName',
 
+  // AM > Pass FAil Code
+  AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
+  AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
+
+  // MD > Task Code
+  MD_TASK_CODE_GRID_CONTAINER = 'mdTaskCodeGridContainer',
+  MD_TASK_CODE_GRID_GENERIC_NAME = 'mdTaskCodeGridGenericName',
+
+  // AM > Audit Objective Comments
+  AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
+  AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
+
+  // FME > Detection Control 
+  DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
+  DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
+
+  //FME > Failure Mode List Grid
+  FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer',
+  FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName',
+
+  //Change Classification grid
+  CHANGE_CLASSIFICATION_GRID_CONTAINER = 'cmChangeClassificationListGridContainer',
+  CHANGE_CLASSIFICATION_GRID_GENERIC_NAME = 'cmChangeClassificationListGenericName',
+
+  // FME > Prevention Control List Grid
+  PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
+  PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
+
+  // Environment List Grid
+  ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
+  ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -171,3 +202,18 @@ export enum DOMAIN_EVENT_TYPES {
   CANCEL_CHANGES =  "CANCEL_CHANGES",
   SAVE_CHANGES =    "SAVE_CHANGES"
 }
+
+export enum INFO_DRILLDOWN_TYPE {
+  ASSIGNTO =     0,
+  ITEMMASTER =   1,
+  BUYER =        2,
+  PLANNER =      3,
+  SUPERVISOR =   4,
+  PARTNUMBER =   5,
+  WORKORDER =    6,
+  SPCCRITERIA =  7,
+  SUPPLIER =     8,
+  COMMODITY =    9,
+  CUSTOMER =     10,
+  MANUFACTURER = 11,
+};

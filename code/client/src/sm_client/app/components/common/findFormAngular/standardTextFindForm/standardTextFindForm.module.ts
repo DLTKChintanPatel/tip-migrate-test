@@ -5,6 +5,9 @@ import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
 import { StandardTextFindFormComponent } from "./standardTextFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { FindFormTextAttachmentModule } from "../findForm/findFormTextAttachment/findFormTextAttachment.module";
+
 
 @NgModule({
     imports: [
@@ -12,7 +15,10 @@ import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        FindFormGridModule,
+FindFormTextAttachmentModule,
+ DxHtmlEditorModule
+
     ],
     declarations: [
         StandardTextFindFormComponent

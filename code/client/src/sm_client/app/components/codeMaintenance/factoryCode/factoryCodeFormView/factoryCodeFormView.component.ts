@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryCodeFormViewService } from './factoryCodeFormView.service';
@@ -29,8 +30,8 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     warningMessOkClickAction: any;
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, dataService: DataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super("factoryCodeFormViewService", dataService, uiRouter, factoryCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("factoryCodeFormViewService", dataService, uiRouter, factoryCodeDomain, tipSharedService);
     
         this.factoryCodeFormViewService = factoryCodeFormViewService;
         this.dataService = dataService;

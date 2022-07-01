@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.service';
@@ -13,6 +14,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 
 @Component({
     selector: 'country-code-form-view',
@@ -33,8 +35,8 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
 
     constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, tipSharedService);
 
         this.countryCodeFormViewService = countryCodeFormViewService;
         this.domain = countryCodeDomain;
@@ -80,11 +82,15 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                 } else if (data.gCountryCode) {
                     let countryCodeRecord = data.gCountryCode;
                     countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
-                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(countryCodeRecord);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(countryCodeRecord, this.filterBy.bind(this));
                     this.codeMaintenanceFormViewComponent.changeRecordTo(countryCodeRecord);
                     this.domain.clearFlags();
                 }
             });
+    }
+
+    filterBy(record: GCountryCode, item: GCountryCode) {
+        return record.countryCode == item.countryCode;
     }
 
     cleanup(eventType, transitionInfo?) {

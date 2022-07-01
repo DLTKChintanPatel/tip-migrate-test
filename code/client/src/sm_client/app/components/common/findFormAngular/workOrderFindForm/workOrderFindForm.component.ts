@@ -13,6 +13,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
+import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
   selector: 'tip-work-order-find-form',
@@ -34,6 +35,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(ContractFindFormComponent) contractFindForm : ContractFindFormComponent;
     @ViewChild(ProjectFindFormComponent) projectFindForm : ProjectFindFormComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldownComponent : TipInfoDrilldownComponent;
     
     isOKDisabled?: boolean;
     fromScreen?: any;
@@ -347,21 +349,21 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     drilldownFormWorkSupervisor() {
-        // this.viewInfoDrilldown(this.findForm.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldownComponent.viewInfoDrilldown(this.findFormData.workSupervisor, this.lang.WORK_SUPERVISOR, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownPlanner(index) {
-        // let datagrid = getGridInstance(this.workOrderListGridContainer);
-        // let key = datagrid.getKeyByRowIndex(index);
-        // if (key) {
-        //     datagrid.byKey(key).then(data => {
-        //         this.viewInfoDrilldown(data.planner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-        //     });
-        // }
+        let dataGrid = this.findFormGridComponent.getGridInstance();
+        let key = dataGrid.getKeyByRowIndex(index);
+        if(key) {
+            dataGrid.byKey(key).then(data => {
+                this.infoDrilldownComponent.viewInfoDrilldown(data.planner, this.lang.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
+            })
+        }
     }
 
     drilldownFormPlanner() {
-        // this.viewInfoDrilldown(this.findForm.planner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.infoDrilldownComponent.viewInfoDrilldown(this.findFormData.planner, this.lang.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     openProjectFindForm() {
