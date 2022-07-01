@@ -1,4 +1,4 @@
-// LINT_TAG DD692E837E3930647E687542A0BB2658B043ACCE5F8675B61DB2DBE3BCE263AF
+// LINT_TAG 85882D17CDEA45583F1B6C6852C8DFF31CB13F62828415860C0E470E4E189A8D
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -268,9 +268,13 @@ class WorkInstructionListController extends WorkInstructionController {
     }
 
     changeSelectedRow(container) {
-        let dataGrid = getGridInstance( this.woListGridContainer );
+        let dataGrid = this.getDataGrid();
         if (this.domain.workInstructions.queryType == 'routing') {
-            dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false);
+            dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false).then(() => {
+                setTimeout(()=> {
+                    this.scrollToSelectedListRow(dataGrid, this.domain.workInstructions.selectedRoutingIndex);
+                }, 300);
+            });
         } else {
             dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
                 setTimeout(()=> {
@@ -281,6 +285,16 @@ class WorkInstructionListController extends WorkInstructionController {
         this.setHeader();
         // dataGrid.refresh();
         // this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
+    }
+
+    getDataGrid () {
+        let dataGrid;
+        if (this.domain.workInstructions.queryType == 'routing') {
+            dataGrid = getGridInstance( this.routeListGridContainer );
+        } else {
+            dataGrid = getGridInstance( this.woListGridContainer );
+        }
+        return dataGrid;
     }
 
     // clickOk(){
