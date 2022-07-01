@@ -1,4 +1,4 @@
-// LINT_TAG 5AA5CD7DE21DF8AFA925039CA4698F1480BE7BD748C75294D5A492E3F38D2DC6
+// LINT_TAG 17D0BCBE4A728E783D0B927292D1DAF07849E7A2C10EB6292174D346A9DEFE4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1507,6 +1507,7 @@ class NcIdentificationController extends NonconformanceController {
             };
             openTwoPaneForm(this, lrparams);
             angular.element("#twoPaneForm").modal("show");
+            $("#inputField").focus();
         }
     }
 
