@@ -179,6 +179,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CM > Change Disposition grid
   CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
   CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
+  
+  // GT > Asset Category
+  ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName",
+  ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {

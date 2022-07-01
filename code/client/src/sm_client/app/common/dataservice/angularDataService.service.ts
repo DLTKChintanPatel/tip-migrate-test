@@ -440,6 +440,9 @@ import { ChangeDispositionUpdateRequestDTO } from './dto/changeDispositionUpdate
 import { ChangeDispositionUpdateResponseDTO } from './dto/changeDispositionUpdateResponseDTO.model';
 import { ChangeDispositionListRequestDTO } from './dto/changeDispositionListRequestDTO.model';
 import { ChangeDispositionListResponseDTO } from './dto/changeDispositionListResponseDTO.model';
+import { GtCategoryRequestDTO } from './dto/gtCategoryRequestDTO.model';
+import { GtCategoryResponseDTO } from './dto/gtCategoryResponseDTO.model';
+import { GtCategoryResponseListDTO } from './dto/GtCategoryResponseListDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1812,6 +1815,17 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
     getChangeDispositionList(params: ChangeDispositionListRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
-}
 
+    deleteAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
+    }
+
+    listAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
+    }
+
+    saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>('cm/saveOrUpdateAssetCategory', params);
+    }
+}
 
