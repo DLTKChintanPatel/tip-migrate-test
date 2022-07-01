@@ -6,10 +6,9 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import angular from 'angular';
-import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
+import { getGridInstance } from './grid/grid.controller';
 import { getTreeListInstance } from './treeList/treeList.controller';
 import Enums from './common/enums';
-import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/core';
@@ -20,6 +19,7 @@ import { Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -31,7 +31,6 @@ export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */
 const USER = new WeakMap();
-var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
@@ -162,6 +161,18 @@ class BaseComponentController {
         this.eventQueueServiceSubscriptions
             .filter(subscription => !subscription.closed)
             .forEach(subscription => subscription.unsubscribe());
+
+        this.cleanUpHelpModal();
+    }
+
+    cleanUpHelpModal() {
+        if (!isNullOrUndefined(this.tipSharedService.tipHelpModalService.helpEventListener)) {
+            document.removeEventListener("keydown", this.tipSharedService.tipHelpModalService.helpEventListener);
+        }
+        if (!isNullOrUndefined(this.tipSharedService.tipHelpModalService.helpEventListenerKeyup)) {
+            document.removeEventListener("keyup", this.tipSharedService.tipHelpModalService.helpEventListenerKeyup);
+        }
+        this.tipSharedService.tipHelpModalService.loadDefaultData();
     }
 
     initModal() {
