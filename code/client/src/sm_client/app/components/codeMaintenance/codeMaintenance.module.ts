@@ -51,6 +51,7 @@ import { PreventionControlModule } from "./PreventionControl/preventionControl.m
 import { EnvironmentModule } from './environment/environment.module';
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
 import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
+import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 
 @NgModule({
   imports: [
@@ -105,6 +106,7 @@ import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
     EnvironmentModule,
     ChangeDispositionModule,
     AssetCategoryModule,
+    AssetClassificationModule,
   ],
   entryComponents: []
 })
