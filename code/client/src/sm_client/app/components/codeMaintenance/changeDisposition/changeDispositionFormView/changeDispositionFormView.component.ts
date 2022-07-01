@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ChangeDispositionFormViewService } from './changeDispositionFormView.service';
@@ -9,9 +9,10 @@ import BaseComponentController, { StateTransitionInfo } from '../../../baseCompo
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain/cmChangeDisposition.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-    selector: 'changeDisposition-form-view',
+    selector: 'change-disposition-form-view',
     templateUrl: './changeDispositionFormView.html'
 })
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -25,8 +26,8 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
     constructor(private changeDispositionFormViewService: ChangeDispositionFormViewService, dataService: DataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeDispositionFormView", dataService, uiRouter, changeDispositionDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("changeDispositionFormView", dataService, uiRouter, changeDispositionDomain, tipSharedService)
 
         this.domain = changeDispositionDomain;
         this.dataService = dataService;

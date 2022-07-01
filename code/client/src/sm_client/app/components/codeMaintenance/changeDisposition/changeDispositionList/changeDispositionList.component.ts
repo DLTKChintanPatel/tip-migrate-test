@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { ChangeDispositionListService } from './changeDispositionList.service';
 import {ChangeDispositionDomain, ChangeDispositionDomainEventTypes} from '../changeDisposition.domain';
@@ -10,9 +10,10 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain/cmChangeDisposition.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'changeDisposition-list',
+	selector: 'change-disposition-list',
 	templateUrl: './changeDispositionList.html'
   })
 export class ChangeDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -25,8 +26,8 @@ export class ChangeDispositionList extends BaseComponentController implements On
 
     constructor(changeDispositionListService: ChangeDispositionListService, dataService: DataService,
         changeDispositionDomain: ChangeDispositionDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeDispositionList", dataService, uiRouter, changeDispositionDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeDispositionList", dataService, uiRouter, changeDispositionDomain, tipSharedService);
 
         this.changeDispositionListService = changeDispositionListService;
 

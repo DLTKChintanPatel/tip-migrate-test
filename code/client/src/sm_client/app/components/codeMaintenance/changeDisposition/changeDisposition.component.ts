@@ -1,7 +1,6 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
-
 import {UIRouter} from '@uirouter/angular';
 import {ChangeDispositionDomain} from './changeDisposition.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -9,9 +8,10 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { ChangeDispositionService } from './changeDisposition.service';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'changeDisposition',
+	selector: 'change-disposition',
     templateUrl: './changeDisposition.html'
   })
 export class ChangeDisposition extends BaseComponentController implements OnInit, OnDestroy{
@@ -23,8 +23,8 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
 
     constructor(private changeDispositionService: ChangeDispositionService, dataService: DataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeDisposition", dataService, uiRouter, changeDispositionDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeDisposition", dataService, uiRouter, changeDispositionDomain, tipSharedService);
         this.domain = changeDispositionDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();

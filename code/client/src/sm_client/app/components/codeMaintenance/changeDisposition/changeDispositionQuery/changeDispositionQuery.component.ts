@@ -1,6 +1,6 @@
 'use strict';
 import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { ChangeDispositionQueryService } from './changeDispositionQuery.service';
@@ -9,9 +9,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'changeDisposition-query',
+	selector: 'change-disposition-query',
 	templateUrl: './changeDispositionQuery.html'
   })
 export class ChangeDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -22,8 +23,8 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private changeDispositionQueryService: ChangeDispositionQueryService, dataService: DataService, 
-        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeDispositionQuery", dataService, uiRouter, changeDispositionDomain, rootScope);
+        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeDispositionQuery", dataService, uiRouter, changeDispositionDomain, tipSharedService);
         
         this.dataService = dataService;
         this.domain = changeDispositionDomain;
