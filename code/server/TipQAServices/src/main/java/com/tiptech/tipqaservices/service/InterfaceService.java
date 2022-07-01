@@ -1,4 +1,4 @@
-// LINT_TAG 912D446B60FED4241AE1D4B0562F9DF648EDF8D4BCD7B22253E8AB6926786284
+// LINT_TAG 603D42BA04353B2569F5BD5E5B79D254046E9717D6B2B0CBBF7A17E5C8A71351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryConfigurationObj;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -958,6 +959,11 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(StgClauseCode.class,"poClause");
                 classes.add(columnsSet1);
                 break;
+            //Cron Scheduler
+            case "LaborDataSync":
+                columnsSet1 = getAgentMaintenanceGridColumns(ExternalClockData.class,"externalClockData");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -1644,6 +1650,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "externalClockData":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("externalClockDataPk");
+                        add("isLocked");
+                        add("errorMsg");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1777,7 +1792,9 @@ public class InterfaceService {
                 } else if(("Timestamp").equalsIgnoreCase(dataType)){
                     column.setDataType("datetime");
                 }
-                column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                if (!"externalClockData".equals(tableType)) {
+                    column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                }
                 columns.add(column);
             }
         }
@@ -2370,6 +2387,16 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(stgClauseCodeDataQueryDTO));
                     }
                     gridResults.setStgClauseCodeData(stgClauseCodeData);
+                    break;
+                //Cron Scheduler
+                case "LaborDataSync":
+                    List<ExternalClockData> externalClockDataList;
+                    AgentMaintenanceGridDataQueryDTO<ExternalClockData> externalClockDataGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(ExternalClockData.class, request, true);
+                    externalClockDataList = interfaceDAO.getStgGridDataByBuAndHostMrpType(externalClockDataGridDataQueryDTO);
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(externalClockDataGridDataQueryDTO));
+                    }
+                    gridResults.setExternalClockDataList(externalClockDataList);
                     break;
                 default:
                     break;

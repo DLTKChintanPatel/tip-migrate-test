@@ -1,4 +1,4 @@
-// LINT_TAG 6C2207716C254BA368EAA1A8A4C14E0762676B8B1B04B4641FC14A94797B7230
+// LINT_TAG 93935C5AA2D91B98A0C68C658E383D33BEE67C8EEB662FFE5DB898D7E065D04A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -1421,11 +1422,15 @@ public class InterfaceDAO {
         if(agentMaintenanceGridDataQueryDTO.getDomain() == StgPersonnel.class) {
             businessUnitField = "dfltBusinessUnit";
         }
+        if (agentMaintenanceGridDataQueryDTO.getDomain() == ExternalClockData.class) {
+            rStatusField = "RStatus";
+        }
         if(agentMaintenanceGridDataQueryDTO.getHostMrpType() != null) {
             predicates.add(builder.in(root.get("hostMrpType")).value(agentMaintenanceGridDataQueryDTO.getHostMrpType()));
         }
         if(agentMaintenanceGridDataQueryDTO.getStatuses() != null && agentMaintenanceGridDataQueryDTO.getStatuses().size() > 0){
-            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")) {
+            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")
+                    || agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
                 predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
             } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
                 predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
@@ -1443,6 +1448,11 @@ public class InterfaceDAO {
             } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
                 excludedStatuses.add("R");
                 predicates.add(root.get("transtat").in(excludedStatuses).not());
+            } else if (agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
+                excludedStatuses.add("A");
+                excludedStatuses.add("I");
+                excludedStatuses.add("T");
+                predicates.add(root.get(rStatusField).in(excludedStatuses).not());
             }
         }
 
