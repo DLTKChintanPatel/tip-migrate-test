@@ -113,7 +113,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
         this.domain.setCurrentSelectedRecord(environmentRecord);
 
         let originalGridData = this.domain.getOriginalGridData();
-        let index = originalGridData.findIndex(item => item.environment == environmentRecord.environment);
+        let index = originalGridData.findIndex(item => item.chEnvironmentPk == environmentRecord.chEnvironmentPk);
         if(index != -1) {
             originalGridData[index] = environmentRecord;
         } else {
@@ -122,7 +122,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
         this.domain.setOriginalGridData(originalGridData);
 
         let currentGridResults = this.domain.getCurrentGridResults();
-        index = currentGridResults.findIndex(item => item.environment == environmentRecord.environment);
+        index = currentGridResults.findIndex(item => item.chEnvironmentPk == environmentRecord.chEnvironmentPk);
         if(index != -1) {
             currentGridResults[index] = environmentRecord;
         } else {

@@ -6,7 +6,7 @@ export interface GtStockRoomResponseDTO  extends BaseDTO {
      stockRoomDesc?: string;
      empNumScanOnly?: string;
      businessUnit?: string;
-     status?: string;
+     rstatus?: string;
      revisedBy?: string;
      dateRevised?: Date;
 }

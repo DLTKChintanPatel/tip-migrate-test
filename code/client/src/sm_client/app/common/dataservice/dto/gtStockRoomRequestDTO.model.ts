@@ -7,7 +7,7 @@ export interface GtStockRoomRequestDTO extends BaseRequestDTO {
      stockRoomDesc?: string;
      empNumScanOnly?: string;
      businessUnit?: string;
-     status?: string;
+     rstatus?: string;
      isNew?: boolean;
      currentBUOnly?: boolean;
 }

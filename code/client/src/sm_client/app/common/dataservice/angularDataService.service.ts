@@ -436,6 +436,7 @@ import { EnvironmentListRequestDTO } from './dto/environmentListRequestDTO.model
 import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.model';
 import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
 import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
+import { GtStockRoomResponseDTO } from './dto/gtStockRoomResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1689,6 +1690,17 @@ export class AngularDataService {
         return this.doPut<EnvironmentUpdateResponseDTO>('cm/updateSaveEnvironment', params);
     }
     
+    listStockRoomCM(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseListDTO>("cm/getStockRoom", params);
+    }
+
+    saveUpdateStockRoom(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseDTO>("cm/saveOrUpdateStockRoom", params);
+    }
+
+    deleteStockRoom(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseDTO>("cm/deleteStockRoom", params);
+    }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
