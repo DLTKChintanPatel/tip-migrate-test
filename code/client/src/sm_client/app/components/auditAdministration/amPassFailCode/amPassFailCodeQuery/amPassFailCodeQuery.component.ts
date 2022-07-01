@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { AmPassFailCodeQueryService } from './amPassFailCodeQuery.service';
@@ -29,8 +30,8 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, dataService: DataService, 
-        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("amPassFailCodeQuery", dataService, uiRouter, amPassFailCodeDomain, rootScope);
+        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("amPassFailCodeQuery", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
         
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
         this.dataService = dataService;

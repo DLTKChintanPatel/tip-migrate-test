@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Inject, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ValueChangedEvent } from 'devextreme/ui/date_box';
-import moment from 'moment'
+import moment from 'moment';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import Enums from '../../common/enums';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -76,7 +77,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   toDeregister: any;
   constructor(private dataService: DataService,
     private messageDialogBoxService: MessageDialogBoxService,
-    @Inject('$rootScope') private rootScope: any) {
+    private tipSharedService: TipSharedService) {
     this.vari = this.dataService.returnLanguage();
     this.enums = new Enums();
   }
@@ -85,7 +86,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
     if (this.vari) {
       this.setMinMaxForDateBoxConfiguration();
     }
-    this.toDeregister = this.rootScope.$on('LANGUAGE_READY', () => {
+    this.toDeregister = this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
       this.vari = this.dataService.returnLanguage();
       this.setMinMaxForDateBoxConfiguration();
     });

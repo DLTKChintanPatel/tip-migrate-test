@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ActionFormViewService } from './actionFormView.service';
@@ -30,8 +31,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     constructor(actionFormViewService: ActionFormViewService, dataService: DataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("actionFormView", dataService, uiRouter, actionDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("actionFormView", dataService, uiRouter, actionDomain, tipSharedService);
 
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;

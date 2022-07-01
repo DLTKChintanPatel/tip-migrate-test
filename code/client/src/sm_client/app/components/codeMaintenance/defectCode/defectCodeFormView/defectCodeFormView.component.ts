@@ -1,6 +1,7 @@
 // LINT_TAG E1F051AB6A63756B85329B346DDD881362690210E8E0D9F6B4941D24199990EE
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { DefectCodeFormViewService } from './defectCodeFormView.service';
@@ -28,9 +29,9 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
 
     constructor(defectCodeFormViewService: DefectCodeFormViewService, dataService: DataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("defectCodeFormView", dataService, uiRouter, defectCodeDomain, rootScope)
+        super("defectCodeFormView", dataService, uiRouter, defectCodeDomain, tipSharedService);
         
         this.defectCodeFormViewService = defectCodeFormViewService;
         this.domain = defectCodeDomain;

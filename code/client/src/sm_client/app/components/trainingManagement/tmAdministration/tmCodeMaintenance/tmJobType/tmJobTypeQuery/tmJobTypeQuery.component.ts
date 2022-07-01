@@ -3,6 +3,7 @@
 import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -22,8 +23,8 @@ import $log from 'hlog';
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     constructor(tmJobTypeQueryService: TmJobTypeQueryService, dataService: DataService, 
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmJobTypeQuery",tmJobTypeQueryService, dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, rootScope);
+        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmJobTypeQuery",tmJobTypeQueryService, dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeQueryService = tmJobTypeQueryService;
         this.dataService = dataService;
         this.domain = tmJobTypeDomain;

@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -27,8 +28,8 @@ export class ChangeClassification extends BaseComponentController implements OnI
 
     constructor(changeClassificationService: ChangeClassificationService, dataService: DataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeClassification", dataService, uiRouter, changeClassificationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeClassification", dataService, uiRouter, changeClassificationDomain, tipSharedService);
 
         this.domain = changeClassificationDomain;
         this.dataService = dataService;

@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -9,8 +10,8 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
     domain: CodeMaintenanceDomainInterface<any, any>;
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, rootScope: any) {
-        super(name, dataService, uiRouter, null, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, null, tipSharedService);
     }
 
     onInit(domain?: CodeMaintenanceDomainInterface<any, any>) {
@@ -20,11 +21,7 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
     setAccess() {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
-            if (!this.domain.isBuIndependent() && this.domain.getCurrentSelectedRecord() && this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit) {
-                this.domain.setViewOnly(true);
-            } else {
-                this.domain.setViewOnly(false);
-            }
+            this.domain.setViewOnly(false);
         } else {
             this.domain.setViewOnly(true);
         }
@@ -39,7 +36,6 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
 
     setRecord(record: any) {
         this.domain.setCurrentSelectedRecord(record);
-        this.setAccess();
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
 

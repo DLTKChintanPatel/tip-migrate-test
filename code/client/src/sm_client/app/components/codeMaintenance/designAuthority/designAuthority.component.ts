@@ -5,6 +5,7 @@ import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { UIRouter } from "@uirouter/angular";
 import { DesignAuthorityCommonController } from './designAuthorityCommon.controller';
 import { DesignAuthorityService } from './designAuthority.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -21,19 +22,17 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
     vari: any[];
     userData: any;
 
-    constructor(designAuthorityService: DesignAuthorityService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('designAuthority', dataService, uiRouter, designAuthorityDomain, rootScope);
+    constructor(designAuthorityService: DesignAuthorityService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('designAuthority', dataService, uiRouter, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityService = designAuthorityService;
         this.dataService = dataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
 

@@ -6,6 +6,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 import { MachineCodeListService } from './machineCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
@@ -37,8 +38,8 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     machineCodeGridDataSource: TipGridDataSource<any>;
     constructor(machineCodeListService: MachineCodeListService, dataService: DataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-            super('machineCodeList', dataService, uiRouter, machineCodeDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            super('machineCodeList', dataService, uiRouter, machineCodeDomain, tipSharedService)
 
             this.machineCodeListService = machineCodeListService;
             this.dataService = dataService;

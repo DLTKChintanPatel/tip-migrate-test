@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { DetectionControlListService } from './detectionControlList.service';
 import {DetectionControlDomain, DetectionControlDomainEventTypes} from '../detectionControl.domain';
@@ -28,8 +29,8 @@ export class DetectionControlList extends BaseComponentController implements OnI
 
     constructor(detectionControlListService: DetectionControlListService, dataService: DataService,
         detectionControlDomain: DetectionControlDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("detectionControlList", dataService, uiRouter, detectionControlDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("detectionControlList", dataService, uiRouter, detectionControlDomain, tipSharedService);
 
         this.detectionControlListService = detectionControlListService;
 

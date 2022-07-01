@@ -61,6 +61,7 @@ export class TempEmptyCodeMaintenanceDomain extends EventQueueService<TempEmptyC
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.currentSelectedRecord = null;
     }
 
     getOriginalGridData() {

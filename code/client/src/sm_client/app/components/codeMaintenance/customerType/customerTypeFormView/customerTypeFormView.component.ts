@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
@@ -31,8 +32,8 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     warningMessOkClickAction = null;
     constructor(customerTypeFormViewService: CustomerTypeFormViewService, dataService: DataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super("customerTypeFormViewService", dataService, uiRouter, customerTypeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("customerTypeFormViewService", dataService, uiRouter, customerTypeDomain, tipSharedService);
     
         this.customerTypeFormViewService = customerTypeFormViewService;
         this.dataService = dataService;

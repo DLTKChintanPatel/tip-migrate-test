@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { PreventionControlQueryService } from './preventionControlQuery.service';
@@ -27,8 +28,8 @@ export class PreventionControlQuery extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(preventionControlQueryService: PreventionControlQueryService, dataService: DataService, 
-        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("preventionControlQuery", dataService, uiRouter, preventionControlDomain, rootScope);
+        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("preventionControlQuery", dataService, uiRouter, preventionControlDomain, tipSharedService);
         
         this.preventionControlQueryService = preventionControlQueryService;
         this.dataService = dataService;

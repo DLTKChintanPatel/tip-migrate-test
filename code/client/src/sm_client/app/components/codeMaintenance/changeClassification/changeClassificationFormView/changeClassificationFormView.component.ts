@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ChangeClassificationFormViewService } from './changeClassificationFormView.service';
@@ -32,8 +33,8 @@ export class ChangeClassificationFormView extends BaseComponentController implem
 
     constructor(changeClassificationFormViewService: ChangeClassificationFormViewService, dataService: DataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeClassificationFormView", dataService, uiRouter, changeClassificationDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("changeClassificationFormView", dataService, uiRouter, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationFormViewService = changeClassificationFormViewService;
         this.domain = changeClassificationDomain;

@@ -3,6 +3,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -25,8 +26,8 @@ import $log from 'hlog';
     readOnly: boolean;
     constructor(projectService: ProjectService, dataService: DataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-            super("project", projectService,dataService,messageDialogBoxService, uiRouter, projectDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+            super("project", projectService,dataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
@@ -47,7 +48,7 @@ import $log from 'hlog';
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

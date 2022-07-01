@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TaskCodeListService } from './taskCodeList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -38,9 +39,9 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
     
     
 
-    constructor(taskCodeListService: TaskCodeListService, dataService: DataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any ) {
+    constructor(taskCodeListService: TaskCodeListService, dataService: DataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         
-        super('taskCodeList', dataService, uiRouter, taskCodedomain, rootScope);
+        super('taskCodeList', dataService, uiRouter, taskCodedomain, tipSharedService);
         
         this.taskCodeListService = taskCodeListService;
 

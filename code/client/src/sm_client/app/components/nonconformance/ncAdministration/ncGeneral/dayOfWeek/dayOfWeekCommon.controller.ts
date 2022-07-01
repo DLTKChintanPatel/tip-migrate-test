@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 
 import { UIRouter } from '@uirouter/angular';
@@ -6,7 +7,7 @@ import BaseComponentController from '../../../../baseComponent.controller';
 
 export class DayOfWeekCommonController extends BaseComponentController {
     constructor(name: string, dataService: DataService, uiRouter: UIRouter,
-        dayOfWeekDomain: DayOfWeekDomain, rootScope: any) {
-            super(name, dataService, uiRouter, dayOfWeekDomain, rootScope);
+        dayOfWeekDomain: DayOfWeekDomain, tipSharedService: TipSharedService) {
+            super(name, dataService, uiRouter, dayOfWeekDomain, tipSharedService);
     }
 }

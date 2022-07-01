@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {DepartmentCommonController} from "../departmentCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {DepartmentDomain} from "../department.domain";
@@ -22,8 +23,8 @@ export class DepartmentFormView extends DepartmentCommonController implements On
     vari: any[];
     record: any;
     constructor(departmentFormViewService: DepartmentFormViewService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentformview", dataService, uiRouter, departmentDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("departmentformview", dataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentFormViewService = departmentFormViewService;
         this.domain = departmentDomain;
         this.dataService = dataService;

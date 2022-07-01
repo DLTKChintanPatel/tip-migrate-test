@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
@@ -27,8 +28,8 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
 
     constructor(amPassFailCodeService: AmPassFailCodeService, dataService: DataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("amPassFailCode", dataService, uiRouter, amPassFailCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("amPassFailCode", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
 
         this.domain = amPassFailCodeDomain;
         this.dataService = dataService;

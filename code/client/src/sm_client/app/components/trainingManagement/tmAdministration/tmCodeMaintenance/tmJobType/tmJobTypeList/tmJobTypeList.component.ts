@@ -3,6 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../../common/dataservice/dataService';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -40,8 +41,8 @@ import lodash from 'lodash';
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService, dataService: DataService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-            super("tmJobTypeList", tmJobTypeListService,dataService, messageDialogBoxService,uiRouter, tmJobTypeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+            super("tmJobTypeList", tmJobTypeListService,dataService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
             this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
             this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME;
             this.tmJobTypeListService = tmJobTypeListService;
@@ -58,7 +59,7 @@ import lodash from 'lodash';
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.tmJobTypeListGridConfig = this.listGetGridConfig();
         });

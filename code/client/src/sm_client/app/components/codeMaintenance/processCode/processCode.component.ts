@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcessCodeCommonController } from './processCodeCommon.controller';
@@ -25,8 +26,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     vari: any[];
     constructor(processCodeService: ProcessCodeService, dataService: DataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('processCode', dataService, uiRouter, processCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('processCode', dataService, uiRouter, processCodeDomain, tipSharedService);
 
             this.processCodeService = processCodeService;
             this.dataService = dataService;

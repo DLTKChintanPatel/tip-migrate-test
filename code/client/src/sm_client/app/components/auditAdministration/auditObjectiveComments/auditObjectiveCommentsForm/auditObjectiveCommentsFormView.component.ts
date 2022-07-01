@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { AuditObjectiveCommentsFormViewService } from './auditObjectiveCommentsFormView.service';
@@ -40,8 +41,8 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
 
     constructor(auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService, dataService: DataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("auditObjectiveCommentsFormView", dataService, uiRouter, auditObjectiveCommentsDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("auditObjectiveCommentsFormView", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsFormViewService = auditObjectiveCommentsFormViewService;
         this.domain = auditObjectiveCommentsDomain;

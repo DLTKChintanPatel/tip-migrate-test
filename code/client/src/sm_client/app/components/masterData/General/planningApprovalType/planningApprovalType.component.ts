@@ -1,5 +1,6 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
@@ -13,8 +14,8 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeService: PlanningApprovalTypeService,
         dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, @Inject('$rootScope') rootScope: any) {	
-		super("planningApprovalType", dataService, uiRouter, planningApprovalTypeDomain, rootScope);
+        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	
+		super("planningApprovalType", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.resetDomain();
         this.domain.setUserData(this.userData);

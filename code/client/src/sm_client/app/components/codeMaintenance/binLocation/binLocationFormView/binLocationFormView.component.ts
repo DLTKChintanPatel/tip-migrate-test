@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { BinLocationFormViewService } from './binLocationFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,15 +25,13 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     binLocationFormViewService: BinLocationFormViewService;
     domain: BinLocationDomain;
     record: GBinLocationCodes;
-    rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(binLocationFormViewService: BinLocationFormViewService, dataService: DataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("binLocationFormView", dataService, uiRouter, binLocationDomain, rootScope);
+    constructor(binLocationFormViewService: BinLocationFormViewService, dataService: DataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("binLocationFormView", dataService, uiRouter, binLocationDomain, tipSharedService);
      
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;
-        this.rootScope = rootScope;
         this.messageDialogBoxService =  messageDialogBoxService;
           
 

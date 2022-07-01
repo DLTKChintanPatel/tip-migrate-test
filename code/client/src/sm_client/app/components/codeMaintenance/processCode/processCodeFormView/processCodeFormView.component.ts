@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
@@ -28,8 +29,8 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, dataService: DataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super("processCodeFormViewService", dataService, uiRouter, processCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("processCodeFormViewService", dataService, uiRouter, processCodeDomain, tipSharedService);
     
         this.processCodeFormViewService = processCodeFormViewService;
         this.dataService = dataService;

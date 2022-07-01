@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { WorkShiftCommonController} from "../workShiftCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -23,8 +24,8 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
 	vari: any[];
 
 	constructor(workShiftQueryService: WorkShiftQueryService, dataService: DataService, uiRouter: UIRouter,
-		@Inject('$rootScope') rootScope: any, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super("programCodeQuery", dataService, uiRouter, workShiftDomain, messageDialogBoxService, rootScope);
+		tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+		super("programCodeQuery", dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
 		this.workShiftQueryService = workShiftQueryService;
 		this.domain = workShiftDomain;
 		this.messageDialogBoxService = messageDialogBoxService;

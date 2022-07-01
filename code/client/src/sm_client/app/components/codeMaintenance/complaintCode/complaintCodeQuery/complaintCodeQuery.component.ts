@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { ComplaintCodeQueryService } from './complaintCodeQuery.service';
@@ -23,8 +24,8 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     uiRouter: UIRouter;
     vari: any[];
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
-                uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeQuery", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, rootScope);
+                uiRouter : UIRouter, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
+        super("complaintCodeQuery", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeQueryService = complaintCodeQueryService;
         this.dataService = dataService;
         this.domain = complaintCodeDomain;

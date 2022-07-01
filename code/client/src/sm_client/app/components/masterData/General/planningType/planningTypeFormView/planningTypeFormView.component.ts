@@ -1,6 +1,7 @@
 // LINT_TAG 2849FEC531C053138425E8C7081D58CB4CEB189A1EE330BCF3F0AEEF017E1D53
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { PlanningTypeFormViewService } from './planningTypeFormView.service';
@@ -33,8 +34,8 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     isDefault: boolean;
     constructor(planningTypeFormViewService: PlanningTypeFormViewService, dataService: DataService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("planningTypeFormView",planningTypeFormViewService, dataService, messageDialogBoxService,uiRouter, planningTypeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("planningTypeFormView",planningTypeFormViewService, dataService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeFormViewService = planningTypeFormViewService;
         this.dataService = dataService;
         this.domain = planningTypeDomain;

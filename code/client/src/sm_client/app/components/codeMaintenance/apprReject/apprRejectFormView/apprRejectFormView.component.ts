@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ApprRejectFormViewService } from './apprRejectFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,12 +24,11 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     apprRejectFormViewService: ApprRejectFormViewService;
     domain: ApprRejectDomain;
     record: GApprReject;
-    rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
     
 
-    constructor(apprRejectFormViewService: ApprRejectFormViewService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('apprRejectFormView', dataService, uiRouter, apprRejectDomain, rootScope);
+    constructor(apprRejectFormViewService: ApprRejectFormViewService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('apprRejectFormView', dataService, uiRouter, apprRejectDomain, tipSharedService);
 
         this.apprRejectFormViewService = apprRejectFormViewService;
         this.domain = apprRejectDomain;

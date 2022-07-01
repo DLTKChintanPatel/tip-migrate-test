@@ -432,6 +432,10 @@ import { ChangeClassificationListRequestDTO } from "./dto/changeClassificationLi
 import { ChangeClassificationListResponseDTO } from "./dto/changeClassificationListResponseDTO.model";
 import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdateRequestDTO.model';
 import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
+import { EnvironmentListRequestDTO } from './dto/environmentListRequestDTO.model';
+import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.model';
+import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
+import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
 import { ChangeDispositionUpdateRequestDTO } from './dto/changeDispositionUpdateRequestDTO.model';
 import { ChangeDispositionUpdateResponseDTO } from './dto/changeDispositionUpdateResponseDTO.model';
 import { ChangeDispositionListRequestDTO } from './dto/changeDispositionListRequestDTO.model';
@@ -1679,6 +1683,14 @@ export class AngularDataService {
 
     updateMDTaskCode(params: SaveOrUpdateDmTaskCodeRequestDTO) {
         return this.doPut<SaveOrUpdateDmTaskCodeResponseDTO>("dm/updateDMTaskCode", params);
+    }
+
+    getEnvironmentListForCodeMaintenance(params: EnvironmentListRequestDTO) {
+        return this.doPut<EnvironmentListResponseDTO>('cm/getEnvironmentList', params);
+    }
+
+    saveOrUpdateEnvironment(params: EnvironmentUpdateRequestDTO) {
+        return this.doPut<EnvironmentUpdateResponseDTO>('cm/updateSaveEnvironment', params);
     }
     
     
