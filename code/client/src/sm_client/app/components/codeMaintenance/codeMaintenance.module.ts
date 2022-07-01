@@ -48,6 +48,8 @@ import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPa
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
+import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
+import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
 
 @NgModule({
   imports: [
@@ -98,7 +100,9 @@ import { PreventionControlModule } from "./PreventionControl/preventionControl.m
     DetectionControlModule,
     FailureModeModule,
     ChangeClassificationModule,
-    PreventionControlModule
+    PreventionControlModule,
+    CaHumanFactoryCategoryModule,
+    CostWorkTypeModule
   ],
   entryComponents: []
 })

@@ -171,6 +171,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // FME > Prevention Control List Grid
   PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
   PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
+
+  //CA > Human Factory Category
+  CA_HUMAN_FACTORY_CATEGORY_GRID_CONTAINER = 'caHumanFactoryCategoryListGridContainer',
+  CA_HUMAN_FACTORY_CATEGORY_GRID_GENERIC_NAME = 'caHumanFactoryCategoryListGenericName',
+
+  //Cost Work Type
+  COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer',
+  COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

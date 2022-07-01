@@ -432,6 +432,14 @@ import { ChangeClassificationListRequestDTO } from "./dto/changeClassificationLi
 import { ChangeClassificationListResponseDTO } from "./dto/changeClassificationListResponseDTO.model";
 import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdateRequestDTO.model';
 import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
+import { CaHumanFactoryCategoryListRequestDTO } from './dto/caHumanFactoryCategoryListRequestDTO.model';
+import { CaHumanFactoryCategoryListResponseDTO } from './dto/caHumanFactoryCategoryListResponseDTO.model';
+import { CAHumanFactoryCategorySaveUpdateRequestDTO } from './dto/caHumanFactoryCategorySaveUpdateRequestDTO.model';
+import { ResultDTO } from './dto/resultDTO.model';
+import { CostWorkTypeUpdateRequestDTO } from './dto/costWorkTypeUpdateRequestDTO.model';
+import { CostWorkTypeUpdateResponseDTO } from './dto/costWorkTypeUpdateResponseDTO.model';
+import { CostWorkTypeListRequestDTO } from './dto/costWorkTypeListRequestDTO.model';
+import { CostWorkTypeListResponseDTO } from './dto/costWorkTypeListResponseDTO .model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1787,6 +1795,22 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
+    }
+
+    getCaHumanFactoryCategoryListByQuery(params: CaHumanFactoryCategoryListRequestDTO) {
+        return this.doPut<CaHumanFactoryCategoryListResponseDTO>('ca/getCaHumanFactoryCategoryListByQuery', params);
+    }
+
+    saveCaHumanFactoryCategoryData(params: CAHumanFactoryCategorySaveUpdateRequestDTO) {
+        return this.doPut<ResultDTO>('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getCostWorkTypeList(params: CostWorkTypeListRequestDTO) {
+        return this.doPut<CostWorkTypeListResponseDTO>('cm/getCostWorkTypeList', params);
+    }
+
+    updateSaveCostWorkType(params: CostWorkTypeUpdateRequestDTO) {
+        return this.doPut<CostWorkTypeUpdateResponseDTO>('cm/updateSaveCostWorkType', params);
     }
 }
 
