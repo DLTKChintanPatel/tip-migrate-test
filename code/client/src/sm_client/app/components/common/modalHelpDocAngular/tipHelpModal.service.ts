@@ -29,15 +29,17 @@ export class TipHelpModalService {
     restoreTabIndex: Function;
     disableMoreInfoButton: boolean;
     modalVisible: boolean;
+    helpEventListener: any;
+    helpEventListenerKeyup: any;
 
     constructor(dataService: DataService, angularDataService: AngularDataService, 
         private bsModalService: BsModalService) {
 		this.dataService = dataService;
         this.angularDataService = angularDataService;
-        this.initialize();
+        this.loadDefaultData();
 	}
 
-    initialize() {
+    loadDefaultData() {
         this.map = new Map<any, any>();
         this.id = "";
         this.name = "";
@@ -45,12 +47,20 @@ export class TipHelpModalService {
         this.fileData = "";
         this.disableMoreInfoButton = false;
         this.modalVisible = false;
+        this.currentElement = "";
         if (!this.userData) {
             this.userData = this.dataService.getUser().getUserData();
         }
         if (!this.vari) {
             this.vari = this.dataService.returnLanguage();
         }
+
+        this.helpEventListener = null;
+        this.helpEventListenerKeyup = null;
+    }
+
+    checkIfHelpModalDataAvailable() {
+        return this.name && this.fileHelpPage;
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
@@ -60,7 +70,11 @@ export class TipHelpModalService {
         this.name = name;
         this.fileHelpPage = isNullOrUndefined(helpPage)? helpPage: helpPage.toUpperCase();
 
-        let helpEventListener = (e) => {
+        if (this.currentElement != element && !isNullOrUndefined(this.helpEventListener)) {
+            document.removeEventListener("keydown", this.helpEventListener);
+        }
+
+        this.helpEventListener = (e) => {
             if (this.currentElement == element) {      //If false then the user clicked on more then one thing.
                 if (this.map.has(e.keyCode)) {
                     this.map[e.keyCode] = true;
@@ -80,15 +94,15 @@ export class TipHelpModalService {
                         } catch (ex) {
                             $log.error(ex);
                         }
-                        this.getFile();
+                        if (this.checkIfHelpModalDataAvailable()) {
+                            this.getFile();
+                        }
                     }
                 }
-            } else {
-                document.removeEventListener("keydown", helpEventListener);
-            }
+            } 
         }
 
-        let helpEventListenerKeyup = (e) => {    //Resets the keys to false when they are not currently pussed down.
+        this.helpEventListenerKeyup = (e) => {    //Resets the keys to false when they are not currently pussed down.
             this.map[18] = false;
             this.map[112] = false;
         }
@@ -96,8 +110,8 @@ export class TipHelpModalService {
         if (this.currentElement != element) {      //Used to check for multiple of the same listeners are trying to run. Like holding down keys to repeatedly run more of them.
             this.currentElement = element;         //The checker for only the last thing in focus and only one modal.
 
-            document.addEventListener("keydown", helpEventListener);
-            document.addEventListener("keyup", helpEventListenerKeyup);
+            document.addEventListener("keydown", this.helpEventListener);
+            document.addEventListener("keyup", this.helpEventListenerKeyup);
         }
     }
 
@@ -140,7 +154,7 @@ export class TipHelpModalService {
     }
 
     cleanUp() {
-        this.initialize();
+        this.loadDefaultData();
         this.resetFocus();
         if (this.restoreTabIndex) {
             this.restoreTabIndex();
