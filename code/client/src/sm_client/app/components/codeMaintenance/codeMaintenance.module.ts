@@ -49,6 +49,7 @@ import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
+import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 
 @NgModule({
   imports: [
@@ -101,6 +102,7 @@ import { EnvironmentModule } from './environment/environment.module';
     ChangeClassificationModule,
     PreventionControlModule,
     EnvironmentModule,
+    AssetCategoryModule,
   ],
   entryComponents: []
 })

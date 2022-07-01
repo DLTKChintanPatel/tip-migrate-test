@@ -436,6 +436,9 @@ import { EnvironmentListRequestDTO } from './dto/environmentListRequestDTO.model
 import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.model';
 import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
 import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
+import { GtCategoryRequestDTO } from './dto/gtCategoryRequestDTO.model';
+import { GtCategoryResponseDTO } from './dto/gtCategoryResponseDTO.model';
+import { GtCategoryResponseListDTO } from './dto/GtCategoryResponseListDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1799,6 +1802,18 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
+    }
+
+    deleteAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
+    }
+
+    listAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
+    }
+
+    saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>('cm/saveOrUpdateAssetCategory', params);
     }
 }
 
