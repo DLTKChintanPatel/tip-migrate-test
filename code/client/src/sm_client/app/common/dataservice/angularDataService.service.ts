@@ -436,6 +436,7 @@ import { EnvironmentListRequestDTO } from './dto/environmentListRequestDTO.model
 import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.model';
 import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
 import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
+import { GtToolClassResponseDTO } from './dto/gtToolClassResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1799,6 +1800,14 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
+    }
+
+    deleteAssetClassification(params: GtToolClassRequestDTO) {
+        return this.doPut<GtToolClassResponseDTO>("cm/deleteAssetClassification", params);
+    }
+
+    saveUpdateAssetClassification(params: GtToolClassRequestDTO) {
+        return this.doPut<GtToolClassResponseDTO>("cm/saveOrUpdateAssetClassification", params);
     }
 }
 

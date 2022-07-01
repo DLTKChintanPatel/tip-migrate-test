@@ -175,6 +175,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Environment List Grid
   ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
   ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
+
+  // GT > Asset Classification action
+  ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
+  ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
 }
 
 export enum MESSAGE_DIALOG_BOX {
