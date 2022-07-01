@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { TempEmptyCodeMaintenanceFormViewService } from './tempEmptyCodeMaintenanceFormView.service';
@@ -30,8 +31,8 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
 
     constructor(tempEmptyCodeMaintenanceFormViewService: TempEmptyCodeMaintenanceFormViewService, dataService: DataService,
         tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tempEmptyCodeMaintenanceFormView", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenanceFormView", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceFormViewService = tempEmptyCodeMaintenanceFormViewService;
         this.domain = tempEmptyCodeMaintenanceDomain;
@@ -60,10 +61,23 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
         // Add your save data logic here
 
         // use following methods to update/push data in grid and change record after saving
-        this.codeMaintenanceFormViewComponent.updateRecordInGrid(record);
+        // record is the record which has been just saved
+        this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
         this.codeMaintenanceFormViewComponent.changeRecordTo(record);
         this.domain.clearFlags();
     }
+
+
+    /**
+    * The method that is used to filter the record which has been just saved from the grid lists.
+    * @param  record  the record which has been just saved
+    * @param  item  each item in gridList
+    * example for country code commented.
+    */
+    filterBy(record, item) {
+        // return item.countryCode == record.countryCode;
+    }
+
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);

@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import { gridDoubleClick} from './../../../grid/grid.controller';
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {DepartmentDomain} from "../department.domain";
@@ -35,8 +36,8 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     departmentGridHelper: GridHelper;
     departmentGridDataSource: TipGridDataSource<any>;
     constructor(departmentListService: DepartmentListService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentlist", dataService, uiRouter, departmentDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("departmentlist", dataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentListService = departmentListService;
         this.domain = departmentDomain;
 

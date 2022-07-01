@@ -3,6 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -38,8 +39,8 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     endUsePartModelLoginIdRelationGridHelper: GridHelper;
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, dataService: DataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("endUsePartModelLoginIdRelation", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("endUsePartModelLoginIdRelation", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelLoginIdRelationService = endUsePartModelLoginIdRelationService;
         this.domain = endUsePartModelDomain;

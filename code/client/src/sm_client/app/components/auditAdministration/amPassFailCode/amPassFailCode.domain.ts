@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import lodash from 'lodash';
-import { AmPfCodes } from '../../../common/dataservice/domain/AmPfCodes.model';
+import { AmPfCodes } from '../../../common/dataservice/domain/amPfCodes.model';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -46,7 +46,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     constructor() {
         super();
-        this.buIndependent = false;
+        this.buIndependent = true;
         this.menuAccessKey = 'AMfrmAmPassFailCodes398';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ampassfailcode", "PASS_FAIL_CODES");
         this.statusOptions = [{

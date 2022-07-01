@@ -6,6 +6,7 @@ import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,8 +25,8 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     uiRouter: UIRouter;
     vari: any[];
     constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, dataService: DataService, partCriticalityCodeDomain: PartCriticalityCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("partCriticalityCodeQuery", dataService, uiRouter, partCriticalityCodeDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("partCriticalityCodeQuery", dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeQueryService = partCriticalityCodeQueryService;
         this.dataService = dataService;
@@ -34,7 +35,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject
 
-        if(!rootScope.previousState.name.includes('app.codemaintenance.partcriticalitycode')) {
+        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.partcriticalitycode')) {
             this.domain.clear();
         }
     }

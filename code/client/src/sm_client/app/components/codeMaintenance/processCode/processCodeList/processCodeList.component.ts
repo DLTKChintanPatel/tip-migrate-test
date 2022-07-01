@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ProcessCodeDomain} from '../processCode.domain';
@@ -37,8 +38,8 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(processCodeListService: ProcessCodeListService, dataService: DataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('processCodeList', dataService, uiRouter, processCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('processCodeList', dataService, uiRouter, processCodeDomain, tipSharedService);
         
         this.processCodeListService = processCodeListService;
         this.dataService = dataService;

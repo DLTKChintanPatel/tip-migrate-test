@@ -1,0 +1,88 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ChangeClassificationService} from './changeClassification.service';
+import {ChangeClassificationDomain} from './changeClassification.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import {ChangeClassificationUpdateRequestDTO} from "../../../common/dataservice/dto/changeClassificationUpdateRequestDTO.model";
+
+@Component({
+	selector: 'change-classification',
+    templateUrl: './changeClassification.html'
+  })
+export class ChangeClassification extends BaseComponentController implements OnInit, OnDestroy{
+    changeClassificationService: ChangeClassificationService;
+    dataService: DataService;
+    vari: any[];
+    domain: ChangeClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(changeClassificationService: ChangeClassificationService, dataService: DataService,
+        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeClassification", dataService, uiRouter, changeClassificationDomain, tipSharedService);
+
+        this.domain = changeClassificationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.changeClassificationService = changeClassificationService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params : ChangeClassificationUpdateRequestDTO = {
+            "changeClassificationRecord": {
+                ...this.domain.currentSelectedRecord,
+                "RStatus" : isReactivating ? "A" : "I"
+            },
+            "businessUnit":                 this.userData.businessUnit,
+            "isReactivating" :              isReactivating
+        };
+        this.changeClassificationService.deleteReactiveChangeClassification(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+}

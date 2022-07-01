@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { AmPassFailCodeQueryService } from './amPassFailCodeQuery.service';
@@ -10,7 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/AmPassFailCodesRequestDTO.model';
+import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodesRequestDTO.model';
 
 
 @Component({
@@ -29,8 +30,8 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, dataService: DataService, 
-        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("amPassFailCodeQuery", dataService, uiRouter, amPassFailCodeDomain, rootScope);
+        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("amPassFailCodeQuery", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
         
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
         this.dataService = dataService;

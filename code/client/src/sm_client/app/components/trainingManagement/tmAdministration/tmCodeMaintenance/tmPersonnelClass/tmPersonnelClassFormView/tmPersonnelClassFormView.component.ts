@@ -1,6 +1,7 @@
 // LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
@@ -28,8 +29,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     dataChanged: boolean;
     constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService, dataService: DataService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
         this.dataService = dataService;
         this.domain = tmPersonnelClassDomain;
@@ -59,7 +60,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

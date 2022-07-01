@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { AmPassFailCodeListService } from './amPassFailCodeList.service';
 import {AmPassFailCodeDomain, AmPassFailCodeDomainEventTypes} from '../amPassFailCode.domain';
@@ -12,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCod
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component'; 
 import BaseComponentController from '../../../baseComponent.controller';
-import { AmPfCodes } from '../../../../common/dataservice/domain/AmPfCodes.model';
+import { AmPfCodes } from '../../../../common/dataservice/domain/amPfCodes.model';
 
 @Component({
 	selector: 'am-pass-fail-code-list',
@@ -28,8 +29,8 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
 
     constructor(amPassFailCodeListService: AmPassFailCodeListService, dataService: DataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("amPassFailCodeList", dataService, uiRouter, amPassFailCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("amPassFailCodeList", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeListService = amPassFailCodeListService;
 

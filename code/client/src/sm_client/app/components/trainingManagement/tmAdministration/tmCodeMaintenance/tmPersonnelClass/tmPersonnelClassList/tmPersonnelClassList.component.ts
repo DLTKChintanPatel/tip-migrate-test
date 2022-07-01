@@ -3,6 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../../common/dataservice/dataService';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -40,8 +41,8 @@ import lodash from 'lodash';
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmPersonnelClassListService: TmPersonnelClassListService, dataService: DataService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmPersonnelClassList", tmPersonnelClassListService,dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmPersonnelClassList", tmPersonnelClassListService,dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER;
         this.tmPersonnelClassListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME;
         this.tmPersonnelClassListService = tmPersonnelClassListService;
@@ -57,7 +58,7 @@ import lodash from 'lodash';
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.tmPersonnelClassListGridConfig = this.listGetGridConfig();
         });

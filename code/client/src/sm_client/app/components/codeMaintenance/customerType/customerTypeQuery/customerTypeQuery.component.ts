@@ -1,6 +1,7 @@
 // LINT_TAG AD71D4C785453DD6572D712D65E0624597B5B2876D78C9849029F918E6C5A368
 'use strict';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
@@ -25,8 +26,8 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, dataService: DataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super('customerTypeQuery', dataService, uiRouter, customerTypeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super('customerTypeQuery', dataService, uiRouter, customerTypeDomain, tipSharedService);
         
         this.customerTypeQueryService = customerTypeQueryService;
         this.dataService = dataService;
@@ -35,7 +36,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!rootScope.previousState.name.includes('app.codemaintenance.customertype')) {
+        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.customertype')) {
             this.domain.clear();
         }
     }

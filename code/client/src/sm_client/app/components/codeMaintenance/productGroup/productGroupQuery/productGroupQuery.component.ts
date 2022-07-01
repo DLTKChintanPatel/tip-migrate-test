@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  PoductGroupQueryService } from './productGroupQuery.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -21,15 +22,15 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     domain: ProductGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupQueryService:  PoductGroupQueryService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('productGroupQuery', dataService, uiRouter, productGroupDomain, rootScope);
+    constructor(productGroupQueryService:  PoductGroupQueryService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('productGroupQuery', dataService, uiRouter, productGroupDomain, tipSharedService);
 
         this.productGroupQueryService = productGroupQueryService;
         this.domain = productGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
 
-        rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
     }

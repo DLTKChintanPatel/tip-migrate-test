@@ -1,0 +1,104 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" modalTitle={{lang.FIND_INVENTORY_ITEM_NUMBER}} >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12">
+                <label>{{lang.INVENTORY_ITEM_NUMBER}}</label>
+                <input type="text" class="form-control" width = "700px" maxlength="60" [(ngModel)]="findFormData.inventoryItemNumber" name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <label>{{lang.LOT_CODE}}</label>
+                <input type="text" class="form-control" [disabled]="forcedPartNumber != ''" [(ngModel)]="findFormData.lotCode"  name="none" autocomplete="off"/>
+            </div>
+            <div class="col-sm-5">
+                <label>{{lang.STORAGE_LOCATION_ASSET_NUMBER}}</label>
+                <input type="text" class="form-control" [(ngModel)]="findFormData.toolNum"  name="none" autocomplete="off">
+                <span
+                        (click)="openAssetNumberFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <label>{{lang.INVENTORY_STATUS}}</label>
+                <select class="form-control" [(ngModel)]="findFormData.inventoryStatus">
+                    <option *ngFor="let status of inventoryStatusList" value="{{status}}">{{status}}</option>
+                </select>
+            </div>
+            <div class="col-sm-5">
+                <label>{{lang.PO_NUMBER}}</label>
+                <input type="text" class="form-control" [(ngModel)]="findFormData.poNumber"  name="none" autocomplete="off">
+                <span
+                        (click)="openPoNumberFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <label>{{lang.CONTAINER}}</label>
+                <input type="text" class="form-control" [(ngModel)]="findFormData.container"  name="none" autocomplete="off"/>
+            </div>
+            <div class="col-sm-5">
+                <label>{{lang.DATE_OF_INVENTORY}}</label>
+                <input type="date" class="form-control" [(ngModel)]="findFormData.dateOfInventory" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-5">
+                <label>{{lang.WORK_ORDER}}</label>
+                <input class="form-control" list="workOrderMRUList" capitalize="true" type="text" [(ngModel)]="findFormData.workOrder" autocomplete="off">
+                <datalist id="workOrderMRUList">
+                    <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                </datalist>
+                <span
+                        (click)="openWorkOrderFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px); line-height: 85px;"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="col-sm-5">
+                <label>{{lang.RECEIVER_NUMBER}}</label>
+                <input type="text" class="form-control" [(ngModel)]="findFormData.receiverNumber" capitalize="true" name="none" autocomplete="off">
+                <span
+                        (click)="openReceiverFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class ="row margin-btn-rows">
+            <div class="col-sm-5">
+                <label>{{lang.PART_NUMBER}}</label>
+                <input type="text" id="partNumberInput" list="partNumberMRUList" class="form-control" [(ngModel)]="findFormData.partNumber" capitalize="true" name="none" autocomplete="off">
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+                <span
+                        (click)="openPartNumberFindForm()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px); line-height: 85px"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+
+</find-form>
+
+<tip-po-number-find-form #ff1 [lang]="lang" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-work-order-find-form #ff2 [lang]="lang" (onOkClicked)="workOrderFindFormGridClickOK($event)"></tip-work-order-find-form>
+<tip-receiver-find-form #ff3 [lang]="lang" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<!--<tip-asset #ff4 [lang]="lang" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-asset>-->
+<tip-part-number-find-form #ff5 [lang]="lang" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>

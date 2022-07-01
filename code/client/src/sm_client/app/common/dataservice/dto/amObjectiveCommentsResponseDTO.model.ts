@@ -1,7 +1,7 @@
 import { BaseDTO } from "./baseDTO.model";
-import { AmObjComments } from "../domain/amObjComments.model";
+import { AmObjComments } from "../domain/amObjComments.model"; 
 
 export interface AmObjectiveCommentsResponseDTO extends BaseDTO {
-    objectiveComments?: (AmObjComments)[];
+    objectiveComments?: (AmObjComments) [];
     maxExceeded?: boolean;
 }

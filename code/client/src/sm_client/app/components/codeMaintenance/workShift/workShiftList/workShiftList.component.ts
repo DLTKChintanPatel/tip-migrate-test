@@ -5,6 +5,7 @@ import $log from 'hlog';
 import { gridDoubleClick } from './../../../grid/grid.controller';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {WorkShiftDomain} from "../workShift.domain";
@@ -37,8 +38,8 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
     workShiftGridDataSource: TipGridDataSource<any>;
 
     constructor(workShiftListService : WorkShiftListService, dataService: DataService, uiRouter : UIRouter,
-            @Inject('$rootScope') rootScope: any, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftList", dataService, uiRouter, workShiftDomain, messageDialogBoxService, rootScope);
+            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("workShiftList", dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftListService = workShiftListService;
         this.domain = workShiftDomain;
 

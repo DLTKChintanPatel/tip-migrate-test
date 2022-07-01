@@ -1,6 +1,7 @@
 // LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { MDCategoryCodeFormViewService } from './mdCategoryCodeFormView.service';
@@ -32,8 +33,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, dataService: DataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
         this.dataService = dataService;
         this.domain = mdCategoryCodeDomain;
@@ -51,7 +52,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
     ngOnInit(): void {
         super.onInit();
-        this.rootScope.$on('LANGUAGE_READY', () => {
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

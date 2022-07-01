@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationFormViewService } from './defectLocationFormView.service';
@@ -27,9 +28,9 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
 
     constructor(defectLocationFormViewService: DefectLocationFormViewService, dataService: DataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("defectLocationFormView", dataService, uiRouter, defectLocationDomain, rootScope)
+        super("defectLocationFormView", dataService, uiRouter, defectLocationDomain, tipSharedService);
         
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;

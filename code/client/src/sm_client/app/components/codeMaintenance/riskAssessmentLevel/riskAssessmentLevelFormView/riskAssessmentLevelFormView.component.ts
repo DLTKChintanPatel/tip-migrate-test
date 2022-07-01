@@ -4,6 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
@@ -29,8 +30,8 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     dataChanged: boolean;
 
     constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('riskAssessmentLevelFormView', dataService, uiRouter, riskAssessmentLevelDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevelFormView', dataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelFormViewService = riskAssessmentLevelFormViewService;
         this.dataService = dataService;
         this.domain = riskAssessmentLevelDomain;

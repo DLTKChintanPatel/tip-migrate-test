@@ -73,9 +73,8 @@ export class ToolTypeFindFormComponent implements OnInit {
     }
 
     queryFindFormData() {
-        // Add query method here
-        this.gridInfo.gridData = [];
-       
+
+        this.gridInfo.gridData = [];       
         let params = {
             "gtype":         this.findFormData.gtype,
             "gtypeDesc":     this.findFormData.gtypeDesc,

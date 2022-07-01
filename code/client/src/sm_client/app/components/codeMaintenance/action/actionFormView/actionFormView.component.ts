@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { ActionFormViewService } from './actionFormView.service';
@@ -9,6 +10,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 
 @Component({
     selector: 'action-form-view',
@@ -29,8 +31,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     constructor(actionFormViewService: ActionFormViewService, dataService: DataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("actionFormView", dataService, uiRouter, actionDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("actionFormView", dataService, uiRouter, actionDomain, tipSharedService);
 
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;
@@ -82,13 +84,17 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
                     $('#actionCode').focus();
                 });
             } else if (data.actionCode) {
-                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode);
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode, this.filterBy.bind(this));
                 this.codeMaintenanceFormViewComponent.changeRecordTo(data.actionCode);
                 this.domain.clearFlags();
             }
         });
     }
 
+    
+    filterBy(record: GActionCodes, item: GActionCodes) {
+        return item.actionCode == record.actionCode;
+    }
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);

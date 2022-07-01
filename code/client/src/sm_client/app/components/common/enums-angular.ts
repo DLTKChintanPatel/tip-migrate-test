@@ -148,6 +148,33 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_PASS_FAIL_CODE_GRID_CONTAINER = 'ampfListGridContainer',
   AM_PASS_FAIL_CODE_GRID_GENERIC_NAME = 'ampfListGridGenericName',
 
+  // MD > Task Code
+  MD_TASK_CODE_GRID_CONTAINER = 'mdTaskCodeGridContainer',
+  MD_TASK_CODE_GRID_GENERIC_NAME = 'mdTaskCodeGridGenericName',
+
+  // AM > Audit Objective Comments
+  AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
+  AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
+
+  // FME > Detection Control 
+  DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
+  DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
+
+  //FME > Failure Mode List Grid
+  FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer',
+  FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName',
+
+  //Change Classification grid
+  CHANGE_CLASSIFICATION_GRID_CONTAINER = 'cmChangeClassificationListGridContainer',
+  CHANGE_CLASSIFICATION_GRID_GENERIC_NAME = 'cmChangeClassificationListGenericName',
+
+  // FME > Prevention Control List Grid
+  PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
+  PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
+
+  // Environment List Grid
+  ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
+  ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

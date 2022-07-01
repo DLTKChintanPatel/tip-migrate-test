@@ -1,5 +1,6 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenanceCommon.controller';
@@ -9,12 +10,12 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 	templateUrl: './genericCodeMaintenance.html'
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-	@Input() title: string;
+	@Input() titleLabel: string;
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeFormView", dataService, uiRouter, rootScope);
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericFormView", dataService, uiRouter, tipSharedService);
     }
 
     ngOnInit(): void {

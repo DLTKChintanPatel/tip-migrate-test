@@ -3,6 +3,7 @@
 
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {ProgramCodeDomain} from "../programCode.domain";
@@ -25,8 +26,8 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     vari: any[];
     record: any;
     constructor(programCodeFormViewService : ProgramCodeFormViewService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeFormView", dataService, uiRouter, programCodeDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("programCodeFormView", dataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeFormViewService = programCodeFormViewService;
         this.domain = programCodeDomain;
         this.dataService = dataService;

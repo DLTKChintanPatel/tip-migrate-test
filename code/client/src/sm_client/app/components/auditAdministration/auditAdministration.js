@@ -1,4 +1,4 @@
-// LINT_TAG C247526FBBFB0817576125635A9AD4E2FEFFD4A7885623B7677452C9D7F3B632
+// LINT_TAG DB5BB84B5FF4EE8AEB31CB44B3B6871BFC00434A592822B132FD227E32451265
 
 'use strict';
 import angular from 'angular';
@@ -14,7 +14,7 @@ import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
-import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
+// import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
 import amEscalation from './amEscalation/amEscalation';
 // import amPassFailCode from './amPassFailCode/amPassFailCode';
@@ -28,7 +28,7 @@ let auditadministration = angular.module('app.auditadministration', [
         auditScheduleReport.name,
         auditScheduleCalendarReport.name,
         amType.name,
-        auditObjectiveComments.name,
+        // auditObjectiveComments.name,
         amEscalation.name,
         // amPassFailCode.name
 ])
@@ -37,9 +37,9 @@ let auditadministration = angular.module('app.auditadministration', [
 
         $stateProvider
             .state('app.auditadministration', {
-                abstract: true,
-                url: '/auditadministration',
-                template: '<auditadministration></auditadministration>'
+                "abstract": true,
+                "url":      '/auditadministration',
+                "template": '<auditadministration></auditadministration>'
             });
     })
     .directive('auditadministration', auditAdministrationComponent)

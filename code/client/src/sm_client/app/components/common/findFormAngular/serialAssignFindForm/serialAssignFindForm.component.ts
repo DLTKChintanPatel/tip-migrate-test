@@ -1,0 +1,216 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent } from '../workOrderFindForm/workOrderFindForm.component';
+import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
+
+
+@Component({
+  selector: 'tip-serial-assign-find-form',
+  templateUrl: './serialAssignFindForm.html'
+})
+
+export class SerialAssignFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Input() partNumValue: string;
+    @Input() woValue: string;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findForm: FindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<GSerialAssign> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
+
+    partNumberMRUValues?: string[];
+    workOrderMRUValues?: string[];
+    isPnDisabled: boolean = false;
+    isWoDisabled: boolean = false;
+    
+	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findForm = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo();
+
+        if (this.partNumValue) {
+            this.findForm.partNumber = this.partNumValue;
+            this.isPnDisabled = true;
+        }
+
+        if (this.woValue) {
+            this.findForm.workOrder = this.woValue;
+            this.isWoDisabled = true;
+        }
+
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'serialAssignFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'serialnum',
+                "caption":   this.lang.INTERNAL_SERIAL_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   this.lang.PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   this.lang.WORK_ORDER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption":   this.lang.OPERATOR,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opdatetime',
+                "dataType":  'date',
+                "caption":   this.lang.DATE_OF_OPERATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastOperation',
+                "caption":   this.lang.LAST_OPERATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'custSerialNumber',
+                "caption":   this.lang.CUSTOMER_SERIAL_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assetNumber',
+                "caption":   this.lang.ASSET_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+
+        if ( this.findForm.workOrder ) {
+            this.dataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
+        }
+        if ( this.findForm.partNumber ) {
+            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+        }
+
+        let params = {
+            "internalSn":           this.findForm.serialNumber,
+            "partNumber":           this.findForm.partNumber,
+            "workOrder":            this.findForm.workOrder,
+            "operator":             this.findForm.operator,
+            "dateOfOperation":      this.findForm.dateOfOperation,
+            "lastOperation":        this.findForm.lastOperation,
+            "customerSerialNumber": this.findForm.customerSn,
+            "assetNumber":          this.findForm.assetNumber,
+            "businessUnit":         this.userData.businessUnit
+        };
+
+        this.angularDataService.findSerialAssignList( params ).subscribe( data =>{
+            if ( data.message ) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data.serialAssignList;
+                this.findFormComponent.navigateToListTab();
+            }
+        } );
+    }
+
+    clickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    clickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findForm = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    openWorkOrderFindForm() {
+        this.workOrderFindFormComponent.showFindForm();
+    }
+
+    workOrderFindFormOkClicked(rows) {
+        this.findForm.workOrder = rows[0].workOrder;
+    }
+
+    openPartNumberFindForm() {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+
+    partNumberFindFormOkClicked(rows) {
+        this.findForm.partNumber = rows[0].partNumber;
+    }
+
+    
+}
+
+type FindFormDataType = {
+    serialNumber?: string;
+    partNumber?: string;
+    workOrder?: string;
+    operator?: string;
+    dateOfOperation?: Date;
+    lastOperation?: string;
+    customerSn?: string;
+    assetNumber?: number;
+}

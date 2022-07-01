@@ -2,6 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon.controller';
@@ -23,8 +24,8 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     vari: any[];
     constructor(partCriticalityCodeService: PartCriticalityCodeService, dataService: DataService,
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('partcriticalitycode', dataService, uiRouter, partCriticalityCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('partcriticalitycode', dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeService = partCriticalityCodeService;
         this.dataService = dataService;

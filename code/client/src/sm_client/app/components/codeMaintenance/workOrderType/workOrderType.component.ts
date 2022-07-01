@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -23,8 +24,8 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     uiRouter: UIRouter;
     vari: any[];
     constructor(workOrderTypeService: WorkOrderTypeService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('workOrderType', dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super('workOrderType', dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeService = workOrderTypeService;
         this.dataService = dataService;
         this.domain = workOrderTypeDomain;

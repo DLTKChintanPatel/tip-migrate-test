@@ -1,4 +1,5 @@
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -8,8 +9,8 @@ import BaseComponentController from '../../baseComponent.controller';
 export class CriteriaStatusCommonController extends BaseComponentController {
     domain: CriteriaStatusDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, criteriaStatusDomain: CriteriaStatusDomain, rootScope: any) {
-        super(name, dataService, uiRouter, criteriaStatusDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, criteriaStatusDomain: CriteriaStatusDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.domain = criteriaStatusDomain;
     }

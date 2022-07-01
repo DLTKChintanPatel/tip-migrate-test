@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeDomain } from '../customerType.domain';
@@ -37,8 +38,8 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(customerTypeListService: CustomerTypeListService, dataService: DataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('customerTypeList', dataService, uiRouter, customerTypeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('customerTypeList', dataService, uiRouter, customerTypeDomain, tipSharedService);
         
         this.customerTypeListService = customerTypeListService;
         this.dataService = dataService;

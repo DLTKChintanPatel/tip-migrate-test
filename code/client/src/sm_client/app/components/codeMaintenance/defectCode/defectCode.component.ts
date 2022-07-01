@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -28,8 +29,8 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     constructor(defectCodeService: DefectCodeService, dataService: DataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("defectCode", dataService, uiRouter, defectCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("defectCode", dataService, uiRouter, defectCodeDomain, tipSharedService);
         this.domain = defectCodeDomain;
         this.dataService = dataService;
         this.defectCodeService = defectCodeService;
@@ -38,7 +39,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!rootScope.previousState.name.includes("app.codemaintenance.defectcode")) {
+        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.defectcode")) {
             this.domain.clear();
         }
     }
