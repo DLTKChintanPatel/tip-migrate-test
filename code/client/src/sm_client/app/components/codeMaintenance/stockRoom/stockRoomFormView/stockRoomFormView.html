@@ -4,13 +4,13 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM">{{vari[0].STOCK_ROOM}}</label>
-                <span class="required" *ngIf="domain.newRecord">*</span>
-		        <input type="text" maxlength="2" id="stockRoom" [disabled]="readOnly || domain.currentSelectedRecord.rstatus == 'I' || domain.newRecord != true" class="form-control" [(ngModel)]="record.stockRoom" (change)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="stockRoom" autocomplete="off"
+                <!-- <span class="required" [hidden]="!domain.newRecord">*</span> -->
+		        <input type="text" maxlength="2" id="stockRoom" [disabled]="readOnly || domain.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true" class="form-control" [(ngModel)]="record.stockRoom" (change)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="stockRoom" autocomplete="off"
                 (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:0')" >
             </div>
         </div>
     </div>
-    <fieldset [disabled]="domain.currentSelectedRecord.rstatus == 'I' || userData.businessUnit != record.businessUnit">
+    <fieldset [disabled]="domain.currentSelectedRecord?.rstatus == 'I' || userData.businessUnit != record.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
