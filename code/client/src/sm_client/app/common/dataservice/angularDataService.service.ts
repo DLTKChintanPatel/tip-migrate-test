@@ -444,6 +444,7 @@ import { GtCategoryRequestDTO } from './dto/gtCategoryRequestDTO.model';
 import { GtCategoryResponseDTO } from './dto/gtCategoryResponseDTO.model';
 import { GtCategoryResponseListDTO } from './dto/GtCategoryResponseListDTO.model';
 import { GtToolClassResponseDTO } from './dto/gtToolClassResponseDTO.model';
+import { GtToolCriticalityResponseDTO } from './dto/gtToolCriticalityResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1835,6 +1836,14 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     saveUpdateAssetClassification(params: GtToolClassRequestDTO) {
         return this.doPut<GtToolClassResponseDTO>("cm/saveOrUpdateAssetClassification", params);
+    }
+
+    deleteAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseDTO>("cm/deleteAssetCriticality", params);
+    }
+
+    saveUpdateAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseDTO>("cm/saveOrUpdateAssetCriticalityCodes", params);
     }
 }
 

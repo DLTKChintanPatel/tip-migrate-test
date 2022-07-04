@@ -187,6 +187,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Asset Classification action
   ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName",
   ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer",
+
+  // GT > Asset Criticality Code list grid
+  ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName",
+  ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {

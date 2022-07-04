@@ -52,6 +52,7 @@ import { EnvironmentModule } from './environment/environment.module';
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
 import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
+import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
 
 @NgModule({
   imports: [
@@ -107,6 +108,7 @@ import { AssetClassificationModule } from "./assetClassification/assetClassifica
     ChangeDispositionModule,
     AssetCategoryModule,
     AssetClassificationModule,
+    AssetCriticalityCodeModule,
   ],
   entryComponents: []
 })
