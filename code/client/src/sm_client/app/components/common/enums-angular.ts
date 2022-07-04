@@ -191,6 +191,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Asset Criticality Code list grid
   ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName",
   ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer",
+
+  // GT > Federal Supply Code list grid
+  FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
+  FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {

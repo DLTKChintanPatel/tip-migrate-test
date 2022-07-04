@@ -53,6 +53,7 @@ import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.m
 import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
+import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 
 @NgModule({
   imports: [
@@ -109,6 +110,7 @@ import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCritical
     AssetCategoryModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
+    FederalSupplyCodeModule,
   ],
   entryComponents: []
 })

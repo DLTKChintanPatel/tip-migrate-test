@@ -1,0 +1,110 @@
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { FederalSupplyCodeFormViewService } from './federalSupplyCodeFormView.service';
+import { FederalSupplyCodeDomain } from '../federalSupplyCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
+
+@Component({
+    selector: 'federal-supply-code-form-view',
+    templateUrl: './federalSupplyCodeFormView.html'
+})
+export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    domain: FederalSupplyCodeDomain;
+    uiRouter: UIRouter;
+    record: GtFedSupplyCodeResponseDTO;
+    vari: any[];
+    readOnly: boolean;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(private federalSupplyCodeFormViewService: FederalSupplyCodeFormViewService, dataService: DataService,
+        federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("federalSupplyCodeFormView", dataService, uiRouter, federalSupplyCodeDomain, tipSharedService)
+
+        this.domain = federalSupplyCodeDomain;
+        this.dataService = dataService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        if (!this.record.fedSupplyCode || !this.record.fedSupplyCode.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_FEDERAL_SUPPLY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#fedSupplyCode').focus();
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            "isNew":             this.domain.newRecord,
+            "fedSupplyCode":     this.record.fedSupplyCode,
+            "fedSupplyCodeDesc": this.record.fedSupplyCodeDesc,
+            "businessUnit":      this.userData.businessUnit,
+            "status":            "A",
+        };
+
+        this.federalSupplyCodeFormViewService.saveOrUpdateFederalSupplyCode(params)
+            .subscribe(data => {
+                $log.info('saveUpdateFederalSupplyCode: ', data);
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(data);
+                    this.domain.clearFlags();
+                }
+            });
+    }
+    
+    filterBy(record: GtFedSupplyCodeResponseDTO, item: GtFedSupplyCodeResponseDTO) {
+        return item.fedSupplyCode == record.fedSupplyCode;
+    }
+
+    cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: GtFedSupplyCodeResponseDTO) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

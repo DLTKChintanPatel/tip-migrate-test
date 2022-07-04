@@ -445,6 +445,9 @@ import { GtCategoryResponseDTO } from './dto/gtCategoryResponseDTO.model';
 import { GtCategoryResponseListDTO } from './dto/GtCategoryResponseListDTO.model';
 import { GtToolClassResponseDTO } from './dto/gtToolClassResponseDTO.model';
 import { GtToolCriticalityResponseDTO } from './dto/gtToolCriticalityResponseDTO.model';
+import { GtFedSupplyCodeRequestDTO } from './dto/gtFedSupplyCodeRequestDTO.model';
+import { GtFedSupplyCodeResponseDTO } from './dto/gtFedSupplyCodeResponseDTO.model';
+import { GtFedSupplyCodeResponseListDTO } from './dto/gtFedSupplyCodeResponseListDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1844,6 +1847,18 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     saveUpdateAssetCriticality(params: GtToolCriticalityRequestDTO) {
         return this.doPut<GtToolCriticalityResponseDTO>("cm/saveOrUpdateAssetCriticalityCodes", params);
+    }
+
+    deleteFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
+        return this.doPut<GtFedSupplyCodeResponseDTO>("cm/deleteFederalSupplyCode", params);
+    }
+
+    saveOrUpdateFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
+        return this.doPut<GtFedSupplyCodeResponseDTO>("cm/saveOrUpdateFederalSupplyCode", params);
+    }
+
+    listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
+        return this.doPut<GtFedSupplyCodeResponseListDTO>("cm/getFederalSupplyCode", params);
     }
 }
 
