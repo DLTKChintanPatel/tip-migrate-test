@@ -1,4 +1,4 @@
-// LINT_TAG 10B745DAD3AB5FF0BC9DC6B6276F0BBED29DA6BA5E5473343767989700B5B37F
+// LINT_TAG 41AC8A7C93D78B32E6AABE8D40D35CEB8D00253610BFFDD67F99A5334D67A38
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1333,7 +1333,7 @@ public class TcmInventoryDAO extends BaseDAO{
     public long getLatestAlphabetForInventorySplit(String businessUnit, String inventoryItemNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "_"));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "[A-Z]"));
 
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));
