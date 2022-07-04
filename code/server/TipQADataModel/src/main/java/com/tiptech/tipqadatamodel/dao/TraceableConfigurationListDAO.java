@@ -1,4 +1,4 @@
-// LINT_TAG 976C10F9E98E6B3BBAE1C738301654670A25E5E74CA058F1FA1A4F5F3162FE8F
+// LINT_TAG 74EC45D006E1C9298E4529BB3D99655FBBD7BFD6A54E8D7B52A00E1729280BDC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -739,7 +739,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             }
                             
                             GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
-                            if (itemMaster != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) 
+                            if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
                                     && itemMaster.getShelfLife() > 0) {
                                 snLowerLevel.setTraceByShelfLife("T");
                             }
@@ -853,7 +853,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                         }
 
                         GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
-                        if (itemMaster != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
+                        if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
                                 && itemMaster.getShelfLife() > 0) {
                             snLowerLevel.setTraceByShelfLife("T");
                         }
