@@ -1,0 +1,124 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { TmTrainingMethodFormViewService } from './tmTrainingMethodFormView.service';
+import { TmTrainingMethodDomain } from '../tmTrainingMethod.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TmTrainingMethod } from 'src/sm_client/app/common/dataservice/domain/tmTrainingMethod.model';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+
+@Component({
+    selector: 'tm-training-method-form-view',
+    templateUrl: './tmTrainingMethodFormView.html'
+})
+export class TmTrainingMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
+    tmTrainingMethodFormViewService: TmTrainingMethodFormViewService;
+    dataService: DataService;
+    domain: TmTrainingMethodDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newTmTrainingMethodRecord: any;
+    record: TmTrainingMethod;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(tmTrainingMethodFormViewService: TmTrainingMethodFormViewService, dataService: DataService,
+        tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("tmTrainingMethodFormView", dataService, uiRouter, tmTrainingMethodDomain, rootScope)
+
+        this.tmTrainingMethodFormViewService = tmTrainingMethodFormViewService;
+        this.domain = tmTrainingMethodDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        if (!this.record.trainingMethod || !this.record.trainingMethod.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_TRAINING_METHOD, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#trainingMethod').focus();
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+      
+        let params = {
+            "isNew":                this.domain.newRecord,
+            "trainingMethodRecord": this.record,
+            "businessUnit":         this.userData.businessUnit
+        };
+
+        this.tmTrainingMethodFormViewService.saveUpdateTmTrainingMethod( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdateTmTrainingMethod: ', data );
+                if ( data.message ) {
+                    let message = this.getVariMessage(data.message);
+                    message = message.replace("%1%", this.vari[0].TRAINING_METHOD);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.record = data.trainingMethodRecord;
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                    this.domain.clearFlags();
+                }
+            } );
+      
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm (date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+   
+    filterBy(record: TmTrainingMethod, item: TmTrainingMethod) {
+        return item.trainingMethod == record.trainingMethod;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit;
+    }
+}
