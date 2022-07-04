@@ -1,4 +1,4 @@
-// LINT_TAG 299D8C2146CB9E68856C42C55FBEE785757E63715401063F4FCC9AE641FB5D5D
+// LINT_TAG 75643A12C7B1B054366592A09C6E0FBBC7CDCBBEBE7E7AA2416B56AB5FAB652E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -357,6 +358,9 @@ public class WorkOrderService {
     
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private ProjectAccess projectAccess;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -722,7 +726,9 @@ public class WorkOrderService {
             maxplus = max + 1;
         }
 
-        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, allowedApprovalGroupsList, req.isIgnoreWildCard(), maxplus);
+        String projectAccessCondition = projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+
+        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, allowedApprovalGroupsList, req.isIgnoreWildCard(), maxplus, projectAccessCondition);
         if (workOrderQueryResult != null && max > 0 && workOrderQueryResult.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

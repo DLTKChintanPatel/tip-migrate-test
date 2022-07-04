@@ -1,4 +1,4 @@
-// LINT_TAG B37FEAC1B96D5AA8DEE8BCB457806136D2C6EC6EAAC2631313F89AB2AC0B11DE
+// LINT_TAG 60347A2C15D01004199D55E939E0C62555F2C368C0A1EC1E5D29FBC848071AFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -896,7 +896,13 @@ public class CorrectiveActionService extends BaseDAO {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         Date caDateReq = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        String projectAccessCondition = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        Correct caRecords = correctiveActionDAO.getCaRecordsNative(request.getBusinessUnit(), request.getCasn(), projectAccessCondition);
+        if(isNull(caRecords)) {
+            response.setMessage("ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return response;
+        }
         CaTypeHist caTypes;
         if (request.getCaType() != null) {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());

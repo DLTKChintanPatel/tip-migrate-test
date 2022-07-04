@@ -1,4 +1,4 @@
-// LINT_TAG 1B760F12446BE6C5406EC65E751F2BEA109E04C45BA39FAB2AAEB002103C3E3E
+// LINT_TAG 762F40E3E9371E8B20B0EF3660CC2AC2D4AD8708937D256575F259E0601DCA86
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1718,6 +1718,10 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit) {
+        return getWorkOrderQueryList(req, buList, approvalGroup, ignorWildCard, limit, "");
+    }
+
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit, String projectAccessCondition) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
@@ -2138,6 +2142,9 @@ public class WorkOrderDAO extends BaseDAO {
         if( req.getTemplateRouteNumberUsed() > 0) {
             sb.append(" AND G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED = :templateRouteNumberUsed ");
         }
+
+        sb.append(projectAccessCondition);
+        sb.append("\n");
 
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
