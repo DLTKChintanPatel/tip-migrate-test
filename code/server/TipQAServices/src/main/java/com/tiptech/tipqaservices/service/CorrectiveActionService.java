@@ -1,4 +1,4 @@
-// LINT_TAG 9F7BD210D479851B7CF55721532594DADC11FBA58D8964E6B3640DFA80D108E7
+// LINT_TAG B37FEAC1B96D5AA8DEE8BCB457806136D2C6EC6EAAC2631313F89AB2AC0B11DE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -444,9 +444,6 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private ProjectDAO projectDAO;
-    
-    @Autowired
-    private UserSettingsService userSettingsService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
