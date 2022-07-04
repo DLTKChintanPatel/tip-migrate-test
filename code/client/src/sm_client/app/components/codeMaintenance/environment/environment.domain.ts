@@ -79,15 +79,15 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: ChEnvironment[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: ChEnvironment[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: ChEnvironment) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

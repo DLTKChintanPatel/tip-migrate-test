@@ -172,9 +172,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
   PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 
-  // Environment List Grid
+  // CH -> Environment List Grid
   ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
   ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
+
+  // GT -> Stockroom List Grid
+  STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
+  STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
