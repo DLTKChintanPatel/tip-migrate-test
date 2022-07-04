@@ -1,4 +1,4 @@
-// LINT_TAG 603D42BA04353B2569F5BD5E5B79D254046E9717D6B2B0CBBF7A17E5C8A71351
+// LINT_TAG 9FD4C25E72576136BD058164CF88B0CD151EE543406314D3DFE3CEDDD338B376
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2547,6 +2547,9 @@ public class InterfaceService {
                     break;
                 case "POClause":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgClauseCodeData());
+                    break;
+                case "LaborDataSync":
+                    objects.addAll(req.getSavedOrUpdatedObj().getExternalClockDataList());
                     break;
                 default:
                     break;
