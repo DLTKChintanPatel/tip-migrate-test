@@ -185,8 +185,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer",
 
   // GT > Asset Classification action
-  ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
-  ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
+  ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName",
+  ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {

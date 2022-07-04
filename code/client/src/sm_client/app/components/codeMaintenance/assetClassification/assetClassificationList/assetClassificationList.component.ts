@@ -30,7 +30,6 @@ export class AssetClassificationList extends BaseComponentController implements 
         super("assetClassificationList", dataService, uiRouter, assetClassificationDomain, tipSharedService);
 
         this.assetClassificationListService = assetClassificationListService;
-
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CLASSIFICATION_LIST_GENERIC_NAME;
 

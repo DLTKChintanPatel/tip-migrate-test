@@ -31,7 +31,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
     constructor () {
         super();
         this.buIndependent = false;
-        this.menuAccessKey = 'GTfrmGtClassificationCodes262';
+        this.menuAccessKey = 'GTfrmGtToolClass262';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetclassification", "ASSET_CLASSIFICATION");
         this.clear();
     }

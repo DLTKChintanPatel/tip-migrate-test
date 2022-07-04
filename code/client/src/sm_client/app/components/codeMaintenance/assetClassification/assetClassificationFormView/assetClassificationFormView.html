@@ -6,13 +6,13 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].ASSET_CLASSIFICATION}}</label>
                     <span class="required" *ngIf="domain.newRecord">*</span>
-                    <input type="text" maxlength="10" id="toolClass" [disabled]="domain.viewOnly || domain.currentSelectedRecord.status == 'I' || domain.newRecord != true" class="form-control" 
+                    <input type="text" maxlength="10" id="toolClass" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true" class="form-control" 
                         [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.toolClass" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" 
                         name="toolClass" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_CLASSIFICATION, 'Asset_Classification')" >
                 </div>
             </div>
         </div>
-        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.status == 'I' || record.businessUnit != userData.businessUnit)">
+        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit)">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">

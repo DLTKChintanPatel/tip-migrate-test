@@ -56,6 +56,7 @@ export class AssetClassificationQuery extends BaseComponentController implements
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    data.gtToolClassList.forEach(gToolClass => gToolClass.RStatus = gToolClass.status);
                     this.domain.originalGridData = data.gtToolClassList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
