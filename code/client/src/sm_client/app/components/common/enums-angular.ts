@@ -192,6 +192,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_TRAINING_METHOD_GRID_CONTAINER = "tmTrainingMethodListGridContainer",
   TM_TRAINING_METHOD_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName",
 
+  //TM > Training Room Setup
+  TM_ROOM_SETUP_GRID_CONTAINER = "tmRoomSetupListGridContainer",
+  TM_ROOM_SETUP_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

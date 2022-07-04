@@ -53,6 +53,7 @@ import { StockroomModule } from './stockroom/stockroom.module';
 import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
 import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
+import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 
 
 @NgModule({
@@ -107,9 +108,10 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
     PreventionControlModule,
     EnvironmentModule,
     StockroomModule,
- TmSkillClassificationModule,
+    TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
+    TmRoomSetupModule,
   ],
   entryComponents: []
 })

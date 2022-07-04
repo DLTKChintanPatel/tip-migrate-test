@@ -1,4 +1,4 @@
-// LINT_TAG C0359894F497BE61DFE54BFDEE5074B6E7AF426A130E7AC40C87E6A182D542FF
+// LINT_TAG 6CD9869255F926DEB47D00BBB6158EFD9B29F30658F19EAF306103887D39A260
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3547,8 +3547,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMRoomSetup575'),
                                         "name":       lang.TRAINING_ROOM_SETUP,
-                                        "url":        "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
-                                        "parentName": "app.trainingmanagement.tmroomsetup",
+                                        "url":        "app.codemaintenance.tmroomsetup.tmroomsetupquery",
+                                        "parentName": "app.codemaintenance.tmroomsetup",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMRoomSetup575 ? this.userData.menuAccessMap.TMfrmTMRoomSetup575.accessType : "N"
                                     },
                                     {
