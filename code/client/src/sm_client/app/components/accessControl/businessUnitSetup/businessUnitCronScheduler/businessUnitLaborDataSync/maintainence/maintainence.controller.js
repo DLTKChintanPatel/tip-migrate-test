@@ -1,4 +1,4 @@
-// LINT_TAG 7C3C5F537C83663827D761452E5C01C25A428C060F1471D70E2BCD313F586DC6
+// LINT_TAG 64C510726FF398CA702018A6482E227DEEAE66FA8A7318BF24B76D1D199A1392
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -840,18 +840,16 @@ class maintainenceController extends businessUnitLaborDataSync {
             if (fromResend || fromPurge) {
                 let updatedRows = [];
                 for (let j = 0; j < rows.length; j++) {
-                    if (fromResend && ((rows[j].rStatus && rows[j].rStatus == 'E')
-                        || (rows[j].transtat && rows[j].transtat == 'E'))) {
-                        if (rows[j].rStatus) {
-                            rows[j].rStatus = 'A';
+                    if (fromResend && rows[j].rstatus && rows[j].rstatus == 'E') {
+                        if (rows[j].rstatus) {
+                            rows[j].rstatus = 'A';
                         } else if (rows[j].transtat) {
                             rows[j].transtat = 'R';
                         }
                         updatedRows.push(rows[j]);
-                    } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'E')
-                        || (rows[j].transtat && rows[j].transtat == 'E'))) {
-                        if (rows[j].rStatus) {
-                            rows[j].rStatus = 'D';
+                    } else if (fromPurge && rows[j].rstatus && rows[j].rstatus == 'E') {
+                        if (rows[j].rstatus) {
+                            rows[j].rstatus = 'I';
                         } else if (rows[j].transtat) {
                             rows[j].transtat = 'C';
                         }
@@ -999,6 +997,9 @@ class maintainenceController extends businessUnitLaborDataSync {
             case "POClause":
                 saveRequest.stgClauseCodeData = toBeSavedOrUpdatedRows[0];
                 break;
+            case "LaborDataSync":
+                saveRequest.externalClockDataList = toBeSavedOrUpdatedRows[0];
+                break;
             default:
                 break;
         }
@@ -1091,25 +1092,16 @@ class maintainenceController extends businessUnitLaborDataSync {
 
     getUpdatedRowsValidationResult(row) {
         let validRStatus = [ 'A', 'E', 'C' ];
-        let validTranStat = [ 'R', 'E', 'C' ];
         if (row.length <= 0) {
             return null;
         }
         for (let j = 0; j < row.length; j++) {
-            if (row[j].rStatus) {
-                if (!validRStatus.includes(row[j].rStatus)) {
+            if (row[j].rstatus) {
+                if (!validRStatus.includes(row[j].rstatus)) {
                     return {
                         "type":      'RStatus',
-                        "value":     row[j].rStatus,
+                        "value":     row[j].rstatus,
                         "validData": validRStatus
-                    };
-                }
-            } else if (row[j].transtat) {
-                if (!validTranStat.includes(row[j].transtat)) {
-                    return {
-                        "type":      'Transtat',
-                        "value":     row[j].transtat,
-                        "validData": validTranStat
                     };
                 }
             }
