@@ -3,6 +3,7 @@ import { MDCategoryCodeQueryService } from './mdCategoryCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -22,8 +23,8 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     uiRouter: UIRouter;
 
     constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, dataService: DataService, 
-        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdCategoryCodeQuery",mdCategoryCodeQueryService, dataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, rootScope);
+        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdCategoryCodeQuery",mdCategoryCodeQueryService, dataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, tipSharedService);
         
         this.mdCategoryCodeQueryService = mdCategoryCodeQueryService;
         this.dataService = dataService;

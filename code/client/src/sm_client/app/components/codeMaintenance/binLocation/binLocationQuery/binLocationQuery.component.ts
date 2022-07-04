@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { BinLocationQueryService } from './binLocationQuery.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -20,14 +21,14 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
     domain: BinLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(binLocationQueryService: BinLocationQueryService , dataService: DataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+    constructor(binLocationQueryService: BinLocationQueryService , dataService: DataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
        
-        super("binLocationQuery",dataService, uiRouter, binLocationDomain, rootScope);
+        super("binLocationQuery",dataService, uiRouter, binLocationDomain, tipSharedService);
         this.binLocationQueryService = binLocationQueryService;
         this.domain = binLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
     }

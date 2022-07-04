@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { PreventionControlFormViewService } from './preventionControlFormView.service';
@@ -32,8 +33,8 @@ export class PreventionControlFormView extends BaseComponentController implement
 
     constructor(preventionControlFormViewService: PreventionControlFormViewService, dataService: DataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("preventionControlFormView", dataService, uiRouter, preventionControlDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("preventionControlFormView", dataService, uiRouter, preventionControlDomain, tipSharedService)
 
         this.preventionControlFormViewService = preventionControlFormViewService;
         this.domain = preventionControlDomain;

@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +15,8 @@ export class TmJobTypeCommonController extends BaseComponentController {
     tmJobTypeService: any;
     domain: TmJobTypeDomain;
  
-    constructor(name: string,tmJobTypeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, rootScope: any) {
-        super(name, dataService, uiRouter, tmJobTypeDomain, rootScope);
+    constructor(name: string,tmJobTypeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, tmJobTypeDomain, tipSharedService);
         this.domain = tmJobTypeDomain;
         this.tmJobTypeService = tmJobTypeService;
         this.messageDialogBoxService = messageDialogBoxService;

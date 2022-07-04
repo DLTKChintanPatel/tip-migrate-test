@@ -3,6 +3,7 @@
 
 import { Component, OnInit, Inject, Input } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
@@ -14,8 +15,8 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-    	super("genericQuery", dataService, uiRouter, rootScope);
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    	super("genericQuery", dataService, uiRouter, tipSharedService);
   	}
 
 	ngOnInit(): void {

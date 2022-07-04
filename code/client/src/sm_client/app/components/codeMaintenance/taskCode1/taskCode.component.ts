@@ -4,6 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -26,12 +27,10 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
     uiRouter: UIRouter;
     userData: any;
     taskCodeService: TaskCodeService;
-    rootScope: any;
    
-    constructor(taskCodeService: TaskCodeService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+    constructor(taskCodeService: TaskCodeService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
        
-		
-		super('taskCode', dataService, uiRouter, taskCodeDomain, rootScope);
+		super('taskCode', dataService, uiRouter, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -43,7 +42,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         super.setAccess();
 
        
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

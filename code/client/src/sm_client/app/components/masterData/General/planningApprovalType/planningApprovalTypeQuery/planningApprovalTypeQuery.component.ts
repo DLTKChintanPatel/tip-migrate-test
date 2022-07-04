@@ -2,6 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
@@ -15,8 +16,8 @@ import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.se
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,
         dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, @Inject('$rootScope') rootScope: any) {
-        super("planningApprovalTypeQuery", dataService, uiRouter, planningApprovalTypeDomain, rootScope);
+        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super("planningApprovalTypeQuery", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.setQueryModeBtnState();
     }

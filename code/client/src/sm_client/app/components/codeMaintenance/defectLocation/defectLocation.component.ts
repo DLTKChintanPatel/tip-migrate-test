@@ -5,6 +5,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import { DefectLocationService } from './defectLocation.service';
@@ -27,8 +28,8 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
     constructor(defectLocationService: DefectLocationService, dataService: DataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("defectLocation", dataService, uiRouter, defectLocationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("defectLocation", dataService, uiRouter, defectLocationDomain, tipSharedService);
         this.domain = defectLocationDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -37,7 +38,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!rootScope.previousState.name.includes("app.codemaintenance.defectlocation")) {
+        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.defectlocation")) {
             this.domain.clear();
         }
     }

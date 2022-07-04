@@ -79,7 +79,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
             "businessUnit": this.userData.businessUnit,
             "whereFrom":    "findFormSaveQuery"
         };
-        this.angularDataService.getGridLayoutConfigList(params).subscribe(data => {
+        this.angularDataService.getGridLayoutConfigList(params).subscribe((data: any) => {
             if (data) {
                 //Create a configuration list to display in dropdown list
                 for (let i = 0; i < data.length; i++) {

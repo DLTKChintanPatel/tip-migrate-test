@@ -5,6 +5,7 @@ import { PlanningTypeQueryService } from './planningTypeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -25,8 +26,8 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     constructor(planningTypeQueryService: PlanningTypeQueryService, dataService: DataService, 
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("planningTypeQuery",planningTypeQueryService, dataService,messageDialogBoxService, uiRouter, planningTypeDomain, rootScope);
+        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("planningTypeQuery",planningTypeQueryService, dataService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeQueryService = planningTypeQueryService;
         this.dataService = dataService;
         this.domain = planningTypeDomain;

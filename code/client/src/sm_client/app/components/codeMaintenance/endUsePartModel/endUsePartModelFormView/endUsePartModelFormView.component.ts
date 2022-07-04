@@ -3,6 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';
@@ -34,8 +35,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     memoLoading: boolean;
 
     constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, dataService: DataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("endUsePartModelFormView", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("endUsePartModelFormView", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;

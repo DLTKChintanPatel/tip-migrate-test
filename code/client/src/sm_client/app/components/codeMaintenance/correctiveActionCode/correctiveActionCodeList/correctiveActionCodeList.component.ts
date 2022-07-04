@@ -2,6 +2,7 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -33,8 +34,8 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
     correctiveActionCodeGridData: GCaCode [];
 
     constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('correctiveActionCodeList', dataService, uiRouter, correctiveActionCodeDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('correctiveActionCodeList', dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeListService = correctiveActionCodeListService;
         this.dataService = dataService;
         this.domain = correctiveActionCodeDomain;

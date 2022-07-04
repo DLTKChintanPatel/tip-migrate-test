@@ -48,9 +48,12 @@ import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPa
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
+import { EnvironmentModule } from './environment/environment.module';
+import { StockroomModule } from './stockroom/stockroom.module';
 import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
 import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
+
 
 @NgModule({
   imports: [
@@ -102,7 +105,9 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
     FailureModeModule,
     ChangeClassificationModule,
     PreventionControlModule,
-    TmSkillClassificationModule,
+    EnvironmentModule,
+    StockroomModule,
+ TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
   ],

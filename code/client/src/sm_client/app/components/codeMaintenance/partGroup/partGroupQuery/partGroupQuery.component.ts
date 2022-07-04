@@ -3,6 +3,7 @@
 import { OnDestroy, OnInit, Inject, Component } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import PartGroupDomain from '../partGroup.domain';
 import { PartGroupCommonController } from '../partGroupCommon.controller';
@@ -25,8 +26,8 @@ export class PartGroupQuery extends PartGroupCommonController implements OnInit,
     vari: any[];
     constructor(partGroupQueryService: PartGroupQueryService, dataService: DataService,
         partGroupDomain: PartGroupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-            super('partGroupQuery', dataService, uiRouter, partGroupDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            super('partGroupQuery', dataService, uiRouter, partGroupDomain, tipSharedService);
         
             this.partGroupQueryService = partGroupQueryService;
             this.dataService = dataService;

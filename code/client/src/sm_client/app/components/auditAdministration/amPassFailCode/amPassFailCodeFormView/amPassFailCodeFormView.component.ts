@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { AmPassFailCodeFormViewService } from './amPassFailCodeFormView.service';
@@ -33,8 +34,8 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, dataService: DataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("amPassFailCodeFormView", dataService, uiRouter, amPassFailCodeDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("amPassFailCodeFormView", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeFormViewService = amPassFailCodeFormViewService;
         this.domain = amPassFailCodeDomain;

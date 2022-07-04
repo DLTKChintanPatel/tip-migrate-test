@@ -3,6 +3,7 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
 import { gridDoubleClick } from '../../../grid/grid.controller';
@@ -34,8 +35,8 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     mdRiskAssessmentLevelGridData: GRiskAssessmentLevel [];
 
     constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('riskAssessmentLevelList', dataService, uiRouter, riskAssessmentLevelDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevelList', dataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelListService = riskAssessmentLevelListService;
         this.dataService = dataService;
         this.domain = riskAssessmentLevelDomain;

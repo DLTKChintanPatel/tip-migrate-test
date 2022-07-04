@@ -3,6 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { ProductGroupCommonController } from './productGroupCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -25,23 +26,20 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
     uiRouter: UIRouter;
     userData: any;
     productGroupService: ProductGroupService;
-    rootScope: any;
-
    
-    constructor(productGroupService: ProductGroupService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('productGroup', dataService, uiRouter, productGroupDomain, rootScope);
+    constructor(productGroupService: ProductGroupService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('productGroup', dataService, uiRouter, productGroupDomain, tipSharedService);
         this.domain = productGroupDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.productGroupService = productGroupService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.rootScope = rootScope;
 
         super.activate();
         super.setAccess();
 
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

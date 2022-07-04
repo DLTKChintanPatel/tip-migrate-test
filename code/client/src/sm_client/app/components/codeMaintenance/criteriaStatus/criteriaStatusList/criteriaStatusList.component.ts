@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { CriteriaStatusListService } from './criteriaStatusList.service';
 import { CriteriaStatusService } from '../criteriaStatus.service';
@@ -38,8 +39,8 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
 
     constructor(criteriaStatusListService: CriteriaStatusListService, dataService: DataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("criteriaStatusList", dataService, uiRouter, criteriaStatusDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("criteriaStatusList", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusListService = criteriaStatusListService;
         this.criteriaStatusService = criteriaStatusService;

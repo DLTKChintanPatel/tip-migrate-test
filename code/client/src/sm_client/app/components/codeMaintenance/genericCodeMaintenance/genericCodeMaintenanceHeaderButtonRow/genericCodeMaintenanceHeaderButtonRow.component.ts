@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
@@ -25,8 +26,8 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(dataService: DataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, @Inject('$rootScope') rootScope: any) {
-        super("codeMaintenanceHeaderButtonRow", dataService, uiRouter, rootScope);
+    constructor(dataService: DataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super("codeMaintenanceHeaderButtonRow", dataService, uiRouter, tipSharedService);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

@@ -432,6 +432,11 @@ import { ChangeClassificationListRequestDTO } from "./dto/changeClassificationLi
 import { ChangeClassificationListResponseDTO } from "./dto/changeClassificationListResponseDTO.model";
 import { PreventionControlUpdateRequestDTO } from './dto/preventionControlUpdateRequestDTO.model';
 import { PreventionControlUpdateResponseDTO } from './dto/preventionControlUpdateResponseDTO.model';
+import { EnvironmentListRequestDTO } from './dto/environmentListRequestDTO.model';
+import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.model';
+import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
+import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
+import { GtStockRoomResponseDTO } from './dto/gtStockRoomResponseDTO.model';
 import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
 import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
 import { SkillClassificationUpdateRequestDTO } from './dto/skillClassificationUpdateRequestDTO.model';
@@ -1688,7 +1693,26 @@ export class AngularDataService {
     updateMDTaskCode(params: SaveOrUpdateDmTaskCodeRequestDTO) {
         return this.doPut<SaveOrUpdateDmTaskCodeResponseDTO>("dm/updateDMTaskCode", params);
     }
+
+    getEnvironmentListForCodeMaintenance(params: EnvironmentListRequestDTO) {
+        return this.doPut<EnvironmentListResponseDTO>('cm/getEnvironmentList', params);
+    }
+
+    saveOrUpdateEnvironment(params: EnvironmentUpdateRequestDTO) {
+        return this.doPut<EnvironmentUpdateResponseDTO>('cm/updateSaveEnvironment', params);
+    }
     
+    listStockRoomCM(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseListDTO>("cm/getStockRoom", params);
+    }
+
+    saveUpdateStockRoom(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseDTO>("cm/saveOrUpdateStockRoom", params);
+    }
+
+    deleteStockRoom(params: GtStockRoomRequestDTO) {
+        return this.doPut<GtStockRoomResponseDTO>("cm/deleteStockRoom", params);
+    }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {

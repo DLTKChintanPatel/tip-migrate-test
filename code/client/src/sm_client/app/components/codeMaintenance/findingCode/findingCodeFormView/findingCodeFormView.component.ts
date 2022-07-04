@@ -1,6 +1,7 @@
 // LINT_TAG F2C5CEE489BCF77FA65AEB2484F4860C64EFF99EF9147371CC4033B0C23C48B9
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { FindingCodeFormViewService } from './findingCodeFormView.service';
@@ -28,8 +29,8 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     dataChanged: boolean;
     constructor(findingCodeFormViewService: FindingCodeFormViewService, dataService: DataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("findingCodeFormView",findingCodeFormViewService, dataService, messageDialogBoxService,uiRouter, findingCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("findingCodeFormView",findingCodeFormViewService, dataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
 
         this.dataService = dataService;
         this.domain = findingCodeDomain;

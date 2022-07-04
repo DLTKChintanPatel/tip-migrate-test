@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.service';
@@ -32,8 +33,8 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     
 
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, rootScope);
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, tipSharedService);
         
         this.countryCodeQueryService = countryCodeQueryService;
         this.dataService = dataService;
@@ -85,7 +86,7 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
   
      
     findFormOkClicked(rows) {
-      this.domain.queryData.countryName = rows[0].countryCode;
+      this.domain.queryData.countryName = rows[0].countryName;
      }
 
 }

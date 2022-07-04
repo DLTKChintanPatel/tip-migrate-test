@@ -3,6 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -28,8 +29,8 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     readOnly: boolean;
 
     constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('correctiveActionCodeFormView', dataService, uiRouter, correctiveActionCodeDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('correctiveActionCodeFormView', dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeFormViewService = correctiveActionCodeFormViewService;
         this.dataService = dataService;
         this.domain = correctiveActionCodeDomain;

@@ -3,6 +3,7 @@
 
 import BaseComponentController from "../../baseComponent.controller";
 import {UIRouter} from "@uirouter/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {DepartmentDomain} from "./department.domain";
@@ -11,8 +12,8 @@ export class DepartmentCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: DepartmentDomain;
     constructor(name: string, dataService: DataService, uiRouter: UIRouter, departmentDomain: DepartmentDomain,
-                messageDialogBoxService: MessageDialogBoxService, rootScope: any){
-        super(name, dataService, uiRouter, departmentDomain, rootScope);
+                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService){
+        super(name, dataService, uiRouter, departmentDomain, tipSharedService);
         this.uiRouter = uiRouter;
         this.domain = departmentDomain;
     }

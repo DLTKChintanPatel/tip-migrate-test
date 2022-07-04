@@ -3,6 +3,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from './mdCategoryCode.domain';
@@ -23,8 +24,8 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     readOnly: boolean;
     constructor(mdCategoryCodeService: MDCategoryCodeService, dataService: DataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdCategoryCode", mdCategoryCodeService,dataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdCategoryCode", mdCategoryCodeService,dataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
@@ -41,7 +42,7 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

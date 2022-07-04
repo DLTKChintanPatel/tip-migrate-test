@@ -1,6 +1,7 @@
 // LINT_TAG EEDDEF7EBFA2C3F750A2CB5627278A84B4D6708B8B766FB3C1868E3F17B8D5FF
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationQueryService } from './titleOccupationQuery.service';
@@ -25,8 +26,8 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, dataService: DataService, 
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("titleOccupationQuery", dataService, uiRouter, titleOccupationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("titleOccupationQuery", dataService, uiRouter, titleOccupationDomain, tipSharedService);
 
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.domain = titleOccupationDomain;

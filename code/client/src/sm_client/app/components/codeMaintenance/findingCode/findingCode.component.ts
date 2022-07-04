@@ -4,6 +4,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { FindingCodeDomain } from './findingCode.domain';
@@ -24,8 +25,8 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
     readOnly: boolean;
     constructor(findingCodeService: FindingCodeService, dataService: DataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("findingCode", findingCodeService,dataService,messageDialogBoxService, uiRouter, findingCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("findingCode", findingCodeService,dataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
         this.findingCodeService = findingCodeService;
         this.dataService = dataService;
         this.domain = findingCodeDomain;
@@ -39,7 +40,7 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

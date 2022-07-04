@@ -1,4 +1,4 @@
-// LINT_TAG F2E2FD72A9B020A4B79868E9DEE7B24B7CA45AC79AB6484B79432D86AA8F79A0
+// LINT_TAG F0EC6C59D60C40C0F53B702E9F37300830771087ED83F0D328C049115C261D1A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -49,7 +49,7 @@ import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
-import stockRoom from './stockRoom/stockRoom';
+// import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
@@ -62,7 +62,7 @@ import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
-import environment from './environment/environment';
+// import environment from './environment/environment';
 // import customerType from './customerType/customerType';
 import eventLocation from "./eventLocation/eventLocation";
 import manufacturerSite from "./manufacturerSite/manufacturerSite";
@@ -117,7 +117,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     industrialSecurityClassification.name,
     intervalType.name,
     procedureCode.name,
-    stockRoom.name,
+    // stockRoom.name,
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
@@ -127,7 +127,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleMethod.name,
     sampleMethodToSampleSize.name,
     costWorkType.name,
-    environment.name,
+    // environment.name,
     eventLocation.name,
     // customerType.name,
     manufacturerSite.name,
