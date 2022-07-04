@@ -1,4 +1,4 @@
-// LINT_TAG 52C45BA38904EFBB47F80B890B406808A5ADEB29CAD631AF2C70EBB4AE57E824
+// LINT_TAG 1FC50EADC661CF35EE29167886D3417A10F15AE90EA1107490A2F1482E94EC1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2646,7 +2646,10 @@ public class ShopFloorDAO extends BaseDAO {
             conditions.add(builder.equal(root.get("planningGroup"), commonPlanningGroup));
         }
 
-        Predicate andPred = builder.isNull(root.get("planningGroup"));
+        Predicate andPred = builder.isTrue(builder.literal(true));
+        if (!isUsingDeltekInterface) {
+            andPred = builder.and(andPred, builder.isNull(root.get("planningGroup")));
+        }
         if ("T".equals(requestObject.getMatlAllocProjectValidate()) && requestObject.getProjectId() != null) {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), requestObject.getProjectId()),
                     builder.isNull(root.get("projectId"))));
@@ -2711,7 +2714,10 @@ public class ShopFloorDAO extends BaseDAO {
             conditions.add(builder.equal(root.get("planningGroup"), commonPlanningGroup));
         }
 
-        Predicate andPred = builder.isNull(root.get("planningGroup"));
+        Predicate andPred = builder.isTrue(builder.literal(true));
+        if (!isUsingDeltekInterface) {
+            andPred = builder.and(andPred, builder.isNull(root.get("planningGroup")));
+        }
         if ("T".equals(requestObject.getMatlAllocProjectValidate()) && requestObject.getProjectId() != null) {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), requestObject.getProjectId()),
                     builder.isNull(root.get("projectId"))));
