@@ -179,6 +179,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT -> Stockroom List Grid
   STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
   STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
+
+  // MD Change Priority
+  CHANGE_PRIORITY_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
+  CHANGE_PRIORITY_GRID_GENERIC_NAME = 'cmChangePriorityListGenericName',
+
+  // Event Location
+  EVENT_LOCATION_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer',
+  EVENT_LOCATION_GRID_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName',
+
+  // Manufacturer Site
+  MANUFACTURER_SITE_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer',
+  MANUFACTURER_SITE_GRID_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName',
+
+  //Source Code
+  SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer',
+  SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName',
+
+  //RI Code Maint RI Clause
+  RI_CLAUSE_GRID_CONTAINER = "riClauseGridContainer",
+  RI_CLAUSE_GRID_GENERIC_NAME = "riClauseListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -221,3 +241,10 @@ export enum INFO_DRILLDOWN_TYPE {
   CUSTOMER =     10,
   MANUFACTURER = 11,
 };
+
+export enum STATUS_CODE_TYPE {
+  SUPPLIER,
+  PART,
+  COMMODITY,
+  ALL
+}

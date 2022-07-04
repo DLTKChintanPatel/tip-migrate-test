@@ -50,6 +50,10 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockroomModule } from './stockroom/stockroom.module';
+import { EventLocationModule } from "./eventLocation/eventLocation.module";
+import { ChangePriorityModule } from "./changePriority/changePriority.module";
+import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
+import { SourceCodeModule } from "./sourceCode/sourceCode.module";
 
 @NgModule({
   imports: [
@@ -103,6 +107,11 @@ import { StockroomModule } from './stockroom/stockroom.module';
     PreventionControlModule,
     EnvironmentModule,
     StockroomModule,
+    PreventionControlModule,
+    ChangePriorityModule,
+    EventLocationModule,
+    ManufacturerSiteModule,
+    SourceCodeModule,
   ],
   entryComponents: []
 })

@@ -437,6 +437,25 @@ import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.mod
 import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
 import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
 import { GtStockRoomResponseDTO } from './dto/gtStockRoomResponseDTO.model';
+import { ClauseCodeUpdateResponseDTO } from './dto/clauseCodeUpdateResponseDTO.model';
+import { ClauseCodeUpdateRequestDTO } from './dto/clauseCodeUpdateRequestDTO.model';
+import { ClauseCodeDeleteOrReactivateRequestDTO } from './dto/clauseCodeDeleteOrReactivateRequestDTO.model';
+import { SourceCodeUpdateResponseDTO } from './dto/sourceCodeUpdateResponseDTO.model';
+import { SourceCodeUpdateRequestDTO } from './dto/sourceCodeUpdateRequestDTO.model';
+import { SourceCodeListResponseDTO } from './dto/sourceCodeListResponseDTO.model';
+import { SourceCodeListRequestDTO } from './dto/sourceCodeListRequestDTO.model';
+import { ManufacturerSiteUpdateResponseDTO } from './dto/manufacturerSiteUpdateResponseDTO.model';
+import { ManufacturerSiteUpdateRequestDTO } from './dto/manufacturerSiteUpdateRequestDTO.model';
+import { ManufacturerSiteListResponseDTO } from './dto/manufacturerSiteListResponseDTO.model';
+import { ManufacturerSiteListRequestDTO } from './dto/manufacturerSiteListRequestDTO.model';
+import { EventLocationListResponseDTO } from './dto/eventLocationListResponseDTO.model';
+import { EventLocationListRequestDTO } from "./dto/eventLocationListRequestDTO.model";
+import { EventLocationUpdateResponseDTO } from "./dto/eventLocationUpdateResponseDTO.model";
+import { EventLocationUpdateRequestDTO } from "./dto/eventLocationUpdateRequestDTO.model";
+import { ChangePriorityListResponseDTO } from "./dto/changePriorityListResponseDTO.model";
+import { ChangePriorityListRequestDTO } from "./dto/changePriorityListRequestDTO.model";
+import { ChangePriorityUpdateResponseDTO } from "./dto/changePriorityUpdateResponseDTO.model";
+import { ChangePriorityUpdateRequestDTO } from "./dto/changePriorityUpdateRequestDTO.model";
 @Injectable({
     providedIn: 'root',
 })
@@ -1811,6 +1830,46 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangePriority(params : ChangePriorityUpdateRequestDTO ) {
+        return this.doPut<ChangePriorityUpdateResponseDTO>('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params : ChangePriorityListRequestDTO ) {
+        return this.doPut<ChangePriorityListResponseDTO>('cm/getChangePriorityList', params);
+    }
+
+    saveOrUpdateEventLocation(params : EventLocationUpdateRequestDTO) {
+        return this.doPut<EventLocationUpdateResponseDTO>('cm/updateSaveEventLocation', params);
+    }
+
+    getEventLocationListForCodeMaintenance(params : EventLocationListRequestDTO) {
+        return this.doPut<EventLocationListResponseDTO>('cm/getEventLocationList', params);
+    }
+
+    getManufacturerSiteListForCodeMaintenance(params : ManufacturerSiteListRequestDTO) {
+        return this.doPut<ManufacturerSiteListResponseDTO>('cm/getManufacturerSiteList', params);
+    }
+
+    saveOrUpdateManufacturerSite(params : ManufacturerSiteUpdateRequestDTO) {
+        return this.doPut<ManufacturerSiteUpdateResponseDTO>('cm/updateSaveManufacturerSite', params);
+    }
+
+    getSourceCodeList(params : SourceCodeListRequestDTO) {
+        return this.doPut<SourceCodeListResponseDTO>('cm/getSourceCodeList', params);
+    }
+
+    updateSaveSourceCode(params : SourceCodeUpdateRequestDTO) {
+        return this.doPut<SourceCodeUpdateResponseDTO>('cm/updateSaveSourceCode', params);
+    }
+
+    saveOrUpdateClauseCode(params : ClauseCodeUpdateRequestDTO) {
+        return this.doPut<ClauseCodeUpdateResponseDTO>('cm/updateSaveClauseCode', params);
+    }
+
+    deleteOrReactivateClauseCode(params : ClauseCodeDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteOrReactivateClauseCode', params);
     }
 }
 
