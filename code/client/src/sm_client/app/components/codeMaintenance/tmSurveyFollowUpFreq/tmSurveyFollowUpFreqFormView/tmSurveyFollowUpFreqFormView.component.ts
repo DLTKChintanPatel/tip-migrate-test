@@ -51,9 +51,10 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
     validationCheck() {
         if (!this.record.surveyFreq || !this.record.surveyFreq.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].FOLLOW_UP_SURVEY_REQ, this.enums.MESSAGE_DIALOG_BOX.OK);
-            $('#surveyFreq').focus();
-            return true;
+            this.messageDialogBoxService.show(this.vari[0].FOLLOW_UP_SURVEY_REQ, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#surveyFreq').focus();
+                return true;
+            });
         }
         return false;
     }

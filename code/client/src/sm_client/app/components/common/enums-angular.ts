@@ -180,6 +180,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_SURVEY_FOLLOW_UP_FREQ_GRID_CONTAINER = "tmSurveyFollowUpFreqListGridContainer",
   TM_SURVEY_FOLLOW_UP_FREQ_GRID_GENERIC_NAME = "tmSurveyFollowFreqListGridGenericName",
 
+  //TM > Training Method
+  TM_TRAINING_METHOD_GRID_CONTAINER = "tmTrainingMethodListGridContainer",
+  TM_TRAINING_METHOD_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName",
+
 
 }
 

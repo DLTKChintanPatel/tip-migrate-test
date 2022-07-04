@@ -50,6 +50,7 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
 import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
+import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
 
 @NgModule({
   imports: [
@@ -103,6 +104,7 @@ import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollo
     PreventionControlModule,
     TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
+    TmTrainingMethodModule,
   ],
   entryComponents: []
 })

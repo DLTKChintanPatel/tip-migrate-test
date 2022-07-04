@@ -440,6 +440,10 @@ import { SurveyFollowUpListRequestDTO } from './dto/surveyFollowUpListRequestDTO
 import { SurveyFollowUpListResponseDTO } from './dto/surveyFollowUpListResponseDTO.model';
 import { SurveyFollowUpUpdateRequestDTO } from './dto/surveyFollowUpUpdateRequestDTO.model';
 import { SurveyFollowUpUpdateResponseDTO } from './dto/surveyFollowUpUpdateResponseDTO.model';
+import { TrainingMethodListRequestDTO } from './dto/trainingMethodListRequestDTO.model';
+import { TrainingMethodListResponseDTO } from './dto/trainingMethodListResponseDTO.model';
+import { TrainingMethodUpdateRequestDTO } from './dto/trainingMethodUpdateRequestDTO.model';
+import { TrainingMethodUpdateResponseDTO } from './dto/trainingMethodUpdateResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1814,6 +1818,15 @@ export class AngularDataService {
     saveUpdateTmSurveyFollowUpFreq(params: SurveyFollowUpUpdateRequestDTO) {
         return this.doPut<SurveyFollowUpUpdateResponseDTO>('cm/updateSaveSurveyFollowUp', params);
     }
+
+    getTmTrainingMethodList(params: TrainingMethodListRequestDTO) {
+        return this.doPut<TrainingMethodListResponseDTO>('cm/getTrainingMethodList', params);
+    }
+
+    saveUpdateTmTrainingMethod(params: TrainingMethodUpdateRequestDTO) {
+        return this.doPut<TrainingMethodUpdateResponseDTO>('cm/updateSaveTrainingMethod', params);
+    }
+
 
 
 }
