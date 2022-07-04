@@ -1,85 +1,71 @@
-<div class="white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_CRITICALITY_CODE}}">{{vm.vari[0].ASSET_CRITICALITY_CODE}}</label>
-                <span class="required" ng-show="vm.domain.newRecord">*</span>
-                <input type="text" maxlength="20" id="assetCriticalitycode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" ng-model="vm.record.toolCriticalityCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" name="assetCriticalitycode" autocomplete="off" 
-                ng-focus="vm.helpModalListener(vm.vari[0].TOOL_CRITICALITY_CODE, 'Criticality_Code', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:0')" />
-            </div>
-        </div>
-    </div>
-    <fieldset ng-disabled="!vm.domain.newRecord && (vm.domain.viewOnly || !vm.domain.currentSelectedRecord ||  vm.domain.currentSelectedRecord.status == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) ">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.toolCriticalityDesc"
-                        ng-change="vm.domain.recordIsEdited()" autocomplete="off" name="none"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:1')" />
+                    <label class="wrap-lablel">{{vari[0].ASSET_CRITICALITY_CODE}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="20" id="assetCriticalitycode" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.status == 'I' || domain.newRecord != true" [(ngModel)]="record.toolCriticalityCode" 
+                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" class="form-control" [ngClass]="{'required-field': domain.newRecord}" name="assetCriticalitycode" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].TOOL_CRITICALITY_CODE, 'Criticality_Code', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:0')" />
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-sm-6">
-                <label>
-                    <input type="checkbox" ng-model="vm.record.isDefault" id="isDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT, 'Default', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:2')" >
-                    {{vm.vari[0].DEFAULT}}
-                </label>
-                <!-- <div dx-check-box='{value: true}' ng-model="vm.record.isDefault" id="isDefault" ng-change="vm.domain.recordIsEdited()"></div>
-                <label> {{vm.vari[0].DEFAULT}}</label> -->
-                
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-2 form-group">
-                <label>{{vm.vari[0].PRIORITY}}</label>
-                <select class="form-control" ng-model="vm.record.priority" ng-change="vm.domain.recordIsEdited()"
-                    ng-options="item for item in vm.priorityArray"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:3')" >
-                    <option value="{{select}}">{{select}}</option>
-                </select>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-3">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:4')" >
+        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord ||  domain.currentSelectedRecord?.status == 'I' || domain.currentSelectedRecord?.businessUnit != userData.businessUnit) ">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.toolCriticalityDesc"
+                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" name="none"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:1')" />
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:5')" >
+            <div class="row">
+                <div class="col-sm-6">
+                    <label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.isDefault" id="isDefault"
+                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].DEFAULT, 'Default', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:2')" >
+                        {{vari[0].DEFAULT}}
+                    </label>
                 </div>
             </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:6module')" >
+            <div class="row">
+                <div class="col-sm-2 form-group">
+                    <label>{{vari[0].PRIORITY}}</label>
+                    <select class="form-control" [(ngModel)]="record.priority" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:3')" >
+                        <option *ngFor="let item of priorityArray" [value]="item">{{ item }}</option>
+                    </select>
                 </div>
             </div>
-        </div>
-</div>
-</fieldset>
-</div>
-</div>
-<div class="modal" id="warningMessAssetCriticalityFormView" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
+            <div class="row">
+                <div class="col-md-3 col-sm-3">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:4')" >
+                    </div>
+                </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="warningMessOkClick()">{{vm.vari[0].OK}}</button>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:5')" >
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '6d85f9a18c54209609da4a1cafff8f995f09a912ed018109e5f1d3b799e6f898:6module')" >
+                    </div>
+                </div>
             </div>
-        </div>
+        </fieldset>
     </div>
-</div>
+</tip-code-maintenance-form-view>
