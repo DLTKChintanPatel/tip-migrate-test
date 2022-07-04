@@ -124,7 +124,6 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit
         };
     }
