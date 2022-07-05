@@ -1,4 +1,4 @@
-// LINT_TAG 1390C9079178BD18E83D3D0A91134F6EA17B5E8B48C6BE1162EAAA3166EF4D3F
+// LINT_TAG DC04D5923E55AF61D5282F89EBAE897586C6DD12602F0D74ED71F77565F053DF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -117,7 +117,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     popupCodeSetup.name,
     assetFamily.name,
     potentialAreasOfImpact.name,
-    changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
