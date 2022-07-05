@@ -1,4 +1,4 @@
-// LINT_TAG 9DFE30E360B69C062663963A7202B48BD253E5405DD4162EDDB9CD8FD19C0DFD
+// LINT_TAG 93A64AEA182678F71AB4D1B596EF39EB372B9342258D84239ED7D3BAF6628E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7884,7 +7884,7 @@ public class ShopFloorService {
                     if(clockIn.getClockInOutTime() == null) {
                         clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
                     }
-                    clockIn.setRStatus("A");
+                    clockIn.setrStatus("A");
                     clockIn.setIsLocked("F");
                     if(relatedToStep) {
                         clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
@@ -8099,9 +8099,9 @@ public class ShopFloorService {
                                     agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                             errorMessage, logs);
-                                    data.setRStatus("E");
+                                    data.setrStatus("E");
                                 } else {
-                                    data.setRStatus("I");
+                                    data.setrStatus("I");
                                 }
                                 data.setEventOffline("F");
                             }
@@ -8281,7 +8281,7 @@ public class ShopFloorService {
             extClock.setEventOffline("F");
         }
         extClock.setClockedOut("F");
-        extClock.setRStatus("A");
+        extClock.setrStatus("A");
         extClock.setIsLocked("F");
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
             extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
@@ -8594,7 +8594,7 @@ public class ShopFloorService {
             externalClockDataToSave.setEventOffline("F");
         }
         externalClockDataToSave.setTransactType("O");
-        externalClockDataToSave.setRStatus("A");
+        externalClockDataToSave.setrStatus("A");
         externalClockDataToSave.setIsLocked("F");
         return externalClockDataToSave;
     }
@@ -8609,7 +8609,7 @@ public class ShopFloorService {
                     "System did not receive a valid response within the time limit, flagging record as timed out.", logs);
         }
         externalClockData.setEventOffline("T");
-        externalClockData.setRStatus("T");
+        externalClockData.setrStatus("T");
         externalClockData.setErrorMsgStr("Record has exceeded the time out, and will no longer be processed");
         sfeClockDAO.saveOrUpdate(externalClockData);
     }

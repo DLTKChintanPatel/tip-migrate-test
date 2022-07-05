@@ -1,4 +1,4 @@
-// LINT_TAG 93935C5AA2D91B98A0C68C658E383D33BEE67C8EEB662FFE5DB898D7E065D04A
+// LINT_TAG A34120FDAFAD48311B2ECDC0483D2E78D5428F8CEEB063BADC3ECE8E2469F339
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -1421,9 +1420,6 @@ public class InterfaceDAO {
         String businessUnitField = "businessUnit";
         if(agentMaintenanceGridDataQueryDTO.getDomain() == StgPersonnel.class) {
             businessUnitField = "dfltBusinessUnit";
-        }
-        if (agentMaintenanceGridDataQueryDTO.getDomain() == ExternalClockData.class) {
-            rStatusField = "RStatus";
         }
         if(agentMaintenanceGridDataQueryDTO.getHostMrpType() != null) {
             predicates.add(builder.in(root.get("hostMrpType")).value(agentMaintenanceGridDataQueryDTO.getHostMrpType()));
