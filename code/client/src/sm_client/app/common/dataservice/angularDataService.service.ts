@@ -487,6 +487,9 @@ import { RoomSetupUpdateRequestDTO } from './dto/roomSetupUpdateRequestDTO.model
 import { RoomSetupUpdateResponseDTO } from './dto/roomSetupUpdateResponseDTO.model';
 import { TrainingTypeUpdateRequestDTO } from './dto/trainingTypeUpdateRequestDTO.model';
 import { TrainingTypeUpdateResponseDTO } from './dto/trainingTypeUpdateResponseDTO.model';
+import { TmEscalationRequestDTO } from './dto/tmEscalationRequestDTO.model';
+import { TmEscalationResponseDTO } from './dto/tmEscalationResponseDTO.model';
+import { TmEscalationUpdateRequestDTO } from './dto/tmEscalationUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1972,6 +1975,15 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
+    }
+
+
+      getTmEscalationList(params: TmEscalationRequestDTO) {
+        return this.doPut<TmEscalationResponseDTO>('tm/getTmEscalationList', params);
+    }
+
+    updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('tm/updateTmEscalation', params);
     }
 }
 
