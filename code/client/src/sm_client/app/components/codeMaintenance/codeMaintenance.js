@@ -1,4 +1,4 @@
-// LINT_TAG A7B781CDA46E6F1631D4455E4C22DD09E0A8A88D0ADC327D0DCCAFD34E8E38F0
+// LINT_TAG 1390C9079178BD18E83D3D0A91134F6EA17B5E8B48C6BE1162EAAA3166EF4D3F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,8 +39,6 @@ import keyword from './keyword/keyword';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import assetLimitation from './assetLimitation/assetLimitation';
-import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
@@ -99,8 +97,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     exportLicense.name,
     assetStatus.name,
     keyword.name,
-    assetLimitation.name,
-    federalSupplyClassification.name,
     industrialSecurityClassification.name,
     intervalType.name,
     procedureCode.name,
