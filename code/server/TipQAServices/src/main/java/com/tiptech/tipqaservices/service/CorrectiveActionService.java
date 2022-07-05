@@ -1,4 +1,4 @@
-// LINT_TAG 9F7BD210D479851B7CF55721532594DADC11FBA58D8964E6B3640DFA80D108E7
+// LINT_TAG 60347A2C15D01004199D55E939E0C62555F2C368C0A1EC1E5D29FBC848071AFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -444,9 +444,6 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private ProjectDAO projectDAO;
-    
-    @Autowired
-    private UserSettingsService userSettingsService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -899,7 +896,13 @@ public class CorrectiveActionService extends BaseDAO {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         Date caDateReq = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        String projectAccessCondition = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        Correct caRecords = correctiveActionDAO.getCaRecordsNative(request.getBusinessUnit(), request.getCasn(), projectAccessCondition);
+        if(isNull(caRecords)) {
+            response.setMessage("ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return response;
+        }
         CaTypeHist caTypes;
         if (request.getCaType() != null) {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());

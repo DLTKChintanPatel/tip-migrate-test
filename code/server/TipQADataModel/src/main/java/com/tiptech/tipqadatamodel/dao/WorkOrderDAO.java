@@ -1,7 +1,15 @@
-// LINT_TAG 92C5759FBF8CF9D50E076AACBFC21A50952954150C031B9A0A363FD936CAC1AE
+// LINT_TAG 762F40E3E9371E8B20B0EF3660CC2AC2D4AD8708937D256575F259E0601DCA86
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -47,7 +55,10 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1707,6 +1718,10 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit) {
+        return getWorkOrderQueryList(req, buList, approvalGroup, ignorWildCard, limit, "");
+    }
+
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit, String projectAccessCondition) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
@@ -2127,6 +2142,9 @@ public class WorkOrderDAO extends BaseDAO {
         if( req.getTemplateRouteNumberUsed() > 0) {
             sb.append(" AND G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED = :templateRouteNumberUsed ");
         }
+
+        sb.append(projectAccessCondition);
+        sb.append("\n");
 
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
@@ -2600,7 +2618,7 @@ public class WorkOrderDAO extends BaseDAO {
         return gWoPickList;
     }
     
-    public List<SnBomLower> getWoBOM(String workOrder,String partNumber, String businessUnit) {
+    public List<SnBomLower> getWoBOM(String workOrder, String partNumber, String businessUnit) {
 
         StringBuilder sb = new StringBuilder(2048);
 
@@ -3821,7 +3839,6 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrdersAudit getMaxGWorkOrdersAuditByRevision(String workOrder, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
