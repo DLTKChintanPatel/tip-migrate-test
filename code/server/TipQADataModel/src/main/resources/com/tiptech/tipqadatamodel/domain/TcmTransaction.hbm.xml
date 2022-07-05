@@ -110,6 +110,11 @@
             <column name="STOCK_ROOM_LOCATION" length="25">
                 <comment> Stock Room Location of the Inventory</comment>
             </column>
+        </property> 
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50">
+                <comment> Part NUmber of the Inventory</comment>
+            </column>
         </property>
     </class>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 301ABCAA9F1CB1D176D960433F09FC33560A536BCA996F7999B0B205B8527DC3
+// LINT_TAG 47F47E9B3B747D8628C33CDB6453B92871A609C1B1B7DE615E2272B8784B1989
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -409,6 +410,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
+
+    @Autowired
+    private ProjectAccess projectAccess;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -2249,8 +2253,10 @@ public class TraceableConfigurationListService {
             maxplus = max + 1;
         }
 
+        String projectAccessCondition = projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+
         // no special handling yet.
-        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.queryTraceableConfigurationList(buList.get(0), buList, qOptions, maxplus);
+        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.queryTraceableConfigurationList(buList.get(0), buList, qOptions, maxplus, projectAccessCondition);
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
