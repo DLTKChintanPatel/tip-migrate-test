@@ -12,6 +12,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash, { merge } from 'lodash';
 import Enums from '../../../common/enums';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'ca-human-factory-category-form-view',
@@ -35,8 +36,8 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
 
     constructor(caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService, dataService: DataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("caHumanFactoryCategoryFormView", dataService, uiRouter, caHumanFactoryCategoryDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("caHumanFactoryCategoryFormView", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService)
 
         this.caHumanFactoryCategoryFormViewService = caHumanFactoryCategoryFormViewService;
         this.domain = caHumanFactoryCategoryDomain;
@@ -51,11 +52,6 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    validationCheck() {
-        // Add your validations here
-        return false;
     }
 
     saveData() {
@@ -80,9 +76,8 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
                 } else {
                     done = data.success;
                     if (done) {
-                        // Add your save data logic here
-                        // use following methods to update/push data in grid and change record after saving
-                        // record is the record which has been just saved
+                        let pkValue = data.pkValue;
+                        this.record.caHumanFactorCategoryPk = pkValue;
                         merge(this.record,data);
                         this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                         this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
@@ -104,7 +99,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
     * example for country code commented.
     */
     filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+         return item.humanFactorCategory == record.humanFactorCategory;
     }
 
 

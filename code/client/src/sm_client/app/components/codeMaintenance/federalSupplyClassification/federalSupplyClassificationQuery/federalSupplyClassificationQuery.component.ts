@@ -11,6 +11,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'federal-supply-classification-query',
@@ -28,8 +29,8 @@ export class FederalSupplyClassificationQuery extends BaseComponentController im
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, dataService: DataService, 
-        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("federalSupplyClassificationQuery", dataService, uiRouter, federalSupplyClassificationDomain, rootScope);
+        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
+        super("federalSupplyClassificationQuery", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
         
         this.federalSupplyClassificationQueryService = federalSupplyClassificationQueryService;
         this.dataService = dataService;

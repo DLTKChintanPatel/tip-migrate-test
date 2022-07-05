@@ -13,6 +13,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'federal-supply-classification-list',
@@ -28,8 +29,8 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
 
     constructor(federalSupplyClassificationListService: FederalSupplyClassificationListService, dataService: DataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("federalSupplyClassificationList", dataService, uiRouter, federalSupplyClassificationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("federalSupplyClassificationList", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
 
         this.federalSupplyClassificationListService = federalSupplyClassificationListService;
 

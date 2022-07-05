@@ -33,7 +33,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'GTfrmGtToolLimitationCode262';
@@ -57,7 +57,6 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
             active: true,
             toolLimitationCode: "",
             toolLimitationDesc: "",
-            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -165,14 +164,13 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
             active: true,
             toolLimitationCode: "",
             toolLimitationDesc: "",
-            usingChildren: false
         };
     }
 
 }
 
 type AssetLimitationQueryData = {
-    usingChildren: boolean;
+    usingChildren?: boolean;
     active: boolean,
     toolLimitationCode: string,
     toolLimitationDesc: string

@@ -11,6 +11,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'ca-human-factory-category-query',
@@ -28,8 +29,8 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController impleme
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService, dataService: DataService, 
-        caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("caHumanFactoryCategoryQuery", dataService, uiRouter, caHumanFactoryCategoryDomain, rootScope);
+        caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caHumanFactoryCategoryQuery", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
         
         this.caHumanFactoryCategoryQueryService = caHumanFactoryCategoryQueryService;
         this.dataService = dataService;

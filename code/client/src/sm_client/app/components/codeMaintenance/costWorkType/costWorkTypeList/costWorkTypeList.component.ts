@@ -13,6 +13,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'cost-work-type-list',
@@ -28,8 +29,8 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
 
     constructor(costWorkTypeListService: CostWorkTypeListService, dataService: DataService,
         costWorkTypeDomain: CostWorkTypeDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("costWorkTypeList", dataService, uiRouter, costWorkTypeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("costWorkTypeList", dataService, uiRouter, costWorkTypeDomain, tipSharedService);
 
         this.costWorkTypeListService = costWorkTypeListService;
 

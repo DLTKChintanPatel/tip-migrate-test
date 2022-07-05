@@ -36,7 +36,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
        
         this.menuAccessKey = 'CAfrmCaHumanFactorCategory168';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cahumanfactorycategory", "HUMAN_FACTORY_CATEGORY");
@@ -56,7 +56,6 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",
-            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -164,7 +163,6 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",
-            usingChildren: false
         };
     }
 
@@ -174,5 +172,5 @@ type CaHumanFactoryCategoryQuery = {
     humanFactorCategory: string;
     humanFactorCategoryDesc: string;
     active: boolean;
-    usingChildren: boolean;
+    usingChildren?: boolean;
 }

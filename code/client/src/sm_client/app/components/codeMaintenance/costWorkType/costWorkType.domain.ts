@@ -33,7 +33,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'CHfrmChCostWorkType509';
@@ -57,7 +57,6 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
             active: true,
             costWorkType: "",
             costWorkTypeDesc: "",
-            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -165,7 +164,6 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
             active: true,
             costWorkType: "",
             costWorkTypeDesc: "",
-            usingChildren: false
         };
     }
 
@@ -175,5 +173,5 @@ type CostWorkTypeQueryData = {
     active: boolean;
     costWorkType: string;
     costWorkTypeDesc: string;
-    usingChildren: boolean;
+    usingChildren?: boolean;
 }

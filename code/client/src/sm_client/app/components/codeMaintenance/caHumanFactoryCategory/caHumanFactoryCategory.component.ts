@@ -12,6 +12,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'ca-human-factory-category',
@@ -28,8 +29,8 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
 
     constructor(caHumanFactoryCategoryService: CaHumanFactoryCategoryService, dataService: DataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("caHumanFactoryCategory", dataService, uiRouter, caHumanFactoryCategoryDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caHumanFactoryCategory", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
 
         this.domain = caHumanFactoryCategoryDomain;
         this.dataService = dataService;

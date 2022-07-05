@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'federal-supply-classification',
@@ -26,8 +27,8 @@ export class FederalSupplyClassification extends BaseComponentController impleme
 
     constructor(federalSupplyClassificationService: FederalSupplyClassificationService, dataService: DataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("federalSupplyClassification", dataService, uiRouter, federalSupplyClassificationDomain, rootScope);
+        uiRouter : UIRouter,tipSharedService: TipSharedService) {
+        super("federalSupplyClassification", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
 
         this.domain = federalSupplyClassificationDomain;
         this.dataService = dataService;

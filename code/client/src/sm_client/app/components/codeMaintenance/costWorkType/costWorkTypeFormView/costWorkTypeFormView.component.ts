@@ -10,6 +10,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'cost-work-type-form-view',
@@ -30,8 +31,8 @@ export class CostWorkTypeFormView extends BaseComponentController implements OnI
 
     constructor(costWorkTypeFormViewService: CostWorkTypeFormViewService, dataService: DataService,
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("costWorkTypeFormView", dataService, uiRouter, costWorkTypeDomain, rootScope)
+        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
+        super("costWorkTypeFormView", dataService, uiRouter, costWorkTypeDomain, tipSharedService)
 
         this.costWorkTypeFormViewService = costWorkTypeFormViewService;
         this.domain = costWorkTypeDomain;
@@ -94,7 +95,7 @@ export class CostWorkTypeFormView extends BaseComponentController implements OnI
     * example for country code commented.
     */
     filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+         return item.costWorkType == record.costWorkType;
     }
 
 

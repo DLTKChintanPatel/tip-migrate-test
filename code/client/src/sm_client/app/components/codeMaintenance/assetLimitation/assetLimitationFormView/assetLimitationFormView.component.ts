@@ -10,6 +10,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'asset-limitation-form-view',
@@ -30,8 +31,8 @@ export class AssetLimitationFormView extends BaseComponentController implements 
 
     constructor(assetLimitationFormViewService: AssetLimitationFormViewService, dataService: DataService,
         assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("assetLimitationFormView", dataService, uiRouter, assetLimitationDomain, rootScope)
+        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
+        super("assetLimitationFormView", dataService, uiRouter, assetLimitationDomain, tipSharedService)
 
         this.assetLimitationFormViewService = assetLimitationFormViewService;
         this.domain = assetLimitationDomain;
@@ -46,11 +47,6 @@ export class AssetLimitationFormView extends BaseComponentController implements 
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    validationCheck() {
-        // Add your validations here
-        return false;
     }
 
     saveData() {
@@ -85,7 +81,7 @@ export class AssetLimitationFormView extends BaseComponentController implements 
     * example for country code commented.
     */
     filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+         return item.toolLimitationCode == record.toolLimitationCode;
     }
 
 

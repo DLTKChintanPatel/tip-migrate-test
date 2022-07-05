@@ -33,7 +33,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'GTfrmGtFedSupplyClass262';

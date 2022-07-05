@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'cost-work-type',
@@ -26,8 +27,8 @@ export class CostWorkType extends BaseComponentController implements OnInit, OnD
 
     constructor(costWorkTypeService: CostWorkTypeService, dataService: DataService,
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("costWorkType", dataService, uiRouter, costWorkTypeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("costWorkType", dataService, uiRouter, costWorkTypeDomain, tipSharedService);
 
         this.domain = costWorkTypeDomain;
         this.dataService = dataService;

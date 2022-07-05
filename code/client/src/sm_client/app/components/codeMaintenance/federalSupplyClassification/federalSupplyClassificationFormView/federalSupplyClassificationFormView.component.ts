@@ -10,6 +10,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'federal-supply-classification-form-view',
@@ -30,8 +31,8 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
 
     constructor(federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService, dataService: DataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("federalSupplyClassificationFormView", dataService, uiRouter, federalSupplyClassificationDomain, rootScope)
+        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
+        super("federalSupplyClassificationFormView", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService)
 
         this.federalSupplyClassificationFormViewService = federalSupplyClassificationFormViewService;
         this.domain = federalSupplyClassificationDomain;
@@ -80,7 +81,7 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
     * example for country code commented.
     */
     filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+         return item.fedSupplyClass == record.fedSupplyClass;
     }
 
 

@@ -13,6 +13,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'asset-limitation-list',
@@ -28,8 +29,8 @@ export class AssetLimitationList extends BaseComponentController implements OnIn
 
     constructor(assetLimitationListService: AssetLimitationListService, dataService: DataService,
         assetLimitationDomain: AssetLimitationDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("assetLimitationList", dataService, uiRouter, assetLimitationDomain, rootScope);
+        uiRouter : UIRouter,tipSharedService: TipSharedService) {
+        super("assetLimitationList", dataService, uiRouter, assetLimitationDomain, tipSharedService);
 
         this.assetLimitationListService = assetLimitationListService;
 

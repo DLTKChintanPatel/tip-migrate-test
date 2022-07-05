@@ -11,6 +11,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'cost-work-type-query',
@@ -28,8 +29,8 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, dataService: DataService, 
-        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("costWorkTypeQuery", dataService, uiRouter, costWorkTypeDomain, rootScope);
+        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("costWorkTypeQuery", dataService, uiRouter, costWorkTypeDomain, tipSharedService);
         
         this.costWorkTypeQueryService = costWorkTypeQueryService;
         this.dataService = dataService;

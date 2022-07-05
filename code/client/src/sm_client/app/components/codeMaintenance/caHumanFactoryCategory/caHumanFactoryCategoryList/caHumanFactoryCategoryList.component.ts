@@ -13,6 +13,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'ca-human-factory-category-list',
@@ -28,8 +29,8 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
 
     constructor(caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService, dataService: DataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("caHumanFactoryCategoryList", dataService, uiRouter, caHumanFactoryCategoryDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caHumanFactoryCategoryList", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
 
         this.caHumanFactoryCategoryListService = caHumanFactoryCategoryListService;
 

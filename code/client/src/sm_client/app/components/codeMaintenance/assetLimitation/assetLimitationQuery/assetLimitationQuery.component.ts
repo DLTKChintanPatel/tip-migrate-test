@@ -11,6 +11,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'asset-limitation-query',
@@ -28,8 +29,8 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetLimitationQueryService: AssetLimitationQueryService, dataService: DataService, 
-        assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("assetLimitationQuery", dataService, uiRouter, assetLimitationDomain, rootScope);
+        assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
+        super("assetLimitationQuery", dataService, uiRouter, assetLimitationDomain, tipSharedService);
         
         this.assetLimitationQueryService = assetLimitationQueryService;
         this.dataService = dataService;
