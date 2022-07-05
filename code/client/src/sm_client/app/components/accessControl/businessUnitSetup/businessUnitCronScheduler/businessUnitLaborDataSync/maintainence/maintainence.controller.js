@@ -1,4 +1,4 @@
-// LINT_TAG D5AC511ABD8F042E0CC589C5AF0B32D2AAA8A6837D2C2DBA8B5BB38C874462CC
+// LINT_TAG 60E9912CE32B873014275959E173480A528716E09335B83F2220D8093792D5A0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -271,7 +271,7 @@ class maintainenceController extends businessUnitLaborDataSync {
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if (row.rStatus == 'E') {
+                    if (row.rStatus == 'T') {
                         disableFlag = false;
                     }
                 });
@@ -290,7 +290,7 @@ class maintainenceController extends businessUnitLaborDataSync {
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if (row.rStatus == 'E') {
+                    if (row.rStatus == 'T') {
                         disableFlag = false;
                     }
                 });
@@ -689,10 +689,10 @@ class maintainenceController extends businessUnitLaborDataSync {
             if (fromResend || fromPurge) {
                 let updatedRows = [];
                 for (let j = 0; j < rows.length; j++) {
-                    if (fromResend && rows[j].rStatus == 'E') {
+                    if (fromResend && rows[j].rStatus == 'T') {
                         rows[j].rStatus = 'A';
                         updatedRows.push(rows[j]);
-                    } else if (fromPurge && rows[j].rStatus == 'E') {
+                    } else if (fromPurge && rows[j].rStatus == 'T') {
                         rows[j].rStatus = 'I';
                         updatedRows.push(rows[j]);
                     }
