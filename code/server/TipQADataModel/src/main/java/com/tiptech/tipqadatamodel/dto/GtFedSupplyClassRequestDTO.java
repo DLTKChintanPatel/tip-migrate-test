@@ -1,10 +1,12 @@
-// LINT_TAG 9D39130A1F2252E4C2EDD24298BFABA6BE4A053BDFAD5A9F682F908CDCF257B7
+// LINT_TAG B8F7E0F8D675F265D07293C4EFA84153097F5DFD7F3B1154C1F8A872BE5C106B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
@@ -15,7 +17,8 @@ public class GtFedSupplyClassRequestDTO extends BaseRequestDTO{
      private String fedSupplyClass;
      private String fedSupplyClassDesc;
      private String businessUnit;
-     private String status;
+     @JsonProperty("rstatus")
+     private String rstatus;
      private boolean isNew;
 
     public String getFedSupplyClass() {
@@ -42,15 +45,13 @@ public class GtFedSupplyClassRequestDTO extends BaseRequestDTO{
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRstatus() {
+        return rstatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRstatus(String rstatus) {
+        this.rstatus = rstatus;
     }
-
-    
 
     public boolean isIsNew() {
         return isNew;
