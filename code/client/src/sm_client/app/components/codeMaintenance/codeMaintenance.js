@@ -1,4 +1,4 @@
-// LINT_TAG A7B781CDA46E6F1631D4455E4C22DD09E0A8A88D0ADC327D0DCCAFD34E8E38F0
+// LINT_TAG DC04D5923E55AF61D5282F89EBAE897586C6DD12602F0D74ED71F77565F053DF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,12 +39,6 @@ import keyword from './keyword/keyword';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import assetCategory from './assetCategory/assetCategory';
-import assetClassification from './assetClassification/assetClassification';
-import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
-//import assetLimitation from './assetLimitation/assetLimitation';
-//import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
-import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
@@ -69,7 +63,6 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
-import changeDisposition from './changeDisposition/changeDisposition';
 
 import 'angular-ui-sortable';
 
@@ -104,12 +97,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     exportLicense.name,
     assetStatus.name,
     keyword.name,
-    assetCategory.name,
-    assetClassification.name,
-    assetCriticalitycode.name,
-    // assetLimitation.name,
-    //federalSupplyClassification.name,
-    federalSupplyCode.name,
     industrialSecurityClassification.name,
     intervalType.name,
     procedureCode.name,
@@ -130,7 +117,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     popupCodeSetup.name,
     assetFamily.name,
     potentialAreasOfImpact.name,
-    changeDisposition.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

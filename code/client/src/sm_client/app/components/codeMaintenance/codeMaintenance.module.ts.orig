@@ -1,0 +1,144 @@
+import { NgModule } from "@angular/core";
+
+import { BrowserModule } from '@angular/platform-browser';
+import { MachineCodeModule } from './machineCode/machineCode.module';
+import { CountryCodeModule } from "./countryCode/countryCode.module";
+import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
+import { ActionModule } from "./action/action.module";
+import { DefectCodeModule } from "./defectCode/defectCode.module";
+import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
+import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
+import { FindingCodeModule } from "./findingCode/findingCode.module";
+import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
+import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
+import { FracasModule } from "./fracas/fracas.module";
+import { BinLocationModule } from "./binLocation/binLocation.module";
+import { ProductGroupModule} from "./productGroup/productGroup.module"
+import { WorkCenterModule } from "./workCenter/workCenter.module";
+import { DefectLocationModule} from "./defectLocation/defectLocation.module";
+import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
+import { PartGroupModule } from "./partGroup/partGroup.module";
+import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
+import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
+import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
+import { ProcessCodeModule } from "./processCode/processCode.module";
+import { CriteriaClassificationModule} from "./criteriaClassification/criteriaClassification.module"
+import { ApprRejectModule } from "./apprReject/apprReject.module"
+import { WorkOrderTypeModule } from "./workOrderType/workOrderType.module";
+import { ProgramCodeModule } from "./programCode/programCode.module";
+import { CriteriaStatusModule } from "./criteriaStatus/criteriaStatus.module";
+import { ManufacturerModule } from "./manufacturer/manufacturer.module";
+import { CorrectiveActionCodeModule } from "./correctiveActionCode/correctiveActionCode.module";
+import { WorkShiftModule}  from "./workShift/workShift.module";
+import { ExportClassificationModule } from "./exportClassification/exportClassification.module";
+import { CauseCodeModule } from "./causeCode/causeCode.module";
+import { RecordLockModule } from './recordLock/recordLock.module';
+import { ProjectModule } from "./project/project.module";
+import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
+import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
+import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
+import { TaskCodeModule } from "./taskCode1/taskCode.module";
+import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
+import { DepartmentModule } from "./department/department.module";
+import { CustomerTypeModule } from "./customerType/customerType.module";
+import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
+import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
+import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
+import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
+import { FailureModeModule } from "./failureMode/failureMode.module";
+import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
+import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
+import { EnvironmentModule } from './environment/environment.module';
+import { StockroomModule } from './stockroom/stockroom.module';
+import { EventLocationModule } from "./eventLocation/eventLocation.module";
+import { ChangePriorityModule } from "./changePriority/changePriority.module";
+import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
+import { SourceCodeModule } from "./sourceCode/sourceCode.module";
+<<<<<<< HEAD
+import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
+import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
+import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
+import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
+import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+=======
+import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
+import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
+import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
+import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
+>>>>>>> feature/17-release-enhancement
+
+@NgModule({
+  imports: [
+    BrowserModule,
+    MachineCodeModule,
+    CountryCodeModule,
+    PartCriticalityCodeModule,
+    ActionModule,
+    DefectCodeModule,
+    MDCategoryCodeModule,
+    ComplaintCodeModule,
+    FindingCodeModule,
+    DesignAuthorityModule,
+    FactoryCodeModule,
+    FracasModule,
+    BinLocationModule,
+    ProductGroupModule,
+    WorkCenterModule,
+    DefectLocationModule,
+    ProductSubgroupModule,
+    PartGroupModule,
+    PlanningTypeModule,
+    EndUsePartModelModule,
+    RiskAssessmentLevelModule,
+    ProcessCodeModule,
+    CriteriaClassificationModule,
+    ApprRejectModule,
+    WorkOrderTypeModule,
+    ProgramCodeModule,
+    CriteriaStatusModule,
+    ManufacturerModule,
+    CorrectiveActionCodeModule,
+    ExportClassificationModule,
+    CauseCodeModule,
+    RecordLockModule,
+    ProjectModule,
+    TmJobTypeModule,
+    TmPersonnelClassModule,
+    TmPersonnelTypeModule,
+    TaskCodeModule,
+    SubscriptionIdentifierModule,
+    DepartmentModule,
+    WorkShiftModule,
+    TitleOccupationModule,
+    CustomerTypeModule,
+    AmPassFailCodeModule,
+    MdTaskCodeModule,
+    DetectionControlModule,
+    FailureModeModule,
+    ChangeClassificationModule,
+    PreventionControlModule,
+    EnvironmentModule,
+    StockroomModule,
+    PreventionControlModule,
+    ChangePriorityModule,
+    EventLocationModule,
+    ManufacturerSiteModule,
+    SourceCodeModule,
+<<<<<<< HEAD
+ TmSkillClassificationModule,
+    TmSurveyFollowUpFreqModule,
+    TmTrainingMethodModule,
+    TmRoomSetupModule,
+    TmTrainingTypeModule,
+=======
+    CaHumanFactoryCategoryModule,
+    CostWorkTypeModule,
+    AssetLimitationModule,
+    FederalSupplyClassificationModule
+>>>>>>> feature/17-release-enhancement
+  ],
+  entryComponents: []
+})
+class CodeMaintenanceModule { }
+
+export { CodeMaintenanceModule };

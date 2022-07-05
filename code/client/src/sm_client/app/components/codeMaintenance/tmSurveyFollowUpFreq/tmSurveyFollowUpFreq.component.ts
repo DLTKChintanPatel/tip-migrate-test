@@ -38,6 +38,10 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
         this.tmSurveyFollowUpFreqService = tmSurveyFollowUpFreqService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
+
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {

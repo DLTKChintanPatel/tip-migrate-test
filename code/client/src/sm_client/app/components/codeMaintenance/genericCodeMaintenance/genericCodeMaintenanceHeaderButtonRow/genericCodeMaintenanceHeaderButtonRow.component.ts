@@ -18,6 +18,7 @@ import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
+    @Input() statusFieldName: string = "rstatus";
     
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
@@ -130,5 +131,12 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
 
     saveChanges() {
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.SAVE_CHANGES);
+    }
+
+    isStatusInactive() {
+        if (this.domain && this.domain.getCurrentSelectedRecord()) {
+            return this.domain.getCurrentSelectedRecord()[this.statusFieldName] == "I";
+        }
+        return false;
     }
 }
