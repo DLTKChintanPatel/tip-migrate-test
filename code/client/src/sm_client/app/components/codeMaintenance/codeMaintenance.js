@@ -42,8 +42,8 @@ import keyword from './keyword/keyword';
 import assetCategory from './assetCategory/assetCategory';
 import assetClassification from './assetClassification/assetClassification';
 import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
-import assetLimitation from './assetLimitation/assetLimitation';
-import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
+//import assetLimitation from './assetLimitation/assetLimitation';
+//import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
 import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
@@ -60,7 +60,7 @@ import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
-import costWorkType from './costWorkType/costWorkType';
+
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
 import repairOrder from './repairOrder/repairOrder';
@@ -107,8 +107,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetCategory.name,
     assetClassification.name,
     assetCriticalitycode.name,
-    assetLimitation.name,
-    federalSupplyClassification.name,
+    // assetLimitation.name,
+    //federalSupplyClassification.name,
     federalSupplyCode.name,
     industrialSecurityClassification.name,
     intervalType.name,
@@ -122,7 +122,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
-    costWorkType.name,
     // environment.name,
     // customerType.name,
     repairOrder.name,

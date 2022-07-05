@@ -54,6 +54,10 @@ import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
 import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
 import { SourceCodeModule } from "./sourceCode/sourceCode.module";
+import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
+import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
+import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
+import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
 
 @NgModule({
   imports: [
@@ -112,6 +116,10 @@ import { SourceCodeModule } from "./sourceCode/sourceCode.module";
     EventLocationModule,
     ManufacturerSiteModule,
     SourceCodeModule,
+    CaHumanFactoryCategoryModule,
+    CostWorkTypeModule,
+    AssetLimitationModule,
+    FederalSupplyClassificationModule
   ],
   entryComponents: []
 })
