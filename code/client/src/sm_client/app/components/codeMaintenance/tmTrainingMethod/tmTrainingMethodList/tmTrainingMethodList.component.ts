@@ -14,6 +14,7 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { TmTrainingMethod } from 'src/sm_client/app/common/dataservice/domain/tmTrainingMethod.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-training-method-list',
@@ -29,8 +30,8 @@ export class TmTrainingMethodList extends BaseComponentController implements OnI
 
     constructor(tmTrainingMethodListService: TmTrainingMethodListService, dataService: DataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmTrainingMethodList", dataService, uiRouter, tmTrainingMethodDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmTrainingMethodList", dataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
 
         this.tmTrainingMethodListService = tmTrainingMethodListService;
 

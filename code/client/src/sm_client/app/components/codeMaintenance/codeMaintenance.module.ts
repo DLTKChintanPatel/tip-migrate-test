@@ -54,6 +54,7 @@ import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClas
 import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
+import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 
 
 @NgModule({
@@ -112,6 +113,7 @@ import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
+    TmTrainingTypeModule,
   ],
   entryComponents: []
 })

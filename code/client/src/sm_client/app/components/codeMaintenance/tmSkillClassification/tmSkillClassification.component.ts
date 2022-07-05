@@ -11,7 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-skill-classification',
@@ -28,8 +28,8 @@ export class TmSkillClassification extends BaseComponentController implements On
 
     constructor(tmSkillClassificationService: TmSkillClassificationService, dataService: DataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSkillClassification", dataService, uiRouter, tmSkillClassificationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmSkillClassification", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
 
         this.domain = tmSkillClassificationDomain;
         this.dataService = dataService;
@@ -39,7 +39,7 @@ export class TmSkillClassification extends BaseComponentController implements On
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }
@@ -80,7 +80,6 @@ export class TmSkillClassification extends BaseComponentController implements On
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        // record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                     false,
             "skillClassificationRecord": record,

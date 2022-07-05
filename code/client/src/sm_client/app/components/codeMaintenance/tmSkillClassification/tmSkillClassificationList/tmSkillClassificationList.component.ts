@@ -14,6 +14,7 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gInspSkillClass.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-skill-classification-list',
@@ -29,8 +30,8 @@ export class TmSkillClassificationList extends BaseComponentController implement
 
     constructor(tmSkillClassificationListService: TmSkillClassificationListService, dataService: DataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSkillClassificationList", dataService, uiRouter, tmSkillClassificationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmSkillClassificationList", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
 
         this.tmSkillClassificationListService = tmSkillClassificationListService;
 

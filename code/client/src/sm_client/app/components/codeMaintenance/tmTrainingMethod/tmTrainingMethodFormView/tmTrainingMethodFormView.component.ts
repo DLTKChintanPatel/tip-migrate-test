@@ -12,6 +12,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TmTrainingMethod } from 'src/sm_client/app/common/dataservice/domain/tmTrainingMethod.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'tm-training-method-form-view',
@@ -32,8 +33,8 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
 
     constructor(tmTrainingMethodFormViewService: TmTrainingMethodFormViewService, dataService: DataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmTrainingMethodFormView", dataService, uiRouter, tmTrainingMethodDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("tmTrainingMethodFormView", dataService, uiRouter, tmTrainingMethodDomain, tipSharedService)
 
         this.tmTrainingMethodFormViewService = tmTrainingMethodFormViewService;
         this.domain = tmTrainingMethodDomain;
@@ -119,6 +120,6 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
     }
 }

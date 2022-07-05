@@ -14,6 +14,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gInspSkillClass.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'tm-skill-classification-form-view',
@@ -34,8 +35,8 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     constructor(tmSkillClassificationFormViewService: TmSkillClassificationFormViewService, dataService: DataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSkillClassificationFormView", dataService, uiRouter, tmSkillClassificationDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("tmSkillClassificationFormView", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService)
 
         this.tmSkillClassificationFormViewService = tmSkillClassificationFormViewService;
         this.domain = tmSkillClassificationDomain;
@@ -120,6 +121,6 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
     }
 }

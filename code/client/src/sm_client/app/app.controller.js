@@ -1,4 +1,4 @@
-// LINT_TAG 6CD9869255F926DEB47D00BBB6158EFD9B29F30658F19EAF306103887D39A260
+// LINT_TAG 73EE6248F5CC9FF73BC53AD507636AD03E1FB61EAE1285C80C44C051B12ADC8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3554,8 +3554,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingType575'),
                                         "name":       lang.TRAINING_TYPE,
-                                        "url":        "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
-                                        "parentName": "app.trainingmanagement.tmtrainingtype",
+                                        "url":        "app.codemaintenance.tmtrainingtype.tmtrainingtypequery",
+                                        "parentName": "app.codemaintenance.tmtrainingtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingType575 ? this.userData.menuAccessMap.TMfrmTMTrainingType575.accessType : "N"
                                     },
                                 ]

@@ -11,6 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-survey-follow-up-freq',
@@ -27,8 +28,8 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
 
     constructor(tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService, dataService: DataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSurveyFollowUpFreq", dataService, uiRouter, tmSurveyFollowUpFreqDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmSurveyFollowUpFreq", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
 
         this.domain = tmSurveyFollowUpFreqDomain;
         this.dataService = dataService;

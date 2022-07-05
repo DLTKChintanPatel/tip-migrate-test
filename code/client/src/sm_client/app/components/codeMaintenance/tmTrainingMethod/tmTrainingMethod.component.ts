@@ -11,6 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-training-method',
@@ -27,8 +28,8 @@ export class TmTrainingMethod extends BaseComponentController implements OnInit,
 
     constructor(tmTrainingMethodService: TmTrainingMethodService, dataService: DataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmTrainingMethod", dataService, uiRouter, tmTrainingMethodDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmTrainingMethod", dataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
 
         this.domain = tmTrainingMethodDomain;
         this.dataService = dataService;

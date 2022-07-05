@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-training-method-query',
@@ -27,8 +28,8 @@ export class TmTrainingMethodQuery extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmTrainingMethodQueryService: TmTrainingMethodQueryService, dataService: DataService, 
-        tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmTrainingMethodQuery", dataService, uiRouter, tmTrainingMethodDomain, rootScope);
+        tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmTrainingMethodQuery", dataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
         
         this.tmTrainingMethodQueryService = tmTrainingMethodQueryService;
         this.dataService = dataService;

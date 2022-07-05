@@ -14,6 +14,7 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { TmSurveyFreq } from 'src/sm_client/app/common/dataservice/domain/tmSurveyFreq.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-survey-follow-up-freq-list',
@@ -29,8 +30,8 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
 
     constructor(tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService, dataService: DataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSurveyFollowUpFreqList", dataService, uiRouter, tmSurveyFollowUpFreqDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmSurveyFollowUpFreqList", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
 
         this.tmSurveyFollowUpFreqListService = tmSurveyFollowUpFreqListService;
 

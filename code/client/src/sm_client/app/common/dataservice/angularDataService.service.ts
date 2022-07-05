@@ -453,6 +453,8 @@ import { RoomSetupListRequestDTO } from './dto/roomSetupListRequestDTO.model';
 import { RoomSetupListResponseDTO } from './dto/roomSetupListResponseDTO.model';
 import { RoomSetupUpdateRequestDTO } from './dto/roomSetupUpdateRequestDTO.model';
 import { RoomSetupUpdateResponseDTO } from './dto/roomSetupUpdateResponseDTO.model';
+import { TrainingTypeUpdateRequestDTO } from './dto/trainingTypeUpdateRequestDTO.model';
+import { TrainingTypeUpdateResponseDTO } from './dto/trainingTypeUpdateResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1861,6 +1863,10 @@ export class AngularDataService {
 
     saveUpdateTmRoomSetup(params: RoomSetupUpdateRequestDTO) {
         return this.doPut<RoomSetupUpdateResponseDTO>('cm/updateSaveRoomSetup', params);
+    }
+
+    saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
+        return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
     }
 
 }

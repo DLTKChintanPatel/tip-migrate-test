@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-survey-follow-up-freq-query',
@@ -27,8 +28,8 @@ export class TmSurveyFollowUpFreqQuery extends BaseComponentController implement
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService, dataService: DataService, 
-        tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSurveyFollowUpFreqQuery", dataService, uiRouter, tmSurveyFollowUpFreqDomain, rootScope);
+        tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmSurveyFollowUpFreqQuery", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
         
         this.tmSurveyFollowUpFreqQueryService = tmSurveyFollowUpFreqQueryService;
         this.dataService = dataService;

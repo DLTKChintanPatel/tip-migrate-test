@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-skill-classification-query',
@@ -27,8 +28,8 @@ export class TmSkillClassificationQuery extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, dataService: DataService, 
-        tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSkillClassificationQuery", dataService, uiRouter, tmSkillClassificationDomain, rootScope);
+        tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
+        super("tmSkillClassificationQuery", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
         
         this.tmSkillClassificationQueryService = tmSkillClassificationQueryService;
         this.dataService = dataService;

@@ -12,6 +12,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TmSurveyFreq } from 'src/sm_client/app/common/dataservice/domain/tmSurveyFreq.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'tm-survey-follow-up-freq-form-view',
@@ -31,8 +32,8 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
     constructor(tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService, dataService: DataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmSurveyFollowUpFreqFormView", dataService, uiRouter, tmSurveyFollowUpFreqDomain, rootScope)
+        uiRouter: UIRouter,tipSharedService: TipSharedService) {
+        super("tmSurveyFollowUpFreqFormView", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService)
 
         this.tmSurveyFollowUpFreqFormViewService = tmSurveyFollowUpFreqFormViewService;
         this.domain = tmSurveyFollowUpFreqDomain;
@@ -117,6 +118,6 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
     }
 }
