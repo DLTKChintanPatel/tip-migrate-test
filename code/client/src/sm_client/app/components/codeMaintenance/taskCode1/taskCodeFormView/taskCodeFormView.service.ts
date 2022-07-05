@@ -3,7 +3,8 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskCodeUpdateRequestDTO.model';
+import { SaveOrUpdateDmTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 
 @Injectable({
@@ -19,9 +20,15 @@ export class TaskCodeFormViewService {
           this.angularDataService = angularDataService;
       }
 
-      updateDMTaskCode(params: TaskCodeUpdateRequestDTO) {
+      saveUpdateTaskCode(params: SaveOrUpdateDmTaskCodeRequestDTO) {
         return this.angularDataService.updateSaveTaskCode(params).pipe(
             map(response => response.body)
         )
-    } 
+    }
+
+    getMemo(params : MemoRequestDTO) {
+      return this.angularDataService.getMemo(params).pipe(
+        map(response => response.body)
+       )
+    }
 }

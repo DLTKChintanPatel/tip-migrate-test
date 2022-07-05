@@ -1,4 +1,4 @@
-// LINT_TAG A4506B395BD286D74606CBA8851F688D818F7F9EA58FBC5639CB3516F98EDD4D
+// LINT_TAG 4A29815F4E0487B6DF2D497A2C21E64A85E1A2D413322AFFCC5BC1E654D7FEE2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,11 +9,6 @@ import trainingManagementService from './trainingManagement.svc';
 import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
-import tmSkillClassification from './tmAdministration/tmCodeMaintenance/tmSkillClassification/tmSkillClassification';
-import tmTrainingMethod from './tmAdministration/tmCodeMaintenance/tmTrainingMethod/tmTrainingMethod';
-import tmSurveyFollowUpFreq from './tmAdministration/tmCodeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq';
-import tmRoomSetup from './tmAdministration/tmCodeMaintenance/tmRoomSetup/tmRoomSetup';
-import tmTrainingType from './tmAdministration/tmCodeMaintenance/tmTrainingType/tmTrainingType';
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
 import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
@@ -34,11 +29,6 @@ let trainingManagementComponent = function () {
 let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.router',
     'ui.bootstrap',
-    tmSkillClassification.name,
-    tmTrainingMethod.name,
-    tmSurveyFollowUpFreq.name,
-    tmRoomSetup.name,
-    tmTrainingType.name,
     tmSetup.name,
     tmCourseTemplate.name,
     tmJobToSkill.name,
