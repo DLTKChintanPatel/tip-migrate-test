@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].SKILL_CLASSIFICATION}} >{{vari[0].SKILL_CLASSIFICATION}}</label>
+                    <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.skillClassification" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_CLASSIFICATION, 'Skill_Classification_Code', 'c4c529c356d92d6b77ce13d288d9aeadebbe4cd2b15584e53c119768e28aab1f:1')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.skillClassificationDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c4c529c356d92d6b77ce13d288d9aeadebbe4cd2b15584e53c119768e28aab1f:2')">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

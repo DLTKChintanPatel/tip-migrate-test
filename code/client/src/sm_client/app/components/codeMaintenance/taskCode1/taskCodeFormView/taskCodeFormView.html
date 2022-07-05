@@ -127,11 +127,32 @@
                 </div>
             </div>
         </div>
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-md-12">
                 <label class="wrap-lablel"  >{{vari[0].DISPOSITION_TASK_INSTRUCTIONS}}</label>
                 <div id="taskCodeMemoContainer" dx-html-editor="getEditorConfig()" (focus)="helpModalListener(vari[0].DISPOSITION_TASK_INSTRUCTIONS, 'Instructions', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:13')"></div>
-                <!-- <attachmentbar class="dropup" settings="taskCodeAttachSettings" save-parent="saveTaskCodeAttachments(attachmentGrp)"></attachmentbar> -->
+                <attachmentbar class="dropup" settings="taskCodeAttachSettings" save-parent="saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
+            </div>
+        </div> -->
+
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{vari[0].COMMENTS}}</label>
+                <dx-html-editor #commentsHtmlEditor
+                    [(value)]="commentsText"
+                    [readOnly]="this.domain.viewOnly"
+                    (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+                ></dx-html-editor>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-sm-12" style="height:24px;">
+                <tip-attachment-bar #commentsAttachment
+                    [vari]="vari"
+                    [(settings)]="commentsAttachSettings"
+                    (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
+                ></tip-attachment-bar>
             </div>
         </div>
     </fieldset>

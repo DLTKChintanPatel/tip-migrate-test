@@ -13,7 +13,7 @@ import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachmen
 import { FindFormTextAttachmentUtils } from '../findForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
-
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'tip-standard-disposition-find-form',
@@ -22,7 +22,7 @@ import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStan
 
 export class StandardDispositionFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<StandardDispositionFindFormOkClickEvent>();
+    @Output() onOkClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -120,43 +120,12 @@ export class StandardDispositionFindFormComponent implements OnInit {
         });
     }
 
-    copyAttachments() {
-        var copyAttachmentsDTO = {
-            "copyFromAttachmentDTO": {
-                "moduleType": this.attachmentSettings.moduleType,
-                "rStatus": "A",
-                "businessUnit": this.attachmentSettings.businessUnit,
-                "attachmentGrp": this.attachmentSettings.attachmentGrp,
-            },
-            "copyToAttachmentDTO":   this.copyToAttachmentDTO
-        };
-
-    return this.angularDataService.copyAttachments(copyAttachmentsDTO);
-    }
 
     clickOK() {
 
         let rowdata = this.findFormGridComponent.getSelectedRows();
-
-        let okClickEvent : StandardDispositionFindFormOkClickEvent = {
-            "memoText":             this.memoText,
-            "attachmentGrp":        0,
-            "attachmentGrpUpdated": false,
-            ...rowdata[0]
-        }
-
-        if(this.attachmentSettings.attachmentGrp ) {
-            this.copyAttachments().subscribe(res => {
-            if(res) {
-                 okClickEvent.attachmentGrp = res;
-                 okClickEvent.attachmentGrpUpdated = true;
-                }
-                this.onOkClicked.emit(okClickEvent);
-            })
-
-        } else {
-            this.onOkClicked.emit(okClickEvent);
-        }
+        rowdata['memoText'] = this.memoText;
+        this.onOkClicked.emit(rowdata);
         this.findFormComponent.hideFindForm();
     }
 
@@ -187,7 +156,10 @@ export class StandardDispositionFindFormComponent implements OnInit {
             "businessUnit": rowdata.businessUnit
         };
         this.attachmentSettings.attachmentGrp = rowdata.attachmentGrp;
-        this.angularDataService.getMemoText( param ).subscribe( data => {
+        
+        this.angularDataService.getMemo( param ).pipe(
+            map(response => response.body)
+        ).subscribe( data => {
             if ( data.message ) {
                 this.memoText = "";
             } else {
@@ -200,10 +172,4 @@ export class StandardDispositionFindFormComponent implements OnInit {
 
 type FindFormDataType = {
     shortDesc?: string;
-}
-
-type StandardDispositionFindFormOkClickEvent = {
-    memoText?: string;
-    attachmentGrp?: number;
-    attachmentGrpUpdated?: boolean;
 }

@@ -1,0 +1,200 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_ASSET_NUMBER}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-md-7">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{lang.ASSET_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.toolNum"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.toolNumDesc"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{lang.TOOL_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input id="findFormGtype" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.gtype" [disabled]="gtDataReadOnly == true" name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{lang.STOCK_ROOM}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input id="findFormStockRoom" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.stockRoom" [disabled]="gtDataReadOnly == true" name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.REQUESTING_EMPLOYEE}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.requestingEmployee"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" class="form-control" capitalize="true" list="assetNumberPartNumberMRUList" [(ngModel)]="findFormData.partNumber" name="none" autocomplete="off">
+                        <span (click)="openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="assetNumberPartNumberMRUList">
+                            <option *ngFor="let mruData of partNumberMRUValues" [value]="mruData"></option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.CATEGORY_CODE}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.category"  name="none" autocomplete="off"/>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            (click)="openAssetCategoryFindForm()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.STOCK_ROOM_LOCATION}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.location"  name="none" autocomplete="off"/>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            (click)="openStockRoomLocFindForm()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.STANDARD_TOOL_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <div id="findFormCalStandard" dx-check-box="{value: null, onValueChanged: checkBoxToggled}"
+                            [(ngModel)]="findFormData.calStandard"></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.MANUFACTURER_SERIAL_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.manufacturerSn"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.RANGE}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.rangeNum"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.CALIBRATION_SUPPLIER}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" capitalize="true" class="form-control" list="supplierFindFormMRUList" [(ngModel)]="findFormData.vnumber"  name="none" autocomplete="off"/>
+                        <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="supplierFindFormMRUList">
+                            <option *ngFor="let mruData of supplierMRUValues" [value]="mruData"></option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.CUSTOMER}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" capitalize="true" class="form-control" list="customerFindFormMRUList" [(ngModel)]="findFormData.owningOrganization"  name="none" autocomplete="off"/>
+                        <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="customerFindFormMRUList">
+                            <option *ngFor="let mruData of customerMRUValues" [value]="mruData"></option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.ASSET_FAMILY}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" capitalize="true" maxlength="80" class="form-control" [(ngModel)]="findFormData.toolFamily"  name="none" autocomplete="off"/>
+                        <span (click)="openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" title="{{lang.STATUS_SELECTED}}">{{lang.STATUS_SELECTED}}</legend>
+                            <div class="text-center" style="margin-bottom: 5px">
+                                <button type="button" class="btn btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{toggleBtn
+                                    ? lang.SELECT_ALL : lang.CLEAR}}</button>
+                            </div>
+                            <tip-grid-angular 
+                                [gridContainer]="statusCodeGridContainer"
+                                [gridConfig]="statusCodeGridConfig"
+                                [results]="statusCodeList">
+                            </tip-grid-angular> 
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        <!--query fields html ends-->
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+            (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <ng-content select="beforeGrid"></ng-content>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 gt-transaction-in">
+                    <tip-tree-list 
+                        [treeListContainer]="assetNumberListGridContainer" 
+                        [treeListConfig]="assetNumberTreeListConfig"
+                        [results]="assetNumberListGridData">
+                    </tip-tree-list>
+                </div>
+            </div>
+        <ng-content select="afterGrid"></ng-content>
+    </div>
+
+</find-form>
+
+<tip-asset-category-find-form [lang]="lang" *ngIf="findFormLoaded?.assetCategoryFindForm" (onOkClicked)="assetCategoryFindFormGridClickOK($event)"></tip-asset-category-find-form>
+<tip-supplier-find-form [lang]='lang' *ngIf="findFormLoaded?.supplierFindForm" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-customer-find-form [lang]="lang" *ngIf="findFormLoaded?.customerFindForm" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-part-number-find-form [lang]="lang" *ngIf="findFormLoaded?.partNumberFindForm" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-asset-family-find-form [lang]="lang" *ngIf="findFormLoaded?.assetFamilyFindForm" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-stock-room-loc-find-form [lang]="lang" *ngIf="findFormLoaded?.stockRoomLocFindForm" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+

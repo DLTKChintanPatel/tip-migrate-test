@@ -13,7 +13,7 @@ import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/date
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 @Component({
 	selector: 'country-code-query',
 	templateUrl: './countryCodeQuery.html'
@@ -28,7 +28,7 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
+    @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
 
     
 
@@ -81,12 +81,12 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     }
 
     openFindForm() {
-        this.operationFindFormComponent.showFindForm();
+        this.countryCodeFindFormComponent.showFindForm();
      }
   
      
     findFormOkClicked(rows) {
-      this.domain.queryData.countryName = rows[0].skillLevel;
+      this.domain.queryData.countryName = rows[0].countryName;
      }
 
 }

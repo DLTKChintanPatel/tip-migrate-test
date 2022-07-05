@@ -4,6 +4,6 @@ export interface AssetLimitationRequestDTO extends BaseRequestDTO {
     toolLimitationCode?: string;
     toolLimitationDesc?: string;
     businessUnit?: string;
-    status?: string;
+    rstatus?: string;
     isNew?: boolean;
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 47D0B3EE55E5B8C0594AEEC6028CD1CB5D225C87F96435E1507F9819977613BF
+// LINT_TAG A7B781CDA46E6F1631D4455E4C22DD09E0A8A88D0ADC327D0DCCAFD34E8E38F0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,20 +36,19 @@ import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
-import changePriority from './changePriority/changePriority';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
 import assetCategory from './assetCategory/assetCategory';
 import assetClassification from './assetClassification/assetClassification';
 import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
-import assetLimitation from './assetLimitation/assetLimitation';
-import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
+//import assetLimitation from './assetLimitation/assetLimitation';
+//import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
 import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
-import stockRoom from './stockRoom/stockRoom';
+// import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
@@ -61,12 +60,9 @@ import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
-import costWorkType from './costWorkType/costWorkType';
+
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
-import eventLocation from "./eventLocation/eventLocation";
-import manufacturerSite from "./manufacturerSite/manufacturerSite";
-import sourceCode from './sourceCode/sourceCode';
 import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
@@ -111,13 +107,13 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetCategory.name,
     assetClassification.name,
     assetCriticalitycode.name,
-    assetLimitation.name,
-    federalSupplyClassification.name,
+    // assetLimitation.name,
+    //federalSupplyClassification.name,
     federalSupplyCode.name,
     industrialSecurityClassification.name,
     intervalType.name,
     procedureCode.name,
-    stockRoom.name,
+    // stockRoom.name,
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
@@ -126,12 +122,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
-    costWorkType.name,
     // environment.name,
-    eventLocation.name,
     // customerType.name,
-    manufacturerSite.name,
-    sourceCode.name,
     repairOrder.name,
     // mdTaskCode.name,
     // productGroup.name,
@@ -139,7 +131,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
-    changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
