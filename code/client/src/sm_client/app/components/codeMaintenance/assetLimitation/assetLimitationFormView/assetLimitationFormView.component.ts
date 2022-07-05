@@ -59,19 +59,19 @@ export class AssetLimitationFormView extends BaseComponentController implements 
             "businessUnit":       this.userData.businessUnit,
             "toolLimitationCode": this.record.toolLimitationCode,
             "toolLimitationDesc": this.record.toolLimitationDesc,
-            "status":             "A"
+            "rstatus":             "A"
         };
 
-        this.actionFormViewService.saveOrUpdateActionCode(params).subscribe(data => {
+        this.assetLimitationFormViewService.saveUpdateAssetLimitation(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#actionCode').focus();
                 });
-            } else if (data.actionCode) {
-                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.actionCode, this.filterBy.bind(this));
-                this.codeMaintenanceFormViewComponent.changeRecordTo(data.actionCode);
+            } else if (data) {
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(data);
                 this.domain.clearFlags();
             }
         });

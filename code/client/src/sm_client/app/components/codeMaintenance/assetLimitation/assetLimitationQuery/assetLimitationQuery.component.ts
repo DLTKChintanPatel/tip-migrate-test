@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog'
 
 @Component({
 	selector: 'asset-limitation-query',
@@ -47,10 +48,28 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     }
 
     queryData(){
-        // Add your query logic here
+        $log.info( 'query' );
+        let params = {
+            "toolLimitationCode": this.domain.queryData.toolLimitationCode,
+            "toolLimitationDesc": this.domain.queryData.toolLimitationDesc,
+            "rstatus":             this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.queryData.usingChildren
 
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        };
+        this.assetLimitationQueryService.getAssetLimitationList(params)
+            .subscribe( data => {
+                $log.info( 'actionList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtToolLimitationsList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
     }
 
 }

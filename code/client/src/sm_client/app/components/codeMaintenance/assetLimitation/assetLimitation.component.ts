@@ -64,10 +64,21 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
             
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
+        let params = {
+            "isNew":              false,
+            "businessUnit":       this.userData.businessUnit,
+            "toolLimitationCode": this.domain.currentSelectedRecord.toolLimitationCode,
+            "toolLimitationDesc": this.domain.currentSelectedRecord.toolLimitationDesc,
+            "rstatus":             isReactivating ? "A" : "I"
+        };
 
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        this.assetLimitationService.deleteAssetLimitation(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+            }
+        });
     }
 }

@@ -440,6 +440,10 @@ import { CostWorkTypeUpdateRequestDTO } from './dto/costWorkTypeUpdateRequestDTO
 import { CostWorkTypeUpdateResponseDTO } from './dto/costWorkTypeUpdateResponseDTO.model';
 import { CostWorkTypeListRequestDTO } from './dto/costWorkTypeListRequestDTO.model';
 import { CostWorkTypeListResponseDTO } from './dto/costWorkTypeListResponseDTO .model';
+import { AssetLimitationResponseDTO } from './dto/AssetLimitationResponseDTO.model';
+import { GtFedSupplyClassRequestDTO } from './dto/gtFedSupplyClassRequestDTO.model';
+import { GtFedSupplyClassResponseListDTO } from './dto/gtFedSupplyClassResponseListDTO.model';
+import { GtFedSupplyClassResponseDTO } from './dto/gtFedSupplyClassResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1811,6 +1815,24 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     updateSaveCostWorkType(params: CostWorkTypeUpdateRequestDTO) {
         return this.doPut<CostWorkTypeUpdateResponseDTO>('cm/updateSaveCostWorkType', params);
+    }
+
+    deleteAssetLimitation(params: AssetLimitationRequestDTO) {
+        return this.doPut<AssetLimitationResponseDTO>("cm/deleteAssetLimitation", params);
+    }
+
+    getAssetLimitationList(params: AssetLimitationRequestDTO) {
+        return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params);
+    }
+
+    saveUpdateAssetLimitation(params: AssetLimitationRequestDTO) {
+        return this.doPut<AssetLimitationResponseDTO>("cm/saveOrUpdateAssetLimitation", params);
+    }
+    listFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
+        return this.doPut<GtFedSupplyClassResponseListDTO>("cm/getFederalSupplyClassification", params);
+    }
+    saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
+        return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
     }
 }
 

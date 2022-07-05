@@ -179,6 +179,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Cost Work Type
   COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer',
   COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName',
+
+  // asset limitation action
+  ASSET_LIMITATION_GRID_GENERIC_NAME = "assetLimitationListGenericName",
+  ASSET_LIMITATION_GRID_CONTAINER = "assetLimitationGridContainer",
+
+  // Federal Supply Classification
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_CONTAINER = "federalSupplyClassificationGridContainer",
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_GENERIC_NAME = "federalSupplyClassificationListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

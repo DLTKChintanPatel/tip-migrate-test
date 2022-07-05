@@ -1,0 +1,75 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { FederalSupplyClassificationQueryService } from './federalSupplyClassificationQuery.service';
+import {FederalSupplyClassificationDomain} from '../federalSupplyClassification.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog'
+
+@Component({
+	selector: 'federal-supply-classification-query',
+	templateUrl: './federalSupplyClassificationQuery.html'
+  })
+export class FederalSupplyClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: FederalSupplyClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, dataService: DataService, 
+        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("federalSupplyClassificationQuery", dataService, uiRouter, federalSupplyClassificationDomain, rootScope);
+        
+        this.federalSupplyClassificationQueryService = federalSupplyClassificationQueryService;
+        this.dataService = dataService;
+        this.domain = federalSupplyClassificationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        let params = {
+            "fedSupplyClass":     this.domain.queryData.fedSupplyClass,
+            "fedSupplyClassDesc": this.domain.queryData.fedSupplyClassDesc,
+            "rstatus":             this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.queryData.usingChildren
+
+        };
+        this.federalSupplyClassificationQueryService.listFederalSupplyClassification(params)
+            .subscribe( data => {
+                $log.info( 'actionList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtFedSupplyClassList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+}

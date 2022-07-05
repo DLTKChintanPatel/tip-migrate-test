@@ -11,7 +11,7 @@
                 </div>
             </div>
         </div>
-        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.length == 0 || domain.currentSelectedRecord.status == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit)">
+        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.length == 0 || domain.currentSelectedRecord.rstatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit)">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">

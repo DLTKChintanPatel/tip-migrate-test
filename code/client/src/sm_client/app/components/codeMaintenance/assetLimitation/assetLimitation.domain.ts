@@ -56,7 +56,8 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
         this.queryData = {
             active: true,
             toolLimitationCode: "",
-            toolLimitationDesc: ""
+            toolLimitationDesc: "",
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -163,13 +164,15 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
         this.queryData = {
             active: true,
             toolLimitationCode: "",
-            toolLimitationDesc: ""
+            toolLimitationDesc: "",
+            usingChildren: false
         };
     }
 
 }
 
 type AssetLimitationQueryData = {
+    usingChildren: boolean;
     active: boolean,
     toolLimitationCode: string,
     toolLimitationDesc: string

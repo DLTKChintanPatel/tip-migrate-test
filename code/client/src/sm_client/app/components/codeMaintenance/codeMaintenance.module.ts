@@ -50,6 +50,8 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
 import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
+import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
+import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
 
 @NgModule({
   imports: [
@@ -102,7 +104,9 @@ import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
     ChangeClassificationModule,
     PreventionControlModule,
     CaHumanFactoryCategoryModule,
-    CostWorkTypeModule
+    CostWorkTypeModule,
+    AssetLimitationModule,
+    FederalSupplyClassificationModule
   ],
   entryComponents: []
 })
