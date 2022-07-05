@@ -6,7 +6,7 @@
 </style>
 <div class="white-bk">
     <div class = "row"> 
-        <div class="col-md-4">
+        <div class="col-md-5">
             <div class="row">
                 <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.refreshGrids()">{{vm.vari[0].REFRESH}}</button>
                 <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        <div class="col-md-5">
+        <div class="col-md-7">
             <div class="row">
                 <label class="switch">
                     <input id="pending" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleSwitchToShowRecords('PENDING')" 
@@ -45,13 +45,6 @@
                 <label>{{vm.vari[0].ERRORS}}</label>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="row">
-                <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly">Save</button>
-                <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly">Cancel</button>
-            </div>
-        </div>
-
     </div>
     <div class="row">
         <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
@@ -71,4 +64,3 @@
         </div>
     </div>
 </div>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
