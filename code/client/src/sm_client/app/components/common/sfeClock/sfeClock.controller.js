@@ -1,4 +1,4 @@
-// LINT_TAG 866BE68B5C6DAE828A4441E38EB69E8319FCF6059DE5E918CF2D016E7F7189F6
+// LINT_TAG 4D387E449750E3E07B278F52EB5CBD16F2ED04139AFC7C39B956098A7CF7968A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -286,15 +286,16 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiOn() {
         $log.info("sfeClockMultiOn");
-        if (this.checkAuthenticationMulti() && this.validateClockMultiOn()) {
+        if (this.checkAuthenticationMulti()) {
             this.dataService.getCurrentDBTime()
                 .then(result => this.insertNewClockedInRecordInGrid(result.data.currentDate));
         }
     }
 
-    validateClockMultiOn() {
+    validateClockMultiOn(newRecord) {
         const existingRecord = this.sfeClockGridData
-            .find(timeEntry => timeEntry.loginid == this.loginid && (timeEntry.transactType == 'I' || timeEntry.modified));
+            .find(timeEntry => timeEntry.loginid == this.loginid && (timeEntry.transactType == 'I' || timeEntry.modified)
+                && newRecord.workOrder == timeEntry.workOrder && newRecord.stepOrder == timeEntry.stepOrder && newRecord.stepOrderSub == timeEntry.stepOrderSub);
         if (existingRecord) {
             this.messageDialogBoxService
                 .show(this.getVariMessage('ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -317,8 +318,10 @@ class SFEClockController extends ComponentController {
                 this.clearFieldsForNonLaborChargeType(newRecord);
             }
         }
-        this.sfeClockGridData.push(newRecord);
-        this.confirmButtonDisabled = false;
+        if (this.validateClockMultiOn(newRecord)) {
+            this.sfeClockGridData.push(newRecord);
+            this.confirmButtonDisabled = false;
+        }
     }
 
     clearFieldsForNonLaborChargeType(newRecord) {

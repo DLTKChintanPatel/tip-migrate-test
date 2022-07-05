@@ -1,4 +1,4 @@
-// LINT_TAG 611B3074219AFA377F2598E394DFD0E645BF1FD6929632B9694BFB31478F20D6
+// LINT_TAG 33398508E4EB22F0F6DC4C0F809D48861F1C6CB660E15F8C16D553AC77248563
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -612,6 +612,7 @@ class AppController extends ComponentController {
                         this.userData = this.dataService.getUser().getUserData();
                         super.updateUserData(this.newBU);
                         angular.element("#selectBU").modal("hide");
+                        this.$scope.$parent.$broadcast("USER_DATA_CHANGED_DUE_TO_BU_CHANGE");
                         // document.getElementById("defaultBUBtn").disabled = true;
                         document.getElementById("submitBU").disabled = true;
                         this.openItemsArray = [];
