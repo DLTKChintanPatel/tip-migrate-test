@@ -13,9 +13,12 @@ import {UIRouter} from '@uirouter/angular';
 import lodash from "lodash"
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
-	selector: 'appr-reject-form-view',
+	selector: 'task-code-form-view',
 	templateUrl: './taskCodeFormView.html'
 })
 
@@ -24,40 +27,63 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     taskCodeFormViewService: TaskCodeFormViewService;
     domain: TaskCodeDomain;
     record: NcTaskCode;
+    rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
-	memoText: string;
-	memoTextEdited: boolean;
-	taskCodeAttachSettings: TaskCodeAttachSettings;
+    commentEdited: boolean;
+    commentsText: string;
+    commentsAttachSettings?: TipAttachmentSettings;
+    memoLoading: boolean = false;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
+    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+  
+    
 
-    constructor(taskCodeFormViewService: TaskCodeFormViewService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('taskCodeFormView', dataService, uiRouter, taskCodeDomain, tipSharedService);
+    constructor(taskCodeFormViewService: TaskCodeFormViewService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super('taskCodeFormView', dataService, uiRouter, taskCodeDomain, rootScope);
 
         this.taskCodeFormViewService = taskCodeFormViewService;
         this.domain = taskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-		this.memoText = "";
-		this.memoTextEdited = false;
-		this.taskCodeAttachSettings = this.getTaskCodeAttachSettings();
-        
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.recordChange();
-        }
-        else if(this.domain.newRecord && !this.record) {
-			this.createRecord();
-         }
+		this.commentsText = "";
+		this.commentEdited = false;
 
+        if(this.domain.newRecord) {
+			this.createRecord();
+            this.setMemoAndAttachment();
+         } else  {
+            this.recordChange();
+            this.setMemoAndAttachment()
+        }
+         
     }
 
+    
+    ngAfterViewInit(): void {
+        if(this.domain.newRecord) {
+			this.createRecord();
+            this.setMemoAndAttachment();
+         } else  {
+            this.recordChange();
+            this.setMemoAndAttachment()
+        }
+         this.setEditorConfig();
+    }
+
+  
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.recordChange();
+            this.setMemoAndAttachment();
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             if (this.record.taskCode && this.record.taskCode != "") {
-                this.saveData(this.record, this.memoText, this.memoTextEdited);
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+                .then(() => {
+                    this.saveData(this.record, this.commentsText, this.commentEdited);
+                })
             } else {
                 this.messageDialogBoxService.show(this.vari[0].ENTER_TASK_CODE_VALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
                         $('#taskCode').focus();
@@ -66,18 +92,23 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.recordChange();
-
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+            .then(() => {
+                this.recordChange();
+                this.setMemoAndAttachment();
+            })
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
             this.createRecord();
+            this.setMemoAndAttachment();
         });
 
        
 
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
 			this.recordChange();
+            this.setMemoAndAttachment();
         });
 
     }
@@ -86,6 +117,85 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         super.onDestroy();
         
     }
+
+    setMemoAndAttachment() {
+        this.getCommentsMemoText();
+        this.getAttachmentSettings();
+    }
+
+    getAttachmentSettings() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          this.domain.viewOnly,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+            "attachmentGrp":       lodash.get(this.record, 'attachGrpTaskPlan', 0),
+            "viewingDoc":          false,
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    getCommentsMemoText() {
+        if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
+            let params = {
+                "rStatus":      "A",
+                "mtsn":         this.record.taskPlanMtsn,
+                "moduleType":   "NC",
+                "businessUnit": this.record.businessUnit
+            };
+            this.taskCodeFormViewService.getMemo( params )
+                .subscribe( data => {
+                    $log.info( 'getMemoText: ', data );
+                    if ( data.message ) {
+						this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+                    } else {
+                        this.setCommentsElement(data.memoHtml);
+                    }
+                } );
+        } else {
+            this.setCommentsElement("");
+        }
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.record.attachGrpTaskPlan = grp;
+        this.domain.recordIsEdited();
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    if (!this.memoLoading) {
+                        this.commentsUpdated();
+                    }
+                }
+            });
+        }
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
+    setCommentsElement(memoHtml) {
+        this.memoLoading = true;
+        this.commentsText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
+    }
+
+    commentsUpdated() {
+        this.commentEdited = true;
+        this.domain.recordIsEdited();
+    }
+
+    
 
 	dateToFrmtDateDetailedWithoutAmPm(date) {
         return dateToFrmtDateDetailedWithoutAmPm(date);
@@ -114,65 +224,29 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             "preventPriorTaskEditSeq": "N",
             "revisedBy":               this.userData.loginId
         };
-        this.memoTextEdited = false;
-        this.memoText = "";
-        this.taskCodeAttachSettings.attachmentGrp = 0;
-        this.taskCodeAttachSettings.businessUnit = this.userData.businessUnit;
-        this.taskCodeAttachSettings.isViewOnly = false;
+        this.commentEdited = false;
+        this.commentsText = "";
         this.isViewOnly();
     }
 
     recordChange() {
         this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        this.taskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
-        this.taskCodeAttachSettings.businessUnit = this.record.businessUnit;     
-        this.memoTextEdited = false;
-        if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
-            let params = {
-                "rStatus":      "A",
-                "mtsn":         this.record.taskPlanMtsn,
-                "moduleType":   "NC",
-                "businessUnit": this.record.businessUnit
-            };
-            this.dataService.getMemo( params )
-                .then( data => {
-                    $log.info( 'getMemoText: ', data );
-                    if ( data.data.message ) {
-						this.messageDialogBoxService.show(data.data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
-                    } else {
-                        this.memoText = data.data.memoHtml;
-                    }
-                } );
-        } else {
-            this.memoText = "";
-        }
+        this.commentEdited = false;
         this.isViewOnly();
-        this.taskCodeAttachSettings.isViewOnly = this.isMemoViewOnly();
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.NCfrmNcTaskCode188 && this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit ) {
+        if (this.userData.menuAccessMap.NCfrmNcTaskCode188 && this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit && this.record.rstatus != 'I' ) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;
         }
     }
 
-    saveTaskCodeAttachments ( attachmentGrp ) {
-        this.record.attachGrpTaskPlan = attachmentGrp;
-        this.domain.recordIsEdited();
-    }
-
-    memoEdit() {
-        this.memoTextEdited = true;
-        this.domain.recordIsEdited();
-    }
-
     findSkillLevel() {
-        if (this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit) {
-            //Do nothing
-        } else {
-            this.skillLevelFindFormComponent.showFindForm();        }
+        if (!this.domain.viewOnly) {
+             this.skillLevelFindFormComponent.showFindForm();  
+        }
     }
      
     findFormOkClicked(rows) {
@@ -180,68 +254,68 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
       this.domain.recordIsEdited();
      }
 
-    // getEditorConfig() {
-    //     let this = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 350;
-    //     // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         let quillInstane = instance.getQuillInstance();
-    //         quillInstane.on('text-change', function(delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 this.memoEdit();
-    //                 this.scope.$apply();
-    //             }
-    //         });
-    //     };
-    //     editorConfig.readOnly = 'vm.isMemoViewOnly()';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.memoText',
-    //         "readOnly": 'vm.isMemoViewOnly()',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
-    isMemoViewOnly() {
-        return this.domain.viewOnly || !this.record || this.record.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
-    }
-
 	saveData(record, memoText, textUpdated) {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-        //     let params = {
-        //         "isNew":        this.domain.newRecord,
-        //         "taskRecord":   record,
-        //         "memoText":     memoText,
-        //         "textUpdated":  textUpdated,
-        //         "businessUnit": this.userData.businessUnit
-        //     };
+        
+        let params = {
+            "isNew":        this.domain.newRecord,
+            "taskRecord":   record,
+            "memoText":     memoText,
+            "textUpdated":  textUpdated,
+            "businessUnit": this.userData.businessUnit
+        };
 
-        //     this.dataService.saveUpdateTaskCode( params )
-        //         .then( data => {
-        //             $log.info( 'saveUpdateTaskCode: ', data );
-        //             if ( data.data.message ) {
-        //                 if ( data.data.message.includes('DUPLICATE') ) {
-        //                     let message = data.data.message;
-        //                     this.warningMessage = this.getVariMessage(message);
-        //                     //DUPLICATE_RECORD_IN_OTHER_BU
-        //                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
-		// 					this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
-        //                 } else if ( data.data.message == "ENTER_VALID_SKILL_LEVEL" ) {
-		// 					this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_SKILL_LEVEL,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
-        //                 } else {
-		// 					this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});                        }
-        //             } else {
-        //                 this.domain.currentSelectedRecord = data.data.taskRecord;
-        //                 this.addOrUpdateToGridList();
-        //                 this.domain.saveCancel();
-        //                 this.domain.dispatchEvent('RECORD_CHANGED');
-        //             }
-        //         } );
-        // });
+            this.taskCodeFormViewService.saveUpdateTaskCode( params )
+                .subscribe( data => {
+                    $log.info( 'saveUpdateTaskCode: ', data );
+                    if ( data.message ) {
+                        if ( data.message.includes('DUPLICATE') ) {
+                            let message = data.message;
+                            this.warningMessage = this.getVariMessage(message);
+                            //DUPLICATE_RECORD_IN_OTHER_BU
+                            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+							this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+                        } else if ( data.message == "ENTER_VALID_SKILL_LEVEL" ) {
+							this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_SKILL_LEVEL,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+                        } else {
+							this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});                        }
+                    } else {
+                        this.record = data.taskRecord;
+                        this.domain.currentSelectedRecord = data.taskRecord;
+                        this.addOrUpdateToGridList();
+                        this.domain.saveCancel();
+                        this.domain.dispatchEvent('RECORD_CHANGED');
+                    }
+                } );
     }
 
+    addOrUpdateToGridList() {
+        if ( this.domain.newRecord ) {
+            this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+            this.domain.currentTaskCodeGridResults.push(this.domain.currentSelectedRecord);
+            this.domain.currentRecordIndex = ( this.domain.currentTaskCodeGridResults.length - 1 );
+        } else {
+            let index = this.findIndexFromList(this.domain.originalGridData, this.domain.currentSelectedRecord, 'ncTaskCodePk');
+            if (index >= 0) {
+                this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
+            }
+
+            this.domain.currentRecordIndex = this.findIndexFromList(this.domain.currentTaskCodeGridResults, this.domain.currentSelectedRecord, 'ncTaskCodePk');
+            if (this.domain.currentRecordIndex >= 0) {
+                this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            }
+        }
+    }
+
+    findIndexFromList(sourceList?, currentObj?, matchingKey?, combinationKey?) {
+        return sourceList.findIndex(item => {
+            if (combinationKey) {
+                return item[matchingKey] == currentObj[matchingKey] && item[combinationKey] == currentObj[combinationKey];
+            }
+            return item[matchingKey] == currentObj[matchingKey];
+        });
+    }
+
+  
 	cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -264,18 +338,5 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
    
 
-}
-
-
-interface TaskCodeAttachSettings {
-	isViewOnly?: boolean,
-	moduleType?: string,
-	canInsertAttachment?: boolean,
-	maxAttachmentSize?: number,
-	allowProprietary?: boolean,
-	canShowProprietary?: boolean,
-	businessUnit?: string,
-	attachmentGrp?: number,
-	viewingDoc?: boolean
 }
 

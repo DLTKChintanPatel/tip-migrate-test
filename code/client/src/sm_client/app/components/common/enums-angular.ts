@@ -179,6 +179,60 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT -> Stockroom List Grid
   STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
   STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
+
+  // MD Change Priority
+  CHANGE_PRIORITY_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
+  CHANGE_PRIORITY_GRID_GENERIC_NAME = 'cmChangePriorityListGenericName',
+
+  // Event Location
+  EVENT_LOCATION_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer',
+  EVENT_LOCATION_GRID_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName',
+
+  // Manufacturer Site
+  MANUFACTURER_SITE_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer',
+  MANUFACTURER_SITE_GRID_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName',
+
+  //Source Code
+  SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer',
+  SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName',
+
+  //RI Code Maint RI Clause
+  RI_CLAUSE_GRID_CONTAINER = "riClauseGridContainer",
+  RI_CLAUSE_GRID_GENERIC_NAME = "riClauseListGridGenericName",
+  //CA > Human Factory Category
+  CA_HUMAN_FACTORY_CATEGORY_GRID_CONTAINER = 'caHumanFactoryCategoryListGridContainer',
+  CA_HUMAN_FACTORY_CATEGORY_GRID_GENERIC_NAME = 'caHumanFactoryCategoryListGenericName',
+
+  //Cost Work Type
+  COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer',
+  COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName',
+
+  // asset limitation action
+  ASSET_LIMITATION_GRID_GENERIC_NAME = "assetLimitationListGenericName",
+  ASSET_LIMITATION_GRID_CONTAINER = "assetLimitationGridContainer",
+
+  // Federal Supply Classification
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_CONTAINER = "federalSupplyClassificationGridContainer",
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_GENERIC_NAME = "federalSupplyClassificationListGenericName",
+  //TM > Skill Classification
+  TM_SKILL_CLASSIFICATION_GRID_CONTAINER = "tmSkillClassificationListGridContainer",
+  TM_SKILL_CLASSIFICATION_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName",
+
+  //TM > Survey Follow Up Frequency
+  TM_SURVEY_FOLLOW_UP_FREQ_GRID_CONTAINER = "tmSurveyFollowUpFreqListGridContainer",
+  TM_SURVEY_FOLLOW_UP_FREQ_GRID_GENERIC_NAME = "tmSurveyFollowFreqListGridGenericName",
+
+  //TM > Training Method
+  TM_TRAINING_METHOD_GRID_CONTAINER = "tmTrainingMethodListGridContainer",
+  TM_TRAINING_METHOD_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName",
+
+  //TM > Training Room Setup
+  TM_ROOM_SETUP_GRID_CONTAINER = "tmRoomSetupListGridContainer",
+  TM_ROOM_SETUP_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName",
+
+  //TM > Training Type
+  TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
+  TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -221,3 +275,10 @@ export enum INFO_DRILLDOWN_TYPE {
   CUSTOMER =     10,
   MANUFACTURER = 11,
 };
+
+export enum STATUS_CODE_TYPE {
+  SUPPLIER,
+  PART,
+  COMMODITY,
+  ALL
+}

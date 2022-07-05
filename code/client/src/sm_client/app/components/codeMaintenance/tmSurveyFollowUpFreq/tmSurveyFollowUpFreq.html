@@ -1,0 +1,10 @@
+<tip-code-maintenance titleLabel="TM_SURVEY_FOLLOW_UP_FREQ_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

@@ -16,7 +16,7 @@ export class TaskCodeQueryService {
         this.angularDataService = angularDataService;
     }
 
-    getDMTaskCode(params: TaskCodeListRequestDTO) {
+    getTaskCodeList(params: TaskCodeListRequestDTO) {
         return this.angularDataService.getTaskCodeList(params).pipe(
             map(response => response.body)
         )

@@ -66,7 +66,10 @@ export class ChangeClassificationFormView extends BaseComponentController implem
         }
         let params  : ChangeClassificationUpdateRequestDTO = {
             "isNew":                      this.domain.newRecord,
-            "changeClassificationRecord": this.record,
+            "changeClassificationRecord": {
+                ...this.record,
+                "businessUnit": this.record.businessUnit ? this.record.businessUnit : this.userData.businessUnit
+            },
             "businessUnit":               this.userData.businessUnit
         };
 
@@ -99,7 +102,7 @@ export class ChangeClassificationFormView extends BaseComponentController implem
     * example for country code commented.
     */
     filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+        return item.countryCode == record.countryCode;
     }
 
     dateToFrmtDateDetailedWithoutAmPm(date) {

@@ -6,5 +6,5 @@ export interface AssetLimitationResponseDTO extends BaseDTO {
     businessUnit?: string;
     status?: string;
     revisedBy?: string;
-    dateRevised?: string;
+    dateRevised?: Date;
 }
