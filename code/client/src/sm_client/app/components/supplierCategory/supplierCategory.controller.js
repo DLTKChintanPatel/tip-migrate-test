@@ -1,4 +1,4 @@
-// LINT_TAG 9D9E925B5AE04E675C3837E3B7B3C8A7848C17D72829551D241CA88E90B93A97
+// LINT_TAG 88AD19544610EE8E89D44C28D1683C9AB554F1D85E4F6AD8C49FF18C2C3FD25E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1342,9 +1342,7 @@ class SupplierCategoryController extends ComponentController {
         if (!isValidSrCategory) {
             // No need to reload tab when validation fails.
             this.shouldPreventProcessError = true;
-            this.$timeout(()=>{
-                angular.element('#warningMess').modal('show');
-            }, 100);
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.supplierCategoryService.saveSrCategory(params).then(data => {
                 $log.info('saveSrCategory: ', data);
