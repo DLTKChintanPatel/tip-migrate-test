@@ -1,4 +1,4 @@
-// LINT_TAG 1EB71D28D93254DEEC0841AC5B81043F77C6661F67C49693C80DD39C8371AF3F
+// LINT_TAG A97C12F97B99B4AF474CEEF97BFBB100CF21C32AA7C9CDF4A58710F06EFE65D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,8 +52,8 @@ public class GtToolLimitationsDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-         if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+         if(!StringHelper.isNullorEmpty(req.getRstatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRstatus()));
         }//cr.add(Restrictions.eq("RStatus", "A"));
         cr.addOrder(Order.asc("toolLimitationCode"));
         List<GtToolLimitations> list = cr.list();
