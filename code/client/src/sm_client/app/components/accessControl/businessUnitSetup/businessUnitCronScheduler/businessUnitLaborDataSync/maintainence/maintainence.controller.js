@@ -1,4 +1,4 @@
-// LINT_TAG 7B40FAD7365623BA9120186478FCE6D5BBC2E4803E2E4886B264E8B847E26284
+// LINT_TAG D5AC511ABD8F042E0CC589C5AF0B32D2AAA8A6837D2C2DBA8B5BB38C874462CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -237,41 +237,10 @@ class maintainenceController extends businessUnitLaborDataSync {
     }
 
     saveAgentGridMaintenanceData(fromResend, fromPurge) {
-        let toBeSavedOrUpdatedRows = [];
         let saveRequest = {};
-        for (let i = 0; i < this.agentGrids.length; i++) {
-            let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
-            let rows = dataGrid.getSelectedRowsData();
-            let editedRows = this.agentMaintenanceGrid[this.agentGrids[i].grid].filter(row => row.isEdited);
-            let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
-            let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
-            if (validationResult) {
-                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            if (fromResend || fromPurge) {
-                let updatedRows = [];
-                for (let j = 0; j < rows.length; j++) {
-                    if (fromResend && rows[j].rStatus == 'E') {
-                        rows[j].rStatus = 'A';
-                        updatedRows.push(rows[j]);
-                    } else if (fromPurge && rows[j].rStatus == 'E') {
-                        rows[j].rStatus = 'I';
-                        updatedRows.push(rows[j]);
-                    }
-                }
-                toBeSavedOrUpdatedRows.push(updatedRows);
-            } else {
-                toBeSavedOrUpdatedRows.push(editedRows);
-            }
-        }
-        switch (this.queryData.agentType) {
-            case "LaborDataSync":
-                saveRequest.externalClockDataList = toBeSavedOrUpdatedRows[0];
-                break;
-            default:
-                break;
+        let toBeSavedOrUpdatedRows = this.getToBeSavedOrUpdatedRows(fromResend, fromPurge);
+        if (this.queryData.agentType == "LaborDataSync") {
+            saveRequest.externalClockDataList = toBeSavedOrUpdatedRows[0];
         }
         let params = {
             "savedOrUpdatedObj": saveRequest,
@@ -702,6 +671,38 @@ class maintainenceController extends businessUnitLaborDataSync {
             filteredStatuses.push('E');
         }
         return filteredStatuses;
+    }
+
+    getToBeSavedOrUpdatedRows(fromResend, fromPurge) {
+        let toBeSavedOrUpdatedRows = [];
+        for (let i = 0; i < this.agentGrids.length; i++) {
+            let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
+            let rows = dataGrid.getSelectedRowsData();
+            let editedRows = this.agentMaintenanceGrid[this.agentGrids[i].grid].filter(row => row.isEdited);
+            let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
+            let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
+            if (validationResult) {
+                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            if (fromResend || fromPurge) {
+                let updatedRows = [];
+                for (let j = 0; j < rows.length; j++) {
+                    if (fromResend && rows[j].rStatus == 'E') {
+                        rows[j].rStatus = 'A';
+                        updatedRows.push(rows[j]);
+                    } else if (fromPurge && rows[j].rStatus == 'E') {
+                        rows[j].rStatus = 'I';
+                        updatedRows.push(rows[j]);
+                    }
+                }
+                toBeSavedOrUpdatedRows.push(updatedRows);
+            } else {
+                toBeSavedOrUpdatedRows.push(editedRows);
+            }
+        }
+        return toBeSavedOrUpdatedRows;
     }
 }
 
