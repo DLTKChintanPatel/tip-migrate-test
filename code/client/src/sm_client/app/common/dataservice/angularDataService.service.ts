@@ -468,6 +468,30 @@ import { AssetLimitationResponseDTO } from './dto/AssetLimitationResponseDTO.mod
 import { GtFedSupplyClassRequestDTO } from './dto/gtFedSupplyClassRequestDTO.model';
 import { GtFedSupplyClassResponseListDTO } from './dto/gtFedSupplyClassResponseListDTO.model';
 import { GtFedSupplyClassResponseDTO } from './dto/gtFedSupplyClassResponseDTO.model';
+import { GetAssetStatusListRequestDTO } from './dto/getAssetStatusListRequestDTO.model';
+import { GetAssetStatusListResponseDTO } from './dto/getAssetStatusListResponseDTO.model';
+import { FindFormAssetNumberRequestDTO } from './dto/findFormAssetNumberRequestDTO.model';
+import { FindFormAssetNumberResponseDTO } from './dto/findFormAssetNumberResponseDTO.model';
+
+import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
+import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
+import { SkillClassificationUpdateRequestDTO } from './dto/skillClassificationUpdateRequestDTO.model';
+import { SkillClassificationUpdateResponseDTO } from './dto/skillClassificationUpdateResponseDTO.model';
+import { SurveyFollowUpListRequestDTO } from './dto/surveyFollowUpListRequestDTO.model';
+import { SurveyFollowUpListResponseDTO } from './dto/surveyFollowUpListResponseDTO.model';
+import { SurveyFollowUpUpdateRequestDTO } from './dto/surveyFollowUpUpdateRequestDTO.model';
+import { SurveyFollowUpUpdateResponseDTO } from './dto/surveyFollowUpUpdateResponseDTO.model';
+import { TrainingMethodListRequestDTO } from './dto/trainingMethodListRequestDTO.model';
+import { TrainingMethodListResponseDTO } from './dto/trainingMethodListResponseDTO.model';
+import { TrainingMethodUpdateRequestDTO } from './dto/trainingMethodUpdateRequestDTO.model';
+import { TrainingMethodUpdateResponseDTO } from './dto/trainingMethodUpdateResponseDTO.model';
+import { RoomSetupListRequestDTO } from './dto/roomSetupListRequestDTO.model';
+import { RoomSetupListResponseDTO } from './dto/roomSetupListResponseDTO.model';
+import { RoomSetupUpdateRequestDTO } from './dto/roomSetupUpdateRequestDTO.model';
+import { RoomSetupUpdateResponseDTO } from './dto/roomSetupUpdateResponseDTO.model';
+import { TrainingTypeUpdateRequestDTO } from './dto/trainingTypeUpdateRequestDTO.model';
+import { TrainingTypeUpdateResponseDTO } from './dto/trainingTypeUpdateResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -1802,7 +1826,7 @@ export class AngularDataService {
         return of();
     }
 
-deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
+    deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
         this.gridLayoutConfigCache = {};
         return this.doPut<GridConfigDeleteResponseDTO>('deleteGridConfig', params, true).pipe(
             map(response => response.body)
@@ -1843,8 +1867,7 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
     getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
     }
-
-    saveUpdateChangePriority(params : ChangePriorityUpdateRequestDTO ) {
+  saveUpdateChangePriority(params : ChangePriorityUpdateRequestDTO ) {
         return this.doPut<ChangePriorityUpdateResponseDTO>('cm/updateSaveChangePriority', params);
     }
 
@@ -1883,7 +1906,7 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
     deleteOrReactivateClauseCode(params : ClauseCodeDeleteOrReactivateRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteOrReactivateClauseCode', params);
     }
-    getCaHumanFactoryCategoryListByQuery(params: CaHumanFactoryCategoryListRequestDTO) {
+ getCaHumanFactoryCategoryListByQuery(params: CaHumanFactoryCategoryListRequestDTO) {
         return this.doPut<CaHumanFactoryCategoryListResponseDTO>('ca/getCaHumanFactoryCategoryListByQuery', params);
     }
 
@@ -1915,6 +1938,52 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
     }
     saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
         return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
+    }
+
+findRecordLockList(params: RecordLockFindFormRequestDTO) {
+        return this.doPut<RecordLockFindFormResponseDTO>('find/recordLock', params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    saveUpdateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
+        return this.doPut<SkillClassificationUpdateResponseDTO>('cm/updateSaveSkillClassification', params);
+    }
+
+    getTmSurveyFollowUpFreqList(params: SurveyFollowUpListRequestDTO) {
+        return this.doPut<SurveyFollowUpListResponseDTO>('cm/getSurveyFollowUpList', params);
+    }
+
+    saveUpdateTmSurveyFollowUpFreq(params: SurveyFollowUpUpdateRequestDTO) {
+        return this.doPut<SurveyFollowUpUpdateResponseDTO>('cm/updateSaveSurveyFollowUp', params);
+    }
+
+    getTmTrainingMethodList(params: TrainingMethodListRequestDTO) {
+        return this.doPut<TrainingMethodListResponseDTO>('cm/getTrainingMethodList', params);
+    }
+
+    saveUpdateTmTrainingMethod(params: TrainingMethodUpdateRequestDTO) {
+        return this.doPut<TrainingMethodUpdateResponseDTO>('cm/updateSaveTrainingMethod', params);
+    }
+
+    getTmRoomSetupList(params: RoomSetupListRequestDTO ) {
+        return this.doPut<RoomSetupListResponseDTO>('cm/getRoomSetupList', params);
+    }
+
+    saveUpdateTmRoomSetup(params: RoomSetupUpdateRequestDTO) {
+        return this.doPut<RoomSetupUpdateResponseDTO>('cm/updateSaveRoomSetup', params);
+    }
+
+    saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
+        return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
+    }
+
+    getAssetStatusList(params: GetAssetStatusListRequestDTO) {
+        return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
+    }
+
+    findAssetNumberList(params: FindFormAssetNumberRequestDTO) {
+        return this.doPut<FindFormAssetNumberResponseDTO>('find/getAssetNumberList', params).pipe(map(response => response.body));
     }
 }
 

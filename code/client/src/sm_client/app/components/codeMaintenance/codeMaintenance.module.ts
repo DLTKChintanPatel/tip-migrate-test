@@ -58,6 +58,11 @@ import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFa
 import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
 import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
 import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
+import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
+import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
+import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
+import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
+import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 
 @NgModule({
   imports: [
@@ -119,7 +124,12 @@ import { FederalSupplyClassificationModule } from "./federalSupplyClassification
     CaHumanFactoryCategoryModule,
     CostWorkTypeModule,
     AssetLimitationModule,
-    FederalSupplyClassificationModule
+    FederalSupplyClassificationModule,
+TmSkillClassificationModule,
+    TmSurveyFollowUpFreqModule,
+    TmTrainingMethodModule,
+    TmRoomSetupModule,
+    TmTrainingTypeModule,
   ],
   entryComponents: []
 })

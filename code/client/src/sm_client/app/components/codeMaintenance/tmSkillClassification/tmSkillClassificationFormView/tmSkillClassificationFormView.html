@@ -1,0 +1,45 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].SKILL_CLASSIFICATION}} >{{vari[0].SKILL_CLASSIFICATION}}</label>
+                    <input type="text" id="skillClass" maxlength="20" [disabled]="readOnly || domain.newRecord != true" class="form-control uppercase" [(ngModel)]="record.skillClass" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_CLASSIFICATION, 'Skill_Classification_Code', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:0')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}} >{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="50" [disabled]="readOnly" class="form-control" [(ngModel)]="record.skillClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:1')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}} >{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:2')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" attr.title={{vari[0].REVISED_BY}} >{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:3')"/>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" attr.title={{vari[0].DATE_REVISED}} >{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '37830fa626bf8f154028ddac3b0a36d8ab2f6a6cea4de83c8dee49447fe3b577:4')"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>

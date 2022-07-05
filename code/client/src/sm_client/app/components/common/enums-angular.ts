@@ -214,6 +214,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Federal Supply Classification
   FEDERAL_SUPPLY_CLASSIFICATION_GRID_CONTAINER = "federalSupplyClassificationGridContainer",
   FEDERAL_SUPPLY_CLASSIFICATION_GRID_GENERIC_NAME = "federalSupplyClassificationListGenericName",
+  //TM > Skill Classification
+  TM_SKILL_CLASSIFICATION_GRID_CONTAINER = "tmSkillClassificationListGridContainer",
+  TM_SKILL_CLASSIFICATION_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName",
+
+  //TM > Survey Follow Up Frequency
+  TM_SURVEY_FOLLOW_UP_FREQ_GRID_CONTAINER = "tmSurveyFollowUpFreqListGridContainer",
+  TM_SURVEY_FOLLOW_UP_FREQ_GRID_GENERIC_NAME = "tmSurveyFollowFreqListGridGenericName",
+
+  //TM > Training Method
+  TM_TRAINING_METHOD_GRID_CONTAINER = "tmTrainingMethodListGridContainer",
+  TM_TRAINING_METHOD_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName",
+
+  //TM > Training Room Setup
+  TM_ROOM_SETUP_GRID_CONTAINER = "tmRoomSetupListGridContainer",
+  TM_ROOM_SETUP_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName",
+
+  //TM > Training Type
+  TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
+  TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
