@@ -199,7 +199,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //RI Code Maint RI Clause
   RI_CLAUSE_GRID_CONTAINER = "riClauseGridContainer",
   RI_CLAUSE_GRID_GENERIC_NAME = "riClauseListGridGenericName",
+  //CA > Human Factory Category
+  CA_HUMAN_FACTORY_CATEGORY_GRID_CONTAINER = 'caHumanFactoryCategoryListGridContainer',
+  CA_HUMAN_FACTORY_CATEGORY_GRID_GENERIC_NAME = 'caHumanFactoryCategoryListGenericName',
 
+  //Cost Work Type
+  COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer',
+  COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName',
+
+  // asset limitation action
+  ASSET_LIMITATION_GRID_GENERIC_NAME = "assetLimitationListGenericName",
+  ASSET_LIMITATION_GRID_CONTAINER = "assetLimitationGridContainer",
+
+  // Federal Supply Classification
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_CONTAINER = "federalSupplyClassificationGridContainer",
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_GENERIC_NAME = "federalSupplyClassificationListGenericName",
   //TM > Skill Classification
   TM_SKILL_CLASSIFICATION_GRID_CONTAINER = "tmSkillClassificationListGridContainer",
   TM_SKILL_CLASSIFICATION_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName",

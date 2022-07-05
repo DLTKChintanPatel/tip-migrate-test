@@ -54,6 +54,10 @@ import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
 import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
 import { SourceCodeModule } from "./sourceCode/sourceCode.module";
+import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
+import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
+import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
+import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
 import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
 import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
@@ -117,7 +121,11 @@ import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
     EventLocationModule,
     ManufacturerSiteModule,
     SourceCodeModule,
- TmSkillClassificationModule,
+    CaHumanFactoryCategoryModule,
+    CostWorkTypeModule,
+    AssetLimitationModule,
+    FederalSupplyClassificationModule,
+TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,

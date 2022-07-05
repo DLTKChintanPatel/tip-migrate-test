@@ -456,6 +456,19 @@ import { ChangePriorityListResponseDTO } from "./dto/changePriorityListResponseD
 import { ChangePriorityListRequestDTO } from "./dto/changePriorityListRequestDTO.model";
 import { ChangePriorityUpdateResponseDTO } from "./dto/changePriorityUpdateResponseDTO.model";
 import { ChangePriorityUpdateRequestDTO } from "./dto/changePriorityUpdateRequestDTO.model";
+import { CaHumanFactoryCategoryListRequestDTO } from './dto/caHumanFactoryCategoryListRequestDTO.model';
+import { CaHumanFactoryCategoryListResponseDTO } from './dto/caHumanFactoryCategoryListResponseDTO.model';
+import { CAHumanFactoryCategorySaveUpdateRequestDTO } from './dto/caHumanFactoryCategorySaveUpdateRequestDTO.model';
+import { ResultDTO } from './dto/resultDTO.model';
+import { CostWorkTypeUpdateRequestDTO } from './dto/costWorkTypeUpdateRequestDTO.model';
+import { CostWorkTypeUpdateResponseDTO } from './dto/costWorkTypeUpdateResponseDTO.model';
+import { CostWorkTypeListRequestDTO } from './dto/costWorkTypeListRequestDTO.model';
+import { CostWorkTypeListResponseDTO } from './dto/costWorkTypeListResponseDTO .model';
+import { AssetLimitationResponseDTO } from './dto/AssetLimitationResponseDTO.model';
+import { GtFedSupplyClassRequestDTO } from './dto/gtFedSupplyClassRequestDTO.model';
+import { GtFedSupplyClassResponseListDTO } from './dto/gtFedSupplyClassResponseListDTO.model';
+import { GtFedSupplyClassResponseDTO } from './dto/gtFedSupplyClassResponseDTO.model';
+
 import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
 import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
 import { SkillClassificationUpdateRequestDTO } from './dto/skillClassificationUpdateRequestDTO.model';
@@ -1889,6 +1902,40 @@ export class AngularDataService {
     deleteOrReactivateClauseCode(params : ClauseCodeDeleteOrReactivateRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteOrReactivateClauseCode', params);
     }
+ getCaHumanFactoryCategoryListByQuery(params: CaHumanFactoryCategoryListRequestDTO) {
+        return this.doPut<CaHumanFactoryCategoryListResponseDTO>('ca/getCaHumanFactoryCategoryListByQuery', params);
+    }
+
+    saveCaHumanFactoryCategoryData(params: CAHumanFactoryCategorySaveUpdateRequestDTO) {
+        return this.doPut<ResultDTO>('ca/updateCaHumanFactoryCategory', params);
+    }
+
+    getCostWorkTypeList(params: CostWorkTypeListRequestDTO) {
+        return this.doPut<CostWorkTypeListResponseDTO>('cm/getCostWorkTypeList', params);
+    }
+
+    updateSaveCostWorkType(params: CostWorkTypeUpdateRequestDTO) {
+        return this.doPut<CostWorkTypeUpdateResponseDTO>('cm/updateSaveCostWorkType', params);
+    }
+
+    deleteAssetLimitation(params: AssetLimitationRequestDTO) {
+        return this.doPut<AssetLimitationResponseDTO>("cm/deleteAssetLimitation", params);
+    }
+
+    getAssetLimitationList(params: AssetLimitationRequestDTO) {
+        return this.doPut<AssetLimitationResponseListDTO>("cm/assetLimitation", params);
+    }
+
+    saveUpdateAssetLimitation(params: AssetLimitationRequestDTO) {
+        return this.doPut<AssetLimitationResponseDTO>("cm/saveOrUpdateAssetLimitation", params);
+    }
+    listFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
+        return this.doPut<GtFedSupplyClassResponseListDTO>("cm/getFederalSupplyClassification", params);
+    }
+    saveUpdateFederalSupplyClassification(params: GtFedSupplyClassRequestDTO) {
+        return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
+    }
+
 findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RecordLockFindFormResponseDTO>('find/recordLock', params).pipe(
             map(response => response.body)
@@ -1926,7 +1973,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
     }
-
 }
 
 
