@@ -68,6 +68,7 @@ import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
 
 @NgModule({
   imports: [
@@ -140,6 +141,7 @@ TmSkillClassificationModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
+    IndustrialSecurityClassificationModule,
   ],
   entryComponents: []
 })

@@ -253,6 +253,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Federal Supply Code list grid
   FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
   FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
+
+  // GT > Industrial Security Classification list grid
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityClassificationListGenericName",
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityClassificationListGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {

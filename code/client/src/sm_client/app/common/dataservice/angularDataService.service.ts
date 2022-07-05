@@ -505,6 +505,9 @@ import { GtToolCriticalityResponseDTO } from './dto/gtToolCriticalityResponseDTO
 import { GtFedSupplyCodeRequestDTO } from './dto/gtFedSupplyCodeRequestDTO.model';
 import { GtFedSupplyCodeResponseDTO } from './dto/gtFedSupplyCodeResponseDTO.model';
 import { GtFedSupplyCodeResponseListDTO } from './dto/gtFedSupplyCodeResponseListDTO.model';
+import { GtIndustrialSecClassResponseDTO } from './dto/gtIndustrialSecClassResponseDTO.model';
+import { GtIndustrialSecClassRequestDTO } from './dto/gtIndustrialSecClassRequestDTO.model';
+import { GtIndustrialSecClassResponseListDTO } from './dto/gtIndustrialSecClassResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2053,6 +2056,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseListDTO>("cm/getFederalSupplyCode", params);
+    }
+
+    listIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
+        return this.doPut<GtIndustrialSecClassResponseListDTO>("cm/getIndustrialSecurityClassification", params);
+    }
+
+    saveUpdateIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
+        return this.doPut<GtIndustrialSecClassResponseDTO>("cm/saveOrUpdateIndustrialSecurityClassification", params);
+    }
+
+    deleteIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
+        return this.doPut<GtIndustrialSecClassResponseDTO>("cm/deleteIndustrialSecurityClassification", params);
     }
 }
 
