@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { ChangeClassificationListService } from './changeClassificationList.service';
 import {ChangeClassificationDomain, ChangeClassificationDomainEventTypes} from '../changeClassification.domain';
@@ -29,8 +30,8 @@ export class ChangeClassificationList extends BaseComponentController implements
 
     constructor(changeClassificationListService: ChangeClassificationListService, dataService: DataService,
         changeClassificationDomain: ChangeClassificationDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("changeClassificationList", dataService, uiRouter, changeClassificationDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("changeClassificationList", dataService, uiRouter, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationListService = changeClassificationListService;
 

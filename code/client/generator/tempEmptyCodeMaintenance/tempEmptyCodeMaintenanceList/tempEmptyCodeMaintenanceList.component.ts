@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { TempEmptyCodeMaintenanceListService } from './tempEmptyCodeMaintenanceList.service';
 import {TempEmptyCodeMaintenanceDomain, TempEmptyCodeMaintenanceDomainEventTypes} from '../tempEmptyCodeMaintenance.domain';
@@ -28,8 +29,8 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
 
     constructor(tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService, dataService: DataService,
         tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tempEmptyCodeMaintenanceList", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenanceList", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceListService = tempEmptyCodeMaintenanceListService;
 

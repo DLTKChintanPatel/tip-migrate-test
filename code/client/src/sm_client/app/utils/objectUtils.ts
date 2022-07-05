@@ -17,3 +17,7 @@ export function isNullOrEmptyZeroAsNotNull(field: any) {
  export function isNullOrUndefined(field) {
     return (field == null || field == undefined);
 }
+
+export function isObjectNullOrEmpty(obj: any) {
+    return objectIsEmpty(obj) || obj == null
+}

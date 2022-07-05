@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { gridDoubleClick } from './../../../grid/grid.controller';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
@@ -35,8 +36,8 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     exportClassificationGridHelper: GridHelper;
     exportClassificationGridDataSource: TipGridDataSource<any>;
     constructor(exportClassificationListService: ExportClassificationListService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationList", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, rootScope);
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
+        super("exportClassificationList", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
         this.exportClassificationListService = exportClassificationListService;
         this.domain = exportClassificationDomain;

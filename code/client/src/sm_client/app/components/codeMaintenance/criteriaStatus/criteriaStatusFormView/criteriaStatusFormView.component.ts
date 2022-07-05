@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusFormViewService } from './criteriaStatusFormView.service';
@@ -45,9 +46,9 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, dataService: DataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("criteriaStatusFormView", dataService, uiRouter, criteriaStatusDomain, rootScope)
+        super("criteriaStatusFormView", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
         
         this.criteriaStatusFormViewService = criteriaStatusFormViewService;
         this.criteriaStatusService = criteriaStatusService;

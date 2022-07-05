@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { FailureModeListService } from './failureModeList.service';
 import {FailureModeDomain, FailureModeDomainEventTypes} from '../failureMode.domain';
@@ -28,8 +29,8 @@ export class FailureModeList extends BaseComponentController implements OnInit, 
 
     constructor(failureModeListService: FailureModeListService, dataService: DataService,
         failureModeDomain: FailureModeDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("failureModeList", dataService, uiRouter, failureModeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("failureModeList", dataService, uiRouter, failureModeDomain, tipSharedService);
 
         this.failureModeListService = failureModeListService;
 

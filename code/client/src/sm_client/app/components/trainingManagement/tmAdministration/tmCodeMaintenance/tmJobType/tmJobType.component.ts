@@ -4,6 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
@@ -27,8 +28,8 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService, dataService: DataService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tmJobType", tmJobTypeService,dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmJobType", tmJobTypeService,dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
@@ -43,7 +44,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

@@ -3,6 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -29,8 +30,8 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     tipDefault: boolean;
 
     constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('subscriptionIdentifierFormView', dataService, uiRouter, subscriptionIdentifierDomain, rootScope);
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('subscriptionIdentifierFormView', dataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierFormViewService = subscriptionIdentifierFormViewService;
         this.dataService = dataService;
         this.domain = subscriptionIdentifierDomain;

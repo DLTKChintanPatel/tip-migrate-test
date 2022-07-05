@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -23,9 +24,9 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     uiRouter: UIRouter;
     vari: any[];
     constructor(productSubgroupQueryService: ProductSubgroupQueryService, dataService: DataService, uiRouter : UIRouter,
-                @Inject('$rootScope') rootScope: any, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
+                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
 
-        super('productSubgroupQuery', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, rootScope);
+        super('productSubgroupQuery', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
         this.domain = productSubgroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.productSubgroupQueryService = productSubgroupQueryService;

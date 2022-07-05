@@ -3,6 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { BinLocationCommonController } from './binLocationCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -24,23 +25,21 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     uiRouter: UIRouter;
     userData: any;
     binLocationService: BinLocationService;
-    rootScope: any;
     
-    constructor(binlocationservice: BinLocationService, dataService: DataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('binLocation', dataService, uiRouter, binlocationDomain, rootScope);
+    constructor(binlocationservice: BinLocationService, dataService: DataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('binLocation', dataService, uiRouter, binlocationDomain, tipSharedService);
         this.domain = binlocationDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.binLocationService = binlocationservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.rootScope = rootScope;
 
         super.activate();
 
         this.setAccess();
   
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

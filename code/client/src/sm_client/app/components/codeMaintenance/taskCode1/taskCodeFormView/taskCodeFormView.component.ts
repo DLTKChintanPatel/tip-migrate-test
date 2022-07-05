@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TaskCodeFormViewService } from './taskCodeFormView.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,18 +24,14 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     taskCodeFormViewService: TaskCodeFormViewService;
     domain: TaskCodeDomain;
     record: NcTaskCode;
-    rootScope: any;
     messageDialogBoxService: MessageDialogBoxService;
 	memoText: string;
 	memoTextEdited: boolean;
 	taskCodeAttachSettings: TaskCodeAttachSettings;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-
-    
-
-    constructor(taskCodeFormViewService: TaskCodeFormViewService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('taskCodeFormView', dataService, uiRouter, taskCodeDomain, rootScope);
+    constructor(taskCodeFormViewService: TaskCodeFormViewService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('taskCodeFormView', dataService, uiRouter, taskCodeDomain, tipSharedService);
 
         this.taskCodeFormViewService = taskCodeFormViewService;
         this.domain = taskCodeDomain;

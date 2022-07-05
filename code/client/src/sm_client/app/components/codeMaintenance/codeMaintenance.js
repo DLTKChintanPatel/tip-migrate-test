@@ -1,4 +1,4 @@
-// LINT_TAG 6626BF7D1C4C1C208E736E8A2FBB62CCF2EDF291EBC577EF0D1643195134C62
+// LINT_TAG B406DBF6F813E2F472670B77FF9E8CCA5CFE847B02CC2C8449237D663276ACA3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,7 +36,6 @@ import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
-import changePriority from './changePriority/changePriority';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
@@ -49,7 +48,7 @@ import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
-import stockRoom from './stockRoom/stockRoom';
+// import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
@@ -61,11 +60,9 @@ import inspectionLevel from './inspectionLevel/inspectionLevel';
 import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
-import environment from './environment/environment';
+
+// import environment from './environment/environment';
 // import customerType from './customerType/customerType';
-import eventLocation from "./eventLocation/eventLocation";
-import manufacturerSite from "./manufacturerSite/manufacturerSite";
-import sourceCode from './sourceCode/sourceCode';
 import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
@@ -116,7 +113,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     industrialSecurityClassification.name,
     intervalType.name,
     procedureCode.name,
-    stockRoom.name,
+    // stockRoom.name,
     stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
@@ -125,11 +122,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
-    environment.name,
-    eventLocation.name,
+    // environment.name,
     // customerType.name,
-    manufacturerSite.name,
-    sourceCode.name,
     repairOrder.name,
     // mdTaskCode.name,
     // productGroup.name,
@@ -137,7 +131,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
-    changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

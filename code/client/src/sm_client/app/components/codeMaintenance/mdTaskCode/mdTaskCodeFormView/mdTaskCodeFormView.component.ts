@@ -1,5 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild, ViewChildren } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { MdTaskCodeFormViewService } from './mdTaskCodeFormView.service';
@@ -19,6 +20,7 @@ import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
     selector: 'md-task-code-form-view',
@@ -34,10 +36,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     record: GTaskCode;
     vari: any[];
     readOnly: boolean;
-    tasksAttachSettings: TipAttachmentSettings;
+    tasksAttachSettings?: TipAttachmentSettings;
 
-    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChildren("taskAttachments") taskAttachmentsComponent: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     memoText?: string;
@@ -55,8 +57,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     commentChanged: boolean;
     constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, dataService: DataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdTaskCodeFormView", dataService, uiRouter, mdTaskCodeDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("mdTaskCodeFormView", dataService, uiRouter, mdTaskCodeDomain, tipSharedService)
 
         this.mdTaskCodeFormViewService = mdTaskCodeFormViewService;
         this.domain = mdTaskCodeDomain;
@@ -67,17 +69,30 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         this.memoText = "";
         this.prevMemoText = "";
 
+        this.setMemoAndAttachment();
     }
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            this.getTaskCodeMemoText();
-        });
-
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
             this.createNewComment();
+            this.setMemoAndAttachment();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.recordChanged(this.domain.currentSelectedRecord);
+            this.setMemoAndAttachment();
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+            TipAttachmentBarComponent.saveAttachmentBars([this.taskAttachmentsComponent]);
+        });
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+           TipAttachmentBarComponent.cancelAttachmentBars([this.taskAttachmentsComponent])
+            .then(() => {
+                this.setMemoAndAttachment();
+            }) 
         });
     }
 
@@ -91,6 +106,12 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
             this.commentChanged = false;
         }
         this.setEditorConfig();
+        this.setMemoAndAttachment();
+    }
+
+    setMemoAndAttachment() : void {
+        this.getTaskCodeMemoText();
+        this.getAttachmentSettings();
     }
 
     validationCheck() {
@@ -164,7 +185,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     getTaskCodeMemoText() {
         this.memoTextEdited = false;
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
-            let params = {
+            let params : MemoRequestDTO = {
                 rStatus:      "A",
                 mtsn:         this.record.taskPlanMtsn,
                 moduleType:   "G",
@@ -220,21 +241,21 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     }
 
     taskAttachmentSaveEvent(event) {
-        this.record.attachmentGrp = event;
+        this.record.attachGrpTaskPlan = event;
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     getAttachmentSettings() {
         this.tasksAttachSettings = {
-            "isViewOnly":          this.readOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            "moduleType":          "G",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  true,
-            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
-            "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
-            "viewingDoc":          false
+            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
+            moduleType:          "G",
+            canInsertAttachment: true,
+            maxAttachmentSize:   0,
+            allowProprietary:    false,
+            canShowProprietary:  true,
+            businessUnit:        lodash.get(this.record, 'businessUnit', ''),
+            attachmentGrp:       lodash.get(this.record, 'attachGrpTaskPlan', 0),
+            viewingDoc:          false
         };
         this.setupAttachBars(this.tasksAttachSettings);
     }
@@ -269,7 +290,6 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         this.convertFieldsToBool();
         if(this.record.dateModified) this.dateModified = new Date(this.record.dateModified);
         else this.dateModified = new Date("");
-        this.getTaskCodeMemoText();
     }
 
     convertFieldsToBool() : void {

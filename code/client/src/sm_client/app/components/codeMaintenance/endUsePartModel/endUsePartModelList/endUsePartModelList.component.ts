@@ -3,6 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelListService } from './endUsePartModelList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -34,8 +35,8 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     massUpLoginIdTo: string;
 
     constructor(endUsePartModelListService: EndUsePartModelListService, dataService: DataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("endUsePartModelList", dataService, uiRouter, endUsePartModelDomain, rootScope, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("endUsePartModelList", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelListService = endUsePartModelListService;
 

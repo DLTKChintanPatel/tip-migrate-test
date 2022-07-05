@@ -3,6 +3,7 @@
 import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkShiftService} from "./workShift.service";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
 import lodash from 'lodash';
@@ -23,8 +24,8 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     vari: any[];
 	// showTest: boolean;
 	constructor(workShiftService : WorkShiftService, dataService: DataService, uiRouter : UIRouter,
-			@Inject('$rootScope') rootScope: any, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super('workShift', dataService, uiRouter, workShiftDomain, messageDialogBoxService, rootScope);
+			tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+		super('workShift', dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftService = workShiftService;
         this.dataService = dataService;
 		this.domain = workShiftDomain;
@@ -33,7 +34,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
         this.vari = this.dataService.returnLanguage();
         console.log("WorkShift:", this);
 
-		if (!rootScope.previousState.name.includes("app.codemaintenance.workshift")) {
+		if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.workshift")) {
             this.domain.clear();
         }
         // this.showTest = false;

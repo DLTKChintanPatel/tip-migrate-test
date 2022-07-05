@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
@@ -32,8 +33,8 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     warningMessOkClickAction = null;
     constructor(recordLockFormViewService: RecordLockFormViewService, dataService: DataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super("recordLockFormViewService", dataService, uiRouter, recordLockDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("recordLockFormViewService", dataService, uiRouter, recordLockDomain, tipSharedService);
     
         this.recordLockFormViewService = recordLockFormViewService;
         this.dataService = dataService;

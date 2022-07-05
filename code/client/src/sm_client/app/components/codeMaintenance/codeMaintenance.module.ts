@@ -48,6 +48,12 @@ import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPa
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
+import { EnvironmentModule } from './environment/environment.module';
+import { StockroomModule } from './stockroom/stockroom.module';
+import { EventLocationModule } from "./eventLocation/eventLocation.module";
+import { ChangePriorityModule } from "./changePriority/changePriority.module";
+import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
+import { SourceCodeModule } from "./sourceCode/sourceCode.module";
 import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
 import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
 import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
@@ -103,6 +109,13 @@ import { FederalSupplyClassificationModule } from "./federalSupplyClassification
     FailureModeModule,
     ChangeClassificationModule,
     PreventionControlModule,
+    EnvironmentModule,
+    StockroomModule,
+    PreventionControlModule,
+    ChangePriorityModule,
+    EventLocationModule,
+    ManufacturerSiteModule,
+    SourceCodeModule,
     CaHumanFactoryCategoryModule,
     CostWorkTypeModule,
     AssetLimitationModule,

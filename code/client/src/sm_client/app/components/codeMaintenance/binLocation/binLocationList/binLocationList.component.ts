@@ -3,6 +3,7 @@ import $log from 'hlog';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { BinLocationListService } from './binLocationList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -36,8 +37,8 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     
 
     constructor(binLocationListService: BinLocationListService, dataService: DataService, 
-        binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("binLocationList", dataService, uiRouter, binLocationDomain, rootScope);
+        binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("binLocationList", dataService, uiRouter, binLocationDomain, tipSharedService);
         
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;
