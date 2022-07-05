@@ -1,4 +1,4 @@
-// LINT_TAG 9FD4C25E72576136BD058164CF88B0CD151EE543406314D3DFE3CEDDD338B376
+// LINT_TAG 5DB0E275FA9802ACA120D22F98BE2C793301134D0FC479552B273780A5C56DAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1784,7 +1784,8 @@ public class InterfaceService {
                 } else if(("Date").equalsIgnoreCase(dataType)) {
                     // TCS-2030 - setting Date datatype to datetime for gHostTransMaterialTransactions only for now.
                     //if (tableType.equals("gHostTransMaterialTransactions")) {
-                    if (("gHostTransMaterialTransactions").equals(tableType)) {
+                    if (("gHostTransMaterialTransactions").equals(tableType)
+                            || "externalClockData".equals(tableType)) {
                         column.setDataType("datetime");
                     } else {
                         column.setDataType("date");
