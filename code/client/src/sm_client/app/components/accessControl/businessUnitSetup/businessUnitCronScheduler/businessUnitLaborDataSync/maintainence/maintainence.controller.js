@@ -1,4 +1,4 @@
-// LINT_TAG A518BE3056F47232F9F8F4008D11623994912953CEDC416CA274972441A19AAD
+// LINT_TAG 88255018595627A4B9968B750C69D72F7A49897852237F2AC3E0BF749B05491C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -293,19 +293,11 @@ class maintainenceController extends businessUnitLaborDataSync {
             if (fromResend || fromPurge) {
                 let updatedRows = [];
                 for (let j = 0; j < rows.length; j++) {
-                    if (fromResend && rows[j].rstatus && rows[j].rstatus == 'E') {
-                        if (rows[j].rstatus) {
-                            rows[j].rstatus = 'A';
-                        } else if (rows[j].transtat) {
-                            rows[j].transtat = 'R';
-                        }
+                    if (fromResend && rows[j].rStatus == 'E') {
+                        rows[j].rStatus = 'A';
                         updatedRows.push(rows[j]);
-                    } else if (fromPurge && rows[j].rstatus && rows[j].rstatus == 'E') {
-                        if (rows[j].rstatus) {
-                            rows[j].rstatus = 'I';
-                        } else if (rows[j].transtat) {
-                            rows[j].transtat = 'C';
-                        }
+                    } else if (fromPurge && rows[j].rStatus == 'E') {
+                        rows[j].rStatus = 'I';
                         updatedRows.push(rows[j]);
                     }
                 }
@@ -409,11 +401,11 @@ class maintainenceController extends businessUnitLaborDataSync {
             return null;
         }
         for (let j = 0; j < row.length; j++) {
-            if (row[j].rstatus) {
-                if (!validRStatus.includes(row[j].rstatus)) {
+            if (row[j].rStatus) {
+                if (!validRStatus.includes(row[j].rStatus)) {
                     return {
                         "type":      'RStatus',
-                        "value":     row[j].rstatus,
+                        "value":     row[j].rStatus,
                         "validData": validRStatus
                     };
                 }
@@ -488,22 +480,20 @@ class maintainenceController extends businessUnitLaborDataSync {
     }
 
     processGridData(data) {
-        let allStageTableNames = Object.keys(data);
-        let stgTablesForCurrentAgent = [];
-        allStageTableNames.forEach(element => {
+        let allTableNames = Object.keys(data);
+        let tablesForCurrentAgent = [];
+        allTableNames.forEach(element => {
             if (data[element] != null) {
-                stgTablesForCurrentAgent.push({
+                tablesForCurrentAgent.push({
                     "tableName": element,
                     "tableData": data[element]
                 });
             }
         });
-        stgTablesForCurrentAgent.forEach(table => {
+        tablesForCurrentAgent.forEach(table => {
             table.tableData.forEach(record => {
                 if (record.rStatus) {
                     record.agentStat = record.rStatus === 'E' ? 'FAILURE' : 'SUCCESS';
-                } else if (record.transtat) {
-                    record.agentStat = record.transtat === 'E' ? 'FAILURE' : 'SUCCESS';
                 }
             });
             data[table.tableName] = table.tableData;
