@@ -1,4 +1,4 @@
-// LINT_TAG E097839AA28F2E7CE848DBF84F4D664577322170BE5B16E4BD98E62631EC95ED
+// LINT_TAG 4DB5E3E698CB93F040F99215B4F2AFBA41E008A25C0AF6097FDE6B47AB670F4D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -33,10 +33,10 @@ public class EmailSendingService implements Callable<Boolean> {
     
     @Autowired
     NotificationService notificationService;
-    
+
     @Autowired
     NotificationTemplateService notificationTemplateService;
-    
+
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
 
@@ -52,26 +52,38 @@ public class EmailSendingService implements Callable<Boolean> {
     }
 
     //only hibernate session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession) {
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, Session hibernateSession,
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO ) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = hibernateSession;
         getEmailSession(this.emailInfoDto.getEmailOptions());
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
     
     //No hibernate session, no email session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto) {
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, NotificationService notificationService,
+                               NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
         getEmailSession(this.emailInfoDto.getEmailOptions());
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
     
     //Pass already created email session
-    public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession) {
+    public EmailSendingService(SendEmailInfoDTO emailInfoDto, javax.mail.Session emailSession,
+                               NotificationService notificationService, NotificationTemplateService notificationTemplateService,  EmailMsgWebDAO emailMsgWebDAO) {
         this.emailInfoDto = emailInfoDto;
         this.hibernateSession = null;
         this.emailSession = emailSession;
+        initializeEmailSendingServiceOrDao(notificationService, notificationTemplateService, emailMsgWebDAO);
     }
-    
+
+    private void initializeEmailSendingServiceOrDao( NotificationService notificationService, NotificationTemplateService notificationTemplateService,
+                                                    EmailMsgWebDAO emailMsgWebDAO ){
+        this.notificationService = notificationService;
+        this.notificationTemplateService = notificationTemplateService;
+        this.emailMsgWebDAO = emailMsgWebDAO;
+    }
     
     private void getEmailSession(TEmailOptions emailOptions) {
         if(emailOptions != null) {

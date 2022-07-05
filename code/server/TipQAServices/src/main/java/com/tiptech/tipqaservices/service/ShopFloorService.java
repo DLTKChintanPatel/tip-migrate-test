@@ -1,4 +1,4 @@
-// LINT_TAG 93A64AEA182678F71AB4D1B596EF39EB372B9342258D84239ED7D3BAF6628E0A
+// LINT_TAG 468B2E2C4CCC7A47C6597A2E95E9DD339667E772D73D8109658913D391216398
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2198,6 +2198,7 @@ public class ShopFloorService {
                 if(gBusinessUnit != null && "T".equals(gBusinessUnit.getAllowClockMultipleOp())) {
                     //Don't prevent multi clock on. Prevent only if clocking on the same wo/operation/step/substep
                     if ( lastClock.getTransactType().equals(newClock.getTransactType()) &&
+                            ! isNullorEmpty(lastClock.getWorkOrder()) && lastClock.getWorkOrder().equals(newClock.getWorkOrder()) &&
                             lastClock.getOperationCode().equals(newClock.getOperationCode()) &&
                             lastClock.getStepOrder() == newClock.getStepOrder() &&
                             lastClock.getStepOrderSub() != null && newClock.getStepOrderSub() != null &&
