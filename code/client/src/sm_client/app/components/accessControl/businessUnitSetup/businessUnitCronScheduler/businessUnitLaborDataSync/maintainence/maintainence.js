@@ -1,4 +1,4 @@
-// LINT_TAG F265E4AACA7E9A65FE0A0EE2703FDAAA652A20974CAE6837CF5D2559B4EC45F6
+// LINT_TAG 6A64B7B2B3FEC7462089EF174D236D1021BDE2E5004A6F94FBF782652ACF2796
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,12 +6,10 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import maintainenceComponent from './maintainence.component';
 import maintainenceService from './maintainence.svc';
-import LoginIdFindForm  from '../../../../../common/loginIdFindForm/loginIdFindForm';
 
 let maintainence = angular.module( 'businessunitlabordatasyncmaintainence', [
     'ui.router',
-    'ui.bootstrap',
-    LoginIdFindForm.name
+    'ui.bootstrap'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

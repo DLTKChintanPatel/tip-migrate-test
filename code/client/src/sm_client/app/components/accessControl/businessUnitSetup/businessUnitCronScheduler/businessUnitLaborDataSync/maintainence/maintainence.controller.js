@@ -1,9 +1,8 @@
-// LINT_TAG 88255018595627A4B9968B750C69D72F7A49897852237F2AC3E0BF749B05491C
+// LINT_TAG 7B40FAD7365623BA9120186478FCE6D5BBC2E4803E2E4886B264E8B847E26284
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import businessUnitLaborDataSync from '../businessUnitLaborDataSync.controller';
-import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { getGridInstance } from '../../../../../grid/grid.controller';
 
@@ -23,27 +22,6 @@ class maintainenceController extends businessUnitLaborDataSync {
         this.editedGridRows = [];
         this.getActiveRecords();
         let self = this;
-
-        $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            self.messageDialogBoxService.show(self.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, self.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                        let promises = [];
-                        for (let i = 0; i < self.agentGrids.length; i++) {
-                            let dataGrid = getGridInstance(self.gridAgentMaintenanceContainer[self.agentGrids[i].grid]);
-                            let promise = dataGrid.saveEditData();
-                            promises.push(promise);
-                        }
-                        Promise.all(promises).then(data => {
-                            self.saveAgentGridMaintenanceData(false, false);
-                        });
-                    }
-                });
-        });
-
-        $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
-            self.cancelAgentGridMaintenanceEdits();
-        });
         this.agentStatFilter = [];
         this.agentStatSort = null;
 
@@ -60,16 +38,6 @@ class maintainenceController extends businessUnitLaborDataSync {
 
     getActiveRecords() {
         this.getServerInfo();
-    }
-
-    lookupAssignedTo() {
-        openLoginIdFindForm(this, false);
-        angular.element('#loginIdQuery').modal('show');
-    }
-
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        this.queryData.loginId = rows[0].loginId;
     }
 
     getServerInfo() {
@@ -219,7 +187,6 @@ class maintainenceController extends businessUnitLaborDataSync {
         if (parentGridIndex === -1) {
             gridConfig.onRowUpdated = (e) => {
                 e.data.isEdited = true;
-                self.domain.recordEdited = true;
             };
         }
         return gridConfig;
@@ -272,13 +239,6 @@ class maintainenceController extends businessUnitLaborDataSync {
     saveAgentGridMaintenanceData(fromResend, fromPurge) {
         let toBeSavedOrUpdatedRows = [];
         let saveRequest = {};
-        if (fromResend || fromPurge) {
-            if (this.domain.recordEdited) {
-                let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
         for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid.getSelectedRowsData();
@@ -325,7 +285,6 @@ class maintainenceController extends businessUnitLaborDataSync {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.refreshGrids();
-                this.domain.recordEdited = false;
                 this.editedGridRows = [];
             }
         });
@@ -333,7 +292,6 @@ class maintainenceController extends businessUnitLaborDataSync {
 
     cancelAgentGridMaintenanceEdits() {
         this.refreshGrids();
-        this.domain.recordEdited = false;
         this.editedGridRows = [];
     }
 
@@ -512,19 +470,6 @@ class maintainenceController extends businessUnitLaborDataSync {
                             "totalCount": 0
                         });
                     }
-                    if (self.domain.recordEdited) {
-                        if (self.editedNow) {
-                            self.editedNow = false;
-                        }
-                        // else {
-                        //     let message = self.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-                        //     self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
-                        // }
-                        return Promise.resolve({
-                            "data":       self.agentMaintenanceGrid[self.agentParentGrids[i].grid],
-                            "totalCount": self.totalCountList[self.agentParentGrids[i].grid]
-                        });
-                    }
                     let params = {};
                     if (loadOptions.skip == 0 || loadOptions.skip) {
                         params.skipRows = loadOptions.skip;
@@ -568,7 +513,6 @@ class maintainenceController extends businessUnitLaborDataSync {
                 },
                 "update": function (key, values) {
                     key.isEdited = true;
-                    self.domain.recordEdited = true;
                     self.editedNow = true;
                     let dataGrid = getGridInstance(self.gridAgentMaintenanceContainer[self.agentParentGrids[i].grid]);
                     self.agentMaintenanceGrid[self.agentParentGrids[i].grid] = dataGrid.getDataSource()._items;
@@ -600,7 +544,6 @@ class maintainenceController extends businessUnitLaborDataSync {
                 };
             } else {
                 if (data.data.gridData) {
-                    this.domain.recordEdited = false;
                     this.editedGridRows = [];
                     let agentGridData = this.processGridData(data.data.gridData);
                     this.totalCountList[params.parentTable] = data.data.totalCount;
