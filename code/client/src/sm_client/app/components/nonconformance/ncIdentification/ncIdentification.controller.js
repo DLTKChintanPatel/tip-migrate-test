@@ -1,4 +1,4 @@
-// LINT_TAG 496121CF997AF0393DD40B0DF626BDC98CD75EED9BDEEA84E0A3B298BA09497E
+// LINT_TAG A6E0885B4E043C6FFAE10C6EF5E8DF70445C351CE2AC52357355B0EFA5C867CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4474,9 +4474,11 @@ class NcIdentificationController extends NonconformanceController {
     lookUpPODetails() {
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
             this.loadPOAndAssociatedDetails();
+            this.loadPartNumberDetails(this.ncRecord.ncPn);
         } else {
             this.ncRecord.ncSupplier = "";
             this.ncRecord.siteCode = "";
+            this.clearPatNumberAndRelatedFields();
         }
     }
 
@@ -4491,6 +4493,19 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && [ "V", "N", "L" ].includes(this.ncType.poNumberValidate)) {
             this.loadPOAndAssociatedDetails();
         }
+    }
+
+    clearPatNumberAndRelatedFields() {
+        this.ncRecord.ncPn = "";
+        this.ncRecord.ncPnDesc = "";
+        this.ncRecord.mfgPartNumber = "";
+        this.ncRecord.ncCommodity = "";
+        this.ncRecord.ncPnRev = "";
+        this.ncRecord.mslLevel = "";
+        this.ncRecord.ncBuyer = "";
+        this.ncRecord.ncModelNumber = "";
+        this.ncRecord.ncPartCriticality = "";
+        this.ncRecord.unitOfMeasure = "";
     }
 
     loadPOAndAssociatedDetails() {
@@ -4510,16 +4525,7 @@ class NcIdentificationController extends NonconformanceController {
                         angular.element('#warningMessNcIdent').modal('show');
                         this.poValidationFailure();
                     } else {
-                        this.ncRecord.ncPn = "";
-                        this.ncRecord.ncPnDesc = "";
-                        this.ncRecord.mfgPartNumber = "";
-                        this.ncRecord.ncCommodity = "";
-                        this.ncRecord.ncPnRev = "";
-                        this.ncRecord.mslLevel = "";
-                        this.ncRecord.ncBuyer = "";
-                        this.ncRecord.ncModelNumber = "";
-                        this.ncRecord.ncPartCriticality = "";
-
+                        this.clearPatNumberAndRelatedFields();
                         if (this.ncType.poNumberValidate === 'L') {
                             this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -5450,9 +5456,11 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpPO();
         this.ncRecord.ncPn = selectedRow[0].partNumber;
         this.ncRecord.ncSupplier = selectedRow[0].supplier;
-        this.ncRecord.siteCodeList.push(selectedRow[0].siteCode);
-        this.ncRecord.siteCodeList.sort();
-        this.ncRecord.siteCode = selectedRow[0].siteCode;
+        if (this.ncRecord.siteCodeList.length == 0) {
+            this.ncRecord.siteCodeList.push("");
+            this.ncRecord.siteCodeList.push(selectedRow[0].siteCode);
+            this.ncRecord.siteCode = selectedRow[0].siteCode;
+        }
         this.dataModified();
         this.loadPartNumberDetails(this.ncRecord.ncPn);
     }
