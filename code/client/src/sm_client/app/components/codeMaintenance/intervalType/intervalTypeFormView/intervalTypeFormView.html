@@ -6,7 +6,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" attr.title="{{vari[0].INTERVAL_TYPE}}">{{vari[0].INTERVAL_TYPE}}</label>
                     <span class="required" *ngIf="domain.newRecord">*</span>
-                    <input type="text" maxlength="10" id="intervalType" [disabled]="domain.viewOnly || domain.currentSelectedRecord.status == 'I' || domain.newRecord != true"  class="form-control" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.intervalType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="intervalType" autocomplete="off" (focus)="helpModalListener(vari[0].INTERVAL_TYPE, 'Interval_Type', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:0')">
+                    <input type="text" maxlength="10" id="intervalType" [disabled]="readOnly || record.rstatus == 'I' || domain.newRecord != true"  class="form-control" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.intervalType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="intervalType" autocomplete="off" (focus)="helpModalListener(vari[0].INTERVAL_TYPE, 'Interval_Type', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:0')">
                 </div>
             </div>
         </div>

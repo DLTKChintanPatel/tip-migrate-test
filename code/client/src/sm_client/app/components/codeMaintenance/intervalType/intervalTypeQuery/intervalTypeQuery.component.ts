@@ -54,7 +54,7 @@ export class IntervalTypeQuery extends BaseComponentController implements OnInit
         let params = {
             "intervalType":             this.domain.queryData.intervalType,
             "intervalDesc":             this.domain.queryData.intervalDesc,
-            "status":                   this.domain.queryData.active == true ? "A" : "I",
+            "rstatus":                   this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
             "alwInterQtyCheckInUpdate": this.domain.queryData.alwInterQtyCheckInUpdate == true ? 'T' : this.domain.queryData.alwInterQtyCheckInUpdate == false ? 'F' : null,
             "alwInterQtyPmUpdate":      this.domain.queryData.alwInterQtyPmUpdate == true ? 'T' : this.domain.queryData.alwInterQtyPmUpdate == false ? 'F' : null,

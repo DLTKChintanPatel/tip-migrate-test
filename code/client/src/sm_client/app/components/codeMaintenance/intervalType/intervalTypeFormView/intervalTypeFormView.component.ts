@@ -49,10 +49,23 @@ export class IntervalTypeFormView extends BaseComponentController implements OnI
         super.onDestroy();
     }
 
+    validationCheck() {
+        if (!this.record.intervalType || !this.record.intervalType.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_INT_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#intervalType').focus();
+            });
+            return false;
+        } 
+        return true;
+    }
+
     saveData() {
+        if (!this.validationCheck()) {
+            return;
+        }
         let params = {
             "isNew":                    this.domain.newRecord,
-            "businessUnit":             this.record.businessUnit,
+            "businessUnit":             this.userData.businessUnit,
             "intervalType":             this.record.intervalType,
             "intervalDesc":             this.record.intervalDesc,
             "rstatus":                   "A",

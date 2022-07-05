@@ -1983,13 +1983,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<TrainingMethodUpdateResponseDTO>('cm/updateSaveTrainingMethod', params);
     }
 
-    // getTmRoomSetupList(params: RoomSetupListRequestDTO ) {
-    //     return this.doPut<RoomSetupListResponseDTO>('cm/getRoomSetupList', params);
-    // }
+    getTmRoomSetupList(params: RoomSetupListRequestDTO ) {
+        return this.doPut<RoomSetupListResponseDTO>('cm/getRoomSetupList', params);
+    }
 
-    // saveUpdateTmRoomSetup(params: RoomSetupUpdateRequestDTO) {
-    //     return this.doPut<RoomSetupUpdateResponseDTO>('cm/updateSaveRoomSetup', params);
-    // }
+    saveUpdateTmRoomSetup(params: RoomSetupUpdateRequestDTO) {
+        return this.doPut<RoomSetupUpdateResponseDTO>('cm/updateSaveRoomSetup', params);
+    }
 
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
