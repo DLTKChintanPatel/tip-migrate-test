@@ -45,7 +45,7 @@ export class AssetCategoryFormView extends BaseComponentController implements On
     validationCheck() {
         if (!this.record.category || !this.record.category.trim()) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_CATEGORY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#category').focus();
+                this.doFocus('category');
             });
             return true;
         }

@@ -47,7 +47,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
     validationCheck() {
         if (!this.record.toolCriticalityCode || !this.record.toolCriticalityCode.trim()) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_ASSET_CRITICALITY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#assetCriticalitycode').focus();
+                this.doFocus('assetCriticalitycode');
             });
             return true;
         }

@@ -45,7 +45,7 @@ export class AssetClassificationFormView extends BaseComponentController impleme
     validationCheck() {
         if (!this.record.toolClass || !this.record.toolClass.trim()) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#toolClass').focus();
+                this.doFocus('toolClass');
             });
             return true;
         }

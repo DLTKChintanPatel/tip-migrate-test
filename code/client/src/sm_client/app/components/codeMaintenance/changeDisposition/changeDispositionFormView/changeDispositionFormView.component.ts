@@ -44,13 +44,8 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
     validationCheck() {
         if (!this.record.changeDisposition || !this.record.changeDisposition.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].MISSING_CHANGE_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#Change_Disposition').focus();
-            });
-            return true;
-        } else if (!this.record.changeDispositionDesc || !this.record.changeDispositionDesc.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#Change_Disposition_Description').focus();
+            this.messageDialogBoxService.show(this.vari[0].ENTER_CHANGE_DISPOSITION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('Change_Disposition');
             });
             return true;
         }

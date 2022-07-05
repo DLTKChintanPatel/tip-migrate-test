@@ -16,7 +16,7 @@
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="2255" [(ngModel)]="domain.queryData.changeDispositionDesc" autocomplete="off"  name="changeDispositionCodeDesc"
+                    <input type="text" class="form-control" maxlength="255" [(ngModel)]="domain.queryData.changeDispositionDesc" autocomplete="off"  name="changeDispositionCodeDesc"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
                 </div>
             </div>

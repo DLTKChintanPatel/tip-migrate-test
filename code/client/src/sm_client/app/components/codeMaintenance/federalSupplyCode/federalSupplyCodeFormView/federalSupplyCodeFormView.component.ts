@@ -45,7 +45,7 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
     validationCheck() {
         if (!this.record.fedSupplyCode || !this.record.fedSupplyCode.trim()) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_FEDERAL_SUPPLY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#fedSupplyCode').focus();
+                this.doFocus('fedSupplyCode');
             });
             return true;
         }

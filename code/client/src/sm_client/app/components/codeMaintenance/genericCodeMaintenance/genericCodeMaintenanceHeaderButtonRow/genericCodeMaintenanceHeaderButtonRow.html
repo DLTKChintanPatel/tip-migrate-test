@@ -11,7 +11,7 @@
     <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
     <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
-    <button class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" *ngIf="domain?.getCurrentSelectedRecord() && isStatusInactive()" (click)="reactivateSelectedRecord()"> {{ lang["REACTIVATE"] }}</button>
+    <button class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" *ngIf="isStatusInactive()" (click)="reactivateSelectedRecord()"> {{ lang["REACTIVATE"] }}</button>
 </div>
 <ng-content></ng-content>
 
