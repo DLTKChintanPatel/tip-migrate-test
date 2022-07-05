@@ -468,6 +468,10 @@ import { AssetLimitationResponseDTO } from './dto/AssetLimitationResponseDTO.mod
 import { GtFedSupplyClassRequestDTO } from './dto/gtFedSupplyClassRequestDTO.model';
 import { GtFedSupplyClassResponseListDTO } from './dto/gtFedSupplyClassResponseListDTO.model';
 import { GtFedSupplyClassResponseDTO } from './dto/gtFedSupplyClassResponseDTO.model';
+import { GetAssetStatusListRequestDTO } from './dto/getAssetStatusListRequestDTO.model';
+import { GetAssetStatusListResponseDTO } from './dto/getAssetStatusListResponseDTO.model';
+import { FindFormAssetNumberRequestDTO } from './dto/findFormAssetNumberRequestDTO.model';
+import { FindFormAssetNumberResponseDTO } from './dto/findFormAssetNumberResponseDTO.model';
 
 import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
 import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
@@ -1976,7 +1980,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
     }
+ getAssetStatusList(params: GetAssetStatusListRequestDTO) {
+        return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
+    }
 
+    findAssetNumberList(params: FindFormAssetNumberRequestDTO) {
+        return this.doPut<FindFormAssetNumberResponseDTO>('find/getAssetNumberList', params).pipe(map(response => response.body));
+    }
 
       getTmEscalationList(params: TmEscalationRequestDTO) {
         return this.doPut<TmEscalationResponseDTO>('tm/getTmEscalationList', params);
@@ -1986,5 +1996,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<BaseDTO>('tm/updateTmEscalation', params);
     }
 }
+
 
 
