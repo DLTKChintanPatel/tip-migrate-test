@@ -37,7 +37,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'CMfrmChangeClassification1133';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.changeclassification", "CHANGE_CLASSIFICATION");
         this.clear();
@@ -62,6 +62,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.currentSelectedRecord = null;
     }
 
     getOriginalGridData() {
@@ -123,7 +124,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            "businessUnit": userData.businessUnit
         };
     }
 

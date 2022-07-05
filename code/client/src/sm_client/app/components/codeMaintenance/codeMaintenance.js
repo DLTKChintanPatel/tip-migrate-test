@@ -1,4 +1,4 @@
-// LINT_TAG F0EC6C59D60C40C0F53B702E9F37300830771087ED83F0D328C049115C261D1A
+// LINT_TAG B406DBF6F813E2F472670B77FF9E8CCA5CFE847B02CC2C8449237D663276ACA3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,7 +36,6 @@ import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
-import changePriority from './changePriority/changePriority';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
@@ -64,9 +63,6 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 import costWorkType from './costWorkType/costWorkType';
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
-import eventLocation from "./eventLocation/eventLocation";
-import manufacturerSite from "./manufacturerSite/manufacturerSite";
-import sourceCode from './sourceCode/sourceCode';
 import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
@@ -128,10 +124,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     sampleMethodToSampleSize.name,
     costWorkType.name,
     // environment.name,
-    eventLocation.name,
     // customerType.name,
-    manufacturerSite.name,
-    sourceCode.name,
     repairOrder.name,
     // mdTaskCode.name,
     // productGroup.name,
@@ -139,7 +132,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     potentialAreasOfImpact.name,
     changeDisposition.name,
-    changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
