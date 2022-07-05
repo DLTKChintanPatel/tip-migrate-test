@@ -39,12 +39,8 @@ import keyword from './keyword/keyword';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import assetCategory from './assetCategory/assetCategory';
-import assetClassification from './assetClassification/assetClassification';
-import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
-//import assetLimitation from './assetLimitation/assetLimitation';
-//import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
-import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
+import assetLimitation from './assetLimitation/assetLimitation';
+import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
@@ -69,7 +65,6 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
-import changeDisposition from './changeDisposition/changeDisposition';
 
 import 'angular-ui-sortable';
 
@@ -104,12 +99,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     exportLicense.name,
     assetStatus.name,
     keyword.name,
-    assetCategory.name,
-    assetClassification.name,
-    assetCriticalitycode.name,
-    // assetLimitation.name,
-    //federalSupplyClassification.name,
-    federalSupplyCode.name,
+    assetLimitation.name,
+    federalSupplyClassification.name,
     industrialSecurityClassification.name,
     intervalType.name,
     procedureCode.name,
@@ -130,7 +121,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     popupCodeSetup.name,
     assetFamily.name,
     potentialAreasOfImpact.name,
-    changeDisposition.name,
+    changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

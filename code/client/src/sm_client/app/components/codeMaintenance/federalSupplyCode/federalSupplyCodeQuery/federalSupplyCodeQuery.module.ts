@@ -1,0 +1,30 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { federalSupplyCodeQueryState } from './federalSupplyCodeQuery.state';
+import { FederalSupplyCodeQuery } from './federalSupplyCodeQuery.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { DxCheckBoxModule } from "devextreme-angular";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    UIRouterModule.forChild({
+      states: [
+        federalSupplyCodeQueryState
+      ]
+    }),
+  ],
+  declarations: [FederalSupplyCodeQuery]
+})
+class FederalSupplyCodeQueryModule { }
+
+export { FederalSupplyCodeQueryModule };
