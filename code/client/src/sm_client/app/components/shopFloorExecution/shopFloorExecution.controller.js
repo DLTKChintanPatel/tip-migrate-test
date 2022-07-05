@@ -1,4 +1,4 @@
-// LINT_TAG 9CF1B1D6261E68DFEDD4B9CB8D21A5FC5CC401A9F58D9ECF7FFA6BE9B322D9E1
+// LINT_TAG B0CF552810C889EB1188C85253CF060FDC5920C53AB7FC51A31108A768A6B506
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -233,6 +233,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('UPDATE_OP_NOTES', function() {
             self.getOperationNotesData();
+        });
+
+        $scope.$on("USER_DATA_CHANGED_DUE_TO_BU_CHANGE", () => {
+            self.userData = this.dataService.getUser().getUserData();
         });
 
         $scope.$on('LAUNCH_GROUP_MANAGEMENT', function() {
