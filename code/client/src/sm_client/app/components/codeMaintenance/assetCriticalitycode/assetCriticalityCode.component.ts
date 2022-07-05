@@ -1,0 +1,78 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {AssetCriticalityCodeDomain} from './assetCriticalityCode.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { AssetCriticalityCodeService } from './assetCriticalityCode.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'asset-criticality-code',
+    templateUrl: './assetCriticalityCode.html'
+  })
+export class AssetCriticalityCode extends BaseComponentController implements OnInit, OnDestroy{
+    dataService: DataService;
+    vari: any[];
+    domain: AssetCriticalityCodeDomain;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(private assetCriticalityCodeService: AssetCriticalityCodeService, dataService: DataService,
+        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetCriticalityCode", dataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
+        this.domain = assetCriticalityCodeDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+    
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params = {
+            "isNew":               false,
+            "businessUnit":        this.userData.businessUnit,
+            "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
+            "isDefault":           this.domain.currentSelectedRecord.isDefault,
+            "priority":            this.domain.currentSelectedRecord.priority,
+            "status":              isReactivating ? "A" : "I",
+        };
+        this.assetCriticalityCodeService.deleteAssetCriticality(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                }
+            });
+    }
+}

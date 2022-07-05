@@ -63,6 +63,11 @@ import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollo
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
+import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
+import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
+import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
+import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 
 @NgModule({
   imports: [
@@ -130,6 +135,11 @@ TmSkillClassificationModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
+    ChangeDispositionModule,
+    AssetCategoryModule,
+    AssetClassificationModule,
+    AssetCriticalityCodeModule,
+    FederalSupplyCodeModule,
   ],
   entryComponents: []
 })

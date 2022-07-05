@@ -472,7 +472,6 @@ import { GetAssetStatusListRequestDTO } from './dto/getAssetStatusListRequestDTO
 import { GetAssetStatusListResponseDTO } from './dto/getAssetStatusListResponseDTO.model';
 import { FindFormAssetNumberRequestDTO } from './dto/findFormAssetNumberRequestDTO.model';
 import { FindFormAssetNumberResponseDTO } from './dto/findFormAssetNumberResponseDTO.model';
-
 import { RecordLockFindFormRequestDTO } from './dto/recordLockFindFormRequestDTO.model';
 import { RecordLockFindFormResponseDTO } from './dto/recordLockFindFormResponseDTO.model';
 import { SkillClassificationUpdateRequestDTO } from './dto/skillClassificationUpdateRequestDTO.model';
@@ -491,6 +490,21 @@ import { RoomSetupUpdateRequestDTO } from './dto/roomSetupUpdateRequestDTO.model
 import { RoomSetupUpdateResponseDTO } from './dto/roomSetupUpdateResponseDTO.model';
 import { TrainingTypeUpdateRequestDTO } from './dto/trainingTypeUpdateRequestDTO.model';
 import { TrainingTypeUpdateResponseDTO } from './dto/trainingTypeUpdateResponseDTO.model';
+import { TmEscalationRequestDTO } from './dto/tmEscalationRequestDTO.model';
+import { TmEscalationResponseDTO } from './dto/tmEscalationResponseDTO.model';
+import { TmEscalationUpdateRequestDTO } from './dto/tmEscalationUpdateRequestDTO.model';
+import { ChangeDispositionUpdateRequestDTO } from './dto/changeDispositionUpdateRequestDTO.model';
+import { ChangeDispositionUpdateResponseDTO } from './dto/changeDispositionUpdateResponseDTO.model';
+import { ChangeDispositionListRequestDTO } from './dto/changeDispositionListRequestDTO.model';
+import { ChangeDispositionListResponseDTO } from './dto/changeDispositionListResponseDTO.model';
+import { GtCategoryRequestDTO } from './dto/gtCategoryRequestDTO.model';
+import { GtCategoryResponseDTO } from './dto/gtCategoryResponseDTO.model';
+import { GtCategoryResponseListDTO } from './dto/GtCategoryResponseListDTO.model';
+import { GtToolClassResponseDTO } from './dto/gtToolClassResponseDTO.model';
+import { GtToolCriticalityResponseDTO } from './dto/gtToolCriticalityResponseDTO.model';
+import { GtFedSupplyCodeRequestDTO } from './dto/gtFedSupplyCodeRequestDTO.model';
+import { GtFedSupplyCodeResponseDTO } from './dto/gtFedSupplyCodeResponseDTO.model';
+import { GtFedSupplyCodeResponseListDTO } from './dto/gtFedSupplyCodeResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1977,14 +1991,70 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
     }
-
-    getAssetStatusList(params: GetAssetStatusListRequestDTO) {
+ getAssetStatusList(params: GetAssetStatusListRequestDTO) {
         return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
     }
 
     findAssetNumberList(params: FindFormAssetNumberRequestDTO) {
         return this.doPut<FindFormAssetNumberResponseDTO>('find/getAssetNumberList', params).pipe(map(response => response.body));
     }
+
+      getTmEscalationList(params: TmEscalationRequestDTO) {
+        return this.doPut<TmEscalationResponseDTO>('tm/getTmEscalationList', params);
+    }
+
+    updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('tm/updateTmEscalation', params);
+    }
+
+    saveUpdateChangeDisposition(params: ChangeDispositionUpdateRequestDTO) {
+        return this.doPut<ChangeDispositionUpdateResponseDTO>('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params: ChangeDispositionListRequestDTO) {
+        return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
+    }
+
+    deleteAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
+    }
+
+    listAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
+    }
+
+    saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>('cm/saveOrUpdateAssetCategory', params);
+    }
+
+    deleteAssetClassification(params: GtToolClassRequestDTO) {
+        return this.doPut<GtToolClassResponseDTO>("cm/deleteAssetClassification", params);
+    }
+
+    saveUpdateAssetClassification(params: GtToolClassRequestDTO) {
+        return this.doPut<GtToolClassResponseDTO>("cm/saveOrUpdateAssetClassification", params);
+    }
+
+    deleteAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseDTO>("cm/deleteAssetCriticality", params);
+    }
+
+    saveUpdateAssetCriticality(params: GtToolCriticalityRequestDTO) {
+        return this.doPut<GtToolCriticalityResponseDTO>("cm/saveOrUpdateAssetCriticalityCodes", params);
+    }
+
+    deleteFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
+        return this.doPut<GtFedSupplyCodeResponseDTO>("cm/deleteFederalSupplyCode", params);
+    }
+
+    saveOrUpdateFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
+        return this.doPut<GtFedSupplyCodeResponseDTO>("cm/saveOrUpdateFederalSupplyCode", params);
+    }
+
+    listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
+        return this.doPut<GtFedSupplyCodeResponseListDTO>("cm/getFederalSupplyCode", params);
+    }
 }
+
 
 
