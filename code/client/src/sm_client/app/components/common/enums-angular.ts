@@ -253,6 +253,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Federal Supply Code list grid
   FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
   FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
+ //GT > Interval Type
+  INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
+  INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

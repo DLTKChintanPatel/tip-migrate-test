@@ -1,4 +1,4 @@
-// LINT_TAG DC04D5923E55AF61D5282F89EBAE897586C6DD12602F0D74ED71F77565F053DF
+// LINT_TAG 3CE95E9B6556C931AB2C86BBA80DD78747551FED574E1BE2A0A98C75DE31AF0A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -40,7 +40,6 @@ import keyword from './keyword/keyword';
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
-import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
 // import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
@@ -98,7 +97,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetStatus.name,
     keyword.name,
     industrialSecurityClassification.name,
-    intervalType.name,
     procedureCode.name,
     // stockRoom.name,
     stockRoomLocation.name,

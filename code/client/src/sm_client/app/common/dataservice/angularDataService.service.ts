@@ -505,6 +505,9 @@ import { GtToolCriticalityResponseDTO } from './dto/gtToolCriticalityResponseDTO
 import { GtFedSupplyCodeRequestDTO } from './dto/gtFedSupplyCodeRequestDTO.model';
 import { GtFedSupplyCodeResponseDTO } from './dto/gtFedSupplyCodeResponseDTO.model';
 import { GtFedSupplyCodeResponseListDTO } from './dto/gtFedSupplyCodeResponseListDTO.model';
+import { GtIntervalRequestDTO } from './dto/gtIntervalRequestDTO.model';
+import { GtIntervalResponseListDTO } from './dto/gtIntervalResponseListDTO.model';
+import { GtIntervalResponseDTO } from './dto/gtIntervalResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1980,13 +1983,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<TrainingMethodUpdateResponseDTO>('cm/updateSaveTrainingMethod', params);
     }
 
-    getTmRoomSetupList(params: RoomSetupListRequestDTO ) {
-        return this.doPut<RoomSetupListResponseDTO>('cm/getRoomSetupList', params);
-    }
+    // getTmRoomSetupList(params: RoomSetupListRequestDTO ) {
+    //     return this.doPut<RoomSetupListResponseDTO>('cm/getRoomSetupList', params);
+    // }
 
-    saveUpdateTmRoomSetup(params: RoomSetupUpdateRequestDTO) {
-        return this.doPut<RoomSetupUpdateResponseDTO>('cm/updateSaveRoomSetup', params);
-    }
+    // saveUpdateTmRoomSetup(params: RoomSetupUpdateRequestDTO) {
+    //     return this.doPut<RoomSetupUpdateResponseDTO>('cm/updateSaveRoomSetup', params);
+    // }
 
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
@@ -2053,6 +2056,16 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseListDTO>("cm/getFederalSupplyCode", params);
+    }
+    listIntervalType(params: GtIntervalRequestDTO) {
+        return this.doPut<GtIntervalResponseListDTO>("cm/getIntervalType", params);
+    }
+    saveUpdateIntervalType(params: GtIntervalRequestDTO) {
+        return this.doPut<GtIntervalResponseDTO>("cm/saveOrUpdateIntervalType", params);
+    }
+
+    deleteIntervalType(params: GtIntervalRequestDTO) {
+        return this.doPut<GtIntervalResponseDTO>("cm/deleteIntervalType", params);
     }
 }
 
