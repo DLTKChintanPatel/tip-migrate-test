@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryConfigurationObj;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -964,6 +965,11 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(StgClauseCode.class,"poClause");
                 classes.add(columnsSet1);
                 break;
+            //Cron Scheduler
+            case "LaborDataSync":
+                columnsSet1 = getAgentMaintenanceGridColumns(ExternalClockData.class,"externalClockData");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -1650,6 +1656,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "externalClockData":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("externalClockDataPk");
+                        add("isLocked");
+                        add("errorMsg");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1775,7 +1790,8 @@ public class InterfaceService {
                 } else if(("Date").equalsIgnoreCase(dataType)) {
                     // TCS-2030 - setting Date datatype to datetime for gHostTransMaterialTransactions only for now.
                     //if (tableType.equals("gHostTransMaterialTransactions")) {
-                    if (("gHostTransMaterialTransactions").equals(tableType)) {
+                    if (("gHostTransMaterialTransactions").equals(tableType)
+                            || "externalClockData".equals(tableType)) {
                         column.setDataType("datetime");
                     } else {
                         column.setDataType("date");
@@ -1783,7 +1799,9 @@ public class InterfaceService {
                 } else if(("Timestamp").equalsIgnoreCase(dataType)){
                     column.setDataType("datetime");
                 }
-                column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                if (!"externalClockData".equals(tableType)) {
+                    column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                }
                 columns.add(column);
             }
         }
@@ -2377,6 +2395,16 @@ public class InterfaceService {
                     }
                     gridResults.setStgClauseCodeData(stgClauseCodeData);
                     break;
+                //Cron Scheduler
+                case "LaborDataSync":
+                    List<ExternalClockData> externalClockDataList;
+                    AgentMaintenanceGridDataQueryDTO<ExternalClockData> externalClockDataGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(ExternalClockData.class, request, true);
+                    externalClockDataList = interfaceDAO.getStgGridDataByBuAndHostMrpType(externalClockDataGridDataQueryDTO);
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(externalClockDataGridDataQueryDTO));
+                    }
+                    gridResults.setExternalClockDataList(externalClockDataList);
+                    break;
                 default:
                     break;
             }
@@ -2526,6 +2554,9 @@ public class InterfaceService {
                     break;
                 case "POClause":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgClauseCodeData());
+                    break;
+                case "LaborDataSync":
+                    objects.addAll(req.getSavedOrUpdatedObj().getExternalClockDataList());
                     break;
                 default:
                     break;

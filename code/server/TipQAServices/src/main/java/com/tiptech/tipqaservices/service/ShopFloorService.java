@@ -366,6 +366,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.security.InvalidParameterException;
@@ -7884,7 +7885,7 @@ public class ShopFloorService {
                     if(clockIn.getClockInOutTime() == null) {
                         clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
                     }
-                    clockIn.setRStatus("A");
+                    clockIn.setrStatus("A");
                     clockIn.setIsLocked("F");
                     if(relatedToStep) {
                         clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
@@ -7943,6 +7944,8 @@ public class ShopFloorService {
         ExternalClockResponseDTO responseObj = new ExternalClockResponseDTO();
         String errorMsg = "";
         GBusinessUnit buObject = null;
+        String maxWaitTimeInProperty = PropertyUtil.getSystemPropertiesValue("MAX_WAITING_TIME_FOR_API_RESPONSE");
+        int maxWaitTimeForApiResponse = Integer.parseInt(maxWaitTimeInProperty);
 
         //Get all clock data in the order they were inserted
         List<ExternalClockData> clockDataList = new ArrayList<>();
@@ -7976,7 +7979,8 @@ public class ShopFloorService {
                     authConnection.setRequestProperty("Content-Type", "application/json");
                     authConnection.setRequestProperty("Accept", "application/json");
                     authConnection.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
-
+                    authConnection.setConnectTimeout(maxWaitTimeForApiResponse * 1000);
+                    authConnection.setReadTimeout(maxWaitTimeForApiResponse * 1000);
                     authConnection.setDoOutput(true);
 
                     String authPayloadJson = utilService.prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
@@ -8048,7 +8052,8 @@ public class ShopFloorService {
                         con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
                         sessionToken = sessionToken.replace("\"", "");
                         con.setRequestProperty("Authorization", "Bearer " + sessionToken);
-
+                        con.setConnectTimeout(maxWaitTimeForApiResponse * 1000);
+                        con.setReadTimeout(maxWaitTimeForApiResponse * 1000);
 
                         String payloadJsonString = preparePayloadJsonString(data);
                         //write the payload in output stream
@@ -8095,9 +8100,9 @@ public class ShopFloorService {
                                     agentLog.addAgentLogDetails(externalSendDataReqDTO.getAgentInfo(), externalSendDataReqDTO.getLogId(),
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                             errorMessage, logs);
-                                    data.setRStatus("E");
+                                    data.setrStatus("E");
                                 } else {
-                                    data.setRStatus("I");
+                                    data.setrStatus("I");
                                 }
                                 data.setEventOffline("F");
                             }
@@ -8164,6 +8169,9 @@ public class ShopFloorService {
                         sfeClockDAO.saveOrUpdate(data);
                         isEventOffline = true;
                     }
+                } catch (SocketTimeoutException timeoutException) {
+                    processTimeoutFauiler(data, externalSendDataReqDTO, logs);
+                    isEventOffline = true;
                 } catch (Exception e) {
                     if (current.contains(data.getExternalClockDataPk())) {
                         //Return the error only for current transaction
@@ -8274,7 +8282,7 @@ public class ShopFloorService {
             extClock.setEventOffline("F");
         }
         extClock.setClockedOut("F");
-        extClock.setRStatus("A");
+        extClock.setrStatus("A");
         extClock.setIsLocked("F");
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
             extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
@@ -8587,9 +8595,24 @@ public class ShopFloorService {
             externalClockDataToSave.setEventOffline("F");
         }
         externalClockDataToSave.setTransactType("O");
-        externalClockDataToSave.setRStatus("A");
+        externalClockDataToSave.setrStatus("A");
         externalClockDataToSave.setIsLocked("F");
         return externalClockDataToSave;
+    }
+
+    private void processTimeoutFauiler(ExternalClockData externalClockData,
+                                       ExternalClockSendDataToApiFromCronRequestDTO externalSendDataFromCronReqDTO,
+                                       List<AgentLogDTO> logs) throws Exception {
+        logger.debug("System did not receive a valid response within the time limit, flagging record as timed out.");
+        if (externalSendDataFromCronReqDTO != null) {
+            agentLog.addAgentLogDetails(externalSendDataFromCronReqDTO.getAgentInfo(), externalSendDataFromCronReqDTO.getLogId(),
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                    "System did not receive a valid response within the time limit, flagging record as timed out.", logs);
+        }
+        externalClockData.setEventOffline("T");
+        externalClockData.setrStatus("T");
+        externalClockData.setErrorMsgStr("Record has exceeded the time out, and will no longer be processed");
+        sfeClockDAO.saveOrUpdate(externalClockData);
     }
 }
 
