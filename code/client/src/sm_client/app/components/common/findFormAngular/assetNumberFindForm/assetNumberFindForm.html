@@ -8,7 +8,7 @@
         <br>
         <!--query fields html starts-->
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-md-7">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang.ASSET_NUMBER}}</label>
@@ -60,7 +60,7 @@
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                         <datalist id="assetNumberPartNumberMRUList">
-                            <option *ngFor="let mruData in partNumberMRUValues" [value]="mruData"></option>
+                            <option *ngFor="let mruData of partNumberMRUValues" [value]="mruData"></option>
                         </datalist>
                     </div>
                 </div>
@@ -122,7 +122,7 @@
                         <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="supplierFindFormMRUList">
-                            <option *ngFor="let mruData in supplierMRUValues" [value]="mruData"></option>
+                            <option *ngFor="let mruData of supplierMRUValues" [value]="mruData"></option>
                         </datalist>
                     </div>
                 </div>
@@ -135,7 +135,7 @@
                         <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="customerFindFormMRUList">
-                            <option *ngFor="let mruData in customerMRUValues" [value]="mruData"></option>
+                            <option *ngFor="let mruData of customerMRUValues" [value]="mruData"></option>
                         </datalist>
                     </div>
                 </div>
@@ -150,7 +150,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-5">
                 <div class="row">
                     <div class="col-xs-12">
                         <fieldset class="scheduler-border">
@@ -163,7 +163,7 @@
                                 [gridContainer]="statusCodeGridContainer"
                                 [gridConfig]="statusCodeGridConfig"
                                 [results]="statusCodeList">
-            </tip-grid-angular> 
+                            </tip-grid-angular> 
                         </fieldset>
                     </div>
                 </div>
@@ -176,8 +176,17 @@
         <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
-        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+        <ng-content select="beforeGrid"></ng-content>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 gt-transaction-in">
+                    <tip-tree-list 
+                        [treeListContainer]="assetNumberListGridContainer" 
+                        [treeListConfig]="assetNumberTreeListConfig"
+                        [results]="assetNumberListGridData">
+                    </tip-tree-list>
+                </div>
+            </div>
+        <ng-content select="afterGrid"></ng-content>
     </div>
 
 </find-form>

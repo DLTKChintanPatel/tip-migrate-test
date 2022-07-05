@@ -439,6 +439,8 @@ import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO
 import { GtStockRoomResponseDTO } from './dto/gtStockRoomResponseDTO.model';
 import { GetAssetStatusListRequestDTO } from './dto/getAssetStatusListRequestDTO.model';
 import { GetAssetStatusListResponseDTO } from './dto/getAssetStatusListResponseDTO.model';
+import { FindFormAssetNumberRequestDTO } from './dto/findFormAssetNumberRequestDTO.model';
+import { FindFormAssetNumberResponseDTO } from './dto/findFormAssetNumberResponseDTO.model';
 
 
 @Injectable({
@@ -1819,6 +1821,10 @@ deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
 
     getAssetStatusList(params: GetAssetStatusListRequestDTO) {
         return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
+    }
+
+    findAssetNumberList(params: FindFormAssetNumberRequestDTO) {
+        return this.doPut<FindFormAssetNumberResponseDTO>('find/getAssetNumberList', params).pipe(map(response => response.body));
     }
 }
 

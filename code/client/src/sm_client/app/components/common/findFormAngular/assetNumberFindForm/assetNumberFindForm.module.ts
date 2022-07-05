@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../findForm/findForm.module";
@@ -12,9 +13,11 @@ import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.mod
 import { PartNumberFindFormModule } from '../partNumberFindForm/partNumberFindForm.module';
 import { AssetFamilyFindFormModule } from '../assetFamilyFindForm/assetFamilyFindForm.module';
 import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLocFindForm.module';
+import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 
 @NgModule({
     imports: [
+        CommonModule,
         FormsModule,
         FindFormModule,
         BrowserModule,
@@ -27,6 +30,7 @@ import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLoc
         PartNumberFindFormModule,
         AssetFamilyFindFormModule,
         StockRoomLocFindFormModule,
+        TipTreeListModule,
     ],
     declarations: [
         AssetNumberFindFormComponent

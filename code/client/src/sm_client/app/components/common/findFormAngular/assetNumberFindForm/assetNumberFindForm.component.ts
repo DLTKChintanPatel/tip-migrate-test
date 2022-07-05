@@ -1,3 +1,5 @@
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent, getGridInstance } from '../../../tipBasicComponents/grid/grid.component';
@@ -5,7 +7,6 @@ import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
-import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -15,15 +16,17 @@ import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { AssetFamilyFindFormComponent } from '../assetFamilyFindForm/assetFamilyFindForm.component';
 import { StockRoomLocFindFormComponent } from '../stockRoomLocFindForm/stockRoomLocFindForm.component';
-
-
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
   templateUrl: './assetNumberFindForm.html'
 })
 
-export class AssetNumberFindFormComponent implements OnInit {
+export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
@@ -32,15 +35,15 @@ export class AssetNumberFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     gtDataReadOnly: boolean = false;
     isForTransfer: boolean = false;
     toggleBtn: number;
-    clearObject: any;
+    clearObject: ClearObjectDataType;
     statusCodeGridContainer: string;
     statusCodeGridConfig: TipGridConfig<any>;
+    assetNumberTreeListConfig: TipTreeListConfig<any>
     statusCodeList: any[];
     fixedStatusList: any[];
     selectedRows: any;
@@ -48,14 +51,18 @@ export class AssetNumberFindFormComponent implements OnInit {
     supplierMRUValues: string[];
     customerMRUValues: string[];
     isToolRecording: boolean = false;
-    findFormLoaded: any;
+    findFormLoaded: FindFormLoadedType;
+    assetNumberListGridData: any;
+    assetNumberListGridContainer: string;
+    toolNumbersToIdMap: any;
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent : AssetCategoryFindFormComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent : SupplierFindFormComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent : CustomerFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent : AssetFamilyFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent : StockRoomLocFindFormComponent;
-    assetNumberListGridData: any;
+    @ViewChild(GridComponent) assetStatusDataGrid: GridComponent;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -67,28 +74,40 @@ export class AssetNumberFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo();
-        this.clearObject.stockRoomList = this.clearObject?.stockRoomList || null;
-        this.clearObject.gtype = this.clearObject?.gtype || null ;
-        this.clearObject.stockRoom = this.clearObject?.stockRoom || null;
-        this.toggleBtn = 1;
-        this.selectedRows = [];
-        this.statusCodeList = [];
-        this.clearFields();
-        this.getMRUItems();
         this.statusCodeGridContainer = 'statusCodeAuxillaryGridContainer';
-        this.statusCodeGridConfig = this.getStatusCodeGridConfig();
-        this.getAssetStatusList();
+        this.assetNumberListGridContainer = 'assetNumberFindFormListGridContainer';
+        this.initiateFindformLoader();
+        this.initialize();
     }
 
-    
-    prepareGridInfo() {
-        this.gridInfo = {
-            "gridContainer":    'assetNumberFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
-            this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+    initiateFindformLoader() {
+        this.findFormLoaded = {
+            assetCategoryFindForm: false,
+            assetFamilyFindForm: false,
+            customerFindForm: false,
+            partNumberFindForm: false,
+            stockRoomLocFindForm: false,
+            supplierFindForm: false,
         }
+    }
+
+    initialize() {
+        this.clearObject = {
+            "stockRoomList" : this.clearObject?.stockRoomList || null,
+            "gtype": this.clearObject?.gtype || null,
+            "stockRoom": this.clearObject?.gtype || null
+        }
+        this.toggleBtn = 1;
+        this.selectedRows = [];
+        this.clearFields();
+        this.getMRUItems();
+    }
+
+    ngAfterViewInit() {
+        this.statusCodeList = [];
+        this.statusCodeGridConfig = this.getStatusCodeGridConfig();
+        this.getAssetStatusList();
+        this.assetNumberTreeListConfig = this.getAssetNumberTreeListConfig();
     }
     
     getMRUItems() {
@@ -116,7 +135,7 @@ export class AssetNumberFindFormComponent implements OnInit {
                         });
                     }
                 }
-                let dataGrid = getGridInstance(this.statusCodeGridContainer);
+                let dataGrid = this.assetStatusDataGrid.getGridInstance();
                 dataGrid.refresh();
                 dataGrid.repaint();
                 dataGrid.selectAll();
@@ -296,15 +315,15 @@ export class AssetNumberFindFormComponent implements OnInit {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.height = 300;
-        // gridConfig['bindingOptions'] = {
-        //     "dataSource": 'vm.results'
-        // };
         gridConfig.selection = {
             "mode":               'multiple',
             "allowSelectAll":     false,
             "selectAllMode":      'allPages',
             "showCheckBoxesMode": 'none'
         };
+        gridConfig.groupPanel = {
+            "visible": false
+        }
         return gridConfig;
     }
 
@@ -325,10 +344,6 @@ export class AssetNumberFindFormComponent implements OnInit {
     }
 
     queryFindFormData() {
-        // Add query method here
-        // this.gridInfo.gridData = [{'findFormValue': this.findFormData.findFormValue}];
-        // this.findFormComponent.navigateToListTab();
-
         if (this.clearObject?.stockRoomList) {
             if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findFormData.gtype && item.stockRoom == this.findFormData.stockRoom) == -1) {
                 this.messageDialogBoxService.show(this.lang.CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -345,7 +360,7 @@ export class AssetNumberFindFormComponent implements OnInit {
         let params: any = {
             ...this.findFormData
         };
-        let dataGrid = getGridInstance(this.statusCodeGridContainer);
+        let dataGrid = this.assetStatusDataGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         params.statusList = selectedRows.map(row => row.gtStatusCode);
         if (params.statusList.length == 0) {
@@ -355,29 +370,36 @@ export class AssetNumberFindFormComponent implements OnInit {
         params.calStandard = params.calStandard == true ? 'T' : ((params.calStandard == 'F' || params.calStandard == false) ? 'F' : null);
         this.saveMRUItems();
         params.businessUnit = this.userData.businessUnit;
-        this.dataService.findAssetNumberList(params).then(data => {
-            if (data.data.message) {
-                // this.showWarningMessage(data.data.message);
-                this.messageDialogBoxService.show(data.data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
+        this.angularDataService.findAssetNumberList(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                // this.generateTree(data.data.gtMasterList || []);
+                this.generateTree(data.gtMasterList || []);
                 if (!this.isForTransfer) {
-                    this.assetNumberListGridData = data.data.gtMasterList || [];
+                    this.assetNumberListGridData = data.gtMasterList || [];
                 } else {
-                    this.assetNumberListGridData = data.data.transactionList || [];
+                    this.assetNumberListGridData = data.transactionList || [];
                     for (let i = 0; i < this.assetNumberListGridData.length; i++) {
                         let item = this.assetNumberListGridData[i];
                         item.gtype = item.inToolType;
                         item.stockRoom = item.inStockRoom;
-                        item.keyId = i + 1;
+                        item["keyId"] = i + 1;
                         item.parentIdExpr = 0;
                     }
                 }
-                // getTreeListInstance(this.assetNumberListGridContainer).refresh();
-                // angular.element('#findAssetResult').trigger('click');
-                this.gridInfo.gridData = this.assetNumberListGridData;
                 this.findFormComponent.navigateToListTab();
             }
+        });
+    }
+
+    generateTree(assetNumberListGridData) {
+        this.toolNumbersToIdMap = {};
+        assetNumberListGridData.forEach((row, i) => {
+            row["keyId"] = i + 1;
+            this.toolNumbersToIdMap[row.toolNum] = row.keyId;
+        });
+        assetNumberListGridData.forEach(row => {
+            row["parentIdExpr"] = lodash.get(this.toolNumbersToIdMap, row.testStationNum, 0);
         });
     }
 
@@ -394,7 +416,11 @@ export class AssetNumberFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        let findFormResponse = {
+            "selectedRows": this.selectedRows,
+            "multiSelect": this.multiSelect
+        }
+        this.onOkClicked.emit([findFormResponse]);
         this.findFormComponent.hideFindForm();
     }
 
@@ -404,20 +430,45 @@ export class AssetNumberFindFormComponent implements OnInit {
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
+        this.selectAllOpenStatus();
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, gtData?: any, statusObj?: any, toolRecording?: any) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+
+        this.gtDataReadOnly = false;
+        if (gtData) {
+            this.clearObject.gtype = gtData.gtype;
+            this.clearObject.stockRoom = gtData.stockRoom;
+            this.clearObject.stockRoomList = gtData.stockRoomList;
+            if (gtData.screenName == "specificCalibrationDetail") {
+                this.clearObject.calStandard = undefined;
+            } else {
+                this.clearObject.calStandard = gtData.calStandard ? true : false;
+            }
+            this.gtDataReadOnly = gtData.readOnly;
+            this.isForTransfer = gtData.isForTransfer ? true : false;
+        }
+        let fixedStatusList = [];
+        if (statusObj) {
+            fixedStatusList = statusObj.statusList;
+        }
+        let isToolRecording = false;
+        if (toolRecording) {
+            isToolRecording = true;
+        }
+        this.fixedStatusList = fixedStatusList;
+        this.isToolRecording = isToolRecording;
+        this.initialize();
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return !(this.assetNumberListGridData?.length > 0);
     }
 
     selectAllOpenStatus() {
-        let dataGrid = getGridInstance(this.statusCodeGridContainer);
+        let dataGrid = this.assetStatusDataGrid.getGridInstance();
         if (dataGrid) {
             if (this.toggleBtn) {
                 this.toggleBtn = 0;
@@ -429,30 +480,262 @@ export class AssetNumberFindFormComponent implements OnInit {
         }
     }
 
+    getAssetNumberTreeListConfig() {
+        let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
+        treeListConfig.keyExpr = 'keyId';
+        treeListConfig.columns = this.getAssetNumberListGridColumns();
+        treeListConfig.parentIdExpr = 'parentIdExpr';
+        let onContentReadySuper = treeListConfig.onContentReady;
+        treeListConfig.onContentReady = (e) => {
+            onContentReadySuper(e);
+            let treeList = e.component;
+            if (this.multiSelect) {
+                treeList.option('selection.mode', 'multiple');
+                treeList.option('selection.recursive', true);
+            } else {
+                treeList.option('selection.mode', 'single');
+            }
+            let keys = treeList.getSelectedRowKeys();
+            if (keys.length == 0) {
+                treeList.selectRowsByIndexes([0]);
+                this.selectedRows = treeList.getSelectedRowsData();
+                if (this.multiSelect) {
+                    this.processSelection();
+                }
+            }
+        };
+        treeListConfig.onSelectionChanged = (event) => {
+            this.selectedRows = event.selectedRowsData;
+            if (this.multiSelect) {
+                this.processSelection();
+            }
+        };
+        treeListConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    setTimeout(() => {
+                        this.clickOK();
+                    }, 0);
+                }
+            }
+        };
+        return treeListConfig;
+    }
+
+    processSelection() {
+        let parentList = [];
+        let allTools = [];
+        parentList = this.selectedRows.map(row => row.toolNum);
+        allTools = this.selectedRows.map(row => row.toolNum);
+        while (parentList.length) {
+            let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) 
+                && (parentList.includes(row.testStationNum)));
+            parentList = [];
+            newList.forEach(row=>{
+                this.selectedRows.push(row);
+                parentList.push(row.toolNum);
+                allTools.push(row.toolNum);
+            });
+        }
+    }
+
+    getAssetNumberListGridColumns() {
+        let columns : Array<TipTreeListColumn> = [
+            {
+                "alignment": 'left',
+                "dataField": 'toolNum',
+                "minWidth":  150,
+                "caption":   this.lang.ASSET_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   this.lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   this.lang.STOCK_ROOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "caption":   this.lang.ASSET_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   this.lang.CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   this.lang.STOCK_ROOM_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastCalDate',
+                "dataType":  'date',
+                "caption":   this.lang.DATE_LAST_CALIBRATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'calDueDate',
+                "dataType":  'date',
+                "caption":   this.lang.DATE_NEXT_CALIBRATION_DUE
+            }, {
+                "alignment": 'center',
+                "dataField": 'totalNumUses',
+                "caption":   this.lang.TOTAL_NUMBER_USES
+            }, {
+                "alignment": 'center',
+                "dataField": 'calUses',
+                "caption":   this.lang.CALIBRATION_USES
+            }, {
+                "alignment": 'center',
+                "dataField": 'calIntOrExt',
+                "caption":   this.lang.INTERNAL_OR_EXTERNAL
+            }, {
+                "alignment": 'center',
+                "dataField": 'calStandard',
+                "caption":   this.lang.STANDARD_TOOL_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'manufacturerSn',
+                "caption":   this.lang.MANUFACTURER_SERIAL_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'gtStatusCode',
+                "caption":   this.lang.STATUS_CODE
+            }, {
+                "alignment": 'center',
+                "dataField": 'statusCodeLogin',
+                "caption":   this.lang.STATUS_REVISED_BY
+            }, {
+                "alignment": 'center',
+                "dataField": 'lastCalBy',
+                "caption":   this.lang.LAST_CALIBRATION_BY
+            }, {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   this.lang.PART_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   this.lang.PART_REVISION
+            }, {
+                "alignment": 'center',
+                "dataField": 'fixedAssetNumber',
+                "caption":   this.lang.FIXED_ASSET_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption":   this.lang.PO_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   this.lang.PO_LINE_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'calStatus',
+                "caption":   this.lang.CALIBRATION_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'useAsTstStation',
+                "caption":   this.lang.USE_AS_A_TEST_STATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'vnumber',
+                "caption":   this.lang.CALIBRATION_SUPPLIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owningOrganization',
+                "caption":   this.lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolFamily',
+                "caption":   this.lang.ASSET_FAMILY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   this.lang.SKILL_LEVEL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owningDepartment',
+                "caption":   this.lang.OWNING_DEPARTMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owningContract',
+                "caption":   this.lang.OWNING_CONTACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'custodian',
+                "caption":   this.lang.CUSTODIAN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   this.lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCmnts',
+                "caption":   this.lang.LOCATION_COMMENTS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'modelNum',
+                "caption":   this.lang.MODEL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rangeNum',
+                "caption":   this.lang.RANGE
+            }
+        ];
+        return columns;
+    }
+
+    navigateToTreeListTab() {
+        this.hideQueryTab();
+		this.showListTab();
+    }
+
+    hideQueryTab() {
+		hideTabContent(this.findFormComponent.queryTabElement.nativeElement);
+		removeClassFromElement(this.findFormComponent.queryTabMenuElement.nativeElement, 'active');
+	}
+
+    showListTab() {
+		showTabContent(this.findFormComponent.listTabElement.nativeElement);
+		addClassToElement(this.findFormComponent.listTabMenuElement.nativeElement, 'active');
+	}
+
     openPartNumberFind() {
         this.findFormLoaded.partNumberFindForm = true;
-        this.partNumberFindFormComponent.showFindForm();
-        // openPartNumberFindForm(this, true);
-        // this.timeout(() => {
-            // angular.element('#partNumberQuery').modal('show');
-            // this.hideSubModalEvent('partNumberQuery');
-        // }, 0);
+        setTimeout(() => {
+            this.partNumberFindFormComponent.showFindForm();
+        });
     }
 
     partNumberFindFormGridClickOK ( rows ) {
-        // angular.element( '#partNumberQuery' ).modal( 'hide' );
-        // if (row && row[0].partNumber) {
-        // }
         this.findFormData.partNumber = rows[0].partNumber;
     }
 
     openAssetCategoryFindForm() {
         this.findFormLoaded.assetCategoryFindForm = true;
-        this.assetCategoryFindFormComponent.showFindForm();
-        // this.timeout(() => {
-        //     openAssetCategoryFindForm(this);
-        //     this.hideSubModalEvent('assetCategoryQuery');
-        // }, 0);
+        setTimeout(() => {
+            this.assetCategoryFindFormComponent.showFindForm();
+        });
     }
 
     assetCategoryFindFormGridClickOK(rows) {
@@ -461,67 +744,45 @@ export class AssetNumberFindFormComponent implements OnInit {
 
     openSupplierFindForm () {
         this.findFormLoaded.supplierFindForm = true;
-        this.supplierFindFormComponent.showFindForm();
-        // this.timeout(() => {
-        //     angular.element( '#supplierQuery' ).modal( 'show' );
-        //     openSupplierFindForm(this);
-        //     this.hideSubModalEvent('supplierQuery');
-        // }, 0);
+        setTimeout(() => {
+            this.supplierFindFormComponent.showFindForm();
+        });
     }
 
     supplierFindFormGridClickOK ( rows ) {
-        // angular.element( '#supplierQuery' ).modal( 'hide' );
         this.findFormData.vnumber = rows[0].supplierNumber;
     }
 
     openCustomerFindForm() {
         this.findFormLoaded.customerFindForm = true;
-        this.customerFindFormComponent.showFindForm();
-        // this.timeout(() => {
-        //     angular.element("#customerQuery").modal("show");
-        //     openCustomerFindForm(this);
-        //     this.hideSubModalEvent('customerQuery');
-        // }, 0);
+        setTimeout(() => {
+            this.customerFindFormComponent.showFindForm();
+        });
     }
 
     customerFindFormGridClickOK(rows) {
-        // angular.element("#customerQuery").modal("hide");
-        // if (selectedRow && selectedRow[0].customer) {
-        // }
         this.findFormData.owningOrganization = rows[0]?.customer;
     }
 
     openAssetFamilyFindForm () {
         this.findFormLoaded.assetFamilyFindForm = true;
-        this.assetFamilyFindFormComponent.showFindForm();
-        // this.timeout(() => {
-        //     angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        //     openAssetFamilyFindForm(this);
-        //     this.hideSubModalEvent('assetFamilyQuery');
-        // }, 0);
+        setTimeout(() => {
+            this.assetFamilyFindFormComponent.showFindForm();
+        });
     }
 
     assetFamilyFindFormGridClickOK(rows) {
-        // angular.element( '#assetFamilyQuery' ).modal( 'hide' );
-        // if (rows && rows[0].toolFamily) {
-        // }
         this.findFormData.toolFamily = rows[0].toolFamily;
     }
 
     openStockRoomLocFindForm () {
         this.findFormLoaded.stockRoomLocFindForm = true;
-        this.stockRoomLocFindFormComponent.showFindForm();
-        // this.timeout(() => {
-        //     angular.element( '#stockRoomFamilyQuery' ).modal( 'show' );
-        //     openStockRoomLocFindForm(this);
-        //     this.hideSubModalEvent('stockRoomFamilyQuery');
-        // }, 0);
+        setTimeout(() => {
+            this.stockRoomLocFindFormComponent.showFindForm();
+        }); 
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
-        // angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
-        // if (rows && rows.length > 0) {
-        // }
         this.findFormData.location = rows[0].location;
     }
 }
@@ -541,4 +802,20 @@ type FindFormDataType = {
     owningOrganization?: string;
     isForTransfer?: boolean;
     
+}
+
+type ClearObjectDataType = {
+    gtype?: any;
+    stockRoom?: any;
+    stockRoomList?: any;
+    calStandard?: any;
+}
+
+type FindFormLoadedType = {
+    assetCategoryFindForm?: boolean;
+    supplierFindForm?: boolean;
+    customerFindForm?: boolean;
+    partNumberFindForm?: boolean;
+    assetFamilyFindForm?: boolean;
+    stockRoomLocFindForm?: boolean;
 }
