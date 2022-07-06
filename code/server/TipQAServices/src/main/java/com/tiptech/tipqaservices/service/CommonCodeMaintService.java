@@ -1,4 +1,4 @@
-// LINT_TAG 970D26F15091370CB4348EFD0B8DE47108549CD36910B939C8C2BC6855EB832A
+// LINT_TAG E93BC051396AA01BE9A3544284B091178B69001ADBE2692E6412010F5664F38E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4455,7 +4455,7 @@ public class CommonCodeMaintService {
             gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
             gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
             gtIntervalResponseDTO.setAlwInterQtyPmUpdate(iv.getAlwInterQtyPmUpdate());
-            gtIntervalResponseDTO.setStatus(iv.getRStatus());
+            gtIntervalResponseDTO.setRstatus(iv.getRStatus());
             gtIntervalResponseDTO.setBusinessUnit(iv.getBusinessUnit());
             gtIntervalResponseDTO.setDateRevised(iv.getDateRevised());
             gtIntervalResponseDTO.setRevisedBy(iv.getRevisedBy());
@@ -4489,7 +4489,7 @@ public class CommonCodeMaintService {
         if(req.isIsNew()) {
             gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
                     req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
-                    req.getBusinessUnit(), req.getStatus());
+                    req.getBusinessUnit(), req.getRstatus());
             if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
                 gtInterval.setAlwInterQtyCheckInUpdate("F");
             }
@@ -4527,7 +4527,7 @@ public class CommonCodeMaintService {
     public GtIntervalResponseDTO deleteIntervalType(GtIntervalRequestDTO req) throws Exception {
         GtIntervalResponseDTO response = new GtIntervalResponseDTO();
         
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRstatus())) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GtInterval.class,
                     "intervalType",
@@ -4554,7 +4554,7 @@ public class CommonCodeMaintService {
         if(gtInterval != null) {
             gtInterval.setRevisedBy(userInfo.getLoginId());
             gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
-            gtInterval.setRStatus(req.getStatus());
+            gtInterval.setRStatus(req.getRstatus());
             gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, false);
         }
         return response;
