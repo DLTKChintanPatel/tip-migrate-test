@@ -7,7 +7,7 @@ export interface GtLocationResponseDTO extends BaseDTO {
     stockRoom?: string;
     gtype?: string;
     businessUnit?: string;
-    status?: string;
+    rstatus?: string;
     primaryGtLocationContact?: string;
     secondaryGtLocationContact?: string;
     alternateGtLocationContact?: string;

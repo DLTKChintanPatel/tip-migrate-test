@@ -180,6 +180,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
   STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
 
+  // Stock Room Location List Grid
+  STOCK_ROOM_LOCATION_GRID_CONTAINER ='stockRoomLocationListGridContainer',
+  STOCK_ROOM_LOCATION_GRID_GENERIC_NAME = 'stockRoomLocationListGenericName',
+
   // MD Change Priority
   CHANGE_PRIORITY_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
   CHANGE_PRIORITY_GRID_GENERIC_NAME = 'cmChangePriorityListGenericName',
@@ -270,10 +274,29 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
   SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
 
+  //RSK Potential Areas Of Impact
+  POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer',
+  POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName',
+
   // Skill Level Overrride
   SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER = "skillLevelOverrideListGridContainer",
   SKILL_LEVEL_OVERRIDE_GENERIC_NAME = "skillLevelOverrideGenericName",
 
+  // SM Capability Code
+  CAPABILITY_CODE_GRID_CONTAINER = 'capabilityCodeListGridContainer',
+  CAPABILITY_CODE_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName',
+
+  // SM Qualitative Indicator
+  QUALITATIVE_INDICATOR_GRID_CONTAINER = 'qualitativeIndicatorListGridContainer',
+  QUALITATIVE_INDICATOR_GRID_GENERIC_NAME = 'qualitativeIndicatorListGridGenericName',
+
+  // SM Supplier Type
+  SUPPLIER_TYPE_GRID_CONTAINER = 'supplierTypeListGridContainer',
+  SUPPLIER_TYPE_GRID_GENERIC_NAME = 'supplierTypeList',
+
+  // SM Survey Approval Class
+  SURVEY_APPROVAL_GRID_CONTAINER = 'surveyApprovalListGridContainer',
+  SURVEY_APPROVAL_GRID_GENERIC_NAME = 'surveyApprovalListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

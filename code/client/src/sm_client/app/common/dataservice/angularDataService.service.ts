@@ -437,6 +437,7 @@ import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.mod
 import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
 import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
 import { GtStockRoomResponseDTO } from './dto/gtStockRoomResponseDTO.model';
+import { GtLocationResponseDTO } from './dto/gtLocationResponseDTO.model';
 import { ClauseCodeUpdateResponseDTO } from './dto/clauseCodeUpdateResponseDTO.model';
 import { ClauseCodeUpdateRequestDTO } from './dto/clauseCodeUpdateRequestDTO.model';
 import { ClauseCodeDeleteOrReactivateRequestDTO } from './dto/clauseCodeDeleteOrReactivateRequestDTO.model';
@@ -513,6 +514,17 @@ import { SfeWorkOrderPriorityUpdateRequestDTO } from './dto/sfeWorkOrderPriority
 import { SfeWorkOrderPriorityUpdateResponseDTO } from './dto/sfeWorkOrderPriorityUpdateResponseDTO.model';
 import { SfeWorkOrderPriorityListResponseDTO } from './dto/sfeWorkOrderPriorityListResponseDTO.model';
 import { SfeWorkOrderPriorityListRequestDTO } from './dto/sfeWorkOrderPriorityListRequestDTO.model';
+import { PotentialAreasOfImpactSaveUpdateRequestDTO } from "./dto/potentialAreasOfImpactSaveUpdateRequestDTO.model";
+import { PotentialAreasOfImpactSaveUpdateResponseDTO } from "./dto/potentialAreasOfImpactSaveUpdateResponseDTO.model";
+import { SrQICCodeListingResponseDTO } from "./dto/srQICCodeListingResponseDTO.model";
+import { CodeRequestDTO } from "./dto/codeRequestDTO.model";
+import { CodeCreateRequestDTO } from "./dto/codeCreateRequestDTO.model";
+import { CodeUpdateResponseDTO } from "./dto/codeUpdateResponseDTO.model";
+import { CodeUpdateRequestDTO } from "./dto/codeUpdateRequestDTO.model";
+import { CapabilityCodesListRequestDTO } from "./dto/capabilityCodesListRequestDTO.model";
+import { CapabilityCodesListResponseDTO } from "./dto/capabilityCodesListResponseDTO.model";
+import { SupplierTypeListingResponseDTO } from "./dto/supplierTypeListingResponseDTO.model";
+import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingResponseDTO.model";
 import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
 import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
 
@@ -1368,6 +1380,10 @@ export class AngularDataService {
         return this.doPut<GtLocationResponseListDTO>("cm/getStockRoomLocation", params, hideLoadPanel).pipe(map(response => response.body));
     }
 
+    listStockRoomLocationCM(params: GtLocationRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<GtLocationResponseListDTO>("cm/getStockRoomLocation", params, hideLoadPanel);
+    }
+
     getCaTaskPlanTemplateList(params: CaTaskPlanTemplateListRequestDTO) {
         return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplateList', params).pipe(map(response => response.body));
     }
@@ -1541,6 +1557,10 @@ export class AngularDataService {
         return this.doPut<GtTypeResponseDTO>('cm/getGtType', params).pipe(
             map(response => response.body)
         );
+    }
+
+    getGTTypeListCM(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtType', params)
     }
 
     findCorrectiveAction(params: FindFormCorrectiveActionRequestDTO) {
@@ -1779,6 +1799,14 @@ export class AngularDataService {
 
     deleteStockRoom(params: GtStockRoomRequestDTO) {
         return this.doPut<GtStockRoomResponseDTO>("cm/deleteStockRoom", params);
+    }
+
+    saveUpdateStockRoomLocation(params: GtLocationRequestDTO) {
+        return this.doPut<GtLocationResponseDTO>("cm/saveOrUpdateStockRoomLocation", params);
+    }
+
+    deleteStockRoomLocation(params: GtLocationRequestDTO) {
+        return this.doPut<GtLocationResponseDTO>("cm/deleteStockRoomLocation", params);
     }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
@@ -2088,6 +2116,90 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getSfeWorkOrderPriorityListResult(params: SfeWorkOrderPriorityListRequestDTO) {
         return this.doPut<SfeWorkOrderPriorityListResponseDTO>('cm/getSfeWorkOrderPriorityList', params);
+    }
+
+    updateSaveRskPotentialAreasOfImpactRecord(params : PotentialAreasOfImpactSaveUpdateRequestDTO) {
+        return this.doPut<PotentialAreasOfImpactSaveUpdateResponseDTO>('rsk/saveUpdateRskPotentialAreasOfImpactRecord', params);
+    }
+
+    getQICCodesList(params : CodeRequestDTO) {
+        return this.doPut<SrQICCodeListingResponseDTO>('configuration/qicCodes/list', params);
+    }
+
+    createQICCode(params : CodeCreateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/create', params);
+    }
+
+    updateQICCode(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/update', params);
+    }
+
+    reactivateQICCode(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/reactivate', params);
+    }
+
+    deleteQICCodes(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/delete', params);
+    }
+
+    createCapability(params : CodeCreateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/capability/create', params);
+    }
+
+    getCapabilityCodeList(params : CapabilityCodesListRequestDTO) {
+        return this.doPut<CapabilityCodesListResponseDTO>('cm/getCapabilityCodeList', params);
+    }
+
+    updateCapability(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/capability/update', params);
+    }
+
+    deleteCapability(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/capability/delete', params);
+    }
+
+    reactivateCapability(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/capability/reactivate', params);
+    }
+
+    getSupplierTypeList(params : CodeRequestDTO) {
+        return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
+    }
+
+    createSupplierType(params : CodeCreateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/create', params);
+    }
+
+    updateSupplierType(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/update', params);
+    }
+
+    reactivateSupplierType(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/reactivate', params);
+    }
+
+    deleteSupplierType(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/delete', params);
+    }
+
+    getSurveyApprovalClass(params : CodeRequestDTO ) {
+        return this.doPut<SurveyApprovalListingResponseDTO>('configuration/surveyApproval/list', params);
+    }
+
+    updateSurveyApprovalClass(params : CodeUpdateRequestDTO ) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/update', params);
+    }
+
+    createSurveyApprovalClass(params : CodeCreateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/create', params);
+    }
+
+    reactivateSurveyApprovalClass(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/reactivate', params);
+    }
+
+    deleteSurveyApprovalClass(params : CodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/delete', params);
     }
 
     getGSkillLevelOverrideList(params: GSkillLevelOverrideListRequestDTO) {

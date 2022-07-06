@@ -1,4 +1,4 @@
-// LINT_TAG AC82B849012A0C3720C977D94B3F864AA1D5BC39825F1C313A2E177BDB73E856
+// LINT_TAG F88EDB27B639A67A3F63BE245516443A46B711AB9B5FA77B1EE92292F43CA45F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -41,7 +41,7 @@ import keyword from './keyword/keyword';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 // import stockRoom from './stockRoom/stockRoom';
-import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
+// import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
@@ -69,11 +69,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    capabilityCode.name,
-    qualitativeIndicator.name,
     supplierStatus.name,
-    supplierType.name,
-    surveyApproval.name,
     specificInstruction.name,
     dispositionCode.name,
     standardClosure.name,
@@ -93,7 +89,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     keyword.name,
     industrialSecurityClassification.name,
     // stockRoom.name,
-    stockRoomLocation.name,
+    // stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
     standardText.name,
@@ -108,7 +104,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    potentialAreasOfImpact.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
