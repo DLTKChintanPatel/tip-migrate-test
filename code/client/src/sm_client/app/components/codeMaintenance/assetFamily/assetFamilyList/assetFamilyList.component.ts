@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { GtToolFamilyResponseDTO } from '../../../../common/dataservice/dto/gtToolFamilyResponseDTO.model';
 
 @Component({
 	selector: 'asset-family-list',
@@ -24,7 +24,7 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
     domain: AssetFamilyDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<GtToolFamilyRequestDTO> = {};
+    gridInfo: CodeMaintenanceGridInfo<GtToolFamilyResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetFamilyListService: AssetFamilyListService, dataService: DataService,
@@ -56,7 +56,7 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtToolFamilyRequestDTO, AssetFamilyDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtToolFamilyResponseDTO, AssetFamilyDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.assetFamilyListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -4,23 +4,22 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GtToolFamilyRequestDTO } from '../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { GtToolFamilyResponseDTO } from '../../../common/dataservice/dto/gtToolFamilyResponseDTO.model';
 
 export type AssetFamilyDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolFamilyRequestDTO, AssetFamilyDomainEventTypes> {
+export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolFamilyResponseDTO, AssetFamilyDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (GtToolFamilyRequestDTO) [];
+    currentGridResults: (GtToolFamilyResponseDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: GtToolFamilyRequestDTO;
-    originalGridData: (GtToolFamilyRequestDTO) [];
+    currentSelectedRecord: GtToolFamilyResponseDTO;
+    originalGridData: (GtToolFamilyResponseDTO) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -82,15 +81,15 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: GtToolFamilyRequestDTO[]) {
+    setOriginalGridData(originalGridData: GtToolFamilyResponseDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: GtToolFamilyRequestDTO[]) {
+    setCurrentGridResults(currentGridResults: GtToolFamilyResponseDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: GtToolFamilyRequestDTO) {
+    setCurrentSelectedRecord(currentSelectedRecord: GtToolFamilyResponseDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
