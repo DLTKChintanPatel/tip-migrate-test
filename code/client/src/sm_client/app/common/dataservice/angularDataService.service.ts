@@ -437,6 +437,7 @@ import { EnvironmentListResponseDTO } from './dto/environmentListResponseDTO.mod
 import { EnvironmentUpdateRequestDTO } from './dto/environmentUpdateRequestDTO.model';
 import { EnvironmentUpdateResponseDTO } from './dto/environmentUpdateResponseDTO.model';
 import { GtStockRoomResponseDTO } from './dto/gtStockRoomResponseDTO.model';
+import { GtLocationResponseDTO } from './dto/gtLocationResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1289,6 +1290,10 @@ export class AngularDataService {
         return this.doPut<GtLocationResponseListDTO>("cm/getStockRoomLocation", params, hideLoadPanel).pipe(map(response => response.body));
     }
 
+    listStockRoomLocationCM(params: GtLocationRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<GtLocationResponseListDTO>("cm/getStockRoomLocation", params, hideLoadPanel);
+    }
+
     getCaTaskPlanTemplateList(params: CaTaskPlanTemplateListRequestDTO) {
         return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplateList', params).pipe(map(response => response.body));
     }
@@ -1462,6 +1467,10 @@ export class AngularDataService {
         return this.doPut<GtTypeResponseDTO>('cm/getGtType', params).pipe(
             map(response => response.body)
         );
+    }
+
+    getGTTypeListCM(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtType', params)
     }
 
     findCorrectiveAction(params: FindFormCorrectiveActionRequestDTO) {
@@ -1700,6 +1709,14 @@ export class AngularDataService {
 
     deleteStockRoom(params: GtStockRoomRequestDTO) {
         return this.doPut<GtStockRoomResponseDTO>("cm/deleteStockRoom", params);
+    }
+
+    saveUpdateStockRoomLocation(params: GtLocationRequestDTO) {
+        return this.doPut<GtLocationResponseDTO>("cm/saveOrUpdateStockRoomLocation", params);
+    }
+
+    deleteStockRoomLocation(params: GtLocationRequestDTO) {
+        return this.doPut<GtLocationResponseDTO>("cm/deleteStockRoomLocation", params);
     }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {

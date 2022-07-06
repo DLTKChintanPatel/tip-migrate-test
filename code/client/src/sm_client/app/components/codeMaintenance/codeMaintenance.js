@@ -1,4 +1,4 @@
-// LINT_TAG F0EC6C59D60C40C0F53B702E9F37300830771087ED83F0D328C049115C261D1A
+// LINT_TAG F88EDB27B639A67A3F63BE245516443A46B711AB9B5FA77B1EE92292F43CA45F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -50,7 +50,7 @@ import industrialSecurityClassification from './industrialSecurityClassification
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
 // import stockRoom from './stockRoom/stockRoom';
-import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
+// import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
@@ -118,7 +118,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     intervalType.name,
     procedureCode.name,
     // stockRoom.name,
-    stockRoomLocation.name,
+    // stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
     standardText.name,

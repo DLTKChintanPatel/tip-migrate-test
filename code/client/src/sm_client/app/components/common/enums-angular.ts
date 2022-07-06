@@ -179,6 +179,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT -> Stockroom List Grid
   STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
   STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
+
+  // Stock Room Location List Grid
+  STOCK_ROOM_LOCATION_GRID_CONTAINER ='stockRoomLocationListGridContainer',
+  STOCK_ROOM_LOCATION_GRID_GENERIC_NAME = 'stockRoomLocationListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

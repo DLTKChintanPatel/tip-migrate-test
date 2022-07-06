@@ -37,7 +37,7 @@ import { ProjectModule } from "./project/project.module";
 import { TmJobTypeModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module";
 import { TmPersonnelClassModule } from "../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module";
 import  { TmPersonnelTypeModule} from '../trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module'
-import { TaskCodeModule } from "./taskCode1/taskCode.module";
+import { TaskCodeModule } from "./taskCode/taskCode.module";
 import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscriptionIdentifier.module"
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
@@ -50,6 +50,7 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockroomModule } from './stockroom/stockroom.module';
+import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 
 @NgModule({
   imports: [
@@ -103,6 +104,7 @@ import { StockroomModule } from './stockroom/stockroom.module';
     PreventionControlModule,
     EnvironmentModule,
     StockroomModule,
+    StockRoomLocationModule,
   ],
   entryComponents: []
 })
