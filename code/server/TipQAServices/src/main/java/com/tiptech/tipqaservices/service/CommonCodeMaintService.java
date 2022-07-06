@@ -1,4 +1,4 @@
-// LINT_TAG 3F601B73CDCD98A187AB2056F24E21AADC3EE078602ACB029E7D9EE495C1FB7
+// LINT_TAG B2F5FD6022542FBE7055FB9592F2D5F7FD3E52815F2D435576DEBD410FF7DEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4002,7 +4002,7 @@ public class CommonCodeMaintService {
             gtLocationResponseDTO.setLocationDesc(sr.getLocationDesc());
             gtLocationResponseDTO.setStockRoom(sr.getStockRoom());
             gtLocationResponseDTO.setGtype(sr.getGtype());
-            gtLocationResponseDTO.setStatus(sr.getRStatus());
+            gtLocationResponseDTO.setRStatus(sr.getRStatus());
             gtLocationResponseDTO.setPrimaryGtLocationContact(sr.getPrimaryGtLocationContact());
             gtLocationResponseDTO.setSecondaryGtLocationContact(sr.getSecondaryGtLocationContact());
             gtLocationResponseDTO.setAlternateGtLocationContact(sr.getAlternateGtLocationContact());
@@ -4048,7 +4048,7 @@ public class CommonCodeMaintService {
         if (req.isIsNew()) {
             gtLocation = new GtLocation();
             BeanUtils.copyProperties(req, gtLocation);
-            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setRStatus(req.getRStatus());
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
@@ -4056,13 +4056,13 @@ public class CommonCodeMaintService {
             gtLocation= gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
             String[] ignoreProps = {"gtLocationPk"};
             BeanUtils.copyProperties(req, gtLocation, ignoreProps);
-            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setRStatus(req.getRStatus());
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
         }
         BeanUtils.copyProperties(gtLocation, response);
-        response.setStatus(gtLocation.getRStatus());
+        response.setRStatus(gtLocation.getRStatus());
         
         return response;
     }
@@ -4070,7 +4070,7 @@ public class CommonCodeMaintService {
     public GtLocationResponseDTO deleteStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
 
-        if ("A".equals(req.getStatus())) {
+        if ("A".equals(req.getRStatus())) {
             Map<String, String> propertyMap  = new HashMap<String, String>();
             propertyMap.put("location", req.getLocation());
             propertyMap.put("gtype", req.getGtype());
@@ -4095,7 +4095,7 @@ public class CommonCodeMaintService {
         if(gtLocation != null) {
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());
-            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setRStatus(req.getRStatus());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
         }
         return response;
@@ -5028,7 +5028,7 @@ public class CommonCodeMaintService {
             GtToolFamilyResponseDTO gtToolFamilyResponseDTO = new GtToolFamilyResponseDTO();
 
             gtToolFamilyResponseDTO.setToolFamily(gtToolFam.getToolFamily());
-            gtToolFamilyResponseDTO.setStatus(gtToolFam.getRStatus());
+            gtToolFamilyResponseDTO.setRStatus(gtToolFam.getRStatus());
             gtToolFamilyResponseDTO.setBusinessUnit(gtToolFam.getBusinessUnit());
             gtToolFamilyResponseDTO.setToolFamilyDesc(gtToolFam.getToolFamilyDesc());
             gtToolFamilyResponseDTO.setRevision(gtToolFam.getRevision());
@@ -5093,11 +5093,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtToolFamily gtToolFamily = null;
 
-        if(req.getStatus().equals("I")) {
+        if(req.getRStatus().equals("I")) {
             gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "I", businessUnits);
             gtToolFamily.setRStatus("A");
 
-        } else if(req.getStatus().equals("A")) {
+        } else if(req.getRStatus().equals("A")) {
             long associationCount = gtMasterDAO.getGtMasterAssociatedWithToolFamily(req.getToolFamily());
             if (associationCount > 0) {
                 response.setMessage("CANNOT_DELETE_ASSET_FAMILY");

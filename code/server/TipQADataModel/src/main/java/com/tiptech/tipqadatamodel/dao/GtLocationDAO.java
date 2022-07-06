@@ -1,4 +1,4 @@
-// LINT_TAG F301F155269A8EE7C3ACC09201C1897311C8154C0738F7DAB575E68D49606DA6
+// LINT_TAG E8F521883812A85975567BC57A1AAC5536D7497DC96CB5C928B1B4C9F0E52898
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,8 +106,8 @@ public class GtLocationDAO extends BaseDAO{
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
-        if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+        if(!StringHelper.isNullorEmpty(req.getRStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
         }
         cr.addOrder(Order.asc("location"));
         List<GtLocation> list = cr.list();

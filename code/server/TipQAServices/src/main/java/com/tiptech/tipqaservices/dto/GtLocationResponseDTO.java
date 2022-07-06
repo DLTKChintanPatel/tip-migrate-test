@@ -1,4 +1,4 @@
-// LINT_TAG 28AFD7DCFE4D368CA2DDED0901B9358E347B5BC2593D1187389360AABC9C0D38
+// LINT_TAG FD6A2C3F033DF7EB07D87390F138501CCF91268C18BF878F2EF4E00FD95A73DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,7 @@ public class GtLocationResponseDTO extends BaseDTO {
     private String stockRoom;
     private String gtype;
     private String businessUnit;
-    private String status;
+    private String RStatus;
     private String primaryGtLocationContact;
     private String secondaryGtLocationContact;
     private String alternateGtLocationContact;
@@ -90,12 +90,12 @@ public class GtLocationResponseDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getStatus() {
-        return status;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
     
     
