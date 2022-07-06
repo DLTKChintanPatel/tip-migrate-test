@@ -63,6 +63,7 @@ import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollo
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 
 @NgModule({
   imports: [
@@ -130,6 +131,7 @@ TmSkillClassificationModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
+    TmEscalationModule,
   ],
   entryComponents: []
 })

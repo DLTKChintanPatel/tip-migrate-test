@@ -233,6 +233,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TM > Training Type
   TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
   TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
+
+  //TM > Escalation
+  TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
+  TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

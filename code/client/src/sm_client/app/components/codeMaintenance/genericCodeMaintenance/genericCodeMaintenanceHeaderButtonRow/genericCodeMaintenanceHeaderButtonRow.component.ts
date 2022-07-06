@@ -18,6 +18,7 @@ import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
+    @Input() fromEscalation: boolean = false;
     
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
