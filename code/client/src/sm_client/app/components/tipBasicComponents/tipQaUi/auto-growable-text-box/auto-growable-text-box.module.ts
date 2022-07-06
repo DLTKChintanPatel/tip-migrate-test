@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { AutoGrowableTextBoxComponent } from "./autoGrowableTextBox.component";
+import { AutoGrowableTextBoxComponent } from "./auto-growable-text-box.component";
 
 @NgModule({
     imports: [
