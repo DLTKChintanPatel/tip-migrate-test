@@ -1,66 +1,48 @@
-<div class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}">{{vm.vari[0].INTERVAL_TYPE}}</label>
-                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.intervalType"
-                    capitalize="true" id="intervalType" name="intervalType" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL_TYPE, 'Interval_Type', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:1')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:2')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="row equal-margin form-group-checkbox">
-                        <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                            ng-model="vm.domain.queryData.alwInterQtyCheckInUpdate"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:3')" ></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
-                    </div>
-                    <div class="row equal-margin form-group-checkbox">
-                        <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                            ng-model="vm.domain.queryData.alwInterQtyPmUpdate"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:4')"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].INTERVAL_TYPE}}">{{vari[0].INTERVAL_TYPE}}</label>
+                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.intervalType"
+                            capitalize="true" id="intervalType" name="intervalType" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].INTERVAL_TYPE, 'Interval_Type', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:1')" >
                     </div>
                 </div>
-
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:2')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="row equal-margin form-group-checkbox">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="alwInterQtyCheckInUpdate" name="alwInterQtyCheckInUpdate" [(value)]="domain.queryData.alwInterQtyCheckInUpdate" text={{vari[0].ALW_CUR_INTR_CHK_SCR}}
+                                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:3')"></dx-check-box>
+                            </div>
+                            <div class="row equal-margin form-group-checkbox">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="alwInterQtyPmUpdate" name="alwInterQtyPmUpdate" [(value)]="domain.queryData.alwInterQtyPmUpdate" text={{vari[0].ALW_CUR_INTR_PM_SCR}}
+                                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:4')"></dx-check-box>
+                            </div>
+                        </div>
+        
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="modal" id="warningMessIntervalTypeQuery" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

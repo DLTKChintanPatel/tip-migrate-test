@@ -1,32 +1,28 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>
-                </label>
-                <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].MANUFACTURER_SITE}}</label>
+                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.manufactureSite" maxlength='30'  name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].MANUFACTURER_SITE, 'Manufacturing_Site', '3aa386835bc5765d57f0261719405624d3633f1b17962de34edeaa690af58432:0')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.manufactureSiteDesc"
+                           maxlength='60'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '3aa386835bc5765d57f0261719405624d3633f1b17962de34edeaa690af58432:1')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].MANUFACTURER_SITE}}</label>
-                <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.manufactureSite" maxlength='30'  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER_SITE, 'Manufacturing_Site', '3aa386835bc5765d57f0261719405624d3633f1b17962de34edeaa690af58432:0')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.manufactureSiteDesc"
-                    maxlength='60'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '3aa386835bc5765d57f0261719405624d3633f1b17962de34edeaa690af58432:1')" />
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

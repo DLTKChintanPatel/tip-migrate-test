@@ -8,6 +8,7 @@ export interface ChSource extends BaseInterface {
      businessUnit?: string;
      sourceDesc?: string;
      RStatus?: string;
+     rstatus?: string;
      dateRevised?: Date;
      revisedBy?: string;
 }

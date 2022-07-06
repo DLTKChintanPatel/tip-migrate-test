@@ -1,32 +1,28 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].CAPABILITY_CODE}}</label>
+                    <input type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.statusCode" name="none" capitalize="true" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].CAPABILITY_CODE, 'Capability', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.statusDesc"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:2')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAPABILITY_CODE}}">{{vm.vari[0].CAPABILITY_CODE}}</label>
-                <input type="text" maxlength="6" class="form-control uppercase" ng-model="vm.domain.queryData.statusCode" name="none" capitalize="true" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].CAPABILITY_CODE, 'Capability', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:1')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.statusDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:2')" />
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

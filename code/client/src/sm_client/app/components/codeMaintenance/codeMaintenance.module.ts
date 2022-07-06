@@ -51,6 +51,34 @@ import { PreventionControlModule } from "./PreventionControl/preventionControl.m
 import { EnvironmentModule } from './environment/environment.module';
 import { StockroomModule } from './stockroom/stockroom.module';
 import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
+import { EventLocationModule } from "./eventLocation/eventLocation.module";
+import { ChangePriorityModule } from "./changePriority/changePriority.module";
+import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
+import { SourceCodeModule } from "./sourceCode/sourceCode.module";
+import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
+import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
+import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
+import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
+import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
+import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
+import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
+import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
+import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
+import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
+import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
+import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
+import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
+import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
+import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
+import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
+import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
+import { SupplierTypeModule } from "./supplierType/supplierType.module";
+import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
+
 
 @NgModule({
   imports: [
@@ -105,6 +133,34 @@ import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.m
     EnvironmentModule,
     StockroomModule,
     StockRoomLocationModule,
+    PreventionControlModule,
+    ChangePriorityModule,
+    EventLocationModule,
+    ManufacturerSiteModule,
+    SourceCodeModule,
+    CaHumanFactoryCategoryModule,
+    CostWorkTypeModule,
+    AssetLimitationModule,
+    FederalSupplyClassificationModule,
+    TmSkillClassificationModule,
+    TmSurveyFollowUpFreqModule,
+    TmTrainingMethodModule,
+    TmRoomSetupModule,
+    TmTrainingTypeModule,
+ ChangeDispositionModule,
+    AssetCategoryModule,
+    AssetClassificationModule,
+    AssetCriticalityCodeModule,
+    FederalSupplyCodeModule,
+IntervalTypeModule,
+    ProcedureCodeModule,
+    TmEscalationModule,
+    SfeWorkOrderPriority1Module,
+    PotentialAreasOfImpactModule,
+    CapabilityCodeModule,
+    QualitativeIndicatorModule,
+    SupplierTypeModule,
+    SurveyApprovalModule,
   ],
   entryComponents: []
 })

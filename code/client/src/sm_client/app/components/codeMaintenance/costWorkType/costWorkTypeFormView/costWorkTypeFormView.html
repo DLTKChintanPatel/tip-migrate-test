@@ -1,37 +1,40 @@
-<div id="reporting" class="white-bk" style="padding:20px">
-    <div class="row equal-margin">
-        <div class="col-sm-2">
-            <label>{{vm.vari[0].COST_WORK_TYPE}}</label>
-            <input type="text" maxlength="10" class="form-control" ng-model="vm.record.costWorkType" ng-disabled="!vm.domain.newRecord || vm.domain.isScreenReadOnly"
-            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COST_WORK_TYPE, 'Cost_Work_Type', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:0')"/>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class="white-bk" style="padding:20px">
+        <div class="row equal-margin">
+            <div class="col-sm-2">
+                <label>{{vari[0].COST_WORK_TYPE}}</label>
+                <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.costWorkType" [disabled]="!domain.newRecord || readOnly"
+                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COST_WORK_TYPE, 'Cost_Work_Type', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:0')"/>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.costWorkTypeDesc" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                autocomplete="off" name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:1')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:2')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:3')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="record.dateRevised" readonly name="none"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:4')" />
+            </div>
         </div>
     </div>
-    <div class="row equal-margin">
-        <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.costWorkTypeDesc" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.dataModified()"
-            autocomplete="off" name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:1')" />
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:2')" />
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-6 col-sm-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.record.revisedBy" readonly name="none"
-            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:3')" />
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-6 col-sm-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '08ab6df1f2b9f18e332d54acfda20a3b2a5a2dcf2f4189750354a91d5ab180be:4')" />
-        </div>
-    </div>
-</div>
+</tip-code-maintenance-form-view>

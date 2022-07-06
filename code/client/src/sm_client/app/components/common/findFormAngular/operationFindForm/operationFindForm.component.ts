@@ -23,7 +23,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 
 export class OperationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Input() lookupParams: any;
+    @Input() lookupParams: any = {  "appliesTo": "NC" };
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
