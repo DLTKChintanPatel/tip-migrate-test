@@ -72,6 +72,11 @@ import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
+import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
+import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
+import { SupplierTypeModule } from "./supplierType/supplierType.module";
+import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
 
 
 @NgModule({
@@ -149,6 +154,11 @@ IntervalTypeModule,
     ProcedureCodeModule,
     TmEscalationModule,
     SfeWorkOrderPriority1Module,
+    PotentialAreasOfImpactModule,
+    CapabilityCodeModule,
+    QualitativeIndicatorModule,
+    SupplierTypeModule,
+    SurveyApprovalModule,
   ],
   entryComponents: []
 })

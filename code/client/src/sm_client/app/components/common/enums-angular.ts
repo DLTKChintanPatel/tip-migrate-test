@@ -270,7 +270,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
   SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
 
+  //RSK Potential Areas Of Impact
+  POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer',
+  POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName',
 
+  // SM Capability Code
+  CAPABILITY_CODE_GRID_CONTAINER = 'capabilityCodeListGridContainer',
+  CAPABILITY_CODE_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName',
+
+  // SM Qualitative Indicator
+  QUALITATIVE_INDICATOR_GRID_CONTAINER = 'qualitativeIndicatorListGridContainer',
+  QUALITATIVE_INDICATOR_GRID_GENERIC_NAME = 'qualitativeIndicatorListGridGenericName',
+
+  // SM Supplier Type
+  SUPPLIER_TYPE_GRID_CONTAINER = 'supplierTypeListGridContainer',
+  SUPPLIER_TYPE_GRID_GENERIC_NAME = 'supplierTypeList',
+
+  // SM Survey Approval Class
+  SURVEY_APPROVAL_GRID_CONTAINER = 'surveyApprovalListGridContainer',
+  SURVEY_APPROVAL_GRID_GENERIC_NAME = 'surveyApprovalListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

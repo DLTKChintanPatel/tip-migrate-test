@@ -1,41 +1,44 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-4 col-sm-6">
-            <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].POTENTIAL_AREAS_OF_IMPACT}}">{{vm.vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
-                <input type="text" class="form-control"
-                    ng-readonly="vm.domain.screenIsViewOnly || (vm.domain.currentSelectedRecord && !vm.domain.isNew && (vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.currentSelectedRecord.RStatus == 'I'))"
-                    ng-model="vm.segmentRecord.potAreaOfImpactName"
-                    maxlength="50" ng-change="vm.dataModified();" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].POTENTIAL_AREAS_OF_IMPACT, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >
-            </div>
-
-            <div class="equal-margin form-group"></div>
-            <div class="row">
-                <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-4 col-sm-6">
+                <div class="equal-margin form-group">
+                    <label class="wrap-lablel">{{vari[0].POTENTIAL_AREAS_OF_IMPACT}}</label>
+                    <input type="text" class="form-control"
+                           [disabled]="isPotImpactFieldDisabled()"
+                           [(ngModel)]="record.potAreaOfImpactName"
+                           maxlength="50" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited();" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].POTENTIAL_AREAS_OF_IMPACT, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.revisedBy" readonly name="none"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
+
+                <div class="equal-margin form-group"></div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.dateRevised" readonly name="none"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                            <input type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
+                                   (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                            <input type="text" class="form-control input-sm" [(ngModel)]="record.dateRevised" readonly name="none"
+                                   (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</tip-code-maintenance-form-view>

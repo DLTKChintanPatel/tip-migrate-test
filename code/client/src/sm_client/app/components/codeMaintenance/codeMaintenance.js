@@ -1,4 +1,4 @@
-// LINT_TAG AC82B849012A0C3720C977D94B3F864AA1D5BC39825F1C313A2E177BDB73E856
+// LINT_TAG 44B11071B7D9AE0A9C9EA150B67ED4FCD94D038DD44EA754D6EBD9D1612F58C0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -69,11 +69,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    capabilityCode.name,
-    qualitativeIndicator.name,
     supplierStatus.name,
-    supplierType.name,
-    surveyApproval.name,
     specificInstruction.name,
     dispositionCode.name,
     standardClosure.name,
@@ -108,7 +104,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // productGroup.name,
     popupCodeSetup.name,
     assetFamily.name,
-    potentialAreasOfImpact.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
