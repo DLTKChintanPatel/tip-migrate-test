@@ -1,0 +1,76 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {IndustrialSecurityClassificationDomain} from './industrialSecurityClassification.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { IndustrialSecurityClassificationService } from './industrialSecurityClassification.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'asset-classification',
+    templateUrl: './industrialSecurityClassification.html'
+  })
+export class IndustrialSecurityClassification extends BaseComponentController implements OnInit, OnDestroy{
+    dataService: DataService;
+    vari: any[];
+    domain: IndustrialSecurityClassificationDomain;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(private industrialSecurityClassificationService: IndustrialSecurityClassificationService, dataService: DataService,
+        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("industrialSecurityClassification", dataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        this.domain = industrialSecurityClassificationDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+    
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params = {
+            "isNew":                  false,
+            "businessUnit":           this.userData.businessUnit,
+            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
+            "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
+            "status":                 isReactivating ? "A" : "I",
+        };
+        this.industrialSecurityClassificationService.deleteIndustrialSecurityClassification(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                }
+            });
+    }
+}

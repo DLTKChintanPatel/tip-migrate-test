@@ -71,6 +71,7 @@ import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.m
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { StandardClosureModule } from "./standardClosure/standardClosure.module";
+import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
 
 @NgModule({
   imports: [
@@ -146,6 +147,7 @@ import { StandardClosureModule } from "./standardClosure/standardClosure.module"
 IntervalTypeModule,
     ProcedureCodeModule,
     StandardClosureModule,
+    IndustrialSecurityClassificationModule,
   ],
   entryComponents: []
 })

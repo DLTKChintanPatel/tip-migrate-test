@@ -38,7 +38,8 @@ import keyword from './keyword/keyword';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
+import intervalType from './intervalType/intervalType';
+import procedureCode from './procedureCode/procedureCode';
 // import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
@@ -93,7 +94,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     exportLicense.name,
     assetStatus.name,
     keyword.name,
-    industrialSecurityClassification.name,
+    intervalType.name,
+    procedureCode.name,
     // stockRoom.name,
     stockRoomLocation.name,
     repair.name,
