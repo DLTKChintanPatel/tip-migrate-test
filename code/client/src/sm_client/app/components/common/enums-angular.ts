@@ -270,6 +270,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
   SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
 
+  // Skill Level Overrride
+  SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER = "skillLevelOverrideListGridContainer",
+  SKILL_LEVEL_OVERRIDE_GENERIC_NAME = "skillLevelOverrideGenericName",
 
 }
 

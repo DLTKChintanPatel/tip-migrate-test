@@ -513,6 +513,8 @@ import { SfeWorkOrderPriorityUpdateRequestDTO } from './dto/sfeWorkOrderPriority
 import { SfeWorkOrderPriorityUpdateResponseDTO } from './dto/sfeWorkOrderPriorityUpdateResponseDTO.model';
 import { SfeWorkOrderPriorityListResponseDTO } from './dto/sfeWorkOrderPriorityListResponseDTO.model';
 import { SfeWorkOrderPriorityListRequestDTO } from './dto/sfeWorkOrderPriorityListRequestDTO.model';
+import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
+import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2088,6 +2090,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SfeWorkOrderPriorityListResponseDTO>('cm/getSfeWorkOrderPriorityList', params);
     }
 
+    getGSkillLevelOverrideList(params: GSkillLevelOverrideListRequestDTO) {
+        return this.doPut<GSkillLevelOverrideListResponseDTO>('cm/getGSkillLevelOverrideList', params);
+    }
 }
 
 
