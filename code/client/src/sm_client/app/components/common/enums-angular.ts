@@ -237,6 +237,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TM > Escalation
   TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
   TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName',
+
+  //SFE > Sfe Work Oder Priority
+  SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
+  SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

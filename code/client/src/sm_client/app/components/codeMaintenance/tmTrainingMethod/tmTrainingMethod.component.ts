@@ -81,7 +81,7 @@ export class TmTrainingMethod extends BaseComponentController implements OnInit,
         this.dataService.saveUpdateTmTrainingMethod( params )
             .then( data => {
                 if ( data.data.message ) {
-                  this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                  this.messageDialogBoxService.show(data.data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();
                 }

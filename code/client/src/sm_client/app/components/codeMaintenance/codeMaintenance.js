@@ -1,4 +1,4 @@
-// LINT_TAG A7B781CDA46E6F1631D4455E4C22DD09E0A8A88D0ADC327D0DCCAFD34E8E38F0
+// LINT_TAG B57536CEF4A627FCD8AE3BF1DC3011CA040C9974CFA35C041A0904D29F70E802
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -64,10 +64,8 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
 import repairOrder from './repairOrder/repairOrder';
-import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
-import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 import changeDisposition from './changeDisposition/changeDisposition';
 
@@ -81,13 +79,11 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.bootstrap',
     messageDialogBox.name,
     capabilityCode.name,
-    sfeWorkOrderPriority.name,
     qualitativeIndicator.name,
     supplierStatus.name,
     supplierType.name,
     surveyApproval.name,
     specificInstruction.name,
-    // binLocation.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,

@@ -494,6 +494,10 @@ import { TrainingTypeUpdateResponseDTO } from './dto/trainingTypeUpdateResponseD
 import { TmEscalationRequestDTO } from './dto/tmEscalationRequestDTO.model';
 import { TmEscalationResponseDTO } from './dto/tmEscalationResponseDTO.model';
 import { TmEscalationUpdateRequestDTO } from './dto/tmEscalationUpdateRequestDTO.model';
+import { SfeWorkOrderPriorityUpdateRequestDTO } from './dto/sfeWorkOrderPriorityUpdateRequestDTO.model';
+import { SfeWorkOrderPriorityUpdateResponseDTO } from './dto/sfeWorkOrderPriorityUpdateResponseDTO.model';
+import { SfeWorkOrderPriorityListResponseDTO } from './dto/sfeWorkOrderPriorityListResponseDTO.model';
+import { SfeWorkOrderPriorityListRequestDTO } from './dto/sfeWorkOrderPriorityListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1994,6 +1998,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
         return this.doPut<BaseDTO>('tm/updateTmEscalation', params);
+    }
+
+    saveOrUpdateSfeWorkOrderPriority(params: SfeWorkOrderPriorityUpdateRequestDTO) {
+        return this.doPut<SfeWorkOrderPriorityUpdateResponseDTO>('cm/saveOrUpdateSfeWorkOrderPriority', params);
+    }
+
+    getSfeWorkOrderPriorityListResult(params: SfeWorkOrderPriorityListRequestDTO) {
+        return this.doPut<SfeWorkOrderPriorityListResponseDTO>('cm/getSfeWorkOrderPriorityList', params);
     }
 }
 

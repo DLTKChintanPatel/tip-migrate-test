@@ -64,6 +64,7 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
+import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
 
 @NgModule({
   imports: [
@@ -132,6 +133,7 @@ TmSkillClassificationModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
     TmEscalationModule,
+    SfeWorkOrderPriority1Module,
   ],
   entryComponents: []
 })

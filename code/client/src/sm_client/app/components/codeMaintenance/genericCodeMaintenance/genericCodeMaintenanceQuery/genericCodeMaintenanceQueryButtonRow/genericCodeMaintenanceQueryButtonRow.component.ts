@@ -16,6 +16,7 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
     @Input() showActiveCheckBox: boolean = true;
+    @Input() showChildQueryCheckBox: boolean = true;
     
     @Output() onQuery = new EventEmitter();
 
