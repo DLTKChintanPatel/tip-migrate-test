@@ -262,6 +262,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
   PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
 
+  // NC > Standard Closure
+  STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
+  STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",
 }
 
 export enum MESSAGE_DIALOG_BOX {

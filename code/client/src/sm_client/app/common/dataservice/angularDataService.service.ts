@@ -509,6 +509,10 @@ import { GtIntervalRequestDTO } from './dto/gtIntervalRequestDTO.model';
 import { GtIntervalResponseListDTO } from './dto/gtIntervalResponseListDTO.model';
 import { GtIntervalResponseDTO } from './dto/gtIntervalResponseDTO.model';
 import { GtCommCodeReponseDTO } from './dto/gtCommCodeReponseDTO.model';
+import { StandardClosureListRequestDTO } from './dto/standardClosureListRequestDTO.model';
+import { StandardClosureListResponseDTO } from './dto/standardClosureListResponseDTO.model';
+import { StandardClosureUpdateRequestDTO } from './dto/standardClosureUpdateRequestDTO.model';
+import { StandardClosureUpdateResponseDTO } from './dto/standardClosureUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2075,6 +2079,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
+    }
+
+    saveUpdateStandardClosure(params: StandardClosureUpdateRequestDTO) {
+        return this.doPut<StandardClosureUpdateResponseDTO>('cm/updateSaveStandardClosure', params);
+    }
+
+    getStandardClosureList(params: StandardClosureListRequestDTO) {
+        return this.doPut<StandardClosureListResponseDTO>('cm/getStandardClosureList', params);
     }
 }
 
