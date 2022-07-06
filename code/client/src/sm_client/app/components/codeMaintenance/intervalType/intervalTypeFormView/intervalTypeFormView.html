@@ -1,89 +1,74 @@
-<div class="white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}">{{vm.vari[0].INTERVAL_TYPE}}</label>
-                <span class="required" ng-show="vm.domain.newRecord">*</span>
-		        <input type="text" maxlength="10" id="intervalType" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"  class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.intervalType" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="intervalType" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL_TYPE, 'Interval_Type', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:0')">
-            </div>
-        </div>
-    </div>
-    <fieldset ng-disabled="!vm.domain.newRecord && vm.isScreenDisable()">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.intervalDesc" ng-change="vm.domain.recordIsEdited()"
-                        id="intervalDesc" name="intervalDesc" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:1')">
+                    <label class="wrap-lablel" attr.title="{{vari[0].INTERVAL_TYPE}}">{{vari[0].INTERVAL_TYPE}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="10" id="intervalType" [disabled]="readOnly || record.rstatus == 'I' || domain.newRecord != true"  class="form-control" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.intervalType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="intervalType" autocomplete="off" (focus)="helpModalListener(vari[0].INTERVAL_TYPE, 'Interval_Type', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:0')">
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-6">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:2')">
-                </div>
-            </div>
-        </div>
-        <div class="row">
+        <fieldset [disabled]="!domain.newRecord && readOnly">
+            <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <div class="col-xs-12 col-sm-12 col-md-12">
-                                <div class="row equal-margin form-group-checkbox">
-                                        <!-- <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                            ng-model="vm.record.alwInterQtyCheckInUpdate" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label> -->
-                                        <label>
-                                            <input type="checkbox" id="alwInterQtyCheckInUpdate" ng-model="vm.record.alwInterQtyCheckInUpdate" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:3')">
-                                            {{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}
-                                        </label>
-                                    </div>
-                                    <div class="row equal-margin form-group-checkbox">
-                                            <!-- <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                                ng-model="vm.record.alwInterQtyPmUpdate" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label> -->
-                                            <label>
-                                                <input type="checkbox" id="alwInterQtyPmUpdate" ng-model="vm.record.alwInterQtyPmUpdate" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:4')">
-                                                {{vm.vari[0].ALW_CUR_INTR_PM_SCR}}
-                                            </label>
-                                        </div>
-                        </div>
-    
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="record.intervalDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            id="intervalDesc" name="intervalDesc" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:1')">
                     </div>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-6 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:5')" >
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:6')" >
+                        <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:2')">
                     </div>
                 </div>
             </div>
-    </fieldset>
-</div>
-<div class="modal" id="warningMessIntervalTypeFormView" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="warningMessOkClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
+            <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                    <div class="row equal-margin form-group-checkbox">
+                                            <label>
+                                                <input type="checkbox" id="alwInterQtyCheckInUpdate" [(ngModel)]="record.alwInterQtyCheckInUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:3')">
+                                                {{vari[0].ALW_CUR_INTR_CHK_SCR}}
+                                            </label>
+                                        </div>
+                                        <div class="row equal-margin form-group-checkbox">
+                                                <label>
+                                                    <input type="checkbox" id="alwInterQtyPmUpdate" [(ngModel)]="record.alwInterQtyPmUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:4')">
+                                                    {{vari[0].ALW_CUR_INTR_PM_SCR}}
+                                                </label>
+                                            </div>
+                            </div>
+        
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:5')" >
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="record.dateRevised" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:6')" >
+                        </div>
+                    </div>
+                </div>
+        </fieldset>
     </div>
-</div>
+</tip-code-maintenance-form-view>

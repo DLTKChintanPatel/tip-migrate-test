@@ -68,6 +68,8 @@ import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 
 @NgModule({
   imports: [
@@ -130,7 +132,7 @@ import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.m
     CostWorkTypeModule,
     AssetLimitationModule,
     FederalSupplyClassificationModule,
-TmSkillClassificationModule,
+    TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
@@ -140,6 +142,8 @@ TmSkillClassificationModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
+IntervalTypeModule,
+    ProcedureCodeModule,
   ],
   entryComponents: []
 })
