@@ -262,6 +262,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
   PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
 
+  // Repair action
+  REPAIR_GRID_CONTAINER = "repairGridContainer",
+  REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

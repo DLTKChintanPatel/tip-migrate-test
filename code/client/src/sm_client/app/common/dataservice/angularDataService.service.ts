@@ -509,6 +509,9 @@ import { GtIntervalRequestDTO } from './dto/gtIntervalRequestDTO.model';
 import { GtIntervalResponseListDTO } from './dto/gtIntervalResponseListDTO.model';
 import { GtIntervalResponseDTO } from './dto/gtIntervalResponseDTO.model';
 import { GtCommCodeReponseDTO } from './dto/gtCommCodeReponseDTO.model';
+import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
+import { GtRepairCdResponseListDTO } from './dto/gtRepairCdResponseListDTO.model';
+import { GtRepairCdResponseDTO } from './dto/gtRepairCdResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2075,6 +2078,17 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
+    }
+
+    listRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseListDTO>("cm/getRepair", params);
+    }
+    saveUpdateRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseDTO>("cm/saveOrUpdateRepair", params);
+    }
+
+    deleteRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseDTO>("cm/deleteRepair", params);
     }
 }
 

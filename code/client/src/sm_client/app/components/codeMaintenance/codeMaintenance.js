@@ -1,4 +1,4 @@
-// LINT_TAG AC82B849012A0C3720C977D94B3F864AA1D5BC39825F1C313A2E177BDB73E856
+// LINT_TAG D3006FF2B20CF307BA60D973F227A5606F2154D2DE694D773113D89A350298EB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -42,7 +42,6 @@ import keyword from './keyword/keyword';
 import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 // import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
-import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
@@ -98,7 +97,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     industrialSecurityClassification.name,
     // stockRoom.name,
     stockRoomLocation.name,
-    repair.name,
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,

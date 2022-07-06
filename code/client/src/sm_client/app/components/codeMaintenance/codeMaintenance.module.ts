@@ -70,6 +70,7 @@ import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCritical
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
+import { RepairModule } from "./repair/repair.module";
 
 @NgModule({
   imports: [
@@ -144,6 +145,7 @@ import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
     FederalSupplyCodeModule,
 IntervalTypeModule,
     ProcedureCodeModule,
+    RepairModule,
   ],
   entryComponents: []
 })
