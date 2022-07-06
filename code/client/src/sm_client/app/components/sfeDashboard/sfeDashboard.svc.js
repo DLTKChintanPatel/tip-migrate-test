@@ -1,4 +1,4 @@
-// LINT_TAG A22B9F286C9622BF961B26155ACA6404CF1A4F2F78088BE2B020DD2230A8C2A8
+// LINT_TAG 183F3B6FF8BA37C00527A398F611A155E8B88F3A7ABEC59BB7F0F4DB9BF5E780
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -140,7 +140,18 @@ class SfeDashboardService  {
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
                 }
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockOff',
+                "dataType":  'Date',
+                "caption":   lang.CLOCK_OFF,
+            },
         ];
         return columns;
     }
@@ -223,7 +234,12 @@ class SfeDashboardService  {
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
                 }
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
 
         ];
         return columns;
@@ -300,6 +316,12 @@ class SfeDashboardService  {
                 "dataField": 'classScheduledDate',
                 "dataType":  'date',
                 "caption":   lang.CLASS_SCHEDULED_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateSkillExtended',
+                "dataType":  'date',
+                "caption":   lang.DATE_SKILL_EXTENDED
             }
         ];
         return columns;
