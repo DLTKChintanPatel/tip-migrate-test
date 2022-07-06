@@ -63,8 +63,16 @@ import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollo
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
+import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
+import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
+import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
+import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+
 
 @NgModule({
   imports: [
@@ -127,11 +135,18 @@ import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrde
     CostWorkTypeModule,
     AssetLimitationModule,
     FederalSupplyClassificationModule,
-TmSkillClassificationModule,
+    TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
+ ChangeDispositionModule,
+    AssetCategoryModule,
+    AssetClassificationModule,
+    AssetCriticalityCodeModule,
+    FederalSupplyCodeModule,
+IntervalTypeModule,
+    ProcedureCodeModule,
     TmEscalationModule,
     SfeWorkOrderPriority1Module,
   ],

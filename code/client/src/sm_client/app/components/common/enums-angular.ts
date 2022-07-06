@@ -233,6 +233,34 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TM > Training Type
   TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
   TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
+ //CM > Change Disposition grid
+  CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
+  CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
+  
+  // GT > Asset Category
+  ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName",
+  ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer",
+
+  // GT > Asset Classification action
+  ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName",
+  ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer",
+
+  // GT > Asset Criticality Code list grid
+  ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName",
+  ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer",
+
+  // GT > Federal Supply Code list grid
+  FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
+  FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
+ //GT > Interval Type
+  INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
+  INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
+
+
+  // procedure Code action
+  PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
+  PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
+
 
   //TM > Escalation
   TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
@@ -241,6 +269,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SFE > Sfe Work Oder Priority
   SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
   SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
+
 
 }
 
