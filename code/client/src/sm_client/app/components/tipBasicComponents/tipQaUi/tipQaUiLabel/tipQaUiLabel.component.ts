@@ -11,7 +11,6 @@ import { TipQaUiElement } from '../tipqaUi.types';
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
-    // @Output() elementChange = new EventEmitter();
     @Input() parentSelector: string;
     @Input() lang: Map<string, string>;
     @Input() siblingSelectorToNegate: string;

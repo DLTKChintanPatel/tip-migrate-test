@@ -1507,7 +1507,8 @@
 	</div>
 </div>
 
-
+<!-- Data Segment: receiverInterface
+-->
 <div *ngIf="element.elementType == 'receiverInterface' && !element.embeddedHtml" [hidden]="!element.isVisible">
     <div class="row has-feedback">
         <div class="col-sm-12">
@@ -1550,28 +1551,30 @@
     </div>
 </div>
 
-<!-- <div *ngIf="element.elementType == 'tipDate' && !element.embeddedHtml" [hidden]="!element.isVisible">
+<div *ngIf="element.elementType == 'tipDate' && !element.embeddedHtml" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<tipqa-ui-label element="element" lang="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
 			<tip-date-field 
-			input-id="{{element.id}}"
+			inputId="{{element.id}}"
 			type="date"
 			max="{{element.max || '2999-12-31'}}"
 			min="{{element.min ||'1753-01-01'}}"
-			[(ngModel)]="element.dataSource[element.bindValue]"
+			[(value)]="element.dataSource[element.bindValue]"
 			(click)="element.ngClickEvent(element)"
-			class-name="form-control" 
+			className="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
-			(change)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
+			(onValueChanged)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
 			[readonly]="element.isReadOnly"
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent()"
-			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
-			ng-focus="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
-			show-message-in-modal="true"></tip-date-field>
+			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+			showMessageInModal="true"></tip-date-field>
 		</div>
 	</div>
-</div> -->
+</div>
+
 <div *ngIf="element.elementType == 'tipgrid' && !element.embeddedHtml" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">

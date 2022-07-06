@@ -73,6 +73,8 @@ export type TipQaUiElement = {
     trueValue?: string;
     falseValue?: string;
     assetInputType?: string;
+    max?: string;
+    min?: string;
     duration?: number;
     minDuration?: number;
     maxDuration?: number;

@@ -7,6 +7,7 @@ import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { DxDataGridComponent, DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridComponent } from '../grid/grid.component';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 var currentElement: string = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 
@@ -29,11 +30,14 @@ export class TipQaUiComponent implements OnInit{
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
+
+    tipSharedService: TipSharedService;
     
-    constructor(@Inject('$rootScope') rootScope: any, dataService: DataService) {
+    constructor(@Inject('$rootScope') rootScope: any, dataService: DataService, tipSharedService :TipSharedService) {
         this.name = 'tipQaUi';
         this.rootScope = rootScope;
         this.vari = dataService.returnLanguage();
+        this.tipSharedService = tipSharedService;
     }
 
     ngOnInit(): void {
@@ -43,59 +47,7 @@ export class TipQaUiComponent implements OnInit{
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name: string, helpPage: string, element: string) : void {
-        let scope = this.rootScope;    //The current scope.
-        var map = { "18": false, "112": false };    //The keys Alt (18) and F1 (112).
-
-        function helpEventListener(e) {
-            if (currentElement == element) {      //If false then the user clicked on more then one thing.
-                if (e.keyCode in map) {
-                    map[e.keyCode] = true;
-
-                    if (map[18] && map[112]) {
-                        map[18] = false;
-                        map[112] = false;
-
-                        var id = "";        //Holds the id of the html tag to regain focus after the modal closes, if one is present.
-
-                        try {
-                            if (e.target.id != null && e.target.id.trim() != "") {      //If an id exists. If not then no focus will be set.
-                                if (e.target.id != "helpmodal") {       //This makes sure the modal id does not try to gain focus.
-                                    id = e.target.id;
-                                }
-                            }
-                        } catch (ex) {
-                            //
-                        }
-
-                        showHelpForm(this, name, helpPage, scope, id);
-                        scope.$apply();
-                    }
-                }
-            } else {
-                document.removeEventListener("keydown", helpEventListener);
-            }
-        }
-
-        function helpEventListenerKeyup(e) {    //Resets the keys to false when they are not currently pussed down.
-            map[18] = false;
-            map[112] = false;
-        }
-
-        if (currentElement != element) {      //Used to check for multiple of the same listeners are trying to run. Like holding down keys to repeatedly run more of them.
-            currentElement = element;         //The checker for only the last thing in focus and only one modal.
-
-            document.addEventListener("keydown", helpEventListener);
-            document.addEventListener("keyup", helpEventListenerKeyup);
-        }
-
-        if (scope) {
-            scope.$on('$destroy', () => {       //Destroy any listeners when a new page is loaded.
-                document.removeEventListener("keydown", helpEventListener);
-                document.removeEventListener("keyup", helpEventListenerKeyup);
-                map = null;
-                currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
-            });                                                     //create a listiner right off the bat without gaining focus of something else before it.
-        }
+        this.tipSharedService.tipHelpModalService.helpModalListener(name, helpPage, element);
     }
 
     setDropDownSelection(): void {

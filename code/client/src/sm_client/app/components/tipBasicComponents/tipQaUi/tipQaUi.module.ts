@@ -9,6 +9,7 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from "../tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "../grid/grid.module";
+import { TipDateFieldModule } from "../tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -20,7 +21,8 @@ import { GridModule } from "../grid/grid.module";
         ValidationSetupModule,
         DxCheckBoxModule,
         TipAttachmentBarModule,
-        GridModule
+        GridModule,
+        TipDateFieldModule
     ],
     declarations: [TipQaUiComponent],
     exports: [
