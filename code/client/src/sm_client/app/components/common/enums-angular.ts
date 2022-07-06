@@ -293,6 +293,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // SM Survey Approval Class
   SURVEY_APPROVAL_GRID_CONTAINER = 'surveyApprovalListGridContainer',
   SURVEY_APPROVAL_GRID_GENERIC_NAME = 'surveyApprovalListGridGenericName',
+
+  // GT Asset Family
+  ASSET_FAMILY_GRID_CONTAINER = 'assetFamilyListGridContainer',
+  ASSET_FAMILY_GRID_GENERIC_NAME = 'assetFamilyListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -57,7 +57,7 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 // import customerType from './customerType/customerType';
 import repairOrder from './repairOrder/repairOrder';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
-import assetFamily from './assetFamily/assetFamily';
+// import assetFamily from './assetFamily/assetFamily';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 
 import 'angular-ui-sortable';
@@ -103,7 +103,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // mdTaskCode.name,
     // productGroup.name,
     popupCodeSetup.name,
-    assetFamily.name,
+    // assetFamily.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

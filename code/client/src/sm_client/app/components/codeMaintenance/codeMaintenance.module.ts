@@ -78,6 +78,7 @@ import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
 import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
 import { SupplierTypeModule } from "./supplierType/supplierType.module";
 import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
+import { AssetFamilyModule } from './assetFamily/assetFamily.module';
 
 
 @NgModule({
@@ -147,12 +148,12 @@ import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
- ChangeDispositionModule,
+    ChangeDispositionModule,
     AssetCategoryModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
-IntervalTypeModule,
+    IntervalTypeModule,
     ProcedureCodeModule,
     TmEscalationModule,
     SfeWorkOrderPriority1Module,
@@ -161,6 +162,7 @@ IntervalTypeModule,
     QualitativeIndicatorModule,
     SupplierTypeModule,
     SurveyApprovalModule,
+    AssetFamilyModule,
   ],
   entryComponents: []
 })

@@ -525,6 +525,7 @@ import { CapabilityCodesListRequestDTO } from "./dto/capabilityCodesListRequestD
 import { CapabilityCodesListResponseDTO } from "./dto/capabilityCodesListResponseDTO.model";
 import { SupplierTypeListingResponseDTO } from "./dto/supplierTypeListingResponseDTO.model";
 import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingResponseDTO.model";
+import { GtToolFamilyResponseDTO } from './dto/gtToolFamilyResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1303,13 +1304,19 @@ export class AngularDataService {
     getCaCodeList(params: CaCodeListRequestDTO) {
         return this.doPut<CaCodeListResponseDTO>('ca/getCaCodeList', params).pipe(map(response => response.body));
     }
+
      findSkillLevelList(params: FindFormSkillLevelRequestDTO) {
         return this.doPut<FindFormSkillLevelResponseDTO>('find/getSkillLevel', params).pipe(
             map(response => response.body)
         )
     } 
+
     getAssetFamilyList(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseListDTO>('cm/getToolFamilyList', params).pipe(map(response => response.body));
+    }
+
+    getAssetFamilyListCM(params: GtToolFamilyRequestDTO) {
+        return this.doPut<GtToolFamilyResponseListDTO>('cm/getToolFamilyList', params);
     }
 
     listAssetStatus(params: AssetStatusRequestDTO) {
@@ -1805,6 +1812,10 @@ export class AngularDataService {
     deleteStockRoomLocation(params: GtLocationRequestDTO) {
         return this.doPut<GtLocationResponseDTO>("cm/deleteStockRoomLocation", params);
     }
+
+    saveOrUpdateAssetFamily(params: GtToolFamilyRequestDTO) {
+        return this.doPut<GtToolFamilyResponseDTO>('cm/updateSaveToolFamily', params);
+    }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
@@ -2197,6 +2208,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteSurveyApprovalClass(params : CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/delete', params);
+    }
+
+    deleteOrReactivateAssetFamilyRecord(params: GtToolFamilyRequestDTO) {
+        return this.doPut<GtToolFamilyResponseDTO>('cm/deleteGtToolFamily', params);
     }
 }
 
