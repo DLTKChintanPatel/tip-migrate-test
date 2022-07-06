@@ -1,4 +1,4 @@
-// LINT_TAG D37CB78DA349C5F4C947E602DAB161DBFEAFF06ACD5A302C6B162563F0DB796
+// LINT_TAG A22B9F286C9622BF961B26155ACA6404CF1A4F2F78088BE2B020DD2230A8C2A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -69,9 +69,27 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
 
             {
@@ -156,9 +174,27 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrder);
+                    if (options.data.workOrder) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(() => {
+                                let params = {
+                                    "QEValue":  options.data.workOrder,
+                                    "QEChoice": "WO"
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
             },
             {
                 "alignment": 'center',
