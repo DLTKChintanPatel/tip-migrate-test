@@ -1,0 +1,105 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { TmEscalationQueryService } from './tmEscalationQuery.service';
+import {TmEscalationDomain} from '../tmEscalation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+
+
+@Component({
+	selector: 'tm-escalation-query',
+	templateUrl: './tmEscalationQuery.html'
+  })
+export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    tmEscalationQueryService: TmEscalationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: TmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+
+
+    constructor(tmEscalationQueryService: TmEscalationQueryService, dataService: DataService, 
+        tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmEscalationQuery", dataService, uiRouter, tmEscalationDomain, tipSharedService);
+        
+        this.tmEscalationQueryService = tmEscalationQueryService;
+        this.dataService = dataService;
+        this.domain = tmEscalationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params = {
+            skillLevel: this.domain.queryData.skillLevel,
+            loginid: this.domain.queryData.loginId,
+            nextEscDateFrom: this.domain.queryData.nextEscDateFrom,
+            nextEscDateTo: this.domain.queryData.nextEscDateTo,
+            businessUnit: this.userData.businessUnit
+        };
+        this.tmEscalationQueryService.getTmEscalationList(params)
+            .subscribe( data => {
+                $log.info('tmEscalationList: ', data);
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+
+                    let modifiedData;
+
+                    modifiedData = data.escalationList.map(item => {
+                        item.nextEscDateObject = item.nextEscDate ? dateToFrmtDateYyyyMmDd(item.nextEscDate) : null;
+                        return item;
+                    });
+
+                    this.domain.setOriginalGridData(modifiedData);
+                    this.domain.setCurrentGridResults(modifiedData);
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.currentRecordIndex = -1;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+       
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        this.domain.queryData.loginId = rows[0].loginId;
+    }
+
+    openLoginIdFindForm() {
+       this.loginIdFindFormComponent.showFindForm();
+    }
+
+    dateChanged(dateField) {
+        if(this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.domain.queryData[dateField] = null;
+            });
+        }
+    }
+}

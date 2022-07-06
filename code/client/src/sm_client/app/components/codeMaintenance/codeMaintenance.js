@@ -56,10 +56,8 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
 import repairOrder from './repairOrder/repairOrder';
-import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
-import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 
 import 'angular-ui-sortable';
@@ -72,13 +70,11 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.bootstrap',
     messageDialogBox.name,
     capabilityCode.name,
-    sfeWorkOrderPriority.name,
     qualitativeIndicator.name,
     supplierStatus.name,
     supplierType.name,
     surveyApproval.name,
     specificInstruction.name,
-    // binLocation.name,
     dispositionCode.name,
     standardClosure.name,
     standardDisposition.name,

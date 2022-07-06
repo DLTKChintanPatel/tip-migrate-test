@@ -233,8 +233,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TM > Training Type
   TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
   TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
-
-  //CM > Change Disposition grid
+ //CM > Change Disposition grid
   CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
   CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
   
@@ -261,6 +260,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // procedure Code action
   PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
   PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
+
+
+  //TM > Escalation
+  TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
+  TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName',
+
+  //SFE > Sfe Work Oder Priority
+  SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
+  SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
+
 
 }
 

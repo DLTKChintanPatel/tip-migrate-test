@@ -509,6 +509,10 @@ import { GtIntervalRequestDTO } from './dto/gtIntervalRequestDTO.model';
 import { GtIntervalResponseListDTO } from './dto/gtIntervalResponseListDTO.model';
 import { GtIntervalResponseDTO } from './dto/gtIntervalResponseDTO.model';
 import { GtCommCodeReponseDTO } from './dto/gtCommCodeReponseDTO.model';
+import { SfeWorkOrderPriorityUpdateRequestDTO } from './dto/sfeWorkOrderPriorityUpdateRequestDTO.model';
+import { SfeWorkOrderPriorityUpdateResponseDTO } from './dto/sfeWorkOrderPriorityUpdateResponseDTO.model';
+import { SfeWorkOrderPriorityListResponseDTO } from './dto/sfeWorkOrderPriorityListResponseDTO.model';
+import { SfeWorkOrderPriorityListRequestDTO } from './dto/sfeWorkOrderPriorityListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2010,7 +2014,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
         return this.doPut<BaseDTO>('tm/updateTmEscalation', params);
     }
-
+    deleteAssetCategory(params: GtCategoryRequestDTO) {
+        return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
+    }
     saveUpdateChangeDisposition(params: ChangeDispositionUpdateRequestDTO) {
         return this.doPut<ChangeDispositionUpdateResponseDTO>('cm/updateSaveChangeDisposition', params);
     }
@@ -2019,9 +2025,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
 
-    deleteAssetCategory(params: GtCategoryRequestDTO) {
-        return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
-    }
 
     listAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
@@ -2076,7 +2079,17 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
     }
+
+    saveOrUpdateSfeWorkOrderPriority(params: SfeWorkOrderPriorityUpdateRequestDTO) {
+        return this.doPut<SfeWorkOrderPriorityUpdateResponseDTO>('cm/saveOrUpdateSfeWorkOrderPriority', params);
+    }
+
+    getSfeWorkOrderPriorityListResult(params: SfeWorkOrderPriorityListRequestDTO) {
+        return this.doPut<SfeWorkOrderPriorityListResponseDTO>('cm/getSfeWorkOrderPriorityList', params);
+    }
+
 }
 
 
+   
 

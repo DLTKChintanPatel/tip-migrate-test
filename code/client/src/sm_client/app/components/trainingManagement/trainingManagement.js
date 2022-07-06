@@ -1,4 +1,4 @@
-// LINT_TAG 4A29815F4E0487B6DF2D497A2C21E64A85E1A2D413322AFFCC5BC1E654D7FEE2
+// LINT_TAG 21174FB0D9FE5C58DA1A0E9D884D203E0D7DB32801A3BD526AE4E48B42CE5301
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,7 @@ import 'angular-ui-sortable';
 import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
 import tmSetup from './tmAdministration/tmSetup/tmSetup';
-import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
+// import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
 import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
 import tmReports from './tmReports/tmReports';
@@ -32,7 +32,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     tmSetup.name,
     tmCourseTemplate.name,
     tmJobToSkill.name,
-    tmEscalation.name,
+    // tmEscalation.name,
     tmReports.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

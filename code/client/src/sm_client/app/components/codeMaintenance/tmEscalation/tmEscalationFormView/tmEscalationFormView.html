@@ -1,0 +1,34 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class="white-bk" style="padding:20px">
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label >{{vari[0].SKILL_LEVEL}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.skillLevel" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '604d28e80c7cb6b7d89a8b5f4d028dccdc88f14a97a4d259ea8697555d9a7412:0')"/>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label >{{vari[0].LOGIN_ID}}</label>
+                <input type="text" class="form-control" [(ngModel)]="record.loginid" readonly tolowercase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '604d28e80c7cb6b7d89a8b5f4d028dccdc88f14a97a4d259ea8697555d9a7412:1')"/>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label >{{vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+                <input type="date" class="form-control" [(ngModel)]="record.nextEscDateObject" [disabled]='readOnly' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', '604d28e80c7cb6b7d89a8b5f4d028dccdc88f14a97a4d259ea8697555d9a7412:2')"/>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12 has-feedback">
+                <label >{{vari[0].LAST_ESCALATION_ID}}</label>
+                <input type="text" class="form-control" maxlength="8" [(ngModel)]="record.lastEscLoginid" [disabled]='readOnly' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" tolowercase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID', '604d28e80c7cb6b7d89a8b5f4d028dccdc88f14a97a4d259ea8697555d9a7412:3')"/>
+                <span (click)="!readOnly && openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-form-view>
+
+<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+

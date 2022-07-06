@@ -70,6 +70,9 @@ import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCritical
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
+import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
+import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+
 
 @NgModule({
   imports: [
@@ -137,13 +140,15 @@ import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
-    ChangeDispositionModule,
+ ChangeDispositionModule,
     AssetCategoryModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
 IntervalTypeModule,
     ProcedureCodeModule,
+    TmEscalationModule,
+    SfeWorkOrderPriority1Module,
   ],
   entryComponents: []
 })
