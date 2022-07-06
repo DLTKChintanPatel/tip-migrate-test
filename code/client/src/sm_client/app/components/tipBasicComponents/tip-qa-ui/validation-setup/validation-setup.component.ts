@@ -3,7 +3,7 @@ import { TipQaUiElement } from '../tipQaUi.types';
 
 @Component({
   selector: 'validation-setup',
-  templateUrl: './validationSetup.html'
+  templateUrl: './validation-setup.html'
 })
 
 

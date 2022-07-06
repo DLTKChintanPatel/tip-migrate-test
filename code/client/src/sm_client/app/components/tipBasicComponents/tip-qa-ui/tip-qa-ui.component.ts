@@ -19,7 +19,6 @@ var currentElement: string = "";      //Used in helpModalListener() to hold the 
 export class TipQaUiComponent implements OnInit{
     @Input() element: TipQaUiElement;
     @Input() lang: any;
-    @Input() pageScope: any;
     name: string;
     rootScope: any;
     uniqueGroups: string[]; 
