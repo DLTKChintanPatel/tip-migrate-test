@@ -526,6 +526,9 @@ import { CapabilityCodesListResponseDTO } from "./dto/capabilityCodesListRespons
 import { SupplierTypeListingResponseDTO } from "./dto/supplierTypeListingResponseDTO.model";
 import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingResponseDTO.model";
 import { GtToolFamilyResponseDTO } from './dto/gtToolFamilyResponseDTO.model';
+import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
+import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -2212,6 +2215,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteOrReactivateAssetFamilyRecord(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseDTO>('cm/deleteGtToolFamily', params);
+    }
+
+    getGSkillLevelOverrideList(params: GSkillLevelOverrideListRequestDTO) {
+        return this.doPut<GSkillLevelOverrideListResponseDTO>('cm/getGSkillLevelOverrideList', params);
     }
 }
 

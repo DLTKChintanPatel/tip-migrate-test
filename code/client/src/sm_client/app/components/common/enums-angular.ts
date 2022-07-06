@@ -278,6 +278,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer',
   POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName',
 
+  // Skill Level Overrride
+  SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER = "skillLevelOverrideListGridContainer",
+  SKILL_LEVEL_OVERRIDE_GENERIC_NAME = "skillLevelOverrideGenericName",
+
   // SM Capability Code
   CAPABILITY_CODE_GRID_CONTAINER = 'capabilityCodeListGridContainer',
   CAPABILITY_CODE_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName',

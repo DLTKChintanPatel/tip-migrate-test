@@ -1,0 +1,38 @@
+<div class="modal" #skillLevelOverride id="skillLevelOverrideModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="center-text">
+                    <h5 class="modal-title ">
+                        {{lang.VIEW_OVERRIDE}}
+                    </h5>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                            <tip-grid-angular [gridContainer]="skillLevelOverrideListGridContainer" [gridConfig]="skillLevelOverrideListGridConfig"
+                                [results]="skillLevelOverrideListGridData" [stateGenericName]="skillLevelOverrideGenericName"
+                                 [lang]="lang">
+                            </tip-grid-angular>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <tip-attachment-bar #skillLevelOverrideAttachment
+                            [(settings)]="skillLevelOverrideAttachSettings"
+                            [vari] = "vari"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" (click)="okClicked()" [attr.title]="lang.OK">
+                        <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
