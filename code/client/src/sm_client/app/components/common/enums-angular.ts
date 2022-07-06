@@ -257,6 +257,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
   INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
 
+
+  // procedure Code action
+  PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
+  PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

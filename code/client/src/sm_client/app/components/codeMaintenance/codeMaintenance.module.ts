@@ -69,6 +69,7 @@ import { AssetClassificationModule } from "./assetClassification/assetClassifica
 import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 
 @NgModule({
   imports: [
@@ -142,6 +143,7 @@ import { IntervalTypeModule } from "./intervalType/intervalType.module";
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
 IntervalTypeModule,
+    ProcedureCodeModule,
   ],
   entryComponents: []
 })

@@ -508,6 +508,7 @@ import { GtFedSupplyCodeResponseListDTO } from './dto/gtFedSupplyCodeResponseLis
 import { GtIntervalRequestDTO } from './dto/gtIntervalRequestDTO.model';
 import { GtIntervalResponseListDTO } from './dto/gtIntervalResponseListDTO.model';
 import { GtIntervalResponseDTO } from './dto/gtIntervalResponseDTO.model';
+import { GtCommCodeReponseDTO } from './dto/gtCommCodeReponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2066,6 +2067,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteIntervalType(params: GtIntervalRequestDTO) {
         return this.doPut<GtIntervalResponseDTO>("cm/deleteIntervalType", params);
+    }
+
+    saveUpdateProcedureCode(params: GtCommCodeRequestDTO) {
+        return this.doPut<GtCommCodeReponseDTO>("cm/saveOrUpdateProcedureCode", params);
+    }
+
+    deleteProcedureCode(params: GtCommCodeRequestDTO) {
+        return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
     }
 }
 

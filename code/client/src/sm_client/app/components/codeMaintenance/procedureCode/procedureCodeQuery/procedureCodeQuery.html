@@ -5,7 +5,46 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <!-- Add your query fields here -->
+        <div class="white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PROCEDURE_CODE}}">{{vari[0].PROCEDURE_CODE}}</label>
+                        <input type="text" maxlength="81" class="form-control" [(ngModel)]="domain.queryData.commRefNum"
+                            capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROCEDURE_CODE, 'Procedure_Code', '8bb24222bc130061f5b5c3a6d03f8250e42d1366cf85acc03cbe95c8d931d773:1')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.commDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8bb24222bc130061f5b5c3a6d03f8250e42d1366cf85acc03cbe95c8d931d773:2')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 mb10">
+                    <fieldset class="scheduler-border form-group">
+                        <legend class="scheduler-border" attr.title="{{vari[0].APPLIES_TO}}">{{vari[0].APPLIES_TO}}</legend>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12  col-md-12">
+                                <div class="equal-margin form-group-checkbox pl10">
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToCalibration" name="appliesToCalibration" [(value)]="domain.queryData.appliesToCalibration" text={{vari[0].CALIBRATION}}
+                                    class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].CALIBRATION, 'Applies_to', '8bb24222bc130061f5b5c3a6d03f8250e42d1366cf85acc03cbe95c8d931d773:3')"></dx-check-box>
+                                </div>
+                                <div class="equal-margin form-group-checkbox pl10">
+                                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToPm" name="appliesToPm" [(value)]="domain.queryData.appliesToPm" text={{vari[0].PREVENTIVE_MAINTENANCE}}
+                                    class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].PREVENTIVE_MAINTENANCE, 'Applies_to', '8bb24222bc130061f5b5c3a6d03f8250e42d1366cf85acc03cbe95c8d931d773:4')"></dx-check-box>
+                                </div>
+        
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
     </div>
     
 </tip-code-maintenance-query>

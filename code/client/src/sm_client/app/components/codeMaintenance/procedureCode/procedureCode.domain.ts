@@ -4,24 +4,24 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
 
 export type ProcedureCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProcedureCodeDomainEventTypes> {
+export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (GtCommCodeReponseDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: GtCommCodeReponseDTO;
+    originalGridData: (GtCommCodeReponseDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: ProcedurecodeQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -33,10 +33,10 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
+        this.menuAccessKey = 'GTfrmGtCommCode262';
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
@@ -84,15 +84,15 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: GtCommCodeReponseDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: GtCommCodeReponseDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: GtCommCodeReponseDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -166,4 +166,13 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
         };
     }
 
+}
+
+type ProcedurecodeQuery = {
+    active?: boolean,
+    usingChildren?: boolean,
+    commRefNum?: string,
+    commDesc?: string,
+    appliesToCalibration?: boolean,
+    appliesToPm?: boolean
 }

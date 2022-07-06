@@ -23,6 +23,7 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(procedureCodeService: ProcedureCodeService, dataService: DataService,
@@ -37,6 +38,7 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
         this.procedureCodeService = procedureCodeService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
+        this.statusFieldName = "status";
     }
 
     ngOnInit(): void {
@@ -65,10 +67,24 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
             
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
+        let params = {
+            "isNew": false,
 
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            "businessUnit":         this.userData.businessUnit,
+            "commRefNum":           this.domain.currentSelectedRecord.commRefNum,
+            "commDesc":             this.domain.currentSelectedRecord.commDesc,
+            "appliesToCalibration": this.domain.currentSelectedRecord.appliesToCalibration,
+            "appliesToPm":          this.domain.currentSelectedRecord.appliesToPm,
+            "status":               isReactivating ? "A" : "I"
+        };
+
+        this.procedureCodeService.deleteProcedureCode(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+            }
+        });
     }
 }

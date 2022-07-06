@@ -4,22 +4,22 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { GtIntervalResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIntervalResponseDTO.model';
 
 export type IntervalTypeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, IntervalTypeDomainEventTypes> {
+export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtIntervalResponseDTO, IntervalTypeDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (GtIntervalResponseDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: GtIntervalResponseDTO;
+    originalGridData: (GtIntervalResponseDTO) [];
     newRecord: boolean;
     queryData: IntervalTypeQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -84,15 +84,15 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: GtIntervalResponseDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: GtIntervalResponseDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: GtIntervalResponseDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

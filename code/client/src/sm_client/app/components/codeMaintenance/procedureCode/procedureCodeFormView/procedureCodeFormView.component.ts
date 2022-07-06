@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'procedure-code-form-view',
@@ -50,21 +50,44 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
     }
 
     validationCheck() {
-        // Add your validations here
-        return false;
+        if (!this.record.commRefNum || !this.record.commRefNum.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_PROCEDURE_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#commRefNum').focus();
+            });
+            return false;
+        } 
+        return true;
     }
 
     saveData() {
-        if (this.validationCheck()) {
+        if (!this.validationCheck()) {
             return;
         }
-        // Add your save data logic here
 
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-        this.codeMaintenanceFormViewComponent.changeRecordTo(record);
-        this.domain.clearFlags();
+        let params = {
+            "isNew":                this.domain.newRecord,
+            "businessUnit":         this.userData.businessUnit,
+            "commRefNum":           this.record.commRefNum,
+            "commDesc":             this.record.commDesc,
+            "status":               "A",
+            "appliesToCalibration": this.record.appliesToCalibration == 'T' ? 'T' : 'F',
+            "appliesToPm":          this.record.appliesToPm == 'T' ? 'T' : 'F',
+
+        };
+
+        this.procedureCodeFormViewService.saveUpdateProcedureCode(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#commRefNum').focus();
+                });
+            } else if (data) {
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(data);
+                this.domain.clearFlags();
+            }
+        });
     }
 
 
@@ -75,7 +98,7 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
     * example for country code commented.
     */
     filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+         return item.commRefNum == record.commRefNum;
     }
 
 

@@ -7,6 +7,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    DxCheckBoxModule,
     UIRouterModule.forChild({
       states: [
         procedureCodeQueryState
