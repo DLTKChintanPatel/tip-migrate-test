@@ -1,4 +1,4 @@
-// LINT_TAG 60DD4AEEFBA4AB68DA045349DA0B9D175B83634933148BE30925A95506B47437
+// LINT_TAG 51DFE290015316FB213E2D2AA3E8E1C9CB12D1A0D6DD067D83BAD3460175E4BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -38,8 +38,6 @@ import keyword from './keyword/keyword';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import intervalType from './intervalType/intervalType';
-import procedureCode from './procedureCode/procedureCode';
 // import stockRoom from './stockRoom/stockRoom';
 import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
@@ -94,8 +92,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     exportLicense.name,
     assetStatus.name,
     keyword.name,
-    intervalType.name,
-    procedureCode.name,
     // stockRoom.name,
     stockRoomLocation.name,
     repair.name,
