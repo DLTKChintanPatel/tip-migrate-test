@@ -2014,10 +2014,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
         return this.doPut<BaseDTO>('tm/updateTmEscalation', params);
     }
- deleteAssetCategory(params: GtCategoryRequestDTO) {
+    deleteAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
     }
- saveUpdateChangeDisposition(params: ChangeDispositionUpdateRequestDTO) {
+    saveUpdateChangeDisposition(params: ChangeDispositionUpdateRequestDTO) {
         return this.doPut<ChangeDispositionUpdateResponseDTO>('cm/updateSaveChangeDisposition', params);
     }
 
@@ -2025,9 +2025,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
 
-    deleteAssetCategory(params: GtCategoryRequestDTO) {
-        return this.doPut<GtCategoryResponseDTO>("cm/deleteOrReActivateAssetCategory", params);
-    }
 
     listAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
