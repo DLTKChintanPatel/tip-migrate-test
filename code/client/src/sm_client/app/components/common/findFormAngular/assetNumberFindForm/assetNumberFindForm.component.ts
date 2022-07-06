@@ -2,8 +2,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, getGridInstance } from '../../../tipBasicComponents/grid/grid.component';
-import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
@@ -28,7 +27,7 @@ import { showTabContent, hideTabContent, addClassToElement, removeClassFromEleme
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -45,7 +44,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     statusCodeGridConfig: TipGridConfig<any>;
     assetNumberTreeListConfig: TipTreeListConfig<any>
     statusCodeList: any[];
-    fixedStatusList: any[];
+    fixedStatusList: string[];
     selectedRows: any;
     partNumberMRUValues: string[];
     supplierMRUValues: string[];
@@ -420,7 +419,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             "selectedRows": this.selectedRows,
             "multiSelect": this.multiSelect
         }
-        this.onOkClicked.emit([findFormResponse]);
+        this.onOkClicked.emit(findFormResponse);
         this.findFormComponent.hideFindForm();
     }
 
@@ -807,8 +806,8 @@ type FindFormDataType = {
 type ClearObjectDataType = {
     gtype?: any;
     stockRoom?: any;
-    stockRoomList?: any;
-    calStandard?: any;
+    stockRoomList?: any[];
+    calStandard?: string | boolean;
 }
 
 type FindFormLoadedType = {
