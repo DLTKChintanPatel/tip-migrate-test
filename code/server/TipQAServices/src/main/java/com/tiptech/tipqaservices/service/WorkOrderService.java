@@ -1,4 +1,4 @@
-// LINT_TAG 75643A12C7B1B054366592A09C6E0FBBC7CDCBBEBE7E7AA2416B56AB5FAB652E
+// LINT_TAG 295E55822247D7E53A1B198081023DAB80B8FEA07C5DB6B3D00E59AF66609A53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -421,13 +421,13 @@ public class WorkOrderService {
         // Update route revision
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
-        logger.error("TWJ-8149: Started Fetching Operation List.");
+        logger.debug("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
-        logger.error("TWJ-8149: Completed Fetching Operation List.");
-        logger.error("TWJ-8149: Total Record Fetched: " + resultList.size());
+        logger.debug("TWJ-8149: Completed Fetching Operation List.");
+        logger.debug("TWJ-8149: Total Record Fetched: " + resultList.size());
         if(!isNull(resultList) && resultList.size() > 0) {
             for(WorkOrderOperationsResponseDTO opStep: resultList) {
-                logger.error("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
+                logger.debug("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
             }
         }
 //        if(resultList != null && resultList.size() > 0){
@@ -624,9 +624,9 @@ public class WorkOrderService {
         response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
         if(!isNull(resultList) && resultList.size() > 0) {
-            logger.error("TWJ-8149: Finally total Op Step Remains: " + resultList.size());
+            logger.debug("TWJ-8149: Finally total Op Step Remains: " + resultList.size());
             for(WorkOrderOperationsResponseDTO opStep: resultList) {
-                logger.error("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
+                logger.debug("TWJ-8149: Step - " + opStep.getStepOrder() + " Sub Step: " + opStep.getStepOrderSub());
             }
         }
         return response;
@@ -1386,14 +1386,14 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
-            logger.error("TWJ-8149: Started fetching Operation Steps.");
+            logger.debug("TWJ-8149: Started fetching Operation Steps.");
             WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
-            logger.error("TWJ-8149: Ended fetching Operation Steps.");
-            logger.error("TWJ-8149: List of operation steps below:");
+            logger.debug("TWJ-8149: Ended fetching Operation Steps.");
+            logger.debug("TWJ-8149: List of operation steps below:");
             for(WoOpStepResultDTO opStep: WoOpStepRelList) {
-                logger.error("TWJ-8149: Step Order " + opStep.getStepOrder() + " Sub Step Order: " + opStep.getStepOrderSub());
+                logger.debug("TWJ-8149: Step Order " + opStep.getStepOrder() + " Sub Step Order: " + opStep.getStepOrderSub());
             }
-            logger.error("TWJ-8149: Ended List.");
+            logger.debug("TWJ-8149: Ended List.");
         }
 
         if (WoOpStepRelList != null && WoOpStepRelList.size() > 0) {
