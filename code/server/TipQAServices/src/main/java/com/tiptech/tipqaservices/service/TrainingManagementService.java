@@ -1,4 +1,4 @@
-// LINT_TAG 12C1BDEFBD7481C5A1FD2C177886E18B4FA0B828219543621315195FD875E859
+// LINT_TAG 5F6607947F62F7F51AF73498F46EB438EA7BC5991D663153BE8C68E9197C56E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -301,7 +301,7 @@ public class TrainingManagementService {
                     skillLevelRec.setSkillLevelMtsn(instMtsn);
                 }
                 if(!isNull(requestData.getIsTrainingTextRevised()) && "T".equals(requestData.getIsTrainingTextRevised())){
-                    long instMtsn = memoService.saveMemoHtml("G", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
+                    long instMtsn = memoService.saveMemoHtml("TM", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
                     skillLevelRec.setSkillTrainMtsn(instMtsn);
                 }
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, true);
@@ -341,7 +341,7 @@ public class TrainingManagementService {
                         skillLevelRec.setSkillLevelMtsn(instMtsn);
                     }
                     if(!isNull(requestData.getIsTrainingTextRevised()) && "T".equals(requestData.getIsTrainingTextRevised())){
-                        long instMtsn = memoService.saveMemoHtml("G", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
+                        long instMtsn = memoService.saveMemoHtml("TM", requestData.getBusinessUnit(), requestData.getTrainingText(), requestData.getSkillTrainMtsn());
                         skillLevelRec.setSkillTrainMtsn(instMtsn);
                     }
                     inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
