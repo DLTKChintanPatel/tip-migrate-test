@@ -1,5 +1,4 @@
-import { Component, Inject, Input, OnInit, ViewChild} from '@angular/core';
-import { showHelpForm } from '../../common/modalHelpDoc/helpForm.controller';
+import { Component, Input, OnInit, ViewChild} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils'; 
 import DataService from '../../../common/dataservice/dataService';
@@ -9,8 +8,6 @@ import { DxDataGridComponent, DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
-var currentElement: string = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
-
 @Component({
   selector: 'tip-qa-ui',
   templateUrl: './tip-qa-ui.html'
@@ -18,7 +15,7 @@ var currentElement: string = "";      //Used in helpModalListener() to hold the 
 
 export class TipQaUiComponent implements OnInit{
     @Input() element: TipQaUiElement;
-    @Input() lang: any;
+    @Input() lang: Map<string, string>;
     name: string;
     uniqueGroups: string[]; 
     groupedSelectionOptions: GroupedSelectionOptions[]; 
@@ -38,44 +35,12 @@ export class TipQaUiComponent implements OnInit{
     }
 
     ngOnInit(): void {
-        this.setDropDownSelection();
         this.setCheckBoxValue();
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name: string, helpPage: string, element: string) : void {
         this.tipSharedService.tipHelpModalService.helpModalListener(name, helpPage, element);
-    }
-
-    setDropDownSelection(): void {
-        if (this.element.dropdownselection) {
-            if (this.isString(this.element.dropdownselection)) {
-                if (this.element.dataSource[this.element.dropdownselection as string] && this.element.dataSource[this.element.dropdownselection as string].length > 0) {
-                    this.dropDownSelectionOptions = this.element.dataSource[this.element.dropdownselection as string];
-                }
-            } else {
-                this.dropDownSelectionOptions = this.element.dropdownselection as TipQaDropDownSelectOptions[];
-            }
-            this.prepareGroupedByDropDownList();
-        }
-    }
-
-    prepareGroupedByDropDownList(): void {
-        if (this.dropDownSelectionOptions.length > 0 && 'group' in this.dropDownSelectionOptions[0]) {
-            this.uniqueGroups = [...new Set((this.dropDownSelectionOptions as TipQaDropDownSelectOptions[]).map(item => item.group))];
-            this.groupedSelectionOptions =  this.uniqueGroups.map(group => ({
-                name: group,
-                values: this.dropDownSelectionOptions.filter(d => d.group === group)
-            }));
-        }
-    }
-
-    dropDownHasGroups(): boolean {
-        return this.groupedSelectionOptions && this.groupedSelectionOptions.length > 1;
-    }
-
-    isString(value: any): boolean {
-        return typeof value === 'string' || value instanceof String;
     }
     
     checkBoxToggled(event: Event): void {

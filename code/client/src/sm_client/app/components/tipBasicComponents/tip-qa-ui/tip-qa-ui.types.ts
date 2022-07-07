@@ -24,7 +24,7 @@ export type TipQaUiElement = {
     isNullIconVisible?: boolean;
     isValidationIconVisible?: boolean;
     labelEditEnabled?: boolean;
-    localizationService?: LocalizationService;
+    localizationService?: any;
     isMachineCapable?: boolean;
     isInPollingMode?: boolean;
     isDrilldown?: boolean;
