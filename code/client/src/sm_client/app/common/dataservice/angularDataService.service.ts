@@ -530,6 +530,21 @@ import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideLis
 import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
 import { GtConsumablesSaveUpdateRequestDTO } from './dto/gtConsumablesSaveUpdateRequestDTO.model';
 import { GtConsumablesSaveUpdateResponseDTO } from './dto/gtConsumablesSaveUpdateResponseDTO.model';
+import { BaseReportDTO } from './dto/baseReportDTO.model';
+import { StandardClosureListRequestDTO } from './dto/standardClosureListRequestDTO.model';
+import { StandardClosureListResponseDTO } from './dto/standardClosureListResponseDTO.model';
+import { StandardClosureUpdateRequestDTO } from './dto/standardClosureUpdateRequestDTO.model';
+import { StandardClosureUpdateResponseDTO } from './dto/standardClosureUpdateResponseDTO.model';
+import { GtIndustrialSecClassResponseDTO } from './dto/gtIndustrialSecClassResponseDTO.model';
+import { GtIndustrialSecClassRequestDTO } from './dto/gtIndustrialSecClassRequestDTO.model';
+import { GtIndustrialSecClassResponseListDTO } from './dto/gtIndustrialSecClassResponseListDTO.model';
+import { StandardDispositionUpdateRequestDTO } from './dto/standardDispositionUpdateRequestDTO.model';
+import { StandardDispositionUpdateResponseDTO } from './dto/standardDispositionUpdateResponseDTO.model';
+import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.model';
+import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
+import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
+import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -2229,6 +2244,40 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getGSkillLevelOverrideList(params: GSkillLevelOverrideListRequestDTO) {
         return this.doPut<GSkillLevelOverrideListResponseDTO>('cm/getGSkillLevelOverrideList', params);
+    } 
+    emailReport(params: BaseReportDTO) {
+        return this.doPut<BaseDTO>('emailReport', params);
+    }
+
+    saveUpdateStandardClosure(params: StandardClosureUpdateRequestDTO) {
+        return this.doPut<StandardClosureUpdateResponseDTO>('cm/updateSaveStandardClosure', params);
+    }
+
+    getStandardClosureList(params: StandardClosureListRequestDTO) {
+        return this.doPut<StandardClosureListResponseDTO>('cm/getStandardClosureList', params);
+    }
+
+    listIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
+        return this.doPut<GtIndustrialSecClassResponseListDTO>("cm/getIndustrialSecurityClassification", params);
+    }
+
+    saveUpdateIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
+        return this.doPut<GtIndustrialSecClassResponseDTO>("cm/saveOrUpdateIndustrialSecurityClassification", params);
+    }
+
+    deleteIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
+        return this.doPut<GtIndustrialSecClassResponseDTO>("cm/deleteIndustrialSecurityClassification", params);
+    }
+
+    saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
+        return this.doPut<StandardDispositionUpdateResponseDTO>('cm/updateSaveStandardDisposition', params);
+    }
+   getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
+        return this.doPut<RiSkipLotTmplListResponseDTO>("ri/getRiSkipLotTmplList", params);
+    }
+
+    updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
+        return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
     }
 }
 

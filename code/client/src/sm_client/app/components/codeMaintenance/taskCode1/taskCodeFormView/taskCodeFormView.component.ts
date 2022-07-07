@@ -39,8 +39,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
   
     
 
-    constructor(taskCodeFormViewService: TaskCodeFormViewService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('taskCodeFormView', dataService, uiRouter, taskCodeDomain, rootScope);
+    constructor(taskCodeFormViewService: TaskCodeFormViewService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('taskCodeFormView', dataService, uiRouter, taskCodeDomain, tipSharedService);
 
         this.taskCodeFormViewService = taskCodeFormViewService;
         this.domain = taskCodeDomain;
@@ -55,6 +55,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.recordChange();
             this.setMemoAndAttachment()
         }
+
          
     }
 
@@ -236,7 +237,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.NCfrmNcTaskCode188 && this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit && this.record.rstatus != 'I' ) {
+        if (this.userData.menuAccessMap.NCfrmNcTaskCode188 && this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit ) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

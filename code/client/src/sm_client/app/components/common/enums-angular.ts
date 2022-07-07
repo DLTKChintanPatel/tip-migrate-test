@@ -256,7 +256,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Federal Supply Code list grid
   FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
   FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
- //GT > Interval Type
+
+  //GT > Interval Type
   INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
   INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
 
@@ -305,6 +306,23 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT Consumable Item
   CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
   CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+
+  // NC > Standard Closure
+  STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
+  STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",
+  
+  // GT > Industrial Security Classification list grid
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityClassificationListGenericName",
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityClassificationListGridContainer",
+
+  // NC > Standard Disposition
+  STANDARD_DISPOSITION_LIST_GRID_CONTAINER = "standardDispositionListGridContainer",
+  STANDARD_DISPOSITION_LIST_GENERIC_NAME = "standardDispositionListGenericName",
+
+
+  //RI > Skip Lot
+  RI_SKIP_LOT_GENERAL_GRID_CONTAINER = "riSkipLotGeneralListGridContainer",
+  RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
