@@ -545,7 +545,6 @@ import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateRespons
 
 
 @Injectable({
-@Injectable({
     providedIn: 'root',
 })
 
