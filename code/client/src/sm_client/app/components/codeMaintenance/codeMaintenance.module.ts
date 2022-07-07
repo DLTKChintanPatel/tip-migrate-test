@@ -50,6 +50,7 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockroomModule } from './stockroom/stockroom.module';
+import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
 import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
@@ -72,8 +73,16 @@ import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
+import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
+import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
+import { SupplierTypeModule } from "./supplierType/supplierType.module";
+import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
+import { AssetFamilyModule } from './assetFamily/assetFamily.module';
+import { StandardClosureModule } from "./standardClosure/standardClosure.module";
+import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
+import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
-
 
 @NgModule({
   imports: [
@@ -127,6 +136,7 @@ import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.modu
     PreventionControlModule,
     EnvironmentModule,
     StockroomModule,
+    StockRoomLocationModule,
     PreventionControlModule,
     ChangePriorityModule,
     EventLocationModule,
@@ -141,16 +151,25 @@ import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.modu
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
- ChangeDispositionModule,
+    ChangeDispositionModule,
     AssetCategoryModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
-IntervalTypeModule,
+    IntervalTypeModule,
     ProcedureCodeModule,
     TmEscalationModule,
     SfeWorkOrderPriority1Module,
-    RiSkipLotGeneralModule,
+    PotentialAreasOfImpactModule,
+    CapabilityCodeModule,
+    QualitativeIndicatorModule,
+    SupplierTypeModule,
+    SurveyApprovalModule,
+    AssetFamilyModule,
+    StandardClosureModule,
+    IndustrialSecurityClassificationModule,
+    StandardDispositionModule,
+  RiSkipLotGeneralModule,
   ],
   entryComponents: []
 })

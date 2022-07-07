@@ -1,0 +1,100 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import $log from 'hlog';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {StockRoomLocationService} from './stockRoomLocation.service';
+import {StockRoomLocationDomain} from './stockRoomLocation.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocationRequestDTO.model';
+
+@Component({
+	selector: 'stock-room-location',
+    templateUrl: './stockRoomLocation.html'
+  })
+export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
+    stockRoomLocationService: StockRoomLocationService;
+    dataService: DataService;
+    vari: any[];
+    domain: StockRoomLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(stockRoomLocationService: StockRoomLocationService, dataService: DataService,
+        stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("stockRoomLocation", dataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+
+        this.domain = stockRoomLocationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.stockRoomLocationService = stockRoomLocationService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params : GtLocationRequestDTO= {
+            isNew:        false,
+            businessUnit: this.userData.businessUnit,
+            rstatus:       "A",
+            location:     this.domain.currentSelectedRecord.location,
+            locationDesc: this.domain.currentSelectedRecord.locationDesc,
+            stockRoom:    this.domain.currentSelectedRecord.stockRoom,
+            gtype:        this.domain.currentSelectedRecord.gtype,
+            gtLocationPk: this.domain.currentSelectedRecord.gtLocationPk || 0
+
+        };
+
+        if(!isReactivating) {
+            params.rstatus = 'I';
+        }
+
+        this.stockRoomLocationService.deleteStockRoomLocation( params )
+            .subscribe( data => {
+                $log.info( 'deleteStockRoomLocation: ', data );
+                if ( data?.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+}

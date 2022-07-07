@@ -1,4 +1,4 @@
-// LINT_TAG AC82B849012A0C3720C977D94B3F864AA1D5BC39825F1C313A2E177BDB73E856
+// LINT_TAG 25B305276031D1BF2CABD6A94BE203B8B0CBE32275C6091541C4CF85949CE181
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,8 +19,6 @@ import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
 import dispositionCode from './dispositionCode/dispositionCode';
-import standardClosure from './standardClosure/standardClosure';
-import standardDisposition from './standardDisposition/standardDisposition';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -39,9 +37,8 @@ import keyword from './keyword/keyword';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
 // import stockRoom from './stockRoom/stockRoom';
-import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
+// import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
@@ -57,7 +54,7 @@ import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToS
 // import customerType from './customerType/customerType';
 import repairOrder from './repairOrder/repairOrder';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
-import assetFamily from './assetFamily/assetFamily';
+// import assetFamily from './assetFamily/assetFamily';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
 
 import 'angular-ui-sortable';
@@ -69,15 +66,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    capabilityCode.name,
-    qualitativeIndicator.name,
     supplierStatus.name,
-    supplierType.name,
-    surveyApproval.name,
     specificInstruction.name,
     dispositionCode.name,
-    standardClosure.name,
-    standardDisposition.name,
     // taskCode.name,
     customerMaster.name,
     // processCode.name,
@@ -91,9 +82,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     exportLicense.name,
     assetStatus.name,
     keyword.name,
-    industrialSecurityClassification.name,
     // stockRoom.name,
-    stockRoomLocation.name,
+    // stockRoomLocation.name,
     repair.name,
     // partCriticalityCode.name,
     standardText.name,
@@ -107,8 +97,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // mdTaskCode.name,
     // productGroup.name,
     popupCodeSetup.name,
-    assetFamily.name,
-    potentialAreasOfImpact.name,
+    // assetFamily.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

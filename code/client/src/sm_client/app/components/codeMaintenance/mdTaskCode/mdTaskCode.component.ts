@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 
 @Component({
 	selector: 'md-task-code',
@@ -64,10 +65,30 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
     }      
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
+        let params : SaveOrUpdateDmTaskCodeRequestDTO = {
+            gtaskCode: {
+                ...this.domain.currentSelectedRecord,
+                rstatus: 'A'
+            },
+            businessUnit: this.userData.businessUnit,
+            isNew:        false
+        };
 
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        if(!isReactivating) {
+            params.gtaskCode.rstatus = 'I';
+        }
+
+        this.mdTaskCodeService.updateSaveMdTaskCode(params).subscribe(data => {
+            if (data?.message) {
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+                this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 }

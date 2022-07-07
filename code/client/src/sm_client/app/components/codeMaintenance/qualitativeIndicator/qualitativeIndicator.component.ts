@@ -1,0 +1,117 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {QualitativeIndicatorService} from './qualitativeIndicator.service';
+import {QualitativeIndicatorDomain} from './qualitativeIndicator.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRequestDTO.model";
+
+@Component({
+	selector: 'qualitative-indicator',
+    templateUrl: './qualitativeIndicator.html'
+  })
+export class QualitativeIndicator extends BaseComponentController implements OnInit, OnDestroy{
+    qualitativeIndicatorService: QualitativeIndicatorService;
+    dataService: DataService;
+    vari: any[];
+    domain: QualitativeIndicatorDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(qualitativeIndicatorService: QualitativeIndicatorService, dataService: DataService,
+        qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("qualitativeIndicator", dataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+
+        this.domain = qualitativeIndicatorDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.qualitativeIndicatorService = qualitativeIndicatorService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].QUALITATIVE_INDICATOR);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        if (isReactivating) {
+            this.reactivateRecord();
+        } else {
+            this.deleteRecord();
+        }
+    }
+
+    reactivateRecord() {
+        let params : CodeUpdateRequestDTO = {
+            "code":         this.domain.currentSelectedRecord.qicCode,
+            "description":  this.domain.currentSelectedRecord.qicDesc,
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
+        };
+        this.qualitativeIndicatorService.reactivateQICCode( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+    deleteRecord() {
+        let params : CodeUpdateRequestDTO = {
+            "code":         this.domain.currentSelectedRecord.qicCode,
+            "description":  this.domain.currentSelectedRecord.qicDesc,
+            "doDeleteCode": true,
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.qualitativeIndicatorService.deleteQICCodes( params )
+            .subscribe( data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+}
