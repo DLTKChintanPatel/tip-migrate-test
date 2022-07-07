@@ -100,6 +100,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
             currentGridResults[index] = record;
         } else {
             currentGridResults.push(record);
+            this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
     }

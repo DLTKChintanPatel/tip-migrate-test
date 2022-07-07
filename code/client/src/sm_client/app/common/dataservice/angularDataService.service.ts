@@ -513,6 +513,10 @@ import { SfeWorkOrderPriorityUpdateRequestDTO } from './dto/sfeWorkOrderPriority
 import { SfeWorkOrderPriorityUpdateResponseDTO } from './dto/sfeWorkOrderPriorityUpdateResponseDTO.model';
 import { SfeWorkOrderPriorityListResponseDTO } from './dto/sfeWorkOrderPriorityListResponseDTO.model';
 import { SfeWorkOrderPriorityListRequestDTO } from './dto/sfeWorkOrderPriorityListRequestDTO.model';
+import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.model';
+import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
+import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
+import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2086,6 +2090,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getSfeWorkOrderPriorityListResult(params: SfeWorkOrderPriorityListRequestDTO) {
         return this.doPut<SfeWorkOrderPriorityListResponseDTO>('cm/getSfeWorkOrderPriorityList', params);
+    }
+
+    getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
+        return this.doPut<RiSkipLotTmplListResponseDTO>("ri/getRiSkipLotTmplList", params);
+    }
+
+    updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
+        return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
     }
 
 }

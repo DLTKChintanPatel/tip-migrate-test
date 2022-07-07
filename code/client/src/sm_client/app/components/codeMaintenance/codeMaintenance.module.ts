@@ -72,6 +72,7 @@ import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 
 
 @NgModule({
@@ -149,6 +150,7 @@ IntervalTypeModule,
     ProcedureCodeModule,
     TmEscalationModule,
     SfeWorkOrderPriority1Module,
+    RiSkipLotGeneralModule,
   ],
   entryComponents: []
 })
