@@ -50,6 +50,7 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockroomModule } from './stockroom/stockroom.module';
+import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
 import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
@@ -68,6 +69,17 @@ import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
+import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
+import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
+import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
+import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
+import { SupplierTypeModule } from "./supplierType/supplierType.module";
+import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
+import { AssetFamilyModule } from './assetFamily/assetFamily.module';
+
 
 @NgModule({
   imports: [
@@ -121,6 +133,7 @@ import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.m
     PreventionControlModule,
     EnvironmentModule,
     StockroomModule,
+    StockRoomLocationModule,
     PreventionControlModule,
     ChangePriorityModule,
     EventLocationModule,
@@ -130,7 +143,7 @@ import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.m
     CostWorkTypeModule,
     AssetLimitationModule,
     FederalSupplyClassificationModule,
-TmSkillClassificationModule,
+    TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
@@ -140,6 +153,16 @@ TmSkillClassificationModule,
     AssetClassificationModule,
     AssetCriticalityCodeModule,
     FederalSupplyCodeModule,
+    IntervalTypeModule,
+    ProcedureCodeModule,
+    TmEscalationModule,
+    SfeWorkOrderPriority1Module,
+    PotentialAreasOfImpactModule,
+    CapabilityCodeModule,
+    QualitativeIndicatorModule,
+    SupplierTypeModule,
+    SurveyApprovalModule,
+    AssetFamilyModule,
   ],
   entryComponents: []
 })

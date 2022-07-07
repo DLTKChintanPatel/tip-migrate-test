@@ -180,6 +180,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
   STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
 
+  // Stock Room Location List Grid
+  STOCK_ROOM_LOCATION_GRID_CONTAINER ='stockRoomLocationListGridContainer',
+  STOCK_ROOM_LOCATION_GRID_GENERIC_NAME = 'stockRoomLocationListGenericName',
+
   // MD Change Priority
   CHANGE_PRIORITY_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
   CHANGE_PRIORITY_GRID_GENERIC_NAME = 'cmChangePriorityListGenericName',
@@ -233,8 +237,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TM > Training Type
   TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
   TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
-
-  //CM > Change Disposition grid
+ //CM > Change Disposition grid
   CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
   CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
   
@@ -253,6 +256,51 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Federal Supply Code list grid
   FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
   FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
+ //GT > Interval Type
+  INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
+  INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
+
+
+  // procedure Code action
+  PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
+  PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
+
+
+  //TM > Escalation
+  TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
+  TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName',
+
+  //SFE > Sfe Work Oder Priority
+  SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
+  SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
+
+  //RSK Potential Areas Of Impact
+  POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer',
+  POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName',
+
+  // Skill Level Overrride
+  SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER = "skillLevelOverrideListGridContainer",
+  SKILL_LEVEL_OVERRIDE_GENERIC_NAME = "skillLevelOverrideGenericName",
+
+  // SM Capability Code
+  CAPABILITY_CODE_GRID_CONTAINER = 'capabilityCodeListGridContainer',
+  CAPABILITY_CODE_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName',
+
+  // SM Qualitative Indicator
+  QUALITATIVE_INDICATOR_GRID_CONTAINER = 'qualitativeIndicatorListGridContainer',
+  QUALITATIVE_INDICATOR_GRID_GENERIC_NAME = 'qualitativeIndicatorListGridGenericName',
+
+  // SM Supplier Type
+  SUPPLIER_TYPE_GRID_CONTAINER = 'supplierTypeListGridContainer',
+  SUPPLIER_TYPE_GRID_GENERIC_NAME = 'supplierTypeList',
+
+  // SM Survey Approval Class
+  SURVEY_APPROVAL_GRID_CONTAINER = 'surveyApprovalListGridContainer',
+  SURVEY_APPROVAL_GRID_GENERIC_NAME = 'surveyApprovalListGridGenericName',
+
+  // GT Asset Family
+  ASSET_FAMILY_GRID_CONTAINER = 'assetFamilyListGridContainer',
+  ASSET_FAMILY_GRID_GENERIC_NAME = 'assetFamilyListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
