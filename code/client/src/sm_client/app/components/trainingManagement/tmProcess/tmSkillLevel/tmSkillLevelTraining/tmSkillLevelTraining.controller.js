@@ -1,4 +1,4 @@
-// LINT_TAG C80250C21045066CD8F9492601281ABE3C4AAFE5F69AE3E72BDF84625A063395
+// LINT_TAG 188372504356646D4D172AF46F79996FC18EF6E31C35D395AE54F42C1717B7AB
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -62,7 +62,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     initAttachmentBars () {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.isTmSkillLevelViewOnly(),
-            "moduleType":          "G",
+            "moduleType":          "TM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -79,7 +79,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
         if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "G",
+                    "moduleType":   "TM",
                 "rStatus":      "A",
                 "mtsn":         this.domain.selectedListRow.skillTrainMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
