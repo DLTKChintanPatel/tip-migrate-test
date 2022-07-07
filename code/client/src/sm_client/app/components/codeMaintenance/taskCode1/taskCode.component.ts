@@ -91,9 +91,6 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
     }
 
     cancelData() {
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-           
-        // });
 
 		if (this.domain.newRecord) {
 			if (this.domain.currentSelectedRecord) {

@@ -88,7 +88,7 @@
                         </div>
                         <div class="col-md-6">
                             <div style="margin-left:50px">
-                                <input type="radio" value="B" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.preventPriorTaskEditSeq"
+                                <input type="radio" value="'B'" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.preventPriorTaskEditSeq"
                                 [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                                  (focus)="helpModalListener(vari[0].BOTH, 'Prevent_Task_Editing_if', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:9')" />
                                 <label>{{vari[0].BOTH}}</label>
@@ -127,13 +127,6 @@
                 </div>
             </div>
         </div>
-        <!-- <div class="row">
-            <div class="col-md-12">
-                <label class="wrap-lablel"  >{{vari[0].DISPOSITION_TASK_INSTRUCTIONS}}</label>
-                <div id="taskCodeMemoContainer" dx-html-editor="getEditorConfig()" (focus)="helpModalListener(vari[0].DISPOSITION_TASK_INSTRUCTIONS, 'Instructions', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:13')"></div>
-                <attachmentbar class="dropup" settings="taskCodeAttachSettings" save-parent="saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
-            </div>
-        </div> -->
 
         <div class="row">
             <div class="col-sm-12">
