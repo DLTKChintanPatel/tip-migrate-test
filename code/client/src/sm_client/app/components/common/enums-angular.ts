@@ -301,6 +301,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT Asset Family
   ASSET_FAMILY_GRID_CONTAINER = 'assetFamilyListGridContainer',
   ASSET_FAMILY_GRID_GENERIC_NAME = 'assetFamilyListGridGenericName',
+
+  // GT Consumable Item
+  CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
+  CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

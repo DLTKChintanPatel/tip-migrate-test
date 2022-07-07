@@ -528,6 +528,8 @@ import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingRes
 import { GtToolFamilyResponseDTO } from './dto/gtToolFamilyResponseDTO.model';
 import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
 import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
+import { GtConsumablesSaveUpdateRequestDTO } from './dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { GtConsumablesSaveUpdateResponseDTO } from './dto/gtConsumablesSaveUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1630,6 +1632,10 @@ export class AngularDataService {
         return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params).pipe(map(response => response.body));
     }
 
+    getConsumableItemListCM(params: GtConsumablesListRequestDTO) {
+        return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params);
+    }
+
     findDispositionCodeList(params : FindFormDispositionCodeRequestDTO) {
         return this.doPut<FindFormDispositionResponseDTO>('find/getDispositionCode', params).pipe(map(response => response.body));
     }
@@ -1818,6 +1824,10 @@ export class AngularDataService {
 
     saveOrUpdateAssetFamily(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseDTO>('cm/updateSaveToolFamily', params);
+    }
+
+    saveOrUpdateConsumableItem(params: GtConsumablesSaveUpdateRequestDTO) {
+        return this.doPut<GtConsumablesSaveUpdateResponseDTO>('gt/saveOrUpdateConsumableItem', params);
     }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
