@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { ValidationSetupComponent } from "./validationSetup.component";
+import { ValidationSetupComponent } from "./validation-setup.component";
 
 @NgModule({
     imports: [

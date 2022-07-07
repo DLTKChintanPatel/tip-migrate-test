@@ -27,10 +27,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
     input: any;
 
 
-
-    
     constructor() {
-        // this.parentSizeWatcher = null;
     }
 
     ngAfterViewInit(): void {
@@ -135,17 +132,15 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
         if (this.onFocusOut) {
             this.onFocusOut.emit();
         }
-
     }
 
     check(fromNgChange: boolean): void {
         let input = this.input;
         let val = input.val();
         let newLineExist = typeof val == "string" && val.match(/(?:\r\n|\r|\n)/g);
-        if (this.blurOnEnter && newLineExist && this.textValueChange) {
+        if (this.blurOnEnter && newLineExist) {
             val = val.replace(/(?:\r\n|\r|\n)/g, ' ');
             this.textValue = val;
-            // this.textValueChange.emit(this.textValue);
         }
         // Enter new content into testSubject
         let escaped = val.replace(/&/g, '&amp;')

@@ -1,6 +1,6 @@
 import { Component, Inject, Input, OnInit, ViewChild} from '@angular/core';
 import { showHelpForm } from '../../common/modalHelpDoc/helpForm.controller';
-import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tipQaUi.types';
+import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils'; 
 import DataService from '../../../common/dataservice/dataService';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
@@ -13,14 +13,13 @@ var currentElement: string = "";      //Used in helpModalListener() to hold the 
 
 @Component({
   selector: 'tip-qa-ui',
-  templateUrl: './tipQaUi.html'
+  templateUrl: './tip-qa-ui.html'
 })
 
 export class TipQaUiComponent implements OnInit{
     @Input() element: TipQaUiElement;
     @Input() lang: any;
     name: string;
-    rootScope: any;
     uniqueGroups: string[]; 
     groupedSelectionOptions: GroupedSelectionOptions[]; 
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
@@ -32,9 +31,8 @@ export class TipQaUiComponent implements OnInit{
 
     tipSharedService: TipSharedService;
     
-    constructor(@Inject('$rootScope') rootScope: any, dataService: DataService, tipSharedService :TipSharedService) {
+    constructor(dataService: DataService, tipSharedService :TipSharedService) {
         this.name = 'tipQaUi';
-        this.rootScope = rootScope;
         this.vari = dataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }

@@ -88,7 +88,17 @@ export type TipQaUiElement = {
     bindCheckboxValue?: boolean;
     hasValidInput?: boolean;
     groupNo?: number;
+    /**
+     * dropdownselection can be a list of type TipQaDropDownSelectOptions
+     * or
+     * dropdownselection can be the string key which key gets the dropdown list option from DataSource
+     */
     dropdownselection?: string | TipQaDropDownSelectOptions[]; 
+    /**
+     * radioGroupOptions can be a list of type TipQaRadioGroupOptions
+     * or
+     * radioGroupOptions can be a list of strings containing the options
+     */
     radioGroupOptions?: string[] | TipQaRadioGroupOptions[]; 
     className?: string; 
     displayCheckBoxLabelID?: string; 

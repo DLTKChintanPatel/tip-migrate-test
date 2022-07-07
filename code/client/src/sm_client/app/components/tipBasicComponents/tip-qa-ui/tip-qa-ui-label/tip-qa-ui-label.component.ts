@@ -1,6 +1,6 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
 import lodash from 'lodash';
-import { TipQaUiElement } from '../tipqaUi.types';
+import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-label',
@@ -61,7 +61,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         if (this.element.labelEditEnabled && this.element.localizationService) {
             if (this.editableLabelElement.nativeElement) {
                 let labelElement : HTMLLabelElement = this.editableLabelElement.nativeElement;
-                this.sortableParent = labelElement.closest('[ui-sortable]');
+                this.sortableParent = labelElement.closest('.tip-ui-sortable-container');
                 if (this.sortableParent && this.sortableParent.sortable) {
                     this.sortableParent.sortable('disable');
                 }

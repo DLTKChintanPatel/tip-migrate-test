@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { TipQaUiElement } from '../tipQaUi.types';
+import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'validation-setup',
