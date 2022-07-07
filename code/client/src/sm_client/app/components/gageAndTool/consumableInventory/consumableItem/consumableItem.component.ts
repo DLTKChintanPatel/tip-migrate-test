@@ -1,0 +1,88 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ConsumableItemService} from './consumableItem.service';
+import {ConsumableItemDomain} from './consumableItem.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GtConsumablesSaveUpdateRequestDTO } from '../../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
+
+@Component({
+	selector: 'consumable-item',
+    templateUrl: './consumableItem.html'
+  })
+export class ConsumableItem extends BaseComponentController implements OnInit, OnDestroy{
+    consumableItemService: ConsumableItemService;
+    dataService: DataService;
+    vari: any[];
+    domain: ConsumableItemDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(consumableItemService: ConsumableItemService, dataService: DataService,
+        consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("consumableItem", dataService, uiRouter, consumableItemDomain, tipSharedService);
+
+        this.domain = consumableItemDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.consumableItemService = consumableItemService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CONSUMABLE_ITEM);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params : GtConsumablesSaveUpdateRequestDTO= {
+            consumableItem: this.domain.currentSelectedRecord,
+            businessUnit:   this.userData.businessUnit,
+        };
+        
+        params.consumableItem.rstatus = 'A';
+        if(!isReactivating) {
+            params.consumableItem.rstatus = 'I';
+        }
+
+        this.consumableItemService.saveOrUpdateConsumableItem(params).subscribe(data => {
+            if (data?.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+                this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+}

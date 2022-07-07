@@ -303,6 +303,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ASSET_FAMILY_GRID_CONTAINER = 'assetFamilyListGridContainer',
   ASSET_FAMILY_GRID_GENERIC_NAME = 'assetFamilyListGridGenericName',
 
+  // GT Consumable Item
+  CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
+  CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+
   // NC > Standard Closure
   STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
   STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",

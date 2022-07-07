@@ -216,7 +216,7 @@ import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
-import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
+// import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
 import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
 import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
@@ -443,7 +443,7 @@ export default angular.module('app.components', [
     dmViewer.name,
     logEvents.name,
     cmReports.name,
-    consumableItem.name,
+    // consumableItem.name,
     consumableInventory.name,
     viewConsumableTransactions.name,
     consumableTransaction.name,
