@@ -1,4 +1,4 @@
-// LINT_TAG 51DFE290015316FB213E2D2AA3E8E1C9CB12D1A0D6DD067D83BAD3460175E4BC
+// LINT_TAG 25B305276031D1BF2CABD6A94BE203B8B0CBE32275C6091541C4CF85949CE181
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,6 @@ import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
 import dispositionCode from './dispositionCode/dispositionCode';
-import standardDisposition from './standardDisposition/standardDisposition';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -78,7 +77,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     specificInstruction.name,
     // binLocation.name,
     dispositionCode.name,
-    standardDisposition.name,
     // taskCode.name,
     customerMaster.name,
     // processCode.name,

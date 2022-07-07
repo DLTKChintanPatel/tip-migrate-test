@@ -13,7 +13,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
 
 @Component({
-	selector: 'asset-classification-list',
+	selector: 'industrial-security-classification-list',
 	templateUrl: './industrialSecurityClassificationList.html'
   })
 export class IndustrialSecurityClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

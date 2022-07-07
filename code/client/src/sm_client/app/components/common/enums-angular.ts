@@ -270,6 +270,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Industrial Security Classification list grid
   INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityClassificationListGenericName",
   INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityClassificationListGridContainer",
+
+  // NC > Standard Disposition
+  STANDARD_DISPOSITION_LIST_GRID_CONTAINER = "standardDispositionListGridContainer",
+  STANDARD_DISPOSITION_LIST_GENERIC_NAME = "standardDispositionListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

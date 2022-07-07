@@ -18,7 +18,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
 
 @Component({
-    selector: 'federal-supply-code-form-view',
+    selector: 'standard-closure-form-view',
     templateUrl: './standardClosureFormView.html'
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -216,7 +216,6 @@ export class StandardClosureFormView extends BaseComponentController implements 
             };
             this.standardClosureFormViewService.getMemo( params )
                 .subscribe( data => {
-                    $log.info( 'getStandardClosureList: ', data );
                     if ( data.message ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -10,7 +10,7 @@ import { IndustrialSecurityClassificationService } from './industrialSecurityCla
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-classification',
+	selector: 'industrial-security-classification',
     templateUrl: './industrialSecurityClassification.html'
   })
 export class IndustrialSecurityClassification extends BaseComponentController implements OnInit, OnDestroy{
