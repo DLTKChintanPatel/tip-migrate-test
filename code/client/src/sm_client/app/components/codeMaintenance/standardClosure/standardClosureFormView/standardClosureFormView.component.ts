@@ -70,24 +70,18 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             if (!this.validationCheck()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
                     .then(() => {
-                        TipAttachmentBarComponent.saveAttachmentBars([this.toolbarAttachmentBar])
-                            .then(() => {
-                                this.saveData();
-                            });
+                        this.saveData();
                     });
             }
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
                 .then(() => {
-                    TipAttachmentBarComponent.cancelAttachmentBars([this.toolbarAttachmentBar])
-                        .then(() => {
-                            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
-                            this.setMemoAndAttachment();
-                        });
+                    this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+                    this.setMemoAndAttachment();
                 });
         });
     }
