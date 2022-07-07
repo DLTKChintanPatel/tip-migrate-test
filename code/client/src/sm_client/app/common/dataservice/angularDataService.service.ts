@@ -542,6 +542,8 @@ import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.m
 import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
 import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+import { BaseRequestDTO } from './dto/baseRequestDTO.model';
+import { GtStockRoomListResponseDTO } from './dto/gtStockRoomListResponseDTO.model';
 
 
 @Injectable({
@@ -2268,6 +2270,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
         return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
+    }
+
+    getToolTypeToStockRoom(params: BaseRequestDTO) {
+        return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
 }
 
