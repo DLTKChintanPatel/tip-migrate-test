@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'asset-classification-query',
+	selector: 'industrial-security-classification-query',
 	templateUrl: './industrialSecurityClassificationQuery.html'
   })
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {

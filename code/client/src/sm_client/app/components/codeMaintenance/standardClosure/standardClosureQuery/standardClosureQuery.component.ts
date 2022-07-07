@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'federal-supply-code-query',
+	selector: 'standard-closure-query',
 	templateUrl: './standardClosureQuery.html'
   })
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {

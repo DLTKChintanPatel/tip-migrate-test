@@ -516,6 +516,8 @@ import { StandardClosureUpdateResponseDTO } from './dto/standardClosureUpdateRes
 import { GtIndustrialSecClassResponseDTO } from './dto/gtIndustrialSecClassResponseDTO.model';
 import { GtIndustrialSecClassRequestDTO } from './dto/gtIndustrialSecClassRequestDTO.model';
 import { GtIndustrialSecClassResponseListDTO } from './dto/gtIndustrialSecClassResponseListDTO.model';
+import { StandardDispositionUpdateRequestDTO } from './dto/standardDispositionUpdateRequestDTO.model';
+import { StandardDispositionUpdateResponseDTO } from './dto/standardDispositionUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2102,6 +2104,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
         return this.doPut<GtIndustrialSecClassResponseDTO>("cm/deleteIndustrialSecurityClassification", params);
+    }
+
+    saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
+        return this.doPut<StandardDispositionUpdateResponseDTO>('cm/updateSaveStandardDisposition', params);
     }
 }
 

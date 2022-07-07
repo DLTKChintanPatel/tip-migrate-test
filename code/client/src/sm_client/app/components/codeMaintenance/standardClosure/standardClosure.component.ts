@@ -10,7 +10,7 @@ import { StandardClosureService } from './standardClosure.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
-	selector: 'federal-supply-code',
+	selector: 'standard-closure',
     templateUrl: './standardClosure.html'
   })
 export class StandardClosure extends BaseComponentController implements OnInit, OnDestroy{

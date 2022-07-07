@@ -72,6 +72,7 @@ import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { StandardClosureModule } from "./standardClosure/standardClosure.module";
 import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
+import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
 
 @NgModule({
   imports: [
@@ -148,6 +149,7 @@ IntervalTypeModule,
     ProcedureCodeModule,
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
+    StandardDispositionModule,
   ],
   entryComponents: []
 })

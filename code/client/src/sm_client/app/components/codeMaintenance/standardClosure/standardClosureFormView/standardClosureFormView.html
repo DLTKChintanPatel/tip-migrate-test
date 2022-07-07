@@ -57,7 +57,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
-                    <dx-html-editor #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly"></dx-html-editor>
+                    <dx-html-editor #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.RStatus == 'I') || record.businessUnit != userData.businessUnit"></dx-html-editor>
                     <tip-attachment-bar 
                         #commentsAttachment
                         [vari]="vari"
