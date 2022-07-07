@@ -4,7 +4,7 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, O
   selector: 'tip-auto-growable-text-box',
   templateUrl: './auto-growable-text-box.html'
 })
-export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, OnChanges {
+export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     @Input() elementId: string | number;
     @Input() maxWidth: number;
     @Input() minWidth: number;
@@ -25,6 +25,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
     inputMinWidth: number;
     testSubject: any;
     input: any;
+    observer: ResizeObserver;
 
 
     constructor() {
@@ -32,33 +33,35 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
 
     ngAfterViewInit(): void {
         this.initialize();
+
+        this.observer = new ResizeObserver(entries => {
+            entries.forEach(() => {
+                this.inputMaxWidth = this.getInputMaxWidth();
+                this.inputMinWidth = this.getInputMinWidth();
+                this.check(false);
+            });
+        });
+        
+        this.observer.observe(this.getParentElement(this.textAreaElement.nativeElement));
     }
 
     ngOnDestroy(): void {
-        this.destroyed();
-    }
-
-    ngOnChanges(): void {
-        if (this.widthInUnit == '%' && this.previousParentWidth !== this.getWidthOfParentElement()) {
-            this.previousParentWidth = this.getWidthOfParentElement();
-            this.inputMaxWidth = this.getInputMaxWidth();
-            this.inputMinWidth = this.getInputMinWidth();
-            this.check(false);
-        }
+        this.testSubject.remove();
+        this.observer.disconnect();
     }
 
     getWidthOfParentElement(): number {
         if (this.textAreaElement) {
-            return this.getParentElement().width();
+            return this.getParentElement(this.input).width();
         }
         return 0;
     }
 
-    getParentElement() {
-        if (this.parentSelector && this.input) {
-            return this.input.closest(this.parentSelector);
+    getParentElement(element) {
+        if (this.parentSelector && element) {
+            return element.closest(this.parentSelector);
         }
-        return this.input.parent;
+        return element.parent;
     }
 
     getInputMaxWidth(): number {
@@ -91,7 +94,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
     }
 
     getSiblingSelectorWidth(): number {
-        const parentElement = this.getParentElement();
+        const parentElement = this.getParentElement(this.input);
         if (this.siblingSelectorToNegate && parentElement) {
             let sibling = parentElement.find(this.siblingSelectorToNegate);
             if (sibling.length > 0) {
