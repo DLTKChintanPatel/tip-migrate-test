@@ -528,7 +528,8 @@ import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingRes
 import { GtToolFamilyResponseDTO } from './dto/gtToolFamilyResponseDTO.model';
 import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
 import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
-
+ 
+import { BaseReportDTO } from './dto/baseReportDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2219,6 +2220,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getGSkillLevelOverrideList(params: GSkillLevelOverrideListRequestDTO) {
         return this.doPut<GSkillLevelOverrideListResponseDTO>('cm/getGSkillLevelOverrideList', params);
+    } 
+    emailReport(params: BaseReportDTO) {
+        return this.doPut<BaseDTO>('emailReport', params);
     }
 }
 
