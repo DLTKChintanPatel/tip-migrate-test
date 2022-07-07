@@ -1,4 +1,4 @@
-// LINT_TAG 86BA2E85AEB544AC37FFD90FCBD5E93FD8F67E0672A179FCAC82EB8E5F0B9AD2
+// LINT_TAG 421050C7F4F44D00A336C372D3147DD8DEF3340B44A42E57A4AE4C6003C7783F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,7 @@ import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPop
 var inputElem = null;
 
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
-    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService, notificationService) {
+    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService, notificationService, riParametersDomain) {
         super("receivingInspectionCriteria", receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, true, notificationService);
         this.scope = $scope;
         this.location = $location;
@@ -57,7 +57,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         let self = this;
         this.firstLoad = true;
-
+        this.riParametersDomain = riParametersDomain;
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
             this.firstLoad = true;
             self.setEditingStatus();
@@ -728,10 +728,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
-                    e.cancel = true;
-                    return;
-                }
+                // if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                //     e.cancel = true;
+                //     return;
+                // }
                 if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                     // e.editorOptions.disabled = true;
                     e.cancel = true;
@@ -843,28 +843,30 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
 
                             if (e.dataField == "passQty") {
-                                $log.info('onValueChanged', args);
-                                e.row.data.passQty = args.value;
-                                self.dataModified();
-                                self.processRIResultFields('passQty', args.value, e);
-                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                    }
-                                }
+                                self.showWarningMessageAndUpdateValue(e, args, self, 'passQty');
+                                // $log.info('onValueChanged', args);
+                                // e.row.data.passQty = args.value;
+                                // self.dataModified();
+                                // self.processRIResultFields('passQty', args.value, e);
+                                // for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                //     if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                //         self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                //         self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                //     }
+                                // }
                             }
                             if (e.dataField == "failQty") {
-                                $log.info('onValueChanged', args);
-                                e.row.data.failQty = args.value;
-                                self.dataModified();
-                                self.processRIResultFields('failQty', args.value, e);
-                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                    }
-                                }
+                                self.showWarningMessageAndUpdateValue(e, args, self, 'failQty');
+                                // $log.info('onValueChanged', args);
+                                // e.row.data.failQty = args.value;
+                                // self.dataModified();
+                                // self.processRIResultFields('failQty', args.value, e);
+                                // for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                //     if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                //         self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                //         self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                //     }
+                                // }
                             }
                             if (e.dataField == "operationStatus") {
                                 $log.info('onValueChanged', args);
@@ -3788,6 +3790,31 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.findingList.sort();
             }
         });
+    }
+    showWarningMessageAndUpdateValue(e, args, self, key) {
+        $log.info( 'onValueChanged', args );
+        if (self.domain.riSetup.alwPfEdAftMeas == 'P') {
+            self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
+            self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
+            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (self.domain.riSetup.alwPfEdAftMeas == 'M') {
+            self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
+            self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
+            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                    $log.info('onValueChanged', args);
+                    e.row.data[key] = args.value;
+                    self.dataModified();
+                    self.processRIResultFields(key, args.value, e);
+                    for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                        if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                            self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                            self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                        }
+                    }
+                }
+            });
+        }
     }
 }
 
