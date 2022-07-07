@@ -11437,3 +11437,5 @@ ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME=Access to this record not allo
 ONE_OR_MORE_RECORDS_HAVE_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED = One or more records have expired material and cannot be transacted.
 OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE = Operation cannot be completed with open Nonconformance.
 TIMEOUTS = Timeouts
+PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE =Warning: Pass or Fail quantities for Criteria Code %1% should only be changed via the entry of a Variable Value (Measurement). Do you wish to continue?
+PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING =Warning: Pass or Fail quantities for Criteria Code %1% should only be changed via the entry of a Variable Value (Measurement).
