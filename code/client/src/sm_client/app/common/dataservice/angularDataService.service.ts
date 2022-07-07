@@ -538,6 +538,11 @@ import { GtIndustrialSecClassRequestDTO } from './dto/gtIndustrialSecClassReques
 import { GtIndustrialSecClassResponseListDTO } from './dto/gtIndustrialSecClassResponseListDTO.model';
 import { StandardDispositionUpdateRequestDTO } from './dto/standardDispositionUpdateRequestDTO.model';
 import { StandardDispositionUpdateResponseDTO } from './dto/standardDispositionUpdateResponseDTO.model';
+import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.model';
+import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
+import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
+import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -2256,6 +2261,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
         return this.doPut<StandardDispositionUpdateResponseDTO>('cm/updateSaveStandardDisposition', params);
+    }
+   getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
+        return this.doPut<RiSkipLotTmplListResponseDTO>("ri/getRiSkipLotTmplList", params);
+    }
+
+    updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
+        return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
     }
 }
 

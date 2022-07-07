@@ -82,6 +82,7 @@ import { AssetFamilyModule } from './assetFamily/assetFamily.module';
 import { StandardClosureModule } from "./standardClosure/standardClosure.module";
 import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
 import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
+import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 
 @NgModule({
   imports: [
@@ -168,6 +169,7 @@ import { StandardDispositionModule } from "./standardDisposition/standardDisposi
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
+  RiSkipLotGeneralModule,
   ],
   entryComponents: []
 })
