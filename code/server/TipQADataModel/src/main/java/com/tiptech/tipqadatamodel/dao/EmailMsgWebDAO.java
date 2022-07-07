@@ -1,4 +1,4 @@
-// LINT_TAG CE14BEEB991F2A2503D99DFA4A241A6969CC6C09F027A931034FBD957E1B92F3
+// LINT_TAG 6226D565772DA3A2EC8281D78AFA596BF826CEBAEAC348F800984FE42C071A53
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -93,6 +93,9 @@ public class EmailMsgWebDAO extends BaseDAO {
 
     public boolean insertEmailMsgWebRecord(Session session, GEmailMsgWeb emailMsg) {
         boolean isSuccess = false;
+        if(session == null || !session.isOpen()){
+            session = sessionFactory.getCurrentSession();
+        }
         try {
             ZNextId msgId = getNext("G_EMAIL_MSG_WEB", emailMsg.getBusinessUnit(), "MSG_ID");
             emailMsg.setMsgId(msgId.getNextId());

@@ -1,4 +1,4 @@
-// LINT_TAG 976C10F9E98E6B3BBAE1C738301654670A25E5E74CA058F1FA1A4F5F3162FE8F
+// LINT_TAG 12C027B0DA2456313457A829DABAB455FA6D46F7E8888EED71A94BE26AA53260
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -304,7 +304,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return results;
     }
 
-    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions, int limit) {
+    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions, int limit,
+                                                                 String projectAccessCondition) {
         List<SelectDTO> selects = qOptions.getSelects();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -340,6 +341,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
             sql.append("\n");
         }
+        sql.append("LEFT JOIN G_WORK_ORDERS \n");
+        sql.append("ON G_WORK_ORDERS.WORK_ORDER = SN_UPPER_LEVEL.WORK_ORDER \n");
+        sql.append("AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n");
         sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
         if(!qOptions.getCriteria().contains("  SN_UPPER_LEVEL.R_STATUS = 'I' ")){
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
@@ -379,6 +383,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             }
             sql.append("\n");
         }
+        sql.append(projectAccessCondition);
+        sql.append("\n");
 
         logger.debug("queryTcList: " + sql.toString());
 
@@ -739,7 +745,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             }
                             
                             GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
-                            if (itemMaster != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) 
+                            if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
                                     && itemMaster.getShelfLife() > 0) {
                                 snLowerLevel.setTraceByShelfLife("T");
                             }
@@ -853,7 +859,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                         }
 
                         GItemMaster itemMaster = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), buList);
-                        if (itemMaster != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
+                        if (itemMaster != null && isFromInterface && agentInfo != null && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())
                                 && itemMaster.getShelfLife() > 0) {
                             snLowerLevel.setTraceByShelfLife("T");
                         }

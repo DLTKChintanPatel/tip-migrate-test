@@ -1,4 +1,4 @@
-// LINT_TAG E1A89081E3E9D99A07CA845EA03653E72BFB984D2AF78E7AA984FED87EF12F80
+// LINT_TAG 41AC8A7C93D78B32E6AABE8D40D35CEB8D00253610BFFDD67F99A5334D67A38
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -945,7 +945,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
         sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append("        TCM_INVENTORY.PART_NUMBER, ");
+        sql.append("        TCM_TRANSACTION.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
         sql.append("        TCM_INVENTORY.PART_PLANNER, ");
         sql.append("        TCM_INVENTORY.PART_BUYER, ");
@@ -984,7 +984,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_INVENTORY.PART_NUMBER ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_TRANSACTION.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT  IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -1333,7 +1333,7 @@ public class TcmInventoryDAO extends BaseDAO{
     public long getLatestAlphabetForInventorySplit(String businessUnit, String inventoryItemNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "_"));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "[A-Z]"));
 
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));

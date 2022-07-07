@@ -1,4 +1,4 @@
-// LINT_TAG 6C2207716C254BA368EAA1A8A4C14E0762676B8B1B04B4641FC14A94797B7230
+// LINT_TAG A34120FDAFAD48311B2ECDC0483D2E78D5428F8CEEB063BADC3ECE8E2469F339
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1425,7 +1425,8 @@ public class InterfaceDAO {
             predicates.add(builder.in(root.get("hostMrpType")).value(agentMaintenanceGridDataQueryDTO.getHostMrpType()));
         }
         if(agentMaintenanceGridDataQueryDTO.getStatuses() != null && agentMaintenanceGridDataQueryDTO.getStatuses().size() > 0){
-            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")) {
+            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")
+                    || agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
                 predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
             } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
                 predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
@@ -1443,6 +1444,11 @@ public class InterfaceDAO {
             } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
                 excludedStatuses.add("R");
                 predicates.add(root.get("transtat").in(excludedStatuses).not());
+            } else if (agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("CRONS")) {
+                excludedStatuses.add("A");
+                excludedStatuses.add("I");
+                excludedStatuses.add("T");
+                predicates.add(root.get(rStatusField).in(excludedStatuses).not());
             }
         }
 

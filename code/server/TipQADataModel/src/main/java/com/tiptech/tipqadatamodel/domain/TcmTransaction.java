@@ -1,4 +1,4 @@
-// LINT_TAG C01297C3D54D3C33BB33D641735C1D50701A6E1D2175059725B576BDFDA1ED5B
+// LINT_TAG 4F9CBE5C9A9E864DADAA9FA948796F9E27CEC220CC0BD6C45C897EEC7CC342D6
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -56,6 +56,7 @@ public class TcmTransaction extends DomainBase {
     private String storageType;
     private Date lifeLimitExpDate;
     private String stockRoomLocation;
+    private String partNumber;
 
     public TcmTransaction() {
     }
@@ -330,5 +331,13 @@ public class TcmTransaction extends DomainBase {
 
     public void setStockRoomLocation(String stockRoomLocation) {
         this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 }

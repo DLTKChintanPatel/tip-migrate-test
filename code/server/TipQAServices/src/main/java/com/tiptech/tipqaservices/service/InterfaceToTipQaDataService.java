@@ -1,4 +1,4 @@
-// LINT_TAG 8A665135195F68C3EC516830E95A55AA0A5112B1F2D28F67A3C78153482F0B5C
+// LINT_TAG 10977EBC50FED99CFFC7C9FD2E94962E6C1F04A238D2A40FCCD1B71F6CC4922C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5671,6 +5671,7 @@ public class InterfaceToTipQaDataService {
             }
 
             Collections.sort(stgRoutingList, StgRouting.routingAgentRecordComparator);
+            List<String> childParentbuList = businessUnitService.getChildParentBusinessUnitList( businessUnit );
 
             for (StgRouting stgRouting : stgRoutingList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -5690,7 +5691,20 @@ public class InterfaceToTipQaDataService {
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),
                         routeNumber,
                         businessUnit, stgRouting.getMrpRouteRev(),
-                        stgRouting.getAlternate());
+                        stgRouting.getAlternate(), childParentbuList);
+                 boolean shouldSkipRoute = (!(businessUnit.equals(gRouting.getBusinessUnit())) && "A".equals(gRouting.getRStatus()))
+                         || (businessUnit.equals(gRouting.getBusinessUnit()) && "I".equals(gRouting.getRStatus()));
+                 if(shouldSkipRoute) {
+                     String errorMessageForDuplicateRouting = getErrorMessageForDuplicateRouting(businessUnit, gRouting);
+                        stgRouting.setrStatus("E");
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessageForDuplicateRouting, logs);
+                        ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessageForDuplicateRouting, stgRouting);
+                        interfaceAgentNotificationService.handleAgentNotifications(stgRouting, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                        stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
+                        continue;
+                    } else if(!(businessUnit.equals(gRouting.getBusinessUnit()) && "A".equals(gRouting.getRStatus()))){
+                    gRouting = stgRoutingDAO.initializeRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),routeNumber, businessUnit);
+                }
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(
                         stgRouting.getRouteCode(),
                         routeNumber,
@@ -5910,6 +5924,12 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Routing", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    public String  getErrorMessageForDuplicateRouting(String currentBu, GRouteCode gRouting ){
+        String errorMeassage = (currentBu.equals(gRouting.getBusinessUnit()) && "I".equals(gRouting.getRStatus())) ? "An inactive Routing exists in the same business unit"
+                : "A duplicate Routing exists in the database in another business unit";
+        return errorMeassage;
     }
 
     public Boolean processAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {

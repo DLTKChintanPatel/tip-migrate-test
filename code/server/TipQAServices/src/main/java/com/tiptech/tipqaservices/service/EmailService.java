@@ -1,4 +1,4 @@
-// LINT_TAG 54B5776FAC3DABD6CD1AA2E8CDE2DC92CDAB9A223CC834F8B3F079BFB2D720F9
+// LINT_TAG 537757A52CC5BA22397434684319F23B63DC427D3152D6C6D26748E41B48B366
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -85,8 +86,18 @@ public class EmailService {
     
     @Autowired
     private ThreadExecutorService executorService;
-    
-    public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status, 
+
+    @Autowired
+    NotificationService notificationService;
+
+    @Autowired
+    NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    EmailMsgWebDAO emailMsgWebDAO;
+
+
+    public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status,
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
@@ -734,7 +745,8 @@ public class EmailService {
                     emailOptions, dateUtils.getCurrentUTCDate(), reportResponse.getAttachment(), true, reportResponse.getFilename(), req.getEmailTo(), req.getEmailFrom(), null, 
                     req.getEmailSubject(), req.getEmailBody(), false, req.getEmailCc()
             );
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService,
+                    notificationTemplateService, emailMsgWebDAO);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             emailSendingFuture.get();
@@ -788,7 +800,7 @@ public class EmailService {
                     null, null,
                     req.getEmailSubject(), req.getEmailBody(), false, req.getEmailCc()
             );
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO);
+            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
             ExecutorService executor = executorService.getInstance();
             Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
             Boolean response = emailSendingFuture.get();
