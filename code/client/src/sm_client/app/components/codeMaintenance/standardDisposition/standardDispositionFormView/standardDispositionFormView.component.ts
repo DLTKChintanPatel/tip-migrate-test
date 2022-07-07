@@ -57,20 +57,25 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.record = this.domain.getNewRecord(this.userData);
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
             this.createNewComment();
             this.setMemoAndAttachment();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.recordChanged(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
             this.setMemoAndAttachment();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            if (this.record.shortDesc && this.record.shortDesc.trim()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-                TipAttachmentBarComponent.saveAttachmentBars([this.toolbarAttachmentBar]);
+            if (!this.validationCheck()){
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+                    .then(() => {
+                        TipAttachmentBarComponent.saveAttachmentBars([this.toolbarAttachmentBar])
+                            .then(() => {
+                                this.saveData();
+                            });
+                    });
             }
         });
 
@@ -79,6 +84,7 @@ export class StandardDispositionFormView extends BaseComponentController impleme
                 .then(() => {
                     TipAttachmentBarComponent.cancelAttachmentBars([this.toolbarAttachmentBar])
                         .then(() => {
+                            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                             this.setMemoAndAttachment();
                         });
                 });
@@ -96,6 +102,11 @@ export class StandardDispositionFormView extends BaseComponentController impleme
         }
         this.setEditorConfig();
         this.setMemoAndAttachment();
+    }
+
+    changeRecordTo(record: GStandardDisp) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.recordChanged(this.record);
     }
 
     setMemoAndAttachment() : void {

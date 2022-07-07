@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" [subscribeEvents]="false" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="col-lg-6 col-md-12 col-sm-12">
@@ -47,8 +47,6 @@
                                     [(settings)]="toolbarAttachSettings"
                                     (saveAttachmentGrp)="toolbarAttachmentSaveEvent($event)"
                                 ></tip-attachment-bar>
-                                <!-- <attachmentbar class="dropup" settings="closureDmAttachSettings" save-parent="saveClosureDmAttachments(attachmentGrp)"
-                                (focus)="helpModalListener(vari[0].DM_TEMPLATE_TOOLBAR, 'DM_TEMPLATE_TOOLBAR', '09275143dbce7af31d69a9c77c90e7a034fae3f2183fca6f3760dc143073abe8:4')" ></attachmentbar> -->
                             </div>
                         </div>
                     </div>
@@ -64,8 +62,6 @@
                         [(settings)]="commentsAttachSettings"
                         (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
                     ></tip-attachment-bar>
-                    <!-- <attachmentbar class="dropup" settings="standardClosureAttachSettings" save-parent="saveStandardClosureAttachments(attachmentGrp)"
-                    (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '09275143dbce7af31d69a9c77c90e7a034fae3f2183fca6f3760dc143073abe8:5')"></attachmentbar> -->
                 </div>
             </div>
         </fieldset>

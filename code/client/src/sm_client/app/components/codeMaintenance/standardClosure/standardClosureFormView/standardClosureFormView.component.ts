@@ -58,20 +58,25 @@ export class StandardClosureFormView extends BaseComponentController implements 
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.record = this.domain.getNewRecord(this.userData);
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
             this.createNewComment();
             this.setMemoAndAttachment();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.recordChanged(this.domain.currentSelectedRecord);
+            this.changeRecordTo(this.domain.currentSelectedRecord);
             this.setMemoAndAttachment();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            if (this.record.shortDesc && this.record.shortDesc.trim()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-                TipAttachmentBarComponent.saveAttachmentBars([this.toolbarAttachmentBar]);
+            if (!this.validationCheck()){
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+                    .then(() => {
+                        TipAttachmentBarComponent.saveAttachmentBars([this.toolbarAttachmentBar])
+                            .then(() => {
+                                this.saveData();
+                            });
+                    });
             }
         });
 
@@ -80,6 +85,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
                 .then(() => {
                     TipAttachmentBarComponent.cancelAttachmentBars([this.toolbarAttachmentBar])
                         .then(() => {
+                            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                             this.setMemoAndAttachment();
                         });
                 });
@@ -97,6 +103,11 @@ export class StandardClosureFormView extends BaseComponentController implements 
         }
         this.setEditorConfig();
         this.setMemoAndAttachment();
+    }
+
+    changeRecordTo(record: GStandardClosure) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.recordChanged(this.record);
     }
 
     setMemoAndAttachment() : void {
@@ -179,9 +190,6 @@ export class StandardClosureFormView extends BaseComponentController implements 
     }
 
     saveData() {
-        if (this.validationCheck()) {
-            return;
-        }
         let params = {
             "isNew":         this.domain.newRecord,
             "closureRecord": this.record,

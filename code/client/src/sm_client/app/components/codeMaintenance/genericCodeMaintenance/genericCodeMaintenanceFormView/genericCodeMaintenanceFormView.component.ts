@@ -19,6 +19,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
 	@Input() record: any;
+	@Input() subscribeEvents: boolean = true;
 
     @Output() onSave = new EventEmitter();
     @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
@@ -48,21 +49,23 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
         }
 
-        this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
-            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
-        });
-
-        this.domain.on(DOMAIN_EVENT_TYPES.CREATE_RECORD).subscribe(() => {
-            this.changeRecordTo(this.domain.getNewRecord(this.userData));
-        });
-
-        this.domain.on(DOMAIN_EVENT_TYPES.CANCEL_CHANGES).subscribe(() => {
-            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
-        });
-
-        this.domain.on(DOMAIN_EVENT_TYPES.SAVE_CHANGES).subscribe(() => {
-            this.saveData();
-        });
+        if(this.subscribeEvents) {
+            this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
+                this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+            });
+    
+            this.domain.on(DOMAIN_EVENT_TYPES.CREATE_RECORD).subscribe(() => {
+                this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            });
+    
+            this.domain.on(DOMAIN_EVENT_TYPES.CANCEL_CHANGES).subscribe(() => {
+                this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+            });
+    
+            this.domain.on(DOMAIN_EVENT_TYPES.SAVE_CHANGES).subscribe(() => {
+                this.saveData();
+            });
+        }
     }
 
     ngOnDestroy(): void {
