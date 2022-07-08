@@ -307,6 +307,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
   CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
 
+  CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
+  CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
+
   // NC > Standard Closure
   STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
   STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",

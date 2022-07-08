@@ -1,0 +1,122 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="equal-margin">
+            <div class="equal-margin">
+                <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="equal-margin has-feedback">
+                        <input id="itemNumber" type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="record.itemNumber" [disabled]="!canEdit() || record.gtInventoryPk" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" capitalize="true" />
+                        <span *ngIf="canEdit() && !record.gtInventoryPk" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openConsumableItemFindForm()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.itemDesc" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <select class="form-control" [(ngModel)]="record.location" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()">
+                        <option *ngFor="let temp of stockRoomLocationList" value="{{temp.id}}">{{temp.name}}</option>
+                    </select>            
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].REORDER_POINT}}</label>
+                    <input type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.reorder" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].REORDER_QUANTITY}}</label>
+                    <input type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.reorderQty" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].QUANTITY_ON_HAND}}</label>
+                    <input type="text" id="qtyOnHand" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" [(ngModel)]="record.qtyOnHand" [disabled]="!canEdit()" (change)="qtyOnHandChange()" (blur)="qtyOnHandChange()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].UNIT_OF_MEASURE}}</label>
+                    <input type="text" maxlength="4" class="form-control input-sm" [(ngModel)]="record.unitOfMeasure" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].DATE_LAST_ACTIVE}}</label>
+                    <input type="date"  min="1900-01-01"  max="9999-12-31" class="form-control input-sm" [(ngModel)]="record.lastActivity" [disabled]="!canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COST}}</label>
+                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="record.cost" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].EXTENDED_COST}}</label>
+                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="record.extendedCost" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModified" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COMMENTS}}</label>
+                    <dx-html-editor #consumableHtmlEditor
+                        [(value)]="commentsText"
+                        [readOnly]="!canEdit()"
+                        (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')">
+                    </dx-html-editor>
+                    <tip-attachment-bar #consumableAttachments
+                        [vari]="vari"
+                        [(settings)]="consumableAttachmentSettings"
+                        (saveAttachmentGrp)="consumableAttachmentSaveEvent($event)">
+                    </tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>

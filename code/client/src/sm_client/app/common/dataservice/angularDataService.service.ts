@@ -544,6 +544,8 @@ import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.m
 import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
 import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+import { GtInventorySaveUpdateResponseDTO } from './dto/gtInventorySaveUpdateResponseDTO.model';
+import { GtInventorySaveUpdateRequestDTO } from './dto/gtInventorySaveUpdateRequestDTO.model';
 
 
 @Injectable({
@@ -1641,6 +1643,14 @@ export class AngularDataService {
 
     getConsumableInventoryList(params : GtInventoryListRequestDTO) {
         return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params).pipe(map(response => response.body));
+    }
+
+    getConsumableInventoryListCM(params : GtInventoryListRequestDTO) {
+        return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params);
+    }
+
+    saveOrUpdateConsumableInventory(params: GtInventorySaveUpdateRequestDTO) {
+        return this.doPut<GtInventorySaveUpdateResponseDTO>('gt/saveOrUpdateConsumableInventory', params);
     }
 
     getConsumableItemList(params: GtConsumablesListRequestDTO) {
