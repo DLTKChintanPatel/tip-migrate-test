@@ -546,6 +546,16 @@ import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestD
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
 import { GtInventorySaveUpdateResponseDTO } from './dto/gtInventorySaveUpdateResponseDTO.model';
 import { GtInventorySaveUpdateRequestDTO } from './dto/gtInventorySaveUpdateRequestDTO.model';
+import { BaseRequestDTO } from './dto/baseRequestDTO.model';
+import { GtStockRoomListResponseDTO } from './dto/gtStockRoomListResponseDTO.model';
+import { LoadLayoutRequestDTO } from './dto/loadLayoutRequestDTO.model';
+import { SaveLayoutResponseDTO } from './dto/saveLayoutResponseDTO.model';
+import { LoadLayoutResponseDTO } from './dto/loadLayoutResponseDTO.model';
+import { SaveLayoutRequestDTO } from './dto/saveLayoutRequestDTO.model';
+import { SkillLevelValidationRequestDTO } from './dto/skillLevelValidationRequestDTO.model';
+import { SkillLevelValidationResponseDTO } from './dto/skillLevelValidationResponseDTO.model';
+import { SupervisorAuthenticateResponseDTO } from './dto/supervisorAuthenticateResponseDTO.model';
+import { SupervisorAuthenticateRequestDTO } from './dto/supervisorAuthenticateRequestDTO.model';
 
 
 @Injectable({
@@ -2282,15 +2292,36 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
         return this.doPut<StandardDispositionUpdateResponseDTO>('cm/updateSaveStandardDisposition', params);
     }
-   getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
+
+    getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
         return this.doPut<RiSkipLotTmplListResponseDTO>("ri/getRiSkipLotTmplList", params);
     }
 
     updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
         return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
     }
+
+    getToolTypeToStockRoom(params: BaseRequestDTO) {
+        return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
+    }
+    
+    
+    loadUILayout(params: LoadLayoutRequestDTO) {
+        return this.doPut<LoadLayoutResponseDTO>('uiLayout/loadLayout', params);
+    }
+
+    saveUILayout(params: SaveLayoutRequestDTO) {
+        return this.doPut<SaveLayoutResponseDTO>('uiLayout/saveLayout', params);
+    }
+
+    getSkillLevelValidation(params: SkillLevelValidationRequestDTO) {
+        return this.doPut<SkillLevelValidationResponseDTO>('skillValidation/getSkillLevelValidation', params).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
+        return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidate', params).pipe(map(response => response.body));
+    }
+
 }
-
-
    
 

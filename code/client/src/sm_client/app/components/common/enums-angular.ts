@@ -322,10 +322,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STANDARD_DISPOSITION_LIST_GRID_CONTAINER = "standardDispositionListGridContainer",
   STANDARD_DISPOSITION_LIST_GENERIC_NAME = "standardDispositionListGenericName",
 
-
   //RI > Skip Lot
   RI_SKIP_LOT_GENERAL_GRID_CONTAINER = "riSkipLotGeneralListGridContainer",
   RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName",
+
+  // Skill Validation
+  SKILL_VALIDATION_LIST_GRID_CONTAINER = 'skillValidationGridContainer',
+  SKILL_VALIDATION_GENERIC_NAME = 'skillValidationGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
