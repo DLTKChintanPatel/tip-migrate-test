@@ -1,4 +1,4 @@
-// LINT_TAG 19208B25A853E64A45556A6F42C13FE05C7BC72185E7A898D726102E678DC5A3
+// LINT_TAG 8B8B771989A4F5A4A4D9FA946333D1862F37D4DEB4937C464928FD9129D0901B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -111,7 +111,7 @@ import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocB
 import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
 // import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
-import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
+// import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
@@ -317,7 +317,7 @@ export default angular.module('app.components', [
     'app.riwarning',
     // riPriorityByPartNumber.name,
     riPriorityByPoLineNumber.name,
-    riPriorityByProject.name,
+    // riPriorityByProject.name,
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',

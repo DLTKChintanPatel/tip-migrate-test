@@ -159,6 +159,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
     }
 
 
+
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {

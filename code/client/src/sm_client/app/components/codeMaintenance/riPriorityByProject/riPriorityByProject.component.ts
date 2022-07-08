@@ -1,0 +1,74 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {RiPriorityByProjectService} from './riPriorityByProject.service';
+import {RiPriorityByProjectDomain} from './riPriorityByProject.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+
+@Component({
+	selector: 'ri-priority-by-project',
+    templateUrl: './riPriorityByProject.html'
+  })
+export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
+    riPriorityByProjectService: RiPriorityByProjectService;
+    dataService: DataService;
+    vari: any[];
+    domain: RiPriorityByProjectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(riPriorityByProjectService: RiPriorityByProjectService, dataService: DataService,
+        riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("riPriorityByProject", dataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+
+        this.domain = riPriorityByProjectDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.riPriorityByProjectService = riPriorityByProjectService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params = {
+            "riPrioritySn": this.domain.currentSelectedRecord.riPrioritySn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+
+        this.riPriorityByProjectService.deleteRiPriority(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+
+            }
+        });
+        
+    }
+}
