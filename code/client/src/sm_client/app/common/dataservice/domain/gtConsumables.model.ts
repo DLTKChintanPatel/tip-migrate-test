@@ -5,7 +5,7 @@ export class GtConsumables {
     category?: string;
     manufacturer?: string;
     cost?: number;
-    RStatus?: string;
+    rstatus?: string;
     commentsMtsn?: number;
     attachmentGrp?: number;
     businessUnit?: string;

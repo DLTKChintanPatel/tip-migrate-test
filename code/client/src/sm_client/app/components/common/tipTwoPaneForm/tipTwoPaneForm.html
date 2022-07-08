@@ -1,0 +1,77 @@
+<!-- --ignore-html-conversion -->
+<div #twoPaneForm class="modal" id="twoPaneForm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{title}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="itemOne">{{itemOneTitle}}</label>
+                        <input type="text" class="form-control" capitalize="true" style="width: 250px"
+                            [(ngModel)]="itemOne" readonly name="none" autocomplete="off">
+                    </div>
+                    <div class="col-xs-6">
+                        <label for="itemTwo">{{itemTwoTitle}}</label>
+                        <input type="text" class="form-control" capitalize="true" style="width: 250px"
+                            [(ngModel)]="itemTwo" readonly name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{leftTitle}}</label>
+                        <select style="width:100%" id="leftSide" size="15" multiple>
+                            <option *ngFor="let option of leftItems" value="{{option}}"
+                                [ngClass]="{ 'red-bg' : scrapStatusBySerial.includes(option)}"
+                                [disabled]="scrapStatusBySerial.includes(option)">{{option}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="rToL()"> 
+                                <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="rToLall()"> 
+                                <i class="fa fa-angle-double-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="lToR()"
+                                [disabled]=""> <i class="fa fa-angle-right"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="lToRall()"> 
+                                <i class="fa fa-angle-double-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label>{{rightTitle}}</label>
+                        <select style="width:100%" id="rightSide" size="15" multiple>
+                            <option *ngFor="let option of rightItems" value="{{option}}">{{option}}</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="inputField"
+                            (keydown.enter)="inputOption()"
+                            (keydown.tab)="inputOption()"
+                            style="margin-left:auto;margin-right:auto ;display:block;width:40%"
+                            class="form-control input-sm" type="text" name="inputField" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="red-color" *ngIf="hasDestroyedSerial">
+                    <label>{{lang.RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal"
+                    (click)="cancelTwoPane()">{{lang.CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
+                    (click)="sendResult()">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

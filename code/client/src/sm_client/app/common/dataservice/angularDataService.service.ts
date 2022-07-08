@@ -528,6 +528,8 @@ import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingRes
 import { GtToolFamilyResponseDTO } from './dto/gtToolFamilyResponseDTO.model';
 import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
 import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
+import { GtConsumablesSaveUpdateRequestDTO } from './dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { GtConsumablesSaveUpdateResponseDTO } from './dto/gtConsumablesSaveUpdateResponseDTO.model';
 import { BaseReportDTO } from './dto/baseReportDTO.model';
 import { StandardClosureListRequestDTO } from './dto/standardClosureListRequestDTO.model';
 import { StandardClosureListResponseDTO } from './dto/standardClosureListResponseDTO.model';
@@ -542,11 +544,14 @@ import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.m
 import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
 import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+import { BaseRequestDTO } from './dto/baseRequestDTO.model';
+import { GtStockRoomListResponseDTO } from './dto/gtStockRoomListResponseDTO.model';
 import { RiPriorityListRequestDTO } from './dto/riPriorityListRequestDTO.model';
 import { RiPriorityListResponseDTO } from './dto/riPriorityListResponseDTO.model';
 import { RiPriorityUpdateRequestDTO } from './dto/riPriorityUpdateRequestDTO.model';
 import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+
 
 
 @Injectable({
@@ -1650,6 +1655,10 @@ export class AngularDataService {
         return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params).pipe(map(response => response.body));
     }
 
+    getConsumableItemListCM(params: GtConsumablesListRequestDTO) {
+        return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params);
+    }
+
     findDispositionCodeList(params : FindFormDispositionCodeRequestDTO) {
         return this.doPut<FindFormDispositionResponseDTO>('find/getDispositionCode', params).pipe(map(response => response.body));
     }
@@ -1838,6 +1847,10 @@ export class AngularDataService {
 
     saveOrUpdateAssetFamily(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseDTO>('cm/updateSaveToolFamily', params);
+    }
+
+    saveOrUpdateConsumableItem(params: GtConsumablesSaveUpdateRequestDTO) {
+        return this.doPut<GtConsumablesSaveUpdateResponseDTO>('gt/saveOrUpdateConsumableItem', params);
     }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
@@ -2290,6 +2303,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
+    }
+ getToolTypeToStockRoom(params: BaseRequestDTO) {
+        return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
 }
 
