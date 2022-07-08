@@ -1,4 +1,4 @@
-// LINT_TAG 8B8A68F3077B9D88721DFBB9572931B83EACFF6AC9576415B29DD1E7CB6A5440
+// LINT_TAG B4CC5462FCF7978D13071AD296A46B805BABFE63926082D3CFAB9DDC9D8C653
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -440,6 +440,9 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setLocationCode(req.getLocationCode());
                     transactionRecord.setRStatus("A");
                     transactionRecord.setLifeLimitExpDate(inventoryRecord.getLifeLimitExpDate());
+                    if("WorkOrder".equals(req.getTransactionType())) {
+                        transactionRecord.setWorkOrder(record.getParentWorkOrder());
+                    }
 
                     ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                     transactionRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
@@ -799,6 +802,8 @@ public class TemperatureControlledMaterialService {
                         BeanUtils.copyProperties(inventoryRecord, inventoryHist);
                         saveObjectList.add(inventoryRecord);
                         saveObjectList.add(inventoryHist);
+                    } else {
+                        transactionRecord.setWorkOrder(record.getParentWorkOrder());
                     }
 
                     saveObjectList.add(transactionRecord);
