@@ -1,4 +1,4 @@
-// LINT_TAG A44696D9AB365DE55091A6DB7B8CC04DB903678CE1AF1372E30A2FF2DD5D81F9
+// LINT_TAG 6F513E599D5ED5AB4B8CF16E7A51A5F3968353961EAA853E011498CEEB62A486
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -448,6 +448,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "dataField": 'transactionSn',
                 "dataType":  'number',
                 "caption":   lang.TRANSACTION_SN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             }
         ];
         return columns;
