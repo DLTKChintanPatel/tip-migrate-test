@@ -18,6 +18,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../ti
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils'
+import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
 
 @Component({
     selector: 'consumable-inventory-form-view',
@@ -37,6 +38,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("consumableHtmlEditor") consumableHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
+    @ViewChild(ConsumableItemFindFormComponent) consumableFindFormComponent: ConsumableItemFindFormComponent;
 
     stockRoomLocationList: any[];
     memoLoading: boolean;
@@ -99,7 +101,11 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     openConsumableItemFindForm() {
+        this.consumableFindFormComponent.showFindForm();
+    }
 
+    consumableItemFindFormClickOK(data) {
+        this.domain.queryData.itemNumber = data[0].itemNumber;
     }
 
     setEditorConfig() {

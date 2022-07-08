@@ -329,6 +329,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Skill Validation
   SKILL_VALIDATION_LIST_GRID_CONTAINER = 'skillValidationGridContainer',
   SKILL_VALIDATION_GENERIC_NAME = 'skillValidationGridGenericName',
+
+  // View Consumable Transactions
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = 'viewConsumableTransactionsListGridContainer',
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME = 'viewConsumableTransactionsListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

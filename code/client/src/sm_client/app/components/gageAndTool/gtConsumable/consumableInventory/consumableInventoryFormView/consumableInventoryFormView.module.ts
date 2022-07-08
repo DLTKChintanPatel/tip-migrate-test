@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenanc
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.module";
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attac
     TipAttributeDirectivesModule,
     DxHtmlEditorModule,
     TipAttachmentBarModule,
+    ConsumableItemFindFormModule,
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({
       states: [
