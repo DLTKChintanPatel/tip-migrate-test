@@ -7,6 +7,7 @@ export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, f
 
 export type TipQaUiElement = {
     id?: number | string;
+    elementId?: number | string;
     guiElementsPk?: number;
     elementType?: string;
     isVisible?: boolean;
@@ -52,6 +53,12 @@ export type TipQaUiElement = {
     showSpcDataEntryGrid?: boolean; 
     updateElement?: boolean; 
     isRequiredCheckboxDisabled?: boolean; 
+    isImportant?: boolean; 
+    mruCapable?: boolean; 
+    moduleName?: string; 
+    moduleFk?: number; 
+    moduleRev?: number; 
+    loginId?: string; 
     maxlength?: number;
     numMinValue?: number;
     numMaxValue?: number;
@@ -75,6 +82,7 @@ export type TipQaUiElement = {
     assetInputType?: string;
     max?: string;
     min?: string;
+    defaultSelectedOption?: string;
     duration?: number;
     minDuration?: number;
     maxDuration?: number;
@@ -85,8 +93,11 @@ export type TipQaUiElement = {
     sampleSize?: number;
     spcCritSn?: number;
     methodDesc?: string;
+    measure?: string;
     bindCheckboxValue?: boolean;
     hasValidInput?: boolean;
+    isFlowOverIconVisible?: boolean;
+    isSummaryElement?: boolean;
     groupNo?: number;
     /**
      * dropdownselection can be a list of type TipQaDropDownSelectOptions
@@ -109,11 +120,20 @@ export type TipQaUiElement = {
     gridConfig?: TipGridConfig<any>;
     spcDataEntryListContainer?: string; 
     spcDataEntryGenericName?: string; 
+    width?: string; 
     spcDataEntryListConfig?: TipGridConfig<any>;
     spcDataEntryList?: any[];
     attachmentSettings?: TipAttachmentSettings;
     subElements?: TipQaUiElement[];
     results?: any[];
+    attributes?: any; // need to update type after data segment is migrated.
+    groupName?: string;
+    message?: string;
+    messageType?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: Date;
+    businessUnit?: string;
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 

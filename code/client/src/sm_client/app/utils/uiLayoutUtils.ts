@@ -1,10 +1,8 @@
-import angular from 'angular'
 import lodash from 'lodash'
-import $log from 'hlog'
 import { TipQaUiElement } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 class UiLayoutUtils {
-    setScreenViewOnly(allSections: TipQaUiElement[][]) {
+    setScreenViewOnly(allSections: TipQaUiElement[][]): void {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
@@ -22,7 +20,7 @@ class UiLayoutUtils {
     }
 
     /** Restore screen readability */
-    restoreScreenViewable(allSections: TipQaUiElement[][]) {
+    restoreScreenViewable(allSections: TipQaUiElement[][]): void {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
@@ -38,7 +36,7 @@ class UiLayoutUtils {
     }
 
     /** Set the typeCodeSetup to true*/
-    activateTypeCodeSetup(allSections: TipQaUiElement[][]) {
+    activateTypeCodeSetup(allSections: TipQaUiElement[][]): void {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
@@ -52,24 +50,24 @@ class UiLayoutUtils {
     }
 
     /** Check if UI item is required before sending it to drawer */
-    checkValidationType(view, receiving, updateType, self) {
+    checkValidationType(view: TipQaUiElement[], receiving: boolean, updateType: Function): boolean {
         if (receiving) {
-            view.map(function (i) {
+            view.map((i) => {
                 if (i.validationType == 'L' || i.validationType == 'V') {
                     i.validationType = 'O';
-                    updateType(self);
+                    updateType();
                 }
                 if (i.forceRequired) {
                     i.forceRequired = false;
-                    updateType(self);
+                    updateType();
                 }
                 if (i.isLocked) {
                     i.isLocked = false;
-                    updateType(self);
+                    updateType();
                 }
                 if (i.canFlowOver) {
                     i.canFlowOver = false;
-                    updateType(self);
+                    updateType();
                 }
             });
             receiving = false;
@@ -79,12 +77,12 @@ class UiLayoutUtils {
 
 
     /** Create ui layout string to store into database */
-    generateUiLayoutString(allSections) {
+    generateUiLayoutString(allSections: Map<string, TipQaUiElement[]>) {
         let uiLayout = {};
-        for (let j = 0; j < allSections.length; j++) {
-            uiLayout[allSections[j]] = this.getViewWithoutDataSources(allSections[j]);
-        }
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        allSections.forEach((value: TipQaUiElement[], key: string) => {
+            uiLayout[key] = this.getViewWithoutDataSources(value);
+        });
+        let uiLayoutString = JSON.stringify(uiLayout); 
         return uiLayoutString;
     }
     /*
@@ -92,9 +90,9 @@ class UiLayoutUtils {
     * If these two methods get more complex than a few lines, please refactor into their own service.
     */
     /** getViewElementWithoutDataSources removes object references from the view array so these object instances are not stored on the server. */
-    getViewWithoutDataSources(view: TipQaUiElement[]) {
+    getViewWithoutDataSources(view: TipQaUiElement[]): TipQaUiElement[] {
         let viewWithoutDataSources = [];
-        if (view && angular.isArray(view)) {
+        if (view) {
             for (let i = 0; i < view.length; i++) { //must maintain order
                 if (view[i]) {
                     viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
@@ -104,38 +102,32 @@ class UiLayoutUtils {
         return viewWithoutDataSources;
     }
     /** getViewElementWithoutDataSources removes object references from a view array element. */
-    getViewElementWithoutDataSources(element) {
+    getViewElementWithoutDataSources(element: TipQaUiElement): TipQaUiElement {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, isGridDisabled, isGridCanEdit, gridContainer, gridConfig, genericName, results, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, addClickEvent, addClickEventName, deleteClickEvent, deleteClickEventName, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, bindValue2, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, isAddEnabled, isDeleteEnabled, isGridEnabled, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, localizationService, labelEditEnabled, ...elementWithoutDataSources } = element;
+        const { dataSource, gridContainer, gridConfig, genericName, results, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, 
+            addClickEvent, deleteClickEvent, startStampClickEvent, stopStampClickEvent, zoomMemoEvent, drilldownClickEvent, startSessionEvent, ngEnterEvent, 
+            measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, bindValue, bindValue2, 
+            dropdownselection, displayButtonID, guiElementsPk, elementId, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, 
+            numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, 
+            duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, 
+            isValidationIconVisible, validationType, isLocked, isAddEnabled, isDeleteEnabled, forceRequired, typeCodeSetup, isDrilldown, inputBindValue, 
+            isAddButtonEnable, cssClass, minimum, showSearch, localizationService, labelEditEnabled, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
-    /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
-    getMultiPartObjectFromThis(referenceString) {
-        let obj = this;
-        if (referenceString) {
-            let names = referenceString.split(".");
-            names.forEach(name => {
-                obj = obj[name];
-            });
-        } else {
-            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
-        }
-        return obj;
-    }
 
     /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
-    mergeUiLayout(savedLayout, defaultLayout, allSavedElements, allDefaultElements) {
+    mergeUiLayout(savedLayout: TipQaUiElement[], defaultLayout: TipQaUiElement[], allSavedElements: Map<string|number, TipQaUiElement>, 
+            allDefaultElements: Map<string|number, TipQaUiElement>) {
         /**Need to handle following cases:
         1) User should be able to see newly added element in default layout which is not present in saved layout
         2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element
         3) Element is moved from other section in saved layout.
         4) Element is moved to other section in saved layout.
         **/
-
-        let mergedLayout = angular.copy(defaultLayout);
+        let mergedLayout = lodash.cloneDeep(defaultLayout);
 
         //Case 1
         let savedLayoutIds = savedLayout.map(element => element.id);
@@ -153,7 +145,7 @@ class UiLayoutUtils {
         for (let i = 0; i < savedLayoutIds.length; i++) {
             if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]]) {
                 //It means element is moved from other section to current section
-                mergedLayout.push(angular.copy(allDefaultElements[savedLayoutIds[i]]));
+                mergedLayout.push(lodash.cloneDeep(allDefaultElements[savedLayoutIds[i]]));
             }
         }
         //Case 4
@@ -172,16 +164,16 @@ class UiLayoutUtils {
         savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout);
 
         //Sort the final layout using the order of saved layout "savedLayoutIds"
-        mergedLayout.sort(function (x, y) {
-            var xkey = savedLayoutIds.indexOf(x.id);
-            var ykey = savedLayoutIds.indexOf(y.id);
-            return xkey - ykey;
+        mergedLayout.sort((x, y) => {
+            let xKey = savedLayoutIds.indexOf(x.id);
+            let yKey = savedLayoutIds.indexOf(y.id);
+            return xKey - yKey;
         });
         return mergedLayout;
     }
 
     /** Prepare lookup map with all the elements for the screen against their id **/
-    createAndLoadLookUpMap(allSections: TipQaUiElement[][]) {
+    createAndLoadLookUpMap(allSections: TipQaUiElement[][]): Map<string|number, TipQaUiElement> {
         let lookUpMap: Map<string|number, TipQaUiElement> = new Map();
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
@@ -197,7 +189,7 @@ class UiLayoutUtils {
     }
 
     // disable changing the validation Icon shown in UI configuration screen
-    disableValidationIcons(elements) {
+    disableValidationIcons(elements: TipQaUiElement[]) {
         elements.forEach(element => {
             element.isValidationIconDisabled = true;
         });

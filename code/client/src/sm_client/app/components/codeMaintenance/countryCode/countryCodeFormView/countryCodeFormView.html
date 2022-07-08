@@ -1,7 +1,12 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class=" white-bk" style="padding:20px">
-            <div class="row">
+	<div class="row">
+        	<div [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" *ngFor="let element of testView; let i = index">
+         	   <tip-qa-ui [element]="testView[i]" [lang]="vari[0]"></tip-qa-ui>
+        	</div>
+    	</div>            
+	<div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].COUNTRY_CODE}}</label>
