@@ -1,4 +1,4 @@
-// LINT_TAG E0D953F64EBF5443108E9FA2FFB06B09C655D7AA286FD0D4A3C60F5059ECEBCC
+// LINT_TAG DF84B016F317ED9E7EFDF2F2ED7D853D943CB9A04ADC9564EE2A36E3ACC61EEF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9304,6 +9304,9 @@ public class ReceivingInspectionService {
                                 riCriteria.setFailQty(siCriteria.getFailQty());
                             }
                             riCriteria.setAttribute(siCriteria.getAttribute());
+                            if (siCriteria.getMeasure() != null) {
+                                riCriteria.setMeasure(siCriteria.getMeasure());
+                            }
                             riCriteria.setOperationStatus("SOURCE");
 
                             RiResult riResult = riResult = riResultDAO.getRiResult(riCriteria.getRiResultPk());
@@ -9975,6 +9978,10 @@ public class ReceivingInspectionService {
         }
         // TWJ-6130 - To fix NonUniqueObjectException with session
         riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
+        if (sourceInspection != null) {
+            riRecord.setSrcDateInserted(sourceInspection.getSrcDateInserted());
+            riRecord.setSrcsn(sourceInspection.getRisn());
+        }
         riRecord.setInspStatus("C");  //Closing the receiver;
         riRecord.setQtyAccepted(riRecord.getLotQty());
         riRecord.setQtyDestroyed(BigDecimal.ZERO);
