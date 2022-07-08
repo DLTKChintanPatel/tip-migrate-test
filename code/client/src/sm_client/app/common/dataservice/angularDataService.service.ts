@@ -550,6 +550,10 @@ import { LoadLayoutRequestDTO } from './dto/loadLayoutRequestDTO.model';
 import { SaveLayoutResponseDTO } from './dto/saveLayoutResponseDTO.model';
 import { LoadLayoutResponseDTO } from './dto/loadLayoutResponseDTO.model';
 import { SaveLayoutRequestDTO } from './dto/saveLayoutRequestDTO.model';
+import { SkillLevelValidationRequestDTO } from './dto/skillLevelValidationRequestDTO.model';
+import { SkillLevelValidationResponseDTO } from './dto/skillLevelValidationResponseDTO.model';
+import { SupervisorAuthenticateResponseDTO } from './dto/supervisorAuthenticateResponseDTO.model';
+import { SupervisorAuthenticateRequestDTO } from './dto/supervisorAuthenticateRequestDTO.model';
 
 
 @Injectable({
@@ -2299,6 +2303,15 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUILayout(params: SaveLayoutRequestDTO) {
         return this.doPut<SaveLayoutResponseDTO>('uiLayout/saveLayout', params);
     }
+
+    getSkillLevelValidation(params: SkillLevelValidationRequestDTO) {
+        return this.doPut<SkillLevelValidationResponseDTO>('skillValidation/getSkillLevelValidation', params).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
+        return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidate', params).pipe(map(response => response.body));
+    }
+
 }
    
 
