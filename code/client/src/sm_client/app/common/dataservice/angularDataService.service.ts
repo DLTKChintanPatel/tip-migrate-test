@@ -546,6 +546,10 @@ import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestD
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
 import { BaseRequestDTO } from './dto/baseRequestDTO.model';
 import { GtStockRoomListResponseDTO } from './dto/gtStockRoomListResponseDTO.model';
+import { LoadLayoutRequestDTO } from './dto/loadLayoutRequestDTO.model';
+import { SaveLayoutResponseDTO } from './dto/saveLayoutResponseDTO.model';
+import { LoadLayoutResponseDTO } from './dto/loadLayoutResponseDTO.model';
+import { SaveLayoutRequestDTO } from './dto/saveLayoutRequestDTO.model';
 
 
 @Injectable({
@@ -2254,39 +2258,15 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateStandardClosure(params: StandardClosureUpdateRequestDTO) {
         return this.doPut<StandardClosureUpdateResponseDTO>('cm/updateSaveStandardClosure', params);
     }
-
-    getStandardClosureList(params: StandardClosureListRequestDTO) {
-        return this.doPut<StandardClosureListResponseDTO>('cm/getStandardClosureList', params);
+    
+    
+    loadUILayout(params: LoadLayoutRequestDTO) {
+        return this.doPut<LoadLayoutResponseDTO>('uiLayout/loadLayout', params);
     }
 
-    listIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
-        return this.doPut<GtIndustrialSecClassResponseListDTO>("cm/getIndustrialSecurityClassification", params);
-    }
-
-    saveUpdateIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
-        return this.doPut<GtIndustrialSecClassResponseDTO>("cm/saveOrUpdateIndustrialSecurityClassification", params);
-    }
-
-    deleteIndustrialSecurityClassification(params: GtIndustrialSecClassRequestDTO) {
-        return this.doPut<GtIndustrialSecClassResponseDTO>("cm/deleteIndustrialSecurityClassification", params);
-    }
-
-    saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
-        return this.doPut<StandardDispositionUpdateResponseDTO>('cm/updateSaveStandardDisposition', params);
-    }
-   getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
-        return this.doPut<RiSkipLotTmplListResponseDTO>("ri/getRiSkipLotTmplList", params);
-    }
-
-    updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
-        return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
-    }
-
-    getToolTypeToStockRoom(params: BaseRequestDTO) {
-        return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
+    saveUILayout(params: SaveLayoutRequestDTO) {
+        return this.doPut<SaveLayoutResponseDTO>('uiLayout/saveLayout', params);
     }
 }
-
-
    
 

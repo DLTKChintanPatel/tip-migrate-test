@@ -43,13 +43,14 @@
               "src/sm_client/styles/bootstrap.css",
               "src/sm_client/styles/devExTheme.css",
               "src/sm_client/assets/global/css/jquery.orgchart.min.css",
-              "node_modules/summernote/dist/summernote.css",
+              "node_modules/summernote/dist/summernote-lite.min.css",
               "node_modules/devexpress-gantt/dist/dx-gantt.css",
               "node_modules/jquery-ui-dist/jquery-ui.css",
               "src/sm_client/assets/global/css/dropzone.css",
               "src/sm_client/app/sass/app.scss"
             ],
             "scripts": [
+              "node_modules/summernote/dist/summernote-lite.min.js"
             ]
           },
           "configurations": {

@@ -1,0 +1,183 @@
+import LocalizationService from "src/sm_client/app/common/localizationService/localizationService";
+import { TipGridConfig } from "../grid/grid.types";
+import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
+
+export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
+export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
+
+export type TipQaUiElement = {
+    id?: number | string;
+    elementId?: number | string;
+    guiElementsPk?: number;
+    elementType?: string;
+    isVisible?: boolean;
+    isRequired?: boolean;
+    displayLabelID?: string;
+    label?: string;
+    drawRedBorder?: boolean;
+    drawRedBackGround?: boolean;
+    isReadOnly?: boolean;
+    savedReadOnly?: boolean;
+    embeddedHtml?: boolean;
+    isLockIconVisible?: boolean;
+    isRequiredIconVisible?: boolean;
+    isLookupIconVisible?: boolean;
+    isNullIconVisible?: boolean;
+    isValidationIconVisible?: boolean;
+    labelEditEnabled?: boolean;
+    localizationService?: any;
+    isMachineCapable?: boolean;
+    isInPollingMode?: boolean;
+    isDrilldown?: boolean;
+    canDelete?: boolean;
+    isDownload?: boolean;
+    showSearch?: boolean;
+    isLocked?: boolean;
+    isValidationIconDisabled?: boolean;
+    forceRequired?: boolean;
+    canFlowOver?: boolean;
+    isFlowOverIconDisabled?: boolean;
+    appliesToSi?: boolean; 
+    isAppliesToSiIconVisible?: boolean; 
+    isViewOnlyUser?: boolean; 
+    typeCodeSetup?: boolean; 
+    showLabel?: boolean; 
+    showCheckbox?: boolean; 
+    showRemove?: boolean; 
+    isAddButtonEnable?: boolean; 
+    disableResize?: boolean; 
+    showStampUnStampButton?: boolean; 
+    isAvailableForMtbfReportingEnabled?: boolean; 
+    isDeleteEnabled?: boolean; 
+    isAddEnabled?: boolean; 
+    showSpcDataEntryGrid?: boolean; 
+    updateElement?: boolean; 
+    isRequiredCheckboxDisabled?: boolean; 
+    isImportant?: boolean; 
+    mruCapable?: boolean; 
+    moduleName?: string; 
+    moduleFk?: number; 
+    moduleRev?: number; 
+    loginId?: string; 
+    maxlength?: number;
+    numMinValue?: number;
+    numMaxValue?: number;
+    tempNumMinValue?: number;
+    tempNumMaxValue?: number;
+    integerLen?: number;
+    floatLen?: number;
+    dataSource?: object;
+    bindValue?: string;
+    bindValue2?: string;
+    bindValue3?: string;
+    inputBindValue?: string;
+    optionValues?: string;
+    cssClass?: string;
+    helpdoc_key?: string;
+    validationType?: string;
+    codePropertyName?: string;
+    descriptionPropertyName?: string;
+    trueValue?: string;
+    falseValue?: string;
+    assetInputType?: string;
+    max?: string;
+    min?: string;
+    defaultSelectedOption?: string;
+    duration?: number;
+    minDuration?: number;
+    maxDuration?: number;
+    minimum?: number;
+    maximum?: number;
+    target?: number;
+    sampleQty?: number;
+    sampleSize?: number;
+    spcCritSn?: number;
+    methodDesc?: string;
+    measure?: string;
+    bindCheckboxValue?: boolean;
+    hasValidInput?: boolean;
+    isFlowOverIconVisible?: boolean;
+    isSummaryElement?: boolean;
+    groupNo?: number;
+    /**
+     * dropdownselection can be a list of type TipQaDropDownSelectOptions
+     * or
+     * dropdownselection can be the string key which key gets the dropdown list option from DataSource
+     */
+    dropdownselection?: string | TipQaDropDownSelectOptions[]; 
+    /**
+     * radioGroupOptions can be a list of type TipQaRadioGroupOptions
+     * or
+     * radioGroupOptions can be a list of strings containing the options
+     */
+    radioGroupOptions?: string[] | TipQaRadioGroupOptions[]; 
+    className?: string; 
+    displayCheckBoxLabelID?: string; 
+    displayButtonID?: string; 
+    gridContainer?: string; 
+    genericName?: string; 
+    labelOrig?: string; 
+    gridConfig?: TipGridConfig<any>;
+    spcDataEntryListContainer?: string; 
+    spcDataEntryGenericName?: string; 
+    width?: string; 
+    spcDataEntryListConfig?: TipGridConfig<any>;
+    spcDataEntryList?: any[];
+    attachmentSettings?: TipAttachmentSettings;
+    subElements?: TipQaUiElement[];
+    results?: any[];
+    attributes?: any; // need to update type after data segment is migrated.
+    groupName?: string;
+    message?: string;
+    messageType?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: Date;
+    businessUnit?: string;
+    ngClickEvent?: TipQaUiEvent;
+    ngEnterEvent?: TipQaUiEvent;   
+    machineEvent?: TipQaUiEvent; 
+    disableMachineEvent?: (element?: TipQaUiElement) => boolean;  
+    acceptPolingValueEvent?: TipQaUiEvent;   
+    ngChangeEvent?: TipQaUiEvent;   
+    ngBlurEvent?: TipQaUiEvent;   
+    drilldownClickEvent?: TipQaUiEvent;   
+    ngDownloadEvent?: TipQaUiEvent;   
+    externalLinkEvent?: TipQaUiEvent;   
+    addClickEvent?: TipQaUiEvent;   
+    deleteClickEvent?: TipQaUiEvent;   
+    labelMouseEnterEvent?: TipQaUiEvent;   
+    labelMouseLeaveEvent?: TipQaUiEvent;   
+    typeCodeChangeEvent?: TipQaUiEvent;   
+    ngClickEvent2?: TipQaUiEvent;  
+    ngChangeCheckboxEvent?: TipQaUiEvent;  
+    removeEvent?: TipQaUiEvent;  
+    clearEvent?: TipQaUiEvent;  
+    zoomMemoEvent?: TipQaUiEvent;  
+    allOpenEvent?: TipQaUiEvent;  
+    ngFocusEvent?: TipQaUiEvent;   
+    startStampClickEvent?: TipQaUiEvent;   
+    stopStampClickEvent?: TipQaUiEvent;   
+    startSessionEvent?: TipQaUiEvent;   
+    viewPastResultsEvent?: TipQaUiEvent;   
+    attachmentSaveEvent?: TipQaUiEvent;   
+    startDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
+    stopDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
+}
+
+export type TipQaDropDownSelectOptions = {
+    id?: string|number;
+    name?: string;
+    disabled?: boolean;
+    group?: string;
+};
+
+export type GroupedSelectionOptions = {
+    groupName?: string;
+    values?: TipQaDropDownSelectOptions[]; 
+};
+
+export type TipQaRadioGroupOptions = {
+    displayValue?: string;
+    displayKey?: string;
+};
