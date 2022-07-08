@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
-  selector: 'tip-qa-ui-dropdown',
-  templateUrl: './tip-qa-ui-dropdown.html'
+  selector: 'tip-qa-ui-drop-down',
+  templateUrl: './tip-qa-ui-drop-down.html'
 })
 
 export class TipQaUiDropDownComponent implements OnInit, OnChanges {

@@ -546,9 +546,9 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
 				(onFocus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
-			</tip-qa-ui-dropdown>
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
@@ -563,9 +563,9 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
 				(onFocus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [multiple]="true">
-			</tip-qa-ui-dropdown>
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
@@ -591,9 +591,9 @@
 					{{lang['CLEAR']}}
 				</button>
 			</div>
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
 				(onFocus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [multiple]="true">
-			</tip-qa-ui-dropdown>
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
@@ -639,9 +639,9 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" 
 				(onFocus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
-			</tip-qa-ui-dropdown>
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
@@ -760,9 +760,8 @@
 				extraSpace="{{element.isRequired ? 49: 37}}">
 			</tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<dx-check-box id="{{element.id}}" [(value)]="checkBoxValue" (onValueChanged)="checkBoxToggled($event)" 
-				[disabled]="element.isReadOnly || element.isDisabled">
-			</dx-check-box>
+			<tip-qa-ui-check-box [element]="element" [(value)]="element.dataSource[element.bindValue]" [isDisabled]="element.isReadOnly || element.isDisabled">
+			</tip-qa-ui-check-box>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 		</div>
 	</div>
@@ -778,9 +777,9 @@
 <div *ngIf="element.elementType == 'uiquerycheckbox'" [hidden]="!element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" >
-			<dx-check-box id="{{element.id}}" [(value)]="checkBoxValue" (onValueChanged)="checkBoxToggled($event)" 
-				[disabled]="element.isReadOnly || element.isDisabled">
-			</dx-check-box>
+			
+			<tip-qa-ui-check-box [element]="element" [(value)]="element.dataSource[element.bindValue]" [isDisabled]="element.isReadOnly || element.isDisabled">
+			</tip-qa-ui-check-box>
 			
 			<div id="{{element.id}}" [disabled]="element.isReadOnly || element.isDisabled"  ></div>
 			<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
@@ -1646,8 +1645,8 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource">
-			</tip-qa-ui-dropdown>
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource">
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
@@ -1655,8 +1654,8 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" [multiple]="true">
-			</tip-qa-ui-dropdown>
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource" [multiple]="true">
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 	<div [hidden]="!element.showCheckbox" class="row">
@@ -1673,16 +1672,16 @@
 <div *ngIf="element.elementType == 'QBdropdown'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource">
-			</tip-qa-ui-dropdown>
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource">
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
 <div *ngIf="element.elementType == 'QBdropdownOper'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<tip-qa-ui-dropdown [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource">
-			</tip-qa-ui-dropdown>
+			<tip-qa-ui-drop-down [element]="element" [dropDownSelection]="element.dropdownselection" [dataSource]="element.dataSource">
+			</tip-qa-ui-drop-down>
 		</div>
 	</div>
 </div>
@@ -1781,9 +1780,8 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<dx-check-box id="{{element.id}}" [(value)]="checkBoxValue" (onValueChanged)="checkBoxToggled($event)" 
-			[disabled]="element.isReadOnly || element.isDisabled">
-		</dx-check-box>
+		<tip-qa-ui-check-box [element]="element" [(value)]="element.dataSource[element.bindValue]" [isDisabled]="element.isReadOnly || element.isDisabled">
+		</tip-qa-ui-check-box>
 	</span>
 </span>
 
