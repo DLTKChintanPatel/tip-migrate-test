@@ -29,7 +29,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    modifiedLang: any;
 
     constructor () {
         super();
@@ -37,15 +36,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.menuAccessKey = 'ACfrmAcCountryCode330';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
         this.clear();
-    }
-
-    modifyingLabel(label) {
-        console.log("LABEL MODIFIED!!!")
-    }
-
-    labelModificationCompleted() {
-        console.log("LABEL MODIFIED!!!");
-
     }
 
     onBusinessUnitUpdated(userData: any) {
