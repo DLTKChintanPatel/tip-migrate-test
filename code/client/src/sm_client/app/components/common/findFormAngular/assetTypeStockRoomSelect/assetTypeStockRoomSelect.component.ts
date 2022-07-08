@@ -1,0 +1,188 @@
+// LINT_TAG 30BBF2EA770AC6A162DF118F91508ABD90C381F4412FB93AED6ADF207AA1EC8
+'use strict';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { any, UIRouter } from '@uirouter/angular';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AcGtAccess } from '../../../../common/dataservice/domain/acGtAccess.model';
+import { makeModalResizableAndDraggable } from '../../../../utils/htmlComponentUtils';
+
+@Component({
+    selector: 'asset-type-stock-room-select',
+    templateUrl: './assetTypeStockRoomSelect.html'
+})
+
+export class AssetTypeStockRoomSelectComponent implements OnInit {
+    @Input() lang: any;
+    @Output() onOkClicked = new EventEmitter<{ gtStockRoom: any, gtStockRoomList: AcGtAccess[] }>();
+    @ViewChild(FindFormComponent) findFormComponent: FindFormComponent;
+    @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
+    @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
+    multiSelect: boolean = false;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    vari: any[];
+    uiRouter: UIRouter;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<AcGtAccess> = {};
+    gtStockRoomListWithDups: any[];
+    stockRoomMap: {};
+    selectedRow: any;
+    isOKDisabled: boolean;
+
+    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, uiRouter: UIRouter) {
+        this.selectedRow = {};
+        this.dataService = dataService;
+        this.uiRouter = uiRouter;
+        this.angularDataService = angularDataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.gridInfo.gridData = [];
+    }
+
+    ngOnInit(): void {
+        this.userData = this.dataService.getUser().getUserData();
+    }
+
+    ngAfterViewInit(): void {
+        makeModalResizableAndDraggable(this.assetTypeStockRoomSelect.nativeElement);
+        this.prepareGridInfo();
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer": 'assetTypeStockRoomListGridContainer',
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(),
+                this.multiSelect, this.assetTypeStockRoomSelectGridClickOK.bind(this), this.changeSelectedRow.bind(this)),
+            "gridData": []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "caption": this.lang.GT_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'gtTypeDesc',
+                "caption": this.lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption": this.lang.STOCK_ROOM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoomDesc',
+                "caption": this.lang.DESCRIPTION
+            },
+        ];
+
+        return columns;
+    }
+
+    changeSelectedRow(rowData) {
+        this.selectedRow = rowData;
+    }
+
+    loadAssetTypeStockRooms(noSelect) {
+        this.gtStockRoomListWithDups = [];
+        this.gridInfo.gridData = [];
+        let gtStockRoomList: any = [];
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.angularDataService.getToolTypeToStockRoom(request).subscribe(data => {
+            if (data?.message) {
+                this.uiRouter.stateService.go('error', { "data": data.message });
+            } else {
+                this.gtStockRoomListWithDups = data?.gtAccess; // list of AcGtAccess records
+                this.stockRoomMap = {};
+                for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+                    let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
+                    if (!this.stockRoomMap[key]) {
+                        this.stockRoomMap[key] = [];
+                        gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
+                        this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                    } else {
+                        this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                    }
+                }
+                for (let i = 0; i < gtStockRoomList.length; i++) {
+                    let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
+                    gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+                }
+                this.gridInfo.gridData = gtStockRoomList;
+                if (this.gridInfo?.gridData?.length == 0) {
+                    ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
+                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData });
+                } else if (this.gridInfo?.gridData?.length == 1) {
+                    ($(this.assetTypeStockRoomSelect.nativeElement) as any).modal('hide');
+                    this.onOkClicked.emit({ gtStockRoom: this.gridInfo.gridData[0], gtStockRoomList: this.gridInfo.gridData });
+                } else if (!noSelect) {
+                    setTimeout(() => {
+                        let dataGrid = this.findFormGridComponent.getGridInstance();
+                        dataGrid.refresh();
+                        this.selectedRow = null;
+                        if (this.gridInfo.gridData && this.gridInfo.gridData.length > 0) {
+                            for (let gtStockRoom of this.gridInfo.gridData) {
+                                if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
+                                    setTimeout(() => {
+                                        this.selectedRow = gtStockRoom;
+                                    }, 0);
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (this.selectedRow == null && this.gridInfo.gridData) {
+                            this.selectedRow = this.gridInfo.gridData[0];
+                            this.onOkClicked.emit({ gtStockRoom: this.selectedRow, gtStockRoomList: this.gridInfo.gridData });
+                        }
+                        dataGrid.selectRows(this.selectedRow, false);
+                        this.isOKDisabled = false;
+                    }, 0);
+                } else {
+                    if (this.userData.gtData && this.gridInfo.gridData) {
+                        for (let gtStockRoom of this.gridInfo.gridData) {
+                            if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
+                                this.onOkClicked.emit({ gtStockRoom: gtStockRoom, gtStockRoomList: this.gridInfo.gridData });
+                                return;
+                            }
+                        }
+                    }
+                    this.onOkClicked.emit({ gtStockRoom: null, gtStockRoomList: this.gridInfo.gridData });
+                }
+            }
+        });
+    }
+
+    async assetTypeStockRoomSelectGridClickOK() {
+        if (this.gridInfo.gridData) {
+            let dataGrid = this.findFormGridComponent.getGridInstance();
+            let selectedRow = await dataGrid.getSelectedRowsData() ? dataGrid.getSelectedRowsData()[0] : null;
+            this.onOkClicked.emit({ gtStockRoom: selectedRow, gtStockRoomList: this.gridInfo.gridData });
+        }
+        this.findFormComponent.hideFindForm();
+    }
+
+    openAssetTypeStockRoomSelect(noSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.loadAssetTypeStockRooms(noSelect);
+    }
+
+    assetTypeStockRoomGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+}

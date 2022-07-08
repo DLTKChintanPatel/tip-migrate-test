@@ -528,10 +528,29 @@ import { SurveyApprovalListingResponseDTO } from "./dto/surveyApprovalListingRes
 import { GtToolFamilyResponseDTO } from './dto/gtToolFamilyResponseDTO.model';
 import { GSkillLevelOverrideListResponseDTO } from './dto/gSkillLevelOverrideListResponseDTO.model';
 import { GSkillLevelOverrideListRequestDTO } from './dto/gSkillLevelOverrideListRequestDTO.model';
+import { GtConsumablesSaveUpdateRequestDTO } from './dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { GtConsumablesSaveUpdateResponseDTO } from './dto/gtConsumablesSaveUpdateResponseDTO.model';
+import { BaseReportDTO } from './dto/baseReportDTO.model';
+import { StandardClosureListRequestDTO } from './dto/standardClosureListRequestDTO.model';
+import { StandardClosureListResponseDTO } from './dto/standardClosureListResponseDTO.model';
+import { StandardClosureUpdateRequestDTO } from './dto/standardClosureUpdateRequestDTO.model';
+import { StandardClosureUpdateResponseDTO } from './dto/standardClosureUpdateResponseDTO.model';
+import { GtIndustrialSecClassResponseDTO } from './dto/gtIndustrialSecClassResponseDTO.model';
+import { GtIndustrialSecClassRequestDTO } from './dto/gtIndustrialSecClassRequestDTO.model';
+import { GtIndustrialSecClassResponseListDTO } from './dto/gtIndustrialSecClassResponseListDTO.model';
+import { StandardDispositionUpdateRequestDTO } from './dto/standardDispositionUpdateRequestDTO.model';
+import { StandardDispositionUpdateResponseDTO } from './dto/standardDispositionUpdateResponseDTO.model';
+import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.model';
+import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
+import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
+import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+import { BaseRequestDTO } from './dto/baseRequestDTO.model';
+import { GtStockRoomListResponseDTO } from './dto/gtStockRoomListResponseDTO.model';
 import { LoadLayoutRequestDTO } from './dto/loadLayoutRequestDTO.model';
 import { SaveLayoutResponseDTO } from './dto/saveLayoutResponseDTO.model';
 import { LoadLayoutResponseDTO } from './dto/loadLayoutResponseDTO.model';
 import { SaveLayoutRequestDTO } from './dto/saveLayoutRequestDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -1634,6 +1653,10 @@ export class AngularDataService {
         return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params).pipe(map(response => response.body));
     }
 
+    getConsumableItemListCM(params: GtConsumablesListRequestDTO) {
+        return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params);
+    }
+
     findDispositionCodeList(params : FindFormDispositionCodeRequestDTO) {
         return this.doPut<FindFormDispositionResponseDTO>('find/getDispositionCode', params).pipe(map(response => response.body));
     }
@@ -1822,6 +1845,10 @@ export class AngularDataService {
 
     saveOrUpdateAssetFamily(params: GtToolFamilyRequestDTO) {
         return this.doPut<GtToolFamilyResponseDTO>('cm/updateSaveToolFamily', params);
+    }
+
+    saveOrUpdateConsumableItem(params: GtConsumablesSaveUpdateRequestDTO) {
+        return this.doPut<GtConsumablesSaveUpdateResponseDTO>('gt/saveOrUpdateConsumableItem', params);
     }
     
     updateGridLayoutConfig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
@@ -2223,6 +2250,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getGSkillLevelOverrideList(params: GSkillLevelOverrideListRequestDTO) {
         return this.doPut<GSkillLevelOverrideListResponseDTO>('cm/getGSkillLevelOverrideList', params);
+    } 
+    emailReport(params: BaseReportDTO) {
+        return this.doPut<BaseDTO>('emailReport', params);
+    }
+
+    saveUpdateStandardClosure(params: StandardClosureUpdateRequestDTO) {
+        return this.doPut<StandardClosureUpdateResponseDTO>('cm/updateSaveStandardClosure', params);
     }
     
     
@@ -2234,7 +2268,5 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SaveLayoutResponseDTO>('uiLayout/saveLayout', params);
     }
 }
-
-
    
 

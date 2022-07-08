@@ -1,0 +1,73 @@
+<!-- --ignore-html-conversion -->
+<!-- Email Report -->
+<div #emailReport class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].EMAIL_REPORT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="email">{{vari[0].TO}}</label>
+                    </div>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control" [(ngModel)]="emailData.emailTo">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2">
+                        <label for="email">{{vari[0].CC}}</label>
+                    </div>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control" [(ngModel)]="emailData.emailCc">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        {{vari[0].PLEASE_ENTER_EMAILS_SEPERATED_BY_SEMICOLON}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="email">{{vari[0].SUBJECT}}</label>
+                    </div>
+                    <div class="col-md-10">
+                        <input type="text" class="form-control" [(ngModel)]="emailData.emailSubject">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label for="email">{{vari[0].BODY}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <textarea class="form-control" rows="5" [(ngModel)]="emailData.emailBody"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="emailReportSendFunction()" data-dismiss="modal">{{vari[0].SUBMIT}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+              </div>
+        </div>
+    </div>
+</div>
+
+<!-- Email Report Option -->
+<div #emailReportOption class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 300px; text-align: center;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_FILE_DESTINATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <button type="button" class="btn btn-primary" (click)="downloadReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (click)="emailReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" (mousedown)="cancelReportSelect()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+

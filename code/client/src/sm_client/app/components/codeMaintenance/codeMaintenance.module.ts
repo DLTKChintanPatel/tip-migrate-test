@@ -79,7 +79,10 @@ import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIn
 import { SupplierTypeModule } from "./supplierType/supplierType.module";
 import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
 import { AssetFamilyModule } from './assetFamily/assetFamily.module';
-
+import { StandardClosureModule } from "./standardClosure/standardClosure.module";
+import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
+import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
+import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 
 @NgModule({
   imports: [
@@ -163,6 +166,10 @@ import { AssetFamilyModule } from './assetFamily/assetFamily.module';
     SupplierTypeModule,
     SurveyApprovalModule,
     AssetFamilyModule,
+    StandardClosureModule,
+    IndustrialSecurityClassificationModule,
+    StandardDispositionModule,
+  RiSkipLotGeneralModule,
   ],
   entryComponents: []
 })

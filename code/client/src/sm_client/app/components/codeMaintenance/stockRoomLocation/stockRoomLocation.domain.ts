@@ -117,7 +117,8 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            businessUnit: userData.businessUnit,
+            active: true,
         };
     }
 

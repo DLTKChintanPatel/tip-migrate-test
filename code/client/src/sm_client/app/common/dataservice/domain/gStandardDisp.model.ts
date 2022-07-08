@@ -1,10 +1,7 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
 export interface GStandardDisp extends BaseInterface {
-
-      GStandardDispPk?: number;
+      gstandardDispPk?: number;
       uniquesn?: number;
       shortDesc?: string;
       standDispMtsn?: number;
@@ -14,5 +11,6 @@ export interface GStandardDisp extends BaseInterface {
       attachmentGrp?: number;
       attachmentGrpTemplate?: number;
       RStatus?: string;
-
+      //Non-db field
+      standDispMtsnText?: string;
 }

@@ -1,72 +1,87 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].CONSUMABLE_ITEM}}</label>
-                <input id="itemNumber" type="text" maxlength="20" class="form-control input-sm" ng-model="vm.record.itemNumber" ng-disabled="!vm.canEdit() || vm.record.gtConsumablesPk" ng-change="vm.valueChanged()" autocomplete="off" capitalize="true" />
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+                    <input id="itemNumber" type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="record.itemNumber" [disabled]="canEdit() || record.gtConsumablesPk" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" capitalize="true" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="record.itemDesc" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].CATEGORY_CODE}}</label>
+                    <select class="form-control" [(ngModel)]="record.category" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()">
+                        <option *ngFor="let temp of categoryList" value="{{temp.id}}">{{temp.name}}</option>
+                    </select>            
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].MANUFACTURER}}</label>
+                    <input type="text" maxlength="25" class="form-control input-sm" [(ngModel)]="record.manufacturer" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" capitalize="true" />
+                    <span *ngIf="!canEdit()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openManufacturerFindForm()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COST}}</label>
+                    <input type="text" validate-number class="form-control input-sm" oninput="makeValidFloatingPointData(this, '11', '4')" [(ngModel)]="record.cost" [disabled]="canEdit()" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModified" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COMMENTS}}</label>
+                    <dx-html-editor #consumableHtmlEditor
+                        [(value)]="commentsText"
+                        [readOnly]="canEdit()"
+                        (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')">
+                    </dx-html-editor>
+                    <tip-attachment-bar #consumableAttachments
+                        [vari]="vari"
+                        [(settings)]="consumableAttachmentSettings"
+                        (saveAttachmentGrp)="consumableAttachmentSaveEvent($event)">
+                    </tip-attachment-bar>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.record.itemDesc" ng-disabled="!vm.canEdit()" ng-change="vm.valueChanged()" autocomplete="off" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].CATEGORY_CODE}}</label>
-                <select class="form-control" ng-options="temp.id as temp.name group by temp.group for temp in vm.categoryList" ng-model="vm.record.category" ng-disabled="!vm.canEdit()" ng-change="vm.valueChanged()"></select>            
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].MANUFACTURER}}</label>
-                <input type="text" maxlength="25" class="form-control input-sm" ng-model="vm.record.manufacturer" ng-disabled="!vm.canEdit()" ng-change="vm.valueChanged()" autocomplete="off" capitalize="true" />
-                <span ng-if="vm.canEdit()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openManufacturerFindForm()">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].COST}}</label>
-                <input type="text" validate-number class="form-control input-sm" oninput="makeValidFloatingPointData(this, '11', '4')" ng-model="vm.record.cost" ng-disabled="!vm.canEdit()" ng-change="vm.valueChanged()" autocomplete="off" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.record.dateModified" readonly autocomplete="off" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" readonly autocomplete="off" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin">
-                <label>{{vm.vari[0].COMMENTS}}</label>
-                <div dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.attachmentSettings" save-parent="vm.saveAttachment(attachmentGrp)"></attachmentbar>
-            </div>
-        </div>
-    </div>
-</div>
+</tip-code-maintenance-form-view>
 
-<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>    
+<tip-manufacturer-find-form 
+    [lang]="vari[0]" (onOkClicked)="manufacturerFindFormClickOK($event)">
+</tip-manufacturer-find-form>

@@ -1,4 +1,4 @@
-// LINT_TAG 51090ED5C2E660F1239110E1E8C7FAB40D84186F110E7BE1914B2BEB23AFF47E
+// LINT_TAG 6104DACD1E4269E8D1E242C3F9C14DD394E13AC2DBE4C0068FF31C1B7CCFE4B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -113,7 +113,7 @@ import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityBy
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
-import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
+// import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
@@ -216,7 +216,7 @@ import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
-import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
+// import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
 import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
 import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
@@ -395,7 +395,7 @@ export default angular.module('app.components', [
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
-    riSkipLotGeneral.name,
+    // riSkipLotGeneral.name,
     // "app.fracas",
     ncNotificationTemplate.name,
     gtNotificationTemplate.name,
@@ -443,7 +443,7 @@ export default angular.module('app.components', [
     dmViewer.name,
     logEvents.name,
     cmReports.name,
-    consumableItem.name,
+    // consumableItem.name,
     consumableInventory.name,
     viewConsumableTransactions.name,
     consumableTransaction.name,
