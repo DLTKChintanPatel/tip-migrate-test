@@ -1,4 +1,4 @@
-// LINT_TAG 9158491D4DF7D55A6ED02EF43AA3524EF8BDE5D008FA31506EFBED35C6667A02
+// LINT_TAG 354C2C57689EAED6790AE30C2129C7EB9B1E1E0A01E81574C98195751CAE757E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,7 +128,9 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.eq("screenName", "shopData"));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("batchNumber", batchNumber));
+        if(!isNullorEmpty(batchNumber)) {
+            cr.add(Restrictions.eq("batchNumber", batchNumber));
+        }
         cr.add(Restrictions.eq("rStatus", "A"));
         if (pieceSequence != null) {
             cr.add(Restrictions.eq("pieceSequence", pieceSequence));
@@ -136,9 +138,12 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.isNull("pieceSequence"));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        SnCustomData result = (SnCustomData) cr.uniqueResult();
-        if(!isNull(result)) {
-           session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
+        // TCS-2246 SN_CUSTOM_DATA has no unique constrant atm so this is a fail safe.
+        List<SnCustomData> resultList = cr.list();
+        SnCustomData result = null;
+        if(resultList != null && resultList.size() > 0) {
+            result = resultList.get(1);
+            session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
         }
         return result;
     }
