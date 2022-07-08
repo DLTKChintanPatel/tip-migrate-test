@@ -142,7 +142,7 @@ public class CustomElementDAO extends BaseDAO {
         List<SnCustomData> resultList = cr.list();
         SnCustomData result = null;
         if(resultList != null && resultList.size() > 0) {
-            result = resultList.get(1);
+            result = resultList.get(0);
             session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
         }
         return result;
