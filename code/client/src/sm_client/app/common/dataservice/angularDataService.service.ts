@@ -542,6 +542,11 @@ import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.m
 import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
 import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+import { RiPriorityListRequestDTO } from './dto/riPriorityListRequestDTO.model';
+import { RiPriorityListResponseDTO } from './dto/riPriorityListResponseDTO.model';
+import { RiPriorityUpdateRequestDTO } from './dto/riPriorityUpdateRequestDTO.model';
+import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.model';
+import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
 
 
 @Injectable({
@@ -2268,6 +2273,23 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateSaveRiSkipLotTmpl(params: RiSkipLotTmplUpdateRequestDTO) {
         return this.doPut<RiSkipLotTmplUpdateResponseDTO>("ri/updateSaveRiSkipLotTmpl", params);
+    }
+
+    getRiPriorityList(params: RiPriorityListRequestDTO) {
+        return this.doPut<RiPriorityListResponseDTO>("ri/getRiPriorityList", params);
+    }
+
+    saveOrUpdateRiPriority(params: RiPriorityUpdateRequestDTO) {
+        return this.doPut< RiPriorityUpdateResponseDTO>("ri/updateSaveRiPriority", params);
+    }
+
+    updateRiRecordsPriority(params: RiPriorityUpdateRequestDTO) {
+        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
+    }
+
+
+    deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
 }
 

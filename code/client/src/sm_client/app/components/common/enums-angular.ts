@@ -319,6 +319,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //RI > Skip Lot
   RI_SKIP_LOT_GENERAL_GRID_CONTAINER = "riSkipLotGeneralListGridContainer",
   RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName",
+  
+  // RI > By Part Number
+  RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer",
+  RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

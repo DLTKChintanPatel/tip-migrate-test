@@ -1,4 +1,4 @@
-// LINT_TAG 6104DACD1E4269E8D1E242C3F9C14DD394E13AC2DBE4C0068FF31C1B7CCFE4B
+// LINT_TAG B9559ED6BCD5156B37DAC44F3299BB35077E965A362892132E33B9FABC693B63
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -109,7 +109,7 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
-import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+// import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
@@ -315,7 +315,7 @@ export default angular.module('app.components', [
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
     'app.riwarning',
-    riPriorityByPartNumber.name,
+    // riPriorityByPartNumber.name,
     riPriorityByPoLineNumber.name,
     riPriorityByProject.name,
     'app.dmtaskplantemplate',

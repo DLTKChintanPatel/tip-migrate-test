@@ -83,6 +83,7 @@ import { StandardClosureModule } from "./standardClosure/standardClosure.module"
 import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
 import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
+import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 
 @NgModule({
   imports: [
@@ -169,7 +170,8 @@ import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.modu
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
-  RiSkipLotGeneralModule,
+    RiSkipLotGeneralModule,
+    RiPriorityByPartNumberModule,
   ],
   entryComponents: []
 })

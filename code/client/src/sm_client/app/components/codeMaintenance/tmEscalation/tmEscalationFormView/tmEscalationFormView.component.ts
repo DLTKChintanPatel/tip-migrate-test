@@ -57,7 +57,7 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
    
     saveData() {
        
-        this.record.nextEscDate = this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDateObject) : null;
+        this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDateObject);
 
         let params = {
             "escalation": {
