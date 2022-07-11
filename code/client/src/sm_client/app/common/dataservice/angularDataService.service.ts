@@ -556,6 +556,8 @@ import { SkillLevelValidationRequestDTO } from './dto/skillLevelValidationReques
 import { SkillLevelValidationResponseDTO } from './dto/skillLevelValidationResponseDTO.model';
 import { SupervisorAuthenticateResponseDTO } from './dto/supervisorAuthenticateResponseDTO.model';
 import { SupervisorAuthenticateRequestDTO } from './dto/supervisorAuthenticateRequestDTO.model';
+import { PersonnelIdWithExpiredSkillRequestDTO } from './dto/personnelIdWithExpiredSkillRequestDTO.model';
+import { ExpiredSkillPersonnelIdResponseDTO } from './dto/expiredSkillPersonnelIdResponseDTO.model';
 
 
 @Injectable({
@@ -2320,6 +2322,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
         return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidate', params).pipe(map(response => response.body));
+    }
+
+    getPersonnelIdWithExpiredSkill(params: PersonnelIdWithExpiredSkillRequestDTO) {
+        return this.doPut<ExpiredSkillPersonnelIdResponseDTO>("tm/getPersonnelIdWithExpiredSkill", params).pipe(map(response => response.body));
     }
 
 }
