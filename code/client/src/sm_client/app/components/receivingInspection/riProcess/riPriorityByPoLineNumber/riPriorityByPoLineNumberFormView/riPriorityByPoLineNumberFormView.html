@@ -8,7 +8,7 @@
                         <label class="pull-right">{{vari[0].PRIORITY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <select [(ngModel)]="record.inspPriority" class="form-control" [disabled]="domain.isViewOnly()" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                        <select [(ngModel)]="record.inspPriority" class="form-control" [disabled]="readOnly" (change)="codeMaintenanceFormViewComponent.valueChanged()"
                             (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:0')" >
                             <option *ngFor="let item of priorityComboList" value="{{item}}">{{item}}</option>
                         </select>
@@ -20,10 +20,10 @@
                     </div>
                     <div class="col-md-2 col-sm-4">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control" [(ngModel)]="record.poNumber" list="poNumberMRUList" [disabled]='domain.isViewOnly() || !domain.newRecord'
+                            <input type="text" class="form-control" [(ngModel)]="record.poNumber" list="poNumberMRUList" [disabled]='readOnly || !domain.newRecord'
                                 (change)="codeMaintenanceFormViewComponent.valueChanged()" maxlength="16" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:1')" />
-                            <span (click)="openPoNumberFindForm()" [hidden]="domain.isViewOnly() || !domain.newRecord" style="pointer-events: auto;cursor:pointer;"
+                            <span (click)="openPoNumberFindForm()" [hidden]="readOnly || !domain.newRecord" style="pointer-events: auto;cursor:pointer;"
                                 class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -38,7 +38,7 @@
                         <label class="pull-right">{{vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" validate-number step="1" class="form-control" [(ngModel)]="record.lineNumber" [disabled]='domain.isViewOnly() || !domain.newRecord'
+                        <input type="text" validate-number step="1" class="form-control" [(ngModel)]="record.lineNumber" [disabled]='readOnly || !domain.newRecord'
                             (change)="codeMaintenanceFormViewComponent" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
                             (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:2')" />
                     </div>
@@ -48,7 +48,7 @@
                         <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="date" class="form-control" [(ngModel)]="record.clearDate" [disabled]="domain.isViewOnly()" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                        <input type="date" class="form-control" [(ngModel)]="record.clearDate" [attr.disabled]="readOnly ? readOnly : null" (change)="codeMaintenanceFormViewComponent.valueChanged()"
                         (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:3')" />
                     </div>
                 </div>

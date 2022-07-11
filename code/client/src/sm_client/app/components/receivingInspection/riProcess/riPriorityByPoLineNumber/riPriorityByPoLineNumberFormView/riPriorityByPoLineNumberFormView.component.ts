@@ -180,6 +180,6 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = record.businessUnit != this.userData.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }
