@@ -558,6 +558,8 @@ import { SupervisorAuthenticateResponseDTO } from './dto/supervisorAuthenticateR
 import { SupervisorAuthenticateRequestDTO } from './dto/supervisorAuthenticateRequestDTO.model';
 import { GtInventoryTransListRequestDTO } from './dto/gtInventoryTransListRequestDTO.model';
 import { GtInventoryTransListResponseDTO } from './dto/gtInventoryTransListResponseDTO.model';
+import { PersonnelIdWithExpiredSkillRequestDTO } from './dto/personnelIdWithExpiredSkillRequestDTO.model';
+import { ExpiredSkillPersonnelIdResponseDTO } from './dto/expiredSkillPersonnelIdResponseDTO.model';
 
 
 @Injectable({
@@ -2326,6 +2328,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getViewConsumableTransactionsList(params: GtInventoryTransListRequestDTO) {
         return this.doPut<GtInventoryTransListResponseDTO>('gt/getViewConsumableTransactionsList', params);
+    }
+
+    getPersonnelIdWithExpiredSkill(params: PersonnelIdWithExpiredSkillRequestDTO) {
+        return this.doPut<ExpiredSkillPersonnelIdResponseDTO>("tm/getPersonnelIdWithExpiredSkill", params).pipe(map(response => response.body));
     }
 
 }
