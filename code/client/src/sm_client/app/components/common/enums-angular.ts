@@ -333,6 +333,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // View Consumable Transactions
   VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = 'viewConsumableTransactionsListGridContainer',
   VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME = 'viewConsumableTransactionsListGenericName',
+
+  // ncVoid 
+  NC_VOID_GRID_CONTAINER = 'ncVoidListGridContainer',
+  NC_VOID_GRID_GENERIC_NAME = 'ncVoidListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

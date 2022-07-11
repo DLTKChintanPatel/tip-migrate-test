@@ -6,6 +6,7 @@ import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
+import { NcVoidModule } from "./ncVoid/ncVoid.module";
 
 
 @NgModule({
@@ -16,6 +17,7 @@ import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.mo
     NonconformanceModule,
     AuditAdministrationModule,
     GtConsumablesModule,
+    NcVoidModule,
   ],
   entryComponents: []
 })

@@ -1,40 +1,13 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].VOID_NONCONFORMANCE}} &nbsp;&nbsp; {{vm.domain.currentVoidRecord.ncnumber}}</h4>
-        </div>
-        <div class="col-md-8 col-sm-8">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            </div>
-        </div>
+<tip-code-maintenance titleLabel="NC_VOID" [lang]="vari[0]" [domain]="domain">
+    
+    <div headerButtonRow class="pull-right">
+        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
     </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="ncVoidQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.ncvoid.ncvoidquery" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="ncVoidList" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.ncvoid.ncvoidlist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="ncVoidForm" ng-attr-title="{{vm.vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" ui-sref="app.ncvoid.ncvoidform" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].FORM_VIEW}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

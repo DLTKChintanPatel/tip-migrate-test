@@ -33,7 +33,7 @@ import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
-import './ncVoid/ncVoid';
+// import './ncVoid/ncVoid';
 import './caVoid/caVoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -227,7 +227,7 @@ import dmViewer from './unAuthorized/dmViewer/dmViewer';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
-    'app.ncvoid',
+    // 'app.ncvoid',
     'app.cavoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
