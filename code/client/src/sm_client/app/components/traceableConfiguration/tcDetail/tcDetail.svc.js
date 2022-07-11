@@ -2570,8 +2570,8 @@ class tcDetailService {
                             row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
                             row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
                             row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
-                            row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                            row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                             row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }

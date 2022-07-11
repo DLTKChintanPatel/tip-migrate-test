@@ -1,4 +1,4 @@
-// LINT_TAG ED497F56B4EC3AC309DE27E06AD2651A4EBCB5B4E27EE6D068B4A5277B9CF050
+// LINT_TAG 86BA2E85AEB544AC37FFD90FCBD5E93FD8F67E0672A179FCAC82EB8E5F0B9AD2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -326,10 +326,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.showWarningMessages(data.message);
             } else {
                 this.domain.currentRICriteriaIndex = 0;
-                this.domain.currentRICriteriaIndex = 0;
                 this.domain.currentSelectedRICriteria = {};
                 this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
                 this.domain.RICriteriaListData = angular.copy(this.domain.actualCriteriaGridData);
+                this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
+                this.changeSelectedRow();
                 this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
                 this.setMeasurementFailed();
                 this.mapSource = new DevExpress.data.DataSource({
@@ -1371,7 +1372,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                this.domain.RICriteriaListData.splice(this.domain.currentRICriteriaIndex, 1);
+                this.loadData();
             }
         });
     }
