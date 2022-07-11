@@ -5,12 +5,14 @@ import { viewConsumableTransactionsFormViewState } from './viewConsumableTransac
 import { ViewConsumableTransactionsFormView } from './viewConsumableTransactionsFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
   imports: [
     FormsModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
+    DxHtmlEditorModule,
     UIRouterModule.forChild({
       states: [
         viewConsumableTransactionsFormViewState

@@ -1,8 +1,11 @@
-<tip-code-maintenance titleLabel="VIEW_CONSUMABLE_TRANSACTIONS_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance titleLabel="VIEW_CONSUMABLE_TRANSACTIONS" [lang]="vari[0]" [domain]="domain">
     
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
-    </tip-code-maintenance-header-button-row>
+    <div headerButtonRow class="pull-right">
+        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+    </div>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>

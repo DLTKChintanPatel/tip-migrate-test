@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -10,13 +10,16 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMainten
 import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
     selector: 'view-consumable-transactions-form-view',
     templateUrl: './viewConsumableTransactionsFormView.html'
 })
-export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;
     dataService: DataService;
     domain: ViewConsumableTransactionsDomain;
@@ -28,7 +31,10 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-
+    @ViewChild("consumableHtmlEditor") consumableHtmlEditorComponent: DxHtmlEditorComponent;
+    
+    commentsText?: string;
+    memoLoading?: boolean;
     constructor(viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService, dataService: DataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -39,43 +45,64 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
+
+        this.getConsumableCommentText();
     }
 
     ngOnInit(): void {
         super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.recordChanged(this.domain.currentSelectedRecord);
+            this.getConsumableCommentText();
+        })
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    validationCheck() {
-        // Add your validations here
-        return false;
+    ngAfterViewInit() : void {
+        this.setEditorConfig();
+        this.getConsumableCommentText();
     }
 
-    saveData() {
-        if (this.validationCheck()) {
-            return;
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.consumableHtmlEditorComponent, editorConfig);
+    }
+
+    getConsumableCommentText() {
+        this.commentsText = "";
+        if (this.record) {
+            let params : MemoRequestDTO = {
+                moduleType:   "GT",
+                rStatus:      "A",
+                mtsn:         this.record.commentsMtsn,
+                businessUnit: this.record.businessUnit
+            };
+            if(!this.isNullOrEmpty(params.mtsn)) {
+                this.viewConsumableTransactionsFormViewService.getMemoText(params).subscribe(data => {
+                    if (data?.message) {
+                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.setCommentsElement(data?.memoHtml);
+                    }
+                });
+            }
+        } else {
+            this.setCommentsElement("");
         }
-        // Add your save data logic here
-
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        // this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-        // this.codeMaintenanceFormViewComponent.changeRecordTo(record);
-        this.domain.clearFlags();
     }
-
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+    
+    setCommentsElement(memoHtml) {
+        this.memoLoading = true;
+        this.commentsText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
     }
 
 

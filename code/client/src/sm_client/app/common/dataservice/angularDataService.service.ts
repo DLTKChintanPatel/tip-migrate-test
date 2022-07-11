@@ -556,6 +556,8 @@ import { SkillLevelValidationRequestDTO } from './dto/skillLevelValidationReques
 import { SkillLevelValidationResponseDTO } from './dto/skillLevelValidationResponseDTO.model';
 import { SupervisorAuthenticateResponseDTO } from './dto/supervisorAuthenticateResponseDTO.model';
 import { SupervisorAuthenticateRequestDTO } from './dto/supervisorAuthenticateRequestDTO.model';
+import { GtInventoryTransListRequestDTO } from './dto/gtInventoryTransListRequestDTO.model';
+import { GtInventoryTransListResponseDTO } from './dto/gtInventoryTransListResponseDTO.model';
 
 
 @Injectable({
@@ -2320,6 +2322,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
         return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidate', params).pipe(map(response => response.body));
+    }
+
+    getViewConsumableTransactionsList(params: GtInventoryTransListRequestDTO) {
+        return this.doPut<GtInventoryTransListResponseDTO>('gt/getViewConsumableTransactionsList', params);
     }
 
 }

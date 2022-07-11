@@ -10,7 +10,7 @@ import {ViewConsumableTransactionsDomain} from './viewConsumableTransactions.dom
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'view-consumable-transactions',
@@ -48,27 +48,40 @@ export class ViewConsumableTransactions extends BaseComponentController implemen
         super.onDestroy();
     }
 
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].VIEW_CONSUMABLE_TRANSACTIONS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
+    /**
+     * Direct implementation of below methods required as generic header button row did not match design specifications of original component.
+     */
+     prevRecord() {
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
-    deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
+    nextRecord() {
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() + 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
-            
 
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
+    firstRecord() {
+        this.domain.setCurrentRecordIndex(0);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
 
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    lastRecord() {
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().length - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
+
+    allowPrev() {
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
+    }
+
+    allowNext() {
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+            && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
+    }
+
+    setRecord(record: any) {
+        this.domain.setCurrentSelectedRecord(record);
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 }

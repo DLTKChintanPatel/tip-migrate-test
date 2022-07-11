@@ -1,4 +1,105 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
-    <!-- Add all formView fields here -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+                    <input id="itemNumber" type="text" class="form-control input-sm" [(ngModel)]="record.itemNumber" autocomplete="off" capitalize="true" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].TOOL_TYPE}}</label>
+                    <input id="gtype" type="text" class="form-control input-sm" [(ngModel)]="record.gtype" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].STOCK_ROOM}}</label>
+                    <input id="stockRoom" type="text" class="form-control input-sm" [(ngModel)]="record.stockRoom" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].TRANSACTION_QUANTITY}}</label>
+                    <input id="transQty" type="text" class="form-control input-sm" [(ngModel)]="record.transQty" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].UNIT_OF_MEASURE}}</label>
+                    <input id="unitOfMeasure" type="text" class="form-control input-sm" [(ngModel)]="record.unitOfMeasure" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].DATE_TRANSACTED}}</label>
+                    <input type="transDate" class="form-control input-sm" [(ngModel)]="record.transDate" readonly autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].TRANSACTION_BY}}</label>
+                    <input id="v" type="text" class="form-control input-sm" [(ngModel)]="record.transBy" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].WORK_ORDER}}</label>
+                    <input id="workOrder" type="text" class="form-control input-sm" [(ngModel)]="record.workOrder" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].TRANSACTION_STATUS}}</label>
+                    <input id="transStatus" type="text" class="form-control input-sm" [(ngModel)]="record.transStatus" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COST}}</label>
+                    <input id="cost" type="text" class="form-control input-sm" [(ngModel)]="record.cost" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].EXTENDED_COST}}</label>
+                    <input id="extendedCost" type="text" class="form-control input-sm" [(ngModel)]="record.extendedCost" autocomplete="off" readonly />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin">
+                    <label>{{vari[0].COMMENTS}}</label>
+                    <dx-html-editor #consumableHtmlEditor
+                        [(value)]="commentsText"
+                        readOnly="true"
+                        (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')">
+                    </dx-html-editor>
+                </div>
+            </div>
+        </div>
+    </div>
 </tip-code-maintenance-form-view>

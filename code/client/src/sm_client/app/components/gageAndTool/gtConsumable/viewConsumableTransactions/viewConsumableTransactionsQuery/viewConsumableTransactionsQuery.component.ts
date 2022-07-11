@@ -11,6 +11,9 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GtInventoryTransListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryTransListRequestDTO.model';
+import { WorkOrderFindFormComponent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ConsumableInventoryFindFormComponent } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
 
 @Component({
 	selector: 'view-consumable-transactions-query',
@@ -26,7 +29,10 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm : WorkOrderFindFormComponent;
+    @ViewChild(ConsumableInventoryFindFormComponent) consumableInventoryFindForm : ConsumableInventoryFindFormComponent;
 
+    workOrderMRUValues: string[];
     constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, dataService: DataService, 
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("viewConsumableTransactionsQuery", dataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
@@ -47,11 +53,40 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
+    openWorkOrderFindForm() {
+        this.workOrderFindForm.showFindForm()
+    }
 
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    workOrderFindFormClickOk(data) {
+        this.domain.queryData.workOrder = data[0].workOrder;
+    }
+
+    openConsumableInventoryFindForm() {
+        this.consumableInventoryFindForm.showFindForm();
+    }
+
+    consumableInventoryFindFormClickOk(data) {
+        this.domain.queryData.itemNumber = data[0].itemNumber;
+    }
+
+    queryData(){
+        if (this.domain.queryData.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        }
+        let params : GtInventoryTransListRequestDTO= {
+            ...this.domain.queryData,
+            businessUnit: this.userData.businessUnit,
+        };
+        this.viewConsumableTransactionsQueryService.getViewConsumableTransactionsList(params).subscribe(data =>{
+            if (data?.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.viewConsumableTransactionsList ? data.viewConsumableTransactionsList : [];
+                this.domain.currentSelectedRecord = {};
+                this.domain.gridSettings = {};
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 
 }

@@ -8,6 +8,7 @@ import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyM
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
+import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gtInventoryTrans.model';
 
 export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
 
@@ -16,12 +17,12 @@ export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
 })
 export class ViewConsumableTransactionsDomain extends EventQueueService<ViewConsumableTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ViewConsumableTransactionsDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (GtInventoryTrans) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: GtInventoryTrans;
+    originalGridData: (GtInventoryTrans) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -55,7 +56,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
     }
 
     getOriginalGridData() {
@@ -78,15 +79,15 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: GtInventoryTrans[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: GtInventoryTrans[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: GtInventoryTrans) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -159,5 +160,10 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
             usingChildren : false
         };
     }
+}
 
+type queryDataType = {
+    active: boolean;
+    usingChildren: boolean;
+    [key: string]: any;
 }
