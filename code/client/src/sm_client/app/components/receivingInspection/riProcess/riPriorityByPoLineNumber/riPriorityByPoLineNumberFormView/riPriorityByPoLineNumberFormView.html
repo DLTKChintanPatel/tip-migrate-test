@@ -1,92 +1,98 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].PRIORITY}}</label>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <select ng-model="vm.record.inspPriority" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                        ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:0')" ></select>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].PO_NUMBER}}</label>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.record.poNumber" list="poNumberMRUList" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
-                            ng-change="vm.dataModified()" maxlength="16" capitalize="true" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:1')" />
-                        <span ng-click="vm.openPoNumberFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;"
-                            class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="poNumberMRUList">
-                            <option ng-repeat="mruData in vm.poNumberMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PRIORITY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <select [(ngModel)]="record.inspPriority" class="form-control" [disabled]="domain.isViewOnly()" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                            (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:0')" >
+                            <option *ngFor="let item of priorityComboList" value="{{item}}">{{item}}</option>
+                        </select>
                     </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PO_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" [(ngModel)]="record.poNumber" list="poNumberMRUList" [disabled]='domain.isViewOnly() || !domain.newRecord'
+                                (change)="codeMaintenanceFormViewComponent.valueChanged()" maxlength="16" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:1')" />
+                            <span (click)="openPoNumberFindForm()" [hidden]="domain.isViewOnly() || !domain.newRecord" style="pointer-events: auto;cursor:pointer;"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="poNumberMRUList">
+                                <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            </datalist>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="text" validate-number step="1" class="form-control" ng-model="vm.record.lineNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
-                        ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:2')" />
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PO_LINE_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" validate-number step="1" class="form-control" [(ngModel)]="record.lineNumber" [disabled]='domain.isViewOnly() || !domain.newRecord'
+                            (change)="codeMaintenanceFormViewComponent" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
+                            (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:2')" />
+                    </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].DATE_PRIORITY_ENDS}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="date" class="form-control" [(ngModel)]="record.clearDate" [disabled]="domain.isViewOnly()" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                        (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:3')" />
+                    </div>
                 </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="date" class="form-control" ng-model="vm.record.clearDate" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:3')" />
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.dateAdded" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:4')" />
+                    </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].ADDED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.addedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ADDED_BY, 'Added_By', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:5')" />
+                    </div>
                 </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:4')" />
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.editDate" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:6')" />
+                    </div>
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].ADDED_BY}}</label>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ADDED_BY, 'Added_By', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:5')" />
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].DATE_REVISED}}</label>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:6')" />
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right">{{vm.vari[0].REVISED_BY}}</label>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:7')"/>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.editBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:7')"/>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</tip-code-maintenance-form-view>
 
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.poNumber"></tipponumberfindform>
+<tip-po-number-find-form
+    [lang]="vari[0]" (onOkClicked)="poNumberFindFormClickOk($event)">
+</tip-po-number-find-form>

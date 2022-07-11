@@ -110,7 +110,6 @@ import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
-import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
@@ -313,7 +312,6 @@ export default angular.module('app.components', [
     'app.riprioritybyinspection',
     'app.riwarning',
     riPriorityByPartNumber.name,
-    riPriorityByPoLineNumber.name,
     riPriorityByProject.name,
     'app.dmtaskplantemplate',
     'app.dmescalation',

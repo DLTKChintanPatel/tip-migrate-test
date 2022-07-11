@@ -7,6 +7,7 @@ import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
 import { NcVoidModule } from "./ncVoid/ncVoid.module";
+import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { NcVoidModule } from "./ncVoid/ncVoid.module";
     AuditAdministrationModule,
     GtConsumablesModule,
     NcVoidModule,
+    ReceivingInspectionModule,
   ],
   entryComponents: []
 })

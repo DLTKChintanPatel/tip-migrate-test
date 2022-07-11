@@ -560,6 +560,11 @@ import { GtInventoryTransListRequestDTO } from './dto/gtInventoryTransListReques
 import { GtInventoryTransListResponseDTO } from './dto/gtInventoryTransListResponseDTO.model';
 import { PersonnelIdWithExpiredSkillRequestDTO } from './dto/personnelIdWithExpiredSkillRequestDTO.model';
 import { ExpiredSkillPersonnelIdResponseDTO } from './dto/expiredSkillPersonnelIdResponseDTO.model';
+import { RiPriorityListRequestDTO } from './dto/riPriorityListRequestDTO.model';
+import { RiPriorityListResponseDTO } from './dto/ripPriorityListResponseDTO.model';
+import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { RiPriorityUpdateRequestDTO } from './dto/riPriorityUpdateRequestDTO.model';
+import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.model';
 
 
 @Injectable({
@@ -2332,6 +2337,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getPersonnelIdWithExpiredSkill(params: PersonnelIdWithExpiredSkillRequestDTO) {
         return this.doPut<ExpiredSkillPersonnelIdResponseDTO>("tm/getPersonnelIdWithExpiredSkill", params).pipe(map(response => response.body));
+    }
+
+    getRiPriorityList(params: RiPriorityListRequestDTO) {
+        return this.doPut<RiPriorityListResponseDTO>("ri/getRiPriorityList", params);
+    }
+
+    deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
+    }
+
+    saveOrUpdateRiPriority(params: RiPriorityUpdateRequestDTO) {
+        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateSaveRiPriority", params);
+    }
+
+    updateRiRecordsPriority(params: RiPriorityUpdateRequestDTO) {
+        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
     }
 
 }

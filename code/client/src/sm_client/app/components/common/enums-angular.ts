@@ -337,6 +337,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // ncVoid 
   NC_VOID_GRID_CONTAINER = 'ncVoidListGridContainer',
   NC_VOID_GRID_GENERIC_NAME = 'ncVoidListGridGenericName',
+
+  // RI > Priority By PO Line Number
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = 'riPriorityByPoLineNumberGridListContainer',
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = 'riPriorityByPoLineNumberGridListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
