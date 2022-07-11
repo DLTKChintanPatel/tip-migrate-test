@@ -689,6 +689,7 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
+        physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
         if (physicalQty > this.ncRecord.ncQtyNc) {
             return true;
         } else {
