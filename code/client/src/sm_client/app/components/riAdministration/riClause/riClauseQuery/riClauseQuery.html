@@ -1,30 +1,26 @@
-<div id="reporting" class="white-bk" style="padding:20px">
-    <div class="row">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].CLAUSE_ID}}</label>
-                    <input type="text" class="form-control uppercase" ng-model="vm.domain.query.clauseCode" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID, 'Clause_ID', '43cfb18d2dd5fc5549d79ce0564b17955c79220be3d9cc171d9c1c979541dc08:0')" />
+                    <label>{{vari[0].CLAUSE_ID}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.clauseCode" name="none" autocomplete="off" capitalize="true"
+                           (focus)="helpModalListener(vari[0].CLAUSE_ID, 'Clause_ID', '43cfb18d2dd5fc5549d79ce0564b17955c79220be3d9cc171d9c1c979541dc08:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.query.clauseDesc" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '43cfb18d2dd5fc5549d79ce0564b17955c79220be3d9cc171d9c1c979541dc08:1')" />
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.clauseDesc" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '43cfb18d2dd5fc5549d79ce0564b17955c79220be3d9cc171d9c1c979541dc08:1')" />
                 </div>
-            </div>
-        </div>
-        <div class="col-sm-6">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.query.active" class="dx-check-box-font-fix"></div>
-                </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.query()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
