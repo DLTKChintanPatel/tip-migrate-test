@@ -1,4 +1,4 @@
-// LINT_TAG 6104DACD1E4269E8D1E242C3F9C14DD394E13AC2DBE4C0068FF31C1B7CCFE4B
+// LINT_TAG 113E4F6B86AEB60AF7501C5E5BF63DDB7851770B27272DDF4331E19E36F027EB
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -317,7 +317,6 @@ export default angular.module('app.components', [
     'app.dmescalation',
     'app.dmvoiddocument',
     'app.approvalgroup',
-    riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
     'app.ipdefaultcriteria',

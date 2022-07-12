@@ -1,48 +1,47 @@
-// LINT_TAG E3974320670DA6C67528E4D83A49037591F1DA75DE68118730BC57EE97DB49EF
+// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
+import { Injectable } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class RiClauseListService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+  providedIn: 'root',
+})
+
+export class RiClauseListService {
+    constructor() {
     }
 
-    getListGridColumns(lang) {
-        let columns = [
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'clauseCode',
-                "caption":   lang.CLAUSE_ID
+                "caption":   lang['CLAUSE_ID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang['BUSINESS_UNIT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption":   lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang['DATE_REVISED']
             }
         ];
         return columns;
     }
-
-    static factory(dataService) {
-        return new RiClauseListService(dataService);
-    }
 }
 
-RiClauseListService.factory.$inject = [ 'dataService' ];
-export default RiClauseListService;
