@@ -82,6 +82,8 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
+import static org.apache.logging.log4j.util.Strings.isBlank;
+import static org.apache.logging.log4j.util.Strings.isNotBlank;
 
 /**
  *
@@ -271,7 +273,12 @@ public class SupplierPerformanceService {
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
-
+        if(isBlank(request.getRatingMonth())) {
+            request.setRatingMonth("0");
+        }
+        if(isBlank(request.getRatingYear())) {
+            request.setRatingYear("0");
+        }
         Date startDateOfMonth = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         Date startDateOfMonthSupplierSearch = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()) - 1, Integer.parseInt(request.getRatingMonth())); //12 month before
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
