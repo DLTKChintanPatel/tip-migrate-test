@@ -39,7 +39,8 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     
     ngOnInit(): void {
         super.onInit(this.domain);
-        this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
+
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeSelectedRow();
         });
     }

@@ -10,6 +10,7 @@ import lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import $log from 'hlog';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',
@@ -50,20 +51,21 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
         }
 
         if(this.subscribeEvents) {
-            this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
+            
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
                 this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             });
-    
-            this.domain.on(DOMAIN_EVENT_TYPES.CREATE_RECORD).subscribe(() => {
+
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
                 this.changeRecordTo(this.domain.getNewRecord(this.userData));
             });
-    
-            this.domain.on(DOMAIN_EVENT_TYPES.CANCEL_CHANGES).subscribe(() => {
+
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
                 this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             });
-    
-            this.domain.on(DOMAIN_EVENT_TYPES.SAVE_CHANGES).subscribe(() => {
-                this.saveData();
+
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+                this.changeRecordTo(this.domain.getNewRecord(this.userData));
             });
         }
     }
