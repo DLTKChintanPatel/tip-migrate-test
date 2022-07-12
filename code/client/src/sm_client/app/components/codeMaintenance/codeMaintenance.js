@@ -39,7 +39,6 @@ import keyword from './keyword/keyword';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
 // import stockRoom from './stockRoom/stockRoom';
 // import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
-import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
@@ -84,7 +83,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     keyword.name,
     // stockRoom.name,
     // stockRoomLocation.name,
-    repair.name,
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,

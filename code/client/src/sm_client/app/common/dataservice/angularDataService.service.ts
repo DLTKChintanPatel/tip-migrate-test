@@ -565,6 +565,9 @@ import { RiPriorityListResponseDTO } from './dto/ripPriorityListResponseDTO.mode
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
 import { RiPriorityUpdateRequestDTO } from './dto/riPriorityUpdateRequestDTO.model';
 import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.model';
+import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
+import { GtRepairCdResponseListDTO } from './dto/gtRepairCdResponseListDTO.model';
+import { GtRepairCdResponseDTO } from './dto/gtRepairCdResponseDTO.model';
 
 
 @Injectable({
@@ -2353,6 +2356,16 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateRiRecordsPriority(params: RiPriorityUpdateRequestDTO) {
         return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
+    }
+    listRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseListDTO>("cm/getRepair", params);
+    }
+    saveUpdateRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseDTO>("cm/saveOrUpdateRepair", params);
+    }
+
+    deleteRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseDTO>("cm/deleteRepair", params);
     }
 
 }

@@ -341,6 +341,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RI > Priority By PO Line Number
   RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = 'riPriorityByPoLineNumberGridListContainer',
   RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = 'riPriorityByPoLineNumberGridListGenericName',
+  // Repair action
+  REPAIR_GRID_CONTAINER = "repairGridContainer",
+  REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
