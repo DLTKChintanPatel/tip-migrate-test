@@ -64,9 +64,44 @@ export class ApprovalIdsComponent implements OnInit {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
-                "dataField": 'findFormValue',
-                "caption":   this.lang.FIND_FORM_FIELD
-            }
+                "dataField": 'loginid',
+                "caption":   this.lang.LOGIN_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   this.lang.FIRST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   this.lang.LAST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption":   this.lang.PERSONNEL_TITLE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   this.lang.TELEPHONE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   this.lang.TELEPHONE_NUMBER_EXTENSION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   this.lang.EMAIL,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT,
+            },
         ];
 
         return columns;

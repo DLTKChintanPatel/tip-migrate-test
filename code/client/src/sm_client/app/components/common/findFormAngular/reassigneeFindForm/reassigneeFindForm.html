@@ -25,7 +25,7 @@
                             <label attr.title="{{lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
-                            <input type="text" class="form-control" [(ngModel)]="newWhoResp" id="newAssigneeId" (change)="validateAssignee()" name="newAssigneeId" autocomplete="off"><span (click)="findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" [(ngModel)]="newWhoResp" id="newAssigneeId" (ngModelChange)="validateAssignee()" name="newAssigneeId" autocomplete="off"><span (click)="findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             <span *ngIf="errorShow" style="color:red">{{ lang.INVALID_ASSIGNEE }}</span>
                         </div>
                     </div>
@@ -35,7 +35,7 @@
                         <label attr.title="{{lang.CC_EMAIL_LOGINID }}"  > {{ lang.CC_EMAIL_LOGINID}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback"> 
-                        <input type="text" class="form-control" [(ngModel)]="ccLoginId" id="ccLoginId" (change)="validateCC()" name="ccLoginId" autocomplete="off"><span (click)="findAssignee(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>/></span>
+                        <input type="text" class="form-control" [(ngModel)]="ccLoginId" id="ccLoginId" (ngModelChange)="validateCC()" name="ccLoginId" autocomplete="off"><span (click)="findAssignee(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>/></span>
                         <span *ngIf="errorShow2" style="color:red">{{ lang.INVALID_ASSIGNEE }}</span>
                     </div>
                 </div>
