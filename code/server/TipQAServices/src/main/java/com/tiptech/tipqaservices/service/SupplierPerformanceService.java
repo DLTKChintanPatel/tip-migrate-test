@@ -83,7 +83,6 @@ import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 import static org.apache.logging.log4j.util.Strings.isBlank;
-import static org.apache.logging.log4j.util.Strings.isNotBlank;
 
 /**
  *
