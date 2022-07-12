@@ -77,7 +77,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
     }
 
     poNumberFindFormClickOk(data) {
-        this.domain.queryData.poNumber = data[0].poNumber;
+        this.record.poNumber = data[0].poNumber;
     }
 
     saveData() {
@@ -154,7 +154,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
     * example for country code commented.
     */
     filterBy(record, item) {
-        return item.riPriorityRecord.riPriorityPk == record.riPriorityRecord.riPriorityPk;
+        return item.riPriorityPk == record.riPriorityPk;
     }
 
 
@@ -180,6 +180,6 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = record.businessUnit != this.userData.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.userData.businessUnit != record.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }
