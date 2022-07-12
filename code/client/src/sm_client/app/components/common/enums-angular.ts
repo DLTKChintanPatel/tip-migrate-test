@@ -344,6 +344,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Repair action
   REPAIR_GRID_CONTAINER = "repairGridContainer",
   REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
+
+  // Ri > Priority by Inspection List
+  RI_PRIORITY_BY_INSPECTION_GRID_CONTAINER = 'riPriorityByInspectionListGridListContainer',
+  RI_PRIORITY_BY_INSPECTION_GRID_GENERIC_NAME = 'riPriorityByInspectionListGridListGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
