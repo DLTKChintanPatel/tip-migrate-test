@@ -568,6 +568,8 @@ import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.m
 import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
 import { GtRepairCdResponseListDTO } from './dto/gtRepairCdResponseListDTO.model';
 import { GtRepairCdResponseDTO } from './dto/gtRepairCdResponseDTO.model';
+import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
+import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
 
 
 @Injectable({
@@ -2366,6 +2368,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteRepair(params: GtRepairCdRequestDTO) {
         return this.doPut<GtRepairCdResponseDTO>("cm/deleteRepair", params);
+    }
+
+    getQuerySetup(params: QuerySetupRequestDTO) {
+        return this.doPut<QuerySetupResponseDTO>('query/getQuerySetup', params);
+    }
+
+    getUserSavedQueries(params: QueryUserSavedRequestDTO) {
+        return this.doPut('query/getUserSavedQueries', params);
+    }
+
+    saveUserQuery(params) {
+        return this.doPut('query/saveUserQuery', params);
+    }
+
+    deleteUserQuery(params) {
+        return this.doPut('query/deleteUserQuery', params);
     }
 
 }

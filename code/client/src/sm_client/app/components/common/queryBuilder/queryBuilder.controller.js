@@ -234,7 +234,7 @@ class QueryBuilderController extends ComponentController {
         $log.info("clearQuickFind");
         // This is a reset to initial state, not really a clear.
 
-        this.qbContext.ctx.domain.qfQuery = null;
+        this.qbContext.ctx.domain.qfQuery = null; // migration
         this.colsrc["column-1"] = this.firstQuick;
         this.opsrc["operation-1"] = "";
         this.valsrc["criteria-1"] = "";

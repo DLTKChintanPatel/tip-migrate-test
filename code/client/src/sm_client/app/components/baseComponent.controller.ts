@@ -59,7 +59,7 @@ class BaseComponentController {
     deregisterLanguageListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
-    private eventQueueServiceSubscriptions: Subscription[];
+    eventQueueServiceSubscriptions: Subscription[];
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
