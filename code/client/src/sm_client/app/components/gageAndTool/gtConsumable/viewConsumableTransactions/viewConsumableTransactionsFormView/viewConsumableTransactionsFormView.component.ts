@@ -1,0 +1,133 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { ViewConsumableTransactionsFormViewService } from './viewConsumableTransactionsFormView.service';
+import { ViewConsumableTransactionsDomain } from '../viewConsumableTransactions.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+
+@Component({
+    selector: 'view-consumable-transactions-form-view',
+    templateUrl: './viewConsumableTransactionsFormView.html'
+})
+export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;
+    dataService: DataService;
+    domain: ViewConsumableTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newViewConsumableTransactionsRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild("consumableHtmlEditor") consumableHtmlEditorComponent: DxHtmlEditorComponent;
+    
+    commentsText?: string;
+    memoLoading?: boolean;
+    constructor(viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService, dataService: DataService,
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("viewConsumableTransactionsFormView", dataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+
+        this.viewConsumableTransactionsFormViewService = viewConsumableTransactionsFormViewService;
+        this.domain = viewConsumableTransactionsDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+
+        this.getConsumableCommentText();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.recordChanged(this.domain.currentSelectedRecord);
+            this.getConsumableCommentText();
+        })
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() : void {
+        this.setEditorConfig();
+        this.getConsumableCommentText();
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.consumableHtmlEditorComponent, editorConfig);
+    }
+
+    getConsumableCommentText() {
+        this.commentsText = "";
+        if (this.record) {
+            let params : MemoRequestDTO = {
+                moduleType:   "GT",
+                rStatus:      "A",
+                mtsn:         this.record.commentsMtsn,
+                businessUnit: this.record.businessUnit
+            };
+            if(!this.isNullOrEmpty(params.mtsn)) {
+                this.viewConsumableTransactionsFormViewService.getMemoText(params).subscribe(data => {
+                    if (data?.message) {
+                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.setCommentsElement(data?.memoHtml);
+                    }
+                });
+            }
+        } else {
+            this.setCommentsElement("");
+        }
+    }
+    
+    setCommentsElement(memoHtml) {
+        this.memoLoading = true;
+        this.commentsText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

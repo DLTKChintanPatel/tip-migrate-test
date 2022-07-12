@@ -180,6 +180,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
   STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
 
+  // Stock Room Location List Grid
+  STOCK_ROOM_LOCATION_GRID_CONTAINER ='stockRoomLocationListGridContainer',
+  STOCK_ROOM_LOCATION_GRID_GENERIC_NAME = 'stockRoomLocationListGenericName',
+
   // MD Change Priority
   CHANGE_PRIORITY_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
   CHANGE_PRIORITY_GRID_GENERIC_NAME = 'cmChangePriorityListGenericName',
@@ -233,8 +237,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //TM > Training Type
   TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
   TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
-
-  //CM > Change Disposition grid
+ //CM > Change Disposition grid
   CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
   CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
   
@@ -253,7 +256,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT > Federal Supply Code list grid
   FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
   FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
- //GT > Interval Type
+
+  //GT > Interval Type
   INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
   INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
 
@@ -262,10 +266,84 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
   PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
 
+
+  //TM > Escalation
+  TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
+  TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName',
+
+  //SFE > Sfe Work Oder Priority
+  SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
+  SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
+
+  //RSK Potential Areas Of Impact
+  POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer',
+  POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName',
+
+  // Skill Level Overrride
+  SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER = "skillLevelOverrideListGridContainer",
+  SKILL_LEVEL_OVERRIDE_GENERIC_NAME = "skillLevelOverrideGenericName",
+
+  // SM Capability Code
+  CAPABILITY_CODE_GRID_CONTAINER = 'capabilityCodeListGridContainer',
+  CAPABILITY_CODE_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName',
+
+  // SM Qualitative Indicator
+  QUALITATIVE_INDICATOR_GRID_CONTAINER = 'qualitativeIndicatorListGridContainer',
+  QUALITATIVE_INDICATOR_GRID_GENERIC_NAME = 'qualitativeIndicatorListGridGenericName',
+
+  // SM Supplier Type
+  SUPPLIER_TYPE_GRID_CONTAINER = 'supplierTypeListGridContainer',
+  SUPPLIER_TYPE_GRID_GENERIC_NAME = 'supplierTypeList',
+
+  // SM Survey Approval Class
+  SURVEY_APPROVAL_GRID_CONTAINER = 'surveyApprovalListGridContainer',
+  SURVEY_APPROVAL_GRID_GENERIC_NAME = 'surveyApprovalListGridGenericName',
+
+  // GT Asset Family
+  ASSET_FAMILY_GRID_CONTAINER = 'assetFamilyListGridContainer',
+  ASSET_FAMILY_GRID_GENERIC_NAME = 'assetFamilyListGridGenericName',
+
+  // GT Consumable Item
+  CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
+  CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+
+  CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
+  CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
+
+  // NC > Standard Closure
+  STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
+  STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",
+  
+  // GT > Industrial Security Classification list grid
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityClassificationListGenericName",
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityClassificationListGridContainer",
+
+  // NC > Standard Disposition
+  STANDARD_DISPOSITION_LIST_GRID_CONTAINER = "standardDispositionListGridContainer",
+  STANDARD_DISPOSITION_LIST_GENERIC_NAME = "standardDispositionListGenericName",
+
+  //RI > Skip Lot
+  RI_SKIP_LOT_GENERAL_GRID_CONTAINER = "riSkipLotGeneralListGridContainer",
+  RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName",
+
+  // Skill Validation
+  SKILL_VALIDATION_LIST_GRID_CONTAINER = 'skillValidationGridContainer',
+  SKILL_VALIDATION_GENERIC_NAME = 'skillValidationGridGenericName',
+
+  // View Consumable Transactions
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = 'viewConsumableTransactionsListGridContainer',
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME = 'viewConsumableTransactionsListGenericName',
+
+  // ncVoid 
+  NC_VOID_GRID_CONTAINER = 'ncVoidListGridContainer',
+  NC_VOID_GRID_GENERIC_NAME = 'ncVoidListGridGenericName',
+
+  // RI > Priority By PO Line Number
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = 'riPriorityByPoLineNumberGridListContainer',
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = 'riPriorityByPoLineNumberGridListGenericName',
   // Repair action
   REPAIR_GRID_CONTAINER = "repairGridContainer",
   REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
-
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -1,0 +1,28 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { riPriorityByPoLineNumberFormViewState } from './riPriorityByPoLineNumberFormView.state';
+import { RiPriorityByPoLineNumberFormView } from './riPriorityByPoLineNumberFormView.component';
+import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { CommonModule } from '@angular/common';
+
+@NgModule({
+  imports: [
+    FormsModule,
+    CommonModule,
+    TipAttributeDirectivesModule,
+    PoNumberFindFormModule,
+    GenericCodeMaintenanceFormViewModule,
+    UIRouterModule.forChild({
+      states: [
+        riPriorityByPoLineNumberFormViewState
+      ]
+    }),
+  ],
+  declarations: [RiPriorityByPoLineNumberFormView]
+})
+class RiPriorityByPoLineNumberFormViewModule { }
+
+export { RiPriorityByPoLineNumberFormViewModule };

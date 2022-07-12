@@ -20,7 +20,7 @@ export interface GSkillsToEmp extends BaseInterface {
      testResult?: string;
      skillRelMtsn?: number;
      attachmentGrp?: number;
-     nextEscDate?: Date;
+     nextEscDate?: Date | string;
      lastEscLoginid?: string;
      pisn?: number;
      skillReq?: string;

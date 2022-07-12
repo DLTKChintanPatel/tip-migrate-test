@@ -1,0 +1,27 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipSkillValidationComponent } from "./tipSkillValidation.component";
+import { TipInfoDrilldownModule } from "../tipInfoDrilldown/tipInfoDrilldown.module";
+
+
+@NgModule({
+    imports: [
+        CommonModule,
+        BrowserModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule
+    ],
+    declarations: [TipSkillValidationComponent],
+    exports: [
+        TipSkillValidationComponent
+    ]
+})
+class TipSkillValidationModule { }
+
+export { TipSkillValidationModule };

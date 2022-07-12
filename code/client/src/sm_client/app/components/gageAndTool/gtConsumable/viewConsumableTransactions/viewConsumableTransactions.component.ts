@@ -1,0 +1,87 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {ViewConsumableTransactionsService} from './viewConsumableTransactions.service';
+import {ViewConsumableTransactionsDomain} from './viewConsumableTransactions.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+
+@Component({
+	selector: 'view-consumable-transactions',
+    templateUrl: './viewConsumableTransactions.html'
+  })
+export class ViewConsumableTransactions extends BaseComponentController implements OnInit, OnDestroy{
+    viewConsumableTransactionsService: ViewConsumableTransactionsService;
+    dataService: DataService;
+    vari: any[];
+    domain: ViewConsumableTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(viewConsumableTransactionsService: ViewConsumableTransactionsService, dataService: DataService,
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("viewConsumableTransactions", dataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+
+        this.domain = viewConsumableTransactionsDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.viewConsumableTransactionsService = viewConsumableTransactionsService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    /**
+     * Direct implementation of below methods required as generic header button row did not match design specifications of original component.
+     */
+     prevRecord() {
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
+
+    nextRecord() {
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() + 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
+
+    firstRecord() {
+        this.domain.setCurrentRecordIndex(0);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
+
+    lastRecord() {
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().length - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+    }
+
+    allowPrev() {
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
+    }
+
+    allowNext() {
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+            && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
+    }
+
+    setRecord(record: any) {
+        this.domain.setCurrentSelectedRecord(record);
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+    }
+}
