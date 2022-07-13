@@ -1,6 +1,7 @@
 // LINT_TAG 22962819B112037E0575157B985C7314D86457E418CF82DBD82D8C562605123E
 'use strict';
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
@@ -23,8 +24,8 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     uiRouter: UIRouter;
     vari: any[];
     constructor(fracasQueryService: FracasQueryService, dataService: DataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("fracasQuery", dataService, uiRouter, fracasDomain, messageDialogBoxService, rootScope);
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("fracasQuery", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasQueryService = fracasQueryService;
         this.domain = fracasDomain;
     }

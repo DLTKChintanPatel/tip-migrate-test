@@ -1,0 +1,39 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row equal-margin">
+            <div class="col-md-6">
+                <label>{{vari[0].PART_NUMBER}}</label>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1e934e20b42dcfb58f12ee2525cefde68dbe86b304d2e835ec5971f6cee4c6a9:0')" />
+                    <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <datalist id="partNumberMRUList">
+                        <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-4">
+                <label>{{vari[0].PRIORITY}}</label>
+                <select [(ngModel)]="domain.queryData.inspPriority" class="form-control" style="width: 100px;"
+                (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '1e934e20b42dcfb58f12ee2525cefde68dbe86b304d2e835ec5971f6cee4c6a9:1')">
+                    <option *ngFor="let priority of domain.priorityComboList">{{priority}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-part-number-find-form [lang]="vari[0]"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+
+
+

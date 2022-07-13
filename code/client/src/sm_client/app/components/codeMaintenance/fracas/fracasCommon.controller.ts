@@ -1,4 +1,5 @@
 
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +15,8 @@ export class FracasCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     fracasService: FracasService;
     constructor(name: string, dataService: DataService, uiRouter : UIRouter, fracasDomain: FracasDomain,
-               messageDialogBoxService: MessageDialogBoxService, rootScope: any) {
-        super('fracas', dataService, uiRouter, fracasDomain, rootScope);
+               messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super('fracas', dataService, uiRouter, fracasDomain, tipSharedService);
 
         this.domain = fracasDomain;
         this.messageDialogBoxService = messageDialogBoxService;

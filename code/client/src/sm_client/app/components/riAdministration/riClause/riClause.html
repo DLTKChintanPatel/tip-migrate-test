@@ -1,48 +1,10 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].CLAUSE}}</h4>
-        </div>
-        <div class="col-md-8 col-sm-8">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="vm.domain.recordEdited || !vm.hasPrevious()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="vm.domain.recordEdited || !vm.hasPrevious()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="vm.domain.recordEdited || !vm.hasNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="vm.domain.recordEdited || !vm.hasNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+<tip-code-maintenance titleLabel="CLAUSE" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.CAfrmCaType416 && vm.userData.menuAccessMap.CAfrmCaType416.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.createNewRiClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                
-                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'" ng-click="vm.openReactivateConfirmModal()">{{ vm.vari[0].REACTIVATE }}</i></button>               
-            </div>
-        </div>
-    </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.riclause.riclausequery" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.riclause.riclauselist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_clause_id" ng-attr-title="{{vm.vari[0].CLAUSE_ID}}" class="inner_tab wrap-lablel" ui-sref="app.riclause.riclauseformview" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].CLAUSE_ID}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

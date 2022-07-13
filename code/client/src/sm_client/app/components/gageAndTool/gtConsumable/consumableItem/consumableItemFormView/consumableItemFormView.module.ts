@@ -1,0 +1,32 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { consumableItemFormViewState } from './consumableItemFormView.state';
+import { ConsumableItemFormView } from './consumableItemFormView.component';
+import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { ManufacturerFindFormModule } from "../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+
+@NgModule({
+  imports: [
+    FormsModule,
+    CommonModule,
+    TipAttributeDirectivesModule,
+    DxHtmlEditorModule,
+    ManufacturerFindFormModule,
+    TipAttachmentBarModule,
+    GenericCodeMaintenanceFormViewModule,
+    UIRouterModule.forChild({
+      states: [
+        consumableItemFormViewState
+      ]
+    }),
+  ],
+  declarations: [ConsumableItemFormView]
+})
+class ConsumableItemFormViewModule { }
+
+export { ConsumableItemFormViewModule };

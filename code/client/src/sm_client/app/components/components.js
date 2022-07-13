@@ -1,4 +1,4 @@
-// LINT_TAG 1E455CC28964914169E944CBFA7086048B1EC69B2AFD5986A42E240902D2B5AA
+// LINT_TAG 564E0335C03BC9298AC50B3680713EFBD2D1E44AFA674C3CD578A5F4F081A245
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -33,7 +33,7 @@ import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
-import './ncVoid/ncVoid';
+// import './ncVoid/ncVoid';
 import './caVoid/caVoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -108,12 +108,8 @@ import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
-import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
-import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
-import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
-import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
-import riClause from './riAdministration/riClause/riClause';
-import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
+// import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+// import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
@@ -158,7 +154,6 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
-import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
@@ -209,16 +204,13 @@ import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
-import preventionControl from './codeMaintenance/preventionControl/preventionControl';
-import failureMode from './codeMaintenance/failureMode/failureMode';
+// import preventionControl from './codeMaintenance/preventionControl/preventionControl';
+// import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
-import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
-import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
-import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 import snReports from './snReports/snReports';
@@ -230,7 +222,7 @@ import dmViewer from './unAuthorized/dmViewer/dmViewer';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
-    'app.ncvoid',
+    // 'app.ncvoid',
     'app.cavoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
@@ -313,16 +305,15 @@ export default angular.module('app.components', [
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
-    'app.riprioritybyinspection',
+    // 'app.riprioritybyinspection',
     'app.riwarning',
-    riPriorityByPartNumber.name,
-    riPriorityByPoLineNumber.name,
-    riPriorityByProject.name,
+    //riPriorityByPartNumber.name,
+    // riPriorityByPoLineNumber.name,
+    //riPriorityByProject.name,
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
     'app.approvalgroup',
-    riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
     'app.ipdefaultcriteria',
@@ -369,7 +360,6 @@ export default angular.module('app.components', [
     'app.rimaintenance',
     'app.chlettertype',
     'app.chreports',
-    'app.cahumanfactorycategory',
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
@@ -396,7 +386,7 @@ export default angular.module('app.components', [
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
-    riSkipLotGeneral.name,
+    // riSkipLotGeneral.name,
     // "app.fracas",
     ncNotificationTemplate.name,
     gtNotificationTemplate.name,
@@ -435,17 +425,14 @@ export default angular.module('app.components', [
     fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,
-    preventionControl.name,
-    failureMode.name,
+    // preventionControl.name,
+    // failureMode.name,
     cmType.name,
     changeManagement.name,
     events.name,
     dmViewer.name,
     logEvents.name,
     cmReports.name,
-    consumableItem.name,
-    consumableInventory.name,
-    viewConsumableTransactions.name,
     consumableTransaction.name,
     reorderPoint.name,
     snReports.name

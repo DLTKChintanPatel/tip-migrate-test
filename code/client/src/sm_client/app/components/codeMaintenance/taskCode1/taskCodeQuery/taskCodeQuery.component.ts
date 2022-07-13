@@ -4,13 +4,14 @@ import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {  TaskCodeQueryService } from './taskCodeQuery.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
-	selector: 'appr-reject-query',
+	selector: 'task-code-query',
 	templateUrl: './taskCodeQuery.html'
 })
 
@@ -22,14 +23,14 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     
 
-    constructor(taskCodeQueryService:  TaskCodeQueryService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('taskCodeQuery', dataService, uiRouter, taskCodeDomain, rootScope);
+    constructor(taskCodeQueryService:  TaskCodeQueryService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('taskCodeQuery', dataService, uiRouter, taskCodeDomain, tipSharedService);
 
         this.taskCodeQueryService = taskCodeQueryService;
         this.domain = taskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
     }
@@ -62,7 +63,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };
-        this.taskCodeQueryService.getDMTaskCode( params )
+        this.taskCodeQueryService.getTaskCodeList( params )
             .subscribe( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {

@@ -1,0 +1,111 @@
+// LINT_TAG EE230621882B0AA9A1C7F5E2AD47C665B547CCB6DC0260EA012EFCAF7E4AF00E
+'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../utils/dxUtils/dxHtmlUtils';
+import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+
+@Component({
+  selector: 'tip-zoom-memo-form',
+  templateUrl: './tipZoomMemoForm.html'
+})
+export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
+    @Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any>();
+    @ViewChild("zoomMemoHtmlEditor") zoomMemoHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("zoomMemo") zoomMemoComponent: ElementRef;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    header: string;
+    zoomElement: ZoomElementDataType;
+    zoomMemoTextValue: string;
+    textChanged: boolean;
+
+    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.dataService = dataService;
+		this.angularDataService = angularDataService;
+		this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        this.userData = this.dataService.getUser().getUserData();
+    }
+
+    ngAfterViewInit(): void {
+        makeModalResizableAndDraggable(this.zoomMemoComponent.nativeElement);
+        this.setEditorConfig()
+    }
+
+    setElement ( element, header ) {
+        this.zoomElement = element;
+        this.header = header;
+        this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
+        this.zoomElement.isSummaryElement = element?.isSummaryElement;
+        $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 500;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.zoomElement.textValue = lodash.cloneDeep(this.zoomMemoTextValue);
+                    if (typeof this.zoomElement.ngChangeEvent == 'function') {
+                        this.zoomElement.ngChangeEvent(this.zoomElement.dataSource);
+                    }
+                }
+            });
+        }
+        setHtmlConfigToComponent(this.zoomMemoHtmlEditorComponent, editorConfig);
+    }
+
+    zoomMemoFormClickOk () {
+        if (!lodash.isEqual(this.zoomMemoTextValue, this.zoomElement.dataSource[this.zoomElement.bindValue])) {
+            this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+            this.textChanged = true;
+        }
+        let zoomMemoFormResponse: ZoomMemoFormResponse = {
+            "newText": this.zoomMemoTextValue,
+            "textChanged": this.textChanged
+        }
+        //added for domains that have issues with refreshing bind value
+        if (this.onOkClicked) {
+            this.onOkClicked.emit(zoomMemoFormResponse);
+        }
+        hideModal(this.zoomMemoComponent.nativeElement);
+    }
+    
+    openZoomMemoForm(zoomElement: ZoomElementDataType, header?: string) {
+        $log.info( "openTipZoomMemoForm" );
+        this.textChanged = false;
+        showModal(this.zoomMemoComponent.nativeElement);
+        this.setElement( zoomElement, header );
+    }
+}
+
+type ZoomElementDataType = {
+    id?: string;
+    dataSource: any;
+    bindValue: string;
+    isReadOnly?: boolean;
+    isSummaryElement?: boolean;
+    textValue?: string;
+    ngChangeEvent?: any;
+    ngBlurEvent?: any;
+}
+
+type ZoomMemoFormResponse = {
+    newText?: string;
+    textChanged?: boolean;
+}
+

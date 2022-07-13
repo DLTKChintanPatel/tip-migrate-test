@@ -1,0 +1,33 @@
+<!-- --ignore-html-conversion -->
+<find-form #assetTypeStockRoomSelect [lang]="lang" [gridOnlyFindForm]="true" modalTitle="{{lang.SELECT_TOOL_TYPE}}">
+    <div gridOnly (keyup)="$event.keyCode == 13 && assetTypeStockRoomSelectGridClickOK()">
+        <div class="row margin-btn-rows">
+            <div class="col-sm-2">
+                <div class="pull-left">
+                    <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="selectedRow.gtype"
+                        readonly>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="pull-left">
+                    <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="selectedRow.stockRoom"
+                        readonly>
+                </div>
+            </div>
+            <div class="col-sm-4"></div>
+            <div class="col-sm-4">
+                <div class="row pull-right">
+                    <button class="btn btn-default " type="button" data-dismiss="modal"
+                        (click)="assetTypeStockRoomGridClickCancel()" attr.title="{{lang.CANCEL }}">
+                        <div class="fixed-length" style="width: 60px;">{{lang.CANCEL }} </div>
+                    </button>
+                    <button type="button" class="btn btn-primary" (click)="assetTypeStockRoomSelectGridClickOK()"
+                        [disabled]="isOKDisabled" attr.title="{{lang.OK }}">
+                        <div class="fixed-length" style="width: 30px;">{{lang.OK }}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+    </div>
+</find-form>

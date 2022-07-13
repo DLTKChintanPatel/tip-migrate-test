@@ -4,6 +4,7 @@ import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ApprRejectListService } from './apprRejectList.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -38,9 +39,9 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     
     
 
-    constructor(apprRejectListService: ApprRejectListService, dataService: DataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any ) {
+    constructor(apprRejectListService: ApprRejectListService, dataService: DataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         
-        super('apprRejectList', dataService, uiRouter, apprRejectdomain, rootScope);
+        super('apprRejectList', dataService, uiRouter, apprRejectdomain, tipSharedService);
         
         this.apprRejectListService = apprRejectListService;
 

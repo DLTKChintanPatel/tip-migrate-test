@@ -7,7 +7,6 @@ import { FindFormSaveQueryComponent } from "./findFormSaveQuery.component";
     imports: [
         FormsModule,
         BrowserModule,
-    
     ],
     declarations: [
         FindFormSaveQueryComponent

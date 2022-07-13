@@ -5,6 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ManufacturerCommonController } from './manufacturerCommon.controller';
@@ -27,8 +28,8 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     confirmDelete: any;
     constructor(manufacturerService: ManufacturerService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('manufacturer', dataService, uiRouter, manufacturerDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('manufacturer', dataService, uiRouter, manufacturerDomain, tipSharedService);
 
             this.manufacturerService = manufacturerService;
             this.dataService = dataService;

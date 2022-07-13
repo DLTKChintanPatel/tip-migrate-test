@@ -3,6 +3,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { ManufacturerQueryService } from './manufacturerQuery.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
@@ -28,8 +29,8 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
 
     constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-        super('manufacturerQuery', dataService, uiRouter, manufacturerDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super('manufacturerQuery', dataService, uiRouter, manufacturerDomain, tipSharedService);
         
         this.manufacturerQueryService = manufacturerQueryService;
         this.dataService = dataService;
@@ -38,13 +39,13 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!rootScope.previousState.name.includes('app.codemaintenance.manufacturer')) {
+        if(!tipSharedService.rootScope.previousState.name.includes('app.codemaintenance.manufacturer')) {
             this.domain.clear();
         }
 
-        this.previousState = rootScope.previousState.name;
+        this.previousState = tipSharedService.rootScope.previousState.name;
 
-        console.log(rootScope.previousState.name);
+        console.log(tipSharedService.rootScope.previousState.name);
     }
 
     ngOnInit(): void {

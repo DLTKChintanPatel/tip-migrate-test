@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
@@ -24,8 +24,8 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    @ViewChild('findFormElement1', { static: false }) findFormElement: ElementRef;
-    @ViewChild('warnElement', { static: false }) warnElement: ElementRef;
+    @ViewChild('saveQueryElement', { static: false }) saveQueryElement: ElementRef;
+    @ViewChild('warnElement', { static: false }) warnPromptElement: ElementRef;
     @ViewChild('savePromptElement', { static: false }) savePromptElement: ElementRef;
     @ViewChild('deletePromptElement', { static: false }) deletePromptElement: ElementRef;
 
@@ -79,7 +79,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
             "businessUnit": this.userData.businessUnit,
             "whereFrom":    "findFormSaveQuery"
         };
-        this.angularDataService.getGridLayoutConfigList(params).subscribe(data => {
+        this.angularDataService.getGridLayoutConfigList(params).subscribe((data: any) => {
             if (data) {
                 //Create a configuration list to display in dropdown list
                 for (let i = 0; i < data.length; i++) {
@@ -130,20 +130,20 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
 
     saveQueryModalClickOk(confirm) {
        
-        this.closeModal('saveQueryModal');
-        this.closeModal('saveAlertModal');
+        this.closeModal(this.saveQueryElement.nativeElement);
+        this.closeModal(this.savePromptElement.nativeElement);
         for (let config in this.savedQueries) {
             if (this.savedQueries[config].configName === this.configName) {
                 if (!confirm) {
                      this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
                     // angular.element('#' + this.findFormName + 'SavePrompt').modal('show');
-                     this.openModal('saveAlertModal');
+                     this.openModal(this.savePromptElement.nativeElement);
                     return;
                 } else {
                     if (!this.canEdit) {
                         this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
                         // angular.element('#' + this.findFormName + 'Warn').modal('show');
-                        this.openModal('generalWarningModal');
+                        this.openModal(this.warnPromptElement.nativeElement);
                         return;
                     }
                 }
@@ -160,7 +160,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         }
         if (this.isPublic && securityGroups.length == 0) {
             this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-            this.openModal("generalWarningModal");
+            this.openModal(this.warnPromptElement.nativeElement);
             return;
         }
         //Save the settings in database
@@ -202,51 +202,40 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
 
     saveClicked() {
         this.canEdit = isNullOrEmpty(this.configName) ? false : true;
-        ($(this.findFormElement.nativeElement) as any).modal('show');
+        this.openModal(this.saveQueryElement.nativeElement);
     }
 
-    closeModal(modalName?: string) {
-        switch(modalName) 
-        {
-            case 'saveQueryModal':
-              ($(this.findFormElement.nativeElement) as any).modal('hide');
-               break;
-            case 'generalWarningModal':
-                ($(this.warnElement.nativeElement) as any).modal('hide');
-                break;
-            case 'saveAlertModal':
-                ($(this.savePromptElement.nativeElement) as any).modal('hide');
-                break;
-            case 'deleteAlertModal':
-                ($(this.deletePromptElement.nativeElement) as any).modal('hide');
-                break;
-        }
+    closeModal(element) {
+        ($(element) as any).modal('hide');
     }
 
-    openModal(modalName?: string) {
-        switch(modalName) 
-        {
-            case 'saveQueryModal':
-              ($(this.findFormElement.nativeElement) as any).modal('show');
-               break;
-            case 'generalWarningModal':
-                ($(this.warnElement.nativeElement) as any).modal('show');
-                break;
-            case 'saveAlertModal':
-                ($(this.savePromptElement.nativeElement) as any).modal('show');
-                break;
-            case 'deleteAlertModal':
-                ($(this.deletePromptElement.nativeElement) as any).modal('show');
-                break;
-        }
+    closeWarnModal() {
+        this.closeModal(this.warnPromptElement.nativeElement);
+    }
+
+    closeDeleteModal() {
+        this.closeModal(this.deletePromptElement.nativeElement);
+    }
+
+    closeSaveQueryModal() {
+        this.closeModal(this.saveQueryElement.nativeElement);
+    }
+
+    closeSaveModal() {
+        this.closeModal(this.savePromptElement.nativeElement);
+    }
+
+
+    openModal(element) {
+        ($(element) as any).modal('show');
     }
 
     deleteSavedQuery(confirm) {
-        this.closeModal('deleteAlertModal');
+        this.closeModal(this.deletePromptElement.nativeElement);
         if (!confirm &&  this.savedQueries.length > 0) {
             this.warningMessage = this.lang.DELETE_SAVED_QUERY;
             this.warningMessage = this.warningMessage.replace("%1%", this.currentSelectedQuery.configName);
-            this.openModal('deleteAlertModal')
+            this.openModal(this.deletePromptElement.nativeElement)
             return;
         }
         if (this.currentSelectedQuery.gUserSettingPk) {

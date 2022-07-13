@@ -3,6 +3,7 @@
 
 import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
@@ -14,12 +15,14 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
+    @Input() showActiveCheckBox: boolean = true;
+    @Input() showChildQueryCheckBox: boolean = true;
     
     @Output() onQuery = new EventEmitter();
 
 
-    constructor(dataService: DataService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("genericQueryButtonRowFormView", dataService, uiRouter, rootScope);
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericQueryButtonRowFormView", dataService, uiRouter, tipSharedService);
     }
 
     ngOnInit(): void {

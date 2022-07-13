@@ -1,5 +1,4 @@
-import {BaseDTO} from "./baseDTO.model";
-
+import { BaseDTO } from "./baseDTO.model";
 
 export interface ResultDTO extends BaseDTO {
     success?: boolean;

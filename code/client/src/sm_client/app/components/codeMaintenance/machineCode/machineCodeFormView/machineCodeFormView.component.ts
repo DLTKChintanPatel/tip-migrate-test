@@ -4,6 +4,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
@@ -26,8 +27,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     vari: any[];
     constructor(machineCodeFormViewService: MachineCodeFormViewService, dataService: DataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super('machineCodeFormView', dataService, uiRouter, machineCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('machineCodeFormView', dataService, uiRouter, machineCodeDomain, tipSharedService);
         
         this.machineCodeFormViewService = machineCodeFormViewService;
         this.domain = machineCodeDomain;

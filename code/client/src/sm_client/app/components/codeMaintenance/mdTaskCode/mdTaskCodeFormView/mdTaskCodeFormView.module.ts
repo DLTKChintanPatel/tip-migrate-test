@@ -6,6 +6,8 @@ import { MdTaskCodeFormView } from './mdTaskCodeFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
   imports: [
@@ -13,6 +15,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     DxCheckBoxModule,
+    DxHtmlEditorModule,
+    TipAttachmentBarModule,
     UIRouterModule.forChild({
       states: [
         mdTaskCodeFormViewState

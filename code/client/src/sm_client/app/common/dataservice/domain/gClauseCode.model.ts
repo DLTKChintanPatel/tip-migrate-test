@@ -5,6 +5,7 @@ export interface GClauseCode extends BaseInterface {
     clauseCode?: string;
     clauseDesc?: string;
     rStatus?: string;
+    rstatus?: string;  // used in RI Clause
     businessUnit?: string;
     clauseMtsn?: number;
     attachmentGrp?: number;

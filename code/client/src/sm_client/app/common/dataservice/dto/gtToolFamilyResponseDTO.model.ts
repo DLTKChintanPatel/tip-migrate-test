@@ -13,7 +13,7 @@ export interface GtToolFamilyResponseDTO extends BaseDTO {
     maxFreq?: number;
     dateModified?: Date;
     whoModified?: string;
-    status?: string;
+    rstatus?: string;
     activateFreqAdj?: string;
     reqCalAdjustment?: string;
     gtCronRunDate?: Date;

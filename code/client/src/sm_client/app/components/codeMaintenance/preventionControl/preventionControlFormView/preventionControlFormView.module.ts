@@ -1,0 +1,24 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { preventionControlFormViewState } from './preventionControlFormView.state';
+import { PreventionControlFormView } from './preventionControlFormView.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+
+@NgModule({
+  imports: [
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewModule,
+    UIRouterModule.forChild({
+      states: [
+        preventionControlFormViewState
+      ]
+    }),
+  ],
+  declarations: [PreventionControlFormView]
+})
+class PreventionControlFormViewModule { }
+
+export { PreventionControlFormViewModule };

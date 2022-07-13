@@ -5,6 +5,7 @@ import { ProjectQueryService } from './projectQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ProjectCommonController } from '../projectCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,8 +26,8 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     constructor(projectQueryService: ProjectQueryService, dataService: DataService, 
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-            super("projectQuery",projectQueryService, dataService,messageDialogBoxService, uiRouter, projectDomain, rootScope);
+        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+            super("projectQuery",projectQueryService, dataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
             this.projectQueryService = projectQueryService;
             this.dataService = dataService;
             this.domain = projectDomain;

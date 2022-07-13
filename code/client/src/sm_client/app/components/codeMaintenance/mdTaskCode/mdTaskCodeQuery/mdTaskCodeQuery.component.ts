@@ -3,6 +3,7 @@
 
 import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
@@ -30,8 +31,8 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, dataService: DataService, 
-        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdTaskCodeQuery", dataService, uiRouter, mdTaskCodeDomain, rootScope);
+        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdTaskCodeQuery", dataService, uiRouter, mdTaskCodeDomain, tipSharedService);
         
         this.mdTaskCodeQueryService = mdTaskCodeQueryService;
         this.dataService = dataService;
@@ -55,7 +56,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
             taskCode:                 this.domain.queryData.taskCode,
             taskDesc:                 this.domain.queryData.taskDesc,
             appliesToDM:              this.domain.queryData.appliesToDM ? this.domain.queryData.appliesToDM === true ? "T" : "F" : this.domain.queryData.appliesToDM === false ? "F" : undefined,
-            rStatus:                  this.domain.queryData.active == true ? "A" : "I",
+            rstatus:                  this.domain.queryData.active == true ? "A" : "I",
             businessUnit:             this.userData.businessUnit,
             taskPlanCompletion:       this.domain.queryData.exportType,
             appliesToAPQ:             this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : undefined,

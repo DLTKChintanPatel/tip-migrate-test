@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -29,8 +30,8 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
     constructor(causeCodeService: CauseCodeService, dataService: DataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("causeCode", dataService, uiRouter, causeCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("causeCode", dataService, uiRouter, causeCodeDomain, tipSharedService);
         this.domain = causeCodeDomain;
         this.dataService = dataService;
         this.causeCodeService = causeCodeService;
@@ -39,7 +40,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!rootScope.previousState.name.includes("app.codemaintenance.causecode")) {
+        if (!tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.causecode")) {
             this.domain.clear();
         }
     }

@@ -7,6 +7,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
@@ -39,8 +40,8 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, dataService: DataService, 
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("partCriticalityCodeList", dataService, uiRouter, partCriticalityCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("partCriticalityCodeList", dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeListService = partCriticalityCodeListService;
         this.dataService = dataService;

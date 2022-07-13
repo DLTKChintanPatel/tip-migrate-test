@@ -5,6 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
@@ -50,8 +51,8 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, dataService: DataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('dayOfWeek', dataService, uiRouter, dayOfWeekDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('dayOfWeek', dataService, uiRouter, dayOfWeekDomain, tipSharedService);
 
             this.dayOfWeekService = dayOfWeekService;
             this.dataService = dataService;

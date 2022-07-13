@@ -1,5 +1,6 @@
 // LINT_TAG F52FF1D5F3464B0B8FC3E8BDADCB378F46706014061D81863ADA1706943D0FFD
 'use strict';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
@@ -12,8 +13,8 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
     criticalityCodeList: string[];
    
    
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, criteriaClassificationDomain: CriteriaClassificationDomain, rootScope: any) {
-        super(name, dataService, uiRouter, criteriaClassificationDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, criteriaClassificationDomain: CriteriaClassificationDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, criteriaClassificationDomain, tipSharedService);
        
         this.domain = criteriaClassificationDomain;
         this.userData = this.dataService.getUser().getUserData();
@@ -21,7 +22,7 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
         this.criticalityCodeList = ['', 'Major', 'Minor', 'Critical'];
        
 
-        rootScope.$on('UPDATE_LANG', function (event, arg) {
+        tipSharedService.rootScope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
 

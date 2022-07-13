@@ -1,32 +1,28 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'b5b7a9e628a02fff4508feb32e5977d452d495f64b66abc86fcce3a4fdc12d70:0')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].QUALITATIVE_CODE}}</label>
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.qicCode" name="none" capitalize="true" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].QUALITATIVE_CODE, 'QUALITATIVE_CODE', 'b5b7a9e628a02fff4508feb32e5977d452d495f64b66abc86fcce3a4fdc12d70:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.qicDesc"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b5b7a9e628a02fff4508feb32e5977d452d495f64b66abc86fcce3a4fdc12d70:2')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALITATIVE_CODE}}">{{vm.vari[0].QUALITATIVE_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.qicCode" name="none" capitalize="true" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_CODE, 'QUALITATIVE_CODE', 'b5b7a9e628a02fff4508feb32e5977d452d495f64b66abc86fcce3a4fdc12d70:1')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.qicDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b5b7a9e628a02fff4508feb32e5977d452d495f64b66abc86fcce3a4fdc12d70:2')" />
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

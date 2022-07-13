@@ -1,0 +1,46 @@
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
+import { FindFormModule } from "../findForm/findForm.module";
+import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
+import { AssetNumberFindFormComponent } from "./assetNumberFindForm.component";
+import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { AssetCategoryFindFormModule } from '../assetCategoryFindForm/assetCategoryFindForm.module';
+import { SupplierFindFormModule } from '../supplierFindForm/supplierFindForm.module';
+import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.module';
+import { PartNumberFindFormModule } from '../partNumberFindForm/partNumberFindForm.module';
+import { AssetFamilyFindFormModule } from '../assetFamilyFindForm/assetFamilyFindForm.module';
+import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLocFindForm.module';
+import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormModule,
+        BrowserModule,
+        FindFormButtonRowModule,
+        FindFormGridModule,
+        GridModule,
+        AssetCategoryFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        PartNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        StockRoomLocFindFormModule,
+        TipTreeListModule,
+        TipAttributeDirectivesModule
+    ],
+    declarations: [
+        AssetNumberFindFormComponent
+    ],
+    exports: [
+        AssetNumberFindFormComponent
+    ]
+})
+class AssetNumberFindFormModule { }
+
+export { AssetNumberFindFormModule };

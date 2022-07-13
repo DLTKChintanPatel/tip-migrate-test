@@ -3,6 +3,7 @@
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { UIRouter } from '@uirouter/angular'; 
 import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import { MachineCodeDomain } from './machineCode.domain';
 import { MachineCodeService } from './machineCode.service';
@@ -24,8 +25,8 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     vari: any[];
     constructor(machineCodeService: MachineCodeService, dataService: DataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('machineCode', dataService, uiRouter, machineCodeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('machineCode', dataService, uiRouter, machineCodeDomain, tipSharedService);
             
             this.machineCodeService = machineCodeService;
             this.dataService = dataService;

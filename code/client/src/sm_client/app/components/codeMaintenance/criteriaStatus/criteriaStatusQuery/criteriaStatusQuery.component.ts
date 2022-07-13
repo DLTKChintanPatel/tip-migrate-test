@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
@@ -28,8 +29,8 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, dataService: DataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("criteriaStatusQuery", dataService, uiRouter, criteriaStatusDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("criteriaStatusQuery", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;

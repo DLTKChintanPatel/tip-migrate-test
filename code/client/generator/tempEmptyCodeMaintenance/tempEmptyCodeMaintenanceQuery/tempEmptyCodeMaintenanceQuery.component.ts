@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { TempEmptyCodeMaintenanceQueryService } from './tempEmptyCodeMaintenanceQuery.service';
@@ -27,8 +28,8 @@ export class TempEmptyCodeMaintenanceQuery extends BaseComponentController imple
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService, dataService: DataService, 
-        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("tempEmptyCodeMaintenanceQuery", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, rootScope);
+        tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tempEmptyCodeMaintenanceQuery", dataService, uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
         
         this.tempEmptyCodeMaintenanceQueryService = tempEmptyCodeMaintenanceQueryService;
         this.dataService = dataService;

@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { AuditObjectiveCommentsListService } from './auditObjectiveCommentsList.service';
 import { AuditObjectiveCommentsDomain, AuditObjectiveCommentsDomainEventTypes } from '../auditObjectiveComments.domain';
@@ -27,8 +28,8 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
 
     constructor(auditObjectiveCommentsListService: AuditObjectiveCommentsListService, dataService: DataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("auditObjectiveCommentsList", dataService, uiRouter, auditObjectiveCommentsDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("auditObjectiveCommentsList", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsListService = auditObjectiveCommentsListService;
 

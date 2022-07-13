@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,6 +10,7 @@ import lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import $log from 'hlog';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',
@@ -18,6 +20,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
 	@Input() record: any;
+	@Input() subscribeEvents: boolean = true;
 
     @Output() onSave = new EventEmitter();
     @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
@@ -28,8 +31,8 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     newRecord: any;
     readOnly: boolean;
 
-    constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("genericCodeMaintenanceFormView", dataService, uiRouter, rootScope)
+    constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericCodeMaintenanceFormView", dataService, uiRouter, tipSharedService);
 
         this.dataService = dataService;
 
@@ -41,31 +44,30 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     ngOnInit(): void {
         super.onInit(this.domain);
 
-        if (!this.domain.isBuIndependent() && this.domain.getCurrentSelectedRecord() && this.userData.businessUnit != this.domain.getCurrentSelectedRecord().businessUnit) {
-            this.domain.setViewOnly(true);
-        }
-
         if (this.domain.isNewRecord()) {
             this.changeRecordTo(this.domain.getNewRecord(this.userData));
         } else {
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
         }
 
-        this.domain.on(DOMAIN_EVENT_TYPES.RECORD_CHANGED).subscribe(() => {
-            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
-        });
+        if(this.subscribeEvents) {
+            
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+                this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+            });
 
-        this.domain.on(DOMAIN_EVENT_TYPES.CREATE_RECORD).subscribe(() => {
-            this.changeRecordTo(this.domain.getNewRecord(this.userData));
-        });
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+                this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            });
 
-        this.domain.on(DOMAIN_EVENT_TYPES.CANCEL_CHANGES).subscribe(() => {
-            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
-        });
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+                this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+            });
 
-        this.domain.on(DOMAIN_EVENT_TYPES.SAVE_CHANGES).subscribe(() => {
-            this.saveData();
-        });
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+                this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            });
+        }
     }
 
     ngOnDestroy(): void {
@@ -103,6 +105,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
             currentGridResults[index] = record;
         } else {
             currentGridResults.push(record);
+            this.domain.setCurrentRecordIndex(currentGridResults.length-1);
         }
         this.domain.setCurrentGridResults(currentGridResults);
     }

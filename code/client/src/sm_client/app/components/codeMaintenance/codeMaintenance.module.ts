@@ -45,6 +45,48 @@ import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module"
 import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
+import { FailureModeModule } from "./failureMode/failureMode.module";
+import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
+import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
+import { EnvironmentModule } from './environment/environment.module';
+import { StockroomModule } from './stockroom/stockroom.module';
+import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
+import { EventLocationModule } from "./eventLocation/eventLocation.module";
+import { ChangePriorityModule } from "./changePriority/changePriority.module";
+import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
+import { SourceCodeModule } from "./sourceCode/sourceCode.module";
+import { CaHumanFactoryCategoryModule } from "./caHumanFactoryCategory/caHumanFactoryCategory.module";
+import { CostWorkTypeModule } from "./costWorkType/costWorkType.module";
+import { AssetLimitationModule } from "./assetLimitation/assetLimitation.module";
+import { FederalSupplyClassificationModule } from "./federalSupplyClassification/federalSupplyClassification.module";
+import { TmSkillClassificationModule } from "./tmSkillClassification/tmSkillClassification.module";
+import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.module";
+import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
+import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
+import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
+import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
+import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
+import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
+import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
+import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
+import { SfeWorkOrderPriorityModule } from "./sfeWorkOrderPriority/sfeWorkOrderPriority.module";
+import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
+import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
+import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
+import { SupplierTypeModule } from "./supplierType/supplierType.module";
+import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
+import { AssetFamilyModule } from './assetFamily/assetFamily.module';
+import { StandardClosureModule } from "./standardClosure/standardClosure.module";
+import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
+import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
+import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
+import { RepairModule } from "./repair/repair.module";
+import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
+import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
+import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 
 @NgModule({
@@ -94,7 +136,50 @@ import { ApqVoidModule } from "./apqVoid/apqVoid.module";
     AmPassFailCodeModule,
     MdTaskCodeModule,
     DetectionControlModule,
-    ApqVoidModule
+    FailureModeModule,
+    ChangeClassificationModule,
+    PreventionControlModule,
+    EnvironmentModule,
+    StockroomModule,
+    StockRoomLocationModule,
+    PreventionControlModule,
+    ChangePriorityModule,
+    EventLocationModule,
+    ManufacturerSiteModule,
+    SourceCodeModule,
+    CaHumanFactoryCategoryModule,
+    CostWorkTypeModule,
+    AssetLimitationModule,
+    FederalSupplyClassificationModule,
+    TmSkillClassificationModule,
+    TmSurveyFollowUpFreqModule,
+    TmTrainingMethodModule,
+    TmRoomSetupModule,
+    TmTrainingTypeModule,
+    ChangeDispositionModule,
+    AssetCategoryModule,
+    AssetClassificationModule,
+    AssetCriticalityCodeModule,
+    FederalSupplyCodeModule,
+    IntervalTypeModule,
+    ProcedureCodeModule,
+    TmEscalationModule,
+    SfeWorkOrderPriorityModule,
+    PotentialAreasOfImpactModule,
+    CapabilityCodeModule,
+    QualitativeIndicatorModule,
+    SupplierTypeModule,
+    SurveyApprovalModule,
+    AssetFamilyModule,
+    StandardClosureModule,
+    IndustrialSecurityClassificationModule,
+    StandardDispositionModule,
+  RiSkipLotGeneralModule,
+  RepairModule,
+    RiClauseModule,
+    RiPriorityByPartNumberModule,
+    RiPriorityByProjectModule,
+ApqVoidModule,
   ],
   entryComponents: []
 })

@@ -1,0 +1,60 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { SupplierTypeListService } from './supplierTypeList.service';
+import {SupplierTypeDomain, SupplierTypeDomainEventTypes} from '../supplierType.domain';
+import {UIRouter} from '@uirouter/angular';
+
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/SrVendorType.model';
+
+@Component({
+	selector: 'supplier-type-list',
+	templateUrl: './supplierTypeList.html'
+  })
+export class SupplierTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    supplierTypeListService: SupplierTypeListService;
+    domain: SupplierTypeDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<SrVendorType> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(supplierTypeListService: SupplierTypeListService, dataService: DataService,
+        supplierTypeDomain: SupplierTypeDomain, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("supplierTypeList", dataService, uiRouter, supplierTypeDomain, tipSharedService);
+
+        this.supplierTypeListService = supplierTypeListService;
+
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_TYPE_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_TYPE_GRID_GENERIC_NAME;
+
+        this.domain = supplierTypeDomain;
+        this.dataService = dataService;
+
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrVendorType, SupplierTypeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.supplierTypeListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

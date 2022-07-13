@@ -8,7 +8,7 @@ export class GtInventory {
     qtyOnHand?: string;
     lastActivity?: string;
     reorderQty?: string;
-    RStatus?: string;
+    rstatus?: string;
     unitOfMeasure?: string;
     commentsMtsn?: string;
     businessUnit?: string;

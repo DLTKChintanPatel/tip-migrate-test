@@ -10,6 +10,7 @@ import { mdTaskCodeState } from './mdTaskCode.state';
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -23,7 +24,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     MdTaskCodeFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+    GenericCodeMaintenanceTabsModule,
+    TipAttachmentBarModule,
   ],
   declarations: [ MdTaskCode ],
   entryComponents: []

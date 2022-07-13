@@ -1,3 +1,4 @@
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
@@ -8,8 +9,8 @@ export class TaskCodeCommonController extends BaseComponentController {
 
     domain: TaskCodeDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, taskCodeDomain: TaskCodeDomain, rootScope: any) {
-        super(name, dataService, uiRouter, taskCodeDomain, rootScope);
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
     }
 
@@ -74,8 +75,8 @@ export class TaskCodeCommonController extends BaseComponentController {
         this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodequery');
     }
 
-    navToFormViewTab(params) {
-        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview', params, { "reload": 'app.codemaintenance.taskcode.taskcodeformview' });
+    navToFormViewTab() {
+        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview');
     }
 
    

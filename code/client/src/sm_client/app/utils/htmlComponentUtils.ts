@@ -13,11 +13,11 @@ export function makeAllTipUsedModalResizableAndDraggable() {
     tipUsedModalSelected.forEach(makeModalResizableAndDraggable)
 }
 
-export function showModal(selector: string) {
+export function showModal(selector: string | HTMLElement) {
     ($(selector) as any).modal('show')
 }
 
-export function hideModal(selector: string) {
+export function hideModal(selector: string | HTMLElement) {
     ($(selector) as any).modal('hide')
 }
 

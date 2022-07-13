@@ -2,6 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { AuditObjectiveCommentsQueryService } from './auditObjectiveCommentsQuery.service';
@@ -28,8 +29,8 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService, dataService: DataService,
-        auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("auditObjectiveCommentsQuery", dataService, uiRouter, auditObjectiveCommentsDomain, rootScope);
+        auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("auditObjectiveCommentsQuery", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsQueryService = auditObjectiveCommentsQueryService;
         this.dataService = dataService;

@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -25,8 +26,8 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 
     constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService,
         dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("planningApprovalTypeList", dataService, uiRouter, planningApprovalTypeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("planningApprovalTypeList", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
         this.planningApprovalTypeGridContainer =  this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
         this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
     }

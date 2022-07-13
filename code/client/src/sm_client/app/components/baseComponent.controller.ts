@@ -6,10 +6,10 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import angular from 'angular';
-import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
+import { getGridInstance } from './grid/grid.controller';
 import { getTreeListInstance } from './treeList/treeList.controller';
 import Enums from './common/enums';
-import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
@@ -19,6 +19,7 @@ import { Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -30,7 +31,6 @@ export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */
 const USER = new WeakMap();
-var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
@@ -59,9 +59,10 @@ class BaseComponentController {
     deregisterLanguageListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
-    private eventQueueServiceSubscriptions: Subscription[]
+    private eventQueueServiceSubscriptions: Subscription[];
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, domain: DomainInterface|null, rootScope: any) {
+    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
+        domain: DomainInterface|null, public tipSharedService: TipSharedService) {
         USER.set(this, dataService.getUser());
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
@@ -72,8 +73,8 @@ class BaseComponentController {
         this.configListMap = {};
         this.securityGroups = {};
         this.enums = new Enums();
-        this.rootScope = rootScope;
-        this.eventQueueServiceSubscriptions = []
+        this.rootScope = this.tipSharedService?.rootScope;
+        this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -159,7 +160,19 @@ class BaseComponentController {
             .forEach(func => func());
         this.eventQueueServiceSubscriptions
             .filter(subscription => !subscription.closed)
-            .forEach(subscription => subscription.unsubscribe())
+            .forEach(subscription => subscription.unsubscribe());
+
+        this.cleanUpHelpModal();
+    }
+
+    cleanUpHelpModal() {
+        if (!isNullOrUndefined(this.tipSharedService.tipHelpModalService.helpEventListener)) {
+            document.removeEventListener("keydown", this.tipSharedService.tipHelpModalService.helpEventListener);
+        }
+        if (!isNullOrUndefined(this.tipSharedService.tipHelpModalService.helpEventListenerKeyup)) {
+            document.removeEventListener("keyup", this.tipSharedService.tipHelpModalService.helpEventListenerKeyup);
+        }
+        this.tipSharedService.tipHelpModalService.loadDefaultData();
     }
 
     initModal() {
@@ -873,59 +886,7 @@ class BaseComponentController {
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name, helpPage, element?) {
-        let scope = this.rootScope;      //The current scope.
-        var map = { "18": false, "112": false };    //The keys Alt (18) and F1 (112).
-
-        function helpEventListener(e) {
-            if (currentElement == element) {      //If false then the user clicked on more then one thing.
-                if (e.keyCode in map) {
-                    map[e.keyCode] = true;
-
-                    if (map[18] && map[112]) {
-                        map[18] = false;
-                        map[112] = false;
-
-                        var id = "";        //Holds the id of the html tag to regain focus after the modal closes, if one is present.
-
-                        try {
-                            if (e.target.id != null && e.target.id.trim() != "") {      //If an id exists. If not then no focus will be set.
-                                if (e.target.id != "helpmodal") {       //This makes sure the modal id does not try to gain focus.
-                                    id = e.target.id;
-                                }
-                            }
-                        } catch (ex) {
-                            //
-                        }
-
-                        showHelpForm(this, name, helpPage, scope, id);
-                        scope.$apply();
-                    }
-                }
-            } else {
-                document.removeEventListener("keydown", helpEventListener);
-            }
-        }
-
-        function helpEventListenerKeyup(e) {    //Resets the keys to false when they are not currently pussed down.
-            map[18] = false;
-            map[112] = false;
-        }
-
-        if (currentElement != element) {      //Used to check for multiple of the same listeners are trying to run. Like holding down keys to repeatedly run more of them.
-            currentElement = element;         //The checker for only the last thing in focus and only one modal.
-
-            document.addEventListener("keydown", helpEventListener);
-            document.addEventListener("keyup", helpEventListenerKeyup);
-        }
-
-        if (scope) {
-            scope.$on('$destroy', () => {       //Destroy any listeners when a new page is loaded.
-                document.removeEventListener("keydown", helpEventListener);
-                document.removeEventListener("keyup", helpEventListenerKeyup);
-                map = null;
-                currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
-            });                                                     //create a listiner right off the bat without gaining focus of something else before it.
-        }
+        this.tipSharedService.tipHelpModalService.helpModalListener(name, helpPage, element);
     }
 
     navigateToUnAuthorizedState(errorMsg) {

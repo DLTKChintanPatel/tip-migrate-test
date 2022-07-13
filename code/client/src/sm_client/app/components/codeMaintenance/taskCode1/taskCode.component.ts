@@ -4,6 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -26,12 +27,10 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
     uiRouter: UIRouter;
     userData: any;
     taskCodeService: TaskCodeService;
-    rootScope: any;
    
-    constructor(taskCodeService: TaskCodeService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+    constructor(taskCodeService: TaskCodeService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
        
-		
-		super('taskCode', dataService, uiRouter, taskCodeDomain, rootScope);
+		super('taskCode', dataService, uiRouter, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -43,7 +42,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         super.setAccess();
 
        
-        rootScope.$on('UPDATE_LANG', () => {
+        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }
@@ -92,9 +91,6 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
     }
 
     cancelData() {
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-           
-        // });
 
 		if (this.domain.newRecord) {
 			if (this.domain.currentSelectedRecord) {
@@ -112,44 +108,18 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
     createNewSegment() {
         this.domain.createRecord();
-        this.navToFormViewTab({ 'createData': true });
+        this.navToFormViewTab();
         this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(() => {
-            this.deleteOrReactivateSegment("I");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteOrReactivateSegment("I");
+            }
         })
         
-    }
-
-    deleteSegment() {
-        let params = {
-            "isNew":        false,
-            "taskRecord":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
-        };
-        params.taskRecord.RStatus = "I";
-
-        this.taskCodeService.saveUpdateTaskCode( params )
-            .subscribe( data => {
-                $log.info( 'saveUpdateTaskCode: ', data );
-                if ( data.message ) {
-					this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
-                } else {
-                    this.removeFromGrid();
-                    if (this.domain.currentTaskCodeGridResults.length > 0) {
-                        this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
-                        this.domain.saveCancel();
-                        this.domain.dispatchEvent('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = {};
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
     }
 
     deleteOrReactivateSegment(rStatus: string) {
@@ -195,39 +165,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         }
     }
 
-    // reactivateSegment() {
-    //     let params = {
-    //         "isNew":          false,
-    //         "taskRecord":     lodash.cloneDeep(this.domain.currentSelectedRecord),
-    //         "businessUnit":   this.userData.businessUnit,
-    //         "isReactivating": true
-    //     };
-    //     params.taskRecord.RStatus = "A";
-
-    //     this.taskCodeService.saveUpdateTaskCode( params )
-    //         .subscribe( data => {
-    //             $log.info( 'saveUpdateTaskCode: ', data );
-    //             if ( data.message ) {
-    //                 let message = data.message;
-    //                 this.warningMessage = this.getVariMessage(message);
-    //                 //DUPLICATE_RECORD_IN_OTHER_BU
-    //                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
-	// 				this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
-    //             } else {
-    //                 this.removeFromGrid();
-    //                 if (this.domain.currentTaskCodeGridResults.length > 0) {
-    //                     this.setRecord(this.domain.currentTaskCodeGridResults[this.domain.currentRecordIndex]);
-    //                     this.domain.saveCancel();
-    //                     this.domain.dispatchEvent('DELETE_DATA');
-    //                 } else {
-    //                     this.domain.currentSelectedRecord = null;
-    //                     this.domain.saveCancel();
-    //                     this.navToQueryTab();
-    //                 }
-    //             }
-    //         } );
-    // }
-
+    
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);

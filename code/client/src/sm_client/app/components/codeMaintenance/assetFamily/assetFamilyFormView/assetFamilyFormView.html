@@ -1,154 +1,156 @@
-<div class=" white-bk" style="padding:20px">
-    
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].ASSET_FAMILY}}</label>
-                <input id="AF" type="text" class="form-control" maxlength="80" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.record.revision > 0 || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.toolFamily" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'Asset_Family')" ng-change="vm.valueChanged()" capitalize="true" autocomplete="off">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].ASSET_FAMILY}}</label>
+                    <input id="AF" type="text" class="form-control" maxlength="80" [disabled]="domain.isViewOnly() || record.status == 'I' || record.revision > 0 || userData.businessUnit != record.businessUnit" class="form-control" [(ngModel)]="record.toolFamily" (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'Asset_Family')" (change)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-5 col-sm-8">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id="AFD" type="text" class="form-control" maxlength="120" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.toolFamilyDesc" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:0')">
+                </div>
             </div>
         </div>
-        <div class="col-md-5 col-sm-8">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input id="AFD" type="text" class="form-control" maxlength="120" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.toolFamilyDesc" ng-change="vm.valueChanged()" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:0')">
-            </div>
-        </div>
-    </div>
 
-    
-    <div class="row">
-        <div class="col-md-7 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>
-                    {{vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT}}
-                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                    ng-change="vm.valueChanged()" ng-model="vm.record.activateFreqAdj" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT, 'Activate_Freq_Adjustment', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:1')" >
-                </label>
-            </div>        
-        </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDate" readonly name="none" autocomplete="off"
-                ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:2')" >
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>
+                        {{vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT}}
+                        <dx-check-box id="activateFreqAdj" [(value)]="activateFreqAdj" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" (onValueChanged)="checkBoxHelper($event)" (focus)="helpModalListener(vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT, 'Activate_Freq_Adjustment', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:1')"></dx-check-box>
+                    </label>
+                </div>        
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].IN_TOL_CAL}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.gtGoodCal" ng-change="vm.valueChanged()" autocomplete="off" maxlength="10" 
-                ng-focus="vm.helpModalListener(vm.vari[0].IN_TOL_CAL, 'Number_of_In_Tolerance', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:3')" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].DATE_LAST_CRON_RUN}}</label>
+                    <input type="text" class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" class="form-control" [(ngModel)]="record.gtCronRunDate" readonly name="none" autocomplete="off"
+                    [(ngModel)]="record.gtCronRunDateValue" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:2')" >
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].OUT_TOL_CAL}}</label>
-                <input type="text" validate-number class="form-control" class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.gtBadCal" ng-change="vm.valueChanged()" autocomplete="off" maxlength="10" 
-                ng-focus="vm.helpModalListener(vm.vari[0].OUT_TOL_CAL, 'Number_of_Out_Tolerance', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:4')" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].IN_TOL_CAL}}</label>
+                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.gtGoodCal" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
+                    (focus)="helpModalListener(vari[0].IN_TOL_CAL, 'Number_of_In_Tolerance', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:3')" >
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].PERCENTAGE_TO_REDUCE}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.prcntGoodFreq" ng-change="vm.valueChanged()" autocomplete="off" maxlength="10" 
-                ng-focus="vm.helpModalListener(vm.vari[0].PERCENTAGE_TO_REDUCE, 'Percentage_reduce_current_freq', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:5')" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].OUT_TOL_CAL}}</label>
+                    <input type="text" validate-number class="form-control" class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.gtBadCal" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
+                    (focus)="helpModalListener(vari[0].OUT_TOL_CAL, 'Number_of_Out_Tolerance', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:4')" >
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.prcntBadFreq" ng-change="vm.valueChanged()" autocomplete="off" maxlength="10" 
-                ng-focus="vm.helpModalListener(vm.vari[0].PERCENTAGE_TO_TIGHTEN, 'Percentage_tighten_current_freq', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:6')" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].PERCENTAGE_TO_REDUCE}}</label>
+                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.prcntGoodFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
+                    (focus)="helpModalListener(vari[0].PERCENTAGE_TO_REDUCE, 'Percentage_reduce_current_freq', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:5')" >
+                </div>
             </div>
         </div>
-    </div>
-    
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.maxFreq" ng-change="vm.valueChanged()" autocomplete="off" maxlength="10" 
-                ng-focus="vm.helpModalListener(vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED, 'Max_freq_tool_can_have', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:7')" >
-            </div>
-        </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                class="form-control" ng-model="vm.record.minFreq" ng-change="vm.valueChanged()" autocomplete="off" maxlength="10" 
-                ng-focus="vm.helpModalListener(vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED, 'Min_freq_tool_can_have', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:8')" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
+                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.prcntBadFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
+                    (focus)="helpModalListener(vari[0].PERCENTAGE_TO_TIGHTEN, 'Percentage_tighten_current_freq', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:6')" >
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].REQRD_CALIBRATED_WITH_ADJ_FLAG}}</label>
-                <select class="form-control input-sm" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" ng-model="vm.record.reqCalAdjustment" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CALIBRATED_WITH_ADJUSTMENTS, 'Require_Calibrated_With_Adjustments')" ng-change="vm.valueChanged()" ng-options="item.id as item.name for item in vm.nmpOptions"></select>
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
+                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.maxFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
+                    (focus)="helpModalListener(vari[0].MAX_FREQUENCY_TOOL_ALLOWED, 'Max_freq_tool_can_have', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:7')" >
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-4 col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:9')" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
+                    <input type="text" validate-number class="form-control" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit"
+                    class="form-control" [(ngModel)]="record.minFreq" (change)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" maxlength="10" 
+                    (focus)="helpModalListener(vari[0].MIN_FREQUENCY_TOOL_ALLOWED, 'Min_freq_tool_can_have', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:8')" >
+                </div>
             </div>
         </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].REQRD_CALIBRATED_WITH_ADJ_FLAG}}</label>
+                    <select class="form-control input-sm" [disabled]="domain.isViewOnly() || record.status == 'I' || userData.businessUnit != record.businessUnit" [(ngModel)]="record.reqCalAdjustment" (focus)="helpModalListener(vari[0].REQUIRE_CALIBRATED_WITH_ADJUSTMENTS, 'Require_Calibrated_With_Adjustments')" (change)="codeMaintenanceFormViewComponent.valueChanged()">
+                        <option *ngFor="let item of nmpOptions" value="{{item.id}}">{{item.name}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:9')" >
+                </div>
+            </div>
+        </div>
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vari[0].REVISION}}</legend>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].REVISION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.revision" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:10')" >
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input type="datetime" class="form-control" [(ngModel)]="record.dateModified" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:11')" >
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:12')" >
+                </div>
+            </div>
+        </div>
+        </fieldset>
     </div>
-    <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].REVISION}}</legend>
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:10')" >
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="datetime" class="form-control" ng-model="vm.record.dateModified" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:11')" >
-            </div>
-        </div>
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback form-group">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:12')" >
-            </div>
-        </div>
-    </div>
-    </fieldset>
-    
-</div>
+</tip-code-maintenance-form-view>

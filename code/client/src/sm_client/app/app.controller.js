@@ -1,4 +1,4 @@
-// LINT_TAG D0C46853A984579F389B19E646352F32B0C6274B2BB800A63A5DDFCF457D0BEE
+// LINT_TAG 73EE6248F5CC9FF73BC53AD507636AD03E1FB61EAE1285C80C44C051B12ADC8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -12,6 +12,7 @@ import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRow
 import { getTreeListInstance } from './components/treeList/treeList.controller';
 import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
 import { runMultiClock } from './components/common/sfeClock/sfeClock.controller';
+import { environment } from '../../environments/environment';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -3525,36 +3526,36 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmGInspSkillClass575'),
                                         "name":       lang.SKILL_CLASSIFICATION,
-                                        "url":        "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
-                                        "parentName": "app.trainingmanagement.tmskillclassification",
+                                        "url":        "app.codemaintenance.tmskillclassification.tmskillclassificationquery",
+                                        "parentName": "app.codemaintenance.tmskillclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmGInspSkillClass575 ? this.userData.menuAccessMap.TMfrmGInspSkillClass575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMSurveyFrequency575'),
                                         "name":       lang.SURVEY_FOLLOWUP_FREQUENCY,
-                                        "url":        "app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
-                                        "parentName": "app.trainingmanagement.tmsurveyfollowupfreq",
+                                        "url":        "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
+                                        "parentName": "app.codemaintenance.tmsurveyfollowupfreq",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSurveyFrequency575 ? this.userData.menuAccessMap.TMfrmTMSurveyFrequency575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingMethod575'),
                                         "name":       lang.TRAINING_METHOD,
-                                        "url":        "app.trainingmanagement.tmtrainingmethod.tmtrainingmethodquery",
-                                        "parentName": "app.trainingmanagement.tmtrainingmethod",
+                                        "url":        "app.codemaintenance.tmtrainingmethod.tmtrainingmethodquery",
+                                        "parentName": "app.codemaintenance.tmtrainingmethod",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingMethod575 ? this.userData.menuAccessMap.TMfrmTMTrainingMethod575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMRoomSetup575'),
                                         "name":       lang.TRAINING_ROOM_SETUP,
-                                        "url":        "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
-                                        "parentName": "app.trainingmanagement.tmroomsetup",
+                                        "url":        "app.codemaintenance.tmroomsetup.tmroomsetupquery",
+                                        "parentName": "app.codemaintenance.tmroomsetup",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMRoomSetup575 ? this.userData.menuAccessMap.TMfrmTMRoomSetup575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingType575'),
                                         "name":       lang.TRAINING_TYPE,
-                                        "url":        "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
-                                        "parentName": "app.trainingmanagement.tmtrainingtype",
+                                        "url":        "app.codemaintenance.tmtrainingtype.tmtrainingtypequery",
+                                        "parentName": "app.codemaintenance.tmtrainingtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingType575 ? this.userData.menuAccessMap.TMfrmTMTrainingType575.accessType : "N"
                                     },
                                 ]
@@ -6746,6 +6747,9 @@ class AppController extends ComponentController {
         let helpDocRoot = "../../tipqa-help";
         if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
+        }
+        if (!environment.production) {
+            helpDocRoot = environment.nonProductionHelpDocRoot;
         }
         window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
     }

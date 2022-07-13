@@ -5,6 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeCommonController } from './customerTypeCommon.controller';
@@ -28,8 +29,8 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     confirmDelete: any;
     constructor(customerTypeService: CustomerTypeService, dataService: DataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any){
-            super('customerType', dataService, uiRouter, customerTypeDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService){
+            super('customerType', dataService, uiRouter, customerTypeDomain, tipSharedService);
 
             this.customerTypeService = customerTypeService;
             this.dataService = dataService;
@@ -43,7 +44,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
                 return;
             }
 
-            if (!this.rootScope.previousState.name.includes("app.codemaintenance.customertype")) {
+            if (!this.tipSharedService.rootScope.previousState.name.includes("app.codemaintenance.customertype")) {
                 this.domain.clear();
             }
 

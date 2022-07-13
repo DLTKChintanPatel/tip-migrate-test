@@ -1,0 +1,25 @@
+// LINT_TAG 2B9F502D916A3E358FC1366E0AE244A5579667D7305ED9C55FEBF4AF9315216E
+'use strict';
+import { map } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocationRequestDTO.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+
+export class StockRoomLocationService {
+  angularDataService: AngularDataService;
+
+  constructor(angularDataService: AngularDataService) {
+    this.angularDataService = angularDataService;
+  }
+
+  deleteStockRoomLocation(params: GtLocationRequestDTO) {
+    return this.angularDataService.deleteStockRoomLocation(params).pipe(
+      map(response => response.body)
+    );
+  }
+
+}

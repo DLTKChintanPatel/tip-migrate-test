@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
@@ -10,6 +11,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 
 @Component({
 	selector: 'md-task-code',
@@ -26,8 +28,8 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
 
     constructor(mdTaskCodeService: MdTaskCodeService, dataService: DataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("mdTaskCode", dataService, uiRouter, mdTaskCodeDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdTaskCode", dataService, uiRouter, mdTaskCodeDomain, tipSharedService);
 
         this.domain = mdTaskCodeDomain;
         this.dataService = dataService;
@@ -63,10 +65,30 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
     }      
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
+        let params : SaveOrUpdateDmTaskCodeRequestDTO = {
+            gtaskCode: {
+                ...this.domain.currentSelectedRecord,
+                rstatus: 'A'
+            },
+            businessUnit: this.userData.businessUnit,
+            isNew:        false
+        };
 
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        if(!isReactivating) {
+            params.gtaskCode.rstatus = 'I';
+        }
+
+        this.mdTaskCodeService.updateSaveMdTaskCode(params).subscribe(data => {
+            if (data?.message) {
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+                this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 }

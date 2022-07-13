@@ -160,9 +160,204 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
   DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
 
+  //FME > Failure Mode List Grid
+  FAILURE_MODE_LIST_GRID_CONTAINER = 'failureModeListGridContainer',
+  FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName',
+
+  //Change Classification grid
+  CHANGE_CLASSIFICATION_GRID_CONTAINER = 'cmChangeClassificationListGridContainer',
+  CHANGE_CLASSIFICATION_GRID_GENERIC_NAME = 'cmChangeClassificationListGenericName',
+
+  // FME > Prevention Control List Grid
+  PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
+  PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
+
+  // CH -> Environment List Grid
+  ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
+  ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
+
+  // GT -> Stockroom List Grid
+  STOCKROOM_GRID_CONTAINER = 'stockroomListGridContainer',
+  STOCKROOM_GRID_GENERIC_NAME = 'stockRoomListGenericName',
+
+  // Stock Room Location List Grid
+  STOCK_ROOM_LOCATION_GRID_CONTAINER ='stockRoomLocationListGridContainer',
+  STOCK_ROOM_LOCATION_GRID_GENERIC_NAME = 'stockRoomLocationListGenericName',
+
+  // MD Change Priority
+  CHANGE_PRIORITY_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
+  CHANGE_PRIORITY_GRID_GENERIC_NAME = 'cmChangePriorityListGenericName',
+
+  // Event Location
+  EVENT_LOCATION_GRID_CONTAINER = 'eventLocationCodeMaintenanceListGridContainer',
+  EVENT_LOCATION_GRID_GENERIC_NAME = 'eventLocationCodeMaintenanceListGridGenericName',
+
+  // Manufacturer Site
+  MANUFACTURER_SITE_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer',
+  MANUFACTURER_SITE_GRID_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName',
+
+  //Source Code
+  SOURCE_CODE_GRID_CONTAINER = 'sourceCodeGridContainer',
+  SOURCE_CODE_GRID_GENERIC_NAME = 'sourceCodeGridGenericName',
+
+  //RI Code Maint RI Clause
+  RI_CLAUSE_GRID_CONTAINER = "riClauseGridContainer",
+  RI_CLAUSE_GRID_GENERIC_NAME = "riClauseListGridGenericName",
+  //CA > Human Factory Category
+  CA_HUMAN_FACTORY_CATEGORY_GRID_CONTAINER = 'caHumanFactoryCategoryListGridContainer',
+  CA_HUMAN_FACTORY_CATEGORY_GRID_GENERIC_NAME = 'caHumanFactoryCategoryListGenericName',
+
+  //Cost Work Type
+  COST_WORK_TYPE_GRID_CONTAINER = 'costWorkTypeGridContainer',
+  COST_WORK_TYPE_GRID_GENERIC_NAME = 'costWorkTypeGridGenericName',
+
+  // asset limitation action
+  ASSET_LIMITATION_GRID_GENERIC_NAME = "assetLimitationListGenericName",
+  ASSET_LIMITATION_GRID_CONTAINER = "assetLimitationGridContainer",
+
+  // Federal Supply Classification
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_CONTAINER = "federalSupplyClassificationGridContainer",
+  FEDERAL_SUPPLY_CLASSIFICATION_GRID_GENERIC_NAME = "federalSupplyClassificationListGenericName",
+  //TM > Skill Classification
+  TM_SKILL_CLASSIFICATION_GRID_CONTAINER = "tmSkillClassificationListGridContainer",
+  TM_SKILL_CLASSIFICATION_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName",
+
+  //TM > Survey Follow Up Frequency
+  TM_SURVEY_FOLLOW_UP_FREQ_GRID_CONTAINER = "tmSurveyFollowUpFreqListGridContainer",
+  TM_SURVEY_FOLLOW_UP_FREQ_GRID_GENERIC_NAME = "tmSurveyFollowFreqListGridGenericName",
+
+  //TM > Training Method
+  TM_TRAINING_METHOD_GRID_CONTAINER = "tmTrainingMethodListGridContainer",
+  TM_TRAINING_METHOD_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName",
+
+  //TM > Training Room Setup
+  TM_ROOM_SETUP_GRID_CONTAINER = "tmRoomSetupListGridContainer",
+  TM_ROOM_SETUP_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName",
+
+  //TM > Training Type
+  TM_TRAINING_TYPE_GRID_CONTAINER = "tmTrainingTypeListGridContainer",
+  TM_TRAINING_TYPE_GRID_GENERIC_NAME = "tmTrainingTypeListGridGenericName",
+ //CM > Change Disposition grid
+  CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
+  CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
+  
+  // GT > Asset Category
+  ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName",
+  ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer",
+
+  // GT > Asset Classification action
+  ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName",
+  ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer",
+
+  // GT > Asset Criticality Code list grid
+  ASSET_CRITICALITY_LIST_GENERIC_NAME = "assetCriticalityListGenericName",
+  ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER = "assetCriticalityGridContainer",
+
+  // GT > Federal Supply Code list grid
+  FEDERAL_SUPPLY_CODE_LIST_GENERIC_NAME = "federalSupplyCodeListGenericName",
+  FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER = "federalSupplyCodeGridContainer",
+
+  //GT > Interval Type
+  INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
+  INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
+
+
+  // procedure Code action
+  PROCEDURE_CODE_GRID_CONTAINER="procedureCodeGridContainer",
+  PROCEDURE_CODE_GRID_GENERIC_NAME="procedureCodeListGenericName",
+
+
+  //TM > Escalation
+  TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
+  TM_ESCALATION_GRID_GENERIC_NAME = 'tmEscalationGridGenericName',
+
+  //SFE > Sfe Work Oder Priority
+  SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer",
+  SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName",
+
+  //RSK Potential Areas Of Impact
+  POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer',
+  POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName',
+
+  // Skill Level Overrride
+  SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER = "skillLevelOverrideListGridContainer",
+  SKILL_LEVEL_OVERRIDE_GENERIC_NAME = "skillLevelOverrideGenericName",
+
+  // SM Capability Code
+  CAPABILITY_CODE_GRID_CONTAINER = 'capabilityCodeListGridContainer',
+  CAPABILITY_CODE_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName',
+
+  // SM Qualitative Indicator
+  QUALITATIVE_INDICATOR_GRID_CONTAINER = 'qualitativeIndicatorListGridContainer',
+  QUALITATIVE_INDICATOR_GRID_GENERIC_NAME = 'qualitativeIndicatorListGridGenericName',
+
+  // SM Supplier Type
+  SUPPLIER_TYPE_GRID_CONTAINER = 'supplierTypeListGridContainer',
+  SUPPLIER_TYPE_GRID_GENERIC_NAME = 'supplierTypeList',
+
+  // SM Survey Approval Class
+  SURVEY_APPROVAL_GRID_CONTAINER = 'surveyApprovalListGridContainer',
+  SURVEY_APPROVAL_GRID_GENERIC_NAME = 'surveyApprovalListGridGenericName',
+
+  // GT Asset Family
+  ASSET_FAMILY_GRID_CONTAINER = 'assetFamilyListGridContainer',
+  ASSET_FAMILY_GRID_GENERIC_NAME = 'assetFamilyListGridGenericName',
+
+  // GT Consumable Item
+  CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
+  CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
+
+  CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
+  CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
+
+  // NC > Standard Closure
+  STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
+  STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",
+  
+  // GT > Industrial Security Classification list grid
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityClassificationListGenericName",
+  INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityClassificationListGridContainer",
+
+  // NC > Standard Disposition
+  STANDARD_DISPOSITION_LIST_GRID_CONTAINER = "standardDispositionListGridContainer",
+  STANDARD_DISPOSITION_LIST_GENERIC_NAME = "standardDispositionListGenericName",
+
+  //RI > Skip Lot
+  RI_SKIP_LOT_GENERAL_GRID_CONTAINER = "riSkipLotGeneralListGridContainer",
+  RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName",
+
+  // Skill Validation
+  SKILL_VALIDATION_LIST_GRID_CONTAINER = 'skillValidationGridContainer',
+  SKILL_VALIDATION_GENERIC_NAME = 'skillValidationGridGenericName',
+
+  // View Consumable Transactions
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = 'viewConsumableTransactionsListGridContainer',
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME = 'viewConsumableTransactionsListGenericName',
+
+  // ncVoid 
+  NC_VOID_GRID_CONTAINER = 'ncVoidListGridContainer',
+  NC_VOID_GRID_GENERIC_NAME = 'ncVoidListGridGenericName',
+
+  // RI > Priority By PO Line Number
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = 'riPriorityByPoLineNumberGridListContainer',
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = 'riPriorityByPoLineNumberGridListGenericName',
+  // Repair action
+  REPAIR_GRID_CONTAINER = "repairGridContainer",
+  REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
+
+  // Ri > Priority by Inspection List
+  RI_PRIORITY_BY_INSPECTION_GRID_CONTAINER = 'riPriorityByInspectionListGridListContainer',
+  RI_PRIORITY_BY_INSPECTION_GRID_GENERIC_NAME = 'riPriorityByInspectionListGridListGenericName',
+  
+  // RI > By Part Number
+  RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer",
+  RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName",
+
+  //RI > By Project
+  RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer",
+  RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName",
   //APQ > APQ Void
   APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName",
-
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -205,3 +400,10 @@ export enum INFO_DRILLDOWN_TYPE {
   CUSTOMER =     10,
   MANUFACTURER = 11,
 };
+
+export enum STATUS_CODE_TYPE {
+  SUPPLIER,
+  PART,
+  COMMODITY,
+  ALL
+}

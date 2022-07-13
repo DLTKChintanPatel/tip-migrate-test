@@ -1,0 +1,29 @@
+<!-- --ignore-html-conversion -->
+<div style="width:100%; border: 1px solid #ccc; border-bottom-style: hidden; margin-top: 10px; height: 31px">
+    <div>
+        <button class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+            <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
+            <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+        </button>
+        <span class="pull-right">
+            <button class="btn btn-md btn-sm btn-default" title="" (click)="zoomOut()" [disabled]="zoom < 0.2">
+                <i class="fa fa-search-minus noMargin"></i>
+            </button>
+            <button class="btn btn-md btn-sm btn-default" title="" (click)="zoomOne()" [disabled]="zoom == 1">
+                <span>1x</span>
+            </button>
+            <!--<button class="btn btn-md btn-sm btn-default" title="" (click)="zoomFit()">
+                <i class="fa fa-arrows-v noMargin"></i>
+            </button>-->
+            <button class="btn btn-md btn-sm btn-default" title="" (click)="zoomIn()">
+                <i class="fa fa-search-plus noMargin"></i>
+            </button>
+        </span>
+    </div>
+</div>
+<div id="sfeImageDiv{{fieldName}}" [ngStyle]="{'max-height': expanded? '1080px' : '500px', 'overflow': 'scroll', 'width':'100%', 'border': '1px solid #ccc'}">
+    <div #sfeInstructionImageDiv id='sfeInstructionImageDiv' style='display:inline-block;max-width:100%; max-height:inherit'>
+        <img src="data:image/*;base64,{{visibleImage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"
+        />
+    </div>
+</div>
