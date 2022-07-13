@@ -85,6 +85,7 @@ import { StandardDispositionModule } from "./standardDisposition/standardDisposi
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 import { RepairModule } from "./repair/repair.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
+import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
 
 @NgModule({
   imports: [
@@ -174,6 +175,7 @@ import { AllocationStatusModule } from "./allocationStatus/allocationStatus.modu
     RiSkipLotGeneralModule,
     RepairModule,
     AllocationStatusModule,
+    InventoryStatusModule,
   ],
   entryComponents: []
 })

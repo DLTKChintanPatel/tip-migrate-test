@@ -348,6 +348,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Allocation Status
   ALLOCATION_STATUS_GRID_CONTAINER = "allocationStatusGridContainer",
   ALLOCATION_STATUS_GRID_GENERIC_NAME = "allocationStatusGridGenericName",
+
+  // Inventory Status
+  INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
+  INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -572,6 +572,10 @@ import { TCMAllocationStatusListRequestDTO } from './dto/tcmAllocationStatusList
 import { TCMAllocationStatusListResponseDTO } from './dto/tcmAllocationStatusListResponseDTO.model';
 import { TCMAllocationStatusResponseDTO } from './dto/tcmAllocationStatusResponseDTO.model';
 import { TCMAllocationStatusDTO } from './dto/tcmAllocationStatusDTO.model';
+import { TCMInventoryStatusListRequestDTO } from './dto/tcmInventoryStatusListRequestDTO.model';
+import { TCMInventoryStatusListResponseDTO } from './dto/tcmInventoryStatusListResponseDTO.model';
+import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
+import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
 
 
 @Injectable({
@@ -2387,6 +2391,21 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/activateOrDeactivateAllocationStatus", params);
     }
 
+    getAllInventoryStatusData(params: TCMInventoryStatusListRequestDTO) {
+        return this.doPut<TCMInventoryStatusListResponseDTO>('tcm/cm/inventoryStatus/getStatusList', params);
+    }
+
+    createInventoryStatus(param: TCMInventoryStatusDTO) {
+        return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/createInventoryStatus', param);
+    }
+
+    updateInventoryStatus(param: TCMInventoryStatusDTO) {
+        return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/updateInventoryStatus', param);
+    }
+
+    activateOrDeactivateInventoryStatus(param: TCMInventoryStatusDTO) {
+        return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/activateOrDeactivateInventoryStatus', param);
+    }
 }
    
 
