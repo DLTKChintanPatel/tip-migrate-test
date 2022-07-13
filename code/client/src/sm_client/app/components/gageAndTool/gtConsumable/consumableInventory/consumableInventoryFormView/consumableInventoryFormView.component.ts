@@ -106,7 +106,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     consumableItemFindFormClickOK(data) {
-        this.domain.queryData.itemNumber = data[0].itemNumber;
+        this.record.itemNumber = data[0].itemNumber;
     }
 
     setEditorConfig() {

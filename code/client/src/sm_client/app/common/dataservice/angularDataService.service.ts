@@ -568,6 +568,12 @@ import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.m
 import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
 import { GtRepairCdResponseListDTO } from './dto/gtRepairCdResponseListDTO.model';
 import { GtRepairCdResponseDTO } from './dto/gtRepairCdResponseDTO.model';
+import { RiPriorityByInspListRequestDTO } from './dto/riPriorityByInspListRequestDTO.model';
+import { RiPriorityByInspListResponseDTO } from './dto/riPriorityByInspListResponseDTO.model';
+import { SupplierNameRequestDTO } from './dto/supplierNameRequestDTO.model';
+import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
+import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
+import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
 import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
 import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
 
@@ -2368,6 +2374,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteRepair(params: GtRepairCdRequestDTO) {
         return this.doPut<GtRepairCdResponseDTO>("cm/deleteRepair", params);
+    }
+
+    getRiPriorityByInspList(params: RiPriorityByInspListRequestDTO) {
+        return this.doPut<RiPriorityByInspListResponseDTO>('ri/getRiPriorityByInspList', params);
+    }
+
+    getSupplierName(params: SupplierNameRequestDTO) {
+        return this.doPut<SupplierNameResponseDTO>('SupplierPerformance/validateSupplier', params, true);
+    }
+
+    updateRiRecordPriority(params: RiRecordPriorityUpdateRequestDTO) {
+        return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
     }
 
     getQuerySetup(params: QuerySetupRequestDTO) {

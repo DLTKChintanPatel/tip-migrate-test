@@ -108,7 +108,7 @@ import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
-import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
+// import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
 import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
@@ -309,7 +309,7 @@ export default angular.module('app.components', [
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
-    'app.riprioritybyinspection',
+    // 'app.riprioritybyinspection',
     'app.riwarning',
     riPriorityByPartNumber.name,
     riPriorityByProject.name,
