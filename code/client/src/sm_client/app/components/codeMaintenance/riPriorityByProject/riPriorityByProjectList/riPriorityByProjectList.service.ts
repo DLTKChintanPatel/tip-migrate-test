@@ -26,7 +26,7 @@ export class RiPriorityByProjectListService {
         },
         {
             alignment: 'center',
-            dataField: 'clearDateText',
+            dataField: 'clearDate',
             caption: lang['DATE_PRIORITY_ENDS']
         },
         {

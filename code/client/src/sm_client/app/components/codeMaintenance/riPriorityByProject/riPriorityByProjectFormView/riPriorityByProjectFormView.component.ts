@@ -104,7 +104,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
                     let warningMessage = this.vari[0].OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].PROJECT);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.updateRiRecordsPrioritys();
                         }
                     });
