@@ -1,3 +1,4 @@
+import { TipRStatus } from "src/sm_client/app/types/tipBasicTypes";
 import { BaseInterface } from "./baseInterface.model";
 
 export interface QSavedQuerySecGrpRel extends BaseInterface {

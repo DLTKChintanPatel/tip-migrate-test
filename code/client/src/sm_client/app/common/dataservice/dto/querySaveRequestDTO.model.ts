@@ -1,4 +1,4 @@
-export interface QueryUserSavedRequestDTO {
+export interface QuerySaveRequestDTO {
     name?: string;
     queryType?: string;
     qDefault?: string;

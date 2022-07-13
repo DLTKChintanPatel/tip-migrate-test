@@ -576,6 +576,7 @@ import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRe
 import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
 import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
 import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
+import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
 
 
 @Injectable({
