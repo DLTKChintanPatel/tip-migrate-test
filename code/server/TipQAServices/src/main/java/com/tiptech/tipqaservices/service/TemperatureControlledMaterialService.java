@@ -1,4 +1,4 @@
-// LINT_TAG B4CC5462FCF7978D13071AD296A46B805BABFE63926082D3CFAB9DDC9D8C653
+// LINT_TAG EF438D0991F1FD914F2D4C6ACFB80267AAE8AD93DD1D679448CF11D2C83B5611
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1115,6 +1115,7 @@ public class TemperatureControlledMaterialService {
         qrCodeString += "R/T S/L:" + remainingRoomMinutes + " Min";
         //label.setQrCode(materialLabelInfo.etQrCode());
         label.setQrCode(qrCodeString);
+        label.setWorkOrder(isNullorEmpty(bondingMaterialInfo.getWorkOrder()) ? "-" : bondingMaterialInfo.getWorkOrder());
         labelContents.add(label);
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
