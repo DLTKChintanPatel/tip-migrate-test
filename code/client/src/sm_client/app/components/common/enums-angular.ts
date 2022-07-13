@@ -348,6 +348,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Ri > Priority by Inspection List
   RI_PRIORITY_BY_INSPECTION_GRID_CONTAINER = 'riPriorityByInspectionListGridListContainer',
   RI_PRIORITY_BY_INSPECTION_GRID_GENERIC_NAME = 'riPriorityByInspectionListGridListGenericName',
+
+  // RSK > Escalation
+  RSK_ESCALATION_GRID_CONTAINER = 'rskEscalationListGridContainer',
+  RSK_ESCALATION_GRID_GENERIC_NAME = 'rskEscalationListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
