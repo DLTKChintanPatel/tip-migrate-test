@@ -9,7 +9,7 @@
                     </div>
                     <div class="col-md-2 col-sm-4">
                             <select [(ngModel)]="record.inspPriority" class="form-control" style="width: 100px;"
-                            [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()">
+                            [disabled]="!domain.newRecord" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()">
                                 <option  *ngFor="let priority of priorityComboList">{{priority}}</option>
                             </select>
                     </div>

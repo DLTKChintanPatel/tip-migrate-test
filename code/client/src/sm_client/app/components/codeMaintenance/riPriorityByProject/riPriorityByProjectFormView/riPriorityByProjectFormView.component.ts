@@ -177,8 +177,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
         return true;
     }
 
-    recordChanged(record: RiPriorityWithNamesDTO) {
+    recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit;
     }
 }
