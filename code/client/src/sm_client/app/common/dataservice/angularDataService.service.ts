@@ -562,7 +562,6 @@ import { PersonnelIdWithExpiredSkillRequestDTO } from './dto/personnelIdWithExpi
 import { ExpiredSkillPersonnelIdResponseDTO } from './dto/expiredSkillPersonnelIdResponseDTO.model';
 import { RiPriorityListRequestDTO } from './dto/riPriorityListRequestDTO.model';
 import { RiPriorityListResponseDTO } from './dto/ripPriorityListResponseDTO.model';
-import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
 import { RiPriorityUpdateRequestDTO } from './dto/riPriorityUpdateRequestDTO.model';
 import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.model';
 import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
@@ -2365,21 +2364,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ExpiredSkillPersonnelIdResponseDTO>("tm/getPersonnelIdWithExpiredSkill", params).pipe(map(response => response.body));
     }
 
-    getRiPriorityList(params: RiPriorityListRequestDTO) {
-        return this.doPut<RiPriorityListResponseDTO>("ri/getRiPriorityList", params);
-    }
-
-    deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
-        return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
-    }
-
-    saveOrUpdateRiPriority(params: RiPriorityUpdateRequestDTO) {
-        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateSaveRiPriority", params);
-    }
-
-    updateRiRecordsPriority(params: RiPriorityUpdateRequestDTO) {
-        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
-    }
     listRepair(params: GtRepairCdRequestDTO) {
         return this.doPut<GtRepairCdResponseListDTO>("cm/getRepair", params);
     }
