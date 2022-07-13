@@ -1,38 +1,10 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-8 font-weight-bold">
-            <h5> <strong> {{ vm.vari[0].ALLOCATION_STATUS ? vm.vari[0].ALLOCATION_STATUS : ALLOCATION_STATUS}}</strong></h5>
-        </div>
-        <div class="col-md-4 col-sm-4">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.disableBtn.First" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.disableBtn.Prev" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.disableBtn.Next" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.disableBtn.Last" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly || vm.domain.disableBtn.New" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.createNewAllocationStatus()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly || vm.domain.isDifferentBusinessUnit || vm.domain.disableBtn.Delete" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.disableBtn.Accept" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.disableBtn.Cancel" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <!-- <button class="btn btn-primary" title="Reactivate" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I' || vm.readOnly" ng-click="vm.reactivateSelectedRecord()">  </i></button>  -->
-            </div>
-        </div>
-    </div>
-</div>
+<tip-code-maintenance titleLabel="ALLOCATION_STATUS" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="List" class="inner_tab wrap-lablel" aria-controls="tab_disposition" ui-sref="app.codemaintenance.allocationstatus.allocationstatuslist" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_8" ng-attr-title="Allocation Status" class="inner_tab wrap-lablel" aria-controls="tab_disposition" ui-sref-if="vm." ui-sref="app.codemaintenance.allocationstatus.allocationstatusformview" role="tab">
-                    {{vm.vari[0].ALLOCATION_STATUS}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

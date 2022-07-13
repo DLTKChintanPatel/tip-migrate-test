@@ -84,6 +84,7 @@ import { IndustrialSecurityClassificationModule } from "./industrialSecurityClas
 import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 import { RepairModule } from "./repair/repair.module";
+import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 
 @NgModule({
   imports: [
@@ -172,6 +173,7 @@ import { RepairModule } from "./repair/repair.module";
     StandardDispositionModule,
     RiSkipLotGeneralModule,
     RepairModule,
+    AllocationStatusModule,
   ],
   entryComponents: []
 })

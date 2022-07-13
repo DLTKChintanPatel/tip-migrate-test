@@ -568,6 +568,10 @@ import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.m
 import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
 import { GtRepairCdResponseListDTO } from './dto/gtRepairCdResponseListDTO.model';
 import { GtRepairCdResponseDTO } from './dto/gtRepairCdResponseDTO.model';
+import { TCMAllocationStatusListRequestDTO } from './dto/tcmAllocationStatusListRequestDTO.model';
+import { TCMAllocationStatusListResponseDTO } from './dto/tcmAllocationStatusListResponseDTO.model';
+import { TCMAllocationStatusResponseDTO } from './dto/tcmAllocationStatusResponseDTO.model';
+import { TCMAllocationStatusDTO } from './dto/tcmAllocationStatusDTO.model';
 
 
 @Injectable({
@@ -2366,6 +2370,21 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteRepair(params: GtRepairCdRequestDTO) {
         return this.doPut<GtRepairCdResponseDTO>("cm/deleteRepair", params);
+    }
+
+    getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
+        return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
+    }
+    saveOrUpdateAllocationStatus(params: TCMAllocationStatusDTO) {
+        if (params.tcmAllocStatPk != null) {
+            return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/updateAllocationStatus", params);
+        } else {
+            return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/createAllocationStatus", params);
+        }
+    }
+
+    deactivateOrActivateAllocationStatus(params: TCMAllocationStatusDTO) {
+        return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/activateOrDeactivateAllocationStatus", params);
     }
 
 }

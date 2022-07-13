@@ -344,6 +344,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Repair action
   REPAIR_GRID_CONTAINER = "repairGridContainer",
   REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
+
+  //Allocation Status
+  ALLOCATION_STATUS_GRID_CONTAINER = "allocationStatusGridContainer",
+  ALLOCATION_STATUS_GRID_GENERIC_NAME = "allocationStatusGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

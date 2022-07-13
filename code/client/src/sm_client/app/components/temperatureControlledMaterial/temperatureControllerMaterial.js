@@ -1,4 +1,4 @@
-// LINT_TAG 60CAEB279433AD0D58EAA5EA8C3DF28D35ED32B7BECE801242B37D4615DB60B0
+// LINT_TAG 42D228B2A7D9F108089939E71C8E027B8066B8CD9974F853FA28428001622562
 'use strict';
 
 //Module linker for bundling
@@ -13,7 +13,6 @@ import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
 import tcmTransactionIn from './tcmTransactionIn/tcmTransactionIn';
 import tcmInventoryStatus from './../codeMaintenance/inventoryStatus/inventoryStatus';
 import materialAllocation from './imProcess/materialAllocation/materialAllocation';
-import allocationStatus from './../codeMaintenance/allocationStatus/allocationStatus';
 import tcmNotificationTemplate from './tcmNotificationTemplate/tcmNotificationTemplate';
 
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
@@ -25,7 +24,6 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     tcmInventoryStatus.name,
     viewTransactions.name,
     materialAllocation.name,
-    allocationStatus.name,
     viewAllocations.name,
     tcmNotificationTemplate.name
 ]);
