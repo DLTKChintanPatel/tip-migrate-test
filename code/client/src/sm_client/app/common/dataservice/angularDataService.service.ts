@@ -574,7 +574,8 @@ import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
 import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
 import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
-
+import { DispositionCodeUpdateRequestDTO } from './dto/dispositionCodeUpdateRequestDTO.model';
+import { DispositionCodeUpdateResponseDTO } from './dto/dispositionCodeUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2387,6 +2388,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
     }
 
+    saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
+        return this.doPut<DispositionCodeUpdateResponseDTO>('cm/updateSaveDispositionCode', params);
+    }
 }
    
 

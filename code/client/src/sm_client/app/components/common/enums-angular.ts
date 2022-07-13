@@ -356,6 +356,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //RI > By Project
   RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer",
   RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName",
+
+  //NC Disposition Code Grid
+  NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer",
+  NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

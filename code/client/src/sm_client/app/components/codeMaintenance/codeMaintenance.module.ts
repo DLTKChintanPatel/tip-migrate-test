@@ -87,6 +87,7 @@ import { RepairModule } from "./repair/repair.module";
 import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
 
 @NgModule({
   imports: [
@@ -178,6 +179,7 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
+    DispositionCodeModule,
   ],
   entryComponents: []
 })
