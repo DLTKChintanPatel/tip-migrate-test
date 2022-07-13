@@ -65,7 +65,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
             });
 
             this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-                this.changeRecordTo(this.domain.getNewRecord(this.userData));
+                this.saveData();
             });
         }
     }

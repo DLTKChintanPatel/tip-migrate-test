@@ -352,6 +352,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK > Escalation
   RSK_ESCALATION_GRID_CONTAINER = 'rskEscalationListGridContainer',
   RSK_ESCALATION_GRID_GENERIC_NAME = 'rskEscalationListGridGenericName',
+  
+  // RI > By Part Number
+  RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer",
+  RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName",
+
+  //RI > By Project
+  RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer",
+  RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
