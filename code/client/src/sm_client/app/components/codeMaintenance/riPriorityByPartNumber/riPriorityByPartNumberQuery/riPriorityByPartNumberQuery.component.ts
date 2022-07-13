@@ -1,0 +1,109 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { RiPriorityByPartNumberQueryService } from './riPriorityByPartNumberQuery.service';
+import {RiPriorityByPartNumberDomain} from '../riPriorityByPartNumber.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog';
+import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+
+
+
+@Component({
+	selector: 'ri-priority-by-part-number-query',
+	templateUrl: './riPriorityByPartNumberQuery.html'
+  })
+export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
+    riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: RiPriorityByPartNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    partNumberMRUValues: string[];
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+
+    constructor(riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService, dataService: DataService, 
+        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("riPriorityByPartNumberQuery", dataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        
+        this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
+        this.dataService = dataService;
+        this.domain = riPriorityByPartNumberDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    convertDataForUI(item) {
+        item.clearDateText = dateToFrmtDateYyyyMmDd(item.clearDate);
+    }
+
+    updateMRUs () {
+        if (this.domain.queryData.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        }
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        let params = {
+            "partNumber":         this.domain.queryData.partNumber,
+            "inspPriority":       this.domain.queryData.inspPriority,
+            "businessUnit":       this.userData.businessUnit,
+            "onlyWithPartNumber": true
+        };
+        this.updateMRUs();
+        this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
+            .subscribe( data => {
+                $log.info( 'riPriorityList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.riPriorityList.map(row => {
+                        this.convertDataForUI(row);
+                        return row;
+                    });
+                    this.domain.setCurrentGridResults(modifiedData);
+                    this.domain.setOriginalGridData(modifiedData);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+
+    }
+
+    partNumberFindFormGridClickOK ( rows ) {
+
+        this.domain.queryData.partNumber = rows[0].partNumber;
+    }
+
+    openPartNumberFindForm() {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+
+
+}
