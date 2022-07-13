@@ -83,8 +83,11 @@ import { StandardClosureModule } from "./standardClosure/standardClosure.module"
 import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
 import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
+import { RepairModule } from "./repair/repair.module";
+import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+
 @NgModule({
   imports: [
     BrowserModule,
@@ -170,10 +173,11 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
-    RiSkipLotGeneralModule,
+  RiSkipLotGeneralModule,
+  RepairModule,
+    RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
-    
   ],
   entryComponents: []
 })

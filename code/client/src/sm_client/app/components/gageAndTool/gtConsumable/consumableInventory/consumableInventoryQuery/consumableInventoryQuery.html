@@ -1,0 +1,96 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+                    <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.queryData.itemNumber" autocomplete="off" capitalize="true" />
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openConsumableItemFindForm()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <input type="text" maxlength="25" class="form-control input-sm" [(ngModel)]="domain.queryData.location" autocomplete="off" />
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openStockRoomLocationFindForm()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].REORDER_POINT}}</label>
+                    <input type="text" validate-number min="-9999999999" max="9999999999" class="form-control input-sm" [(ngModel)]="domain.queryData.reorder" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].REORDER_QUANTITY}}</label>
+                    <input type="text" validate-number min="-9999999999" max="9999999999" class="form-control input-sm" [(ngModel)]="domain.queryData.reorderQty"  autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].QUANTITY_ON_HAND}}</label>
+                    <input type="text" validate-number min="-9999999999" max="9999999999" class="form-control input-sm" [(ngModel)]="domain.queryData.qtyOnHand"  autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].UNIT_OF_MEASURE}}</label>
+                    <input type="text" maxlength="4" class="form-control input-sm" [(ngModel)]="domain.queryData.unitOfMeasure" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DATE_LAST_ACTIVE}}</label>
+                    <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm" [(ngModel)]="domain.queryData.lastActivity" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].COST}}</label>
+                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="domain.queryData.cost" oninput="makeValidFloatingPointData(this,11,4)" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].EXTENDED_COST}}</label>
+                    <input type="text" validate-number class="form-control input-sm" [(ngModel)]="domain.queryData.extendedCost" oninput="makeValidFloatingPointData(this,11,4)" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-consumable-item-find-form
+    [lang]="vari[0]" (onOkClicked)="consumableItemFindFormClickOK($event)">
+</tip-consumable-item-find-form>
+
+<tip-stock-room-loc-find-form
+    [lang]="vari[0]" (onOkClicked)="stockLocationFindFormClickOK($event)">
+</tip-stock-room-loc-find-form>

@@ -1,4 +1,4 @@
-// LINT_TAG 8B8B771989A4F5A4A4D9FA946333D1862F37D4DEB4937C464928FD9129D0901B
+// LINT_TAG A0F56FDF4F1573139B8735B3F233C192FF055DADFFB3824141F3770F084E1CEF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -33,7 +33,7 @@ import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
-import './ncVoid/ncVoid';
+// import './ncVoid/ncVoid';
 import './caVoid/caVoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -109,9 +109,9 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
-// import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
+import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
 import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
-// import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
+import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
 import riClause from './riAdministration/riClause/riClause';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
@@ -216,9 +216,6 @@ import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
-// import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
-import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
-import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 import snReports from './snReports/snReports';
@@ -230,7 +227,7 @@ import dmViewer from './unAuthorized/dmViewer/dmViewer';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
-    'app.ncvoid',
+    // 'app.ncvoid',
     'app.cavoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
@@ -313,16 +310,15 @@ export default angular.module('app.components', [
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
-    'app.riprioritybyinspection',
+    // 'app.riprioritybyinspection',
     'app.riwarning',
-    // riPriorityByPartNumber.name,
+    //riPriorityByPartNumber.name,
     riPriorityByPoLineNumber.name,
-    // riPriorityByProject.name,
+    //riPriorityByProject.name,
     'app.dmtaskplantemplate',
     'app.dmescalation',
     'app.dmvoiddocument',
     'app.approvalgroup',
-    riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
     'app.ipdefaultcriteria',
@@ -443,9 +439,6 @@ export default angular.module('app.components', [
     dmViewer.name,
     logEvents.name,
     cmReports.name,
-    // consumableItem.name,
-    consumableInventory.name,
-    viewConsumableTransactions.name,
     consumableTransaction.name,
     reorderPoint.name,
     snReports.name

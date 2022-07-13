@@ -1,0 +1,93 @@
+import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
+import lodash from 'lodash';
+import { TipQaUiElement } from '../tip-qa-ui.types';
+
+@Component({
+  selector: 'tip-qa-ui-label',
+  templateUrl: './tip-qa-ui-label.html'
+})
+
+
+
+export class TipQaUiLabelComponent implements OnInit, OnChanges {
+    @Input() element: TipQaUiElement;
+    @Input() parentSelector: string;
+    @Input() lang: Map<string, string>;
+    @Input() siblingSelectorToNegate: string;
+    @Input() extraSpace: number;
+    @Input() alternateLabelId: string;
+    @Input() fontClass: string;
+
+    @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
+    
+    name: string;
+    editable: boolean;
+    sortableParent: any;
+    displayLabelId: string;
+    watchValue: string;
+
+    
+    constructor() {
+        this.name = 'tipQaUiLabel';
+        this.editable = false;
+        this.sortableParent = null;
+        this.displayLabelId = '';
+    }
+
+    ngOnInit(): void {
+        this.initialize();
+    }
+
+    ngOnChanges(): void {
+        if (!lodash.isEqual(this.watchValue, this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID))) {
+            this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
+            this.setDisplayLabelId();
+        }
+    }
+
+    initialize(): void {
+        this.setDisplayLabelId();
+    }
+
+    setDisplayLabelId(): void {
+        this.displayLabelId = this.alternateLabelId ? this.alternateLabelId : this.element.displayLabelID;
+    }
+
+    deNull(str: string): string {
+        return str ? str : '';
+    }
+
+    startLabelEdit($event: Event) {
+        if (this.element.labelEditEnabled && this.element.localizationService) {
+            if (this.editableLabelElement.nativeElement) {
+                let labelElement : HTMLLabelElement = this.editableLabelElement.nativeElement;
+                this.sortableParent = labelElement.closest('.tip-ui-sortable-container');
+                if (this.sortableParent && this.sortableParent.sortable) {
+                    this.sortableParent.sortable('disable');
+                }
+                $event.stopImmediatePropagation();
+                this.editable = true;
+            }
+        }
+    }
+
+    finishLabelEdit(): void {
+        if (this.sortableParent) {
+            this.sortableParent.sortable('enable');
+            this.sortableParent = null;
+        }
+        if (this.element.localizationService) {
+            let text = this.element.localizationService.modifiedLang[this.displayLabelId];
+            if (text) {
+                text = text.trim();
+            }
+            this.element.localizationService.labelModificationCompleted(this.displayLabelId, text);
+        }
+        this.editable = false;
+    }
+    
+    textValueChanged(newLabel: string): void {
+        this.element.localizationService.modifiedLang[this.displayLabelId] = newLabel;
+        this.element.localizationService.modifyingLabel(this.displayLabelId);
+    }
+}

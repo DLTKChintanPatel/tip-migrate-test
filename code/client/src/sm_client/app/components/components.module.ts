@@ -5,7 +5,9 @@ import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module"
 import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
-import { ConsumableInventoryModule } from "./gageAndTool/consumableInventory/consumableInventory.module";
+import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
+import { NcVoidModule } from "./ncVoid/ncVoid.module";
+import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 
 
 @NgModule({
@@ -15,7 +17,9 @@ import { ConsumableInventoryModule } from "./gageAndTool/consumableInventory/con
     MasterDataModule,
     NonconformanceModule,
     AuditAdministrationModule,
-    ConsumableInventoryModule,
+    GtConsumablesModule,
+    NcVoidModule,
+    ReceivingInspectionModule,
   ],
   entryComponents: []
 })

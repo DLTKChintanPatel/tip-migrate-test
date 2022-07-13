@@ -544,14 +544,37 @@ import { RiSkipLotTmplListRequestDTO } from './dto/riSkipLotTmplListRequestDTO.m
 import { RiSkipLotTmplListResponseDTO } from './dto/riSkipLotTmplListResponseDTO.model';
 import { RiSkipLotTmplUpdateRequestDTO } from './dto/riSkipLotTmplUpdateRequestDTO.model';
 import { RiSkipLotTmplUpdateResponseDTO } from './dto/riSkipLotTmplUpdateResponseDTO.model';
+import { GtInventorySaveUpdateResponseDTO } from './dto/gtInventorySaveUpdateResponseDTO.model';
+import { GtInventorySaveUpdateRequestDTO } from './dto/gtInventorySaveUpdateRequestDTO.model';
 import { BaseRequestDTO } from './dto/baseRequestDTO.model';
 import { GtStockRoomListResponseDTO } from './dto/gtStockRoomListResponseDTO.model';
+import { LoadLayoutRequestDTO } from './dto/loadLayoutRequestDTO.model';
+import { SaveLayoutResponseDTO } from './dto/saveLayoutResponseDTO.model';
+import { LoadLayoutResponseDTO } from './dto/loadLayoutResponseDTO.model';
+import { SaveLayoutRequestDTO } from './dto/saveLayoutRequestDTO.model';
+import { SkillLevelValidationRequestDTO } from './dto/skillLevelValidationRequestDTO.model';
+import { SkillLevelValidationResponseDTO } from './dto/skillLevelValidationResponseDTO.model';
+import { SupervisorAuthenticateResponseDTO } from './dto/supervisorAuthenticateResponseDTO.model';
+import { SupervisorAuthenticateRequestDTO } from './dto/supervisorAuthenticateRequestDTO.model';
+import { GtInventoryTransListRequestDTO } from './dto/gtInventoryTransListRequestDTO.model';
+import { GtInventoryTransListResponseDTO } from './dto/gtInventoryTransListResponseDTO.model';
+import { PersonnelIdWithExpiredSkillRequestDTO } from './dto/personnelIdWithExpiredSkillRequestDTO.model';
+import { ExpiredSkillPersonnelIdResponseDTO } from './dto/expiredSkillPersonnelIdResponseDTO.model';
 import { RiPriorityListRequestDTO } from './dto/riPriorityListRequestDTO.model';
-import { RiPriorityListResponseDTO } from './dto/riPriorityListResponseDTO.model';
+import { RiPriorityListResponseDTO } from './dto/ripPriorityListResponseDTO.model';
+import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
 import { RiPriorityUpdateRequestDTO } from './dto/riPriorityUpdateRequestDTO.model';
 import { RiPriorityUpdateResponseDTO } from './dto/riPriorityUpdateResponseDTO.model';
+import { GtRepairCdRequestDTO } from './dto/gtRepairCdRequestDTO.model';
+import { GtRepairCdResponseListDTO } from './dto/gtRepairCdResponseListDTO.model';
+import { GtRepairCdResponseDTO } from './dto/gtRepairCdResponseDTO.model';
+import { RiPriorityByInspListRequestDTO } from './dto/riPriorityByInspListRequestDTO.model';
+import { RiPriorityByInspListResponseDTO } from './dto/riPriorityByInspListResponseDTO.model';
+import { SupplierNameRequestDTO } from './dto/supplierNameRequestDTO.model';
+import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
+import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
+import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
-
 
 
 @Injectable({
@@ -1651,6 +1674,14 @@ export class AngularDataService {
         return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params).pipe(map(response => response.body));
     }
 
+    getConsumableInventoryListCM(params : GtInventoryListRequestDTO) {
+        return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params);
+    }
+
+    saveOrUpdateConsumableInventory(params: GtInventorySaveUpdateRequestDTO) {
+        return this.doPut<GtInventorySaveUpdateResponseDTO>('gt/saveOrUpdateConsumableInventory', params);
+    }
+
     getConsumableItemList(params: GtConsumablesListRequestDTO) {
         return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params).pipe(map(response => response.body));
     }
@@ -2280,7 +2311,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
         return this.doPut<StandardDispositionUpdateResponseDTO>('cm/updateSaveStandardDisposition', params);
     }
-   getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
+
+    getRiSkipLotTmplList(params: RiSkipLotTmplListRequestDTO) {
         return this.doPut<RiSkipLotTmplListResponseDTO>("ri/getRiSkipLotTmplList", params);
     }
 
@@ -2307,8 +2339,70 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
  getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
+    
+    
+    loadUILayout(params: LoadLayoutRequestDTO) {
+        return this.doPut<LoadLayoutResponseDTO>('uiLayout/loadLayout', params);
+    }
+
+    saveUILayout(params: SaveLayoutRequestDTO) {
+        return this.doPut<SaveLayoutResponseDTO>('uiLayout/saveLayout', params);
+    }
+
+    getSkillLevelValidation(params: SkillLevelValidationRequestDTO) {
+        return this.doPut<SkillLevelValidationResponseDTO>('skillValidation/getSkillLevelValidation', params).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
+        return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidate', params).pipe(map(response => response.body));
+    }
+
+    getViewConsumableTransactionsList(params: GtInventoryTransListRequestDTO) {
+        return this.doPut<GtInventoryTransListResponseDTO>('gt/getViewConsumableTransactionsList', params);
+    }
+
+    getPersonnelIdWithExpiredSkill(params: PersonnelIdWithExpiredSkillRequestDTO) {
+        return this.doPut<ExpiredSkillPersonnelIdResponseDTO>("tm/getPersonnelIdWithExpiredSkill", params).pipe(map(response => response.body));
+    }
+
+    getRiPriorityList(params: RiPriorityListRequestDTO) {
+        return this.doPut<RiPriorityListResponseDTO>("ri/getRiPriorityList", params);
+    }
+
+    deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
+    }
+
+    saveOrUpdateRiPriority(params: RiPriorityUpdateRequestDTO) {
+        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateSaveRiPriority", params);
+    }
+
+    updateRiRecordsPriority(params: RiPriorityUpdateRequestDTO) {
+        return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
+    }
+    listRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseListDTO>("cm/getRepair", params);
+    }
+    saveUpdateRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseDTO>("cm/saveOrUpdateRepair", params);
+    }
+
+    deleteRepair(params: GtRepairCdRequestDTO) {
+        return this.doPut<GtRepairCdResponseDTO>("cm/deleteRepair", params);
+    }
+
+    getRiPriorityByInspList(params: RiPriorityByInspListRequestDTO) {
+        return this.doPut<RiPriorityByInspListResponseDTO>('ri/getRiPriorityByInspList', params);
+    }
+
+    getSupplierName(params: SupplierNameRequestDTO) {
+        return this.doPut<SupplierNameResponseDTO>('SupplierPerformance/validateSupplier', params, true);
+    }
+
+    updateRiRecordPriority(params: RiRecordPriorityUpdateRequestDTO) {
+        return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
+    }
+
 }
-
-
    
 

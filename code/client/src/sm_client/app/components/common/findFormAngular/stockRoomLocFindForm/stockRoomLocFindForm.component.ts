@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocationRequestDTO.model';
 
 @Component({
   selector: 'tip-stock-room-loc-find-form',
@@ -67,23 +68,22 @@ export class StockRoomLocFindFormComponent implements OnInit {
     }
 
     findStockRoomLocationCodes() {
-        // Add query method here
         this.gridInfo.gridData = [];
-        let params = {
-            "location":     this.findFormData.location,
-            "locationDesc": this.findFormData.locationDesc,
-            "gtype":        this.userData.gtData.gtype,
-            "stockRoom":    this.userData.gtData.stockRoom,
-            "businessUnit": this.userData.businessUnit,
-            "status":       "A"
+        let params : GtLocationRequestDTO = {
+            location:     this.findFormData.location,
+            locationDesc: this.findFormData.locationDesc,
+            gtype:        this.userData.gtData.gtype,
+            stockRoom:    this.userData.gtData.stockRoom,
+            businessUnit: this.userData.businessUnit,
+            rstatus:      "A"
         };
 
         this.angularDataService.listStockRoomLocation(params).subscribe(data => {
-            if (data.message) {
+            if (data?.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.gridInfo.gridData = data.gtLocationList;
+                this.gridInfo.gridData = data?.gtLocationList;
                 this.findFormComponent.navigateToListTab();
             }
         });

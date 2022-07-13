@@ -307,6 +307,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
   CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
 
+  CONSUMABLE_INVENTORY_GRID_CONTAINER = 'consumableInventoryListGridContainer',
+  CONSUMABLE_INVENTORY_GRID_GENERIC_NAME = 'consumableInventoryListGenericName',
+
   // NC > Standard Closure
   STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
   STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",
@@ -319,10 +322,32 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   STANDARD_DISPOSITION_LIST_GRID_CONTAINER = "standardDispositionListGridContainer",
   STANDARD_DISPOSITION_LIST_GENERIC_NAME = "standardDispositionListGenericName",
 
-
   //RI > Skip Lot
   RI_SKIP_LOT_GENERAL_GRID_CONTAINER = "riSkipLotGeneralListGridContainer",
   RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME = "riSkipLotGeneralListGridGenericName",
+
+  // Skill Validation
+  SKILL_VALIDATION_LIST_GRID_CONTAINER = 'skillValidationGridContainer',
+  SKILL_VALIDATION_GENERIC_NAME = 'skillValidationGridGenericName',
+
+  // View Consumable Transactions
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = 'viewConsumableTransactionsListGridContainer',
+  VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME = 'viewConsumableTransactionsListGenericName',
+
+  // ncVoid 
+  NC_VOID_GRID_CONTAINER = 'ncVoidListGridContainer',
+  NC_VOID_GRID_GENERIC_NAME = 'ncVoidListGridGenericName',
+
+  // RI > Priority By PO Line Number
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_CONTAINER = 'riPriorityByPoLineNumberGridListContainer',
+  RI_PRIORITY_BY_PO_LINE_NUMBER_GRID_GENERIC_NAME = 'riPriorityByPoLineNumberGridListGenericName',
+  // Repair action
+  REPAIR_GRID_CONTAINER = "repairGridContainer",
+  REPAIR_GRID_GENERIC_NAME = "repairListGenericName",
+
+  // Ri > Priority by Inspection List
+  RI_PRIORITY_BY_INSPECTION_GRID_CONTAINER = 'riPriorityByInspectionListGridListContainer',
+  RI_PRIORITY_BY_INSPECTION_GRID_GENERIC_NAME = 'riPriorityByInspectionListGridListGenericName',
   
   // RI > By Part Number
   RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer",

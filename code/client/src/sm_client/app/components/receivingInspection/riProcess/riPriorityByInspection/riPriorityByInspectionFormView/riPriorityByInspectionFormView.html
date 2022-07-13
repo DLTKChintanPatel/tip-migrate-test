@@ -1,0 +1,119 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class=" white-bk" style="padding:20px">
+        <div class="row">   
+            <div class="col-md-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].PRIORITY }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 has-feedback">
+                        <select class="form-control" style="width: 100px;" [(ngModel)]="record.inspPriority" (change)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
+                        (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:0')" >
+                        <option *ngFor="let x of inspPriorities" value="{{x}}">{{x}}</option>
+                    </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].RECEIVER_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.receiverNum" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:1')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].PO_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.poNumber" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].PO_LINE_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" validate-number class="form-control" [(ngModel)]="record.lineNumber" readonly
+                        (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:3')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].LOT_QUANTITY }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.lotQty" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOT_QUANTITY, 'Lot_Quantity', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].LOCATION_CODE }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.location" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].PART_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.partNumber" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:6')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].SUPPLIER }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.supplier" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:7')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].SITE_CODE }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.siteCode" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:8')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].DATE_MRP_NEEDED }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.dueDate" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:9')" />
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].DATE_RECEIVED }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.dateRec" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_RECEIVED, 'Date_Received', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:10')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{ vari[0].INSPECTION_STATUS }}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <input type="text" class="form-control" [(ngModel)]="record.inspStatus" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].INSPECTION_STATUS, 'INSPECTION_STATUS', 'f2d291b716095dd228d0f276191405717bf11e094a72804221dbe337d211556d:11')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>

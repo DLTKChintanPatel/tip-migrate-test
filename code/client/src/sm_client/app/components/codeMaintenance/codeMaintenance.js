@@ -1,4 +1,4 @@
-// LINT_TAG 25B305276031D1BF2CABD6A94BE203B8B0CBE32275C6091541C4CF85949CE181
+// LINT_TAG 16756B1D796DB9C7FDB6F1448716E52BDB376174D42FB13125C9C3E345F62B87
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,7 +39,6 @@ import keyword from './keyword/keyword';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
 // import stockRoom from './stockRoom/stockRoom';
 // import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
-import repair from './repair/repair';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
@@ -84,7 +83,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     keyword.name,
     // stockRoom.name,
     // stockRoomLocation.name,
-    repair.name,
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,
