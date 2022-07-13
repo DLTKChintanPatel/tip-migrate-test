@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
+import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityDeleteRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({
@@ -15,7 +16,7 @@ export class RiPriorityByProjectService {
     this.angularDataService = angularDataService;
   }
 
-  deleteRiPriority(params) {
+  deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
     return this.angularDataService.deleteRiPriority(params).pipe(
       map(response => response.body)
     );
