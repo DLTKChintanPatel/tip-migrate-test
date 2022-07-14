@@ -1,4 +1,4 @@
-// LINT_TAG B012D85B15C1BB10C2490035456A7CA81961A239EDFD6123C9EBFE1E9811A61D
+// LINT_TAG AD5CB1A0D1A9BFA4D5042761780BE9CC1EF5E68D1586FDA958DADC8DF10529DD
 /**
  * Base controller class
  */
@@ -3237,6 +3237,19 @@ class ComponentController {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
         }
         this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    getServerIpAddress() {
+        if (this.dataService.getServerIpAddress() != "") {
+            return Promise.resolve(this.dataService.getServerIpAddress());
+        } else {
+            return this.dataService.getServerIpInfo().then(data => {
+                let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
+                let address = protocol + data.data.ipAddress + ":" + data.data.port;
+                this.dataService.setServerIpAddress(address);
+                return address;
+            });
+        }
     }
 }
 
