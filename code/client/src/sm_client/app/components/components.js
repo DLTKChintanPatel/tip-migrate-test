@@ -1,4 +1,4 @@
-// LINT_TAG 564E0335C03BC9298AC50B3680713EFBD2D1E44AFA674C3CD578A5F4F081A245
+// LINT_TAG 127A742FF258ACABDB327ED8A2BB27B60A327103F8A3DEEF87F8F3DF27660D54
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -195,7 +195,6 @@ import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
 import rskVoid from './codeMaintenance/rskVoid/rskVoid';
-import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
 import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -365,7 +364,7 @@ export default angular.module('app.components', [
     'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
-    chEscalation.name,
+    // chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
@@ -410,7 +409,6 @@ export default angular.module('app.components', [
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskEscalation.name,
     rskVoid.name,
     rskReports.name,
     rskProcessReportType.name,

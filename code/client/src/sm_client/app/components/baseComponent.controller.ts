@@ -443,6 +443,10 @@ class BaseComponentController {
         }
     }
 
+    isNullOrEmptyZeroAsNotNull(field) {
+        return field == undefined || field == null || field === "";
+    }
+
     restoreOriginalGridConfig(gridContainer) {
         let dataGrid = getGridInstance(gridContainer);
         if (!dataGrid) {

@@ -572,7 +572,18 @@ import { SupplierNameRequestDTO } from './dto/supplierNameRequestDTO.model';
 import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
 import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
 import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
+import { RskTypeListResponseDTO } from './dto/rskTypeListResponseDTO.model';
+import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
+import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
+import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { ChTypeListRequestDTO } from './dto/chTypeListRequestDTO.model';
+import { ChTypeListResponseDTO } from './dto/chTypeListResponseDTO.model';
+import { ChTypeRequestDTO } from './dto/chTypeRequestDTO.model';
+import { ChEscalationListRequestDTO } from './dto/chEscalationListRequestDTO.model';
+import { ChEscalationListResponseDTO } from './dto/chEscalationListResponseDTO.model';
+import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO.model';
+import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
 import { ApqVoidDataRequestDTO } from './dto/apqVoidDataRequestDTO.model';
 import { ApqVoidDataResponseDTO } from './dto/apqVoidDataResponseDTO.model';
 import { ApqVoidRequestDTO } from './dto/apqVoidRequestDTO.model';
@@ -2393,6 +2404,28 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ApqVoidDataResponseDTO>('apq/getApqVoidData', params);
     }
 
+    getChTypeList(params: ChTypeRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypes', params);
+    }
+
+    getChEscalationList(params: ChEscalationListRequestDTO) {
+        return this.doPut<ChEscalationListResponseDTO>('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params: ChEscalationUpdateRequestDTO) {
+        return this.doPut<ChEscalationUpdateResponseDTO>('ch/chEscalationUpdate', params);
+    }
+getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
+        return this.doPut<RskTypeListResponseDTO>('rsk/getRskTypeListForEscRsk', params);
+    }
+
+    getRskListForEscRsk(params: RskListForEscRequestDTO) {
+        return this.doPut<RskListForEscResponseDTO>('rsk/getRskListForEscRsk', params);
+    }
+
+    saveRskEscalationData(params: SaveRskEscalationDataRequestDTO) {
+        return this.doPut<RskListForEscResponseDTO>('rsk/saveRskEscalationData', params);
+    }
     voidApq(params: ApqVoidRequestDTO) {
         return this.doPut<ResultDTO>('apq/voidApqDocument', params);
     }

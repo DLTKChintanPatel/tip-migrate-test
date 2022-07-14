@@ -1,0 +1,90 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].CH_TYPE}}</label>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <select class="form-control" [(ngModel)]="domain.queryData.chType"
+                                (ngModelChange)="chTypeModified(domain.queryData.chType)"
+                                (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:0')">
+                                <option [ngValue]="null"></option>
+                                <option *ngFor="let option of domain.chTypeList"  [ngValue]="option.chType">{{option.chType}}</option>
+                            
+                            </select>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control" [(ngModel)]="domain.queryData.typeDesc" readonly name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:1')"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 has-feedback">
+                        <label>{{vari[0].CH_NUMBER}}</label>
+                        <input type="text" maxlength="10" class="form-control" list="chNumberMRUList" [(ngModel)]="domain.queryData.chnumber" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:2')" />
+
+                        <datalist id="chNumberMRUList">
+                            <option *ngFor="let mruData of chNumberMRUList" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
+
+
+                        <span (click)="openComplaintFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESCALATION_DUE}} (focus)="helpModalListener(vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:3')" >{{vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryData.nextEscDateFrom" (ngModelChange)="dateChanged('nextEscDateFrom')"
+                                (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Next_Escalation', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:4')" >
+                            </div>
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
+                            </div>
+                            <div class="col-sm-5" style="padding-left: 0 !important;">
+                                <input type="date"  min="1900-01-01" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryData.nextEscDateTo" (ngModelChange)="dateChanged('nextEscDateTo')"
+                                (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Next_Escalation', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:5')" >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
+                        <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br/>
+                        <button type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{getButtonText()}}</button>
+                        <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus" style="height: 170px;"
+                        (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:6')" >
+                            <option value="NEW">{{vari[0].CH_STATUS_NEW}}</option>
+                            <option value="WE">{{vari[0].CH_STATUS_WE}}</option>
+                            <option value="WCA">{{vari[0].CH_STATUS_WCA}}</option>
+                            <option value="WA">{{vari[0].CH_STATUS_WA}}</option>
+                            <option value="WCL">{{vari[0].CH_STATUS_WCL}}</option>
+                            <option value="CLS">{{vari[0].CH_STATUS_CLS}}</option>
+                            <option value="VD">{{vari[0].CH_STATUS_VD}}</option>
+                        </select><br/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-complaint-find-form [lang]="vari[0]"  (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
+
