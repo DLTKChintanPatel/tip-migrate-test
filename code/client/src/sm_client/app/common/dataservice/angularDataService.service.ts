@@ -578,6 +578,13 @@ import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
 import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
 import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { ChTypeListRequestDTO } from './dto/chTypeListRequestDTO.model';
+import { ChTypeListResponseDTO } from './dto/chTypeListResponseDTO.model';
+import { ChTypeRequestDTO } from './dto/chTypeRequestDTO.model';
+import { ChEscalationListRequestDTO } from './dto/chEscalationListRequestDTO.model';
+import { ChEscalationListResponseDTO } from './dto/chEscalationListResponseDTO.model';
+import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO.model';
+import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
 
 
 @Injectable({
@@ -2391,7 +2398,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
     }
 
-    getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
+    getChTypes(params: ChTypeListRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypeList', params);
+    }
+
+    getChTypeList(params: ChTypeRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypes', params);
+    }
+
+    getChEscalationList(params: ChEscalationListRequestDTO) {
+        return this.doPut<ChEscalationListResponseDTO>('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params: ChEscalationUpdateRequestDTO) {
+        return this.doPut<ChEscalationUpdateResponseDTO>('ch/chEscalationUpdate', params);
+    }
+getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
         return this.doPut<RskTypeListResponseDTO>('rsk/getRskTypeListForEscRsk', params);
     }
 

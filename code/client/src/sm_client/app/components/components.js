@@ -1,4 +1,4 @@
-// LINT_TAG 564E0335C03BC9298AC50B3680713EFBD2D1E44AFA674C3CD578A5F4F081A245
+// LINT_TAG 127A742FF258ACABDB327ED8A2BB27B60A327103F8A3DEEF87F8F3DF27660D54
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -365,7 +365,7 @@ export default angular.module('app.components', [
     'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
-    chEscalation.name,
+    // chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
