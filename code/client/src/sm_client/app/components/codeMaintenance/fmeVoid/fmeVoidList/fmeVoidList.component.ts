@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { FmeVoidListService } from './fmeVoidList.service';
 import {FmeVoidDomain, FmeVoidDomainEventTypes} from '../fmeVoid.domain';

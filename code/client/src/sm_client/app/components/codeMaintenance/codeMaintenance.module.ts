@@ -89,6 +89,7 @@ import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorit
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 
 @NgModule({
   imports: [
@@ -182,6 +183,7 @@ import { ApqVoidModule } from "./apqVoid/apqVoid.module";
     RiPriorityByProjectModule,
     ChEscalationModule,
 ApqVoidModule,
+FmeVoidModule,
   ],
   entryComponents: []
 })

@@ -2414,6 +2414,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ApqVoidDataResponseDTO>('apq/getApqVoidData', params);
     }
 
+    getChTypes(params: ChTypeListRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypeList', params);
+    }
+    getAuditTrail(params: AuditTrailRequestDTO) {
+        return this.doPut<AuditTrailResponseDTO>('getAuditTrail', params);
+    }
+
     getChTypeList(params: ChTypeRequestDTO) {
         return this.doPut<ChTypeListResponseDTO>('ch/getChTypes', params);
     }
@@ -2425,7 +2432,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     chEscalationUpdate(params: ChEscalationUpdateRequestDTO) {
         return this.doPut<ChEscalationUpdateResponseDTO>('ch/chEscalationUpdate', params);
     }
-getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
+    getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
         return this.doPut<RskTypeListResponseDTO>('rsk/getRskTypeListForEscRsk', params);
     }
 
