@@ -356,6 +356,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //RI > By Project
   RI_PRIORITY_BY_PROJECT_GRID_CONTAINER = "riPriorityByProjectGridContainer",
   RI_PRIORITY_BY_PROJECT_GRID_GENERIC_NAME = "riPriorityByProjectGridGenericName",
+
+  //DM > DM Escalation
+  DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
+   DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

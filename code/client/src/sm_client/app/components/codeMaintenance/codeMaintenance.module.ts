@@ -87,6 +87,7 @@ import { RepairModule } from "./repair/repair.module";
 import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 
 @NgModule({
   imports: [
@@ -173,11 +174,13 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
-  RiSkipLotGeneralModule,
-  RepairModule,
+    RiSkipLotGeneralModule,
+    RepairModule,
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
+    DmEscalationModule,
+  
   ],
   entryComponents: []
 })

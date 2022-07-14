@@ -1,0 +1,70 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].DM_NUMBER}}>{{vari[0].DM_NUMBER}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.dmsn" readonly (focus)="helpModalListener(vari[0].DM_NUMBER, 'DM_Number', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:0')">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-lg-2 col-md-2">
+                        <label class="wrap-lablel" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.dmStatus" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:1')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                        <input type="date" class="form-control" [(ngModel)]="record.nextEscDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
+                        (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:2')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-lg-3 col-md-3">
+                        <label class="wrap-lablel" attr.title={{vari[0].LAST_ESC_ID}}>{{vari[0].LAST_ESC_ID}}</label>
+                        <div class="col-sm-12 input-group add-on has-feedback">
+                            <input type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_ESC_ID, 'Last_Escalation_ID', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:3')" >
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" (click)="drilldownEscalationId()">
+                                <i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="findEscalationId()">
+                                <i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].BUSINESS_UNIT}}>{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:4')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].REVISED_BY}}>{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:5')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title={{vari[0].DATE_REVISED}}>{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.dateModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:6')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+    <tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="'DM_ESC'" [viewApprovalGroupOnly]="false" (onReassign)="approvalGroupFindFormGridClickOK($event)" ></tip-reassignee-find-form>
+        
+</tip-code-maintenance-form-view>
+
+

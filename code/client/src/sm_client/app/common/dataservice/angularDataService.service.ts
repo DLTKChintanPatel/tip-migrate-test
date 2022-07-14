@@ -574,6 +574,10 @@ import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
 import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
 import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { GetDmEscalationListRequestDTO } from './dto/getDmEscalationListRequestDTO.model';
+import { GetDmEscalationListResponseDTO } from './dto/getDmEscalationListResponseDTO.model';
+import { UpdateDmEscalationRequestDTO } from './dto/updateDmEscalationRequestDTO.model';
+import { UpdateDmEscalationResponseDTO } from './dto/updateDmEscalationResponseDTO.model';
 
 
 @Injectable({
@@ -2385,6 +2389,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateRiRecordPriority(params: RiRecordPriorityUpdateRequestDTO) {
         return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
+    }
+
+    getDmEscalationList(params: GetDmEscalationListRequestDTO) {
+        return this.doPut<GetDmEscalationListResponseDTO>('dm/getDmEscalationList', params);
+    }
+
+    updateDmEscalationRecord(params: UpdateDmEscalationRequestDTO) {
+        return this.doPut<UpdateDmEscalationResponseDTO>('dm/updateDmEscalationRecord', params);
     }
 
 }
