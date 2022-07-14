@@ -1,4 +1,4 @@
-// LINT_TAG 9DF4516B490CCDE4A1633F9F6D255F411DABA93FE9A525E1F319788E7EDB97BD
+// LINT_TAG 4BDCC081614D04B3E7B880B82F1BB286C9F4FEF76C762B7AB85D1B1745608F03
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -6,6 +6,15 @@ import java.util.Date;
 public class UserIdAndClockoutTimeDTO {
     String userId;
     Date clockOutTime;
+    
+    public UserIdAndClockoutTimeDTO() {
+        
+    }
+
+    public UserIdAndClockoutTimeDTO(String userId, Date clockOutTime) {
+        this.userId = userId;
+        this.clockOutTime = clockOutTime;
+    }
 
     public String getUserId() {
         return userId;
