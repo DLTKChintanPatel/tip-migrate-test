@@ -585,6 +585,8 @@ import { ChEscalationListRequestDTO } from './dto/chEscalationListRequestDTO.mod
 import { ChEscalationListResponseDTO } from './dto/chEscalationListResponseDTO.model';
 import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO.model';
 import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
+import { AuditTrailRequestDTO } from './dto/auditTrailRequestDTO.model';
+import { AuditTrailResponseDTO } from './dto/auditTrailResponseDTO.model';
 
 
 @Injectable({
@@ -1804,7 +1806,7 @@ export class AngularDataService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(map(response => response.body));
+        return this.doPut<MemoResponseDTO>('getMemoText', params);
     }
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
@@ -2423,6 +2425,10 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
 
     saveRskEscalationData(params: SaveRskEscalationDataRequestDTO) {
         return this.doPut<RskListForEscResponseDTO>('rsk/saveRskEscalationData', params);
+    }
+
+    getAuditTrail(params: AuditTrailRequestDTO) {
+        return this.doPut<AuditTrailResponseDTO>('getAuditTrail', params);
     }
 
 }

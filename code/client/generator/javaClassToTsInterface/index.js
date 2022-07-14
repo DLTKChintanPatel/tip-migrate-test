@@ -328,6 +328,7 @@ const typeMap = {
     'Clob': 'any',
     'Boolean': 'boolean',
     'boolean': 'boolean',
+    'Object': 'any',
 }
 
 function isListType(type) {
