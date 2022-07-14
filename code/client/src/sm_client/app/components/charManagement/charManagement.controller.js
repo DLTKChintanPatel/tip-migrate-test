@@ -1,4 +1,4 @@
-// LINT_TAG 684B6B701E3278DACFB0B4488A1F3DE7E138C146516E4971D9B03102F60E633E
+// LINT_TAG A9C79F00660E73BF940A76981A184603EBAB93C35614C56D0A6C7D17916EA6C8
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -14,10 +14,7 @@ class CharManagementController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if (!this.domain.tesseractWorker) {
-            this.createTesseractWorker();
-        }
-
+        this.gridListContainer = this.enums.CHAR_MANAGEMENT_LIST_CONTAINER;
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -50,25 +47,6 @@ class CharManagementController extends ComponentController {
                 this.springlogout();
             }
         });
-    }
-
-    createTesseractWorker() {
-        let self = this;
-        self.domain.tesseractWorker = Tesseract.createWorker({
-            "workerPath": './scripts/worker.min.js',
-            "corePath":   './scripts/tesseract-core.wasm.js',
-            "langPath":   './scripts',
-            "gzip":       false,
-            "logger":     m => console.log(m)
-        });
-
-        (async () => {
-            this.showLoadPanel();
-            await self.domain.tesseractWorker.load();
-            await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
-            await self.domain.tesseractWorker.initialize('gdt_model_17');
-            this.hideLoadPanel();
-        })();
     }
 
     create() {

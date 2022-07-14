@@ -1,4 +1,4 @@
-// LINT_TAG 26ED50C4CFF3F01588B9D1EBC0E7154A24F64582076B390F5139F7BF5F26C3C4
+// LINT_TAG A821EEF009177597E70E27B5FD6827F8CD4B171900E8A2FDF876B443AD8A7D95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,8 @@ class DataService {
         this.editedFiles = [];
         this.checkedInFiles = [];
         this.deleteOnUnload = true;
+
+        this.serverIpAddress = 'http://localhost:8080';
     }
 
     deleteFilesFromDirectory () {
@@ -1224,6 +1226,14 @@ class DataService {
             "businessUnit": businessUnit
         };
         return this.doPut('loginSuccess', params);
+    }
+
+    setServerIpAddress(ipAddress) {
+        this.serverIpAddress = ipAddress;
+    }
+
+    getServerIpAddress() {
+        return this.serverIpAddress;
     }
     // Start NonconformanceClosureController
 
@@ -11082,6 +11092,10 @@ class DataService {
 
     getParentAndChildBuList(params) {
         return this.doPut('getParentAndChildBuList', params);
+    }
+
+    getServerIpInfo(params = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut('getServerIp', params);
     }
 
     static factory($q, $http, restService) {
