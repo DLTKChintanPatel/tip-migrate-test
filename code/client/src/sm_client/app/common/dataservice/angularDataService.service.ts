@@ -585,7 +585,11 @@ import { ChEscalationListRequestDTO } from './dto/chEscalationListRequestDTO.mod
 import { ChEscalationListResponseDTO } from './dto/chEscalationListResponseDTO.model';
 import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO.model';
 import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
-
+import { NcTypeRequestDTO } from './dto/ncTypeRequestDTO.model';
+import { NcTypeListResponseDTO } from './dto/ncTypeListResponseDTO.model';
+import { NcListEscalationRequestDTO } from './dto/ncListEscalationRequestDTO.model';
+import { NonconformListResponseDTO } from './dto/nonconformListResponseDTO.model';
+import { SaveEscalationDataRequestDTO } from './dto/saveEscalationDataRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2425,6 +2429,17 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
         return this.doPut<RskListForEscResponseDTO>('rsk/saveRskEscalationData', params);
     }
 
+    getNcTypeListForCodeMaintenance(params: NcTypeRequestDTO) {
+        return this.doPut<NcTypeListResponseDTO>('maint/getNcTypeListForBU', params);
+    }
+
+    getNcListForEsca(params: NcListEscalationRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('ncGeneral/getNcListForEsca', params);
+    }
+
+    saveEscalationData(params: SaveEscalationDataRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('ncGeneral/saveEscalationData', params);
+    }
 }
    
 
