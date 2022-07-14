@@ -1,0 +1,25 @@
+export function getVariMessage(vari, keyFori18nTranslation) {
+    /** Trim the key first and then
+     * if it exists in property file return value  else return key
+     **/
+    let translatedi18nPropertyValue = "";
+    if (keyFori18nTranslation) {
+        translatedi18nPropertyValue = keyFori18nTranslation.trim();
+        if (vari[0][translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = vari[0][translatedi18nPropertyValue];
+        }
+    }
+    return translatedi18nPropertyValue;
+}
+
+export function getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+    let supplierParamObj: any = {};
+    if (!supplierRestricted) {
+        return supplierParamObj;
+    }
+    supplierParamObj.supplier = supplier;
+    supplierParamObj.siteCode = siteCode;
+    supplierParamObj.includeInternalContact = includeInternalContact;
+    supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
+    return supplierParamObj;
+}
