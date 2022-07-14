@@ -1,10 +1,21 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import $log from 'hlog';
 import { Subscription } from 'rxjs';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
+import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
+  attachmentSettings?: TipAttachmentSettings;
+  memoText?: string;
+  
+}
 @Component({
   selector: 'tip-audit-trail',
   templateUrl: './tip-audit-trail.component.html',
@@ -17,14 +28,14 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
-  allAuditTrails: any[];
-  auditTrailGridHeaders: any[];
-  auditTrailGridHeaderStrings: {};
-  auditTrailGridContainers: any[];
-  auditTrailGridConfigs: any[];
+  allAuditTrails: AuditTrailRecordDTO[];
+  auditTrailGridHeaders: string[];
+  auditTrailGridHeaderStrings: any;
+  auditTrailGridContainers: string[];
+  auditTrailGridConfigs: TipGridConfig<any>[];
   auditTrailGridData: any[];
-  auditTrailMemoAttach: any[];
-  auditTrailModule: any;
+  auditTrailMemoAttach: AuditMemoAttach[][];
+  auditTrailModule: string;
   currentResultRemarkMemoText: string;
   auditCustomElementListByAuditIndex: any[];
   userData: any;
@@ -32,7 +43,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
   };
   subscriptions: Subscription[] = [];
-  constructor(private dataService: DataService) {
+  constructor(dataService: DataService, private angularDataService: AngularDataService) {
     this.userData = dataService.getUser().getUserData();
   }
 
@@ -101,9 +112,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
       "moduleName": moduleName,
       "moduleParam": moduleParam
     };
-    return this.dataService.getAuditTrail(params).then(data => {
+    return this.angularDataService.getAuditTrail(params).toPromise().then(data => {
       $log.info("showAllAuditTrails data: ", data);
-      let response = data.data;
+      let response = data.body;
       let message = response.message;
       if (message) {
         if (this.vari[0][message]) {
@@ -263,13 +274,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
         // "rStatus":      'A',         //Do not use R_STATUS for audit trails otherwise instruction will not be pulled
         "mtsn": value
       };
-      this.dataService.getMemoText(params).then(res => {
-        if (res.data.message) {
+      this.angularDataService.getMemoText(params).subscribe(res => {
+        if (res.body.message) {
           // this.warningMessage = data.data.message; //may need to change later
           // angular.element( '#warningMessNcIdent' ).modal( 'show' );
         } else {
-          if (res.data) {
-            attachment.memoText = res.data.text;
+          if (res.body) {
+            attachment.memoText = res.body.text;
           }
         }
       });
@@ -278,14 +289,14 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
 
   private loadAuditResultRemark(data) {
     if (data.resultMtsn != null && data.resultMtsn > 0) {
-      let params = {
+      let params: MemoRequestDTO = {
         "businessUnit": data.businessUnit,
         "moduleType": this.auditTrailModule,
         "mtsn": data.resultMtsn
       };
-      this.dataService.getMemoText(params).then(res => {
-        if (res.data) {
-          this.currentResultRemarkMemoText = res.data.text;
+      this.angularDataService.getMemoText(params).subscribe(res => {
+        if (res.body) {
+          this.currentResultRemarkMemoText = res.body.text;
         }
       });
     }
