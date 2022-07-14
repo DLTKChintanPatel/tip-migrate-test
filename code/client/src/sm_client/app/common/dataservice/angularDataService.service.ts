@@ -587,6 +587,11 @@ import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO
 import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
 import { DispositionCodeUpdateRequestDTO } from './dto/dispositionCodeUpdateRequestDTO.model';
 import { DispositionCodeUpdateResponseDTO } from './dto/dispositionCodeUpdateResponseDTO.model';
+import { NcTypeRequestDTO } from './dto/ncTypeRequestDTO.model';
+import { NcTypeListResponseDTO } from './dto/ncTypeListResponseDTO.model';
+import { NcListEscalationRequestDTO } from './dto/ncListEscalationRequestDTO.model';
+import { NonconformListResponseDTO } from './dto/nonconformListResponseDTO.model';
+import { SaveEscalationDataRequestDTO } from './dto/saveEscalationDataRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2429,6 +2434,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
         return this.doPut<DispositionCodeUpdateResponseDTO>('cm/updateSaveDispositionCode', params);
+    }
+
+    getNcTypeListForCodeMaintenance(params: NcTypeRequestDTO) {
+        return this.doPut<NcTypeListResponseDTO>('maint/getNcTypeListForBU', params);
+    }
+
+    getNcListForEsca(params: NcListEscalationRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('ncGeneral/getNcListForEsca', params);
+    }
+
+    saveEscalationData(params: SaveEscalationDataRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('ncGeneral/saveEscalationData', params);
     }
 }
    

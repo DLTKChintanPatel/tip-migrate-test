@@ -368,6 +368,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //NC Disposition Code Grid
   NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer",
   NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName",
+
+  // NC Escalation grid
+  NC_ESCALATION_GRID_CONTAINER = "ncEscalationGridContainer",
+  NC_ESCALATION_GRID_GENERIC_NAME = "ncEscalationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
