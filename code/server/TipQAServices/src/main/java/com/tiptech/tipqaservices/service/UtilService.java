@@ -1,4 +1,4 @@
-// LINT_TAG 11282F50C7E35FC55ADF42AAB42061EEB77FB8EECC27EF61E4846A24D5490360
+// LINT_TAG DD76C2325376DD3FA1E9F1EDFEB934B59240CCD581D03B316BFBFFF9E1A45987
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -465,6 +465,11 @@ public class UtilService {
         authentication.put("password", password);
         payloadJson.set("authentication", authentication);
         return payloadJson.toString();
+    }
+    
+    public String getBasicAuthenticationHeader(String username, String password) {
+        String valueToEncode = username + ":" + password;
+        return "Basic " + Base64.getEncoder().encodeToString(valueToEncode.getBytes());
     }
 
 }

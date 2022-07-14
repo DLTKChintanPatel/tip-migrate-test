@@ -1,4 +1,4 @@
-// LINT_TAG A513D1B26AB4525147D4C80CB59AA390D67B38E9314C3A125D57AF7A83FBEBAA
+// LINT_TAG 2C81F73D30ED3B3C6876D28DD7ABCD2F7F27371993C91F277BB2CA09DE042DC8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -102,10 +102,10 @@ public class GAgentStatus  extends DomainBase {
     public String toString() {
         return "GAgentStatus{" +
                 "agentStatusPk=" + agentStatusPk +
-                ", GAgentOptionsByInterfaceOptionsPk=" + GAgentOptionsByInterfaceOptionsPk +
-                ", GAgentOptionsByAgentOptionsPk=" + GAgentOptionsByAgentOptionsPk +
-                ", GAgentServers=" + GAgentServers +
-                ", GAgents=" + GAgents +
+                (GAgentOptionsByInterfaceOptionsPk == null || GAgentOptionsByInterfaceOptionsPk.getAgentOptionsPk() == 0  ? "" : ", GAgentOptionsByInterfaceOptionsPk=" + GAgentOptionsByInterfaceOptionsPk) +
+                (GAgentOptionsByAgentOptionsPk == null || GAgentOptionsByAgentOptionsPk.getAgentOptionsPk() == 0  ? "" : ", GAgentOptionsByAgentOptionsPk=" + GAgentOptionsByAgentOptionsPk) +
+                (GAgentServers == null || GAgentServers.getAgentServersPk() == 0  ? "" : ", GAgentServers=" + GAgentServers) +
+                (GAgents == null || GAgents.getAgentPk() == 0  ? "" : ", GAgents=" + GAgents) +
                 ", agentStatus='" + agentStatus + '\'' +
                 ", nextStartTime=" + nextStartTime +
                 ", lastRunTime=" + lastRunTime +

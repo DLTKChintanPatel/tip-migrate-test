@@ -1,4 +1,4 @@
-// LINT_TAG 2C87B493E6B3345CE36EA5335DF0B4C21E304740012F9D8E457181917E0721C1
+// LINT_TAG E27A38AE18A5B4C63CEF9493FA79CEB6F3A0900B1EDB48E0CEF82704BCB8941E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
@@ -94,7 +92,6 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExternalApiConnectionResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ExternalApiSessionTokenResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
@@ -121,16 +118,21 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -3264,73 +3266,56 @@ public class InterfaceCronsService extends InterfaceERPService {
         Boolean response = false;
         String agentName = "LaborDataSync";
         try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "API is not supported yet, so the Labor Data Sync Cron will not process any Data", logs);
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-
-
-            //1. Get session token
-            //TODO: uncomment this portion when API support is provided.
-//            ExternalApiSessionTokenResponseDTO sessionTokenResponseDTO = getSessionTokenFromExternalAPI(
-//                    agentInfo.getAgentOptions().laborDataSyncOptions.apiUrl,
-//                    agentInfo.getAgentOptions().laborDataSyncOptions.apiKey,
-//                    agentInfo.getAgentOptions().laborDataSyncOptions.username,
-//                    agentInfo.getAgentOptions().laborDataSyncOptions.password);
-//            if (sessionTokenResponseDTO.getErrorDetail() != null) {
-//                addErrorMessageInLog(sessionTokenResponseDTO.getErrorDetail(), "Error to connect External API: ",
-//                        agentInfo, logId, logs);
-//            }
-//            String sessionToken = sessionTokenResponseDTO.getSessionToken();
-//            boolean isFoundProperResopnseFromAPI = false;
-//            JsonNode jsonResponseFromExternalAPI = null;
-//            if (sessionToken != null) {
-//                //2. Use the session token
-//                ExternalApiConnectionResponseDTO externalApiConResponse = getResponseCodeFromExternalAPI(agentInfo, sessionToken, businessUnitObj);
-//                HttpURLConnection connection = externalApiConResponse.getConnection();
-//                if (externalApiConResponse.getResponseCode() == 200) {
-//                    try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "utf-8"))) {
-//                        String readLine = null;
-//                        StringBuilder responseFromExternalAPI = new StringBuilder();
-//                        while ((readLine = bufferedReader.readLine()) != null) {
-//                            responseFromExternalAPI.append(readLine.trim());
-//                        }
-//
-//                        JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI.toString());
-//                        ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-//                        if (errorDetail != null) {
-//                            addErrorMessageInLog(errorDetail, "Response errors from External API: ", agentInfo, logId, logs);
-//                        } else {
-//                            isFoundProperResopnseFromAPI = true;
-//                            jsonResponseFromExternalAPI = responseJson;
-//                        }
-//                    }
-//                } else {
-//                    //If we are here that means our request did not reach the server.
-//                    InputStream stream = connection.getErrorStream();
-//                    if (stream == null) {
-//                        stream = connection.getInputStream();
-//                    }
-//                    String responseFromExternalAPI;
-//                    try (Scanner scanner = new Scanner(stream)) {
-//                        scanner.useDelimiter("\\Z");
-//                        responseFromExternalAPI = scanner.next();
-//                    }
-//                    JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
-//                    ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-//                    if (errorDetail != null) {
-//                        addErrorMessageInLog(errorDetail, "Couldn't connect to External API: ", agentInfo, logId, logs);
-//                    }
-//                }
-//                connection.disconnect();
-//            }
-//
-             boolean isFoundProperResopnseFromAPI = true; //TODO: remove this after api support
+            
+            boolean isFoundProperResopnseFromAPI = false;
+            Document responseDocument  = null;
+            ExternalApiConnectionResponseDTO externalApiConResponse = getResponseCodeFromExternalAPI(agentInfo, businessUnitObj);
+            HttpURLConnection connection = externalApiConResponse.getConnection();
+            if (externalApiConResponse.getResponseCode() == 200) {
+                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "utf-8"))) {
+                    String readLine = null;
+                    StringBuilder responseFromExternalAPI = new StringBuilder();
+                    while ((readLine = bufferedReader.readLine()) != null) {
+                        responseFromExternalAPI.append(readLine.trim());
+                    }
+                    String stringResponse = responseFromExternalAPI.toString();
+                    responseDocument = Jsoup.parse(stringResponse);
+                    
+                    Elements errorElement = responseDocument.getElementsByClass("ERROR");
+                    if(errorElement != null && !errorElement.isEmpty()) {
+                        String errorMessageFromApi = errorElement.get(0).ownText();
+                        String errorMessage = "Response errors from External API: " + errorMessageFromApi;
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                errorMessage, logs);
+                        
+                    } else {
+                        isFoundProperResopnseFromAPI = true;
+                    }
+                }
+            } else {
+                //If we are here that means our request did not reach the server.
+                InputStream stream = connection.getErrorStream();
+                if (stream == null) {
+                    stream = connection.getInputStream();
+                }
+                String responseFromExternalAPI;
+                try (Scanner scanner = new Scanner(stream)) {
+                    scanner.useDelimiter("\\Z");
+                    responseFromExternalAPI = scanner.next();
+                }
+                JsonNode responseJson = JsonHelper.stringToJSON(responseFromExternalAPI);
+                ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                if (errorDetail != null) {
+                    addErrorMessageInLog(errorDetail, "Couldn't connect to External API: ", agentInfo, logId, logs);
+                }
+            }
+            connection.disconnect();
             if (isFoundProperResopnseFromAPI) {
-                // TODO: get Data from json repsonse
-//            List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
-//            List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
+                List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = getUserIdAndClockOutListingFromApiResponse(responseDocument);
+                List<UserIdAndClockoutTimeDTO> userIdAndClockoutTimeDTOList = getUserIdAndClockoutTimeList(userIdAndClockoutListFromAPI, agentInfo.getBusinessUnit());
 
-//                clockOutRecordsFromTipQA(userIdAndClockoutTimeDTOList, businessUnitObj, agentInfo, logId, logs);
+                clockOutRecordsFromTipQA(userIdAndClockoutTimeDTOList, businessUnitObj, agentInfo, logId, logs);
 
                 //Send data to External API
                 ExternalClockSendDataToApiFromCronRequestDTO sendDataToApiRequestDTO = new ExternalClockSendDataToApiFromCronRequestDTO(true,
@@ -3346,49 +3331,66 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         return response;
     }
+    
+    public List<UserIdAndClockoutTimeDTO> getUserIdAndClockOutListingFromApiResponse(Document responseDocument) throws ParseException {
+        List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI = new ArrayList<>();
+        Elements dataElementsHead =  responseDocument.getElementsByClass("data").get(0).getElementsByTag("tbody");
+        if(!dataElementsHead.isEmpty()) {
+            Elements dataElements = dataElementsHead.get(0).getElementsByTag("tr");
+            for(int dataElementIndex = 0; dataElementIndex < dataElements.size(); dataElementIndex++) {
+                Element rowElement = dataElements.get(dataElementIndex);
+                Elements columnElements = rowElement.getElementsByTag("td");
+                if(columnElements != null && !columnElements.isEmpty()) {
+                    String userId = columnElements.get(0).ownText();
+                    Date clockOutTime = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.0").parse(columnElements.get(3).ownText());
+                    UserIdAndClockoutTimeDTO userIdAndClockOutTimeDto = new UserIdAndClockoutTimeDTO(userId, clockOutTime);
+                    userIdAndClockoutListFromAPI.add(userIdAndClockOutTimeDto);
+                }
+            }
+        }
+        return userIdAndClockoutListFromAPI;
+    }
+    
 
-    public ExternalApiConnectionResponseDTO getResponseCodeFromExternalAPI(AgentInfoDTO agentInfo, String sessionToken, GBusinessUnit buObject) throws Exception {
+    public ExternalApiConnectionResponseDTO getResponseCodeFromExternalAPI(AgentInfoDTO agentInfo, GBusinessUnit buObject) throws Exception {
         ExternalApiConnectionResponseDTO connectionResponseDTO = new ExternalApiConnectionResponseDTO();
-        String emptyUrl = "";
-        URL url = new URL( buObject.getgBusinessUnitExt().getSftApiBaseUrl() + emptyUrl);
+        String cronApiUrlExtension = getLabourSyncCronApiUrlExtension(agentInfo);
+        HttpURLConnection con = getHttpConnectionForLabourSyncApiCall(buObject, cronApiUrlExtension);
+        connectionResponseDTO.setResponseCode(con.getResponseCode());
+        connectionResponseDTO.setConnection(con);
+        return connectionResponseDTO;
+    }
+    
+    private HttpURLConnection getHttpConnectionForLabourSyncApiCall(GBusinessUnit buObject, String urlExtension) throws IOException {
+        URL url = new URL( buObject.getgBusinessUnitExt().getSftApiBaseUrl() + urlExtension);
         HttpURLConnection con = (HttpURLConnection)url.openConnection();
-        con.setRequestMethod("POST");
+        con.setRequestMethod("GET");
         con.setDoOutput(true);
         con.setDoInput(true);
 
         con.setRequestProperty("Content-Type", "application/json");
         con.setRequestProperty("Transfer-Encoding", "chunked");
-        con.setRequestProperty("Accept", "application/json");
-        con.setRequestProperty("Api-Key", agentInfo.getAgentOptions().laborDataSyncOptions.apiKey);
-        sessionToken = sessionToken.replace("\"", "");
-        con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
-
-
-        String payloadJsonString = preparePayloadJsonString(agentInfo);
-        //write the payload in output stream
-        try (OutputStream os = con.getOutputStream()) {
-            byte[] input = payloadJsonString.getBytes("utf-8");
-            os.write(input, 0, input.length);
-        }
-        connectionResponseDTO.setResponseCode(con.getResponseCode());
-        connectionResponseDTO.setConnection(con);
-        return connectionResponseDTO;
+        con.setRequestProperty("Accept", "application/xml");
+        con.setRequestProperty("Authorization", utilService.getBasicAuthenticationHeader(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword()));
+        return con;
     }
-
-    private String preparePayloadJsonString(AgentInfoDTO agentInfo) {
-        ObjectMapper mapper = new ObjectMapper();
-        ObjectNode payloadJson = mapper.createObjectNode();
-        ObjectNode action = mapper.createObjectNode();
-        SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
+    
+    private String getLabourSyncCronApiUrlExtension(AgentInfoDTO agentInfoDTO) {
+        String cronApiUrlExtenstion = PropertyUtil.getSystemPropertiesValue("LABOUR_SYNC_CRON_API_EXTENSION");
+        cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*reportName*", PropertyUtil.getSystemPropertiesValue("LABOUR_SYNC_CRON_REPORT_NAME"));
+        cronApiUrlExtenstion = cronApiUrlExtenstion.replace("*adhocField1*", getDateForLabourSyncApiParams(agentInfoDTO));
+        return cronApiUrlExtenstion;
+    }
+    
+    private String getDateForLabourSyncApiParams(AgentInfoDTO agentInfo) {
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd%20HH:mm:ss");
         String date = df.format(dateUtils.getDateForMissingGHostTableDate()); //default 1970-01-01
         if (agentInfo.getLastRunTime() != null) {
             date = df.format(agentInfo.getLastRunTime());
         }
-        /**By looking at -0000 external system will know that this is UTC time*/
-        action.put("timestamp", date+"-0000");
-        payloadJson.set("action", action);
-        return payloadJson.toString();
+        return date;
     }
+
 
     private void addErrorMessageInLog(ArrayNode errorDetail, String prefixMessage, AgentInfoDTO agentInfo,
                                       long logId, List<AgentLogDTO> logs) {
@@ -3400,57 +3402,6 @@ public class InterfaceCronsService extends InterfaceERPService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     prefixMessage + errorMsg, logs);
         }
-    }
-
-
-    public ExternalApiSessionTokenResponseDTO getSessionTokenFromExternalAPI(String apiBaseUrl, String apiKey, String username, String password) throws Exception {
-        ExternalApiSessionTokenResponseDTO responseDTO = new ExternalApiSessionTokenResponseDTO();
-        //1. Get session token
-        URL loginUrl = new URL(apiBaseUrl + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
-        HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
-        authConnection.setRequestMethod("POST");
-        authConnection.setRequestProperty("Content-Type", "application/json");
-        authConnection.setRequestProperty("Accept", "application/json");
-        authConnection.setRequestProperty("Api-Key", apiKey);
-
-        authConnection.setDoOutput(true);
-
-        String authPayloadJson = utilService.prepareLoginPayloadJsonString(username, password);
-        //write the payload in outputstream
-        try (OutputStream os = authConnection.getOutputStream()) {
-            byte[] input = authPayloadJson.getBytes("utf-8");
-            os.write(input, 0, input.length);
-        }
-        String sessionToken = null;
-        int loginResponseCode = authConnection.getResponseCode();
-        if (loginResponseCode == 200) {
-            //If we do not get any error then extract the session token from response
-            try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(authConnection.getInputStream(), "utf-8"))) {
-                String responseLine = null;
-                StringBuilder response = new StringBuilder();
-                while ((responseLine = bufferedReader.readLine()) != null) {
-                    response.append(responseLine.trim());
-                }
-                JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
-                sessionToken = responseJson.get("sessionToken") + "";
-                responseDTO.setSessionToken(sessionToken);
-            }
-        } else {
-            //If we get any error then fail
-            InputStream stream = authConnection.getErrorStream();
-            if (stream == null) {
-                stream = authConnection.getInputStream();
-            }
-            String response;
-            try (Scanner scanner = new Scanner(stream)) {
-                scanner.useDelimiter("\\Z");
-                response = scanner.next();
-            }
-            JsonNode responseJson = JsonHelper.stringToJSON(response);
-            ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
-            responseDTO.setErrorDetail(errorDetail);
-        }
-        return responseDTO;
     }
 
     private List<UserIdAndClockoutTimeDTO> getUserIdAndClockoutTimeList(List<UserIdAndClockoutTimeDTO> userIdAndClockoutListFromAPI, String businessUnit) {
