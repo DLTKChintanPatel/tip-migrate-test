@@ -91,8 +91,8 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                         warningMessage = warningMessage.replace("%1%", this.vari[0].NC_ESCALATION);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.ncList, this.filterBy.bind(this));
-                        this.codeMaintenanceFormViewComponent.changeRecordTo(data.ncList);
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                         this.domain.clearFlags();
                     }
                 });
@@ -105,7 +105,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     }
     
     filterBy(record: Nonconform, item: Nonconform) {
-        return item.disCode == record.disCode;
+        return item.ncnumber == record.ncnumber;
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
