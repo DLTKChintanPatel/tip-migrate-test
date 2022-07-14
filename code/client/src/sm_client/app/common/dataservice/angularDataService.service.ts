@@ -587,6 +587,11 @@ import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO
 import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
 import { AuditTrailRequestDTO } from './dto/auditTrailRequestDTO.model';
 import { AuditTrailResponseDTO } from './dto/auditTrailResponseDTO.model';
+import { ApqSubscriptionListResponseDTO } from './dto/apqSubscriptionListResponseDTO.model';
+import { ApqSubscriptionListRequestDTO } from './dto/apqSubscriptionListRequestDTO.model';
+import { ApqSubscriptionSaveUpdateResponseDTO } from './dto/apqSubscriptionSaveUpdateResponseDTO.model';
+import { ApqSubscriptionSaveUpdateRequestDTO } from './dto/apqSubscriptionSaveUpdateRequestDTO.model';
+import { ApqSubscriptionDeleteRequestDTO } from './dto/apqSubscriptionDeleteRequestDTO.model';
 
 
 @Injectable({
@@ -2429,6 +2434,18 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
 
     getAuditTrail(params: AuditTrailRequestDTO) {
         return this.doPut<AuditTrailResponseDTO>('getAuditTrail', params);
+    }
+
+    getApqSubscriptionList(params: ApqSubscriptionListRequestDTO) {
+        return this.doPut<ApqSubscriptionListResponseDTO>('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params: ApqSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<ApqSubscriptionSaveUpdateResponseDTO>('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params: ApqSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteApqSubscriptionRelation', params);
     }
 
 }
