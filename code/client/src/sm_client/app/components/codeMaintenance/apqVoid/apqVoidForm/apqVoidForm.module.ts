@@ -6,6 +6,8 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { CommonModule } from "@angular/common";
+import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
   imports: [
@@ -14,6 +16,8 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
     TipAttributeDirectivesModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
+    CommonModule,
+    TipQaUiModule,
     UIRouterModule.forChild({
       states: [
         apqVoidFormState

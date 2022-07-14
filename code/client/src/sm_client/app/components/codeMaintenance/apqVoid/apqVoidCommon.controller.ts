@@ -4,6 +4,7 @@ import {UIRouter} from '@uirouter/angular';
 import {ApqVoidDomain} from './apqVoid.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
  
  
@@ -12,8 +13,8 @@ export class ApqVoidCommonController extends BaseComponentController {
     apqVoidService: any;
     domain: ApqVoidDomain;
  
-    constructor(name: string,apqVoidService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, rootScope: any) {
-        super(name, dataService, uiRouter, apqVoidDomain, rootScope);
+    constructor(name: string,apqVoidService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, apqVoidDomain, tipSharedService);
         this.domain = apqVoidDomain;
         this.apqVoidService = apqVoidService;
         this.messageDialogBoxService = messageDialogBoxService;

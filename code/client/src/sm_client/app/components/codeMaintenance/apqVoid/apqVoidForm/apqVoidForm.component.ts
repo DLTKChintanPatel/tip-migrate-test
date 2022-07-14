@@ -13,6 +13,9 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
 	selector: 'apq-void-form-view',
@@ -33,14 +36,15 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
     dataChanged: boolean;
     userData: any;
     query: any;
-    criticalView: any;
+    criticalView: TipQaUiElement[];
     commentsAttachSettings?: TipAttachmentSettings;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    lookUpUIElementById: any;
     constructor(apqVoidFormService: ApqVoidFormService, dataService: DataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("apqVoidForm",apqVoidFormService, dataService, messageDialogBoxService,uiRouter, apqVoidDomain, rootScope);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("apqVoidForm",apqVoidFormService, dataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
         this.apqVoidFormService = apqVoidFormService;
         this.dataService = dataService;
         this.domain = apqVoidDomain;
@@ -75,8 +79,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
         }
         this.setMemoAndAttachment();
         this.defaultUiFields();
-        //let combinedArrayOfAllSection = [ this.criticalView ];
-       // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [ this.criticalView ];
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
        // this.assignUILayoutDataSources(this.criticalView);
     }
 
@@ -96,7 +100,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      10,
                 "bindValue":      "apqnumber",
                 "helpdoc_key":    "APQ_NUMBER"
@@ -110,7 +114,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      10,
                 "bindValue":      "apqType",
                 "helpdoc_key":    "APQ_TYPE"
@@ -124,7 +128,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      3,
                 "bindValue":      "apqStatus",
                 "helpdoc_key":    "APQ_STATUS"
@@ -138,7 +142,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      50,
                 "bindValue":      "apqPn",
                 "helpdoc_key":    "PART_NUMBER"
@@ -152,7 +156,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      20,
                 "bindValue":      "apqPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -166,7 +170,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      255,
                 "bindValue":      "apqSummary",
                 "helpdoc_key":    "SUMMARY"
@@ -180,7 +184,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      10,
                 "bindValue":      "apqWhoResp",
                 "helpdoc_key":    "ASSIGNED_TO"
@@ -194,7 +198,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      10,
                 "bindValue":      "whoModified",
                 "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
@@ -208,7 +212,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -221,7 +225,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      3,
                 "bindValue":      "businessUnit",
                 "helpdoc_key":    "BUSINESS_UNIT"

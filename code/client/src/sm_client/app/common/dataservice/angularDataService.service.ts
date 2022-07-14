@@ -460,7 +460,6 @@ import { ChangePriorityUpdateRequestDTO } from "./dto/changePriorityUpdateReques
 import { CaHumanFactoryCategoryListRequestDTO } from './dto/caHumanFactoryCategoryListRequestDTO.model';
 import { CaHumanFactoryCategoryListResponseDTO } from './dto/caHumanFactoryCategoryListResponseDTO.model';
 import { CAHumanFactoryCategorySaveUpdateRequestDTO } from './dto/caHumanFactoryCategorySaveUpdateRequestDTO.model';
-import { ResultDTO } from './dto/resultDTO.model';
 import { CostWorkTypeUpdateRequestDTO } from './dto/costWorkTypeUpdateRequestDTO.model';
 import { CostWorkTypeUpdateResponseDTO } from './dto/costWorkTypeUpdateResponseDTO.model';
 import { CostWorkTypeListRequestDTO } from './dto/costWorkTypeListRequestDTO.model';

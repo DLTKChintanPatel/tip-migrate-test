@@ -6,6 +6,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common'; 
+import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { CommonModule } from '@angular/common';
     DxCheckBoxModule,
     CommonModule,
     TipAttributeDirectivesModule,
+    TipQaUiModule,
     UIRouterModule.forChild({
       states: [
         apqVoidQueryState

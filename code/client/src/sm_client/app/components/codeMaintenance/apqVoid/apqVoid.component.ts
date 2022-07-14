@@ -11,6 +11,7 @@ import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
 import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 
 @Component({
@@ -28,15 +29,15 @@ import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
     readOnly: boolean;
     constructor(apqVoidService: ApqVoidService, dataService: DataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("apqVoid", apqVoidService,dataService,messageDialogBoxService, uiRouter, apqVoidDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqVoid", apqVoidService,dataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.apqVoidService = apqVoidService;
         this.vari = this.dataService.returnLanguage();
-
+        this.tipSharedService = tipSharedService;
         super.activate();
 
     }
@@ -47,7 +48,7 @@ import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.rootScope.$on('UPDATE_LANG', () => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

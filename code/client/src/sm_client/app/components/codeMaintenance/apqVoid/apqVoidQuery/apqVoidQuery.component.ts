@@ -8,6 +8,9 @@ import { UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import $log from 'hlog';
+import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
+import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 
 @Component({
@@ -22,10 +25,11 @@ import $log from 'hlog';
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     query: any;
-    criticalView: ({ id: string; elementType: string; displayLabelID: string; showLabel: boolean; isVisible: boolean; isReadOnly: boolean; isRequired: boolean; drawRedBorder: boolean; dataSourceName: string; bindValue: string; maxlength: number; helpdoc_key: string; dropdownselection?: undefined; allOpenEventName?: undefined; clearEventName?: undefined; } | { id: string; elementType: string; displayLabelID: string; showLabel: boolean; isVisible: boolean; isReadOnly: boolean; isRequired: boolean; drawRedBorder: boolean; dataSourceName: string; dropdownselection: string; bindValue: string; allOpenEventName: string; maxlength: number; clearEventName: string; helpdoc_key?: undefined; })[];
+    criticalView: TipQaUiElement[];
+    lookUpUIElementById: any;
     constructor(apqVoidQueryService: ApqVoidQueryService, dataService: DataService, 
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("apqVoidQuery",apqVoidQueryService, dataService,messageDialogBoxService, uiRouter, apqVoidDomain, rootScope);
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqVoidQuery",apqVoidQueryService, dataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
         this.apqVoidQueryService = apqVoidQueryService;
         this.dataService = dataService;
         this.domain = apqVoidDomain;
@@ -34,11 +38,11 @@ import $log from 'hlog';
         this.vari = this.dataService.languageObject;
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
         this.setAccess();
     }
 
     ngOnInit(): void {
+        this.initialize();
         super.onInit();
     }
 
@@ -49,7 +53,7 @@ import $log from 'hlog';
     initialize() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
-       // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
        // this.assignUILayoutDataSources(this.criticalView);
     }
 
@@ -83,7 +87,7 @@ import $log from 'hlog';
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "bindValue":      "apqNumber",
                 "maxlength":      10,
                 "helpdoc_key":    "APQ_Number"
@@ -97,12 +101,12 @@ import $log from 'hlog';
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "query",
+                "dataSource":   this.query,
                 "dropdownselection": "statusList",
                 "bindValue":         "apqStatus",
-                "allOpenEventName":  "allOpenAPQStatus",
+                "allOpenEvent":  this.allOpenAPQStatus.bind(this),
                 "maxlength":         3,
-                "clearEventName":    "clearAPQStatus"
+                "clearEvent":    this.clearAPQStatus.bind(this)
             },
             {
                 "id":             "apqPo",
@@ -113,7 +117,7 @@ import $log from 'hlog';
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      20,
                 "bindValue":      "apqPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -127,7 +131,7 @@ import $log from 'hlog';
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      10,
                 "bindValue":      "apqLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
@@ -170,13 +174,13 @@ import $log from 'hlog';
         this.initialize();
     }
 
-    allOpenAPQStatus(element) {
+    allOpenAPQStatus() {
         this.query.apqStatus = this.query.statusList.map(item => item.id);
         let index = this.query.apqStatus.indexOf('CLS');
         this.query.apqStatus.splice(index, 1);
     }
 
-    clearAPQStatus(element) {
+    clearAPQStatus() {
         this.query.apqStatus = [];
     }
 }
