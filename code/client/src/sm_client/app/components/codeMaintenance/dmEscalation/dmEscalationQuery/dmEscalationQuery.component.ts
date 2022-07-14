@@ -45,7 +45,7 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
+        this.dmNumberMRUValues = this.dmEscalationQueryService.getMRUList("dmNumberMRU", dataService);
 
     }
 
@@ -71,7 +71,7 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
             nextEscDateTo = nextEscDateTo ? moment(new Date(nextEscDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
             if (this.domain.queryData.dmsn) {
-                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
+                this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn, this.dataService);
             }
             let params = {
                 "dmTypeCode":          this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
