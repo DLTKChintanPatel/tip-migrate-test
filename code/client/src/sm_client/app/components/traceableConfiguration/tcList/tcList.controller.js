@@ -1,4 +1,4 @@
-// LINT_TAG FF0B0D0678403C79CB4E7BD2C234E45B00D69858EA6F87D623C792579DF26F1D
+// LINT_TAG 574D9D7A47BDF851F6D0C06FB07B1D575EF61E72FDF5015BE0D400D9AF30EA5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -89,14 +89,19 @@ class TcListController extends TraceableConfigurationController {
         } else {
             this.domain.externalDomain = null;
         }
-
+        this.addCol = {};
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
         this.queryArg = {
             "queryType":    'SN_TC',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.getTcList,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         this.loadMapSource();
@@ -380,6 +385,7 @@ class TcListController extends TraceableConfigurationController {
         } else {
             this.domain.lastQuery = params;
             if (params) {
+                params.rStatus = this.addCol.active.val ? 'A' : 'D';
                 this.tcListService.queryTraceableList(params).then(data => {
                     let message = data.message;
                     if (message && !this.isMessageTypeInfo(message, data.messageType, this.messageDialogBoxService)) {

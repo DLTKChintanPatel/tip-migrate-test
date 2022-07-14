@@ -1,4 +1,4 @@
-// LINT_TAG 4985FCEC699CBCB0903027F27B1E943A54570584F2BA6A3139603215F462451D
+// LINT_TAG D2C5C2E0B921098CA728006CC03627ACA80DC5630289B238862BBB03419A4A2A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -912,7 +912,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else if ( this.domain.accessType == "E" ) {
             this.isScreenViewOnly = false;
-            this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete;
+            this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete && this.snUpperLevel && this.snUpperLevel.rstatus != 'D';
         } else if ( this.domain.accessType == "V" ) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
@@ -1803,6 +1803,7 @@ class TcDetailController extends TraceableConfigurationController {
             } else if ( this.domain.tcSelectedRow ) {
                 let params = {
                     "ulsn":         this.domain.tcSelectedRow.ulsn,
+                    "rStatus":      this.domain.tcSelectedRow.rstatus,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -1975,7 +1976,7 @@ class TcDetailController extends TraceableConfigurationController {
             self.snUpperLevel = data.snUpperLevel;
 
             self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
-            self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete;
+            self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete && this.snUpperLevel.rstatus != 'D';
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
             self.gridCanEdit = self.userCanEditLower;
 
@@ -2062,7 +2063,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
-        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly() || this.isFromUIConfig;
+        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly() || this.isFromUIConfig || upperLevelData.rstatus == "D";
         // $('#upperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isUpperCommentReadOnly());
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
@@ -3517,7 +3518,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
-        this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete;
+        this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete && this.domain.tcSelectedRow.rstatus != 'D';
         this.gridCanEdit = this.userCanEditLower;
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
         this.getTcLowerLevelList().then(() => {
@@ -4091,8 +4092,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.createIndependentTc();
     }
 
-    createIndependentTc() {
-        if (!this.validateCreateTcData()) {
+    createIndependentTc(reactivate = false) {
+        if (!reactivate && !this.validateCreateTcData()) {
             return;
         }
         if (this.newTcRecord.workOrder) {
@@ -4143,27 +4144,35 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
             } else {
-                if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
-                    this.domain.partNumberList = [];
-                    this.domain.partList = [];
-                    this.domain.tcSelectedRow = data.snUpperLevelList[0];
+                if (reactivate) {
                     this.domain.tcList = this.domain.tcList ? this.domain.tcList : [];
-                    this.domain.tcList.push(this.domain.tcSelectedRow);
-                    this.domain.currentGridResults = this.domain.currentGridResults ? this.domain.currentGridResults : [];
-                    this.domain.currentGridResults.push(this.domain.tcSelectedRow);
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                    this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
-                    this.domain.partList.push({
-                        "partNo":   data.snUpperLevelList[0].ulPartNumber,
-                        "ulsn":     data.snUpperLevelList[0].ulsn,
-                        "ulRev":    data.snUpperLevelList[0].ulRev,
-                        "partDesc": data.snUpperLevelList[0].partDescription
-                    });
-                    this.$timeout(() => {
-                        this.$state.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
-                    }, 0);
+                    this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
+                    this.loadChangedTcRecord();
+                } else {
+                    if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
+                        this.domain.partNumberList = [];
+                        this.domain.partList = [];
+                        this.domain.tcSelectedRow = data.snUpperLevelList[0];
+                        this.domain.tcList = this.domain.tcList ? this.domain.tcList : [];
+                        this.domain.tcList.push(this.domain.tcSelectedRow);
+                        this.domain.currentGridResults = this.domain.currentGridResults ? this.domain.currentGridResults : [];
+                        this.domain.currentGridResults.push(this.domain.tcSelectedRow);
+                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                        this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
+                        this.domain.partList.push({
+                            "partNo":   data.snUpperLevelList[0].ulPartNumber,
+                            "ulsn":     data.snUpperLevelList[0].ulsn,
+                            "ulRev":    data.snUpperLevelList[0].ulRev,
+                            "partDesc": data.snUpperLevelList[0].partDescription
+                        });
+                        this.$timeout(() => {
+                            this.$state.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
+                        }, 0);
+                    }
+                    angular.element('#tcCreateModal').modal('hide');
                 }
-                angular.element('#tcCreateModal').modal('hide');
             }
         });
     }
@@ -4403,7 +4412,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    getItemMasterRecordData(forModifyKeyData = false) {
+    getItemMasterRecordData(forModifyKeyData = false, recordCreate = false) {
         if (!forModifyKeyData && this.newTcRecord.ulPartNumber) {
             let params = {
                 "partNumber":   this.newTcRecord.ulPartNumber,
@@ -4414,6 +4423,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.itemMasterRec = data.data.itemMaster;
                     if (this.snSetupObj.revFromBomRecv == 'R') {
                         this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
+                    }
+                    if (recordCreate) {
+                        this.createIndependentTc(true);
                     }
                 }
             });
@@ -4596,7 +4608,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     isUpperCommentReadOnly() {
-        return this.isUpperAttachReadOnly() || this.lockUlConfigCmnt(this.configurationComplete);
+        return this.isUpperAttachReadOnly() || this.lockUlConfigCmnt(this.configurationComplete) || (!this.snUpperLevel || this.snUpperLevel.rstatus == 'D');
     }
 
     getEditorConfigForLowerComm() {
@@ -5325,7 +5337,8 @@ class TcDetailController extends TraceableConfigurationController {
                 "ulsn":                    this.snUpperLevel.ulsn,
                 "ulRev":                   this.snUpperLevel.ulRev,
                 "screenName":              this.name,
-                "businessUnit":            this.snUpperLevel.businessUnit
+                "businessUnit":            this.snUpperLevel.businessUnit,
+                "rStatus":                 this.domain.tcSelectedRow.rstatus
             };
             return this.tcDetailService.getSavedCustomElementDataForTraceableConfig(params).then(data => {
                 let message = data.message;
@@ -5335,7 +5348,7 @@ class TcDetailController extends TraceableConfigurationController {
                     if (data.customElementsData) {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
-                    this.tcLowerLevelList = data.lowerLevelList;
+                    this.tcLowerLevelList = data.lowerLevelList ? data.lowerLevelList : [];
                     this.tcLowerLevelList.forEach(row => {
                         row.id = this.nextId++;
                     });
@@ -6073,6 +6086,19 @@ class TcDetailController extends TraceableConfigurationController {
             this.gtLocationList = [];
             this.shelfLifeUpdateModalData.stockRoomLocation = null;
         }
+    }
+
+    reactivateTc() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_CONFIGURATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.newTcRecord = angular.copy(this.snUpperLevel);
+                    this.newTcRecord.reactivating = true;
+                    this.getItemMasterRecordData(false, true);
+                }
+            });
     }
 }
 
