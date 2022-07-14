@@ -584,6 +584,13 @@ import { ChEscalationListRequestDTO } from './dto/chEscalationListRequestDTO.mod
 import { ChEscalationListResponseDTO } from './dto/chEscalationListResponseDTO.model';
 import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO.model';
 import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
+import { AuditTrailRequestDTO } from './dto/auditTrailRequestDTO.model';
+import { AuditTrailResponseDTO } from './dto/auditTrailResponseDTO.model';
+import { ApqSubscriptionListResponseDTO } from './dto/apqSubscriptionListResponseDTO.model';
+import { ApqSubscriptionListRequestDTO } from './dto/apqSubscriptionListRequestDTO.model';
+import { ApqSubscriptionSaveUpdateResponseDTO } from './dto/apqSubscriptionSaveUpdateResponseDTO.model';
+import { ApqSubscriptionSaveUpdateRequestDTO } from './dto/apqSubscriptionSaveUpdateRequestDTO.model';
+import { ApqSubscriptionDeleteRequestDTO } from './dto/apqSubscriptionDeleteRequestDTO.model';
 import { ApqVoidDataRequestDTO } from './dto/apqVoidDataRequestDTO.model';
 import { ApqVoidDataResponseDTO } from './dto/apqVoidDataResponseDTO.model';
 import { ApqVoidRequestDTO } from './dto/apqVoidRequestDTO.model';
@@ -1810,7 +1817,7 @@ export class AngularDataService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(map(response => response.body));
+        return this.doPut<MemoResponseDTO>('getMemoText', params);
     }
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
@@ -2433,6 +2440,17 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
         return this.doPut<ResultDTO>('apq/voidApqDocument', params);
     }
 
+    getApqSubscriptionList(params: ApqSubscriptionListRequestDTO) {
+        return this.doPut<ApqSubscriptionListResponseDTO>('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params: ApqSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<ApqSubscriptionSaveUpdateResponseDTO>('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params: ApqSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteApqSubscriptionRelation', params);
+    }
     getFmeVoidList(params: FmeVoidDataRequestDTO) {
         return this.doPut<FmeVoidDataResponseDTO>('fme/getFmeVoidData', params);
     }
