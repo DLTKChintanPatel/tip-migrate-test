@@ -7,10 +7,12 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   imports: [
     FormsModule,
+    CommonModule,
     TipAttributeDirectivesModule,
     ReassigneeFindFormModule,
     TipInfoDrilldownModule,

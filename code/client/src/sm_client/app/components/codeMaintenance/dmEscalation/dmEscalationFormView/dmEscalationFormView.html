@@ -19,7 +19,7 @@
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                        <input type="date" class="form-control" [(ngModel)]="record.nextEscDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
+                        <input type="date" class="form-control" [ngModel]="record.nextEscDate | date: 'yyyy-MM-dd'" (ngModelChange)="record.nextEscDate = $event" (change)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly"
                         (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'f2bbf9c464c4830bc71cae33e06b7574114492fffbdc88cbd8ef615dbabadb10:2')" >
                     </div>
                 </div>
@@ -63,7 +63,7 @@
     
     
     <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
-    <tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="'DM_ESC'" [viewApprovalGroupOnly]="false" (onReassign)="approvalGroupFindFormGridClickOK($event)" ></tip-reassignee-find-form>
+    <tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="'DM_ESC'" [viewApprovalGroupOnly]="false" [parentScope]="this" ></tip-reassignee-find-form>
         
 </tip-code-maintenance-form-view>
 

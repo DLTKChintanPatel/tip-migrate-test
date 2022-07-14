@@ -54,6 +54,7 @@ export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEven
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.currentRecordIndex = 0;
         this.toggleBtn = 1;
     }
 

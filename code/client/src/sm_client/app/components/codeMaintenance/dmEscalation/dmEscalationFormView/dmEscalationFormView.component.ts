@@ -117,8 +117,8 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
         }
     }
 
-    approvalGroupFindFormGridClickOK(rows) {
-        this.record.lastEscLoginid = rows[0].loginId;
+    approvalGroupFindFormGridClickOK(newApprover) {
+        this.record.lastEscLoginid = newApprover;
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
 }
