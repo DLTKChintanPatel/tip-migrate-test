@@ -573,12 +573,52 @@ import { SupplierNameRequestDTO } from './dto/supplierNameRequestDTO.model';
 import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
 import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
 import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
+import { RskTypeListResponseDTO } from './dto/rskTypeListResponseDTO.model';
+import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
+import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
+import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { ChTypeListRequestDTO } from './dto/chTypeListRequestDTO.model';
+import { ChTypeListResponseDTO } from './dto/chTypeListResponseDTO.model';
+import { ChTypeRequestDTO } from './dto/chTypeRequestDTO.model';
+import { ChEscalationListRequestDTO } from './dto/chEscalationListRequestDTO.model';
+import { ChEscalationListResponseDTO } from './dto/chEscalationListResponseDTO.model';
+import { ChEscalationUpdateRequestDTO } from './dto/chEscalationUpdateRequestDTO.model';
+import { ChEscalationUpdateResponseDTO } from './dto/chEscalationUpdateResponseDTO.model';
+import { AuditTrailRequestDTO } from './dto/auditTrailRequestDTO.model';
+import { AuditTrailResponseDTO } from './dto/auditTrailResponseDTO.model';
+import { ApqSubscriptionListResponseDTO } from './dto/apqSubscriptionListResponseDTO.model';
+import { ApqSubscriptionListRequestDTO } from './dto/apqSubscriptionListRequestDTO.model';
+import { ApqSubscriptionSaveUpdateResponseDTO } from './dto/apqSubscriptionSaveUpdateResponseDTO.model';
+import { ApqSubscriptionSaveUpdateRequestDTO } from './dto/apqSubscriptionSaveUpdateRequestDTO.model';
+import { ApqSubscriptionDeleteRequestDTO } from './dto/apqSubscriptionDeleteRequestDTO.model';
+import { AdvProductQualityRequestDTO } from './dto/advProductQualityRequestDTO.model';
+import { AdvProductQualityResponseDTO } from './dto/advProductQualityResponseDTO.model';
+import { ApqAuxiliaryDataResponseDTO } from './dto/apqAuxiliaryDataResponseDTO.model';
+import { ApqCustomDataGetRequestDTO } from './dto/apqCustomDataGetRequestDTO.model';
+import { ApqCustomDataGetResponseDTO } from './dto/apqCustomDataGetResponseDTO.model';
+import { ApqCustomDataSaveRequestDTO } from './dto/apqCustomDataSaveRequestDTO.model';
+import { ApqProcessStatusRequestDTO } from './dto/apqProcessStatusRequestDTO.model';
+import { ApqTypeResponseDTO } from './dto/apqTypeResponseDTO.model';
+import { ApqTypeToRptTypeRelListResponseDTO } from './dto/apqTypeToRptTypeRelListResponseDTO.model';
+import { CustomElementActivationResponseDTO } from './dto/customElementActivationResponseDTO.model';
+import { CustomElementGetRequestDTO } from './dto/customElementGetRequestDTO.model';
+import { CustomElementGetResponseDTO } from './dto/customElementGetResponseDTO.model';
+import { CustomElementSaveResponseDTO } from './dto/customElementSaveResponseDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from './dto/enableCustomDataCaptureRequestDTO.model';
+import { ApqCreateOrUpdateResponseDTO } from './dto/apqCreateOrUpdateResponseDTO.model';
+import { ApqReverseRequestDTO } from './dto/apqReverseRequestDTO.model';
+import { ApqTypeRequestDTO } from './dto/apqTypeRequestDTO.model';
+import { ApqTypeHistResponseDTO } from './dto/apqTypeHistResponseDTO.model';
+import { ApqCreateOrUpdateRequestDTO } from './dto/apqCreateOrUpdateRequestDTO.model';
+import { ApqProcessReportListResponseDTO } from './dto/apqProcessReportListResponseDTO.model';
+import { ReassignApqRequestDTO } from './dto/reassignApqRequestDTO.model';
+import { ApqTaskPlanListRequestDTO } from './dto/apqTaskPlanListRequestDTO.model';
+import { ApqTaskPlanListResponseDTO } from './dto/apqTaskPlanListResponseDTO.model';
 import { GetDmEscalationListRequestDTO } from './dto/getDmEscalationListRequestDTO.model';
 import { GetDmEscalationListResponseDTO } from './dto/getDmEscalationListResponseDTO.model';
 import { UpdateDmEscalationRequestDTO } from './dto/updateDmEscalationRequestDTO.model';
 import { UpdateDmEscalationResponseDTO } from './dto/updateDmEscalationResponseDTO.model';
-
 
 @Injectable({
     providedIn: 'root',
@@ -1797,7 +1837,7 @@ export class AngularDataService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('getMemoText', params).pipe(map(response => response.body));
+        return this.doPut<MemoResponseDTO>('getMemoText', params);
     }
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
@@ -2391,13 +2431,116 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
     }
 
-    getDmEscalationList(params: GetDmEscalationListRequestDTO) {
+   getChTypes(params: ChTypeListRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypeList', params);
+    }
+
+    getChTypeList(params: ChTypeRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypes', params);
+    }
+
+    getChEscalationList(params: ChEscalationListRequestDTO) {
+        return this.doPut<ChEscalationListResponseDTO>('ch/getChEscalationList', params);
+    }
+
+    chEscalationUpdate(params: ChEscalationUpdateRequestDTO) {
+        return this.doPut<ChEscalationUpdateResponseDTO>('ch/chEscalationUpdate', params);
+    }
+getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
+        return this.doPut<RskTypeListResponseDTO>('rsk/getRskTypeListForEscRsk', params);
+    }
+
+    getRskListForEscRsk(params: RskListForEscRequestDTO) {
+        return this.doPut<RskListForEscResponseDTO>('rsk/getRskListForEscRsk', params);
+    }
+
+    saveRskEscalationData(params: SaveRskEscalationDataRequestDTO) {
+        return this.doPut<RskListForEscResponseDTO>('rsk/saveRskEscalationData', params);
+    }
+
+    getAuditTrail(params: AuditTrailRequestDTO) {
+        return this.doPut<AuditTrailResponseDTO>('getAuditTrail', params);
+    }
+
+    getApqSubscriptionList(params: ApqSubscriptionListRequestDTO) {
+        return this.doPut<ApqSubscriptionListResponseDTO>('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params: ApqSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<ApqSubscriptionSaveUpdateResponseDTO>('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params: ApqSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    getApqData(params: AdvProductQualityRequestDTO) {
+        return this.doPut<AdvProductQualityResponseDTO>('apq/getApqData', params);
+    }
+
+    getApqAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<ApqAuxiliaryDataResponseDTO>('apq/getApqAuxiliaryData', params);
+    }
+
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.doPut<CustomElementGetResponseDTO>('dataCapture/getAllElements', params);
+    }
+
+    getSavedCustomElementDataForApq(params: ApqCustomDataGetRequestDTO) {
+        return this.doPut<ApqCustomDataGetResponseDTO>('apq/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForApq(params: ApqCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('apq/dataCapture/saveData', params);
+    }
+
+    updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
+        return this.doPut<CustomElementActivationResponseDTO>('dataCapture/updateRecordsToElementsRelation', params);
+    }
+
+    getApqTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<ApqTypeResponseDTO>('apq/getApqTypesToCreate', params);
+    }
+
+    processToNextAPQStatus(params: ApqProcessStatusRequestDTO) {
+        return this.doPut<ApqCreateOrUpdateResponseDTO>('apq/processToNextStatus', params);
+    }
+
+    reverseApqRecord(params: ApqReverseRequestDTO) {
+        return this.doPut<ApqCreateOrUpdateResponseDTO>('apq/reverseApqRecord', params);
+    }
+
+    getApqTypeHist(params: ApqTypeRequestDTO) {
+        return this.doPut<ApqTypeHistResponseDTO>('apq/getApqTypeHist', params);
+    }
+
+    saveOrUpdateApqRecord(params: ApqCreateOrUpdateRequestDTO) {
+        return this.doPut<ApqCreateOrUpdateResponseDTO>('apq/createOrUpdate', params);
+    }
+
+    getApqProcessReportList(params: BaseRequestDTO) {
+        return this.doPut<ApqProcessReportListResponseDTO>('apq/getApqProcessReportList', params);
+    }
+
+    getApqTypeToRptTypeRelList(params: BaseRequestDTO) {
+        return this.doPut<ApqTypeToRptTypeRelListResponseDTO>('apq/getApqTypeToRptTypeRelList', params);
+    }
+
+    reassignApqRecord(params: ReassignApqRequestDTO) {
+        return this.doPut<ApqCreateOrUpdateResponseDTO>('apq/reassignApqRecord', params);
+    }
+
+    getApqTaskPlanList(params: ApqTaskPlanListRequestDTO) {
+        return this.doPut<ApqTaskPlanListResponseDTO>('apq/getApqTaskPlanList', params);
+    }
+ getDmEscalationList(params: GetDmEscalationListRequestDTO) {
         return this.doPut<GetDmEscalationListResponseDTO>('dm/getDmEscalationList', params);
     }
 
     updateDmEscalationRecord(params: UpdateDmEscalationRequestDTO) {
         return this.doPut<UpdateDmEscalationResponseDTO>('dm/updateDmEscalationRecord', params);
     }
+
 
 }
    

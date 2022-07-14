@@ -87,6 +87,7 @@ import { RepairModule } from "./repair/repair.module";
 import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 
 @NgModule({
@@ -179,8 +180,8 @@ import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
-    DmEscalationModule,
-  
+    ChEscalationModule,
+ DmEscalationModule,
   ],
   entryComponents: []
 })
