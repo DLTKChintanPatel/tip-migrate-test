@@ -10,7 +10,15 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import lodash from 'lodash';
+import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
     selector: 'fme-void-form-view',
@@ -28,6 +36,12 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    query: any;
+    criticalView: TipQaUiElement[];
+    lookUpUIElementById: any;
+    commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
     constructor(fmeVoidFormViewService: FmeVoidFormViewService, dataService: DataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -43,41 +57,17 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
+        this.initialize();
+    }
+
+    ngAfterViewInit(): void {
+        this.setMemoAndAttachment();
+        this.setEditorConfig();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    validationCheck() {
-        // Add your validations here
-        return false;
-    }
-
-    saveData() {
-        if (this.validationCheck()) {
-            return;
-        }
-        // Add your save data logic here
-
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-        this.codeMaintenanceFormViewComponent.changeRecordTo(record);
-        this.domain.clearFlags();
-    }
-
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
-    }
-
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -102,5 +92,291 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    initialize() {
+        if (this.domain) {
+            this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else {
+            this.query = {};
+        }
+        this.setMemoAndAttachment();
+        this.defaultUiFields();
+        let combinedArrayOfAllSection = [ this.criticalView ];
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        //this.assignUILayoutDataSources(this.criticalView);
+    }
+
+    setMemoAndAttachment() {
+        //this.getCommentsMemoText();
+        this.getVoidAttachmentSetting();
+    }
+
+    defaultUiFields () {
+        this.criticalView = [
+            {
+                "id":             "fmeNumber",
+                "elementType":    "input",
+                "displayLabelID": "FME_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      10,
+                "bindValue":      "fmenumber",
+                "helpdoc_key":    "FME_NUMBER"
+            },
+            {
+                "id":             "fmeType",
+                "elementType":    "input",
+                "displayLabelID": "FME_TYPE",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      10,
+                "bindValue":      "fmeType",
+                // "helpdoc_key":    "FME_TYPE"
+            },
+            {
+                "id":             "fmeStatus",
+                "elementType":    "input",
+                "displayLabelID": "FME_STATUS",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      3,
+                "bindValue":      "fmeStatus",
+                // "helpdoc_key":    "FME_STATUS"
+            },
+            {
+                "id":             "fmePn",
+                "elementType":    "input",
+                "displayLabelID": "PART_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      50,
+                "bindValue":      "fmePn",
+                "helpdoc_key":    "PART_NUMBER"
+            },
+            {
+                "id":             "fmePo",
+                "elementType":    "input",
+                "displayLabelID": "PO_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      20,
+                "bindValue":      "fmePo",
+                "helpdoc_key":    "PO_NUMBER"
+            },
+            {
+                "id":             "fmeSummary",
+                "elementType":    "input",
+                "displayLabelID": "SUMMARY",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      255,
+                "bindValue":      "fmeSummary",
+                "helpdoc_key":    "SUMMARY"
+            },
+            {
+                "id":             "fmeWhoResp",
+                "elementType":    "input",
+                "displayLabelID": "ASSIGNED_TO",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      10,
+                "bindValue":      "fmeWhoResp",
+                "helpdoc_key":    "ASSIGNED_TO"
+            },
+            {
+                "id":             "whoModified",
+                "elementType":    "input",
+                "displayLabelID": "REVISED_BY",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      10,
+                "bindValue":      "whoModified",
+                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+            },
+            {
+                "id":             "dateModified",
+                "elementType":    "input",
+                "displayLabelID": "DATE_REVISED",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "bindValue":      "dateModified",
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id":             "businessUnit",
+                "elementType":    "input",
+                "displayLabelID": "BUSINESS_UNIT",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.query,
+                "maxlength":      3,
+                "bindValue":      "businessUnit",
+                "helpdoc_key":    "BUSINESS_UNIT"
+            }
+        ];
+    }
+
+    confirmVoid() {
+        let warningMessage = this.vari[0].FME_VOID_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.getVoidAttachmentSetting();
+                    showModal('#voidCommentModal');
+                }
+            });
+    }
+
+    getVoidAttachmentSetting() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "FME",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    voidCommentCancel() {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+            .then(() => {
+                hideModal('#voidCommentModal');
+                this.query.voidComment = "";
+            })
+    }
+
+    voidCommentOK() {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+            .then(() => {
+                hideModal('#voidCommentModal');
+                this.doVoid();
+            });
+    }
+
+    removeCurrentRecord() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index >= 0) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+        if ( this.domain.originalGridData.length > 0 ) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else {
+            this.domain.currentRecordIndex = -1;
+            this.domain.currentSelectedRecord = {};
+            this.query = {};
+        }
+    }
+
+    changeSelectedRow() {
+        this.initialize();
+    }
+
+    doVoid() {
+        var self = this;
+        this.fmeVoidFormViewService.voidFme(this.query).subscribe( data=>{
+            if ( data.message ) {
+                let warningMessage = self.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if ( data.success ) {
+                    self.removeCurrentRecord();
+                    if (self.domain.currentRecordIndex > -1) {
+                        this.navigateToPage("fmevoidlist", null, true);
+                    } else {
+                        this.navigateToPage("fmevoidquery", null, true);
+                    }
+                }
+            }
+        });
+    }
+
+    navigateToPage(pageName, params, reloadPage) {
+        let pagePath = 'app.fmevoid.' + pageName;
+        if (reloadPage) {
+            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+        } else {
+            this.uiRouter.stateService.go(pagePath, params);
+        }
+    }
+
+    // getEditorConfig() {
+    //     let self = this;
+    //     let editorConfig = this.getDefaultHtmlEditorConfig();
+    //     editorConfig.height = 350;
+    //     editorConfig.readOnly = 'false';
+    //     editorConfig.bindingOptions = {
+    //         "value":    'vm.query.voidComment',
+    //         "readOnly": 'false',
+    //         "disabled": 'false'
+    //     };
+    //     return editorConfig;
+    // }
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            // let instance = e.component;
+            // let quillInstane = instance.getQuillInstance();
+            // quillInstane.on('text-change', (delta, oldDelta, source) => {
+            //     if (source == 'user') {
+            //         if (!this.memoLoading) {
+            //             this.commentsUpdated();
+            //         }
+            //     }
+            // });
+        }
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.query.voidAttachmentGrp = grp;
     }
 }

@@ -367,6 +367,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //APQ > APQ Void
   APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName",
 
+  //FME Void Grid
+  FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
+  FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

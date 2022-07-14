@@ -588,6 +588,9 @@ import { ApqVoidDataRequestDTO } from './dto/apqVoidDataRequestDTO.model';
 import { ApqVoidDataResponseDTO } from './dto/apqVoidDataResponseDTO.model';
 import { ApqVoidRequestDTO } from './dto/apqVoidRequestDTO.model';
 import { ResultDTO } from './dto/resultDTO.model';
+import { FmeVoidDataResponseDTO } from './dto/fmeVoidDataResponseDTO.model';
+import { FmeVoidDataRequestDTO } from './dto/fmeVoidDataRequestDTO.model';
+import { FmeVoidRequestDTO } from './dto/fmeVoidRequestDTO.model';
 
 
 @Injectable({
@@ -2428,6 +2431,14 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
     }
     voidApq(params: ApqVoidRequestDTO) {
         return this.doPut<ResultDTO>('apq/voidApqDocument', params);
+    }
+
+    getFmeVoidList(params: FmeVoidDataRequestDTO) {
+        return this.doPut<FmeVoidDataResponseDTO>('fme/getFmeVoidData', params);
+    }
+
+    voidFme(params: FmeVoidRequestDTO) {
+        return this.doPut<ResultDTO>('fme/voidFmeDocument', params);
     }
 
 }

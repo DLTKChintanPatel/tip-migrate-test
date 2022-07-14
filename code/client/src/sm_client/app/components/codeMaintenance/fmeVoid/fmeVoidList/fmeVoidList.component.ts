@@ -35,8 +35,8 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
         this.fmeVoidListService = fmeVoidListService;
 
         // Add your grid container and generic name.
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_VOID_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_VOID_GRID_GENERIC_NAME;
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_VOID_LIST_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_VOID_LIST_GENERIC_NAME;
 
         this.domain = fmeVoidDomain;
         this.dataService = dataService;
