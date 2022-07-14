@@ -346,19 +346,19 @@ function parsePropertyToTypescript({ name, type }, toImport) {
         toImport.push(type);
         tsType = type;
     }
-    return `    ${name}: ${tsType}${list ? '[]' : ''};`;
+    return `    ${name}?: ${tsType}${list ? '[]' : ''};`;
 }
 
 if (help) {
     console.log(`
-This is a tool to generate a typescript interface from a java class file for the project tiptech. It will expect the src class information. If that class depends on other tiptech class, then the tool will try to recursively process those classes as well. After execution, all the additional logs will be overwritten in log.txt.
+This is a tool to generate a typescript interface from a java class file for the project tiptech. It will expect the src class information. If that class depends on other tiptech classes, then the tool will try to recursively process those classes as well. After execution, all the additional logs will be overwritten in log.txt.
 
 The parameters are-
         
         'src=' The root directory of the server side code base. Required.
-        'class=' The java class (name) which needs to me converted. Required.
+        'class=' The java class (name) which needs to be converted. Required.
         'pkg=' The package name of the java class. Required.
-        'preview' Whether you want to preview the classes first. If provided then it will create those files under preview folder. Otherwise, it will create the files under dataservice folder.
+        'preview' Whether you want to preview the classes first. If provided then it will create those files under the preview folder. Otherwise, it will create the files under the dataservice folder.
         'clear-preview' If provided, then the tool will delete the preview folder first. Only effective if --preview exists.
         'help' If provided, then will ignore everything and will only show this help info.
     `)
