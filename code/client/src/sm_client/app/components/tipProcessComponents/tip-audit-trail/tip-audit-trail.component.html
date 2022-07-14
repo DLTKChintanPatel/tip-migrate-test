@@ -1,0 +1,48 @@
+<div #auditTrailGrid class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>
+            </div>
+            <div class="modal-body">
+                {{auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" *ngFor="let item of allAuditTrails; let i = index">
+                        <div class="panel panel-default panel-border" id="panel1{{i}}">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{vari[0][auditTrailGridHeaders[i]]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tip-grid-angular
+                                        #auditGrid
+                                        [gridContainer]="auditTrailGridContainers[i]"
+                                        [gridConfig]="auditTrailGridConfigs[i]"
+                                        [results]="auditTrailGridData[i]"
+                                        [lang]="vari[0]"
+                                    ></tip-grid-angular>
+                                    <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[i]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vari[0][memo.caption]}}</label>
+                                                    <div id="{{memo.fieldName}}" name="none" [value]="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
+                                                    <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"></tip-attachment-bar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
