@@ -26,6 +26,7 @@ powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess
 powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace 'offlineAuditFallback.html', '/TipQAWeb/views/offlineAuditFallback.html'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
 powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace '/app/components/ipInspect/offlineIpInspect/offlineIpInspectFallback.html', '/TipQAWeb/views/offlineIpInspectFallback.html'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
 powershell -command "& {(Get-Content .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.html)  | ForEach-Object { $_ -replace 'assets', 'TipQAWeb/views/assets'} | Set-Content .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.html}"
+powershell -command "& {(Get-Content .\src\sm_client\app\common\dataservice\dataService.js)  | ForEach-Object { $_ -replace 'this.serverIpAddress = ''http://localhost:8080'';', 'this.serverIpAddress = '''';'} | Set-Content .\src\sm_client\app\common\dataservice\dataService.js}"
 
 REM Build!
 del /Q .\product\*
