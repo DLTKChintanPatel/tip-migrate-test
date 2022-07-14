@@ -3594,7 +3594,7 @@ public class CustomDataCaptureService {
         response.setCustomElementsData(upperLevelCustomData);
 
         // Lower level Custom Data
-        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn()));
+        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn(), request.getrStatus()));
         List<LowerLevelResponseDTO> lowerLevelList = tcGetResponseDTO.getLowerConfigurationList();
         if (lowerLevelList != null) {
             setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);
