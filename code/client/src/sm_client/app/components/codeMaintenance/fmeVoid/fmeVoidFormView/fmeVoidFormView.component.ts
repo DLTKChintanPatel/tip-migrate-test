@@ -56,7 +56,7 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
-        this.initialize();
+        this.initializeUi();
     }
 
     ngAfterViewInit(): void {
@@ -91,10 +91,10 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     recordChanged(query: any) {
         this.query = query;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(query) && !this.domain.isNewRecord());
-        this.initialize();
+        this.initializeUi();
     }
 
-    initialize() {
+    initializeUi() {
         if (this.domain) {
             this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -316,7 +316,7 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     }
 
     changeSelectedRow() {
-        this.initialize();
+        this.initializeUi();
     }
 
     doVoid() {

@@ -50,14 +50,14 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
         super.onInit();
         this.query = this.newQuery();
         this.query.fmeStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
+        this.initializeUi();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    initialize() {
+    initializeUi() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
@@ -184,13 +184,13 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     clearQuery() {
         this.query = this.newQuery();
         this.query.fmeStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
+        this.initializeUi();
     }
 
     allOpenFMEStatus(element) {
         this.query.fmeStatus = this.query.statusList.map(item => item.id);
         let index = this.query.fmeStatus.indexOf('CLS');
-        this.query.fmeStatus.splice(index, 1);
+       this.query.fmeStatus.splice(index, 1);
     }
 
     clearFMEStatus(element) {
