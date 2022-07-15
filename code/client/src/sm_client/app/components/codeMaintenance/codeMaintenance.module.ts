@@ -89,7 +89,12 @@ import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorit
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
-
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
+import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { KeyWordModule } from "./keyWord/keyWord.module";
+import { AssetStatusModule } from "./assetStatus/assetStatus.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -181,7 +186,13 @@ import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
     ChEscalationModule,
- DmEscalationModule,
+    DmEscalationModule,
+    DispositionCodeModule,
+    SupplierStatusModule,
+    KeyWordModule,
+    AssetStatusModule,
+ApqVoidModule,
+FmeVoidModule,
   ],
   entryComponents: []
 })

@@ -4,6 +4,7 @@ export class GDispCodes {
     disLongDesc?: string;
     mrpDisCode?: string;
     forceFailChain?: string;
+    RStatus?: string;
     businessUnit?: string;
     forcePopupComplete?: string;
     promptForConfigUpdate?: string;

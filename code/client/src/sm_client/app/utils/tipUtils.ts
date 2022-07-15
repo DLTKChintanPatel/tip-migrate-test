@@ -23,3 +23,16 @@ export function getRestrictSupplierParamInfoObj(self, supplier, siteCode, suppli
     supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
     return supplierParamObj;
 }
+
+// FOR SFE
+export function buildfailedOpCode(currRec) {
+    let rec = {
+        "stepOrder":         currRec.stepOrder,
+        "stepOrderDesc":     currRec.stepOrderDesc,
+        "operationCode":     currRec.operationCode,
+        "operationCodeDesc": currRec.operationCodeDesc,
+        "stepOrderSub":      currRec.stepOrderSub,
+        "serialList":        []
+    };
+    return rec;
+}

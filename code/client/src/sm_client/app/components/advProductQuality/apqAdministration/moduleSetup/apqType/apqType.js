@@ -1,4 +1,4 @@
-// LINT_TAG F219177AE54E05F55AA59DD73ABAD5DC1CDC3BFE598D9E98D1EC88DC047BF05A
+// LINT_TAG 6521D6708B62908FB11C8B5C11784820B275A94470209B224A9D17322242BFD5
 'use strict';
 
 import angular from 'angular';
@@ -10,7 +10,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import apqTypeService from './apqType.svc';
-import apqTypeDomain from './apqType.domain';
+import { ApqTypeDomain } from './apqType.domain';
 import apqTypeComponent from './apqType.component';
 import apqTypeList from './apqTypeList/apqTypeList';
 import apqTypeActivation from './apqTypeActivation/apqTypeActivation';
@@ -51,7 +51,7 @@ let apqType = angular.module('app.apqType', [
             });
     })
     .directive('apqtype', apqTypeComponent)
-    .factory('apqTypeDomain', apqTypeDomain.factory)
+    .factory('apqTypeDomain', ApqTypeDomain)
     .factory('apqTypeService', apqTypeService.factory);
 
 export default apqType;
