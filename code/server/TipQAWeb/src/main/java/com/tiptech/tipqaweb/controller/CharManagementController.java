@@ -1,18 +1,38 @@
-// LINT_TAG B1184E32CD81FB1DE9F5A2FC1E88C4012F938B37A1E8B6E3DF415E2A597752EB
+// LINT_TAG 687A66CF3D2A31A5A421F778B8A89E90667E4D2275CD8A52B99F487910928726
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CharManagementAllBubblesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.CharManagementActivePartNumRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementActivePartNumRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
+import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
+import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
+import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ServerIpResponseDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.*;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController(value = "CharManagementController")
@@ -156,6 +176,21 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.getCharManagementAllBubbleList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getServerIp", method = RequestMethod.PUT)
+    public ServerIpResponseDTO getServerIp(@RequestBody BaseRequestDTO request) {
+        ServerIpResponseDTO response = new ServerIpResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getServerIp();
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -1,4 +1,4 @@
-// LINT_TAG 10977EBC50FED99CFFC7C9FD2E94962E6C1F04A238D2A40FCCD1B71F6CC4922C
+// LINT_TAG 9D2DB9DAD97D9CED5B1DF9EAED3D9AE5B7F3583283AAEA8431D5DB6FD5674CE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2402,7 +2402,6 @@ public class InterfaceToTipQaDataService {
             if(stgProjects != null) {
                 agentRecordProcessCount = stgProjects.size();
             }
-            List<String> projectList = new ArrayList<>();
             for (StgProject stgProject : stgProjects) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -2440,10 +2439,7 @@ public class InterfaceToTipQaDataService {
 
                     Boolean saveResult = false;
                     try {
-                        if (!projectList.contains(stgProject.getProject())) {
-                            projectList.add(stgProject.getProject());
-                            saveResult = stgProjectDAO.saveOrUpdateProject(project);
-                        }
+                        saveResult = stgProjectDAO.saveOrUpdateProject(project);
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
                         logger.error(ex);
