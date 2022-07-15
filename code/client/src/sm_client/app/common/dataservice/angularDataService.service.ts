@@ -592,7 +592,8 @@ import { ApqSubscriptionListRequestDTO } from './dto/apqSubscriptionListRequestD
 import { ApqSubscriptionSaveUpdateResponseDTO } from './dto/apqSubscriptionSaveUpdateResponseDTO.model';
 import { ApqSubscriptionSaveUpdateRequestDTO } from './dto/apqSubscriptionSaveUpdateRequestDTO.model';
 import { ApqSubscriptionDeleteRequestDTO } from './dto/apqSubscriptionDeleteRequestDTO.model';
-
+import { ContractListRequestDTO } from './dto/contractListRequestDTO.model';
+import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2446,6 +2447,10 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
 
     deleteApqSubscriptionRelation(params: ApqSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    getContractList(params: ContractListRequestDTO) {
+        return this.doPut<ContractListResponseDTO>('ncGeneral/getContractList', params);
     }
 
 }

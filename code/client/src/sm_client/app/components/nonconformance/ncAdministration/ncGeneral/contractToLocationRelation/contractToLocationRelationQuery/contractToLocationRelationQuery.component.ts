@@ -11,6 +11,9 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { ContractListRequestDTO } from '../../../../../../common/dataservice/dto/ContractListRequestDTO.model';
+import lodash from 'lodash';
+import { ContractFindFormComponent } from '../../../../../common/findFormAngular/contractFindForm/contractFindForm.component'; 
 
 @Component({
 	selector: 'contract-to-location-relation-query',
@@ -26,6 +29,7 @@ export class ContractToLocationRelationQuery extends BaseComponentController imp
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(contractToLocationRelationQueryService: ContractToLocationRelationQueryService, dataService: DataService, 
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -47,11 +51,34 @@ export class ContractToLocationRelationQuery extends BaseComponentController imp
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
+    queryContract() {
+        let params : ContractListRequestDTO = {
+            contract:     this.domain.queryData.contract,
+            businessUnit: this.userData.businessUnit,
+            queryLbu:     this.domain.queryData.usingChildren
+        }
 
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        this.contractToLocationRelationQueryService.getContractList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = lodash.get(data, 'contractList', []);
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+    openContractFindForm() {
+        this.contractFindFormComponent.showFindForm();
+    }
+
+    contractFindFormOkClicked(rows) {
+        this.domain.queryData.contract = rows[0].contract;
     }
 
 }

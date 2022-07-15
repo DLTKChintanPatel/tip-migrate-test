@@ -4,7 +4,7 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmptyModel.model';
+import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
@@ -14,14 +14,14 @@ export type ContractToLocationRelationDomainEventTypes = DomainEventTypes;
 @Injectable({
   providedIn: 'root',
 })
-export class ContractToLocationRelationDomain extends EventQueueService<ContractToLocationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ContractToLocationRelationDomainEventTypes> {
+export class ContractToLocationRelationDomain extends EventQueueService<ContractToLocationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (NcGeneralContractDataDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: NcGeneralContractDataDTO;
+    originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -55,7 +55,8 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false
+            usingChildren: false,
+            contract: ''
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -84,15 +85,15 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: NcGeneralContractDataDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: NcGeneralContractDataDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: NcGeneralContractDataDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -162,7 +163,8 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
+            contract: ''
         };
     }
 
