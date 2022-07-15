@@ -649,6 +649,10 @@ import { RecordLockingRequestDTO } from './dto/recordLockingRequestDTO.model';
 import { RecordLockingResponseDTO } from './dto/recordLockingResponseDTO.model';
 import { ApqDeleteRequestDTO } from './dto/apqDeleteRequestDTO.model';
 import { RecordLockStatusDTO } from './dto/recordLockStatusDTO.model';
+import { SupplierStatusCodesListResponseDTO } from './dto/supplierStatusCodesListResponseDTO.model';
+import { SupplierStatusCreateRequestDTO } from './dto/supplierStatusCreateRequestDTO.model';
+import { SupplierStatusCodeUpdateRequestDTO } from './dto/supplierStatusCodeUpdateRequestDTO.model';
+import { AssetStatusResponseDTO } from './dto/assetStatusResponseDTO.model';
 import { ApqVoidDataRequestDTO } from './dto/apqVoidDataRequestDTO.model';
 import { ApqVoidDataResponseDTO } from './dto/apqVoidDataResponseDTO.model';
 import { ApqVoidRequestDTO } from './dto/apqVoidRequestDTO.model';
@@ -656,7 +660,6 @@ import { ResultDTO } from './dto/resultDTO.model';
 import { FmeVoidDataResponseDTO } from './dto/fmeVoidDataResponseDTO.model';
 import { FmeVoidDataRequestDTO } from './dto/fmeVoidDataRequestDTO.model';
 import { FmeVoidRequestDTO } from './dto/fmeVoidRequestDTO.model';
-
 @Injectable({
     providedIn: 'root',
 })
@@ -2713,6 +2716,42 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteApq(params: ApqDeleteRequestDTO) {
         return this.doPut<BaseDTO>('apq/delete', params);
+    }
+
+    getSupplierStatusList(params : CodeRequestDTO) {
+        return this.doPut<SupplierStatusCodesListResponseDTO>('configuration/supplierStatus/list', params);
+    }
+
+    createSupplierStatus(params : SupplierStatusCreateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/create', params);
+    }
+
+    updateSupplierStatus(params : SupplierStatusCodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/update', params);
+    }
+
+    reactivateSupplierStatus(params : SupplierStatusCodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/reactivate', params);
+    }
+
+    deleteSupplierStatus(params : SupplierStatusCodeUpdateRequestDTO) {
+        return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/delete', params);
+    }
+
+    deleteOrReactivateKeywordRecord(params : KeywordRequestDTO ) {
+        return this.doPut<KeywordResponseDTO>('dm/deleteKeywordRecord', params);
+    }
+
+    saveKeywodFormView(params : KeywordRequestDTO ) {
+        return this.doPut<KeywordResponseDTO>('dm/updateKeyword', params);
+    }
+
+    saveUpdateAssetStatus(params : AssetStatusRequestDTO) {
+        return this.doPut<AssetStatusResponseDTO>('cm/saveOrUpdateAssetStatusQueryScreen', params);
+    }
+
+    deleteAssetStatus(params : AssetStatusRequestDTO ) {
+        return this.doPut<AssetStatusResponseDTO>("cm/deleteAssetStatusQueryScreen", params);
     }
 }
    

@@ -386,6 +386,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Escalation grid
   CM_ESCALATION_GRID_CONTAINER = "ncEscalationGridContainer",
   CM_ESCALATION_GRID_GENERIC_NAME = "ncEscalationGridGenericName",
+
+  // SM > Supplier Status
+  SUPPLIER_STATUS_GRID_CONTAINER = "supplierStatusListGridGenericName",
+  SUPPLIER_STATUS_GRID_GENERIC_NAME = "supplierStatusListGridContainer",
+
+  // DM KEYWORD
+  KEY_WORD_GRID_CONTAINER = "keywordListGridGenericName",
+  KEY_WORD_GRID_GENERIC_NAME = "keywordListGridContainer",
+
+  // GT asset status
+  ASSET_STATUS_GRID_CONTAINER = "assetStatusListGenericName",
+  ASSET_STATUS_GRID_GENERIC_NAME = "assetStatusGridContainer",
 }
 
 export enum MESSAGE_DIALOG_BOX {
