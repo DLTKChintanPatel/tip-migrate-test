@@ -1,4 +1,4 @@
-// LINT_TAG 3AB55788467AE88CF6BB0DF2E211191D3F617260C375BE3AA08A1282425E43D4
+// LINT_TAG C4B7369E049B72424F4FAF78794BB7B7FF31818F54CCB89BDD7BB6580A97EF89
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -90,7 +90,7 @@ import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
-import './codeMaintenance/dmEscalation/dmEscalation';
+import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
@@ -309,7 +309,7 @@ export default angular.module('app.components', [
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
     'app.dmtaskplantemplate',
-    'app.dmescalation',
+    // 'app.dmescalation',
     'app.dmvoiddocument',
     'app.approvalgroup',
     'app.ipglobalparams',

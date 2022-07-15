@@ -88,6 +88,7 @@ import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 
@@ -176,12 +177,13 @@ import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
-  RiSkipLotGeneralModule,
-  RepairModule,
+    RiSkipLotGeneralModule,
+    RepairModule,
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
     ChEscalationModule,
+ DmEscalationModule,
 ApqVoidModule,
 FmeVoidModule,
   ],
