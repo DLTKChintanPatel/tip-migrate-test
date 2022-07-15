@@ -400,6 +400,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 600, 600))]]></imageExpression>
 				<reportElement positionType="Float" x="267" y="55" width="218" height="35" isRemoveLineWhenBlank="true" uuid="cc61654b-d341-4d85-97ba-9db13806b736">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[!$F{workOrder}.equals("-")]]></printWhenExpression>
 				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{workOrder}]]></jr:codeExpression>

@@ -1,4 +1,4 @@
-// LINT_TAG EF438D0991F1FD914F2D4C6ACFB80267AAE8AD93DD1D679448CF11D2C83B5611
+// LINT_TAG E7DB9BA59BE7F8BAF9E97FE3F2B49C95F74346CD30C260C808C78ECE6DF514BD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -408,9 +408,9 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setRevisedBy(req.getLoginId());
                     inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
-                    BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes");
+                    BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes", "workOrder");
                     if(transactionInRecord != null) {
-                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn");
+                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn", "workOrder");
                     }
                     transactionRecord.setInventoryStatus(req.getInventoryStatus());
                     transactionRecord.setRevisedBy(req.getLoginId());
@@ -743,7 +743,7 @@ public class TemperatureControlledMaterialService {
                     }
 
                     TcmTransaction transactionOutRecord = new TcmTransaction();
-                    BeanUtils.copyProperties(inventoryRecord, transactionOutRecord, "transactionSn");
+                    BeanUtils.copyProperties(inventoryRecord, transactionOutRecord, "transactionSn", "workOrder");
                     if(req.isFromAPI()) {
                         transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
                                 ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L), buList);
@@ -758,7 +758,7 @@ public class TemperatureControlledMaterialService {
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
 
                     TcmTransaction transactionRecord = new TcmTransaction();
-                    BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn");
+                    BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn", "workOrder");
                     transactionRecord.setRoomTemperatureExpirationDate(null);
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
@@ -909,11 +909,11 @@ public class TemperatureControlledMaterialService {
                 return response;
             }
             if(isNull(req.getInventory().getTcmTransaction()) || isNullorEmpty(req.getInventory().getTcmTransaction().getInventoryItemNumber())) {
-                BeanUtils.copyProperties(req.getInventory(), transactionOutRecord);
+                BeanUtils.copyProperties(req.getInventory(), transactionOutRecord, "workOrder");
             }
             //BeanUtils.copyProperties(req.getInventory(), inventoryRecord);
             if (req.getInventory().getTcmTransaction() != null) {
-                BeanUtils.copyProperties(req.getInventory().getTcmTransaction(), transactionOutRecord);
+                BeanUtils.copyProperties(req.getInventory().getTcmTransaction(), transactionOutRecord, "workOrder");
             }
         }
 
@@ -931,8 +931,8 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
 
                 TcmTransaction newTransactionOut = new TcmTransaction();
-                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut, "transactionSn");
-                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut, "transactionSn");
+                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut, "transactionSn", "workOrder");
+                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut, "transactionSn", "workOrder");
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                 newTransactionOut.setTransactionSn(zNextIdTransactionSn.getNextId());
                 newInventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());

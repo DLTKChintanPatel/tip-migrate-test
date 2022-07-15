@@ -1,4 +1,4 @@
-// LINT_TAG 27C27CA7CF31CC42021C9B078369C13F5C72B9B665FAEA1900447391171B6FD3
+// LINT_TAG FF0370AB291D84CF39083EAEC9B0EFA9F4E7FC1C77F277885F343EF0B608AC8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2246,7 +2246,7 @@ public class TCMInventoryMasterService {
     }
     public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
         TcmTransaction transactionRecord = new TcmTransaction();
-        BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
+        BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn", "workOrder");
         transactionRecord.setRevisedBy(userInfo.getLoginId());
         transactionRecord.setDateRevised(curDate);
         Calendar roomTemperatureExpirationDate = Calendar.getInstance();
