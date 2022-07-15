@@ -1,4 +1,4 @@
-// LINT_TAG D2C5C2E0B921098CA728006CC03627ACA80DC5630289B238862BBB03419A4A2A
+// LINT_TAG 5F273523906F32A755402116B1AC2917D92AAA3A2110C2AD218F767331C451F4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1211,6 +1211,7 @@ class TcDetailController extends TraceableConfigurationController {
                                                 options.data.temperatureControlledItem = data.itemMaster.temperatureControlledItem;
                                                 options.data.suppressMatAllocToHost = data.itemMaster.suppressMatAllocToHost;
                                                 options.data.treatInventoryAsSingleItem = data.itemMaster.treatInventoryAsSingleItem;
+                                                options.data.lifeCycleDuration = data.itemMaster.lifeCycleDuration;
                                                 // let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
                                                 // let i = dataGrid.getRowIndexByKey(options.key );
                                                 // dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
@@ -3714,6 +3715,7 @@ class TcDetailController extends TraceableConfigurationController {
                 data.temperatureControlledItem = selectedRows[0].temperatureControlledItem;
                 data.suppressMatAllocToHost = selectedRows[0].suppressMatAllocToHost;
                 data.treatInventoryAsSingleItem = selectedRows[0].treatInventoryAsSingleItem;
+                data.lifeCycleDuration = selectedRows[0].lifeCycleDuration;
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
                 this.lowerLevelPartNumberEditingStart = true;
