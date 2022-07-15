@@ -1,4 +1,4 @@
-// LINT_TAG 16756B1D796DB9C7FDB6F1448716E52BDB376174D42FB13125C9C3E345F62B87
+// LINT_TAG DCE3D3DAFDCE4BAE315C0746A17E2604B453E36402DCC1642E208DD63840DF59
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,6 @@ import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import dispositionCode from './dispositionCode/dispositionCode';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -67,7 +66,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     messageDialogBox.name,
     supplierStatus.name,
     specificInstruction.name,
-    dispositionCode.name,
     // taskCode.name,
     customerMaster.name,
     // processCode.name,

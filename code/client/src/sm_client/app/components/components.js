@@ -17,7 +17,6 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
@@ -182,7 +181,7 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
-import './advProductQuality/advProductQuality';
+// import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
@@ -237,7 +236,6 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
     // 'dayofweek',
-    'app.ncescalation',
     'app.caescalation',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
@@ -399,7 +397,7 @@ export default angular.module('app.components', [
     // "rifaireport",
     "app.rifaireport",
     testInspection.name,
-    'app.advproductquality',
+    // 'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
     aqpReports.name,

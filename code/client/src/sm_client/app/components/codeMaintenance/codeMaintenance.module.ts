@@ -89,6 +89,7 @@ import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorit
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 
@@ -183,7 +184,8 @@ import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
     ChEscalationModule,
- DmEscalationModule,
+    DmEscalationModule,
+    DispositionCodeModule,
 ApqVoidModule,
 FmeVoidModule,
   ],

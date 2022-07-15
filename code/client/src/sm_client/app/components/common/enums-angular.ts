@@ -371,11 +371,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
   FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName",
 
-
   //DM > DM Escalation
   DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
    DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
 
+  //NC Disposition Code Grid
+  NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer",
+  NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName",
+
+  // NC Escalation grid
+  NC_ESCALATION_GRID_CONTAINER = "ncEscalationGridContainer",
+  NC_ESCALATION_GRID_GENERIC_NAME = "ncEscalationGridGenericName",
+
+  // CM Escalation grid
+  CM_ESCALATION_GRID_CONTAINER = "ncEscalationGridContainer",
+  CM_ESCALATION_GRID_GENERIC_NAME = "ncEscalationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
