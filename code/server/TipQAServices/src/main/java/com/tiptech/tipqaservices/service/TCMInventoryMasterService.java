@@ -1,4 +1,4 @@
-// LINT_TAG 27C27CA7CF31CC42021C9B078369C13F5C72B9B665FAEA1900447391171B6FD3
+// LINT_TAG 1E8CC12D404CB08534F7FF549E2ED5828BC702EA05EA6E0A489628D91346E565
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1600,6 +1600,10 @@ public class TCMInventoryMasterService {
     }
 
     public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active, String businessUnit) {
+        return getMaterialInfo(transactionId, active, businessUnit, "");
+    }
+
+    public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active, String businessUnit, String transactionType) {
         StringJoiner sql = new StringJoiner(" ");
 
         sql.add("SELECT")
@@ -1612,7 +1616,7 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.LOT_CODE,")
                 .add("TCM_TRANSACTION.CONTAINER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
-                .add("TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
+                .add("WorkOrder".equals(transactionType) ? "TCM_TRANSACTION.REMAINING_ROOM_MINUTES," : "TCM_INVENTORY.REMAINING_ROOM_MINUTES,")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER");
                 
         sql.add("FROM TCM_TRANSACTION");
@@ -2033,7 +2037,7 @@ public class TCMInventoryMasterService {
 
         MaterialLabel label = new MaterialLabel();
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()), 
-                request.getBusinessUnit());
+                request.getBusinessUnit(), request.getTransactionType());
         label.setLotCode(materialLabelInfo.getLotCode());
 
         if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
