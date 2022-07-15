@@ -2,6 +2,7 @@ import DataService from './dataservice/dataService';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 
 import PartGroupDomain from '../components/codeMaintenance/partGroup/partGroup.domain';
+import { NotificationService } from './notification/notification.svc';
 
 
 export const rootScopeProvider = {
@@ -20,13 +21,14 @@ export function getService <T> (serviceName: string, service: T) {
 
 export const dataServiceProvider = getService('dataService', DataService);
 export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
+export const notificationServiceProvider = getService('notificationService', NotificationService);
 
 export const partGroupDomainServiceProvider = getService('partgroupdomain', PartGroupDomain);
 
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
-export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceProvider]
+export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceProvider, notificationServiceProvider]
 
 // this list will contain the angular services that are screen-specific
 // but used by several other components outside the scope of the screen-specific module.

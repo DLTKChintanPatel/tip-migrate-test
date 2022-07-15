@@ -359,3 +359,8 @@ export function getAllSortOptions(dataGrid) {
     }
     return sortOptions;
 }
+
+export function gridGetSelectedRowsDataAll ( containerName ) {
+    // $log.info( 'gridGetSelectedRowsDataAll :' + getGridInstance( containerName ).getSelectedRowsData() );
+    return getGridInstance( containerName ).getSelectedRowsData();
+}

@@ -9,6 +9,9 @@ import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.mo
 import { NcVoidModule } from "./ncVoid/ncVoid.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
+import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
+import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
+import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 
 
 @NgModule({
@@ -22,6 +25,9 @@ import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskA
     NcVoidModule,
     ReceivingInspectionModule,
     RskAdministrationModule,
+    NcEscalationModule,
+    ChangeManagementModule,
+    AdvProductQualityModule,
   ],
   entryComponents: []
 })

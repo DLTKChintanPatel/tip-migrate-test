@@ -98,11 +98,11 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         }
         this.toggleBtn = 1;
         this.selectedRows = [];
-        this.clearFields();
         this.getMRUItems();
     }
-
+    
     ngAfterViewInit() {
+        this.clearFields();
         this.statusCodeList = [];
         this.statusCodeGridConfig = this.getStatusCodeGridConfig();
         this.getAssetStatusList();

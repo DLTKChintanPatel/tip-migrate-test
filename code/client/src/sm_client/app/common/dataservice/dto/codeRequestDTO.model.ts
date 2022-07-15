@@ -11,5 +11,5 @@ export interface CodeRequestDTO extends BaseRequestDTO {
     appliesToPart?: string;
     appliesToCommodity?: string;
     mrp?: string;
-    rstatus?: string; // use in SM > Qualitative Indicator
+    rstatus?: string; // use in SM > Qualitative Indicator , Supplier Status , Supplier Type
 }

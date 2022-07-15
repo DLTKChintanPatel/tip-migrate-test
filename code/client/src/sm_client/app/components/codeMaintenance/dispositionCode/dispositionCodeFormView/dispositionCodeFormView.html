@@ -1,113 +1,120 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
-                <input type="text" maxlength="3" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase"
-                ng-model="vm.record.disCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION_CODE, 'Disposition_Code', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:0')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
-                class="form-control" ng-model="vm.record.disLongDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:1')">
-            </div>
-        </div>
-    </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
-        <div class="row" style="padding-top:6px">
-            <div class="col-md-12">
-                <label>{{vm.vari[0].MRP_DISPOSITION_CODE}}</label>
-                <select class="form-control" ng-model="vm.record.mrpDisCode" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D','M','P','R','S','T']"
-                style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].MRP_DISPOSITION_CODE, 'MRP_Disp_Code', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:2')" ></select>
-                <label ng-focus="vm.helpModalListener(vm.vari[0].MRP_DISPOSITION_CODE_OPTIONS, 'MRP_Disp_Code', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:3')" >{{vm.vari[0].MRP_DISPOSITION_CODE_OPTIONS}}</label>
-            </div>
-        </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    
+    <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:4')" >
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-10 col-sm-12">
-                <div class="pull-right">
-                    <label>{{vm.vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.forceFailChain"
-                    ng-focus="vm.helpModalListener(vm.vari[0].FORCE_FAILURE_CHAIN_CREATION, 'Force_Creation_Failure_Chain', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:5')" />
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-10 col-sm-12">
-                <div class="pull-right">
-                    <label>{{vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.forcePopupComplete"
-                    ng-focus="vm.helpModalListener(vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE, 'Force_Pop_Up_if_Associated', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:6')" />
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-10 col-sm-12">
-                <div class="pull-right">
-                    <label>{{vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.promptForConfigUpdate"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE, 'Prompt_User_for_Traceable', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:7')" />
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-10 col-sm-12">
-                <div class="pull-right">
-                    <label>{{vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.deviceHistoryCheck"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING, 'Acceptable_DHE_with_AR', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:8')" />
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-10 col-sm-12">
-                <div class="pull-right">
-                    <label>{{vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useForRework"
-                    ng-focus="vm.helpModalListener(vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK, 'Use_for_Quantifying_Rework', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:9')" />
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-10 col-sm-12">
-                <div class="pull-right">
-                    <label>{{vm.vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.markNoNaAppr"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA, 'DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:10')" />
+                    <label class="wrap-lablel">{{vari[0].DISPOSITION_CODE}}</label>
+                    <input type="text" id="disCode" maxlength="3" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true" class="form-control uppercase"
+                    [(ngModel)]="record.disCode" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DISPOSITION_CODE, 'Disposition_Code', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:0')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control input-sm" ng-model="vm.record.revisedBy" readonly name="none"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:11')" />
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="80" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                    class="form-control" [(ngModel)]="record.disLongDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:1')">
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:12')" />
+        <fieldset [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit">
+            <div class="row" style="padding-top:6px">
+                <div class="col-md-12">
+                    <label>{{vari[0].MRP_DISPOSITION_CODE}}</label>
+                    <select class="form-control" id="mrpDisCode" [(ngModel)]="record.mrpDisCode" [ngStyle]="{width: 'auto', display: 'inline'}" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        (focus)="helpModalListener(vari[0].MRP_DISPOSITION_CODE, 'MRP_Disp_Code', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:3')">
+                        <option *ngFor="let x of ['A','D','M','P','R','S','T']" [value]="x">{{ x }}</option>
+                    </select>
+                    <label (focus)="helpModalListener(vari[0].MRP_DISPOSITION_CODE_OPTIONS, 'MRP_Disp_Code', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:3')" >{{vari[0].MRP_DISPOSITION_CODE_OPTIONS}}</label>
                 </div>
             </div>
-        </div>
-    </fieldset>
-</div>
+            <div class="row">
+                <div class="col-md-2 col-sm-6">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:4')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-10 col-sm-12">
+                    <div class="pull-right">
+                        <label>{{vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.forceFailChain"
+                        (focus)="helpModalListener(vari[0].FORCE_FAILURE_CHAIN_CREATION, 'Force_Creation_Failure_Chain', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:5')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-10 col-sm-12">
+                    <div class="pull-right">
+                        <label>{{vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.forcePopupComplete"
+                        (focus)="helpModalListener(vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE, 'Force_Pop_Up_if_Associated', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:6')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-10 col-sm-12">
+                    <div class="pull-right">
+                        <label>{{vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.promptForConfigUpdate"
+                        (focus)="helpModalListener(vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE, 'Prompt_User_for_Traceable', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:7')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-10 col-sm-12">
+                    <div class="pull-right">
+                        <label>{{vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.deviceHistoryCheck"
+                        (focus)="helpModalListener(vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING, 'Acceptable_DHE_with_AR', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:8')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-10 col-sm-12">
+                    <div class="pull-right">
+                        <label>{{vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.useForRework"
+                        (focus)="helpModalListener(vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK, 'Use_for_Quantifying_Rework', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:9')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-10 col-sm-12">
+                    <div class="pull-right">
+                        <label>{{vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.markNoNaAppr"
+                        (focus)="helpModalListener(vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA, 'DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:10')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control input-sm" [ngModel]="record.revisedBy" readonly name="none"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:11')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control input-sm" [ngModel]="record.dateRevised" readonly name="none"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '6ecb6d1fa3446432939f019115c536de3a6f91e884eb4e912bed8cdc8a383e04:12')" />
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+</tip-code-maintenance-form-view>

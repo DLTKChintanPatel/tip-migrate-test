@@ -87,7 +87,14 @@ import { RepairModule } from "./repair/repair.module";
 import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
-
+import { ChEscalationModule } from "./chEscalation/chEscalation.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
+import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { KeyWordModule } from "./keyWord/keyWord.module";
+import { AssetStatusModule } from "./assetStatus/assetStatus.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -173,11 +180,19 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
-  RiSkipLotGeneralModule,
-  RepairModule,
+    RiSkipLotGeneralModule,
+    RepairModule,
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
+    ChEscalationModule,
+    DmEscalationModule,
+    DispositionCodeModule,
+    SupplierStatusModule,
+    KeyWordModule,
+    AssetStatusModule,
+ApqVoidModule,
+FmeVoidModule,
   ],
   entryComponents: []
 })

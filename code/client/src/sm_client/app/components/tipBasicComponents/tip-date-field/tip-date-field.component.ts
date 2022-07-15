@@ -133,15 +133,17 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   validate(e: ValueChangedEvent) {
-    if (!e.component.option('isValid')) {
-      const message = this.getOutOfRangeMessageOfComponent(e.component);
-      if (this.showMessageInModal && message) {
-        this.showWarning(message, e.component);
+    if (e.event) {
+      if (!e.component.option('isValid')) {
+        const message = this.getOutOfRangeMessageOfComponent(e.component);
+        if (this.showMessageInModal && message) {
+          this.showWarning(message, e.component);
+        } else {
+          e.component.focus();
+        }
       } else {
-        e.component.focus();
+        this.onValueChanged.emit(this.value)
       }
-    } else {
-      this.onValueChanged.emit(this.value)
     }
   }
 

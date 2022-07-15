@@ -1,12 +1,12 @@
 import { BaseInterface } from "./baseInterface.model";
 
 export interface GKeyword extends BaseInterface {
-    GKeywordPk?: number;
+    gkeywordPk?: number;
     keyword?: string;
     appliesToDm?: string;
     businessUnit?: string;
     appliesToDmViewer?: string;
-    RStatus?: string;
+    rstatus?: string;
     whoModified?: string;
     dateModified?: Date;
 }

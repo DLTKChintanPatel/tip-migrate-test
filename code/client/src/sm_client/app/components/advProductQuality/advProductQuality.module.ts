@@ -1,0 +1,36 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { AdvProductQualityComponent } from "./advProductQuality.component";
+import { advProductQualityState } from "./advProductQuality.state";
+import { ApqListModule } from "./apqList/apqList.module";
+import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module";
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipInfoDrilldownModule,
+    GridModule,
+    TipAuditTrailModule,
+    TipDownloadFileModule,
+    DxHtmlEditorModule,
+    ReassigneeFindFormModule,
+    ApqSubscriptionModule,
+    ApqListModule,
+    UIRouterModule.forChild({
+      states: [
+        advProductQualityState
+      ]
+    }),
+  ],
+  declarations: [ AdvProductQualityComponent ],
+  entryComponents: []
+})
+export class AdvProductQualityModule { }
