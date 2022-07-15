@@ -12,9 +12,17 @@ export class ContractToLocationRelationListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
-           
+          {
+            alignment: 'center',
+            dataField: 'contract',
+            caption: lang["CONTRACT"]
+          },
+          {
+              alignment: 'center',
+              dataField: 'businessUnit',
+              caption: lang["BUSINESS_UNIT"]
+          }
         ]
         return columns;
     }

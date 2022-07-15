@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/gene
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { NcGeneralContractDataDTO } from '../../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 
 @Component({
 	selector: 'contract-to-location-relation-list',
@@ -24,7 +24,7 @@ export class ContractToLocationRelationList extends BaseComponentController impl
     domain: ContractToLocationRelationDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<NcGeneralContractDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(contractToLocationRelationListService: ContractToLocationRelationListService, dataService: DataService,
@@ -34,7 +34,6 @@ export class ContractToLocationRelationList extends BaseComponentController impl
 
         this.contractToLocationRelationListService = contractToLocationRelationListService;
 
-        // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_RELATION_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_RELATION_GRID_GENERIC_NAME;
 
@@ -49,8 +48,7 @@ export class ContractToLocationRelationList extends BaseComponentController impl
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, ContractToLocationRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.contractToLocationRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
