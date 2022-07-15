@@ -1,0 +1,113 @@
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { DispositionCodeFormViewService } from './dispositionCodeFormView.service';
+import { DispositionCodeDomain } from '../dispositionCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+
+@Component({
+    selector: 'disposition-code-form-view',
+    templateUrl: './dispositionCodeFormView.html'
+})
+export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+    dataService: DataService;
+    domain: DispositionCodeDomain;
+    uiRouter: UIRouter;
+    record: GDispCodes;
+    vari: any[];
+    readOnly: boolean;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, dataService: DataService,
+        dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("dispositionCodeFormView", dataService, uiRouter, dispositionCodeDomain, tipSharedService)
+
+        this.domain = dispositionCodeDomain;
+        this.dataService = dataService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        if (!this.record.disCode || !this.record.disCode.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('disCode');
+            });
+            return true;
+        } else if (!this.record.mrpDisCode || !this.record.mrpDisCode.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_MRP_DISPOSITION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('mrpDisCode');
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            "isNew":             this.domain.newRecord,
+            "dispositionRecord": this.record,
+            "businessUnit":      this.userData.businessUnit
+        };
+
+        this.dispositionCodeFormViewService.saveUpdateDispositionCode(params)
+            .subscribe(data => {
+                $log.info('saveUpdateDispositionCode: ', data);
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.dispositionRecord, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(data.dispositionRecord);
+                    this.domain.clearFlags();
+                }
+            });
+    }
+    
+    filterBy(record: GDispCodes, item: GDispCodes) {
+        return item.disCode == record.disCode;
+    }
+
+    cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: GDispCodes) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

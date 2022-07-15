@@ -72,7 +72,7 @@ import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.m
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
-import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { SfeWorkOrderPriorityModule } from "./sfeWorkOrderPriority/sfeWorkOrderPriority.module";
 import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
 import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
 import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
@@ -84,9 +84,19 @@ import { IndustrialSecurityClassificationModule } from "./industrialSecurityClas
 import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 import { RepairModule } from "./repair/repair.module";
+import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
+import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
+import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import { ChEscalationModule } from "./chEscalation/chEscalation.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
+import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { KeyWordModule } from "./keyWord/keyWord.module";
+import { AssetStatusModule } from "./assetStatus/assetStatus.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
-
 @NgModule({
   imports: [
     BrowserModule,
@@ -162,7 +172,7 @@ import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module"
     IntervalTypeModule,
     ProcedureCodeModule,
     TmEscalationModule,
-    SfeWorkOrderPriority1Module,
+    SfeWorkOrderPriorityModule,
     PotentialAreasOfImpactModule,
     CapabilityCodeModule,
     QualitativeIndicatorModule,
@@ -174,6 +184,17 @@ import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module"
     StandardDispositionModule,
     RiSkipLotGeneralModule,
     RepairModule,
+    RiClauseModule,
+    RiPriorityByPartNumberModule,
+    RiPriorityByProjectModule,
+    ChEscalationModule,
+    DmEscalationModule,
+    DispositionCodeModule,
+    SupplierStatusModule,
+    KeyWordModule,
+    AssetStatusModule,
+ApqVoidModule,
+FmeVoidModule,
     AllocationStatusModule,
     InventoryStatusModule,
   ],

@@ -65,6 +65,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         this.makeStockRoomLocationListForDropDown();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.recordChanged(this.domain.getNewRecord(this.userData));
             this.setMemoAndAttachment();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
@@ -105,7 +106,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     consumableItemFindFormClickOK(data) {
-        this.domain.queryData.itemNumber = data[0].itemNumber;
+        this.record.itemNumber = data[0].itemNumber;
     }
 
     setEditorConfig() {

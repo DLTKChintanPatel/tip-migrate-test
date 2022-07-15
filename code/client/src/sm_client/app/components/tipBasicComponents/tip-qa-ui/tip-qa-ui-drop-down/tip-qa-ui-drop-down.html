@@ -4,33 +4,44 @@
         (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
         [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent($event, element)" 
         (focus)="onFocus && onFocus.emit()">
-        <ng-template [ngTemplateOutlet]="options"></ng-template>
+        <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
+            <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions">
+                <option *ngFor="let temp of group.values" [value]="temp.id">
+                    {{temp.name}}
+                </option>
+            </optgroup>
+        </ng-container>
+        <ng-template #optionTemplate>
+            <option *ngFor="let temp of dropDownSelectionOptions" [value]="temp.id">
+                {{temp.name}}
+            </option>
+        </ng-template>
     </select>
 </ng-container>
 <ng-template #mutipleSelection>
     <select multiple id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-        [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+        [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
         (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
         [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent($event, element)" 
-        (focus)="onFocus.emit()">
-        <ng-template [ngTemplateOutlet]="options"></ng-template>
-    </select>
-</ng-template>
-
-
-<ng-template #options>
-    <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
-        <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions">
-            <option *ngFor="let temp of group.values" [value]="temp.id">
+        (focus)="onFocus.emit()" >
+        <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
+            <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions">
+                <option *ngFor="let temp of group.values" [value]="temp.id">
+                    {{temp.name}}
+                </option>
+            </optgroup>
+        </ng-container>
+        <ng-template #optionTemplate>
+            <option *ngFor="let temp of dropDownSelectionOptions" [value]="temp.id">
                 {{temp.name}}
             </option>
-        </optgroup>
-    </ng-container>
-    <ng-template #optionTemplate>
-        <option *ngFor="let temp of dropDownSelectionOptions" [value]="temp.id">
-            {{temp.name}}
-        </option>
-    </ng-template>
+        </ng-template>
+    </select>
+
 </ng-template>
+
+
+
+
 
 

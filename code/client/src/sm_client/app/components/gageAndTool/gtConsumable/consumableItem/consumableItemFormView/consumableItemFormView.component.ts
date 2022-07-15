@@ -65,6 +65,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         this.makeCategoryListForDropDown();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.recordChanged(this.domain.getNewRecord(this.userData));
             this.setMemoAndAttachment();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {

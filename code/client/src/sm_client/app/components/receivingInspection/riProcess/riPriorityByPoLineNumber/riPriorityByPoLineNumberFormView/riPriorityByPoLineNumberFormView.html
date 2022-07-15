@@ -48,7 +48,7 @@
                         <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="date" class="form-control" [(ngModel)]="record.clearDate" [attr.disabled]="readOnly ? readOnly : null" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                        <input type="date" class="form-control" [ngModel]="record.clearDate | date:'yyyy-MM-dd'" (ngModelChange)="record.clearDate = $event" [attr.disabled]="readOnly ? readOnly : null" (change)="codeMaintenanceFormViewComponent.valueChanged()"
                         (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:3')" />
                     </div>
                 </div>

@@ -1,0 +1,32 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { dmEscalationQueryState } from './dmEscalationQuery.state';
+import { DmEscalationQuery } from './dmEscalationQuery.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { DmNumberFindFormModule } from "../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
+import { DmTypeFindFormModule } from "../../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceQueryModule,
+    DmNumberFindFormModule,
+    DmTypeFindFormModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    UIRouterModule.forChild({
+      states: [
+        dmEscalationQueryState
+      ]
+    }),
+  ],
+  declarations: [DmEscalationQuery]
+})
+class DmEscalationQueryModule { }
+
+export { DmEscalationQueryModule };

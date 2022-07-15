@@ -29,6 +29,10 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() viewApprovalGroupOnly: boolean;
     @Input() forceCloseOperationWhenNoData: boolean;
     @Input() parentScope: any;
+    @Input() supplierRestObj: any;
+    @Input() approvalOnly: any;
+    @Input() showCCLoginFld: boolean;
+    @Input() parentType: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
@@ -40,7 +44,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     searchBy: string;
     hideSearchOn: boolean;
     gridInfo: FindFormGridInfo<any> = {};
-    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormComponent) PersonApprovalFindFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     @ViewChild(ApprovalIdsComponent) approvalIdsComponent : ApprovalIdsComponent;
@@ -56,8 +60,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     isFromCC: boolean;
     isApproval: boolean;
     selectionModeMultiple: any;
-    approvalOnly: any;
-    supplierRestObj: any;
     isNewAssigneeValid: boolean;
     errorShow: boolean;
     showReassignCommentRequired: boolean;
@@ -72,8 +74,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     selectContact: any;
     moduleName: string;
     funcModule: string;
-    parentType: any;
-    showCCLoginFld: boolean;
     reassignParams: ReassignParams;
     errorShow2: boolean;
     
@@ -266,10 +266,10 @@ export class ReassigneeFindFormComponent implements OnInit {
                         return row.apprGrp ? true : false;
                     });
                 }
-                this.findFormComponent.navigateToListTab();
+                this.PersonApprovalFindFormComponent.navigateToListTab();
             }
         });
-        this.findFormComponent.navigateToListTab();
+        this.PersonApprovalFindFormComponent.navigateToListTab();
     }
 
     findAssigneeModalClickCancel() {
@@ -322,12 +322,12 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.isFromCC = false;
     }
     assigneeModelClickCancel() {
-        this.findFormComponent.hideFindForm();
+        this.PersonApprovalFindFormComponent.hideFindForm();
         ($(this.reassignModel.nativeElement) as any).modal('show');
     }
 
-    showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+    showPersonApprovalFindForm(multiSelect?: boolean) {
+        this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
 
         this.isApproval = true;
@@ -375,7 +375,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             multiSelect = false;
         }
         $log.info("openreassigneeModal: ", this.fromModuleScreen, this.approvalOnly, multiSelect);
-        this.findFormComponent.showFindForm();
+        this.PersonApprovalFindFormComponent.showFindForm();
     }
 
     isOkDisable() {
@@ -471,7 +471,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     findAssignee(isFromCC) {
         this.clearAllAssigneeInfo(isFromCC);
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        this.findFormComponent.showFindForm();
+        this.PersonApprovalFindFormComponent.showFindForm();
         this.isFromCC = false;
         this.hideSearchOn = false;
         if (isFromCC) {
@@ -676,7 +676,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         let assigneeRowData = rows[0];
         let multiResults = [];
         if (assigneeRowData) {
-            this.findFormComponent.hideFindForm();
+            this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 for (let i = 0; i < rows.length; i++) {
                     let row = rows[i];
@@ -710,7 +710,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 } else if (this.fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || this.parentScope.isAddingApprovalGroupRelation) {
                     // let dataGridApp = getGridInstance(this.assigneeListGridContainer);
                     // let selectedRows = dataGridApp.getSelectedRowsData();
-                    this.parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                    this.parentScope.approvalGroupFindFormGridClickOK(rows);
                 } else if (this.parentScope.isCreateApprovalGroup) {
                     if (this.fromModuleScreen == "CA_APPROVALS" || this.fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
                         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
@@ -829,7 +829,16 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.errorShow = false;
         this.isFromCC = false;
     }
-
+    /**
+     * previously was openReassignModal(parentType, pageScope, fromModule, showCCLoginFld) {
+     * parentType now needs to be provided as input
+     * showCCLoginFld now needs to be provided as input
+     * pageScope now changed to parentScope and needs to be provided as input.
+     * 
+     * Note that, now on clicking ok will not trigger any parent method. The output method onReassign needs to be used
+     * 
+     * @param multiSelect 
+     */
     openReassignModal(multiSelect?: boolean) {
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
@@ -995,3 +1004,5 @@ type ReassignParams = {
     reassignComntText?: string, 
     ccLoginId?: string
 }
+
+export type ReassignFindFormReassignEvent = ReassignParams
