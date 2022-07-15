@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -16,12 +16,14 @@ import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { NcTypeRequestDTO } from '../../../common/dataservice/dto/ncTypeRequestDTO.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
     selector: 'nc-void-form-view',
     templateUrl: './ncVoidFormView.html'
 })
-export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidFormViewService: NcVoidFormViewService;
     dataService: DataService;
     domain: NcVoidDomain;
@@ -34,11 +36,13 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
+    @ViewChild("commentsTextBox") htmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("voidComment") voidCommentModal: ElementRef; 
 
     isVoidAllowed?: boolean = false;
     standardView?: TipQaUiElement[];
     criticalView?: TipQaUiElement[];
+    commentsText?: string;
     constructor(ncVoidFormViewService: NcVoidFormViewService, dataService: DataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -86,6 +90,10 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         super.onDestroy();
     }
 
+    ngAfterViewInit(): void {
+        this.setEditorConfig();
+    }
+
     validationCheck() {
         // Will never be called
     }
@@ -116,13 +124,14 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
 
     voidCommentOK() {
         hideModal(this.voidCommentModal.nativeElement);
-        this.doVoid();
+        this.record.voidComment = this.commentsText;
+        // this.doVoid();
     }
 
     voidCommentCancel() {
         hideModal(this.voidCommentModal.nativeElement);
         this.record.voidComment = "";
-        this.doVoid();
+        // this.doVoid();
     }
 
     doVoid() {
@@ -471,5 +480,11 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
         this.initialize();
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.htmlEditorComponent, editorConfig);
     }
 }
