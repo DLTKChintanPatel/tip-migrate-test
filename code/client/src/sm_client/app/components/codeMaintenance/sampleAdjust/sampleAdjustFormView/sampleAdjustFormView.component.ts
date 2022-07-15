@@ -1,0 +1,260 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
+import {SampleAdjustDomain} from '../sampleAdjust.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {GenericCodeMaintenanceFormViewComponent} from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import {objectIsEmpty} from 'src/sm_client/app/utils/objectUtils';
+import {GAutoLevelDTO} from "../../../../common/dataservice/domain/GAutoLevelDTO.model";
+import lodash from "lodash";
+import {GSamplePlans} from "../../../../common/dataservice/domain/GSamplePlans.model";
+import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+
+@Component({
+    selector: 'sample-adjust-form-view',
+    templateUrl: './sampleAdjustFormView.html'
+})
+export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
+    sampleAdjustFormViewService: SampleAdjustFormViewService;
+    dataService: DataService;
+    domain: SampleAdjustDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newSampleAdjustRecord: GAutoLevelDTO;
+    record: GAutoLevelDTO;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(sampleAdjustFormViewService: SampleAdjustFormViewService, dataService: DataService,
+        sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("sampleAdjustFormView", dataService, uiRouter, sampleAdjustDomain, tipSharedService);
+
+        this.sampleAdjustFormViewService = sampleAdjustFormViewService;
+        this.domain = sampleAdjustDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.getSetupInfo();
+        this.activate();
+    }
+
+    getSetupInfo() {
+        if (!this.domain.sampleMethod || this.domain.sampleMethod.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            let self = this;
+            this.sampleAdjustFormViewService.getSampleAdjustSetup(params).subscribe( data => {
+                $log.info("getSampleAdjustSetup: ", data);
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.sampleMethod = self.buildMethods(data.samplePlans);
+                    self.domain.sampleMethod.sort((a, b) => (a.name > b.name) ? 1 : -1);
+                    self.domain.sampleLevels = data.sampleLevels;
+                    self.domain.aqlSample = data.aqlSample;
+                }
+            });
+        }
+    }
+
+    buildMethods(plans: GSamplePlans[]) {
+        let result = [];
+        result.push({ "id": "%", "name": "% -- " + this.vari[0].PERCENTAGE });
+        result.push({ "id": "F", "name": "F -- " + this.vari[0].FIXED_QUANTITY });
+        if (plans) {
+            for (let i = 0; i < plans.length; i++) {
+                let plan = plans[i].planCode;
+                if (plan !== '%' && plan !== 'F' && plans[i].tipDefault !== 'T') {
+                    let name = plan + " -- " + plans[i].planName;
+                    result.push({ "id": plan, "name": name });
+                }
+            }
+        }
+        return result;
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    activate() {
+        super.activate();
+        if (this.domain.newRecord) {
+            this.record = {
+                "gAutoLevelPk": 0,
+                "sampleType":   "AUTO",
+                "businessUnit": this.userData.businessUnit,
+                "tipDefault":   "F"
+            };
+        } else {
+            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.populateChoices();
+        }
+    }
+
+    populateChoices() {
+        this.domain.levelChoices = [];
+        if (this.domain.sampleLevels) {
+            let filterFunc;
+            switch (this.record.sampleType) {
+                case 'Z1.4':
+                    filterFunc = (item) => {
+                        return item.planCode == 'Z14';
+                    };
+                    break;
+                case '1916':
+                    filterFunc = (item) => {
+                        return item.planCode == '1916';
+                    };
+                    break;
+                default:
+                    filterFunc = (item) => {
+                        return !item.planCode || item.planCode == this.record.planCode;
+                    };
+                    break;
+            }
+
+            let filtList = this.domain.sampleLevels.filter( filterFunc );
+            if (filtList && filtList.length > 0) {
+                for (let i = 0; i < filtList.length; i++) {
+                    this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
+                }
+            }
+            this.domain.levelChoices.sort((a, b) => (a.name > b.name) ? 1 : -1);
+        }
+        this.domain.aqlChoices = [];
+        if (this.domain.aqlSample) {
+            let filtList = this.domain.aqlSample.filter( item => {
+                return item.planCode == this.record.planCode;
+            }).map( item => {
+                return item.aql;
+            });
+            this.domain.aqlChoices = lodash.sortedUniq(filtList);
+        }
+    }
+
+    methodChanged() {
+        this.domain.recordEdited = true;
+        this.record.inspectionLevel = null;
+        this.record.aql = null;
+        this.record.percentQty = null;
+        this.populateChoices();
+    }
+
+    recordViewOnly() {
+        return this.domain.viewOnly || (this.record && this.record.sampleType !== 'AUTO');
+    }
+
+    levelViewOnly() {
+        return this.domain.viewOnly || (this.record && this.record.sampleType == '1916') || this.hasQtyPerc();
+    }
+
+    qtyViewOnly() {
+        return this.domain.viewOnly || !this.hasQtyPerc();
+    }
+
+    hasQtyPerc() {
+        return this.record.planCode == 'F' || this.record.planCode == '%';
+    }
+
+    changeSelectedRow(self) {
+        self.domain.currentSelectedRecord = self.domain.autoLevelListData[self.domain.currentRecordIndex];
+        self.record = lodash.clone(self.domain.currentSelectedRecord);
+        self.populateChoices();
+    }
+
+    markChanged() {
+        this.domain.recordEdited = true;
+    }
+
+    validationCheck() {
+        if (!this.record.autoLevel) {
+            this.messageDialogBoxService.show("PLEASE_ENTER_AUTO_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#autoLevel').focus();
+                return false;
+            });
+        } else if (!this.record.planCode) {
+            this.messageDialogBoxService.show("PLEASE_ENTER_A_SAMPLE_METHOD_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#planCode').focus();
+                return false;
+            });
+        } else if (this.hasQtyPerc() && !this.record.percentQty) {
+            this.messageDialogBoxService.show("PLEASE_ENTER_QTY_OR_PERC", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#percentQty').focus();
+                return false;
+            });
+        } else if (!this.record.autoLevelOrder) {
+            this.messageDialogBoxService.show("PLEASE_ENTER_A_DISAPLAY_ORDER", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#autoLevelOrder').focus();
+                return false;
+            });
+        } else {
+            return true;
+        }
+    }
+
+    saveData() {
+        if (!this.validationCheck()) {
+            return;
+        }
+        let self = this;
+        self.record.autoLevel = self.record.autoLevel.toLocaleUpperCase();
+        self.sampleAdjustFormViewService.saveSampleAdjustDetail(self.record).subscribe( data => {
+            $log.info("saveSampleAdjustDetail: ", data);
+            if (data.message) {
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    $('#autoLevel').focus();
+                });
+            } else {
+                let record = data.autoLevelList[0];
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(record);
+                this.domain.clearFlags();
+            }
+        });
+    }
+
+
+    filterBy(record: GAutoLevelDTO, item: GAutoLevelDTO) {
+        return item.autoLevel == record.autoLevel;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: GAutoLevelDTO) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+}

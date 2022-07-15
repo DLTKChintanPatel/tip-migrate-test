@@ -224,11 +224,11 @@ import { FindFormCountryCodeListResponseDTO } from './dto/FindFormCountryCodeLis
 import { GtToolCriticalityRequestDTO } from './dto/gtToolCriticalityRequestDTO.model';
 import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityResponseListDTO.model';
 import { TmCourseTemplateListRequestDTO } from './dto/TmCourseTemplateListRequestDTO.model';
-import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model'; 
+import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model';
 import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
 import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
 import { BinLocationDTO } from './domain/binLocationDTO.model';
-import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
+import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model';
 import { CaCodeListResponseDTO } from './dto/caCodeListResponseDTO.model';
 import { CaCodeListRequestDTO } from './dto/caCodeListRequestDTO.model';
 import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
@@ -252,7 +252,7 @@ import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model
 import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.model';
 import { FindFormCauseCodeResponseDTO } from './dto/findFormCauseCodeResponseDTO.model';
 import { FindFormCustomerRequestDTO } from './dto/FindFormCustomerRequestDTO.model';
-import { FindFormCustomerListResponseDTO } from './dto/FindFormCustomerListResponseDTO.model'; 
+import { FindFormCustomerListResponseDTO } from './dto/FindFormCustomerListResponseDTO.model';
 import { FindFormChangeManagementListRequestDTO } from './dto/findFormChangeManagementRequestDTO.model';
 import { FindFormChangeManagementListResponseDTO } from './dto/findFormChangeManagementListResponseDTO.model';
 import { GetCommodityCodesRequestDTO } from './dto/getCommodityCodesRequestDTO.model';
@@ -574,6 +574,9 @@ import { SupplierNameResponseDTO } from './dto/supplierNameResponseDTO.model';
 import { RiRecordPriorityUpdateRequestDTO } from './dto/riRecordPriorityUpdateRequestDTO.model';
 import { RiRecordPriorityUpdateResponseDTO } from './dto/riRecordPriorityUpdateResponseDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import {SampleAdjustRequestDTO} from "./dto/SampleAdjustRequestDTO.model";
+import {SampleAdjustListResponseDTO} from "./dto/SampleAdjustListResponseDTO.model";
+import {SampleAdjustSetupReponseDTO} from "./dto/SampleAdjustSetupReponseDTO.model";
 
 
 @Injectable({
@@ -2387,6 +2390,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
     }
 
+    deleteSampleAdjustDetail(params: SampleAdjustRequestDTO) {
+        return this.doPut<SuccessDTO>('cm/deleteSampleAdjustDetail', params);
+    }
+
+    saveSampleAdjustDetail(params: SampleAdjustRequestDTO) {
+        return this.doPut<SampleAdjustListResponseDTO>('cm/saveSampleAdjustDetail', params);
+    }
+
+    getSampleAdjustList(params: SampleAdjustRequestDTO) {
+        return this.doPut<SampleAdjustListResponseDTO>('cm/getSampleAdjustList', params);
+    }
+
+    getSampleAdjustSetup(params: SampleAdjustRequestDTO) {
+        return this.doPut<SampleAdjustSetupReponseDTO>('cm/getSampleAdjustSetup', params);
+    }
+
 }
-   
+
 

@@ -1,0 +1,131 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].SAMPLING_TYPE}}</label>
+                    <input type="text" [(ngModel)]="record.sampleType" [disabled]="true"
+                           (focus)="helpModalListener(vari[0].SAMPLING_TYPE, 'Sampling_Type', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:0')" >
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].AUTOMATIC_LEVEL}}</label><span [hidden]="!domain.newRecord" class="required">*</span>
+                    <input id="autoLevel" type="text" maxlength="20" [disabled]='recordViewOnly() || !domain.newRecord' (ngModelChange)="markChanged()" class="form-control uppercase"
+                           [(ngModel)]="record.autoLevel" (focus)="helpModalListener(vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:1')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="60" [disabled]="recordViewOnly()" class="form-control" (ngModelChange)="markChanged()" [(ngModel)]="record.autoLevelDesc"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:2')" >
+                </div>
+            </div>
+        </div>
+        <div class="row equal-margin" *ngIf="record.sampleType == 'AUTO'">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].SAMPLE_METHOD}}</label>
+                <select style="display:inline" id="planCode" class="form-control" [disabled]="recordViewOnly()"
+                    [(ngModel)]="record.planCode" (ngModelChange)="methodChanged()"
+                    (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:3')" >
+                    <option *ngFor="let sampleMethodChoice of domain.sampleMethod" [ngValue]="sampleMethodChoice.id">{{sampleMethodChoice.name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row" *ngIf="record.sampleType != 'AUTO'">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].SAMPLE_METHOD}}</label>
+                <input type="text" class="form-control" [disabled]="true" [(ngModel)]="record.planCode"
+                    (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:4')" />   
+            </div>
+        </div>
+        <div class="row equal-margin" *ngIf="!levelViewOnly()">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].INSPECTION_LEVEL}}</label>
+                <select style="display:inline" class="form-control" [(ngModel)]="record.inspectionLevel"
+                    (ngModelChange)="markChanged()"
+                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:5')" >
+                    <option *ngFor="let levelChoice of domain.levelChoices" [ngValue]="levelChoice.id">{{levelChoice.name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row equal-margin" *ngIf="levelViewOnly()">
+            <div class="col-md-6 col-sm-12">
+                <label>{{vari[0].INSPECTION_LEVEL}}</label>
+                <input type="text" class="form-control" [disabled]="true" [(ngModel)]="record.inspectionLevel"
+                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:6')" >    
+            </div>
+        </div>
+        <div class="row" *ngIf="!levelViewOnly()">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].AQL}}</label>
+                    <select style="display:inline" class="form-control" [(ngModel)]="record.aql"
+                            (ngModelChange)="markChanged()"
+                            (focus)="helpModalListener(vari[0].AQL, 'AQL', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:7')" >
+                        <option *ngFor="let aqlChoice of domain.aqlChoices">{{aqlChoice}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="levelViewOnly()">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].AQL}}</label>
+                    <input type="text" class="form-control" [disabled]="true" [(ngModel)]="record.aql"
+                           (focus)="helpModalListener(vari[0].AQL, 'AQL', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:8')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].QUANTITY_OR_PERCENT}}</label>
+                    <span [hidden]="!hasQtyPerc()" class="required">*</span>
+                    <input id="percentQty" type="text" validate-number [disabled]="qtyViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                           class="form-control" [(ngModel)]="record.percentQty" (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENT, 'Quantity_Percent', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:9')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DISPLAY_ORDER}}</label>
+                    <span [hidden]="recordViewOnly()" class="required">*</span>
+                    <input id="autoLevelOrder" type="text" validate-number [disabled]="recordViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                           class="form-control" [(ngModel)]="record.autoLevelOrder" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:10')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input type="text" [(ngModel)]="record.revisedBy" [disabled]="true"
+                           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:11')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input type="datetime" [(ngModel)]="record.dateRevised" [disabled]="true"
+                           (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:12')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" [(ngModel)]="record.businessUnit" [disabled]="true"
+                           (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:13')" >
+                </div>
+            </div>
+        </div>
+
+    </div>
+</tip-code-maintenance-form-view>

@@ -42,7 +42,7 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
-import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
+import { DetectionControlModule } from "./detectionControl/detectionControl.module";
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
@@ -87,6 +87,7 @@ import { RepairModule } from "./repair/repair.module";
 import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 
 @NgModule({
   imports: [
@@ -178,6 +179,7 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
+    SampleAdjustModule,
   ],
   entryComponents: []
 })
