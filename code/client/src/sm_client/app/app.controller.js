@@ -1,4 +1,4 @@
-// LINT_TAG 73EE6248F5CC9FF73BC53AD507636AD03E1FB61EAE1285C80C44C051B12ADC8F
+// LINT_TAG BDB6F5DB8AA1B4DB5FF72A416DD11AA307D02A1307F91B7806FEC1C487C4A044
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4193,6 +4193,7 @@ class AppController extends ComponentController {
                                         "url":        "app.fmeescalation.fmeescalationquery",
                                         "parentName": "app.fmeescalation",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation')
+
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeVoid'),

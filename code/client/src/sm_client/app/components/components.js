@@ -1,4 +1,4 @@
-// LINT_TAG C4B7369E049B72424F4FAF78794BB7B7FF31818F54CCB89BDD7BB6580A97EF89
+// LINT_TAG 8CFE3AFC25CAF7150D560AEBEAD31A8463AF8D7BD356DDD8BB526F4F1A3DDFE9
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -422,7 +422,7 @@ export default angular.module('app.components', [
     fmeType.name,
     fmeReports.name,
     fmeVoid.name,
-    fmeEscalation.name,
+    // fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,
     // preventionControl.name,
