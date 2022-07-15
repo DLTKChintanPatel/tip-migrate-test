@@ -579,7 +579,6 @@ import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequ
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
 import { NcVoidDataRequestDTO } from './dto/ncVoidDataRequestDTO.model';
 import { NcVoidDataResponseDTO } from './dto/ncVoidDataResponseDTO.model';
-import { NcTypeRequestDTO } from './domain/ncTypeRequestDTO.model';
 import { NcTypeRecResponseDTO } from './dto/ncTypeRecResponseDTO.model';
 
 
@@ -666,6 +665,7 @@ import { ResultDTO } from './dto/resultDTO.model';
 import { FmeVoidDataResponseDTO } from './dto/fmeVoidDataResponseDTO.model';
 import { FmeVoidDataRequestDTO } from './dto/fmeVoidDataRequestDTO.model';
 import { FmeVoidRequestDTO } from './dto/fmeVoidRequestDTO.model';
+import { NcVoidDTO } from './dto/ncVoidDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2770,6 +2770,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getApqData(params: AdvProductQualityRequestDTO) {
         return this.doPut<AdvProductQualityResponseDTO>('apq/getApqData', params);
+    }
+
+    voidNonconformance(params: NcVoidDTO) {
+        return this.doPut<ResultDTO>('nc/voidNonconformance', params);
     }
 }
    

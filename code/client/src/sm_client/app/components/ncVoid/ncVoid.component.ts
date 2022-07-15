@@ -42,6 +42,10 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+
+        this.subscribeToEventQueueService(this.domain, "DO_VOID", () => {
+            this.headerButtonRowComponent.removeFromGrid();
+        })
     }
 
     ngOnDestroy(): void {

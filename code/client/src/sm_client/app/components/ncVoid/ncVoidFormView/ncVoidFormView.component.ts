@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -11,9 +11,11 @@ import BaseComponentController from '../../baseComponent.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { NcTypeRequestDTO } from '../../../common/dataservice/dto/ncTypeRequestDTO.model';
 
 @Component({
     selector: 'nc-void-form-view',
@@ -32,6 +34,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
+    @ViewChild("voidComment") voidCommentModal: ElementRef; 
 
     isVoidAllowed?: boolean = false;
     standardView?: TipQaUiElement[];
@@ -58,7 +61,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     async getNcType(currentVoidRecord) {
-        let params = {
+        let params : NcTypeRequestDTO = {
             typeCode:     currentVoidRecord.ncType,
             typeRev:      currentVoidRecord.ncTypeRev,
             businessUnit: currentVoidRecord.businessUnit,
@@ -84,21 +87,11 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     validationCheck() {
-        // Add your validations here
-        return false;
+        // Will never be called
     }
 
     saveData() {
-        if (this.validationCheck()) {
-            return;
-        }
-        // Add your save data logic here
-
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        // this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-        // this.codeMaintenanceFormViewComponent.changeRecordTo(record);
-        this.domain.clearFlags();
+        // Will never be called
     }
 
 
@@ -113,7 +106,44 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     confirmVoid() {
+        this.warningMessage = this.vari[0].CONFIRM_VOID_NC;
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if(res == MESSAGE_DIALOG_BOX.YES) {
+                showModal(this.voidCommentModal.nativeElement);
+            }
+        });
+    }
 
+    voidCommentOK() {
+        hideModal(this.voidCommentModal.nativeElement);
+        this.doVoid();
+    }
+
+    voidCommentCancel() {
+        hideModal(this.voidCommentModal.nativeElement);
+        this.record.voidComment = "";
+        this.doVoid();
+    }
+
+    doVoid() {
+        $log.info("doVoid", this.record.voidComment);
+
+        this.ncVoidFormViewService.voidNonconform(this.record).subscribe( data=>{
+            $log.info("doVoid", data);
+            if ( data?.message ) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+            } else {
+                if ( data?.success ) {
+                    this.domain.dispatchEvent("DO_VOID");
+                    if (this.domain.currentRecordIndex > -1) {
+                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    } else {
+                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                    }
+                }
+            }
+        });
     }
 
     isVoidAllowedForNcTypeRev(ncRecord, ncType) {

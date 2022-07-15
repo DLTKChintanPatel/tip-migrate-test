@@ -20,3 +20,25 @@
         </div>
     </div>
 </tip-code-maintenance-form-view>
+
+<!-- Attachment bar and Comment editor. -->
+<div class="modal2" #voidComment id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 0px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " [attr.title]="vari[0].VOID_COMMENTS_TITLE">
+                    <div>{{vari[0].VOID_COMMENTS_TITLE}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div>
+                <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
+                </attachmentbar> -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
