@@ -1,13 +1,16 @@
-// LINT_TAG 8FB2AE305E54F0A924A0D9F314DA77E794AA74F02C42F7E8F53D308B7A02C8D4
+import { Injectable } from "@angular/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
-'use strict';
-
-class apqListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: "root"
+})
+export class ApqListService {
+    constructor ( ) {
     }
 
-    getListGridColumns ( lang, self = this ) {
+    getListGridColumns ( lang): TipGridColumn[] {
         return [
             {
                 "alignment": 'center',
@@ -343,7 +346,7 @@ class apqListService {
         ];
     }
 
-    getTaskPlanColumns (lang, self) {
+    getTaskPlanColumns (lang) {
         return [
             {
                 "alignment": 'center',
@@ -462,7 +465,7 @@ class apqListService {
                     container[0].innerText = options.data.taskPlanScheduleStatus;
                     if (options.data.taskPlanScheduleStatus == 'Pending') {
                         container.addClass('tip-yellow-background');
-                    } else if (self.isNullOrEmpty(options.data.dateCompleted)
+                    } else if (isNullOrEmpty(options.data.dateCompleted)
                         && options.data.taskPlanScheduleStatus == 'Late') {
                         container.addClass('tip-red-background');
                     }
@@ -470,11 +473,4 @@ class apqListService {
             }
         ];
     }
-
-    static factory ( dataService ) {
-        return new apqListService( dataService );
-    }
 }
-
-apqListService.factory.$inject = [ 'dataService' ];
-export default apqListService;

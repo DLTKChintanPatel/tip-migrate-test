@@ -181,7 +181,7 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
-import './advProductQuality/advProductQuality';
+// import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
@@ -399,7 +399,7 @@ export default angular.module('app.components', [
     // "rifaireport",
     "app.rifaireport",
     testInspection.name,
-    'app.advproductquality',
+    // 'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
     apqVoid.name,

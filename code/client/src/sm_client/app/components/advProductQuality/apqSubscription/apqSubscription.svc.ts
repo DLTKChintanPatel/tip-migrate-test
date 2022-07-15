@@ -1,22 +1,41 @@
 // LINT_TAG 27E4B4D480736782AA460C01D59AA29373518C33301DDEBE5D1273A15E0E9C47
 'use strict';
 
-class ApqSubscriptionService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { SubscriptionIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
+import { ApqSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionListRequestDTO.model";
+import { ApqSubscriptionSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionSaveUpdateRequestDTO.model";
+import { ApqSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionDeleteRequestDTO.model";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+
+@Injectable({
+    providedIn: "root"
+})
+export class ApqSubscriptionService {
+    constructor ( private angularDataService: AngularDataService ) {
     }
 
-    getApqSubscriptionGridColumns ( lang ) {
-        let columns = [
+    getApqSubscriptionGridColumns ( lang: any, subscriptionIdentList = [] ) {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID
+                "caption":   lang.LOGIN_ID,
+                "cellTemplate": 'loginViewTemplate',
+                "editCellTemplate": 'loginEditTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang.SUBSCRIPTION_IDENTIFIER
+                "caption":   lang.SUBSCRIPTION_IDENTIFIER,
+                "lookup": {
+                    dataSource: subscriptionIdentList,
+                    valueExpr: 'subscriptionIdent',
+                    displayExpr: 'subscriptionIdent'
+                }
             },
             {
                 "alignment":    'center',
@@ -93,27 +112,19 @@ class ApqSubscriptionService {
         return columns;
     }
 
-    getSubscriptionIdentifierList(params) {
-        return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
+    getSubscriptionIdentifierList(params: SubscriptionIdentifierListRequestDTO) {
+        return this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params).pipe(map(result => result.body));
     }
 
-    getApqSubscriptionList ( params ) {
-        return this.dataService.getApqSubscriptionList( params ).then( result => result.data );
+    getApqSubscriptionList ( params: ApqSubscriptionListRequestDTO ) {
+        return this.angularDataService.getApqSubscriptionList( params ).pipe(map(result => result.body));
     }
 
-    updateSaveApqSubscriptionRelation ( params ) {
-        return this.dataService.updateSaveApqSubscriptionRelation( params ).then( result => result.data );
+    updateSaveApqSubscriptionRelation ( params: ApqSubscriptionSaveUpdateRequestDTO ) {
+        return this.angularDataService.updateSaveApqSubscriptionRelation( params ).pipe(map(result => result.body));
     }
 
-    deleteApqSubscriptionRelation ( params ) {
-        return this.dataService.deleteApqSubscriptionRelation( params ).then( result => result.data );
-    }
-
-    static factory ( dataService ) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new ApqSubscriptionService( dataService );
+    deleteApqSubscriptionRelation ( params: ApqSubscriptionDeleteRequestDTO ) {
+        return this.angularDataService.deleteApqSubscriptionRelation( params ).pipe(map(result => result.body));
     }
 }
-
-ApqSubscriptionService.factory.$inject = [ 'dataService' ];
-export default ApqSubscriptionService;

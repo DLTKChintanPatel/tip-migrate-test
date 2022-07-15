@@ -644,6 +644,12 @@ import { SFEClockedInForWOStepRequestDTO } from './dto/sfeClockedInForWOStepRequ
 import { SFEClockResponseDTO } from './dto/sfeClockResponseDTO.model';
 import { SFEClockOnValidationsRequestDTO } from './dto/sfeClockOnValidationsRequestDTO.model';
 import { SFEClockOnValidationsResponseDTO } from './dto/sfeClockOnValidationsResponseDTO.model';
+import { QueryRequestDTO } from './dto/queryRequestDTO.model';
+import { ApqListResponseDTO } from './dto/apqListResponseDTO.model';
+import { RecordLockingRequestDTO } from './dto/recordLockingRequestDTO.model';
+import { RecordLockingResponseDTO } from './dto/recordLockingResponseDTO.model';
+import { ApqDeleteRequestDTO } from './dto/apqDeleteRequestDTO.model';
+import { RecordLockStatusDTO } from './dto/recordLockStatusDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -741,6 +747,36 @@ export class AngularDataService {
                 return throwError(response);
             }),
         );
+    }
+    //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+    doSyncPut(api, queryData, hideLoadPanel) {
+        const url = this.getBaseApiUrl() + api;
+        const queryJson = JSON.stringify(queryData);
+        $log.info('DataService::doSyncPut Url and parameters: ', [ url, queryData ]);
+        this.updateRequests(hideLoadPanel);
+        $.ajax({
+            "type":     'PUT',
+            "async":    true,
+            "url":      url,
+            "dataType": 'json',
+            "headers":  {
+                'Accept':       'application/json',
+                'Content-Type': 'application/json'
+            },
+            "xhrFields": {
+                "withCredentials": true
+            },
+            "data":    queryJson,
+            "success": () => {
+                this.updateResponses(hideLoadPanel);
+                //return data;
+            },
+            "error": (xhr, status, error) => {
+                $log.error('Server Request Error: ', error);
+                this.updateResponses(hideLoadPanel);
+                return error;
+            }
+        });
     }
 
     doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
@@ -2637,6 +2673,33 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     clockOnValidation(params: SFEClockOnValidationsRequestDTO) {
         return this.doPut<SFEClockOnValidationsResponseDTO>('sf/clockOnValidation', params).pipe(map(response => response.body));
+    }
+ 
+    queryApqList(params: QueryRequestDTO) {
+        return this.doPut<ApqListResponseDTO>('apq/queryApqList', params);
+    }
+
+    updateRecordLockWithNewSession(params: RecordLockingRequestDTO) {
+        return this.doPut<SaveRecordLockResponseDTO>("updateRecordLockWithNewSession", params);
+    }
+
+    lockRecord(qryParams: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('lockRecord', qryParams, true);
+    }
+    unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            this.doSyncPut('unLockRecord', qryParams, false);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('unLockRecord', qryParams);
+        }
+    }
+
+    recordLockStatus(recordLockRequestDto: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatus', recordLockRequestDto);
+    }
+
+    deleteApq(params: ApqDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('apq/delete', params);
     }
 }
    

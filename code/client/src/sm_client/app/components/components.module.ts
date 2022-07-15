@@ -11,6 +11,7 @@ import { ReceivingInspectionModule } from "./receivingInspection/receivingInspec
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
+import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import { ChangeManagementModule } from "./changeManagement/changeManagement.modu
     RskAdministrationModule,
     NcEscalationModule,
     ChangeManagementModule,
+    AdvProductQualityModule,
   ],
   entryComponents: []
 })
