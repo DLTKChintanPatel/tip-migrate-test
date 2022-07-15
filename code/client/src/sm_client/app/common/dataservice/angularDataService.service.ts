@@ -2753,6 +2753,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteAssetStatus(params : AssetStatusRequestDTO ) {
         return this.doPut<AssetStatusResponseDTO>("cm/deleteAssetStatusQueryScreen", params);
     }
+
+    getApqData(params: AdvProductQualityRequestDTO) {
+        return this.doPut<AdvProductQualityResponseDTO>('apq/getApqData', params);
+    }
 }
    
 
