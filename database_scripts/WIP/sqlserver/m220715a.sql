@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/07/2022
+       date: 07/15/2022
    versions: 10.0.0.17
       issue: TWJ-8055
        desc: Add new column WORK_ORDER in TCM_TRANSACTION table
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm220707a'
+select @filename = 'm220715a'
 DECLARE @res int
 
 DECLARE @ex int

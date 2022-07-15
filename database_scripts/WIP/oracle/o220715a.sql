@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/07/2022
+       date: 07/15/2022
    versions: 10.0.0.17
       issue: TWJ-8055
        desc: Add new column WORK_ORDER in TCM_TRANSACTION table
@@ -14,7 +14,7 @@ DECLARE
 	column_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220707a';
+  filename := 'o220715a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
