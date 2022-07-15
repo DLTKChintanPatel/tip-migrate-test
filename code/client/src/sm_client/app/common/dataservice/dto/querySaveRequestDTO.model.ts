@@ -1,4 +1,5 @@
 export interface QuerySaveRequestDTO {
+    id?: number;
     name?: string;
     queryType?: string;
     qDefault?: string;

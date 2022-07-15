@@ -622,6 +622,11 @@ import { UpdateDmEscalationResponseDTO } from './dto/updateDmEscalationResponseD
 import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
 import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
 import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
+import { QueryUserSavedResponseDTO } from './dto/queryUserSavedResponseDTO.model';
+import { QuerySaveRequestDTO } from './dto/querySaveRequestDTO.model';
+import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
+import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
+import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2549,15 +2554,15 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
     }
 
     getUserSavedQueries(params: QueryUserSavedRequestDTO) {
-        return this.doPut('query/getUserSavedQueries', params);
+        return this.doPut<QueryUserSavedResponseDTO>('query/getUserSavedQueries', params);
     }
 
-    saveUserQuery(params) {
-        return this.doPut('query/saveUserQuery', params);
+    saveUserQuery(params: QuerySaveRequestDTO) {
+        return this.doPut<QuerySaveResponseDTO>('query/saveUserQuery', params);
     }
 
-    deleteUserQuery(params) {
-        return this.doPut('query/deleteUserQuery', params);
+    deleteUserQuery(params: QueryDeleteRequestDTO) {
+        return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params);
     }
 
 
