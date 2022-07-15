@@ -1429,9 +1429,9 @@ public class TraceableConfigurationListService {
                         customData.setUlRev(newSnLowerLevel.getUlRev());
                         customData.setLlsn(newSnLowerLevel.getLlsn());
                         customData.setUlsn(newSnLowerLevel.getLlUlsn());
-                        customData.setWhoModified(userInfo.getLoginId());
+                        customData.setWhoModified(requestDTO.getLoginId());
                         customData.setDateModified(dateUtils.getCurrentUTCDate());
-                        customData.setBusinessUnit(userInfo.getBusinessUnit());
+                        customData.setBusinessUnit(requestDTO.getBusinessUnit());
                         customElementDAO.saveOrUpdate(customData);
                     }
                 }
