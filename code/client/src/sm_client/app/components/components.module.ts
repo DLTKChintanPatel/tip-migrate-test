@@ -10,6 +10,7 @@ import { NcVoidModule } from "./ncVoid/ncVoid.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
+import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 
 
 @NgModule({
@@ -24,6 +25,7 @@ import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/
     ReceivingInspectionModule,
     RskAdministrationModule,
     NcEscalationModule,
+    ChangeManagementModule,
   ],
   entryComponents: []
 })

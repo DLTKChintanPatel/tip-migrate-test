@@ -10,14 +10,13 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'disposition-code',
+	selector: 'nc-escalation',
     templateUrl: './ncEscalation.html'
   })
 export class NcEscalation extends BaseComponentController implements OnInit, OnDestroy{
     dataService: DataService;
     vari: any[];
     domain: NcEscalationDomain;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private ncEscalationService: NcEscalationService, dataService: DataService,
@@ -28,7 +27,6 @@ export class NcEscalation extends BaseComponentController implements OnInit, OnD
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {

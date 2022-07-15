@@ -599,6 +599,10 @@ import { NcTypeListResponseDTO } from './dto/ncTypeListResponseDTO.model';
 import { NcListEscalationRequestDTO } from './dto/ncListEscalationRequestDTO.model';
 import { NonconformListResponseDTO } from './dto/nonconformListResponseDTO.model';
 import { SaveEscalationDataRequestDTO } from './dto/saveEscalationDataRequestDTO.model';
+import { SaveCmEscalationDataRequestDTO } from './dto/saveCmEscalationDataRequestDTO.model';
+import { CmListForEscResponseDTO } from './dto/cmListForEscResponseDTO.model';
+import { CmListEscalationRequestDTO } from './dto/cmListEscalationRequestDTO.model';
+import { CmTypeListResponseDTO } from './dto/cmTypeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2469,6 +2473,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveEscalationData(params: SaveEscalationDataRequestDTO) {
         return this.doPut<NonconformListResponseDTO>('ncGeneral/saveEscalationData', params);
+    }
+
+    getCmTypeListforCurrentBu(params: BaseRequestDTO) {
+        return this.doPut<CmTypeListResponseDTO>('cm/getCmTypeListForEscCm', params);
+    }
+
+    getCmListForEscCm(params: CmListEscalationRequestDTO) {
+        return this.doPut<CmListForEscResponseDTO>('cm/getCmListForEscCm', params);
+    }
+
+    saveCmEscalationData(params: SaveCmEscalationDataRequestDTO) {
+        return this.doPut<CmListForEscResponseDTO>('cm/saveCmEscalationData', params);
     }
 }
    

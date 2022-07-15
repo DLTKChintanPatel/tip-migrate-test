@@ -15,7 +15,7 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
-    selector: 'disposition-code-form-view',
+    selector: 'nc-escalation-form-view',
     templateUrl: './ncEscalationFormView.html'
 })
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -47,56 +47,59 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
         super.onDestroy();
     }
 
-    validateEscalationId(deffered) {
-        if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
-            let params = {
-                "loginId":      this.record.lastEscLoginid,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.ncEscalationFormViewService.validateAssignToData( params )
-                .subscribe( data =>{
-                    if ( data.message ) {
-                        if ( data.message.includes( "INVALID" ) ) {
-                            let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            deffered.reject();
+    validateEscalationId() {
+        return new Promise<boolean>((resolve) => {
+            if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
+                let params = {
+                    "loginId":      this.record.lastEscLoginid,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.ncEscalationFormViewService.validateAssignToData( params )
+                    .subscribe( data =>{
+                        if ( data.message ) {
+                            if ( data.message.includes( "INVALID" ) ) {
+                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                resolve(false);
+                            }
+                        } else {
+                            resolve(true);
                         }
-                    } else {
-                        deffered.resolve();
-                    }
-                } );
-        } else {
-            deffered.resolve();
-        }
+                    } );
+            } else {
+                resolve(true);
+            }
+        });
     }
 
     saveData() {
-        let deffered = $.Deferred();
-        this.validateEscalationId(deffered);
-        deffered.then(() => {
-            this.record.whoModified = this.userData.loginId;
-            this.record.dateModified = dateToFrmtDateDetailed(this.getCurrentDate());
-            this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
-            let params = {
-                "nonconform":       this.record,
-                "businessUnit":     this.userData.businessUnit,
-                "selectedNcStatus": this.domain.queryData.selectedStatus,
-            };
+        this.validateEscalationId()
+            .then((isResolved: boolean) => {
+                if (isResolved) {
+                    this.record.whoModified = this.userData.loginId;
+                    this.record.dateModified = dateToFrmtDateDetailed(this.getCurrentDate());
+                    this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
+                    let params = {
+                        "nonconform":       this.record,
+                        "businessUnit":     this.userData.businessUnit,
+                        "selectedNcStatus": this.domain.queryData.selectedStatus,
+                    };
 
-            this.ncEscalationFormViewService.saveEscalationData(params)
-                .subscribe(data => {
-                    $log.info('saveUpdateNcEscalation: ', data);
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        warningMessage = warningMessage.replace("%1%", this.vari[0].NC_ESCALATION);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
-                        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-                        this.domain.clearFlags();
-                    }
-                });
-        });
+                    this.ncEscalationFormViewService.saveEscalationData(params)
+                        .subscribe(data => {
+                            $log.info('saveUpdateNcEscalation: ', data);
+                            if (data.message) {
+                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].NC_ESCALATION);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                                this.domain.clearFlags();
+                            }
+                        });
+                }
+            });
     }
 
     getCurrentDate(): string {

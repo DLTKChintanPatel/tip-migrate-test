@@ -15,7 +15,7 @@ import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/co
 import lodash from 'lodash';
 
 @Component({
-	selector: 'disposition-code-query',
+	selector: 'nc-escalation-query',
 	templateUrl: './ncEscalationQuery.html'
   })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -106,10 +106,6 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             this.domain.queryData.selectedStatus = [];
             this.domain.allOpenStatusSelected = false;
         }
-    }
-
-    checkBoxToggled(event: any): void {
-        triStateCheckBoxToggled(event);
     }
 
     openNcNumber() {
