@@ -364,6 +364,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CH > Identification
   CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer",
   CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName",
+  //APQ > APQ Void
+  APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName",
+
+  //FME Void Grid
+  FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
+  FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName",
 
   //DM > DM Escalation
   DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",

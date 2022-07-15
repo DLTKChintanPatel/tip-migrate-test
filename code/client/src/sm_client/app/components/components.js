@@ -185,7 +185,6 @@ import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -199,7 +198,6 @@ import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSe
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 import fmeReports from './failureModeEffects/fmeReports/fmeReports';
-import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
@@ -402,7 +400,6 @@ export default angular.module('app.components', [
     // 'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
-    apqVoid.name,
     aqpReports.name,
     apqProcessReportType.name,
     apqEscalation.name,
@@ -419,7 +416,6 @@ export default angular.module('app.components', [
     failureModeEffects.name,
     fmeType.name,
     fmeReports.name,
-    fmeVoid.name,
     fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,

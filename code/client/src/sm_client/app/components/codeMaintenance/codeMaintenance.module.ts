@@ -90,6 +90,8 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 
 @NgModule({
   imports: [
@@ -184,6 +186,8 @@ import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module"
     ChEscalationModule,
     DmEscalationModule,
     DispositionCodeModule,
+ApqVoidModule,
+FmeVoidModule,
   ],
   entryComponents: []
 })

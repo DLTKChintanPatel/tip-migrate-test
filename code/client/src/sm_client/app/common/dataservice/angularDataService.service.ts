@@ -460,7 +460,6 @@ import { ChangePriorityUpdateRequestDTO } from "./dto/changePriorityUpdateReques
 import { CaHumanFactoryCategoryListRequestDTO } from './dto/caHumanFactoryCategoryListRequestDTO.model';
 import { CaHumanFactoryCategoryListResponseDTO } from './dto/caHumanFactoryCategoryListResponseDTO.model';
 import { CAHumanFactoryCategorySaveUpdateRequestDTO } from './dto/caHumanFactoryCategorySaveUpdateRequestDTO.model';
-import { ResultDTO } from './dto/resultDTO.model';
 import { CostWorkTypeUpdateRequestDTO } from './dto/costWorkTypeUpdateRequestDTO.model';
 import { CostWorkTypeUpdateResponseDTO } from './dto/costWorkTypeUpdateResponseDTO.model';
 import { CostWorkTypeListRequestDTO } from './dto/costWorkTypeListRequestDTO.model';
@@ -650,6 +649,13 @@ import { RecordLockingRequestDTO } from './dto/recordLockingRequestDTO.model';
 import { RecordLockingResponseDTO } from './dto/recordLockingResponseDTO.model';
 import { ApqDeleteRequestDTO } from './dto/apqDeleteRequestDTO.model';
 import { RecordLockStatusDTO } from './dto/recordLockStatusDTO.model';
+import { ApqVoidDataRequestDTO } from './dto/apqVoidDataRequestDTO.model';
+import { ApqVoidDataResponseDTO } from './dto/apqVoidDataResponseDTO.model';
+import { ApqVoidRequestDTO } from './dto/apqVoidRequestDTO.model';
+import { ResultDTO } from './dto/resultDTO.model';
+import { FmeVoidDataResponseDTO } from './dto/fmeVoidDataResponseDTO.model';
+import { FmeVoidDataRequestDTO } from './dto/fmeVoidDataRequestDTO.model';
+import { FmeVoidRequestDTO } from './dto/fmeVoidRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2491,9 +2497,15 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     updateRiRecordPriority(params: RiRecordPriorityUpdateRequestDTO) {
         return this.doPut<RiRecordPriorityUpdateResponseDTO>('ri/updateRiRecordPriority', params);
     }
+    getApqVoidList(params: ApqVoidDataRequestDTO) {
+        return this.doPut<ApqVoidDataResponseDTO>('apq/getApqVoidData', params);
+    }
 
    getChTypes(params: ChTypeListRequestDTO) {
         return this.doPut<ChTypeListResponseDTO>('ch/getChTypeList', params);
+    }
+    getAuditTrail(params: AuditTrailRequestDTO) {
+        return this.doPut<AuditTrailResponseDTO>('getAuditTrail', params);
     }
 
     getChTypeList(params: ChTypeRequestDTO) {
@@ -2519,9 +2531,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveRskEscalationData(params: SaveRskEscalationDataRequestDTO) {
         return this.doPut<RskListForEscResponseDTO>('rsk/saveRskEscalationData', params);
     }
-
-    getAuditTrail(params: AuditTrailRequestDTO) {
-        return this.doPut<AuditTrailResponseDTO>('getAuditTrail', params);
+    voidApq(params: ApqVoidRequestDTO) {
+        return this.doPut<ResultDTO>('apq/voidApqDocument', params);
     }
 
     getApqSubscriptionList(params: ApqSubscriptionListRequestDTO) {
@@ -2535,9 +2546,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteApqSubscriptionRelation(params: ApqSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>('subscription/deleteApqSubscriptionRelation', params);
     }
-
-    getApqData(params: AdvProductQualityRequestDTO) {
-        return this.doPut<AdvProductQualityResponseDTO>('apq/getApqData', params);
+    getFmeVoidList(params: FmeVoidDataRequestDTO) {
+        return this.doPut<FmeVoidDataResponseDTO>('fme/getFmeVoidData', params);
     }
 
     getApqAuxiliaryData(params: BaseRequestDTO) {
@@ -2601,6 +2611,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateDmEscalationRecord(params: UpdateDmEscalationRequestDTO) {
         return this.doPut<UpdateDmEscalationResponseDTO>('dm/updateDmEscalationRecord', params);
+    }
+    voidFme(params: FmeVoidRequestDTO) {
+        return this.doPut<ResultDTO>('fme/voidFmeDocument', params);
     }
 
     saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
