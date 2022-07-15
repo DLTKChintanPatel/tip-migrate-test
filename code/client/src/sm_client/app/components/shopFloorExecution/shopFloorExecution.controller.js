@@ -1,4 +1,4 @@
-// LINT_TAG B0CF552810C889EB1188C85253CF060FDC5920C53AB7FC51A31108A768A6B506
+// LINT_TAG 7558172F04EA0B73E1D3A33DF20BCD413510144CF1001362A73201CBAFFA8464
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19320,8 +19320,8 @@ class ShopFloorExecutionController extends ComponentController {
         dataGrid.refresh();
     }
 
-    multiOpClockModalClickYes() {
-        this.sfeClockMultiOpCheckOverMethod(true);
+    multiOpClockModalClickYes(clockedOffRecords) {
+        this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
     }
 
     multiOpClockModalClickNo() {
@@ -19344,15 +19344,34 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal) {
+    sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal, clockedOffRecords) {
         if (this.isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
             this.$state.go(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
         } else if (this.domain.clockMode == "multiOn") {
-            this.performMultiClock();
+            if (fromMutliOpClocModal) {
+                this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
+            } else {
+                this.performMultiClock();
+            }
         } else if (this.domain.clockMode == "on") {
             this.performClockOn();
         } else if (this.domain.clockMode == "off" && !fromMutliOpClocModal) {
             this.clockOff();
+        }
+    }
+
+    performMultiClockAfterMultiOpClockModal(clockedOffRecords) {
+        let alreadyClockedOffDomainRow = null;
+        let selectedDomainRow = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
+        if (selectedDomainRow != null && clockedOffRecords != null && clockedOffRecords.length != 0) {
+            alreadyClockedOffDomainRow = clockedOffRecords.find(row => row.workOrder == selectedDomainRow.workOrder
+                && row.stepOrder == selectedDomainRow.stepOrder && row.stepOrderSub == selectedDomainRow.stepOrderSub);
+        }
+        if (alreadyClockedOffDomainRow == null) {
+            //The selected sfe domain operation step row has not already been processed, therefore proceed with clock on prompt
+            this.performMultiClock();
+        } else {
+            this.refreshMultiClockState();
         }
     }
 
