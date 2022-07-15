@@ -4,7 +4,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import {GridComponent, TipGridDxTemplates} from '../../../tipBasicComponents/grid/grid.component';
 import {UIRouter} from '@uirouter/angular';
 
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
@@ -22,6 +22,7 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
     @Input() gridInfo: CodeMaintenanceGridInfo<any> = {};
+    @Input() templates?: TipGridDxTemplates[];
 
     gridDataSource: TipGridDataSource<any>;
     gridHelper: GridHelper;

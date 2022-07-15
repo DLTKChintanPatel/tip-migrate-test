@@ -1,0 +1,60 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { AssetStatusListService } from './assetStatusList.service';
+import {AssetStatusDomain, AssetStatusDomainEventTypes} from '../assetStatus.domain';
+import {UIRouter} from '@uirouter/angular';
+
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/AssetStatusResponseDTO.model';
+
+@Component({
+	selector: 'asset-status-list',
+	templateUrl: './assetStatusList.html'
+  })
+export class AssetStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    assetStatusListService: AssetStatusListService;
+    domain: AssetStatusDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<AssetStatusResponseDTO> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(assetStatusListService: AssetStatusListService, dataService: DataService,
+        assetStatusDomain: AssetStatusDomain, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetStatusList", dataService, uiRouter, assetStatusDomain, tipSharedService);
+
+        this.assetStatusListService = assetStatusListService;
+
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_STATUS_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_STATUS_GRID_GENERIC_NAME;
+
+        this.domain = assetStatusDomain;
+        this.dataService = dataService;
+
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AssetStatusResponseDTO, AssetStatusDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.assetStatusListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

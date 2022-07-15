@@ -1,4 +1,4 @@
-// LINT_TAG C4B7369E049B72424F4FAF78794BB7B7FF31818F54CCB89BDD7BB6580A97EF89
+// LINT_TAG 1352A3BA59B735CEF7FAE0CD4D62B3E96F7F36A3A1EF71B014FA8BDD7E2BA6CD
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -87,7 +87,6 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
@@ -142,7 +141,6 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
-import keyword from './codeMaintenance/keyword/keyword';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -290,7 +288,6 @@ export default angular.module('app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-    'app.keyword',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',

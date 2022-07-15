@@ -90,7 +90,9 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
-
+import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { KeyWordModule } from "./keyWord/keyWord.module";
+import { AssetStatusModule } from "./assetStatus/assetStatus.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -184,6 +186,9 @@ import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module"
     ChEscalationModule,
     DmEscalationModule,
     DispositionCodeModule,
+    SupplierStatusModule,
+    KeyWordModule,
+    AssetStatusModule,
   ],
   entryComponents: []
 })

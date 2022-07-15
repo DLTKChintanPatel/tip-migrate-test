@@ -1,4 +1,4 @@
-// LINT_TAG DCE3D3DAFDCE4BAE315C0746A17E2604B453E36402DCC1642E208DD63840DF59
+// LINT_TAG 18222EDE6381C5C07EE664BBFAB6F97B532E48E84E3631E0F1C7186D6D723898
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,6 @@ import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
 import capabilityCode from './capabilityCode/capabilityCode';
 import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
-import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
@@ -30,8 +29,6 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
-import assetStatus from './assetStatus/assetStatus';
-import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -64,7 +61,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    supplierStatus.name,
     specificInstruction.name,
     // taskCode.name,
     customerMaster.name,
@@ -77,8 +73,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
-    assetStatus.name,
-    keyword.name,
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,
