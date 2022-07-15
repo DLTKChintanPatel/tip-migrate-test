@@ -31,14 +31,13 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newFmeVoidRecord: any;
-    record: any;
+    query: any;
     vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    query: any;
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
@@ -52,7 +51,7 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
         this.domain = fmeVoidDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
+        this.query = {};
     }
 
     ngOnInit(): void {
@@ -89,9 +88,10 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
         return true;
     }
 
-    recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    recordChanged(query: any) {
+        this.query = query;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(query) && !this.domain.isNewRecord());
+        this.initialize();
     }
 
     initialize() {

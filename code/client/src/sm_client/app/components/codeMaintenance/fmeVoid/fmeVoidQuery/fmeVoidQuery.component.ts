@@ -57,13 +57,6 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-    }
-
     initialize() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
@@ -183,7 +176,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
                 this.domain.originalGridData = data.list;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                this.navigateToPage("fmevoidlist", null, false);
             }
         });
     }
@@ -202,6 +195,15 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
 
     clearFMEStatus(element) {
         this.query.fmeStatus = [];
+    }
+
+    navigateToPage(pageName, params, reloadPage) {
+        let pagePath = 'app.fmevoid.' + pageName;
+        if (reloadPage) {
+            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+        } else {
+            this.uiRouter.stateService.go(pagePath, params);
+        }
     }
 
 }

@@ -8,6 +8,7 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 
 export type FmeVoidDomainEventTypes = DomainEventTypes;
 
@@ -41,6 +42,13 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.fmevoid", "FORM_VIEW");
+        this.tabInfoList = this.tabInfoList.map(obj => {
+            if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
+              return {...obj, url: 'app.fmevoid.fmevoidform'};
+            }
+          
+            return obj;
+          });
         this.clear();
     }
 

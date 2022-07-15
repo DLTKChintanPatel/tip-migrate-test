@@ -1,53 +1,56 @@
-<div role="tabpanel" class="tab-pane active" id="tab_ncvoidform" style="margin-bottom: 100px">
-    <div id="NcVoidFormParentId" class="white-bk">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="tipitem margin-betn-divs">
-                    <!-- <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in criticalView">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
-                    </div> -->
-                    <div *ngFor="let element of criticalView; let i = index">
-                        <div [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': criticalView[i].isVisible}">
-                            <tip-qa-ui [element]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="query" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active" id="tab_ncvoidform" style="margin-bottom: 100px">
+        <div id="NcVoidFormParentId" class="white-bk">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="tipitem margin-betn-divs">
+                        <!-- <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in criticalView">
+                            <tipqaui element="element" lang="vari[0]"></tipqaui>
+                        </div> -->
+                        <div *ngFor="let element of criticalView; let i = index">
+                            <div [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': criticalView[i].isVisible}">
+                                <tip-qa-ui [element]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+                            </div>
                         </div>
+                        <div style="clear: both;"></div>
                     </div>
-                    <div style="clear: both;"></div>
+                    <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
+                    [disabled]="readOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.fmenumber"
+                    (click)="confirmVoid()">
+                     {{vari[0].VOID_FME}}</button>
                 </div>
-                <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
-                [disabled]="readOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.fmenumber"
-                (click)="confirmVoid()">
-                 {{vari[0].VOID_FME}}</button>
             </div>
         </div>
     </div>
-</div>
+    
+    <div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header text-center">
+                    <h5 class="modal-title " attr.title="{{vari[0].FME_VOID_COMMENTS_TITLE}}">
+                        <div>{{vari[0].FME_VOID_COMMENTS_TITLE}}</div>
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div>
+                    <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
+                    </attachmentbar> -->
+                    <dx-html-editor #commentsHtmlEditor
+                        [(value)]="query.voidComment"
+                        [readOnly]="false"
+                    ></dx-html-editor>
+                    <tip-attachment-bar #commentsAttachment
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings"
+                        (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
+                    ></tip-attachment-bar>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default"  attr.title="{{vari[0].CANCEL}}" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>
 
-<div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header text-center">
-                <h5 class="modal-title " attr.title="{{vari[0].FME_VOID_COMMENTS_TITLE}}">
-                    <div>{{vari[0].FME_VOID_COMMENTS_TITLE}}</div>
-                </h5>
-            </div>
-            <div class="modal-body">
-                <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
-                </attachmentbar> -->
-                <dx-html-editor #commentsHtmlEditor
-                    [(value)]="query.voidComment"
-                    [readOnly]="false"
-                ></dx-html-editor>
-                <tip-attachment-bar #commentsAttachment
-                    [vari]="vari"
-                    [(settings)]="commentsAttachSettings"
-                    (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
-                ></tip-attachment-bar>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].CANCEL}}" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
