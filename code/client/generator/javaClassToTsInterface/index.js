@@ -32,10 +32,17 @@ function getClassArg() {
             className = value.substring(6).trim();
         }
     })
-    if (!className && !help) {
-        throw "argument class is required. E.g class=FindFormLoginIdRequestDTO"
-    }
     return className;
+}
+
+function getClassesArg() {
+    let classNames = "";
+    process.argv.forEach(value => {
+        if (value.startsWith("classes=")) {
+            classNames = value.substring(8).trim();
+        }
+    })
+    return Boolean(classNames) ? classNames.split(',').map(r => r.trim()) : null;
 }
 
 function isPreview() {
@@ -48,8 +55,13 @@ function isClearPreview() {
 const srcArg = getSrcArg();
 const packageArg = getPackageArg();
 const classArg = getClassArg();
+const classesArg = getClassesArg();
 const preview = isPreview();
 const clearPreview = preview && isClearPreview();
+
+if (!classArg && !help && !classesArg) {
+    throw "argument class or classes is required. E.g class=FindFormLoginIdRequestDTO or classes=\"FindFormLoginIdRequestDTO, BaseDTO\""
+}
 function generateModuleName(package) {
     if (package.startsWith('com.tiptech.tipqadatamodel')) {
         return "TipQADataModel";
@@ -85,6 +97,18 @@ function log(message, level) {
 
 function info(message, level) {
     logs.push("| ".repeat(level + 1) + message);
+}
+
+async function convertClassesToTypescript(package, classes) {
+    for(let className of classes) {
+        try {
+            await convertClassToTypescript(package, className);
+        } catch (e) {
+            console.log(e);
+            log(`Error occurred while converting class ${className}`);
+            throw e;    
+        }
+    }
 }
 
 function convertClassToTypescript(package, className, outputFilename, level) {
@@ -310,7 +334,7 @@ ${propertyString}
 function printFilepath(filepath) {
     filepath = path.resolve(filepath);
     if(preview) {
-        return "generator\\javaClassToTsInterface/" + filepath.substring(filepath.indexOf('preview\\'));
+        return "generator\\javaClassToTsInterface\\" + filepath.substring(filepath.indexOf('preview\\'));
     }
     return filepath.substring(filepath.indexOf('src\\'));
 }
@@ -357,7 +381,8 @@ This is a tool to generate a typescript interface from a java class file for the
 The parameters are-
         
         'src=' The root directory of the server side code base. Required.
-        'class=' The java class (name) which needs to be converted. Required.
+        'class=' The java class (name) which needs to be converted. Required if classes is not provided.
+        'classes=' Comma separated java classes (name) which need to be converted. Required if class is not provided.
         'pkg=' The package name of the java class. Required.
         'preview' Whether you want to preview the classes first. If provided then it will create those files under the preview folder. Otherwise, it will create the files under the dataservice folder.
         'clear-preview' If provided, then the tool will delete the preview folder first. Only effective if --preview exists.
@@ -371,13 +396,19 @@ The parameters are-
     if (clearPreview) {
         fs.rmSync(__dirname + '/preview', { recursive: true, force: true });
     }
-    convertClassToTypescript(packageArg, classArg)
+    let conversionPromise = Promise.resolve();
+    if(Boolean(classesArg)) {
+        conversionPromise = convertClassesToTypescript(packageArg, classesArg)
+    } else {
+        conversionPromise = convertClassToTypescript(packageArg, classArg)
+    }
+    conversionPromise
         .finally(() => {
             fs.writeFile(__dirname + '/log.txt', logs.join('\n'), "utf-8", (err) => {
                 if (err) {
                     console.log(err);
                 } else {
-                    console.log("Logs are also overwritten in log.txt");
+                    console.log("Logs are also overwritten in generator\\javaClassToTsInterface\\log.txt");
                 }
             })
         });

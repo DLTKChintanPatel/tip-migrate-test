@@ -88,6 +88,7 @@ import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
 import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
 
 @NgModule({
@@ -175,12 +176,13 @@ import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module"
     StandardClosureModule,
     IndustrialSecurityClassificationModule,
     StandardDispositionModule,
-  RiSkipLotGeneralModule,
-  RepairModule,
+    RiSkipLotGeneralModule,
+    RepairModule,
     RiClauseModule,
     RiPriorityByPartNumberModule,
     RiPriorityByProjectModule,
     ChEscalationModule,
+    DmEscalationModule,
     DispositionCodeModule,
   ],
   entryComponents: []
