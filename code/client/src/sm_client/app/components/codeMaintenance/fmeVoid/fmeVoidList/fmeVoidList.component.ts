@@ -13,7 +13,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { FmeVoidDTO } from 'src/sm_client/app/common/dataservice/dto/FfmeVoidDTO.model';
+
 
 @Component({
 	selector: 'fme-void-list',
@@ -24,7 +25,7 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
     domain: FmeVoidDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<FmeVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(fmeVoidListService: FmeVoidListService, dataService: DataService,
@@ -50,7 +51,7 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, FmeVoidDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeVoidDTO, FmeVoidDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.fmeVoidListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
