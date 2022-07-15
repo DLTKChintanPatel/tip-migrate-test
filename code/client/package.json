@@ -14,7 +14,8 @@
     "prebuild": "npm run convert-html",
     "build": "npm run ng-build",
     "generate-find-form": "python ./generator/findFormGenerator.py",
-    "generate-code-maintenance": "python ./generator/codeMaintenanceGenerator.py"
+    "generate-code-maintenance": "python ./generator/codeMaintenanceGenerator.py",
+    "generate-dto": "node ./generator/javaClassToTsInterface/index.js"
   },
   "browser": {
     "net": false

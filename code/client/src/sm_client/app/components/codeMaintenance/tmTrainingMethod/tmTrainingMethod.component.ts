@@ -78,10 +78,10 @@ export class TmTrainingMethod extends BaseComponentController implements OnInit,
         };
         params.trainingMethodRecord.RStatus = isReactivating == true ? "A" : "I";
 
-        this.dataService.saveUpdateTmTrainingMethod( params )
-            .then( data => {
-                if ( data.data.message ) {
-                  this.messageDialogBoxService.show(data.data.message, MESSAGE_DIALOG_BOX.OK);
+        this.tmTrainingMethodService.deleteOrReactivateTmTrainingMethod( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                  this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();
                 }

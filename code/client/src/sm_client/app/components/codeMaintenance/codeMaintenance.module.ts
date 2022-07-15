@@ -72,7 +72,7 @@ import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.m
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
-import { SfeWorkOrderPriority1Module } from "./sfeWorkOrderPriority1/sfeWorkOrderPriority1.module";
+import { SfeWorkOrderPriorityModule } from "./sfeWorkOrderPriority/sfeWorkOrderPriority.module";
 import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
 import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
 import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
@@ -85,6 +85,10 @@ import { StandardDispositionModule } from "./standardDisposition/standardDisposi
 import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
 import { RepairModule } from "./repair/repair.module";
 import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
+import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
+import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import { ChEscalationModule } from "./chEscalation/chEscalation.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 
 @NgModule({
   imports: [
@@ -161,7 +165,7 @@ import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
     IntervalTypeModule,
     ProcedureCodeModule,
     TmEscalationModule,
-    SfeWorkOrderPriority1Module,
+    SfeWorkOrderPriorityModule,
     PotentialAreasOfImpactModule,
     CapabilityCodeModule,
     QualitativeIndicatorModule,
@@ -174,6 +178,10 @@ import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
     RiSkipLotGeneralModule,
     RepairModule,
     RiClauseModule,
+    RiPriorityByPartNumberModule,
+    RiPriorityByProjectModule,
+    ChEscalationModule,
+ DmEscalationModule,
   ],
   entryComponents: []
 })

@@ -72,7 +72,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
                     let modifiedData;
 
                     modifiedData = data.escalationList.map(item => {
-                        item.nextEscDateObject = item.nextEscDate ? dateToFrmtDateYyyyMmDd(item.nextEscDate) : null;
+                        item.nextEscDateObject = dateToFrmtDateYyyyMmDd(item.nextEscDate);
                         return item;
                     });
 

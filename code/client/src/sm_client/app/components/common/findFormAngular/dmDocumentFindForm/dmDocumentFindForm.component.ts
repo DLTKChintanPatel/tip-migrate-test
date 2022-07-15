@@ -63,6 +63,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     findDmDocumentQuery: boolean;
     findDmDocumentQueryResult: boolean;
     additionalInfo?: { useCase?: any };
+    auxillaryDataLoaded: boolean = false;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -78,12 +79,18 @@ export class DmDocumentFindFormComponent implements OnInit {
         else this.modalTitle = this.lang.FIND_DM_DOCUMENT;
         this.showDmDocumentFindForm = false;
         this.findDmDocumentQuery = true;
-        this.findDmDocumentQueryResult = false;        
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
-        this.populateDMTypeList();
-        this.populateKeywordList();
-        this.populateDMCategoryList();
+        this.findDmDocumentQueryResult = false;     
+    }
+
+    loadAuxiliaryData() {
+        if(!this.auxillaryDataLoaded) {
+            this.auxillaryDataLoaded = true;
+            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+            this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
+            this.populateDMTypeList();
+            this.populateKeywordList();
+            this.populateDMCategoryList();
+        }
     }
 
     prepareGridInfo() {
@@ -493,6 +500,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     showFindForm(additionalInfo?: {}, multiSelect?: boolean) {
         this.clearFields();
         this.additionalInfo = additionalInfo;
+        this.loadAuxiliaryData();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

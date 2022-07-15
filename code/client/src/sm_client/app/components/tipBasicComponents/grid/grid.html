@@ -24,6 +24,7 @@
     (onRowInserted)="gridConfig.onRowInserted && gridConfig.onRowInserted($event)"
     (onRowInserting)="gridConfig.onRowInserting && gridConfig.onRowInserting($event)"
     (onRowRemoved)="gridConfig.onRowRemoved && gridConfig.onRowRemoved($event)"
+    (onRowUpdated)="gridConfig.onRowUpdated && gridConfig.onRowUpdated($event)"
     (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)">
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
@@ -66,7 +67,8 @@
 
     <dxo-scrolling *ngIf="gridConfig.scrolling" [mode]="gridConfig.scrolling.mode"
         [showScrollbar]="gridConfig.scrolling.showScrollbar" [useNative]="gridConfig.scrolling.useNative"
-        [scrollByContent]="gridConfig.scrolling.scrollByContent" [scrollByThumb]="gridConfig.scrolling.scrollByThumb">
+        [scrollByContent]="gridConfig.scrolling.scrollByContent" [scrollByThumb]="gridConfig.scrolling.scrollByThumb"
+        [columnRenderingMode]="gridConfig.scrolling.columnRenderingMode">
     </dxo-scrolling>
     <dxo-state-storing *ngIf="gridConfig.stateStoring" [enabled]="gridConfig.stateStoring.enabled"
         [savingTimeout]="gridConfig.stateStoring.savingTimeout" [type]="gridConfig.stateStoring.type"
