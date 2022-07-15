@@ -365,6 +365,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer",
   CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName",
 
+
+  //DM > DM Escalation
+  DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
+   DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
   // AC > Country Code
   CONTRACT_TO_LOCATION_RELATION_GRID_CONTAINER = "contractToLocationRelationGridContainer",
   CONTRACT_TO_LOCATION_RELATION_GRID_GENERIC_NAME = "contractToLocationRelationGridGenericName",
