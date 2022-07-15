@@ -1,4 +1,22 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
-    <!-- Add all formView fields here -->
+    <div role="tabpanel" class="tab-pane active" id="tab_ncvoidform" style="margin-bottom: 100px">
+        <div id="NcVoidFormParentId" class="white-bk">
+            <div>
+                <div class="tipitem margin-betn-divs">
+                    <div class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" *ngFor="let element of criticalView; let i = index;">
+                        <tip-qa-ui [(element)]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <div class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" *ngFor="let element of standardView; let i = index;">
+                        <tip-qa-ui [(element)]="standardView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <button class="btn btn-sm btn-primary pull-right" type="button" name="button" [disabled]="readOnly || !isVoidAllowed" (click)="confirmVoid()">{{vari[0].VOID_NONCONFORMANCE}}</button>
+            </div>
+        </div>
+    </div>
 </tip-code-maintenance-form-view>

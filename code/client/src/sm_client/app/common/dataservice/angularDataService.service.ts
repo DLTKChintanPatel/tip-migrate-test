@@ -578,6 +578,10 @@ import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
 import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
 import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { NcVoidDataRequestDTO } from './dto/ncVoidDataRequestDTO.model';
+import { NcVoidDataResponseDTO } from './dto/ncVoidDataResponseDTO.model';
+import { NcTypeRequestDTO } from './domain/ncTypeRequestDTO.model';
+import { NcTypeRecResponseDTO } from './dto/ncTypeRecResponseDTO.model';
 
 
 @Injectable({
@@ -2401,6 +2405,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveRskEscalationData(params: SaveRskEscalationDataRequestDTO) {
         return this.doPut<RskListForEscResponseDTO>('rsk/saveRskEscalationData', params);
+    }
+
+    getNcVoidList(params: NcVoidDataRequestDTO) {
+        return this.doPut<NcVoidDataResponseDTO>('nc/getNcVoidData', params);
+    }
+
+    nonconformanceGetNcType(request: NcTypeRequestDTO) {
+        return this.doPut<NcTypeRecResponseDTO>('Nonconformances/getNcType', request);
     }
 
 }

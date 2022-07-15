@@ -5,10 +5,14 @@ import { ncVoidFormViewState } from './ncVoidFormView.state';
 import { NcVoidFormView } from './ncVoidFormView.component';
 import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   imports: [
     FormsModule,
+    CommonModule,
+    TipQaUiModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({
