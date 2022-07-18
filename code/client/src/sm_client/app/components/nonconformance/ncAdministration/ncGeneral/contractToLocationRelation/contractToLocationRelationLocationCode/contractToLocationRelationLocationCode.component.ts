@@ -443,7 +443,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -466,17 +466,17 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     /* *************************************************************** */
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited == true || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
             || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited == true  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
             || this.disableDeleteButton || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
     }
 
     disableSaveRelation() {
-        return this.relationDataEdited == false || this.domain.isViewOnly();
+        return !this.relationDataEdited || this.domain.isViewOnly();
     }
 
     openLocationFindForm() {
