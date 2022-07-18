@@ -1,4 +1,4 @@
-// LINT_TAG 5F6607947F62F7F51AF73498F46EB438EA7BC5991D663153BE8C68E9197C56E7
+// LINT_TAG 846FE1705D3FB02A72E9DF79294D05323DA4EA1B6F0002138EEF72290FCCDB2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1348,7 +1348,7 @@ public class TrainingManagementService {
 
     private void savePersonnelToSkillRelComments(GSkillsToEmp record) throws InvalidParameterException, IOException{
         if(!isNull(record.getIsCommentTextRevised()) && "T".equals(record.getIsCommentTextRevised())){
-            long instMtsn = memoService.saveMemoHtml("G", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
+            long instMtsn = memoService.saveMemoHtml("TM", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
             record.setSkillRelMtsn(instMtsn);
         }
     }
