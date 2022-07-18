@@ -1,22 +1,22 @@
 <tip-code-maintenance [showTitleLabel]="false" titleLabel="CONTRACT_TO_LOCATION_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
-        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false"
-        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
-    </tip-code-maintenance-header-button-row>
-
-        <div class="col-md-4" customHeaderField>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-6 has-feedback">
-                            <label>{{vari[0].CONTRACT}}</label>
-                            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.contract" readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'e6f097b6394731784d746c5f0b60c4b936b550cab0fce728c5b4ed9d7b47061e:0')" >
-                        </div>
+    <div class="col-md-4" customHeaderField>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-6 has-feedback">
+                        <label>{{vari[0].CONTRACT}}</label>
+                        <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.contract" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'e6f097b6394731784d746c5f0b60c4b936b550cab0fce728c5b4ed9d7b47061e:0')" >
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
