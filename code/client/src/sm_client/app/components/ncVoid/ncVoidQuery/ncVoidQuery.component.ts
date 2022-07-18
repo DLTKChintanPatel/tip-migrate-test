@@ -371,7 +371,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     clearNcStatus() {
-
+        this.domain.queryData.ncStatus = [];
     }
 
 }

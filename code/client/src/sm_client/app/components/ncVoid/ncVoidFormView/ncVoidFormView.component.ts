@@ -18,6 +18,7 @@ import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { NcTypeRequestDTO } from '../../../common/dataservice/dto/ncTypeRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../app/utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'nc-void-form-view',
@@ -37,12 +38,14 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
     @ViewChild("commentsTextBox") htmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("attachmentsComponent") attachmentsComponent: TipAttachmentBarComponent;
     @ViewChild("voidComment") voidCommentModal: ElementRef; 
 
     isVoidAllowed?: boolean = false;
     standardView?: TipQaUiElement[];
     criticalView?: TipQaUiElement[];
     commentsText?: string;
+    attachmentSettings?: TipAttachmentSettings;
     constructor(ncVoidFormViewService: NcVoidFormViewService, dataService: DataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -94,23 +97,8 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         this.setEditorConfig();
     }
 
-    validationCheck() {
-        // Will never be called
-    }
-
-    saveData() {
-        // Will never be called
-    }
-
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
+    attachmentsSaveEvent(event) : void {
+        this.record.attachmentGrp = event;
     }
 
     confirmVoid() {
@@ -123,15 +111,19 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     voidCommentOK() {
-        hideModal(this.voidCommentModal.nativeElement);
-        this.record.voidComment = this.commentsText;
-        // this.doVoid();
+        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentsComponent]).then(() => {
+            hideModal(this.voidCommentModal.nativeElement);
+            this.record.voidComment = this.commentsText;
+            this.doVoid();
+        })
     }
 
     voidCommentCancel() {
-        hideModal(this.voidCommentModal.nativeElement);
-        this.record.voidComment = "";
-        // this.doVoid();
+        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentsComponent]).then(() => {
+            hideModal(this.voidCommentModal.nativeElement);
+            this.record.voidComment = "";
+            this.doVoid();
+        })
     }
 
     doVoid() {
@@ -144,7 +136,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
             } else {
                 if ( data?.success ) {
-                    this.domain.dispatchEvent("DO_VOID");
+                    this.removeCurrentRecord();
                     if (this.domain.currentRecordIndex > -1) {
                         this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                     } else {
@@ -455,6 +447,38 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         ];
     }
 
+    setAttachmentSettings() {
+        this.attachmentSettings = {
+            isViewOnly:          false,
+            moduleType:          "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize:   0,
+            allowProprietary:    false,
+            canShowProprietary:  false,
+            businessUnit:        "",
+            attachmentGrp:       0,
+            viewingDoc:          false
+        };
+        this.setupAttachBars(this.attachmentSettings);
+    }
+
+    removeCurrentRecord() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index >= 0) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+        if ( this.domain.originalGridData.length > 0 ) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            this.domain.queryData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else {
+            this.domain.currentRecordIndex = -1;
+            this.domain.currentSelectedRecord = {};
+            this.domain.queryData = {};
+        }
+    }
+
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -480,6 +504,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
         this.initialize();
+        this.setAttachmentSettings();
     }
 
     setEditorConfig() {
