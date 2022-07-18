@@ -1,10 +1,50 @@
 // LINT_TAG 324AFFF3ADA69358B5AAB62511D47EE37799227962A1D5F9DAC9F05E4ED72D72
 'use strict';
+import { Injectable } from '@angular/core';
+import DataSource from 'devextreme/data/data_source';
+import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
+import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
+import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 
-const AP = new WeakMap();
+export type ApqTypeDomainEventTypes = 
+    'APQ_TYPE_RECORD_CHANGED' |
+    'CANCEL_APQ_TYPE_CHANGES' |
+    'APQ_SHOW_HISTORY_CHANGED';
 
-class ApqTypeDomain {
+@Injectable({
+    providedIn: 'root',
+  })
+export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, any> implements DomainInterface {
+    dataToConvert: string[];
+    localizationService: any;
+    saveDataWarningModalActive: boolean;
+    recordEdited: boolean;
+    newRecord: boolean;
+    relationDataEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    isCommentsUpdated: boolean;
+    comments: string
+    currentRecordIndex: number;
+    currentSelectedRecord: ApqType;
+    currentSelectedRecordOriginalData: ApqType;
+    apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    apqTypeGridData: ApqType[] | ApqTypeHist[];
+    apqTypeGridResults: ApqType[] | ApqTypeHist[];
+    savedCurrentRecordIndex: number;
+    savedCurrentSelectedRecord: ApqType;
+    savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    savedApqTypeGridData: ApqType[] | ApqTypeHist[];
+    savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
+    showHistory: boolean;
+    mapSource: any;
+    timeOfDayWarn: boolean;
+    allAttachmentBarSettings: any[];
+    businessUnit: string;
+
     constructor () {
+        super();
         this.clear();
         this.dataToConvert = [
             "alwVdFromNew",
@@ -43,8 +83,15 @@ class ApqTypeDomain {
         this.saveDataWarningModalActive = false;
     }
 
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
+    }
+
     clear() {
-        AP.set(this, {});
         this.recordEdited = false;
         this.newRecord = false;
         this.relationDataEdited = false;
@@ -78,15 +125,9 @@ class ApqTypeDomain {
     }
 
     createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
+        this.mapSource = new DataSource({
             "store":    this.apqTypeGridData.slice(),
             "paginate": false
         });
     }
-
-    static factory() {
-        return new ApqTypeDomain();
-    }
 }
-
-export default ApqTypeDomain;

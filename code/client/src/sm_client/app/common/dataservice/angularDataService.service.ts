@@ -577,6 +577,11 @@ import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
 import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
 import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import { NcVoidDataRequestDTO } from './dto/ncVoidDataRequestDTO.model';
+import { NcVoidDataResponseDTO } from './dto/ncVoidDataResponseDTO.model';
+import { NcTypeRecResponseDTO } from './dto/ncTypeRecResponseDTO.model';
+
+
 import { ChTypeListRequestDTO } from './dto/chTypeListRequestDTO.model';
 import { ChTypeListResponseDTO } from './dto/chTypeListResponseDTO.model';
 import { ChTypeRequestDTO } from './dto/chTypeRequestDTO.model';
@@ -660,6 +665,7 @@ import { ResultDTO } from './dto/resultDTO.model';
 import { FmeVoidDataResponseDTO } from './dto/fmeVoidDataResponseDTO.model';
 import { FmeVoidDataRequestDTO } from './dto/fmeVoidDataRequestDTO.model';
 import { FmeVoidRequestDTO } from './dto/fmeVoidRequestDTO.model';
+import { NcVoidDTO } from './dto/ncVoidDTO.model';
 import { TCMAllocationStatusListRequestDTO } from './dto/tcmAllocationStatusListRequestDTO.model';
 import { TCMAllocationStatusListResponseDTO } from './dto/tcmAllocationStatusListResponseDTO.model';
 import { TCMAllocationStatusResponseDTO } from './dto/tcmAllocationStatusResponseDTO.model';
@@ -2546,6 +2552,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ResultDTO>('apq/voidApqDocument', params);
     }
 
+    getNcVoidList(params: NcVoidDataRequestDTO) {
+        return this.doPut<NcVoidDataResponseDTO>('nc/getNcVoidData', params);
+    }
+
+    nonconformanceGetNcType(request: NcTypeRequestDTO) {
+        return this.doPut<NcTypeRecResponseDTO>('Nonconformances/getNcType', request);
+    }
+
     getApqSubscriptionList(params: ApqSubscriptionListRequestDTO) {
         return this.doPut<ApqSubscriptionListResponseDTO>('subscription/getApqSubscriptionList', params);
     }
@@ -2760,6 +2774,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteAssetStatus(params : AssetStatusRequestDTO ) {
         return this.doPut<AssetStatusResponseDTO>("cm/deleteAssetStatusQueryScreen", params);
+    }
+
+    getApqData(params: AdvProductQualityRequestDTO) {
+        return this.doPut<AdvProductQualityResponseDTO>('apq/getApqData', params);
+    }
+
+    voidNonconformance(params: NcVoidDTO) {
+        return this.doPut<ResultDTO>('nc/voidNonconformance', params);
     }
     deactivateOrActivateAllocationStatus(params: TCMAllocationStatusDTO) {
         return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/activateOrDeactivateAllocationStatus", params);

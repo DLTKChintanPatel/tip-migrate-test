@@ -241,6 +241,22 @@ class BaseComponentController {
         this.vari = this.dataService.returnLanguage();
     }
 
+    objectIsNullOrEmpty(obj) {
+        if(typeof obj === 'object' && obj != null && Object.keys(obj).length !== 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    objectIsEmpty(obj) {
+        if(typeof obj === 'object' && Object.keys(obj).length !== 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     /**
      * Perform initialization actions in this method
      */
