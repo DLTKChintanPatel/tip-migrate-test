@@ -1,4 +1,4 @@
-// LINT_TAG 5F273523906F32A755402116B1AC2917D92AAA3A2110C2AD218F767331C451F4
+// LINT_TAG B0D1AD95F9FF40AA79201873D8B73A771D5ACC45301922F2F16EE6D139EC4810
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4144,7 +4144,10 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
-                    this.loadChangedTcRecord();
+                    if (this.domain.tcList.length > 0) {
+                        this.loadChangedTcRecord();
+                    }
+                    this.$state.go( "app.traceableconfiguration.tclist");
                 } else {
                     if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
                         this.domain.partNumberList = [];
@@ -4441,7 +4444,7 @@ class TcDetailController extends TraceableConfigurationController {
     promptForDeleteRecord() {
         if (this.domain.tcSelectedRow && this.domain.tcSelectedRow.ulsn) {
             this.errorMessageKeyValue = "DELETE_TC_RECORD";
-            this.warningMessageYesNo3 = this.vari[0].DELETE_TC_RECORD;
+            this.warningMessageYesNo3 = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element("#warningMessageYesNoModal3").modal("show");
         }
     }
@@ -4459,17 +4462,22 @@ class TcDetailController extends TraceableConfigurationController {
                 } else {
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
-                    let index = this.domain.tcList.indexOf(this.domain.tcSelectedRow);
-                    if (index != -1) {
-                        this.domain.tcList.splice(index, 1);
-                    }
-                    index = this.domain.currentGridResults.indexOf(this.domain.tcSelectedRow);
-                    if (index != -1) {
-                        this.domain.currentGridResults.splice(index, 1);
+                    // let index = this.domain.tcList.indexOf(this.domain.tcSelectedRow);
+                    // if (index != -1) {
+                    //     this.domain.tcList.splice(index, 1);
+                    // }
+                    // index = this.domain.currentGridResults.indexOf(this.domain.tcSelectedRow);
+                    // if (index != -1) {
+                    //     this.domain.currentGridResults.splice(index, 1);
+                    // }
+                    this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
+                    if (this.domain.tcList.length > 0) {
+                        this.loadChangedTcRecord();
                     }
                     this.domain.allSelectedListRows = [];
-                    this.domain.tcSelectedRow = null;
-                    this.domain.currentRecordIndex = -1;
+                    // this.domain.tcSelectedRow = null;
                     this.$state.go( "app.traceableconfiguration.tclist");
                 }
             });
