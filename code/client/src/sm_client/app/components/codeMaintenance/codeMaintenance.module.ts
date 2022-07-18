@@ -97,6 +97,7 @@ import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
+import { RskVoidModule } from "./rskVoid/rskVoid.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -197,6 +198,7 @@ ApqVoidModule,
 FmeVoidModule,
     AllocationStatusModule,
     InventoryStatusModule,
+    RskVoidModule,
   ],
   entryComponents: []
 })

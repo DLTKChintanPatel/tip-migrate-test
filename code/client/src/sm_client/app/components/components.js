@@ -1,4 +1,4 @@
-// LINT_TAG 1352A3BA59B735CEF7FAE0CD4D62B3E96F7F36A3A1EF71B014FA8BDD7E2BA6CD
+// LINT_TAG 9F02797065F11EBD387996893F3B829F3BB3F1AB73FF90F93141101B817636CF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -191,7 +191,6 @@ import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
-import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -403,7 +402,6 @@ export default angular.module('app.components', [
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskVoid.name,
     rskReports.name,
     rskProcessReportType.name,
     ipSkipLot.name,

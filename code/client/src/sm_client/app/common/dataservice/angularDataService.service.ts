@@ -674,6 +674,9 @@ import { TCMInventoryStatusListRequestDTO } from './dto/tcmInventoryStatusListRe
 import { TCMInventoryStatusListResponseDTO } from './dto/tcmInventoryStatusListResponseDTO.model';
 import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
 import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
+import { RskVoidRequestDTO } from './dto/rskVoidRequestDTO.model';
+import { RskVoidDataResponseDTO } from './dto/rskVoidDataResponseDTO.model';
+import { RskVoidDataRequestDTO } from './dto/rskVoidDataRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2813,6 +2816,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
         return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
+    }
+
+    voidRsk(params: RskVoidRequestDTO) {
+        return this.doPut<ResultDTO>('rsk/voidRskDocument', params);
+    }
+
+    getRskVoidList(params: RskVoidDataRequestDTO) {
+        return this.doPut<RskVoidDataResponseDTO>('rsk/getRskVoidData', params);
     }
 }
    

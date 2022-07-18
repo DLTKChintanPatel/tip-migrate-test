@@ -23,7 +23,7 @@
         </div>
     </div>
     
-    <div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;">
+    <div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;z-index:1050">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header text-center">
@@ -32,9 +32,6 @@
                     </h5>
                 </div>
                 <div class="modal-body">
-                    <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div>
-                    <attachmentbar class="dropup" settings="commentsAttachSettings" save-parent="commentsAttachmentSaveEvent(attachmentGrp)">
-                    </attachmentbar> -->
                     <dx-html-editor #commentsHtmlEditor
                         [(value)]="query.voidComment"
                         [readOnly]="false"
