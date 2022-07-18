@@ -19,11 +19,11 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
     @Input() statusFieldName: string = "rstatus";
-    @Input() fromEscalation: boolean = false;
     @Input() sampleType: string = "";
-    @Input() fromVoidScreen: boolean = false;
-
-
+    @Input() showNewButton: boolean = true;
+    @Input() showDeleteButton: boolean = true;
+    @Input() showSaveCancelButton: boolean = true;
+    @Input() showReactivateButton: boolean = true; 
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
