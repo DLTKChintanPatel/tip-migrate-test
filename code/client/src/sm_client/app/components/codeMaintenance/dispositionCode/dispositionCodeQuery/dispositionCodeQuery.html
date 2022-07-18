@@ -1,94 +1,92 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:0')"></div>
-                <label>{{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DISPOSITION_CODE}}</label>
+                    <input type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.disCode" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DISPOSITION_CODE, 'Disposition_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.disLongDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:2')" >
+                </div>
+            </div>
+        </div>
+        <div class="row" style="padding-top:6px">
+            <div class="col-md-12">
+                <label>{{vari[0].MRP_DISPOSITION_CODE}}</label>
+                <select class="form-control" [(ngModel)]="domain.queryData.mrpDisCode" [ngStyle]="{width: 'auto', display: 'inline'}"
+                    (focus)="helpModalListener(vari[0].MRP_DISPOSITION_CODE, 'MRP_Disp_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:3')">
+                    <option *ngFor="let x of ['','A','D','M','P','R','S','T']" [value]="x">{{ x }}</option>
+                </select>
+                <label (focus)="helpModalListener(vari[0].MRP_DISPOSITION_CODE_OPTIONS, 'MRP_Disp_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:4')" >{{vari[0].MRP_DISPOSITION_CODE_OPTIONS}}</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-10 col-sm-12">
+                <div class="pull-right">
+                    <label>{{vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
+                    <dx-check-box id="forceFailChain" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.forceFailChain"
+                    (focus)="helpModalListener(vari[0].FORCE_FAILURE_CHAIN_CREATION, 'Force_Creation_Failure_Chain', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:5')" ></dx-check-box> 
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-10 col-sm-12">
+                <div class="pull-right">
+                    <label>{{vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
+                    <dx-check-box id="forcePopupComplete" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.forcePopupComplete"
+                    (focus)="helpModalListener(vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE, 'Force_Pop_Up_if_Associated', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:6')" ></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-10 col-sm-12">
+                <div class="pull-right">
+                    <label>{{vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
+                    <dx-check-box id="promptForConfigUpdate" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.promptForConfigUpdate"
+                    (focus)="helpModalListener(vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE, 'Prompt_User_for_Traceable', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:7')" ></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-10 col-sm-12">
+                <div class="pull-right">
+                    <label>{{vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                    <dx-check-box id="deviceHistoryCheck" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.deviceHistoryCheck"
+                    (focus)="helpModalListener(vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING, 'Acceptable_DHE_with_AR', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:8')" ></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-10 col-sm-12">
+                <div class="pull-right">
+                    <label>{{vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
+                    <dx-check-box id="useForRework" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.useForRework"
+                    (focus)="helpModalListener(vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK, 'Use_for_Quantifying_Rework', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:9')" ></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-10 col-sm-12">
+                <div class="pull-right">
+                    <label>{{vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
+                    <dx-check-box id="markNoNaAppr" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.markNoNaAppr"
+                    (focus)="helpModalListener(vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA, 'DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:10')" ></dx-check-box>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.disCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION_CODE, 'Disposition_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:1')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.disLongDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:2')" >
-            </div>
-        </div>
-    </div>
-    <div class="row" style="padding-top:6px">
-        <div class="col-md-12">
-            <label>{{vm.vari[0].MRP_DISPOSITION_CODE}}</label>
-            <select class="form-control" ng-model="vm.domain.queryData.mrpDisCode" ng-options="x for x in ['','A','D','M','P','R','S','T']" style="width:auto; display:inline"
-            ng-focus="vm.helpModalListener(vm.vari[0].MRP_DISPOSITION_CODE, 'MRP_Disp_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:3')"></select>
-            <label ng-focus="vm.helpModalListener(vm.vari[0].MRP_DISPOSITION_CODE_OPTIONS, 'MRP_Disp_Code', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:4')" >{{vm.vari[0].MRP_DISPOSITION_CODE_OPTIONS}}</label>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-10 col-sm-12">
-            <div class="pull-right">
-                <label>{{vm.vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
-                <div id="forceFailChain" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"
-                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_FAILURE_CHAIN_CREATION, 'Force_Creation_Failure_Chain', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:5')" ></div> 
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-10 col-sm-12">
-            <div class="pull-right">
-                <label>{{vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
-                <div id="forcePopupComplete" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forcePopupComplete"
-                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE, 'Force_Pop_Up_if_Associated', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:6')" ></div> 
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-10 col-sm-12">
-            <div class="pull-right">
-                <label>{{vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
-                <div id="promptForConfigUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.promptForConfigUpdate"
-                ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE, 'Prompt_User_for_Traceable', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:7')" ></div> 
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-10 col-sm-12">
-            <div class="pull-right">
-                <label>{{vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
-                <div id="deviceHistoryCheck" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.deviceHistoryCheck"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING, 'Acceptable_DHE_with_AR', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:8')" ></div> 
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-10 col-sm-12">
-            <div class="pull-right">
-                <label>{{vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
-                <div id="useForRework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useForRework"
-                ng-focus="vm.helpModalListener(vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK, 'Use_for_Quantifying_Rework', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:9')" ></div> 
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-10 col-sm-12">
-            <div class="pull-right">
-                <label>{{vm.vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
-                <div id="markNoNaAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.markNoNaAppr"
-                ng-focus="vm.helpModalListener(vm.vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA, 'DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA', '7d591aea7f0cb36c82af745a3174a316375d240c87fa5f5b7b0ed717fa823128:10')"></div> 
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

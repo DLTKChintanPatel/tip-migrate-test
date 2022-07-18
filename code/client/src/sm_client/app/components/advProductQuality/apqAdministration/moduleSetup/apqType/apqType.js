@@ -10,7 +10,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import apqTypeService from './apqType.svc';
-import apqTypeDomain from './apqType.domain';
+import { ApqTypeDomain } from './apqType.domain';
 import apqTypeComponent from './apqType.component';
 import apqTypeList from './apqTypeList/apqTypeList';
 import apqTypeActivation from './apqTypeActivation/apqTypeActivation';
@@ -51,7 +51,7 @@ let apqType = angular.module('app.apqType', [
             });
     })
     .directive('apqtype', apqTypeComponent)
-    .factory('apqTypeDomain', apqTypeDomain.factory)
+    .factory('apqTypeDomain', ApqTypeDomain)
     .factory('apqTypeService', apqTypeService.factory);
 
 export default apqType;

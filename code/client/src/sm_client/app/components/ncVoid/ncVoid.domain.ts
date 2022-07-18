@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaint
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 
-export type NcVoidDomainEventTypes = DomainEventTypes;
+export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED" | "DO_VOID";
 
 @Injectable({
   providedIn: 'root',
@@ -34,7 +34,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'NCfrmNcVoid199';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ncvoid", "NC_VOID");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ncvoid", "VOID_NONCONFORMANCE");
         this.clear();
     }
 
@@ -156,13 +156,18 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
         };
+        this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");
     }
 }
 
 type queryDataType = {
     active?: boolean;
     usingChildren?: boolean;
+    statusList?: { 
+        id?: string, 
+        name?: string, 
+    }[];
     [key: string]: any;
 }

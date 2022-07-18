@@ -21,6 +21,8 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() statusFieldName: string = "rstatus";
     @Input() fromEscalation: boolean = false;
     @Input() sampleType: string = "";
+    @Input() fromVoidScreen: boolean = false;
+
 
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();

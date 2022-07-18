@@ -6,6 +6,8 @@ typings/
 jspm_packages
 tempFiles
 src/sm_client/app/app.css
+generator/javaClassToTsInterface/log.txt
+generator/javaClassToTsInterface/preview/
 # other
 .tmp
 .idea

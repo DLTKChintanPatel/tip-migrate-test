@@ -1,0 +1,143 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { DmEscalationQueryService } from './dmEscalationQuery.service';
+import {DmEscalationDomain} from '../dmEscalation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import lodash from 'lodash';
+import moment from 'moment';
+import { DmNumberFindFormComponent } from '../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
+import { DmTypeFindFormComponent } from '../../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
+
+@Component({
+	selector: 'dm-escalation-query',
+	templateUrl: './dmEscalationQuery.html'
+  })
+export class DmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    dmEscalationQueryService: DmEscalationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: DmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    dmNumberMRUValues: string[];
+    
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(DmNumberFindFormComponent) dmNumberFindFormComponent: DmNumberFindFormComponent;
+    @ViewChild(DmTypeFindFormComponent) dmTypeFindFormComponent: DmTypeFindFormComponent;
+
+
+
+    constructor(dmEscalationQueryService: DmEscalationQueryService, dataService: DataService, 
+        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("dmEscalationQuery", dataService, uiRouter, dmEscalationDomain, tipSharedService);
+        
+        this.dmEscalationQueryService = dmEscalationQueryService;
+        this.dataService = dataService;
+        this.domain = dmEscalationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+        this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
+            let nextEscDateFrom = lodash.cloneDeep(this.domain.queryData.nextEscDateFrom);
+            let nextEscDateTo = lodash.cloneDeep(this.domain.queryData.nextEscDateTo);
+
+            if (nextEscDateFrom && !nextEscDateTo) {
+                nextEscDateTo = nextEscDateFrom;
+            } else if (!nextEscDateFrom && nextEscDateTo) {
+                nextEscDateFrom = nextEscDateTo;
+            }
+
+            nextEscDateTo = nextEscDateTo ? moment(new Date(nextEscDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
+            if (this.domain.queryData.dmsn) {
+                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
+            }
+            let params = {
+                "dmTypeCode":          this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
+                "dmsn":                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                "nextEscDateFrom":     nextEscDateFrom,
+                "nextEscDateTo":       nextEscDateTo,
+                "businessUnit":        this.userData.businessUnit,
+                "dmStatusList":        this.domain.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            };
+            this.dmEscalationQueryService.getDmEscalationList(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.currentSelectedRecord = {};
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.setOriginalGridData(data.dmDocumentList);
+                        this.domain.setCurrentGridResults(data.dmDocumentList);
+                        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
+                });
+        } else {
+            let warningMessage = "YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING";
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    selectAllOpenStatus() {
+        if (this.domain.toggleBtn == 1) {
+            this.domain.queryData.selectedStatus = [ "WE", "WA", "WR", "REL" ];
+            this.domain.toggleBtn = 0;
+        } else {
+            this.domain.queryData.selectedStatus = [];
+            this.domain.toggleBtn = 1;
+        }
+    }
+
+    dateChanged(dateField) {
+        if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.domain.queryData[dateField] = null;
+            });
+        }
+    }
+
+    clearQueryData() {
+        this.domain.queryData = {};
+        this.domain.toggleBtn = 1;
+    }
+
+    openDmNumberFindForm() {
+        this.dmNumberFindFormComponent.showFindForm();
+    }
+
+    dmNumberFindFormGridClickOK(rows) {
+        this.domain.queryData.dmsn = rows[0].dmsn;
+    }
+
+    openDmTypeFindForm() {
+        this.dmTypeFindFormComponent.showFindForm();
+    }
+
+    dmTypeFindFormGridClickOK(rows) {
+        this.domain.queryData.dmTypeCode = rows[0].dmTypeCode;
+    }
+
+}

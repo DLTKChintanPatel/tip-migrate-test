@@ -1,4 +1,5 @@
 <tip-code-maintenance titleLabel="BY_INSPECTION" [lang]="vari[0]" [domain]="domain">
+    
     <div headerButtonRow class="pull-right">
         <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -7,10 +8,8 @@
     
         <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive() || fromEscalation" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() || fromEscalation" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-        <!-- <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-            (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
-        </tip-code-maintenance-header-button-row> -->
     </div>
+
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 

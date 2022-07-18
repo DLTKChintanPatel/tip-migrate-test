@@ -1,4 +1,4 @@
-// LINT_TAG 564E0335C03BC9298AC50B3680713EFBD2D1E44AFA674C3CD578A5F4F081A245
+// LINT_TAG 1352A3BA59B735CEF7FAE0CD4D62B3E96F7F36A3A1EF71B014FA8BDD7E2BA6CD
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -17,7 +17,6 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
@@ -88,9 +87,8 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
-import './codeMaintenance/dmEscalation/dmEscalation';
+import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
@@ -143,7 +141,6 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
-import keyword from './codeMaintenance/keyword/keyword';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -182,11 +179,10 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
-import './advProductQuality/advProductQuality';
+// import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -196,12 +192,10 @@ import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
 import rskVoid from './codeMaintenance/rskVoid/rskVoid';
-import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
 import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 import fmeReports from './failureModeEffects/fmeReports/fmeReports';
-import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
@@ -240,7 +234,6 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
     // 'dayofweek',
-    'app.ncescalation',
     'app.caescalation',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
@@ -293,7 +286,6 @@ export default angular.module('app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-    'app.keyword',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
@@ -312,7 +304,7 @@ export default angular.module('app.components', [
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
     'app.dmtaskplantemplate',
-    'app.dmescalation',
+    // 'app.dmescalation',
     'app.dmvoiddocument',
     'app.approvalgroup',
     'app.ipglobalparams',
@@ -366,7 +358,7 @@ export default angular.module('app.components', [
     'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
-    chEscalation.name,
+    // chEscalation.name,
     chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
@@ -402,17 +394,15 @@ export default angular.module('app.components', [
     // "rifaireport",
     "app.rifaireport",
     testInspection.name,
-    'app.advproductquality',
+    // 'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
-    apqVoid.name,
     aqpReports.name,
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskEscalation.name,
     rskVoid.name,
     rskReports.name,
     rskProcessReportType.name,
@@ -423,7 +413,6 @@ export default angular.module('app.components', [
     failureModeEffects.name,
     fmeType.name,
     fmeReports.name,
-    fmeVoid.name,
     fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,

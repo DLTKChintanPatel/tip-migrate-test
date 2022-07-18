@@ -11,6 +11,7 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() titleLabel: string;
+    @Input() customTitleLabel: boolean = false;
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
 

@@ -1,0 +1,87 @@
+<div class="white-bk" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+    <div class="row equal-margin">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
+                <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="row equal-margin">
+                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CODE}}">{{vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmTypeCode" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE, 'DM_Type_Code', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:0')">
+                        <span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
+                    <input type="number" validate-number class="form-control  has-feedback" list="dmNumberMRUList" ng-model="vm.domain.queryData.dmsn"  name="none" autocomplete="off">
+                    <datalist id="dmNumberMRUList">
+                        <option ng-repeat="dmNumberMRUData in vm.dmNumberMRUValues" value="{{dmNumberMRUData}}"></option>
+                    </datalist>
+                    <span
+                        ng-click="vm.openDmNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DM_NUMBER, 'DM_Number')">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row equal-margin" style="margin-top:5px">
+                <div class="col-xs-12 col-sm-12 col-lg-10 col-md-10">
+                    <div class="has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_AWARE}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:2')" >{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
+                        <div class="row equal-margin">
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input type="date" class="form-control" max="9999-12-31" ng-blur="vm.dateChanged('nextEscDateFrom')"
+                                    ng-model="vm.domain.queryData.nextEscDateFrom"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'DATE_FROM', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:3')"/>
+                            </div>
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+                            </div>
+                            <div class="col-sm-5" style="padding-left: 0 !important;">
+                                <input type="date" class="form-control" max="9999-12-31" ng-blur="vm.dateChanged('nextEscDateTo')"
+                                    ng-model="vm.domain.queryData.nextEscDateTo"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'DATE_TO', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:4')"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row">
+                <div class="col-xs-9 col-sm-9 col-lg-8 col-md-8">
+                    <fieldset class="scheduler-border text-center">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_SELECTED}}" title="{{vm.vari[0].STATUS_SELECTED}}">{{vm.vari[0].STATUS_SELECTED}}</legend>
+                        <button type="button" class="btn btn-default" ng-click="vm.selectAllOpenStatus()">{{vm.domain.toggleBtn
+                            ? vm.vari[0].ALL_OPEN : vm.vari[0].CLEAR}}</button><br />
+                        <br />
+                        <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.domain.queryData.selectedStatus"
+                                style="height:130px;width: 100%;">
+                            <option value="WE">{{vm.vari[0].NC_STATUS_WE}}</option>
+                            <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>
+                            <option value="WR">{{vm.vari[0].NC_STATUS_WR}}</option>
+                            <option value="REL">{{vm.vari[0].NC_STATUS_REL}}</option>
+                            <option value="OBS">{{vm.vari[0].NC_STATUS_OBS}}</option>
+                            <option value="VD">{{vm.vari[0].NC_STATUS_VD}}</option>
+                        </select><br />
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipdmnumberfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumberfindform>
+<tipdmtypefindform lang="vm.vari[0]" pagescope="vm"></tipdmtypefindform>

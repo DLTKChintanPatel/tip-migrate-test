@@ -12,6 +12,7 @@ import { FindFormTextAttachmentComponent } from '../FindForm/findFormTextAttachm
 import { FindFormTextAttachmentUtils } from '../FindForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'tip-memo-text-find-form',
@@ -136,7 +137,7 @@ export class MemoTextFindFormComponent implements OnInit {
             params.moduleType = "G";
             params.mtsn = memoTextRowData.standardTextMtsn;
         }
-        this.angularDataService.getMemoText(params).subscribe(data =>{
+        this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe(data =>{
             if (data?.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
