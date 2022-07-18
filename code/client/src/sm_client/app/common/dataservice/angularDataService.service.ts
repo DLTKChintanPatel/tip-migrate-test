@@ -2550,19 +2550,19 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
     }
 
     getQuerySetup(params: QuerySetupRequestDTO) {
-        return this.doPut<QuerySetupResponseDTO>('query/getQuerySetup', params);
+        return this.doPut<QuerySetupResponseDTO>('query/getQuerySetup', params).pipe(map(response => response.body));
     }
 
     getUserSavedQueries(params: QueryUserSavedRequestDTO) {
-        return this.doPut<QueryUserSavedResponseDTO>('query/getUserSavedQueries', params);
+        return this.doPut<QueryUserSavedResponseDTO>('query/getUserSavedQueries', params).pipe(map(response => response.body));
     }
 
     saveUserQuery(params: QuerySaveRequestDTO) {
-        return this.doPut<QuerySaveResponseDTO>('query/saveUserQuery', params);
+        return this.doPut<QuerySaveResponseDTO>('query/saveUserQuery', params).pipe(map(response => response.body));
     }
 
     deleteUserQuery(params: QueryDeleteRequestDTO) {
-        return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params);
+        return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params).pipe(map(response => response.body));
     }
 
 
