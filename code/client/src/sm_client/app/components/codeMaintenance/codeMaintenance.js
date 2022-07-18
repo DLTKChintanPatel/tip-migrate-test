@@ -41,7 +41,7 @@ import criteriaClassification from './criteriaClassification/criteriaClassificat
 
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
-import sampleAdjust from './sampleAdjust/sampleAdjust';
+//import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
@@ -78,7 +78,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,
-    sampleAdjust.name,
+    //sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
     // environment.name,
