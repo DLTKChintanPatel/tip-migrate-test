@@ -2802,6 +2802,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     activateOrDeactivateInventoryStatus(param: TCMInventoryStatusDTO) {
         return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/activateOrDeactivateInventoryStatus', param);
     }
+
+    saveOrUpdateAllocationStatus(params: TCMAllocationStatusDTO) {
+        if (params.tcmAllocStatPk != null) {
+            return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/updateAllocationStatus", params);
+        } else {
+            return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/createAllocationStatus", params);
+        }
+    }
+
+    getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
+        return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
+    }
 }
    
 
