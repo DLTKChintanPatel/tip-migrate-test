@@ -374,6 +374,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
     FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
 
+    //AM > Escalation
+    AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
+    AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -623,6 +623,9 @@ import { FmeTypeListResponseDTO } from './dto/fmeTypeListResponseDTO.model';
 import { FmeListEscalationRequestDTO } from './dto/fmeListEscalationRequestDTO.model';
 import { FmeListForEscResponseDTO } from './dto/fmeListForEscResponseDTO.model';
 import { SaveFmeEscalationDataRequestDTO } from './dto/saveFmeEscalationDataRequestDTO.model';
+import { AmEscalationListRequestDTO } from './dto/amEscalationListRequestDTO.model';
+import { AmEscalationListResponseDTO } from './dto/amEscalationListResponseDTO.model';
+import { AmEscalationRequestDTO } from './dto/amEscalationRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2555,6 +2558,14 @@ getRskTypeListforCurrentBu(params: BaseRequestDTO ) {
 
     saveFmeEscalationData(params: SaveFmeEscalationDataRequestDTO) {
         return this.doPut<FmeListForEscResponseDTO>('fme/saveFmeEscalationData', params);
+    }
+
+    getAmEscalationList(params: AmEscalationListRequestDTO) {
+        return this.doPut<AmEscalationListResponseDTO>('audit/getEscalationList', params);
+    }
+
+    updateAmEscalation(params: AmEscalationRequestDTO) {
+        return this.doPut<SuccessDTO>('audit/updateEscalation', params);
     }
 
 }

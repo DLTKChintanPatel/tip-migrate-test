@@ -90,6 +90,7 @@ import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByPro
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
+import { AmEscalationModule } from "./amEscalation/amEscalation.module";
 
 @NgModule({
   imports: [
@@ -184,6 +185,7 @@ import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
     ChEscalationModule,
     DmEscalationModule,
     FmeEscalationModule,
+    AmEscalationModule,
   ],
   entryComponents: []
 })
