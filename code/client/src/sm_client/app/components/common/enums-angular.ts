@@ -398,6 +398,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT asset status
   ASSET_STATUS_GRID_CONTAINER = "assetStatusListGenericName",
   ASSET_STATUS_GRID_GENERIC_NAME = "assetStatusGridContainer",
+  //Allocation Status
+  ALLOCATION_STATUS_GRID_CONTAINER = "allocationStatusGridContainer",
+  ALLOCATION_STATUS_GRID_GENERIC_NAME = "allocationStatusGridGenericName",
+
+  // Inventory Status
+  INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
+  INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
+
+  //MD > Adjustment Level
+  SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
+  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName'
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

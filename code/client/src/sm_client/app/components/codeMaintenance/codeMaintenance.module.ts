@@ -42,7 +42,7 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
-import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
+import { DetectionControlModule } from "./detectionControl/detectionControl.module";
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
@@ -95,6 +95,10 @@ import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
+import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
+import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
+import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
+
 @NgModule({
   imports: [
     BrowserModule,
@@ -193,6 +197,9 @@ import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
     AssetStatusModule,
 ApqVoidModule,
 FmeVoidModule,
+    AllocationStatusModule,
+    InventoryStatusModule,
+    SampleAdjustModule,
   ],
   entryComponents: []
 })

@@ -1,69 +1,72 @@
-<div class="white-bk container-fluid">
-    <div class="col-sm-4" style="margin-right:60px;">
-        <div class="equal-margin">
-            <label>{{ vm.vari[0].ALLOCATION_STATUS }}</label>
-            <input maxlength="20" type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit || !vm.domain.newRecord" class="form-control input-sm" ng-disabled="" ng-model="vm.record.allocStatus" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'ALLOCATION_STATUS', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:0')">
-        </div><br>
-        <div class="equal-margin">
-            <input class="form-check-input" type="checkbox" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" ng-model="vm.record.preventMaterialUsage" ng-change="vm.valueChanged()"
-            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_USE_OF_MATERIAL, 'PREVENT_USE_OF_MATERIAL', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:1')">
-            <label class="form-check-label" >
-                {{ vm.vari[0].PREVENT_USE_OF_MATERIAL }}
-            </label>
-        </div>
-        <div class="equal-margin">
-            <input class="form-check-input" type="checkbox" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit || vm.domain.isDefaultNewCheckBoxReadOnly" ng-model="vm.record.defaultForNewAlloc" ng-change="vm.valueChanged()"
-            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_FOR_NEW_ALLOCATION, 'DEFAULT_FOR_NEW_ALLOCATION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:2')">
-            <label class="form-check-label" for="defaultCheck1">
-                {{ vm.vari[0].DEFAULT_FOR_NEW_ALLOCATION }}
-            </label>
-        </div>
-        <div class="equal-margin" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'F' ">
-            <label>{{ vm.vari[0].HOST_TRANSACTION_TYPE_ID }}</label>
-            <input maxlength="20" type="text" class="form-control input-sm" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit"  ng-model="vm.record.hostTransactionTypeId" ng-change="vm.valueChanged()" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].HOST_TRANSACTION_TYPE_ID, 'Transaction_ID', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:3')">
-        </div>
-        <div class="equal-margin" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'F' ">
-            <label ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_TYPE, 'Transaction_Type', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:4')" >{{ vm.vari[0].TRANSACTION_TYPE }}</label>
-            <div class="col-md-12" style="border:2px solid #dddddd;">
-                <div class="col-md-6">
-                    <label class="radio-inline">
-                        <input type="radio" ng-model="vm.record.transactionType" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" value="P"  ng-change="vm.valueChanged()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].POSITIVE_TRANSACTION, 'POSITIVE_TRANSACTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:5')"/>
-                        {{ vm.vari[0].POSITIVE_TRANSACTION }}
-                    </label>
-                </div>
-                <div class="col-md-6">
-                    <label class="radio-inline">
-                        <input type="radio" ng-model="vm.record.transactionType" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit"  value="N" ng-change="vm.valueChanged()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NEGATIVE_TRANSACTION, 'NEGATIVE_TRANSACTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:6')"/>
-                        {{ vm.vari[0].NEGATIVE_TRANSACTION }}
-                    </label>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk container-fluid">
+        <div class="col-sm-4" style="margin-right:60px;">
+            <div class="equal-margin">
+                <label>{{ vari[0].ALLOCATION_STATUS }}</label>
+                <input maxlength="20" type="text" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit) || !domain.newRecord" class="form-control input-sm" [disabled]="" [(ngModel)]="record.allocStatus" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'ALLOCATION_STATUS', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:0')">
+            </div><br>
+            <div class="equal-margin">
+                <input class="form-check-input" type="checkbox" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" [(ngModel)]="record.preventMaterialUsage" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                (focus)="helpModalListener(vari[0].PREVENT_USE_OF_MATERIAL, 'PREVENT_USE_OF_MATERIAL', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:1')">
+                <label class="form-check-label" >
+                    {{ vari[0].PREVENT_USE_OF_MATERIAL }}
+                </label>
+            </div>
+            <div class="equal-margin">
+                <input class="form-check-input" type="checkbox" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit) || domain.isDefaultNewCheckBoxReadOnly" [(ngModel)]="record.defaultForNewAlloc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                (focus)="helpModalListener(vari[0].DEFAULT_FOR_NEW_ALLOCATION, 'DEFAULT_FOR_NEW_ALLOCATION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:2')">
+                <label class="form-check-label" for="defaultCheck1">
+                    {{ vari[0].DEFAULT_FOR_NEW_ALLOCATION }}
+                </label>
+            </div>
+            <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
+                <label>{{ vari[0].HOST_TRANSACTION_TYPE_ID }}</label>
+                <input maxlength="20" type="text" class="form-control input-sm" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  [(ngModel)]="record.hostTransactionTypeId" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].HOST_TRANSACTION_TYPE_ID, 'Transaction_ID', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:3')">
+            </div>
+            <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
+                <label (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:4')" >{{ vari[0].TRANSACTION_TYPE }}</label>
+                <div class="col-md-12" style="border:2px solid #dddddd;">
+                    <div class="col-md-6">
+                        <label class="radio-inline">
+                            <input type="radio" [(ngModel)]="record.transactionType" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" value="P"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            (focus)="helpModalListener(vari[0].POSITIVE_TRANSACTION, 'POSITIVE_TRANSACTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:5')"/>
+                            {{ vari[0].POSITIVE_TRANSACTION }}
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="radio-inline">
+                            <input type="radio" [(ngModel)]="record.transactionType" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  value="N" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            (focus)="helpModalListener(vari[0].NEGATIVE_TRANSACTION, 'NEGATIVE_TRANSACTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:6')"/>
+                            {{ vari[0].NEGATIVE_TRANSACTION }}
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
+        <div class="col-sm-4">
+            <div class="equal-margin">
+                <label>{{ vari[0].DESCRIPTION }}</label>
+                <input type="text" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" class="form-control input-sm" maxlength="80" [(ngModel)]="record.description" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'DESCRIPTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:7')">
+            </div>
+            <div class="equal-margin">
+                <label>{{ vari[0].BUSINESS_UNIT }}</label>
+                <input type="text" class="form-control input-sm" [disabled]="" [(ngModel)]="record.businessUnit" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:8')" >
+            </div>
+            <div class="equal-margin">
+                <label>{{ vari[0].REVISED_BY}}</label>
+                <input type="text"  class="form-control input-sm" [disabled]="" [(ngModel)]="record.revisedBy" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:9')" >
+            </div>
+            <div class="equal-margin">
+                <label>{{ vari[0].DATE_REVISED }}</label>
+                <input type="text" class="form-control input-sm"  [(ngModel)]="record.revisedAt" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:10')" >
+            </div>
+        </div>
     </div>
-    <div class="col-sm-4">
-        <div class="equal-margin">
-            <label>{{ vm.vari[0].DESCRIPTION }}</label>
-            <input type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" class="form-control input-sm" maxlength="80" ng-model="vm.record.description" ng-change="vm.valueChanged()" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'DESCRIPTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:7')">
-        </div>
-        <div class="equal-margin">
-            <label>{{ vm.vari[0].BUSINESS_UNIT }}</label>
-            <input type="text" class="form-control input-sm" ng-disabled="" ng-model="vm.record.businessUnit" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:8')" >
-        </div>
-        <div class="equal-margin">
-            <label>{{ vm.vari[0].REVISED_BY}}</label>
-            <input type="text"  class="form-control input-sm" ng-disabled="" ng-model="vm.record.revisedBy" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:9')" >
-        </div>
-        <div class="equal-margin">
-            <label>{{ vm.vari[0].DATE_REVISED }}</label>
-            <input type="text" class="form-control input-sm"  ng-model="vm.record.revisedAt" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:10')" >
-        </div>
-    </div>
-</div>
+</tip-code-maintenance-form-view>
