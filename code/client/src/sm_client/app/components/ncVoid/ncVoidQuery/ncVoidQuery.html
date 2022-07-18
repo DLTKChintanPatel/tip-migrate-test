@@ -4,8 +4,31 @@
     <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
-    <div queryFields class="row">
-        <!-- Add your query fields here -->
+    <div queryFields class="tipitem margin-betn-divs">
+        <div class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" *ngFor="let element of criticalView; let i = index">
+            <tip-qa-ui [(element)]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+        </div>
+        <div style="clear: both;"></div>
     </div>
     
 </tip-code-maintenance-query>
+
+<tip-work-order-find-form
+    [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickedOk($event)">
+</tip-work-order-find-form>
+
+<tip-part-number-find-form
+    [lang]="vari[0]" (onOkClicked)="partNumberFindFormClickedOk($event)">
+</tip-part-number-find-form>
+
+<tip-commodity-find-form
+    [lang]="vari[0]" (onOkClicked)="commodityFindFormClickedOk($event)">
+</tip-commodity-find-form>
+
+<tip-supplier-find-form
+    [lang]="vari[0]" (onOkClicked)="supplierFindFormClickedOk($event)">
+</tip-supplier-find-form>
+
+<tip-receiver-find-form
+    [lang]="vari[0]" (onOkClicked)="receiverFindFormClickedOk($event)">
+</tip-receiver-find-form>

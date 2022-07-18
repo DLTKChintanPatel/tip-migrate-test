@@ -4,23 +4,23 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
 
 export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
   providedIn: 'root',
 })
-export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, RskEscalationDomainEventTypes> {
+export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskRecord, RskEscalationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (RskRecord) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: RskRecord;
+    originalGridData: (RskRecord) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -80,17 +80,17 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: RskRecord[]) {
         this.originalGridData = originalGridData;
         this.numberOfRecords = this.originalGridData.length;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: RskRecord[]) {
         this.currentGridResults = currentGridResults;
         this.numberOfRecords = this.currentGridResults.length;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: RskRecord) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

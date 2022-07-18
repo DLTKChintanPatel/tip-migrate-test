@@ -1,0 +1,393 @@
+// LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
+'use strict';
+import $log from 'hlog';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ApqListService } from './apqList.svc';
+import { AdvProductQualityService } from '../advProductQuality.svc';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AdvProductQualityDomain } from '../advProductQuality.domain';
+import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
+import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import DataSource from 'devextreme/data/data_source';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
+
+export interface ApqProcessQueryParams extends QueryRequestDTO{
+    previewQuery?: boolean;
+}
+@Component({
+    templateUrl: './apqList.html',
+    selector: 'apq-list'
+})
+export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
+    passedQuery: any;
+    apqListGridContainer: string;
+    apqListGenericName: string;
+    firstLoad: boolean;
+    apqListGridData: ApqListResultDTO[];
+    apqMapSource: DataSource;
+    filter: any;
+    sortOptions: any;
+    autoload: boolean;
+    addCol: {showTaskPlanningDetail?: any};
+    queryArg: any;
+    apqListGridConfig: TipGridConfig<ApqListResultDTO>;
+    apqListGridHelper: GridHelper;
+    lastRowCLickedId: number;
+    clickTimer: number;
+    @ViewChild(GridComponent) apqListGrid: GridComponent;
+    constructor ( private apqListService: ApqListService, public dataService: DataService, public uiRouter: UIRouter,
+        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService,
+        public advProductQualityService: AdvProductQualityService) {
+        super( 'apqList', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+
+        if (uiRouter.globals.current.params) {
+            this.passedQuery = uiRouter.globals.current.params.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+            this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
+        }
+
+        this.apqListService = apqListService;
+        this.apqListGridContainer = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
+        this.apqListGenericName = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
+        this.firstLoad = true;
+        this.apqListGridData = [];
+        this.apqMapSource = null;
+        this.filter = null;
+        this.sortOptions = null;
+        this.domain.setProcessEnabled( false );
+
+        this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
+
+        $log.info("autoload: ", this.autoload);
+
+        this.addCol = {};
+        this.addCol.showTaskPlanningDetail = {
+            "display": true,
+            "label":   'SHOW_TASK_PLANNING_DETAIL',
+            "val":     this.domain.showTaskPlanningDetail
+        };
+
+        this.queryArg = {
+            "queryType":    'APQ',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadApqList,
+            "autoLoad":     this.autoload,
+            "ctx":          this,
+            "addCol":       this.addCol
+        };
+
+        this.domain.currentTab = this.name;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
+            this.changeSelectedRow(false);
+            this.subscribeForRecordLockNotification();
+        });
+        
+        if (this.passedQuery) {
+            this.loadApqList(this.passedQuery);
+            this.passedQuery = null;
+        } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            this.apqListGridData = this.domain.originalApqGridData;
+            this.apqMapSource = new DataSource( {
+                "store":    this.apqListGridData,
+                "paginate": false,
+                "pageSize": 8
+            } );
+            setTimeout(() => {
+                this.buildAdditionalGridColumns();
+            }, 0);
+            this.domain.currentGridResults = this.apqListGridData;
+        } else {
+            this.refreshData();
+        }
+
+        // TODO:
+        // $scope.$on( 'SEND_QB_PREP', function () {
+        //     $log.info( "Broadcast for prep_querybuilder" );
+        //     $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
+        // } );
+
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
+            this.setCurrentRecord( this.domain.selectedApqListRow );
+        }
+    }
+
+    dummyQuery() {
+        const params = { "queryType": "APQ", "conditions": "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":909,\"operationValue\":\"3\",\"criteriaValue\":[\"\"]}]}", "showTaskPlanningDetail": false, "supplierSiteCodeMap": {} };
+        this.loadApqList(params);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.apqListGridHelper = new GridHelper(this.dataService, this.apqListGridContainer, this.apqListGenericName, this.apqListGrid.getGridInstance());
+        if ( this.vari ) {
+            this.apqListGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                this.apqListGridConfig = this.getListGridConfig(this.vari);
+            } );
+        }
+    }
+
+    getListGridConfig ( vari ) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.apqListGridContainer, true);
+        gridConfig.columns = this.apqListService.getListGridColumns( vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+
+        gridConfig.paging = {
+            "pageSize": 6
+        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady( e );
+            $log.info( 'onContentReady', e );
+            let dataGrid = e.component;
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.firstLoad) {
+                this.firstLoad = false;
+                dataGrid.option("paging.pageIndex", 0);
+                let lastSelectedRow = this.domain.selectedApqListRow;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && lastSelectedRow == null) {
+                    e.component.selectRowsByIndexes([0]);
+                    if (e.component.getSelectedRowsData()[0]) {
+                        this.setCurrentRecord(this.domain.currentGridResults[0]);
+                    }
+                } else if (lastSelectedRow) {
+                    this.setCurrentRecord(lastSelectedRow);
+                }
+            }
+
+            if (this.apqListGridData && this.apqListGridData.length > 0) {
+                let newFilter = dataGrid.getCombinedFilter();
+                let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(this.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(this.sortOptions)) {
+                    this.sortOptions = newSortOptions;
+                    this.filter = newFilter;
+                    if (this.apqMapSource) {
+                        this.apqMapSource.filter(this.filter ? this.filter : null);
+                        this.apqMapSource.sort(this.sortOptions ? this.sortOptions : null);
+                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : [];
+                        if (newFilter || newSortOptions) {
+                            this.apqMapSource.load()
+                                .then((items) => {
+                                    $log.info('My filtered datasource', items);
+                                    this.domain.currentGridResults = items;
+                                    if (this.domain.selectedApqListRow) {
+                                        this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedApqListRow);
+                                        this.changeSelectedRow(false);
+                                    }
+                                });
+                        }
+                    }
+                }
+            } else {
+                this.setCurrentRecord({});
+            }
+        };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            this.domain.allSelectedApqListRows = e.selectedRowsData;
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // Double Click
+                if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    this.getDataAndGo(e.data);
+                } else {
+                    this.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    this.clickTimer = setTimeout( () => {
+                        //single click
+                        $log.info("single");
+                        if (e.data) {
+                            this.setCurrentRecord(e.data);
+                        }
+                    }, 400);
+                }
+                this.lastRowCLickedId = e.rowIndex;
+            }
+        };
+        gridConfig.stateStoring = this.apqListGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.apqListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push({
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    this.vari[0].REFRESH,
+                "icon":    "refresh",
+                "onClick": () => {
+                    this.refreshData();
+                }
+            }
+        });
+        return gridConfig;
+    }
+
+    getDataAndGo(source) {
+        super.getApqData( source ).then( data => {
+            $log.info( 'Received Selected Row Data: ', data );
+            if ( data.message ) {
+                this.showWarningMessage(data.message);
+            } else if ( data ) {
+                this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf( source );
+                this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
+                this.setApqDataInScreen(data);
+                this.navigateToIdentification();
+            }
+        } );
+    }
+
+    loadApqList (params: ApqProcessQueryParams) {
+        this.domain.currentApqRecordIndex = 0;
+        this.domain.query = params;
+        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
+        this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
+        this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        this.tipSharedService.angularDataService.queryApqList( params )
+            .subscribe( data => {
+                $log.info( 'loadApqList Received: ', data );
+                if ( data.body.message && !this.isMessageTypeInfo(data.body.message, data.body.messageType)) {
+                    this.showWarningMessage(data.body.message);
+                } else {
+                    $log.info( "loadApqList.messageType: " + data.body.messageType );
+                    this.apqListGridData = data.body.apqResultDTOList ? data.body.apqResultDTOList : [];
+                    this.buildAdditionalGridColumns();
+                    this.firstLoad = true;
+                    this.domain.originalApqGridData = this.apqListGridData;
+                    this.apqMapSource = new DataSource( {
+                        "store":    this.apqListGridData,
+                        "paginate": false,
+                        "pageSize": 8
+                    } );
+                    this.domain.currentGridResults = this.apqListGridData;
+                    this.domain.currentApqRecordIndex = 0;
+                    this.domain.selectedApqListRow = this.apqListGridData[0];
+                    this.domain.setHeaderInfo(this.domain.selectedApqListRow);
+                    if (this.apqListGridData && this.apqListGridData.length == 1 && params.previewQuery != true) {
+                        this.getDataAndGo(this.domain.selectedApqListRow);
+                    }
+                }
+            } );
+    }
+
+    refreshData () {
+        if ( this.domain.query ) {
+            this.queryArg.autoLoad = false;
+            let params = this.domain.query;
+            this.loadApqList( params );
+        }
+    }
+
+    changeSelectedRow (preserve) {
+        let dataGrid = this.apqListGrid.getGridInstance();
+        if (dataGrid) {
+            if (dataGrid.pageSize() != 6) {
+                dataGrid.pageSize(6);
+            }
+            if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
+            } else {
+                dataGrid.selectRows( [this.domain.selectedApqListRow], preserve );
+            }
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex);
+        }
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = this.apqListGrid.getGridInstance();
+        let addon = [];
+        if (this.apqListGridData && this.apqListGridData[0] && this.apqListGridData[0].additionalFields) {
+            addon = this.apqListGridData[0].additionalFields;
+        }
+
+        let columns = this.apqListService.getListGridColumns(this.vari[0]);
+        let state = dataGrid.state();
+
+        dataGrid.beginUpdate();
+        if (this.domain.showTaskPlanningDetail) {
+            this.addOrRemoveTaskPlanColumns(columns);
+            columns = dataGrid.option("columns") as TipGridColumn[];
+        }
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = this.getVariMessage(addon[i].displayName);
+            let column: TipGridColumn = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "caption":   display
+            };
+            if (addon[i].name.includes("DATE")) {
+                column.dataType = "datetime"
+            } else if (addon[i].name.includes("NUMBER")) {
+                column.dataType = "number"
+            } else {
+                column.dataType = "string"
+            }
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns as any);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        dataGrid.endUpdate();
+    }
+
+    addOrRemoveTaskPlanColumns(columns) {
+        let dataGrid = this.apqListGrid.getGridInstance();
+        if (isNullOrUndefined(columns) || columns.length == 0) {
+            columns = this.apqListService.getListGridColumns(this.vari[0]);
+        }
+        if (this.domain.showTaskPlanningDetail) {
+            columns = columns.concat(this.apqListService.getTaskPlanColumns(this.vari[0]));
+        }
+
+        let state = dataGrid.state();
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        dataGrid.refresh();
+    }
+}

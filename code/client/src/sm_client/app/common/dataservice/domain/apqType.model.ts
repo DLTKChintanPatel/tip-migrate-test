@@ -1,5 +1,6 @@
 import { DomainBase } from '../domain/domainBase.model';
-export interface ApqType extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface ApqType extends DomainBase, BaseInterface {
     apqTypePk?: number;
     type?: string;
     typeRev?: number;

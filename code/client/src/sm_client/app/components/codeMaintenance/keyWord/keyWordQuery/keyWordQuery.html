@@ -1,25 +1,19 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">   
-        <div class="col-md-12 col-sm-12">
-            <div class="pull-right flex-box">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryModel.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div class="active-box">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.queryModel.active"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'dd6d8f7ca572401d6a252411afafee0ae17e104dc8878fd636c1e7bb7caada9f:0')"></div>
-                    <label>{{vm.vari[0].ACTIVE}}</label>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-4 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lable">{{vari[0].KEYWORD}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.keyword" maxlength="30" capitalize="true" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].KEYWORD, 'Keyword', 'dd6d8f7ca572401d6a252411afafee0ae17e104dc8878fd636c1e7bb7caada9f:1')"/>
                 </div>
-                <button class="btn btn-md  btn-primary" ng-click="vm.clearQuery()">{{ vm.vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" ng-click="vm.queryData()">{{ vm.vari[0].OK }}</button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lable" ng-attr-title="{{vm.vari[0].KEYWORD}}">{{vm.vari[0].KEYWORD}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryModel.keyword" maxlength="30" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].KEYWORD, 'Keyword', 'dd6d8f7ca572401d6a252411afafee0ae17e104dc8878fd636c1e7bb7caada9f:1')"/>
-            </div>
-        </div>
-    </div>
-</div>
+    
+</tip-code-maintenance-query>

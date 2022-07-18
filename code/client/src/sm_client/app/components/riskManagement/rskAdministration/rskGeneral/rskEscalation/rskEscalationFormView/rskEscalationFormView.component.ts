@@ -15,6 +15,8 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { SaveRskEscalationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRskEscalationDataRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+
 @Component({
     selector: 'rsk-escalation-form-view',
     templateUrl: './rskEscalationFormView.html'
@@ -62,13 +64,13 @@ export class RskEscalationFormView extends BaseComponentController implements On
         this.validateEscalationId(deffered);
         deffered.then(() => {
             if (this.validationCheck()) {
-                let params : SaveRskEscalationDataRequestDTO= {
+                let params : SaveRskEscalationDataRequestDTO = {
                     rskRecord:      {
                         ...this.record
                     },
                     rskType:        this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
                     rskNumber:      this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
-                    nextEscDate:    this.record.nextEscDate ? this.dataService.dateToFrmtDate(this.record.nextEscDate) : null,
+                    nextEscDate:    this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
                     businessUnit:   this.userData.businessUnit,
                     selectedStatus: this.domain.queryData.selectedStatus,
                 };
