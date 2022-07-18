@@ -1,4 +1,4 @@
-// LINT_TAG 9D2DB9DAD97D9CED5B1DF9EAED3D9AE5B7F3583283AAEA8431D5DB6FD5674CE0
+// LINT_TAG 3E589CCD26C33997CCC713B285BC911D215537075279981E6173E81AC6594390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9448,7 +9448,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         stgSnConfig, snUpperLevel, oldUlRev, logId, agentInfo);
                 TraceableConfigurationUpdateLowerLevelResponseDTO respLowerLevel =
                  traceableConfigListService.updateLowerLevel(
-                        reqLowerLevel);
+                        reqLowerLevel, agentInfo, logId, logs);
                 if (respLowerLevel.getErrorMessage() != null) {
                     String errorMessage = "Lower Level Update Failed: " + respLowerLevel.getErrorMessage();
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
