@@ -1,7 +1,12 @@
+import { GMotd } from '../domain/gMotd.model';
 import { GSetup } from '../domain/gSetup.model';
 import { AcSecurityGroupDTO } from './acSecurityGroupDTO.model';
 import { BaseDTO } from './baseDTO.model';
 import { BusinessUnitDTO } from './businessUnitDTO.model';
+import { GridConfigAccessDTO } from './gridConfigAccessDTO.model';
+import { GSetupModule } from './gSetupModule.model';
+import { LicenseResponseDTO } from './licenseResponseDTO.model';
+import { SQMDashboardQueryDTO } from './sQMDashboardQueryDTO.model';
 
 export interface UserLoginResponseDTO extends BaseDTO {
     isAuthenticated?: boolean;
@@ -21,7 +26,7 @@ export interface UserLoginResponseDTO extends BaseDTO {
     lastName?: string;
     firstName?: string;
     forcePasswordChange?: string;
-    securityGroupMap?: Map<any, any>;
+    securityGroupMap?: Map<any, any>; // Need to update the types of the Maps after checking the servers
     menuAccessMap?: Map<any, any>;
     allowDenyMap?: Map<any, any>;
     securityGroups?: string[];
@@ -33,18 +38,18 @@ export interface UserLoginResponseDTO extends BaseDTO {
     projectAccess?: string;
     loginSessionID?: number;
     deptResp?: string;
-    secGrpToGridConfig?: any[];     // Need to change it to GridConfigAccessDTO when the DTO is available.
+    secGrpToGridConfig?: GridConfigAccessDTO[];     
     supplierSiteCodeMap?: Map<any, any>;
-    SQMDashboardQueries?: any[];   // Need to change it to SQMDashboardQueryDTO when the DTO is available.
+    SQMDashboardQueries?: SQMDashboardQueryDTO[];   
     approvalGroups?: Map<string, Set<string>>;
     showDashboard?: boolean;
     moduleId?: string;
     empSkillLevel?: string[];
-    licenseInfo?: any;   // Need to change it to LicenseResponseDTO when the DTO is available.
-    clientModuleList?: any[];  // Need to change it to GSetupModule when the DTO is available.
+    licenseInfo?: LicenseResponseDTO;   
+    clientModuleList?: GSetupModule[];  
     supervisor?: string;
     showPartCost?: string;
-    motdList?: any[]; // Need to change it to GMotd when the DTO is available.
+    motdList?: GMotd[]; 
     personnelId?: string;
     interfaceProfileListForCurrentBU?: string;
     primarySecurityGroup?: string;
