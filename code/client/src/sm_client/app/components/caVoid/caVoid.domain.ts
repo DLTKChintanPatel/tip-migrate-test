@@ -21,7 +21,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -160,4 +160,10 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
         };
     }
 
+}
+
+type queryDataType = {
+    active?: boolean;
+    usingChildren?: boolean;
+    [key: string]: any;
 }
