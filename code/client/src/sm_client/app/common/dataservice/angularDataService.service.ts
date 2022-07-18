@@ -674,6 +674,7 @@ import { QuerySaveRequestDTO } from './dto/querySaveRequestDTO.model';
 import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
 import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
 import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
+import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
 
 
 @Injectable({
@@ -2800,6 +2801,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteUserQuery(params: QueryDeleteRequestDTO) {
         return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params).pipe(map(response => response.body));
+    }
+
+    getDefaultVNumbers() {
+        return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
     }
 }
    
