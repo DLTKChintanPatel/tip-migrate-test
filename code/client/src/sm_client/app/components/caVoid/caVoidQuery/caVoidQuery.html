@@ -1,48 +1,11 @@
-<div role="tabpanel" class="tab-pane active" id="tab_cavoidform" style="margin-bottom: 100px">
-    <div id="CaVoidFormParentId" class="white-bk" ng-keyup="$event.keyCode == 13 && vm.query()">
-        <div>
-            <div class="row">   
-                <div class="col-md-12 col-sm-12">
-                    <div class="pull-right flex-box">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
-                    </div>
-                </div>
-            </div>
-            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button> -->
-        </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <!-- Add your query fields here -->
     </div>
-</div>
     
-<!-- General warning model -->
-<div class="modal2" id="warningMessCaVoidQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-
-<tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>
-
-<tipcorrectiveactionfindform lang="vm.vari[0]" pagescope="vm"></tipcorrectiveactionfindform>
-
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+</tip-code-maintenance-query>

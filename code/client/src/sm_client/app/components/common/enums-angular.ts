@@ -414,6 +414,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_VOID_DOCUMENT_GRID_CONTAINER = 'dmVoidDocumentListGridContainer',
   DM_VOID_DOCUMENT_GRID_GENERIC_NAME = 'dmVoidDocumentListGridGenericName',
 
+  // Ca > Void Corrective Action
+  CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
+  CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
