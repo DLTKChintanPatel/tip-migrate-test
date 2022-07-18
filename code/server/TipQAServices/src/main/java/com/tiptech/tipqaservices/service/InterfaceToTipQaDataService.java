@@ -1045,6 +1045,8 @@ public class InterfaceToTipQaDataService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "BOM Lower Record being processed:  " + stgBomUpper.toString(), logs);
 
                     uniqueIdentifier = "BOM Upper record - UL Part Number: " + stgBomUpper.getUlPartNumber();
 
@@ -1223,6 +1225,10 @@ public class InterfaceToTipQaDataService {
 
         } catch (Exception e) {
             e.printStackTrace();
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Error in BOM Lower:  " + e.getMessage(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Error in BOM Lower:  " + e.getMessage(), logs);
             logExceptionForAgent(e, agentLogExceptionPrefix + (isErrorFromBOMLower? "Error in BOM Lower: ":""), uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
             if(!isWOSubAgent) {
