@@ -7,54 +7,58 @@ import DataService from '../../../../../../common/dataservice/dataService';
 import { ContractToLocationRelationListService } from './contractToLocationRelationList.service';
 import {ContractToLocationRelationDomain, ContractToLocationRelationDomainEventTypes} from '../contractToLocationRelation.domain';
 import {UIRouter} from '@uirouter/angular';
-
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
 import { NcGeneralContractDataDTO } from '../../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 
 @Component({
 	selector: 'contract-to-location-relation-list',
 	templateUrl: './contractToLocationRelationList.html'
   })
-export class ContractToLocationRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class ContractToLocationRelationList extends ContractToLocationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToLocationRelationListService: ContractToLocationRelationListService;
     domain: ContractToLocationRelationDomain;
     dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralContractDataDTO> = {};
+    messageDialogBoxService: MessageDialogBoxService;
+
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(contractToLocationRelationListService: ContractToLocationRelationListService, dataService: DataService,
-        contractToLocationRelationDomain: ContractToLocationRelationDomain, 
+        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelationList", dataService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        super("contractToLocationRelationList", contractToLocationRelationListService, dataService, messageDialogBoxService,
+            uiRouter, contractToLocationRelationDomain, tipSharedService);
+
 
         this.contractToLocationRelationListService = contractToLocationRelationListService;
-
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_RELATION_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_RELATION_GRID_GENERIC_NAME;
-
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_GRID_GENERIC_NAME;
         this.domain = contractToLocationRelationDomain;
         this.dataService = dataService;
-
         this.vari = this.dataService.languageObject;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
     }
     
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.contractToLocationRelationListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
+            this.contractToLocationRelationListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
+
 }

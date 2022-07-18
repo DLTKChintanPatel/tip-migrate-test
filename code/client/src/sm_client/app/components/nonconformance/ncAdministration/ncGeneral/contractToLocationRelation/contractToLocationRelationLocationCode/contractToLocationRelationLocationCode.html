@@ -1,0 +1,67 @@
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openLocationFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="New" [disabled]="disabledCreateRelation()"
+                    (click)="addLocationCodeRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
+                    (click)="deleteLocationCodeRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" title="Save" [disabled]="disableSaveRelation()"
+                    (click)="saveLocationDataRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular 
+                [gridContainer]="contractToLocCodeRelGridContainer"
+                [gridConfig]="contractToLocCodeRelGridConfig"
+                [results]="contractToLocationRelationGridData"
+                [stateGenericName]="contractToLocCodeRelGridGenericName"
+                [gridHelper]="contractToLocCodeRelGridHelper"
+                [templates]="[
+                    {templateName: 'locationCodeViewTemplate', template: locationCodeViewTemplate},
+                    {templateName: 'locationCodeEditTemplate', template: locationCodeEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
+        </div>
+    </div>
+</div>
+
+<ng-template #locationCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridLocationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #locationCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.locateCode" [maxLength]="60" (onValueChanged)="onLocationCodeValueChanged($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridLocationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>

@@ -676,6 +676,9 @@ import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
 import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
 import { ContractListRequestDTO } from './dto/contractListRequestDTO.model';
 import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
+import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
+import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
+import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2819,8 +2822,20 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
     }
 
+    getContractLocationData(params: ContractListRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
+    }
+
     getContractList(params: ContractListRequestDTO) {
         return this.doPut<ContractListResponseDTO>('ncGeneral/getContractList', params);
+    }
+
+    saveContractToLocationCode(params: ContractLocationRelSaveRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/saveContractToLocationCode', params);
+    }
+
+    deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
     }
 }
    

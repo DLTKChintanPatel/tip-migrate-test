@@ -9,14 +9,18 @@ import {ContractToLocationRelationService} from './contractToLocationRelation.se
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
+import { ContractToLocationRelationCommonController } from './contractToLocationRelationCommon.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX, DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
+import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import lodash from 'lodash';
 
 @Component({
 	selector: 'contract-to-location-relation',
     templateUrl: './contractToLocationRelation.html'
   })
-export class ContractToLocationRelation extends BaseComponentController implements OnInit, OnDestroy{
+export class ContractToLocationRelation extends ContractToLocationRelationCommonController implements OnInit, OnDestroy{
     contractToLocationRelationService: ContractToLocationRelationService;
     dataService: DataService;
     vari: any[];
@@ -28,7 +32,7 @@ export class ContractToLocationRelation extends BaseComponentController implemen
     constructor(contractToLocationRelationService: ContractToLocationRelationService, dataService: DataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelation", dataService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        super("contractToLocationRelation", contractToLocationRelationService, dataService, messageDialogBoxService, uiRouter, contractToLocationRelationDomain, tipSharedService);
 
         this.domain = contractToLocationRelationDomain;
         this.dataService = dataService;
@@ -42,6 +46,9 @@ export class ContractToLocationRelation extends BaseComponentController implemen
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.getContractLocationRelData(this.domain.currentSelectedRecord);
+        });
     }
 
     ngOnDestroy(): void {
@@ -62,7 +69,7 @@ export class ContractToLocationRelation extends BaseComponentController implemen
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
+
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

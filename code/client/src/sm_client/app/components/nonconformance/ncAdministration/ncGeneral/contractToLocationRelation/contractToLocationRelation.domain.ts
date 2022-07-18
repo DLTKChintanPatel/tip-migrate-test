@@ -5,11 +5,11 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-
-export type ContractToLocationRelationDomainEventTypes = DomainEventTypes;
+import { CODE_MAINTENANCE_TABS } from "../../../../common/enums-angular";
+import { ContractLocationRelDTO } from '../../../../../common/dataservice/dto/contractLocationRelDTO.model';
+export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
 @Injectable({
   providedIn: 'root',
@@ -29,18 +29,15 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    contractLocationData: ContractLocationRelDTO[];
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
         
         // Set your menu access param key here
         this.menuAccessKey = 'MDfrmContractToLocation953';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.contracttolocationrelation", "CONTRACT_TO_LOCATION_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("app.contracttolocationrelation", "LOCATION_CODE_REL");
         this.clear();
     }
 
@@ -63,6 +60,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.contractLocationData = [];
     }
 
     getOriginalGridData() {
@@ -166,6 +164,28 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
             usingChildren : false,
             contract: ''
         };
+    }
+
+    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + "locationcode",
+                "title":    formViewTitle
+            }
+        ]
     }
 
 }

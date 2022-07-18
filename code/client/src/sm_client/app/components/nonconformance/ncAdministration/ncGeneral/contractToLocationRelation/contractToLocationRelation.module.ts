@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { ContractToLocationRelationQueryModule } from './contractToLocationRelationQuery/contractToLocationRelationQuery.module';
 import { ContractToLocationRelationListModule } from './contractToLocationRelationList/contractToLocationRelationList.module';
-import { ContractToLocationRelationFormViewModule } from './contractToLocationRelationFormView/contractToLocationRelationFormView.module';
+import { ContractToLocationRelationLocationCodeModule } from './contractToLocationRelationLocationCode/contractToLocationRelationLocationCode.module';
 import { ContractToLocationRelation }  from './contractToLocationRelation.component';
 import { contractToLocationRelationState } from './contractToLocationRelation.state';
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
     }),
     ContractToLocationRelationQueryModule,
     ContractToLocationRelationListModule,
-    ContractToLocationRelationFormViewModule,
+    ContractToLocationRelationLocationCodeModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule

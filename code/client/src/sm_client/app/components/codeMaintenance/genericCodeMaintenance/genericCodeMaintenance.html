@@ -4,6 +4,8 @@
         <!-- <div class="col-md-4 col-sm-8 font-weight-bold">
             <h5> <strong>{{ lang[titleLabel]}}</strong></h5>
         </div> -->
+
+        <ng-content select="[customField]"></ng-content>
         <div *ngIf="!customTitleLabel" class="col-md-4 col-sm-4">
             <h4>{{ lang[titleLabel] }}</h4>
         </div>
