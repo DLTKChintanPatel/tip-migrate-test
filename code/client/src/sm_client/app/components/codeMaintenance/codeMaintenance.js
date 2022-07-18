@@ -1,4 +1,4 @@
-// LINT_TAG 16756B1D796DB9C7FDB6F1448716E52BDB376174D42FB13125C9C3E345F62B87
+// LINT_TAG 39A3779B18D921D67D20E0613FAE4C2F3E5D3C76375A14347A2E0B7B147756F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,12 +13,10 @@ import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
 import capabilityCode from './capabilityCode/capabilityCode';
 import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
-import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import dispositionCode from './dispositionCode/dispositionCode';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -31,8 +29,6 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
-import assetStatus from './assetStatus/assetStatus';
-import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -45,7 +41,7 @@ import criteriaClassification from './criteriaClassification/criteriaClassificat
 
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
-import sampleAdjust from './sampleAdjust/sampleAdjust';
+//import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
@@ -65,9 +61,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    supplierStatus.name,
     specificInstruction.name,
-    dispositionCode.name,
     // taskCode.name,
     customerMaster.name,
     // processCode.name,
@@ -79,14 +73,12 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
-    assetStatus.name,
-    keyword.name,
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,
-    sampleAdjust.name,
+    //sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
     // environment.name,

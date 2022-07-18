@@ -1,17 +1,23 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_ncvoidform" style="margin-bottom: 100px">
     <div id="NcVoidFormParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                    <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                <div class="tipitem margin-betn-divs">
+                    <div *ngFor="let element of criticalView; let i = index">
+                        <div [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': criticalView[i].isVisible}">
+                            <tip-qa-ui [element]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+                        </div>
                     </div>
+                    <!-- <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in criticalView">
+                        <tipqaui element="element" lang="vari[0]"></tipqaui>
+                    </div> -->
                     <div style="clear: both;"></div>
                 </div>
                 <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
-                ng-disabled="vm.domain.readOnly || !vm.domain.currentVoidRecord || !vm.domain.currentVoidRecord.apqnumber"
-                ng-click="vm.confirmVoid()">
-                 {{vm.vari[0].VOID_APQ}}</button>
+                [disabled]="domain.readOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.apqnumber"
+                (click)="confirmVoid()">
+                 {{vari[0].VOID_APQ}}</button>
             </div>
         </div>
     </div>
@@ -21,18 +27,26 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VOID_COMMENTS_TITLE}}">
-                    <div>{{vm.vari[0].VOID_COMMENTS_TITLE}}</div>
+                <h5 class="modal-title " attr.title={{vari[0].VOID_COMMENTS_TITLE}}>
+                    <div>{{vari[0].VOID_COMMENTS_TITLE}}</div>
                 </h5>
             </div>
             <div class="modal-body">
-                <div id="voidCommentContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
-                </attachmentbar>
+                <!-- TODO: After dx-html-editor is migrated -->
+                <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div> -->
+                <dx-html-editor #commentsHtmlEditor
+                    [(value)]="query.voidComment"
+                    [readOnly]="false"
+                ></dx-html-editor>
+                <tip-attachment-bar #commentsAttachment
+                    [vari]="vari"
+                    [(settings)]="commentsAttachSettings"
+                    (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
+                ></tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title={{vari[0].CANCEL}} (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title={{vari[0].OK}} (click)="voidCommentOK()"><div class="fixed-length" style="width: 30px;" >{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

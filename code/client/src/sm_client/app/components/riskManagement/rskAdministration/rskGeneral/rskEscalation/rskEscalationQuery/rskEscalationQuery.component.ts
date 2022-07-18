@@ -15,6 +15,8 @@ import { RskType } from 'src/sm_client/app/common/dataservice/domain/rskType.mod
 import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskListForEscRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+
 @Component({
 	selector: 'rsk-escalation-query',
 	templateUrl: './rskEscalationQuery.html'
@@ -66,7 +68,7 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
             let params : RskListForEscRequestDTO = {
                 selectedRSKType:     this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
                 rskNumber:           this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
-                nextEscDate:         this.domain.queryData.nextEscDate ? this.dataService.dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                nextEscDate:         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                 businessUnit:        this.userData.businessUnit,
                 selectedRSKStatus:   this.domain.queryData.selectedStatus,
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap

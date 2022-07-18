@@ -1,4 +1,4 @@
-// LINT_TAG 62ABDB3B49CBCBC6AF0813A47D612697FA56ADA524DFFEF1A3C7E47AD64B51FB
+// LINT_TAG 99080630A7B33CAF19ADFDE9015EF5A0A428BC7DBF1D798D129F032B0395AC82
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,7 +27,6 @@ import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificat
 import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 import cmSubscription from './cmSubscription/cmSubscription';
 import cmProcessReportType from './cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType';
-import cmEscalation from './cmAdministration/cmGeneral/cmEscalation/cmEscalation';
 import cmVoid from './cmAdministration/cmGeneral/cmVoid/cmVoid';
 
 let changeManagement = angular.module('app.changemanagement', [
@@ -52,7 +51,6 @@ let changeManagement = angular.module('app.changemanagement', [
     cmTaskPlan.name,
     cmClosure.name,
     cmProcessReportType.name,
-    cmEscalation.name,
     cmVoid.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

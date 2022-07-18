@@ -1,95 +1,106 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_STATUS}}">{{vm.vari[0].MRP_STATUS}}</label>
-                <select ng-model="vm.record.statusCode" ng-change="vm.dataChanged()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control input-sm" ng-options="item for item in vm.mrpList"
-                ng-focus="vm.helpModalListener(vm.vari[0].MRP_STATUS, 'MRP_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:0')" ></select>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].MRP_STATUS}}</label>
+                    <select [(ngModel)]="record.statusCode" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [disabled]="isSupplierStatusFieldDisabled()"
+                            class="form-control input-sm"
+                            (focus)="helpModalListener(vari[0].MRP_STATUS, 'MRP_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:0')" >
+                        <option *ngFor="let item of mrpList" value={{item}} >{{item}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].SUPPLIER_STATUS}}</label>
+                    <input type="text" maxlength="20" [disabled]="isSupplierStatusFieldDisabled()"
+                           class="form-control uppercase" [(ngModel)]="record.supplierStatus" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].SUPPLIER_STATUS, 'Supplier_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="30" [disabled]="isFieldDisabled()"
+                           class="form-control" [(ngModel)]="record.statusDesc" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:2')" />
+                </div>
+            </div>
+        </div>
+        <fieldset [disabled]="isFieldDisabled()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.appliesToSupplier"
+                           (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                           (focus)="helpModalListener(vari[0].APPLIES_TO_SUPPLIER, 'Apply_to_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:3')"/>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_SUPPLIER}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                           (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [(ngModel)]="record.appliesToPart"
+                           (focus)="helpModalListener(vari[0].APPLIES_TO_PART, 'Apply_to_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:4')"/>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_PART}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                           (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" [(ngModel)]="record.appliesToCommodity"
+                           (focus)="helpModalListener(vari[0].APPLIES_TO_COMMODITY, 'Apply_to_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:5')"/>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_COMMODITY}}</label>
+                </div>
+            </div>
+        </div>
+        </fieldset>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.dateRevised" readonly autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:6')" />
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:7')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:8')" >
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="isBUDeltekIntegrated">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].PN_ASL_STATUS}}</label>
+                    <select [(ngModel)]="record.pnAslStatus" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()"
+                            [disabled]="isFieldDisabled()" class="form-control input-sm"
+                            (focus)="helpModalListener(vari[0].PN_ASL_STATUS, 'PN_ASL_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:9')" >
+                        <option *ngFor="let item of pnAslStatusList" value={{item.id}} >{{item.name}}</option>
+                    </select>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER_STATUS}}">{{vm.vari[0].SUPPLIER_STATUS}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" ng-model="vm.record.supplierStatus" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_STATUS, 'Supplier_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:1')" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
-                class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:2')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToSupplier"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SUPPLIER, 'Apply_to_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:3')" ></div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_SUPPLIER}}</label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToPart"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_PART, 'Apply_to_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:4')" ></div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_PART}}</label>  
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCommodity"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_COMMODITY, 'Apply_to_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:5')" ></div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_COMMODITY}}</label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:6')" />
-            </div>
-        </div>
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly autocomplete="off" name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:7')" />
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:8')" >
-            </div>
-        </div>
-    </div>
-    <div class="row" ng-if="vm.isBUDeltekIntegrated">
-        <div class="col-md-2 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PN_ASL_STATUS}}">{{vm.vari[0].PN_ASL_STATUS}}</label>
-                <select ng-model="vm.record.pnAslStatus" ng-change="vm.domain.recordIsEdited()"
-                 ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || (!vm.domain.currentSelectedRecord && !vm.domain.newRecord) || vm.record.businessUnit != vm.userData.businessUnit"
-                 class="form-control input-sm" ng-options="x.id as x.name for x in vm.pnAslStatusList"
-                 ng-focus="vm.helpModalListener(vm.vari[0].PN_ASL_STATUS, 'PN_ASL_Status', '24ddcf35307fb99e23875b03faeeba49361226e9e915b03bb272cfc7e1275198:9')" ></select>
-            </div>
-        </div>
-    </div>
-</div>
+</tip-code-maintenance-form-view>

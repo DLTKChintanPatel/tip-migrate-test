@@ -241,6 +241,22 @@ class BaseComponentController {
         this.vari = this.dataService.returnLanguage();
     }
 
+    objectIsNullOrEmpty(obj) {
+        if(typeof obj === 'object' && obj != null && Object.keys(obj).length !== 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    objectIsEmpty(obj) {
+        if(typeof obj === 'object' && Object.keys(obj).length !== 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     /**
      * Perform initialization actions in this method
      */
@@ -1259,6 +1275,22 @@ class BaseComponentController {
 
     isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {isLocked: false, lockedBy: null, lockedInOtherSession: null}) {
         return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T';
+    }
+
+    /**
+    * @deprecated The method should not be used
+    * Use TipSfeIncompleteOperationComponent instead
+    */
+    getOpCodeFailiedDataGridConfig(gridId) {
+        throw Error("This is a deprecated Method. Use TipSfeIncompleteOperationComponent instead.");
+    }
+
+    /**
+    * @deprecated The method should not be used
+    * Use the method with the same name from tipUtils instead.
+    */
+    buildfailedOpCode(recId) {
+        throw Error("This is a deprecated Method. Use the method with the same name from tipUtils instead.");
     }
 }
 

@@ -32,6 +32,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() supplierRestObj: any;
     @Input() approvalOnly: any;
     @Input() showCCLoginFld: boolean;
+    @Input() parentType: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
@@ -73,7 +74,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     selectContact: any;
     moduleName: string;
     funcModule: string;
-    parentType: any;
     reassignParams: ReassignParams;
     errorShow2: boolean;
     
@@ -829,7 +829,16 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.errorShow = false;
         this.isFromCC = false;
     }
-
+    /**
+     * previously was openReassignModal(parentType, pageScope, fromModule, showCCLoginFld) {
+     * parentType now needs to be provided as input
+     * showCCLoginFld now needs to be provided as input
+     * pageScope now changed to parentScope and needs to be provided as input.
+     * 
+     * Note that, now on clicking ok will not trigger any parent method. The output method onReassign needs to be used
+     * 
+     * @param multiSelect 
+     */
     openReassignModal(multiSelect?: boolean) {
         ($(this.reassignModel.nativeElement) as any).modal('show');
         this.multiSelect = multiSelect ? multiSelect : false;
@@ -995,3 +1004,5 @@ type ReassignParams = {
     reassignComntText?: string, 
     ccLoginId?: string
 }
+
+export type ReassignFindFormReassignEvent = ReassignParams

@@ -4,9 +4,14 @@
         <!-- <div class="col-md-4 col-sm-8 font-weight-bold">
             <h5> <strong>{{ lang[titleLabel]}}</strong></h5>
         </div> -->
-        <div class="col-md-4 col-sm-4">
+        <div *ngIf="!customTitleLabel" class="col-md-4 col-sm-4">
             <h4>{{ lang[titleLabel] }}</h4>
         </div>
+
+        <div *ngIf="customTitleLabel" class="col-md-4 col-sm-4">
+            <h4>{{titleLabel}}</h4>
+        </div>
+        
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
                 <ng-content select="[headerButtonRow]"></ng-content>

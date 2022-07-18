@@ -1,0 +1,84 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AssetStatusQueryService } from './assetStatusQuery.service';
+import {AssetStatusDomain} from '../assetStatus.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
+import {AssetStatusRequestDTO} from "../../../../common/dataservice/dto/assetStatusRequestDTO.model";
+
+@Component({
+	selector: 'asset-status-query',
+	templateUrl: './assetStatusQuery.html'
+  })
+export class AssetStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
+    assetStatusQueryService: AssetStatusQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: AssetStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(assetStatusQueryService: AssetStatusQueryService, dataService: DataService, 
+        assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetStatusQuery", dataService, uiRouter, assetStatusDomain, tipSharedService);
+        
+        this.assetStatusQueryService = assetStatusQueryService;
+        this.dataService = dataService;
+        this.domain = assetStatusDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : AssetStatusRequestDTO = {
+            "gtStatusCode":           this.domain.queryData.gtStatusCode,
+            "statusDesc":             this.domain.queryData.statusDesc,
+            "preventModUsage":        prepareCheckboxParams(this.domain.queryData, "preventModUsage"),
+            "businessUnit":           this.userData.businessUnit,
+            "preventTransChkOut":     prepareCheckboxParams(this.domain.queryData, "preventTransChkOut"),
+            "recalcCalDueChkOutEmp":  prepareCheckboxParams(this.domain.queryData, "recalcCalDueChkOutEmp"),
+            "recalcCalDueChkOutSup":  prepareCheckboxParams(this.domain.queryData, "recalcCalDueChkOutSup"),
+            "recalcCalDueTransOut":   prepareCheckboxParams(this.domain.queryData, "recalcCalDueTransOut"),
+            "status":                 this.domain.queryData.active == true ? "A" : "I",
+            "preventToolsFromReport": prepareCheckboxParams(this.domain.queryData, "preventToolsFromReport"),
+            "isNew":                  this.domain.newRecord,
+            "queryLbu":               this.domain.queryData.usingChildren
+        };
+        this.assetStatusQueryService.getAssetStatusList( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtAssetStatusQueryScreen;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+}

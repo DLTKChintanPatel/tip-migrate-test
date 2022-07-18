@@ -1,6 +1,10 @@
 import { DxDataGridComponent } from "devextreme-angular";
 import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, SelectionChangedEvent } from "devextreme/ui/data_grid"
+import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, 
+    ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, 
+    ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent, 
+    RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, 
+    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 
 export type TipGridColumn = DxDataGridComponent['columns'][0]
@@ -91,6 +95,8 @@ export type TipGridConfig<TRowData> = {
 	onRowRemoved?: ($event: RowRemovedEvent) => any;
 	onRowUpdated?: ($event: RowUpdatedEvent) => any;
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
+	onRowPrepared?: ($event: RowPreparedEvent) => any;
+	onCellPrepared?: ($event: CellPreparedEvent) => any;
     
     // Other types
     columnChooser?: ColumnChooser,

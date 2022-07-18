@@ -197,8 +197,8 @@
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" capitalize="{{element.isReadOnly}}" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
 				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
-			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" 
-				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<!-- <span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" 
+				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span> -->
 			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent($event, element)"
 				 style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" 
 				 [ngClass]="{'icon-position-2': element.showSearch === undefined || element.showSearch === null || element.showSearch, 'icon-position-1': element.showSearch != undefined && element.showSearch != null && !element.showSearch}">

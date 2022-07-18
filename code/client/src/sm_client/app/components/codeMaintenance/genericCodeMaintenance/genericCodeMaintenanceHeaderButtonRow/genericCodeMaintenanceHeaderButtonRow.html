@@ -5,11 +5,11 @@
     <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
     <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-    <button class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!isStatusInactive() && !fromEscalation" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-    <button class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!isStatusInactive() && !fromEscalation" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+    <button class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!isStatusInactive() && !fromEscalation && !fromVoidScreen" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+    <button class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!isStatusInactive() && !fromEscalation && !fromVoidScreen" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-    <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive() || fromEscalation" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-    <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() || fromEscalation" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+    <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!fromVoidScreen && (!isStatusInactive() || fromEscalation)" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+    <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!fromVoidScreen && (!isStatusInactive() || fromEscalation)" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
     <button class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" *ngIf="isStatusInactive() && !fromEscalation" (click)="reactivateSelectedRecord()"> {{ lang["REACTIVATE"] }}</button>
 </div>

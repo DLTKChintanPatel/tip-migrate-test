@@ -364,13 +364,53 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CH > Identification
   CH_ESCALATION_GRID_CONTAINER = "chEscalationGridContainer",
   CH_ESCALATION_GRID_GENERIC_NAME = "chEscalationGridGenericName",
+  //APQ > APQ Void
+  APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName",
 
+  //FME Void Grid
+  FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
+  FME_VOID_LIST_GENERIC_NAME =  "fmeVoidListGenericName",
 
   //DM > DM Escalation
   DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
    DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
 
-    //FME > Escalation 
+  //NC Disposition Code Grid
+  NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer",
+  NC_DISPOSITION_CODE_GRID_GENERIC_NAME = "ncDispositionCodeGridGenericName",
+
+  // NC Escalation grid
+  NC_ESCALATION_GRID_CONTAINER = "ncEscalationGridContainer",
+  NC_ESCALATION_GRID_GENERIC_NAME = "ncEscalationGridGenericName",
+
+  // CM Escalation grid
+  CM_ESCALATION_GRID_CONTAINER = "ncEscalationGridContainer",
+  CM_ESCALATION_GRID_GENERIC_NAME = "ncEscalationGridGenericName",
+
+  // SM > Supplier Status
+  SUPPLIER_STATUS_GRID_CONTAINER = "supplierStatusListGridGenericName",
+  SUPPLIER_STATUS_GRID_GENERIC_NAME = "supplierStatusListGridContainer",
+
+  // DM KEYWORD
+  KEY_WORD_GRID_CONTAINER = "keywordListGridGenericName",
+  KEY_WORD_GRID_GENERIC_NAME = "keywordListGridContainer",
+
+  // GT asset status
+  ASSET_STATUS_GRID_CONTAINER = "assetStatusListGenericName",
+  ASSET_STATUS_GRID_GENERIC_NAME = "assetStatusGridContainer",
+  //Allocation Status
+  ALLOCATION_STATUS_GRID_CONTAINER = "allocationStatusGridContainer",
+  ALLOCATION_STATUS_GRID_GENERIC_NAME = "allocationStatusGridGenericName",
+
+  // Inventory Status
+  INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
+  INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
+
+  //MD > Adjustment Level
+  SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
+  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
+
+  //FME > Escalation 
     FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
     FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
 

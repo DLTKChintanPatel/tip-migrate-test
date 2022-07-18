@@ -1,5 +1,4 @@
-<tip-code-maintenance titleLabel="VOID_NONCONFORMANCE" [lang]="vari[0]" [domain]="domain">
-    
+<tip-code-maintenance titleLabel="{{ vari[0].VOID_NONCONFORMANCE}} {{domain?.currentSelectedRecord?.ncnumber}}" [lang]="vari[0]" [customTitleLabel]="true" [domain]="domain">
     <div headerButtonRow class="pull-right">
         <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>

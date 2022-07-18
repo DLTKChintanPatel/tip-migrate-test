@@ -42,7 +42,7 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
-import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
+import { DetectionControlModule } from "./detectionControl/detectionControl.module";
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
@@ -89,6 +89,15 @@ import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorit
 import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
+import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { KeyWordModule } from "./keyWord/keyWord.module";
+import { AssetStatusModule } from "./assetStatus/assetStatus.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
+import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
+import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
+import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./amEscalation/amEscalation.module";
 
@@ -184,7 +193,16 @@ import { AmEscalationModule } from "./amEscalation/amEscalation.module";
     RiPriorityByProjectModule,
     ChEscalationModule,
     DmEscalationModule,
-    FmeEscalationModule,
+    DispositionCodeModule,
+    SupplierStatusModule,
+    KeyWordModule,
+    AssetStatusModule,
+ApqVoidModule,
+FmeVoidModule,
+    AllocationStatusModule,
+    InventoryStatusModule,
+    SampleAdjustModule,
+ FmeEscalationModule,
     AmEscalationModule,
   ],
   entryComponents: []

@@ -327,7 +327,16 @@ export class TipDownloadFileComponent implements OnInit {
       }
     });
   }
-
+  /**
+   * Previously it was like downloadFileFromServer (method, name, fields, overrideFilename = null, preserveOnLogout = false)
+   * @param downloadParams will now contain method, name and fields
+   * @param overrideFilename same as before, if a filename is passed, it will be used instead of the filename comes from server
+   * @param preserveOnLogout If false and secured file system is on, then the files downloaded in secured file system will be deleted once logout, otherwise will be kept
+   * @param forEdit If secured file system is on, then it will keep the files in a edited store
+   * @param fileInfo Detailed file info
+   * @param afterSavingFileToDirectory Will be invoked once the files are downloaded
+   * @returns 
+   */
   public downloadFileFromServer<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams,
     overrideFilename?: string,
@@ -342,7 +351,11 @@ export class TipDownloadFileComponent implements OnInit {
       return this.downloadFileToDirectory(downloadParams, overrideFilename, preserveOnLogout, forEdit, fileInfo, afterSavingFileToDirectory);
     }
   }
-
+  /**
+   * Previously like downloadFileAsDataFromServer (method, name, fields)
+   * @param downloadParams will now contain method, name and fields
+   * @returns 
+   */
   public downloadFileAsDataFromServer(downloadParams: DownloadAttachmentHttpParams) {
     let promise = this.getFileFromServer(downloadParams);
     return promise.then((resp) => {
