@@ -14,6 +14,7 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
     @Input() customTitleLabel: boolean = false;
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
+    @Input() showTitleLabel: boolean = true;
 
     constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("genericFormView", dataService, uiRouter, tipSharedService);
