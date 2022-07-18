@@ -4,16 +4,17 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
-import {SampleAdjustDomain} from '../sampleAdjust.domain';
+import {SampleAdjustDomain, SampleMethod} from '../sampleAdjust.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GenericCodeMaintenanceFormViewComponent} from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import {objectIsEmpty} from 'src/sm_client/app/utils/objectUtils';
-import {GAutoLevelDTO} from "../../../../common/dataservice/domain/GAutoLevelDTO.model";
 import lodash from "lodash";
-import {GSamplePlans} from "../../../../common/dataservice/domain/GSamplePlans.model";
 import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import {GSamplePlans} from "../../../../common/dataservice/domain/gSamplePlans.model";
+import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.model";
+import {TabInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 
 @Component({
     selector: 'sample-adjust-form-view',
@@ -91,16 +92,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
     }
 
     activate() {
-        super.activate();
         if (this.domain.newRecord) {
-            this.record = {
-                "gAutoLevelPk": 0,
-                "sampleType":   "AUTO",
-                "businessUnit": this.userData.businessUnit,
-                "tipDefault":   "F"
-            };
-        } else {
-            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.populateChoices();
         }
     }
@@ -170,12 +163,6 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         return this.record.planCode == 'F' || this.record.planCode == '%';
     }
 
-    changeSelectedRow(self) {
-        self.domain.currentSelectedRecord = self.domain.autoLevelListData[self.domain.currentRecordIndex];
-        self.record = lodash.clone(self.domain.currentSelectedRecord);
-        self.populateChoices();
-    }
-
     markChanged() {
         this.domain.recordEdited = true;
     }
@@ -211,7 +198,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
             return;
         }
         let self = this;
-        self.record.autoLevel = self.record.autoLevel.toLocaleUpperCase();
+        self.record.autoLevel = lodash.toUpper(self.record.autoLevel);
         self.sampleAdjustFormViewService.saveSampleAdjustDetail(self.record).subscribe( data => {
             $log.info("saveSampleAdjustDetail: ", data);
             if (data.message) {
@@ -256,5 +243,14 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
     recordChanged(record: GAutoLevelDTO) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.populateChoices();
+    }
+
+    trackSampleMethodBy(index: number, item: SampleMethod) {
+        return item.id;
+    }
+
+    onKeypressEvent(event: any) {
+        return event.charCode >= 48 && event.charCode <= 57;
     }
 }

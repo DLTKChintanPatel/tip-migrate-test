@@ -8,9 +8,9 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import {GAutoLevelDTO} from "../../../common/dataservice/domain/GAutoLevelDTO.model";
-import {GSampleLevels} from "../../../common/dataservice/domain/GSampleLevels.model";
-import {GAqlSample} from "../../../common/dataservice/domain/GAqlSample.model";
+import {GAutoLevelDTO} from "../../../common/dataservice/dto/gAutoLevelDTO.model";
+import {GSampleLevels} from "../../../common/dataservice/domain/gSampleLevels.model";
+import {GAqlSample} from "../../../common/dataservice/domain/gAqlSample.model";
 
 export type SampleAdjustDomainEventTypes = DomainEventTypes;
 
@@ -180,7 +180,7 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
 }
 
-interface SampleMethod {
+export interface SampleMethod {
     name?: string;
     id?: string;
 }

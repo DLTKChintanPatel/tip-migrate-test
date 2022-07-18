@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";
-import {SampleAdjustRequestDTO} from "../../../../common/dataservice/dto/SampleAdjustRequestDTO.model";
+import {SampleAdjustRequestDTO} from "../../../../common/dataservice/dto/sampleAdjustRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

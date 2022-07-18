@@ -14,7 +14,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import {GAutoLevelDTO} from "../../../../common/dataservice/domain/GAutoLevelDTO.model";
+import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.model";
 
 @Component({
 	selector: 'sample-adjust-list',
@@ -35,7 +35,6 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
 
         this.sampleAdjustListService = sampleAdjustListService;
 
-        // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_ADJUST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_ADJUST_GRID_GENERIC_NAME;
 

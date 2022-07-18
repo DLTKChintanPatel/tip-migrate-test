@@ -12,7 +12,6 @@ export class SampleAdjustListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
                 "alignment":   'center',

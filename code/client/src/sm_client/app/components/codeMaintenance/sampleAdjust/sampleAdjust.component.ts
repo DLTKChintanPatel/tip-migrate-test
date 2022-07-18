@@ -10,7 +10,6 @@ import {SampleAdjustDomain} from './sampleAdjust.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES} from '../../common/enums-angular';
 import $log from 'hlog';
 
 @Component({
@@ -63,7 +62,6 @@ export class SampleAdjust extends BaseComponentController implements OnInit, OnD
             } else {
                 if (result.success) {
                     this.headerButtonRowComponent.removeFromGrid();
-                    //this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 } else {
                     self.messageDialogBoxService.show("FAILED_TO_DELETE", self.enums.MESSAGE_DIALOG_BOX.OK);
                 }

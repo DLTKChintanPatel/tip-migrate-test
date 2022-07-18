@@ -1,3 +1,15 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
-</tip-code-maintenance-list>
+<div class=" white-bk" style="padding:20px; height: 100%;">
+    <div class="row" style="height: 100%;">
+        <div class='col-xs-2' style="height: 100%;">
+            <div style="align-self: flex-start"><label>{{vari[0].CONFIDENCE_LOW}}</label></div>
+        </div>
+        <div class='col-xs-10'>
+            <tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+            </tip-code-maintenance-list>
+        </div>
+        <div class='col-xs-2' style="height: 100%;">
+            <div style="align-self: flex-end"><label>{{vari[0].CONFIDENCE_HIGH}}</label></div>
+        </div>
+    </div>
+</div>
