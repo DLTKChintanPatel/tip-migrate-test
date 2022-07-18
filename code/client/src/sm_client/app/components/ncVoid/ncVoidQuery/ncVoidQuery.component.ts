@@ -20,6 +20,7 @@ import { SupplierFindFormComponent } from '../../common/findFormAngular/supplier
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 
@@ -43,6 +44,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     @ViewChild(ReceiverFindFormComponent) receiverFindFormComponent: ReceiverFindFormComponent;
     @ViewChild(CommodityFindFormComponent) commodityFindFormComponent: CommodityFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
 
     criticalView?: TipQaUiElement[];
     constructor(ncVoidQueryService: NcVoidQueryService, dataService: DataService, 
@@ -341,11 +343,16 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     openPersonApprovalGroupFindForm() {
-
+        this.reassigneeFindFormComponent.showPersonApprovalFindForm();
     }
 
-    personApprovalGroupFindFormClickedOk(data) {
-
+    approvalGroupFindFormGridClickOK(data) {
+        console.log(data);
+        if (data[0].apprGrp) {
+            this.domain.queryData.ncWhoResp = data[0].apprGrp;
+        } else if (data[0].loginId) {
+            this.domain.queryData.ncWhoResp = data[0].loginId;
+        }
     }
 
     openCommodityFindForm() {
