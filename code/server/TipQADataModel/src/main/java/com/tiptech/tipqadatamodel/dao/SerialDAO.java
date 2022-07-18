@@ -1,4 +1,4 @@
-// LINT_TAG 2D83E2D8A6CAF18B1EEF02CC7DC9E8C5E7D7D2DF6B0EF75DF7C86FC3FC0E2899
+// LINT_TAG F1C3CC9E59DC93F6A9942FFFB97A89C6B5C977E090E5FBACD56FF86557402D39
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -1249,7 +1249,11 @@ public class SerialDAO extends BaseDAO {
                 duplicateSerials.clear();
                 List<String> duplicateSerialTemp = gSerialAssignDAO.checkForDuplicateSerials( session, response, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
                 duplicateSerials.addAll(duplicateSerialTemp);
-                response.removeAll(duplicateSerials);
+                if (requestDTO.isRemoveStarting() && response.size() > 1) {
+                    response.subList(1, response.size()).removeAll(duplicateSerials);
+                } else {
+                    response.removeAll(duplicateSerials);
+                }
             }
             if (startingQuantity > 0) {
                 if (response.size() == startingQuantity) {
