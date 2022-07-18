@@ -411,6 +411,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Inventory Status
   INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
   INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
+
+  //MD > Adjustment Level
+  SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
+  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName'
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
