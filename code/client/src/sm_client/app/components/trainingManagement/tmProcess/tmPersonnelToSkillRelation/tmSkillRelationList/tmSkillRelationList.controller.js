@@ -1,4 +1,4 @@
-// LINT_TAG 8069DC2306C64CD0D3E5D08143CE4B6513AC11C321180260C7F10AC1A3CBBE77
+// LINT_TAG E396CB5B43F78625CD7071200529BF69E064B0C76825952E5A5A306A7F760D4F
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -82,7 +82,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     initAttachmentBars () {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.isTmSkillRelationByPersonnelViewOnly(),
-            "moduleType":          "G",
+            "moduleType":          "TM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -94,7 +94,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
         this.commentAttachmentAuditSetting = {
             "isViewOnly":          true,
-            "moduleType":          "G",
+            "moduleType":          "TM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -508,7 +508,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 // Do nothing
             } else if (this.selectedSkillRowData.skillRelMtsn > 0) {
                 let memoRequestDto = {
-                    "moduleType":   "G",
+                    "moduleType":   "TM",
                     "rStatus":      "A",
                     "mtsn":         this.selectedSkillRowData.skillRelMtsn,
                     "businessUnit": this.selectedSkillRowData.businessUnit
@@ -801,7 +801,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             this.commentAttachmentAuditSetting.attachmentGrp = selectedRows[0].attachmentGrp;
             if (selectedRows[0].skillRelMtsn > 0) {
                 let memoRequestDto = {
-                    "moduleType":   "G",
+                    "moduleType":   "TM",
                     "rStatus":      "", //We use this to fetch the audit trail of comments. Hence do not ignore R_STATUS of I while fetching.
                     "mtsn":         selectedRows[0].skillRelMtsn,
                     "businessUnit": selectedRows[0].businessUnit
