@@ -666,6 +666,14 @@ import { FmeVoidDataResponseDTO } from './dto/fmeVoidDataResponseDTO.model';
 import { FmeVoidDataRequestDTO } from './dto/fmeVoidDataRequestDTO.model';
 import { FmeVoidRequestDTO } from './dto/fmeVoidRequestDTO.model';
 import { NcVoidDTO } from './dto/ncVoidDTO.model';
+import { TCMAllocationStatusListRequestDTO } from './dto/tcmAllocationStatusListRequestDTO.model';
+import { TCMAllocationStatusListResponseDTO } from './dto/tcmAllocationStatusListResponseDTO.model';
+import { TCMAllocationStatusResponseDTO } from './dto/tcmAllocationStatusResponseDTO.model';
+import { TCMAllocationStatusDTO } from './dto/tcmAllocationStatusDTO.model';
+import { TCMInventoryStatusListRequestDTO } from './dto/tcmInventoryStatusListRequestDTO.model';
+import { TCMInventoryStatusListResponseDTO } from './dto/tcmInventoryStatusListResponseDTO.model';
+import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
+import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2774,6 +2782,37 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     voidNonconformance(params: NcVoidDTO) {
         return this.doPut<ResultDTO>('nc/voidNonconformance', params);
+    }
+    deactivateOrActivateAllocationStatus(params: TCMAllocationStatusDTO) {
+        return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/activateOrDeactivateAllocationStatus", params);
+    }
+
+    getAllInventoryStatusData(params: TCMInventoryStatusListRequestDTO) {
+        return this.doPut<TCMInventoryStatusListResponseDTO>('tcm/cm/inventoryStatus/getStatusList', params);
+    }
+
+    createInventoryStatus(param: TCMInventoryStatusDTO) {
+        return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/createInventoryStatus', param);
+    }
+
+    updateInventoryStatus(param: TCMInventoryStatusDTO) {
+        return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/updateInventoryStatus', param);
+    }
+
+    activateOrDeactivateInventoryStatus(param: TCMInventoryStatusDTO) {
+        return this.doPut<TCMInventoryStatusResponseDTO>('tcm/cm/inventoryStatus/activateOrDeactivateInventoryStatus', param);
+    }
+
+    saveOrUpdateAllocationStatus(params: TCMAllocationStatusDTO) {
+        if (params.tcmAllocStatPk != null) {
+            return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/updateAllocationStatus", params);
+        } else {
+            return this.doPut<TCMAllocationStatusResponseDTO>("tcm/cm/allocationStatus/createAllocationStatus", params);
+        }
+    }
+
+    getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
+        return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
     }
 }
    

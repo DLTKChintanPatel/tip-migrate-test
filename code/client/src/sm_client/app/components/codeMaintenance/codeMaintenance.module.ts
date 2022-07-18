@@ -95,6 +95,8 @@ import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
+import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
+import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -193,6 +195,8 @@ import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
     AssetStatusModule,
 ApqVoidModule,
 FmeVoidModule,
+    AllocationStatusModule,
+    InventoryStatusModule,
   ],
   entryComponents: []
 })
