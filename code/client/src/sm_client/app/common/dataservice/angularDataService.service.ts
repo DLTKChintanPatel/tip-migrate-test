@@ -677,6 +677,10 @@ import { TCMInventoryStatusListRequestDTO } from './dto/tcmInventoryStatusListRe
 import { TCMInventoryStatusListResponseDTO } from './dto/tcmInventoryStatusListResponseDTO.model';
 import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
 import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
+import { DmTypeListRequestDTO } from './dto/dmTypeListRequestDTO.model';
+import { DmTypeListResponseDTO } from './dto/dmTypeListResponseDTO.model';
+import { GEscalationDocumentQueryRequestDTO } from './dto/gEscalationDocumentQueryRequestDTO.model';
+import { GEscalationResponseDTO } from './dto/gEscalationResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1647,6 +1651,14 @@ export class AngularDataService {
         return this.doPut< FindFormSurveyApprovalListResponseDTO>('find/findSurveyApprovalList', params).pipe(
             map(response => response.body)
         );
+    }
+
+    getDmTypeList(params: DmTypeListRequestDTO) {
+        return this.doPut<DmTypeListResponseDTO>('dm/dmTypeList', params);
+    }
+
+    fetchDmVoidDocumentList(params: GEscalationDocumentQueryRequestDTO) {
+        return this.doPut<GEscalationResponseDTO>('dm/fetchDmVoidDocumentList', params);
     }
        
     findDmTypeList(params: FindFormDmTypeRequestDTO) {

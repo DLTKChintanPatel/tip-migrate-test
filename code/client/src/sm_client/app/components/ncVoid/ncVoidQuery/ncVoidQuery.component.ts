@@ -347,7 +347,6 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     approvalGroupFindFormGridClickOK(data) {
-        console.log(data);
         if (data[0].apprGrp) {
             this.domain.queryData.ncWhoResp = data[0].apprGrp;
         } else if (data[0].loginId) {

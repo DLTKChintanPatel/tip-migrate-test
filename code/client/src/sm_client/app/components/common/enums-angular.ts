@@ -408,7 +408,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //MD > Adjustment Level
   SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
-  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName'
+  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
+
+  // DM > Void Document
+  DM_VOID_DOCUMENT_GRID_CONTAINER = 'dmVoidDocumentListGridContainer',
+  DM_VOID_DOCUMENT_GRID_GENERIC_NAME = 'dmVoidDocumentListGridGenericName',
 
 }
 

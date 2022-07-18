@@ -89,7 +89,6 @@ import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation1/dmEscalation';
-import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -305,7 +304,6 @@ export default angular.module('app.components', [
     //riPriorityByProject.name,
     'app.dmtaskplantemplate',
     // 'app.dmescalation',
-    'app.dmvoiddocument',
     'app.approvalgroup',
     'app.ipglobalparams',
     'app.iptypeparams',

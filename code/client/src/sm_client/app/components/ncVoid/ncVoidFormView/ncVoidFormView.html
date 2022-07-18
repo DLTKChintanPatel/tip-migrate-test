@@ -31,13 +31,13 @@
                 </h5>
             </div>
             <div class="modal-body">
-                <dx-html-editor #commentsTextBox [(value)]="commentsText">
+                    <dx-html-editor #commentsTextBox [(value)]="commentsText">
                     </dx-html-editor>
                     <tip-attachment-bar #attachmentsComponent
                         [vari]="vari"
                         [(settings)]="attachmentSettings"
                         (saveAttachmentGrp)="attachmentsSaveEvent($event)">
-                </tip-attachment-bar>
+                    </tip-attachment-bar>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div></button>

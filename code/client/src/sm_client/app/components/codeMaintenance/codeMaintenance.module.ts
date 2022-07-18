@@ -98,11 +98,13 @@ import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
 import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
+import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
 
 @NgModule({
   imports: [
     BrowserModule,
     MachineCodeModule,
+    DmVoidDocumentModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
     ActionModule,

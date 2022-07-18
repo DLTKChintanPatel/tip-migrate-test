@@ -471,11 +471,11 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         if ( this.domain.originalGridData.length > 0 ) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-            this.domain.queryData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
             this.domain.currentRecordIndex = -1;
             this.domain.currentSelectedRecord = {};
-            this.domain.queryData = {};
+            this.record = {};
         }
     }
 
