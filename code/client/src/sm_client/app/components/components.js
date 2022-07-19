@@ -17,7 +17,6 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -227,7 +226,7 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    'app.caescalation',
+    // 'dayofweek',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',

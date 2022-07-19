@@ -434,6 +434,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
     APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
 
+  //CA Escalation Grid
+  CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
+  CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName",
+
+  //CA Task Plan Grid
+  CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
+  CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
