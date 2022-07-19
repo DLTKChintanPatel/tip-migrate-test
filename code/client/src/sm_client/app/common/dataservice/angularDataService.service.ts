@@ -705,6 +705,11 @@ import { CaTaskPlanListDTO } from './dto/caTaskPlanListDTO.model';
 import { CaVoidDataRequestDTO } from './dto/caVoidDataRequestDTO.model';
 import { CaVoidDataResponseDTO } from './dto/caVoidDataResponseDTO.model';
 import { CaVoidDTO } from './dto/caVoidDTO.model';
+import { ContractListRequestDTO } from './dto/contractListRequestDTO.model';
+import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
+import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
+import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
+import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2677,7 +2682,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getApqTaskPlanList(params: ApqTaskPlanListRequestDTO) {
         return this.doPut<ApqTaskPlanListResponseDTO>('apq/getApqTaskPlanList', params);
     }
- getDmEscalationList(params: GetDmEscalationListRequestDTO) {
+
+    getDmEscalationList(params: GetDmEscalationListRequestDTO) {
         return this.doPut<GetDmEscalationListResponseDTO>('dm/getDmEscalationList', params);
     }
 
@@ -2931,6 +2937,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getCaTaskPlans(params: CaTaskPlanRequestDTO) {
         return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
+    }
+
+    getContractLocationData(params: ContractListRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
+    }
+
+    getContractList(params: ContractListRequestDTO) {
+        return this.doPut<ContractListResponseDTO>('ncGeneral/getContractList', params);
+    }
+
+    saveContractToLocationCode(params: ContractLocationRelSaveRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/saveContractToLocationCode', params);
+    }
+
+    deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
     }
 }
 
