@@ -24,7 +24,6 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
     dataService: DataService;
     vari: any[];
     domain: CaEscalationDomain;
-    uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
     caNumberMRUValues: any;
@@ -35,15 +34,14 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
         
         this.dataService = dataService;
         this.domain = caEscalationDomain;
-        this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
-        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
     }
 
     ngOnInit(): void {
         super.onInit();
         this.getCaTypeList();
+        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
     }
 
     ngOnDestroy(): void {
@@ -63,7 +61,8 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
                 .subscribe(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.uiRouter.stateService.go('error', { "data": data.message });
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.caTypeList = data.caTypeList ? data.caTypeList : [];
                     }
@@ -96,18 +95,20 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.caList;
-                    this.domain.originalGridData.forEach(item => {
-                        item.caFlwActionDue = dateToFrmtDateYyyyMmDd(item.caFlwActionDue);
-                        item.caDateReq = dateToFrmtDateYyyyMmDd(item.caDateReq);
-                        item.caExtension = dateToFrmtDateYyyyMmDd(item.caExtension);
-                        item.customerDueDate = dateToFrmtDateYyyyMmDd(item.customerDueDate);
-                        item.nextEscDate = dateToFrmtDateYyyyMmDd(item.nextEscDate);
-                    });
+                    this.prepareDateFieldsForUi();
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
+    }
+
+    prepareDateFieldsForUi() {
+        this.domain.originalGridData.forEach(record => {
+            this.domain.dateFields.forEach(dateField => {
+                record[dateField] = dateToFrmtDateYyyyMmDd(record[dateField]);
+            });
+        });
     }
 
     selectAllOpenStatus() {

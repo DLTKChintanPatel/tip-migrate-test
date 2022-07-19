@@ -30,12 +30,14 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     viewOnly: boolean;
     caTypeList: CaType[];
     allOpenStatusSelected: boolean;
+    dateFields: string[];
 
     constructor () {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CAfrmCaEscalation160';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.caescalation", "RESULT");
+        this.dateFields = ['nextEscDate', 'caFlwActionDue', 'caDateReq', 'caExtension', 'customerDueDate'];
         this.clear();
     }
 

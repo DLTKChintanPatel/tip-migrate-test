@@ -42,11 +42,11 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
     orignalCaTaskPlanGridData: CaTaskPlanDTO[];
     currentSelectedRecord: CaTaskPlanDTO;
     currentSelectedRecordIndex: number;
-    gridConfig: TipGridConfig<CaTaskPlanDTO> = {};
+    taskPlanGridConfig: TipGridConfig<CaTaskPlanDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridHelper: GridHelper;
+    taskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    taskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    taskPlanGridHelper: GridHelper;
     taskPlanIndex: number;
 
     constructor(private caEscalationFormViewService: CaEscalationFormViewService, dataService: DataService,
@@ -55,16 +55,16 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         super("caEscalationFormView", dataService, uiRouter, caEscalationDomain, tipSharedService)
 
         
-        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_GRID_CONTAINER;
-        this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_LIST_GENERIC_NAME;
+        this.taskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_GRID_CONTAINER;
+        this.taskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_LIST_GENERIC_NAME;
         this.domain = caEscalationDomain;
         this.dataService = dataService;
         this.record = {};
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getTaskPlanGridConfig();
+        this.taskPlanGridHelper = new GridHelper(this.dataService, this.taskPlanGridContainer, this.taskPlanGridGenericName, this.dataGrid.getGridInstance());
+        this.taskPlanGridConfig = this.getTaskPlanGridConfig();
     }
 
     ngOnInit(): void {
@@ -76,7 +76,7 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
     }
 
     getTaskPlanGridConfig () {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanGridContainer);
         gridConfig.columns = this.caEscalationFormViewService.getListGridColumns( this.vari[0], this.readOnly );
         gridConfig.editing = {
             "mode": 'cell',
@@ -93,32 +93,23 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let dataGrid = this.dataGrid.getGridInstance();
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( [0] );
-                e.component.getSelectedRowsData()[0];
-                if (this.caTaskPlanGridData) {
-                    this.currentSelectedRecord = this.caTaskPlanGridData[0];
-                    this.currentSelectedRecordIndex = 0;
-                    e.component.selectRowsByIndexes([0]);
-                }
+            let keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 && this.caTaskPlanGridData && this.caTaskPlanGridData.length > 0) {
+                this.currentSelectedRecord = this.caTaskPlanGridData[0];
+                this.currentSelectedRecordIndex = 0;
+                e.component.selectRowsByIndexes([0]);
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if (e.dataField == "nextEscDate" || e.dataField == "lastEscLoginid") {
                 e.editorOptions.onValueChanged = (args) => {
-                    if (!this.domain.recordEdited || lodash.isEqual(e.row.data, this.currentSelectedRecord)) {
-                        if (e.dataField == "nextEscDate") {
-                            e.row.data.nextEscDate = args.value;
-                        }
-                        this.codeMaintenanceFormViewComponent.valueChanged();
-                        this.setCurrentSelectedRecord(e.row.data);
-                        e.component.selectRowsByIndexes([e.row.rowIndex]);
-                    } else {
-                        e.cancel;
+                    if (e.dataField == "nextEscDate") {
+                        e.row.data.nextEscDate = args.value;
                     }
+                    this.codeMaintenanceFormViewComponent.valueChanged();
+                    this.setCurrentSelectedRecord(e.row.data);
+                    e.component.selectRowsByIndexes([e.row.rowIndex]);
                 };
             }
         };
@@ -142,16 +133,18 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
                 this.setCurrentSelectedRecord(e.data);
             }
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.stateStoring = this.taskPlanGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.taskPlanGridHelper.getToolBarConfig(gridConfig.columns)
         return gridConfig;
     }
 
-    setCurrentSelectedRecord(record) {
-        this.currentSelectedRecordIndex = this.caTaskPlanGridData.findIndex(item => record.tpsn == item.tpsn &&
-            record.businessUnit == item.businessUnit);
-        this.caTaskPlanGridData[this.currentSelectedRecordIndex] = record;
-        this.currentSelectedRecord = this.caTaskPlanGridData[this.currentSelectedRecordIndex];
+    setCurrentSelectedRecord(record: CaTaskPlanDTO) {
+        if (record) {
+            this.currentSelectedRecordIndex = this.caTaskPlanGridData.findIndex(item => record.tpsn == item.tpsn &&
+                record.businessUnit == item.businessUnit);
+            this.caTaskPlanGridData[this.currentSelectedRecordIndex] = record;
+            this.currentSelectedRecord = this.caTaskPlanGridData[this.currentSelectedRecordIndex];
+        }
     }
 
     loadTaskPlanGridData () {
@@ -166,7 +159,6 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
                 if ( data.message && data.messageType === 'ERROR' ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-
                 } else {
                     this.caTaskPlanGridData = data.caTaskPlans;
                     this.orignalCaTaskPlanGridData = lodash.cloneDeep(this.caTaskPlanGridData);
@@ -191,8 +183,11 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                resolve(false);
+                            } else {
+                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
+                            resolve(false);
                         } else {
                             resolve(true);
                         }
@@ -207,17 +202,8 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         this.validateEscalationId(this.record.lastEscLoginid)
             .then((isResolved: boolean) => {
                 if (isResolved) {
-                    this.caTaskPlanGridData.forEach(item => {
-                        item.nextEscDate = dateToFrmtDate(item.nextEscDate);
-                    });
                     let recordServ = lodash.cloneDeep(this.record);
-                    recordServ.whoModified = this.userData.loginId;
-                    recordServ.dateModified = this.getCurrentDate();
-                    recordServ.nextEscDate =  dateToFrmtDate(recordServ.nextEscDate);
-                    recordServ.caFlwActionDue = dateToFrmtDate(recordServ.caFlwActionDue);
-                    recordServ.caDateReq = dateToFrmtDate(recordServ.caDateReq);
-                    recordServ.caExtension = dateToFrmtDate(recordServ.caExtension);
-                    recordServ.customerDueDate = dateToFrmtDate(recordServ.customerDueDate);
+                    this.prepareDateFieldsForServer(recordServ);
                     let params = {
                         "correct":          recordServ,
                         "caType":           this.domain.queryData.caType ? this.domain.queryData.caType : null,
@@ -244,9 +230,13 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
             });
     }
 
-    getCurrentDate(): string {
-        let currentDate = new Date();
-        return dateToFrmtDate(currentDate);
+    prepareDateFieldsForServer(record: Correct) {
+        this.domain.dateFields.forEach(dateField => {
+            record[dateField] = dateToFrmtDate(record[dateField]);
+        });
+        this.caTaskPlanGridData.forEach(item => {
+            item.nextEscDate = dateToFrmtDate(item.nextEscDate);
+        });
     }
     
     filterBy(record: Correct, item: Correct) {
@@ -299,9 +289,9 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         } else {
             let index = this.taskPlanIndex;
             let datagrid = this.dataGrid.getGridInstance();
-            let row = datagrid.getVisibleRows()[index];
+            let taskPlanRow = datagrid.getVisibleRows()[index];
             if (rows && rows[0].loginId) {
-                row.data.lastEscLoginid = rows[0].loginId;
+                taskPlanRow.data.lastEscLoginid = rows[0].loginId;
                 this.currentSelectedRecord.lastEscLoginid = rows[0].loginId;
                 this.codeMaintenanceFormViewComponent.valueChanged();
                 this.dataGrid.getGridInstance().selectRows( [this.currentSelectedRecord], false );
