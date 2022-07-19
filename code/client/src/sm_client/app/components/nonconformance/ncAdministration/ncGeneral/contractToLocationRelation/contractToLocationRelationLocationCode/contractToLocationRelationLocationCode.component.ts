@@ -186,6 +186,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 e.cancel = true;
             } else {
                 this.selectedRelation = e.data;
+                this.relationDataEdited = true;
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
                 this.oldRecord.gcontractLocationRelPk = e.data.gcontractLocationRelPk;
                 this.originalContractToLocRelGridData = lodash.cloneDeep(this.contractToLocationRelationGridData);
@@ -250,7 +251,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     rowCancelChanges() {
-        this.relationDataEdited = false;
         this.selectedRelationIndex = this.contractToLocationRelationGridData.indexOf(this.selectedRelation);
         if (this.relationNewRecord == true) {
             this.contractToLocationRelationGridData.splice(this.selectedRelationIndex, 1);
@@ -264,9 +264,10 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
         } else {
-            this.selectedRelation = this.selectedRelationCopy;
+            this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
             this.contractToLocationRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
         }
+        this.relationDataEdited = false;
         this.relationNewRecord = false;
     }
 
@@ -394,7 +395,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     onLocationCodeValueChanged(e: ValueChangedEvent) {
 		this.selectedRelation.locateCode = lodash.toUpper(e.value);
-        this.relationDataEdited = true;
 	}
 
     disabledCreateRelation() {
