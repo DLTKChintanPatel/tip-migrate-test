@@ -16,6 +16,10 @@ import { CaVoidModule } from "./caVoid/caVoid.module";
 import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
+import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
+import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
+import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
+import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
 
 
@@ -37,6 +41,10 @@ import { ContractToLocationRelationModule } from "./nonconformance/ncAdministrat
     ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
+    FmeEscalationModule,
+    AmEscalationModule,
+    ApqEscalationModule,
+    CaEscalationModule,
     ContractToLocationRelationModule,
   ],
   entryComponents: []

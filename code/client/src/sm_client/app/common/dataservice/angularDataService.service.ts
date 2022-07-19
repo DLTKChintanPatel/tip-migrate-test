@@ -383,7 +383,6 @@ import { AmObjectiveCommentSaveRequestDTO } from './dto/amObjectiveCommentSaveRe
 import { AmObjectiveCommentSaveResponseDTO } from './dto/amObjectiveCommentSaveResponseDTO.model';
 import { FindAssigneeRequestDTO } from './dto/findAssigneeRequestDTO.model';
 import { FindAssigneeResponseDTO } from './dto/findAssigneeResponseDTO.model';
-import { validationAssignToDataResponseDTO } from './dto/validationAssignToDataResponseDTO.model';
 import { NcBaseDTO } from './dto/ncBaseDTO.model';
 import { ApprGroupsRequestDTO } from './dto/apprGroupsRequestDTO.model';
 import { ApprGroupsOverviewResponseDTO } from './dto/apprGroupsOverviewResponseDTO.model';
@@ -684,6 +683,25 @@ import { GEscalationResponseDTO } from './dto/gEscalationResponseDTO.model';
 import { RskVoidRequestDTO } from './dto/rskVoidRequestDTO.model';
 import { RskVoidDataResponseDTO } from './dto/rskVoidDataResponseDTO.model';
 import { RskVoidDataRequestDTO } from './dto/rskVoidDataRequestDTO.model';
+import { FmeTypeListResponseDTO } from './dto/fmeTypeListResponseDTO.model';
+import { FmeListEscalationRequestDTO } from './dto/fmeListEscalationRequestDTO.model';
+import { FmeListForEscResponseDTO } from './dto/fmeListForEscResponseDTO.model';
+import { SaveFmeEscalationDataRequestDTO } from './dto/saveFmeEscalationDataRequestDTO.model';
+import { AmEscalationListRequestDTO } from './dto/amEscalationListRequestDTO.model';
+import { AmEscalationListResponseDTO } from './dto/amEscalationListResponseDTO.model';
+import { AmEscalationRequestDTO } from './dto/amEscalationRequestDTO.model';
+import { ApqTypeListResponseDTO } from './dto/apqTypeListResponseDTO.model';
+import { ValidationAssignToDataResponseDTO} from './dto/validationAssignToDataResponseDTO.model';
+import { SaveApqEscalationDataRequestDTO } from './dto/saveApqEscalationDataRequestDTO.model';
+import { ApqListForEscResponseDTO } from './dto/apqListForEscResponseDTO.model';
+import { ApqListEscalationRequestDTO } from './dto/ApqListEscalationRequestDTO.model';
+import { SaveCaEscalationDataRequestDTO } from './dto/saveCaEscalationDataRequestDTO.model';
+import { CorrectListResponseDTO } from './dto/correctListResponseDTO.model';
+import { CaTypeRequestDTO } from './dto/caTypeRequestDTO.model';
+import { CaTypeListResponseDTO } from './dto/caTypeListResponseDTO.model';
+import { CaListEscalationRequestDTO } from './dto/caListEscalationRequestDTO.model';
+import { CaTaskPlanRequestDTO } from './dto/caTaskPlanRequestDTO.model';
+import { CaTaskPlanListDTO } from './dto/caTaskPlanListDTO.model';
 import { ContractListRequestDTO } from './dto/contractListRequestDTO.model';
 import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
 import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
@@ -1430,8 +1448,7 @@ export class AngularDataService {
       saveOrUpdateSubscriptionIdentForCodeMaintenance(params: SubscriptionIdentifierUpdateRequestDTO) {
         return this.doPut<SubscriptionIdentifierUpdateResponseDTO>('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
     }
-
-    getSubscriptionIdentsForCodeMaintenance(params: SubscriptionIdentifierListRequestDTO) {
+ getSubscriptionIdentsForCodeMaintenance(params: SubscriptionIdentifierListRequestDTO) {
         return this.doPut<SubscriptionIdentifierListResponseDTO>('cm/getSubscriptionIdentsForCodeMaintenance', params);
     }
 
@@ -1915,9 +1932,9 @@ export class AngularDataService {
     
     validateAssignToData(params: NcBaseDTO, hideLoadPanel?) {
         if (hideLoadPanel) {
-            return this.doPut<validationAssignToDataResponseDTO>('nc/validateAssignTo', params, hideLoadPanel).pipe(map(response => response.body));
+            return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateAssignTo', params, hideLoadPanel).pipe(map(response => response.body));
         } else {
-            return this.doPut<validationAssignToDataResponseDTO>('nc/validateAssignTo', params).pipe(map(response => response.body));
+            return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateAssignTo', params).pipe(map(response => response.body));
         }
     }
 
@@ -2666,7 +2683,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ResultDTO>('fme/voidFmeDocument', params);
     }
 
-    saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
+ saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
         return this.doPut<DispositionCodeUpdateResponseDTO>('cm/updateSaveDispositionCode', params);
     }
 
@@ -2863,6 +2880,54 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RskVoidDataResponseDTO>('rsk/getRskVoidData', params);
     }
 
+  getFmeTypeListforCurrentBu(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeListResponseDTO>('fme/getFmeTypeListForEscFme', params);
+    }
+
+    getFmeListForEscFme(params: FmeListEscalationRequestDTO) {
+        return this.doPut<FmeListForEscResponseDTO>('fme/getFmeListForEscFme', params);
+    }
+
+    saveFmeEscalationData(params: SaveFmeEscalationDataRequestDTO) {
+        return this.doPut<FmeListForEscResponseDTO>('fme/saveFmeEscalationData', params);
+    }
+
+    getAmEscalationList(params: AmEscalationListRequestDTO) {
+        return this.doPut<AmEscalationListResponseDTO>('audit/getEscalationList', params);
+    }
+
+    updateAmEscalation(params: AmEscalationRequestDTO) {
+        return this.doPut<SuccessDTO>('audit/updateEscalation', params);
+    }
+
+ saveApqEscalationData(params: SaveApqEscalationDataRequestDTO) {
+        return this.doPut<ApqListForEscResponseDTO>('apq/saveApqEscalationData', params)
+    }
+
+    getApqListForEscApq(params: ApqListEscalationRequestDTO) {
+        return this.doPut<ApqListForEscResponseDTO>('apq/getApqListForEscApq', params)
+    }
+
+    getApqTypeListforCurrentBu(params: BaseRequestDTO) {
+        return this.doPut<ApqTypeListResponseDTO>('apq/getApqTypeListForEscApq', params);
+    }
+
+    getCaTypeCurrentList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeListResponseDTO>('ca/getCaTypeList', params);
+    }
+
+    getCaListForEsca(params: CaListEscalationRequestDTO) {
+        return this.doPut<CorrectListResponseDTO>('caGeneral/getCaListForEsca', params);
+    }
+
+    saveCaEscalationData(params: SaveCaEscalationDataRequestDTO) {
+        return this.doPut<CorrectListResponseDTO>('caGeneral/saveCaEscalationData', params);
+    }
+
+    getCaTaskPlans(params: CaTaskPlanRequestDTO) {
+        return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
+    }
+
     getContractLocationData(params: ContractListRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
     }
@@ -2878,6 +2943,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
     }
-
 }
+
+ 
 

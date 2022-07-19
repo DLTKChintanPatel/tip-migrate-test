@@ -427,6 +427,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
   RSK_VOID_LIST_GENERIC_NAME =  "rskVoidListGenericName",
 
+  //FME > Escalation 
+    FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
+    FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
+
+    //AM > Escalation
+    AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
+    AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
+
+    
+   //APQ Escalation Grid
+    APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
+    APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+
+  //CA Escalation Grid
+  CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
+  CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName",
+
+  //CA Task Plan Grid
+  CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
+  CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -445,7 +465,8 @@ export enum MESSAGE_DIALOG_BOX {
 export enum CODE_MAINTENANCE_TABS {
   QUERY =     "query",
   LIST =      "list",
-  FORM_VIEW = "formView"
+  FORM_VIEW = "formView",
+  RESULT = "result",
 }
 
 export enum DOMAIN_EVENT_TYPES {

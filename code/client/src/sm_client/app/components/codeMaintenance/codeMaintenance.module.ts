@@ -93,16 +93,20 @@ import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module"
 import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
 import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
+import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
+import { AmEscalationModule } from "./amEscalation/amEscalation.module";
+
 
 @NgModule({
   imports: [
     BrowserModule,
     MachineCodeModule,
-    DmVoidDocumentModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
     ActionModule,
@@ -195,6 +199,8 @@ import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
     SupplierStatusModule,
     KeyWordModule,
     AssetStatusModule,
+ApqVoidModule,
+FmeVoidModule,
     AllocationStatusModule,
     InventoryStatusModule,
     SampleAdjustModule,
