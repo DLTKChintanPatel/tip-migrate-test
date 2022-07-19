@@ -32,8 +32,6 @@ import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
-// import './ncVoid/ncVoid';
-import './caVoid/caVoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditProcess/auditProcess';
@@ -89,7 +87,6 @@ import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation1/dmEscalation';
-import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -216,8 +213,6 @@ import dmViewer from './unAuthorized/dmViewer/dmViewer';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
-    // 'app.ncvoid',
-    'app.cavoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
@@ -232,7 +227,6 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    // 'dayofweek',
     'app.caescalation',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
@@ -304,7 +298,6 @@ export default angular.module('app.components', [
     //riPriorityByProject.name,
     'app.dmtaskplantemplate',
     // 'app.dmescalation',
-    'app.dmvoiddocument',
     'app.approvalgroup',
     'app.ipglobalparams',
     'app.iptypeparams',

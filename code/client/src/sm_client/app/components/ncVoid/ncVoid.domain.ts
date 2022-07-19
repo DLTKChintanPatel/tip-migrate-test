@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaint
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 
-export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED" | "DO_VOID";
+export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
   providedIn: 'root',

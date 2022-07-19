@@ -224,11 +224,11 @@ import { FindFormCountryCodeListResponseDTO } from './dto/FindFormCountryCodeLis
 import { GtToolCriticalityRequestDTO } from './dto/gtToolCriticalityRequestDTO.model';
 import { GtToolCriticalityResponseListDTO } from './dto/gtToolCriticalityResponseListDTO.model';
 import { TmCourseTemplateListRequestDTO } from './dto/TmCourseTemplateListRequestDTO.model';
-import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model'; 
+import { TmCourseTemplateListResponseDTO } from './dto/TmCourseTemplateListResponseDTO.model';
 import { AmTypeFindFormRequestDTO } from './dto/amTypeFindFormRequestDTO.model';
 import { AmTypeFindFormResponseDTO } from './dto/amTypeFindFormResponseDTO.model'
 import { BinLocationDTO } from './domain/binLocationDTO.model';
-import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model'; 
+import { FindFormBinLocationResponseDTO } from './dto/findFormBinLocationResponseDTO.model';
 import { CaCodeListResponseDTO } from './dto/caCodeListResponseDTO.model';
 import { CaCodeListRequestDTO } from './dto/caCodeListRequestDTO.model';
 import { FindFormSkillLevelRequestDTO } from './dto/findFormSkillLevelRequestDTO.model';
@@ -252,7 +252,7 @@ import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model
 import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.model';
 import { FindFormCauseCodeResponseDTO } from './dto/findFormCauseCodeResponseDTO.model';
 import { FindFormCustomerRequestDTO } from './dto/FindFormCustomerRequestDTO.model';
-import { FindFormCustomerListResponseDTO } from './dto/FindFormCustomerListResponseDTO.model'; 
+import { FindFormCustomerListResponseDTO } from './dto/FindFormCustomerListResponseDTO.model';
 import { FindFormChangeManagementListRequestDTO } from './dto/findFormChangeManagementRequestDTO.model';
 import { FindFormChangeManagementListResponseDTO } from './dto/findFormChangeManagementListResponseDTO.model';
 import { GetCommodityCodesRequestDTO } from './dto/getCommodityCodesRequestDTO.model';
@@ -577,6 +577,9 @@ import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
 import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
 import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
+import {SampleAdjustRequestDTO} from "./dto/SampleAdjustRequestDTO.model";
+import {SampleAdjustListResponseDTO} from "./dto/SampleAdjustListResponseDTO.model";
+import {SampleAdjustSetupReponseDTO} from "./dto/SampleAdjustSetupReponseDTO.model";
 import { NcVoidDataRequestDTO } from './dto/ncVoidDataRequestDTO.model';
 import { NcVoidDataResponseDTO } from './dto/ncVoidDataResponseDTO.model';
 import { NcTypeRecResponseDTO } from './dto/ncTypeRecResponseDTO.model';
@@ -674,6 +677,10 @@ import { TCMInventoryStatusListRequestDTO } from './dto/tcmInventoryStatusListRe
 import { TCMInventoryStatusListResponseDTO } from './dto/tcmInventoryStatusListResponseDTO.model';
 import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
 import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
+import { DmTypeListRequestDTO } from './dto/dmTypeListRequestDTO.model';
+import { DmTypeListResponseDTO } from './dto/dmTypeListResponseDTO.model';
+import { GEscalationDocumentQueryRequestDTO } from './dto/gEscalationDocumentQueryRequestDTO.model';
+import { GEscalationResponseDTO } from './dto/gEscalationResponseDTO.model';
 import { RskVoidRequestDTO } from './dto/rskVoidRequestDTO.model';
 import { RskVoidDataResponseDTO } from './dto/rskVoidDataResponseDTO.model';
 import { RskVoidDataRequestDTO } from './dto/rskVoidDataRequestDTO.model';
@@ -1647,6 +1654,14 @@ export class AngularDataService {
         return this.doPut< FindFormSurveyApprovalListResponseDTO>('find/findSurveyApprovalList', params).pipe(
             map(response => response.body)
         );
+    }
+
+    getDmTypeList(params: DmTypeListRequestDTO) {
+        return this.doPut<DmTypeListResponseDTO>('dm/dmTypeList', params);
+    }
+
+    fetchDmVoidDocumentList(params: GEscalationDocumentQueryRequestDTO) {
+        return this.doPut<GEscalationResponseDTO>('dm/fetchDmVoidDocumentList', params);
     }
        
     findDmTypeList(params: FindFormDmTypeRequestDTO) {
@@ -2818,6 +2833,21 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
     }
 
+    saveSampleAdjustDetail(params: SampleAdjustRequestDTO) {
+        return this.doPut<SampleAdjustListResponseDTO>('cm/saveSampleAdjustDetail', params);
+    }
+
+    getSampleAdjustList(params: SampleAdjustRequestDTO) {
+        return this.doPut<SampleAdjustListResponseDTO>('cm/getSampleAdjustList', params);
+    }
+
+    getSampleAdjustSetup(params: SampleAdjustRequestDTO) {
+        return this.doPut<SampleAdjustSetupReponseDTO>('cm/getSampleAdjustSetup', params);
+    }
+
+    deleteSampleAdjustDetail(params: SampleAdjustRequestDTO) {
+        return this.doPut<SuccessDTO>('cm/deleteSampleAdjustDetail', params);
+    }
     voidRsk(params: RskVoidRequestDTO) {
         return this.doPut<ResultDTO>('rsk/voidRskDocument', params);
     }
@@ -2825,6 +2855,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getRskVoidList(params: RskVoidDataRequestDTO) {
         return this.doPut<RskVoidDataResponseDTO>('rsk/getRskVoidData', params);
     }
+
 }
-   
+
 

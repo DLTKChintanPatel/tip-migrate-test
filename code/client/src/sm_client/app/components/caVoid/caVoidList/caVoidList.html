@@ -1,23 +1,3 @@
-<div role="tabpanel" class="tab-pane active" id="tab_cavoidlist">
-
-    <div id="caListGrid" class="white-bk margin-betn-divs">
-        <tipgrid gridcontainer="vm.caVoidGridContainer" gridconfig="vm.caVoidGridConfig" results="vm.domain.voidGridData" stategenericname="vm.caVoidGridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.caVoidGridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tipgrid>
-    </div>
-
-</div>
-
-<!-- General warning model -->
-<div class="modal2" id="warningMessCaVoidList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

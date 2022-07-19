@@ -12,6 +12,7 @@ import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskA
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
+import { CaVoidModule } from "./caVoid/caVoid.module";
 import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
@@ -31,6 +32,7 @@ import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
     NcEscalationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
+    CaVoidModule,
     ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
