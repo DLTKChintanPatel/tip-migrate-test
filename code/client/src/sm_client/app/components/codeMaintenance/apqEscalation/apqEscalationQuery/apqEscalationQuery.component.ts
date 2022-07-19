@@ -1,0 +1,128 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { ApqEscalationQueryService } from './apqEscalationQuery.service';
+import {ApqEscalationDomain} from '../apqEscalation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
+import lodash from 'lodash';
+
+@Component({
+	selector: 'apq-escalation-query',
+	templateUrl: './apqEscalationQuery.html'
+  })
+export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    apqEscalationQueryService: ApqEscalationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: ApqEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    apqTypeList: ApqType[];
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(apqEscalationQueryService: ApqEscalationQueryService, dataService: DataService, 
+        apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqEscalationQuery", dataService, uiRouter, apqEscalationDomain, tipSharedService);
+        
+        this.apqEscalationQueryService = apqEscalationQueryService;
+        this.dataService = dataService;
+        this.domain = apqEscalationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.getAPQTypeList();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getAPQTypeList() {
+        let TYPE_DESCRIPTION_SEPARATOR = " - ";
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.apqTypeList = data.apqTypeList ? data.apqTypeList : [];
+                    this.apqTypeList.forEach(apqType => {
+                        if (!lodash.isNull(apqType.typeDesc)) {
+                            apqType.fullDesc = apqType.type + TYPE_DESCRIPTION_SEPARATOR + apqType.typeDesc;
+                        } else {
+                            apqType.fullDesc = apqType.type;
+                        }
+                    });
+                }
+            });
+
+        
+    }
+
+    queryData(){
+        if (this.domain.queryData.selectedStatus.length > 0) {
+            this.domain.queriedData = this.domain.queryData;
+            let params = {
+                "selectedAPQType":     this.domain.queryData.apqType ? this.domain.queryData.apqType : null,
+                "apqNumber":           this.domain.queryData.apqNumber ? this.domain.queryData.apqNumber : null,
+                "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedAPQStatus":   this.domain.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            };
+            this.apqEscalationQueryService.getApqListForEscApq(params)
+                .subscribe(data => {
+                    $log.info('APQList: ', data);
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.setOriginalGridData(data.apqList);
+                        this.domain.setCurrentGridResults(data.apqList);
+                        this.domain.currentSelectedRecord = {};
+                        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
+                });
+        } else {
+            let warningMessage = this.getVariMessage('SELECT_AT_LEAST_ONE_STATUS');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+
+    selectAllOpenStatus() {
+        if (!this.domain.allOpenStatusSelected) {
+            this.domain.queryData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
+            this.domain.allOpenStatusSelected = true;
+          
+        } else {
+            this.domain.queryData.selectedStatus = [];
+            this.domain.allOpenStatusSelected = false;
+        }
+    }
+
+    getButtonText() {
+        return this.domain.allOpenStatusSelected == false ?  this.vari[0].ALL_OPEN : this.vari[0].CLEAR;
+    }
+
+
+}

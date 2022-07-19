@@ -429,6 +429,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
     AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
 
+    
+   //APQ Escalation Grid
+    APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
+    APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -447,7 +452,8 @@ export enum MESSAGE_DIALOG_BOX {
 export enum CODE_MAINTENANCE_TABS {
   QUERY =     "query",
   LIST =      "list",
-  FORM_VIEW = "formView"
+  FORM_VIEW = "formView",
+  RESULT = "result",
 }
 
 export enum DOMAIN_EVENT_TYPES {

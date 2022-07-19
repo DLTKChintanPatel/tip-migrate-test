@@ -1,0 +1,76 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { ApqEscalationListService } from './apqEscalationList.service';
+import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
+import {UIRouter} from '@uirouter/angular';
+
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord.model';
+import { gridDoubleClick } from '../../../grid/grid.controller';
+
+@Component({
+	selector: 'apq-escalation-list',
+	templateUrl: './apqEscalationList.html'
+  })
+export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    apqEscalationListService: ApqEscalationListService;
+    domain: ApqEscalationDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<ApqRecord> = {};
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(apqEscalationListService: ApqEscalationListService, dataService: DataService,
+        apqEscalationDomain: ApqEscalationDomain, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqEscalationList", dataService, uiRouter, apqEscalationDomain, tipSharedService);
+
+        this.apqEscalationListService = apqEscalationListService;
+
+        // Add your grid container and generic name.
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_ESCALATION_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ESCALATION_GRID_GENERIC_NAME;
+
+        this.domain = apqEscalationDomain;
+        this.dataService = dataService;
+
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ApqRecord, ApqEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.apqEscalationListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+
+     this.gridInfo.gridConfig.onRowClick = (e) => {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    if (gridDoubleClick(e)) {
+                        this.domain.clearFlags();
+                        this.codeMaintenanceListComponent.navToTab("result");
+                    } else {
+                        this.domain.setCurrentSelectedRecord(e.data);
+                        this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().indexOf(e.data));
+                        this.codeMaintenanceListComponent.changeSelectedRow();
+                    }
+                }
+            };
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

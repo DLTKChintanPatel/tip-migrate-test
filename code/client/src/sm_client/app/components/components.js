@@ -1,4 +1,4 @@
-// LINT_TAG A145D2FD5E8109B12786131D4E91BE21F3356D11B9870BC9246A131566C00C01
+// LINT_TAG 36A625A09D1C72B2325AF248AAFAC8BEA7FA06F66F20FDA37ADEED9F1A89DBA4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -391,7 +391,7 @@ export default angular.module('app.components', [
     apqType.name,
     aqpReports.name,
     apqProcessReportType.name,
-    apqEscalation.name,
+    // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
