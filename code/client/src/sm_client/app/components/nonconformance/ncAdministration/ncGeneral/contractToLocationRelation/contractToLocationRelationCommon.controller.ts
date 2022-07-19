@@ -1,7 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
-
 import {UIRouter} from '@uirouter/angular';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -9,10 +8,12 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import lodash from 'lodash';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { ContractToLocationRelationService } from './contractToLocationRelation.service';
  
 export class ContractToLocationRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
-    contractToLocationRelationService: any;
+    contractToLocationRelationService: ContractToLocationRelationService;
     domain: ContractToLocationRelationDomain;
 
     constructor(name: string, contractToLocationRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
@@ -42,7 +43,7 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
                 "contract":     contractData.contract,
                 "queryLbu":     this.domain.queryData.usingChildren
             };
-            return this.contractToLocationRelationService.getContractLocationData(params).toPromise()
+            return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params))
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

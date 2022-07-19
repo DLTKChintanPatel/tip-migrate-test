@@ -14,6 +14,7 @@ import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericC
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
 import { NcGeneralContractDataDTO } from '../../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 
 @Component({
 	selector: 'contract-to-location-relation-list',
@@ -31,8 +32,8 @@ export class ContractToLocationRelationList extends ContractToLocationRelationCo
 
     constructor(contractToLocationRelationListService: ContractToLocationRelationListService, dataService: DataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelationList", contractToLocationRelationListService, dataService, messageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
+        super("contractToLocationRelationList", contractToLocationRelationService, dataService, messageDialogBoxService,
             uiRouter, contractToLocationRelationDomain, tipSharedService);
 
 

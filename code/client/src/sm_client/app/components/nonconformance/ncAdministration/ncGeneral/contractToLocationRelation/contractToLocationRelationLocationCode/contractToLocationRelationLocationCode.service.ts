@@ -19,12 +19,6 @@ export class ContractToLocationRelationLocationCodeService {
         this.angularDataService = angularDataService;
     }
 
-    getContractLocationData(params: ContractListRequestDTO) {
-        return this.angularDataService.getContractLocationData(params).pipe(
-          map(response => response.body)
-        );
-    }
-
     saveContractToLocationCode(params: ContractLocationRelSaveRequestDTO) {
         return this.angularDataService.saveContractToLocationCode(params).pipe(
           map(response => response.body)

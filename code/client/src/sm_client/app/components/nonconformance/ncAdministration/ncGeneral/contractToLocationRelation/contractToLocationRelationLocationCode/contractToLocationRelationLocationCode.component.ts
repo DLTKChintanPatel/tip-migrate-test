@@ -20,6 +20,7 @@ import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/data
 import { ContractLocationRelDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDTO.model';
 import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 
 interface LocationCodeToSave extends GLocationCodes {
     gcontractLocationRelPk?: number
@@ -58,8 +59,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, dataService: DataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelationLocationCode", contractToLocationRelationLocationCodeService, dataService, messageDialogBoxService, 
+        uiRouter: UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
+        super("contractToLocationRelationLocationCode", contractToLocationRelationService, dataService, messageDialogBoxService, 
             uiRouter, contractToLocationRelationDomain, tipSharedService);
 
         this.contractToLocationRelationLocationCodeService = contractToLocationRelationLocationCodeService;

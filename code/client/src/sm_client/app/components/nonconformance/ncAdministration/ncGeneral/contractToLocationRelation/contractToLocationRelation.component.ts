@@ -3,7 +3,6 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../../common/dataservice/dataService';
-
 import {UIRouter} from '@uirouter/angular';
 import {ContractToLocationRelationService} from './contractToLocationRelation.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';

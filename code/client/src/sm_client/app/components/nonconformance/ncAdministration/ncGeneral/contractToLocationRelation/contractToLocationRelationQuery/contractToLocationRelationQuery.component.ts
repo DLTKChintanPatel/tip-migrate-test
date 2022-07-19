@@ -14,6 +14,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMainten
 import { ContractListRequestDTO } from '../../../../../../common/dataservice/dto/ContractListRequestDTO.model';
 import lodash from 'lodash';
 import { ContractFindFormComponent } from '../../../../../common/findFormAngular/contractFindForm/contractFindForm.component'; 
+import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 
 @Component({
 	selector: 'contract-to-location-relation-query',
@@ -32,8 +33,9 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(contractToLocationRelationQueryService: ContractToLocationRelationQueryService, dataService: DataService, 
-        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelationQuery", contractToLocationRelationQueryService, dataService, messageDialogBoxService, 
+        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
+        super("contractToLocationRelationQuery", contractToLocationRelationService, dataService, messageDialogBoxService, 
             uiRouter, contractToLocationRelationDomain, tipSharedService);
         this.contractToLocationRelationQueryService = contractToLocationRelationQueryService;
         this.dataService = dataService;
