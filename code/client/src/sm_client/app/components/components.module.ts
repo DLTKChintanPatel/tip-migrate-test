@@ -13,6 +13,9 @@ import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
+import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
+import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 
 
 @NgModule({
@@ -30,6 +33,9 @@ import { CaVoidModule } from "./caVoid/caVoid.module";
     ChangeManagementModule,
     AdvProductQualityModule,
     CaVoidModule,
+    ApqVoidModule,
+    FmeVoidModule,
+    RskVoidModule,
   ],
   entryComponents: []
 })

@@ -1,29 +1,72 @@
-// LINT_TAG 51BBA6710CEE72474A9C981B9F2CB7DB2718F50364986057CBDCFCFA2265BD32
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import $log from 'hlog';
-import RSKVoidController from '../rskVoid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
-class RSKVoidQueryController extends RSKVoidController {
-    constructor(rskVoidQueryService, dataService, $state, rskvoiddomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('rskVoidQuery', dataService, rskvoiddomain, rskVoidQueryService, $state, $stateParams, $q, $scope, $timeout);
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { RskVoidQueryService } from './rskVoidQuery.service';
+import {RskVoidDomain} from '../rskVoid.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import $log from 'hlog'
+import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
+@Component({
+	selector: 'rsk-void-query',
+	templateUrl: './rskVoidQuery.html'
+  })
+export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
+    rskVoidQueryService: RskVoidQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: RskVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
+    query: any;
+    criticalView: TipQaUiElement[];
+    lookUpUIElementById: any;
+
+    constructor(rskVoidQueryService: RskVoidQueryService, dataService: DataService, 
+        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("rskVoidQuery", dataService, uiRouter, rskVoidDomain, tipSharedService);
+        
         this.rskVoidQueryService = rskVoidQueryService;
+        this.dataService = dataService;
+        this.domain = rskVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.query = this.newQuery();
-        this.query.rskStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
     }
 
-    initialize() {
+    ngOnInit(): void {
+        super.onInit();
+        this.query = this.newQuery();
+        this.query.rskStatus = this.query.statusList.map(item => item.id);
+        this.initializeUi();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    initializeUi() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.assignUILayoutDataSources(this.criticalView);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     newQuery() {
-        let obj = {};
+        let obj :any = {};
         obj.statusList = this.buildStatusList();
         return obj;
     }
@@ -50,7 +93,7 @@ class RSKVoidQueryController extends RSKVoidController {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "bindValue":      "rskNumber",
                 "maxlength":      10,
                 "helpdoc_key":    "RSK_Number"
@@ -64,12 +107,12 @@ class RSKVoidQueryController extends RSKVoidController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSourceName":    "query",
+                "dataSource":    this.query,
                 "dropdownselection": "statusList",
                 "bindValue":         "rskStatus",
-                "allOpenEventName":  "allOpenRSKStatus",
+                "allOpenEvent":  this.allOpenRSKStatus.bind(this),
                 "maxlength":         3,
-                "clearEventName":    "clearRSKStatus"
+                "clearEvent":    this.clearRSKStatus.bind(this)
             },
             {
                 "id":             "rskPo",
@@ -80,7 +123,7 @@ class RSKVoidQueryController extends RSKVoidController {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      20,
                 "bindValue":      "rskPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -94,7 +137,7 @@ class RSKVoidQueryController extends RSKVoidController {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "query",
+                "dataSource": this.query,
                 "maxlength":      10,
                 "bindValue":      "rskLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
@@ -108,20 +151,19 @@ class RSKVoidQueryController extends RSKVoidController {
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "showLabel":        true,
-                "dataSourceName":   "query",
+                "dataSource":   this.query,
                 "bindValue":        "partNumber",
-                "ngClickEventName": "insertPartNumber",
+                "ngClickEvent": this.insertPartNumber.bind(this),
                 "maxlength":        50
             }
         ];
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.partNumberFindFormComponent.showFindForm();
     }
 
-    partNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#partNumberQuery').modal('hide');
+    clickPartNumberOkFunction(selectedRow) {
         this.query.partNumber = selectedRow[0].partNumber;
     }
 
@@ -135,29 +177,38 @@ class RSKVoidQueryController extends RSKVoidController {
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
-        this.rskVoidQueryService.runQuery(params).then(data => {
+        this.rskVoidQueryService.runQuery(params).subscribe(data => {
             $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.voidGridData = data.list;
+                self.domain.originalGridData = data.list;
                 if ( data.list.length > 0 ) {
-                    self.domain.currentVoidIndex = 0;
-                    self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
                 } else {
-                    self.domain.currentVoidIndex = -1;
-                    self.domain.currentVoidRecord = null;
+                    self.domain.currentRecordIndex = -1;
+                    self.domain.currentSelectedRecord = null;
                 }
                 self.navigateToPage("rskvoidlist", null, false);
             }
         });
     }
 
+    navigateToPage(pageName, params, reloadPage) {
+        let pagePath = 'app.rskvoid.' + pageName;
+        if (reloadPage) {
+            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+        } else {
+            this.uiRouter.stateService.go(pagePath, params);
+        }
+    }
+
     clearQuery() {
         this.query = this.newQuery();
         this.query.rskStatus = this.query.statusList.map(item => item.id);
-        this.initialize();
+        this.initializeUi();
     }
 
     allOpenRSKStatus(element) {
@@ -169,6 +220,5 @@ class RSKVoidQueryController extends RSKVoidController {
     clearRSKStatus(element) {
         this.query.rskStatus = [];
     }
-}
 
-export default RSKVoidQueryController;
+}

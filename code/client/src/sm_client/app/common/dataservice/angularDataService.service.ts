@@ -681,6 +681,9 @@ import { DmTypeListRequestDTO } from './dto/dmTypeListRequestDTO.model';
 import { DmTypeListResponseDTO } from './dto/dmTypeListResponseDTO.model';
 import { GEscalationDocumentQueryRequestDTO } from './dto/gEscalationDocumentQueryRequestDTO.model';
 import { GEscalationResponseDTO } from './dto/gEscalationResponseDTO.model';
+import { RskVoidRequestDTO } from './dto/rskVoidRequestDTO.model';
+import { RskVoidDataResponseDTO } from './dto/rskVoidDataResponseDTO.model';
+import { RskVoidDataRequestDTO } from './dto/rskVoidDataRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2844,6 +2847,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteSampleAdjustDetail(params: SampleAdjustRequestDTO) {
         return this.doPut<SuccessDTO>('cm/deleteSampleAdjustDetail', params);
+    }
+    voidRsk(params: RskVoidRequestDTO) {
+        return this.doPut<ResultDTO>('rsk/voidRskDocument', params);
+    }
+
+    getRskVoidList(params: RskVoidDataRequestDTO) {
+        return this.doPut<RskVoidDataResponseDTO>('rsk/getRskVoidData', params);
     }
 
 }
