@@ -3,7 +3,6 @@
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
@@ -213,7 +212,6 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
-    'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
     'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',

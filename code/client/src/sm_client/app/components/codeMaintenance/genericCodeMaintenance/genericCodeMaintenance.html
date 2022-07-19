@@ -1,18 +1,12 @@
 <!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <!-- <div class="col-md-4 col-sm-8 font-weight-bold">
-            <h5> <strong>{{ lang[titleLabel]}}</strong></h5>
-        </div> -->
-        <div *ngIf="!customTitleLabel" class="col-md-4 col-sm-4">
-            <h4>{{ lang[titleLabel] }}</h4>
-        </div>
-
-        <div *ngIf="customTitleLabel" class="col-md-4 col-sm-4">
-            <h4>{{titleLabel}}</h4>
+        <div class="col-md-8">
+            <h4 class="font-weight-bold">{{ customTitleLabel ? titleLabel : lang[titleLabel] }}</h4>
+            <ng-content select="[headerFields]"></ng-content>
         </div>
         
-        <div class="col-md-8 col-sm-8">
+        <div class="col-md-4">
             <div class="pull-right">
                 <ng-content select="[headerButtonRow]"></ng-content>
             </div>

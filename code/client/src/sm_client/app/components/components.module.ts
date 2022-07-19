@@ -20,6 +20,8 @@ import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalati
 import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
 import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
+import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
+
 
 @NgModule({
   imports: [
@@ -43,6 +45,7 @@ import { CaEscalationModule } from "./correctiveAction/caAdministration/caGenera
     AmEscalationModule,
     ApqEscalationModule,
     CaEscalationModule,
+    ContractToLocationRelationModule,
   ],
   entryComponents: []
 })
