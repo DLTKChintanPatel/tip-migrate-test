@@ -1,4 +1,4 @@
-// LINT_TAG CF142E486EF32D80037EB9A55DD4725ACD7BB162D078D3AC07B92BA674B3996E
+// LINT_TAG 44BCC74CC65FC90FEF2AEF3140C65F9EA93227F2770C2DD2FBE064E7C3AC74D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3255,8 +3255,11 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaTaskPlanDTO> responseList = new ArrayList<>();
         List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
         List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCorrect().getCasn(), null);
+        Correct correct = request.getCorrect();
+        correct.setWhoModified(utilService.getCurrentLoginId());
+        correct.setDateModified(dateUtils.getCurrentUTCDate());
 
-        boolean isSuccess = correctiveActionDAO.updateCaRecord(request.getCorrect());
+        boolean isSuccess = correctiveActionDAO.updateCaRecord(correct);
         if (isSuccess) {
             copyProperties(request, req);
             req.setSelectedCaType(request.getCaType());
