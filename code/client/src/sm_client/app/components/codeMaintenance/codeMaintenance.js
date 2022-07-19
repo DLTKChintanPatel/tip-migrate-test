@@ -1,4 +1,4 @@
-// LINT_TAG 18222EDE6381C5C07EE664BBFAB6F97B532E48E84E3631E0F1C7186D6D723898
+// LINT_TAG 39A3779B18D921D67D20E0613FAE4C2F3E5D3C76375A14347A2E0B7B147756F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -41,7 +41,7 @@ import criteriaClassification from './criteriaClassification/criteriaClassificat
 
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
-import sampleAdjust from './sampleAdjust/sampleAdjust';
+//import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
@@ -78,7 +78,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,
-    sampleAdjust.name,
+    //sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
     // environment.name,

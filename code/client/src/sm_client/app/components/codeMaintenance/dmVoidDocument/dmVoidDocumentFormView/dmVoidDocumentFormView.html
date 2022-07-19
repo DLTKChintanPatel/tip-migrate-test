@@ -1,160 +1,152 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-3 col-md-3">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.dmsn" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DM_NUMBER, 'DM_Number', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:0')" >
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-3 col-md-3">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DM_NUMBER">{{vari[0].DM_NUMBER}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.dmsn" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DM_NUMBER, 'DM_Number', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:0')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.docTitle" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:1')" >
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].TITLE">{{vari[0].TITLE}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.docTitle" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].TITLE, 'Title', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:1')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DOCUMENT}}">{{vm.vari[0].DOCUMENT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.filename" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT, 'Document', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:2')" >
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DOCUMENT">{{vari[0].DOCUMENT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.filename" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DOCUMENT, 'Document', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:2')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IDENTIFIER}}">{{vm.vari[0].IDENTIFIER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.documentIdentifier" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].IDENTIFIER, 'Identifier', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:3')" >
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].IDENTIFIER">{{vari[0].IDENTIFIER}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.documentIdentifier" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].IDENTIFIER, 'Identifier', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:3')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHOR}}">{{vm.vari[0].AUTHOR}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.docAuthor" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:4')" >
-                    <span ng-click="vm.lookupAuthor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
-                        <i class="glyphicon glyphicon-info-sign"></i>
-                    </span>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].AUTHOR">{{vari[0].AUTHOR}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.docAuthor" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUTHOR, 'Author', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:4')" >
+                        <span (click)="lookupAuthor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.owner" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Owner', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:5')" >
-                    <span ng-click="vm.lookupOwner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                        class="form-control-feedback">
-                        <i class="glyphicon glyphicon-info-sign"></i>
-                    </span>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].OWNER">{{vari[0].OWNER}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.owner" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].OWNER, 'Owner', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:5')" >
+                        <span (click)="lookupOwner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                            class="form-control-feedback">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.dmCategory" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DM_CATEGORY_CODE, 'DM_Category_Code', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:6')" >
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DM_CATEGORY_CODE">{{vari[0].DM_CATEGORY_CODE}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.dmCategory" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DM_CATEGORY_CODE, 'DM_Category_Code', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:6')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.deptNumber" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:7')" >
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DEPARTMENT_NUMBER">{{vari[0].DEPARTMENT_NUMBER}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.deptNumber" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:7')" >
+                    </div>
                 </div>
-            </div>
-
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-3 col-md-3">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:8')" >
+    
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-3 col-md-3">
+                        <label class="wrap-lablel" [attr.title]="vari[0].BUSINESS_UNIT">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9bee2a15a709e49e975409e2de161c16a5b5a3efe42c07bd06d1bfac9131c83a:8')" >
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <button class="btn btn-primary pull-right" type="button" name="button" ng-disabled="vm.readOnly"
-                        ng-click="vm.confirmVoid()" style="width:130px;">{{vm.vari[0].VOID_DOCUMENT}}</button>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <button class="btn btn-primary pull-right" type="button" name="button" [disabled]="readOnly"
+                            (click)="confirmVoid()" style="width:130px;">{{vari[0].VOID_DOCUMENT}}</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</tip-code-maintenance-form-view>
 
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
 
 <!-- General Warning -->
 <div class="modal" id="dmVoidDocumentWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
 <!-- Modal Yes/No-->
 <div class="modal2" id="warningVoidYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                <button type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                <button type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="clickWarningNo()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
+
 
 <div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VOID_COMMENTS_TITLE}}">
-                    <div>{{vm.vari[0].VOID_COMMENTS_TITLE}}</div>
+                <h5 class="modal-title " [attr.title]="vari[0].VOID_COMMENTS_TITLE">
+                    <div>{{vari[0].VOID_COMMENTS_TITLE}}</div>
                 </h5>
             </div>
             <div class="modal-body">
-                <textarea style="width:100%;" rows="10" id="voidComment" ng-model="vm.commentText"></textarea>
-                <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
-                </attachmentbar>
+                <textarea style="width:100%;" rows="10" id="voidComment" [(ngModel)]="commentText"></textarea>
+                <tip-attachment-bar #attachmentsComponent
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings"
+                        (saveAttachmentGrp)="attachmentsSaveEvent($event)">
+                    </tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.voidCommentCancel()">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div>
+                <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" (click)="voidCommentCancel()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.voidCommentOK()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                <button type="button" class="btn btn-primary" [attr.title]="vari[0].OK" (click)="voidCommentOK()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
-
-<!-- General routing yes model -->
-<div class="modal" id="YesNoDMVoidDocumentWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

@@ -32,3 +32,7 @@
 <tip-receiver-find-form
     [lang]="vari[0]" (onOkClicked)="receiverFindFormClickedOk($event)">
 </tip-receiver-find-form>
+
+<tip-reassignee-find-form
+    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP">
+</tip-reassignee-find-form>

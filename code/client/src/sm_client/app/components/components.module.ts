@@ -12,6 +12,13 @@ import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskA
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
+import { CaVoidModule } from "./caVoid/caVoid.module";
+import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
+import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
+import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
+import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
+import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
 import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 
 @NgModule({
@@ -28,6 +35,13 @@ import { CaEscalationModule } from "./correctiveAction/caAdministration/caGenera
     NcEscalationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
+    CaVoidModule,
+    ApqVoidModule,
+    FmeVoidModule,
+    RskVoidModule,
+    FmeEscalationModule,
+    AmEscalationModule,
+    ApqEscalationModule,
     CaEscalationModule,
   ],
   entryComponents: []
