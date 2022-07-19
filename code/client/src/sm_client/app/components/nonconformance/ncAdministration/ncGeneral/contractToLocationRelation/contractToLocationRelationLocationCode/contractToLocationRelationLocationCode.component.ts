@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
 import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
-import { LocationFindFormComponent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -18,6 +18,12 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
 import { ContractLocationRelDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDTO.model';
+import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
+import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+
+interface LocationCodeToSave extends GLocationCodes {
+    gcontractLocationRelPk?: number
+};
 
 @Component({
     selector: 'contract-to-location-relation-location-code',
@@ -34,7 +40,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     relationDataEdited: boolean;
     contractToLocCodeRelGridContainer: string;
     contractToLocCodeRelGridGenericName: string;
-    contractToLocCodeRelGridConfig: TipGridConfig<any>;
+    contractToLocCodeRelGridConfig: TipGridConfig<ContractLocationRelDTO>;
     contractToLocCodeRelGridHelper: GridHelper;
     selectedRelation: ContractLocationRelDTO;
     selectedRelationCopy: ContractLocationRelDTO;
@@ -211,7 +217,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     deleteRelation() {
-        let params = {
+        let params: ContractLocationRelDeleteRequestDTO = {
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
             "contract":               this.domain.currentSelectedRecord.contract,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
@@ -230,8 +236,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     saveLocationDataRelation() {
-        let data = [];
-        let param = {
+        let data: LocationCodeToSave[] = [];
+        let param: LocationCodeToSave = {
             "gcontractLocationRelPk": 0,
             "locateCode":             this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
             "businessUnit":           this.selectedRelation.origBusinessUnit
@@ -292,7 +298,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         return exists;
     }
 
-    prepareSaveRequestParams(recordsToSave) {
+    prepareSaveRequestParams(recordsToSave: LocationCodeToSave[]) {
         let params: ContractLocationRelSaveRequestDTO = {
             "gContractLocationRel": [],
             "contract": undefined,
@@ -338,7 +344,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         }
     }
 
-    saveContractToLocationRel(recordsToSave) {
+    saveContractToLocationRel(recordsToSave: LocationCodeToSave[]) {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
@@ -379,10 +385,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     getCurrentDate() {
-        let currentDate = new Date();
-        let currentDateStr;
-        currentDateStr = dateToFrmtDate(currentDate);
-        return currentDateStr;
+        return dateToFrmtDate(new Date());
     }
 
     onLocationCodeValueChanged(e: ValueChangedEvent) {
@@ -411,7 +414,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.locationFindFormComponent.showFindForm(findFormParams, true);
     }
 
-    locationFindFormGridClickOK(data) {
+    locationFindFormGridClickOK(data: LocationFindFormEvent) {
         if (this.multiSelectLocationFindForm) {
             this.saveContractToLocationRel(data);
         } else {
