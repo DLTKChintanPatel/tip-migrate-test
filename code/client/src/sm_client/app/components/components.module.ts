@@ -12,6 +12,9 @@ import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskA
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
+import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
+import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 
 
 @NgModule({
@@ -28,6 +31,9 @@ import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.m
     NcEscalationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
+    ApqVoidModule,
+    FmeVoidModule,
+    RskVoidModule,
   ],
   entryComponents: []
 })
