@@ -16,6 +16,10 @@ import { CaVoidModule } from "./caVoid/caVoid.module";
 import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
+import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
+import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
+import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
+
 
 
 @NgModule({
@@ -36,6 +40,9 @@ import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
     ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
+ FmeEscalationModule,
+    AmEscalationModule,
+    ApqEscalationModule,
   ],
   entryComponents: []
 })

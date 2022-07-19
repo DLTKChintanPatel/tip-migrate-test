@@ -1,4 +1,4 @@
-// LINT_TAG 9F02797065F11EBD387996893F3B829F3BB3F1AB73FF90F93141101B817636CF
+// LINT_TAG 36A625A09D1C72B2325AF248AAFAC8BEA7FA06F66F20FDA37ADEED9F1A89DBA4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -99,7 +99,7 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
-import './auditAdministration/amEscalation/amEscalation';
+// import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -284,7 +284,7 @@ export default angular.module('app.components', [
     'app.amspecificcriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
-    'app.amescalation',
+    // 'app.amescalation',
     'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
@@ -391,7 +391,7 @@ export default angular.module('app.components', [
     apqType.name,
     aqpReports.name,
     apqProcessReportType.name,
-    apqEscalation.name,
+    // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
@@ -404,7 +404,8 @@ export default angular.module('app.components', [
     failureModeEffects.name,
     fmeType.name,
     fmeReports.name,
-    fmeEscalation.name,
+    // fmeVoid.name,
+    // fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,
     // preventionControl.name,
