@@ -225,4 +225,32 @@ public class SnCustomData extends DomainBase {
     public void setPieceSequence(Long pieceSequence) {
         this.pieceSequence = pieceSequence;
     }
+
+    @Override
+    public String toString() {
+        return "SnCustomData{" +
+                "SnCustomDataPk=" + SnCustomDataPk +
+                ", textValue='" + textValue + '\'' +
+                ", numberValue=" + numberValue +
+                ", dateValue=" + dateValue +
+                ", textMtsn=" + textMtsn +
+                ", attachmentGrp=" + attachmentGrp +
+                ", startTime=" + startTime +
+                ", endTime=" + endTime +
+                ", elapsedTime=" + elapsedTime +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", revision=" + revision +
+                ", snsn=" + snsn +
+                ", GUiElementsFk=" + GUiElementsFk +
+                ", elementId=" + elementId +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", snTransHistSnsn=" + snTransHistSnsn +
+                ", serialNum='" + serialNum + '\'' +
+                ", screenName='" + screenName + '\'' +
+                ", batchNumber='" + batchNumber + '\'' +
+                ", rStatus='" + rStatus + '\'' +
+                ", pieceSequence=" + pieceSequence +
+                '}';
+    }
 }

@@ -139,4 +139,22 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
         this.groupNumber = groupNumber;
     }
 
+    @Override
+    public String toString() {
+        return "WoOperationStepCompletionQtyUpdateRequestDTO{" +
+                "currentWoOperationStep=" + currentWoOperationStep +
+                ", nextWoOperationStep=" + nextWoOperationStep +
+                ", workOrderOperationStep=" + workOrderOperationStep +
+                ", serializedWorkOrder=" + serializedWorkOrder +
+                ", serialNumbers=" + serialNumbers +
+                ", customElementsData=" + customElementsData +
+                ", routeRev=" + routeRev +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", batchNumber='" + batchNumber + '\'' +
+                ", allocationToCure=" + allocationToCure +
+                ", forceClose=" + forceClose +
+                ", groupNumber='" + groupNumber + '\'' +
+                '}';
+    }
 }
