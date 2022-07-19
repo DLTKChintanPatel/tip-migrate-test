@@ -6,10 +6,8 @@ import { UIRouter } from '@uirouter/angular';
 import { ContractToLocationRelationLocationCodeService } from './contractToLocationRelationLocationCode.service';
 import { ContractToLocationRelationDomain } from '../contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-// import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
 import $log from 'hlog';
-// import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
 import { LocationFindFormComponent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -74,8 +72,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.disableDeleteButton = false;
         this.selectedRelation = null;
         this.locationGridkey = null;
-
-
     }
 
     ngOnInit(): void {
@@ -140,10 +136,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                 this.disableDeleteButton = false;
                 e.component.columnOption("locateCode", "allowEditing", true);
             }
-        };
-
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
 
         gridConfig.onRowClick = (e) => {
@@ -238,7 +230,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     saveLocationDataRelation() {
-        let data: any = [];
+        let data = [];
         let param = {
             "gcontractLocationRelPk": 0,
             "locateCode":             this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
