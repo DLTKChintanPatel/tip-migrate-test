@@ -414,7 +414,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //MD > Adjustment Level
   SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
-  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName'
+  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
+
+  // DM > Void Document
+  DM_VOID_DOCUMENT_GRID_CONTAINER = 'dmVoidDocumentListGridContainer',
+  DM_VOID_DOCUMENT_GRID_GENERIC_NAME = 'dmVoidDocumentListGridGenericName',
+
+  // Ca > Void Corrective Action
+  CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
+  CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
+  // RSK Void
+  RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
+  RSK_VOID_LIST_GENERIC_NAME =  "rskVoidListGenericName",
 
 }
 

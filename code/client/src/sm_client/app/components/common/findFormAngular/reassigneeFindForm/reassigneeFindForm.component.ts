@@ -707,7 +707,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 if (this.fromModuleScreen == "AM_IDENTIFICATION" || this.fromModuleScreen == "GT_PROCESS") {
                     this.parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                     // angular.element('#findAssigneeModel').modal('hide');
-                } else if (this.fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || this.parentScope.isAddingApprovalGroupRelation) {
+                } else if (this.fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || this.parentScope?.isAddingApprovalGroupRelation) {
                     // let dataGridApp = getGridInstance(this.assigneeListGridContainer);
                     // let selectedRows = dataGridApp.getSelectedRowsData();
                     this.parentScope.approvalGroupFindFormGridClickOK(rows);

@@ -193,7 +193,7 @@
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-				class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}]" 
+				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" capitalize="{{element.isReadOnly}}" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
 				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
@@ -229,8 +229,9 @@
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-				toLowerCase="true" class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, 
-				{'tip-red-background': element.isImportant}]" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
+				toLowerCase="true" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13  && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				autocomplete="off" name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" 
@@ -263,7 +264,7 @@
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}"
-				[ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}]" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"	
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
@@ -370,7 +371,7 @@
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
-				class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}]" 
+				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" style="width: 75%;clear:both;"/>
@@ -612,8 +613,8 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-				[ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, element.cssClass]" 
+			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
@@ -659,8 +660,8 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-				[ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, element.cssClass]" 
+			<select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [disabled]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)">
