@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceFormViewModule } from "../../codeMaintenance/gene
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     TipQaUiModule,
     DxHtmlEditorModule,
     TipAttributeDirectivesModule,
+    TipAttachmentBarModule,
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({
       states: [

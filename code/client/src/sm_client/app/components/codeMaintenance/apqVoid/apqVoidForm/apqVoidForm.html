@@ -9,9 +9,6 @@
                             <tip-qa-ui [element]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                     </div>
-                    <!-- <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in criticalView">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
-                    </div> -->
                     <div style="clear: both;"></div>
                 </div>
                 <button class="btn btn-sm btn-primary pull-right" type="button" name="button"
@@ -23,7 +20,7 @@
     </div>
 </div>
 
-<div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;">
+<div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;z-index:1050">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header text-center">
@@ -32,8 +29,6 @@
                 </h5>
             </div>
             <div class="modal-body">
-                <!-- TODO: After dx-html-editor is migrated -->
-                <!-- <div id="voidCommentContainer" dx-html-editor="getEditorConfig()"></div> -->
                 <dx-html-editor #commentsHtmlEditor
                     [(value)]="query.voidComment"
                     [readOnly]="false"

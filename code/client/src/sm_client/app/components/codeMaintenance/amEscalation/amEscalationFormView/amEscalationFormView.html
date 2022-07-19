@@ -1,0 +1,67 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div role="tabpanel" class="tab-pane active" id="tab_esc_form">
+        <div id="" class="white-bk">
+            <div class="row">
+                <div class="col-lg-8 col-md-12">
+                    <div class="equal-margin-forms">
+                        <label class="wrap-lablel"
+                            attr.title={{vari[0].AUDIT_TYPE}}></label>{{vari[0].AUDIT_TYPE}} &nbsp;
+                        <input type="text" [disabled]="true" [(ngModel)]="record.auditType" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:0')" >
+                    
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 col-md-12">
+                    <div class="equal-margin-forms">
+                        <label class="wrap-lablel"
+                            attr.title={{vari[0].SEQUENCE_NUMBER}}>{{vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
+                        <input type="text" validate-number (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="true"
+                               [(ngModel)]="record.amsn"  (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:1')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 col-md-12">
+                    <div class="equal-margin-forms">
+                        <label attr.title={{vari[0].AUDIT_STATUS}}>{{vari[0].AUDIT_STATUS}}</label>&nbsp;
+                        <input type="text" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="true"
+                               [(ngModel)]="record.auditStatus" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].AUDIT_STATUS, 'Audit_Status', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:2')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 col-md-12">
+                    <div class="equal-margin-forms">
+                        <label class="wrap-lablel" style="float:left;margin-right:8px;"
+                            attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>&nbsp;
+                        <input type="date" class="form-control input-sm" [disabled]="readOnly" (ngModelChange)="record.nextEscDate=$event" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [ngModel]="record.nextEscDate | date: 'yyyy-MM-dd'" style="width: 200px;float:left;"
+                            (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:3')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 col-md-12">
+                    <div class="equal-margin-forms">
+                        <label attr.title={{vari[0].LAST_ESC_ID}}>{{vari[0].LAST_ESC_ID}}</label>&nbsp;
+                        <input type="text" class="lowercase" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength="8"
+                            [(ngModel)]="record.lastEscLoginid" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].LAST_ESC_ID, 'Last_Escalation_ID', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:4')" >>
+                        <button (click)="openLoginFindForm()" [disabled]="readOnly"  style="margin-left: -4px;margin-top: -2px;line-height: 1.25;"
+                                class="btn btn-sm btn-default">
+                            <i class="fa fa-ellipsis-v"></i>
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+</tip-code-maintenance-form-view>
+
+<tip-login-id-find-form  [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
