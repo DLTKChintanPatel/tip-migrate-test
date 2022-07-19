@@ -421,6 +421,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
   RSK_VOID_LIST_GENERIC_NAME =  "rskVoidListGenericName",
 
+  // CM Void Grid
+  CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
+  CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

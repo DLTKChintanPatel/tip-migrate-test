@@ -16,6 +16,7 @@ import { CaVoidModule } from "./caVoid/caVoid.module";
 import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
+import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
 
 
 @NgModule({
@@ -36,6 +37,7 @@ import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
     ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
+    CmVoidModule,
   ],
   entryComponents: []
 })

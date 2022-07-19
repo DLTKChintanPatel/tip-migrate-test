@@ -684,6 +684,9 @@ import { GEscalationResponseDTO } from './dto/gEscalationResponseDTO.model';
 import { RskVoidRequestDTO } from './dto/rskVoidRequestDTO.model';
 import { RskVoidDataResponseDTO } from './dto/rskVoidDataResponseDTO.model';
 import { RskVoidDataRequestDTO } from './dto/rskVoidDataRequestDTO.model';
+import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
+import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
+import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2854,6 +2857,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getRskVoidList(params: RskVoidDataRequestDTO) {
         return this.doPut<RskVoidDataResponseDTO>('rsk/getRskVoidData', params);
+    }
+
+    getCmVoidList(params: CmVoidListRequestDTO) {
+        return this.doPut<CmVoidListResponseDTO>('cm/getCmVoidList', params);
+    }
+
+    voidCm(params: CmVoidRequestDTO) {
+        return this.doPut<ResultDTO>('cm/voidCmDocument', params);
     }
 
 }
