@@ -674,6 +674,14 @@ import { TCMInventoryStatusListRequestDTO } from './dto/tcmInventoryStatusListRe
 import { TCMInventoryStatusListResponseDTO } from './dto/tcmInventoryStatusListResponseDTO.model';
 import { TCMInventoryStatusDTO } from './dto/tcmInventoryStatusDTO.model';
 import { TCMInventoryStatusResponseDTO } from './dto/tcmInventoryStatusResponseDTO.model';
+import { SaveCaEscalationDataRequestDTO } from './dto/saveCaEscalationDataRequestDTO.model';
+import { CorrectListResponseDTO } from './dto/correctListResponseDTO.model';
+import { CaTypeRequestDTO } from './dto/caTypeRequestDTO.model';
+import { CaTypeListResponseDTO } from './dto/caTypeListResponseDTO.model';
+import { CaListEscalationRequestDTO } from './dto/caListEscalationRequestDTO.model';
+import { CaTaskPlanRequestDTO } from './dto/caTaskPlanRequestDTO.model';
+import { CaTaskPlanListDTO } from './dto/caTaskPlanListDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -2813,6 +2821,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
         return this.doPut<TCMAllocationStatusListResponseDTO>('tcm/cm/allocationStatus/getStatusList', params);
+    }
+
+    getCaTypeCurrentList(params: CaTypeRequestDTO) {
+        return this.doPut<CaTypeListResponseDTO>('ca/getCaTypeList', params);
+    }
+
+    getCaListForEsca(params: CaListEscalationRequestDTO) {
+        return this.doPut<CorrectListResponseDTO>('caGeneral/getCaListForEsca', params);
+    }
+
+    saveCaEscalationData(params: SaveCaEscalationDataRequestDTO) {
+        return this.doPut<CorrectListResponseDTO>('caGeneral/saveCaEscalationData', params);
+    }
+
+    getCaTaskPlans(params: CaTaskPlanRequestDTO) {
+        return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
     }
 }
    

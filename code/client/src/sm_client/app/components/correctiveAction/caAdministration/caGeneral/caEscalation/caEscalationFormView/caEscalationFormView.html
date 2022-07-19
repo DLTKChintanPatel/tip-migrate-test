@@ -1,0 +1,129 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].CA_NUMBER}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.canumber"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:0')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
+                        <label class="wrap-lablel">{{vari[0].STATUS}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.caStatus"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:1')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].DATE_ACTION_DUE}}</label>
+                        <input type="date" class="form-control" [ngModel]="record.caFlwActionDue" readonly (focus)="helpModalListener(vari[0].DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].DATE_RESPONSE_DUE}}</label>
+                        <input type="date" class="form-control" [ngModel]="record.caDateReq" readonly (focus)="helpModalListener(vari[0].DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].DATE_EXTENDED}}</label>
+                        <input type="date" class="form-control" [ngModel]="record.caExtension" readonly (focus)="helpModalListener(vari[0].DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].CUSTOMER_DUE_DATE}}</label>
+                        <input type="date" class="form-control" [ngModel]="record.customerDueDate" readonly (focus)="helpModalListener(vari[0].CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                        <tip-date-field
+                            input-id="dateFrom"
+                            class-name="form-control"
+                            class="margin-btn-rows"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            [showMessageInModal]="true"
+                            [(value)]="record.nextEscDate"
+                            [readOnly]="readOnly"
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()">
+                        </tip-date-field>
+                    </div>
+                </div>
+                <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                            <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                            <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:7')" >
+                        </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
+                        <label class="wrap-lablel">{{vari[0].LAST_ESC_ID}}</label>
+                        <div class="col-sm-12 input-group add-on has-feedback">
+                            <input type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [disabled]="readOnly" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LAST_ESC_ID, 'Last_Escalation_ID', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:8')" >
+                            <span (click)="openLoginIdFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationId()"><i
+                                    class="glyphicon glyphicon-info-sign"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem margin-betn-divs">
+                            <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TASK_PLANNING, 'Task_Planning_GB', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:9')" >{{ vari[0].TASK_PLANNING }}</label>
+                            <div class="tipitem margin-betn-divs">
+                                <tip-grid-angular 
+                                    [gridContainer]="gridContainer"
+                                    [gridConfig]="gridConfig"
+                                    [results]="orignalCaTaskPlanGridData"
+                                    [stateGenericName]="gridGenericName"
+                                    [gridHelper]="gridHelper"
+                                    [templates]="[
+                                        {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                                        {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
+                                    ]"
+                                    [lang]="vari[0]">
+                                </tip-grid-angular>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</tip-code-maintenance-form-view>
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormGrid(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="currentSelectedRecord.lastEscLoginid" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!readOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormGrid(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="findFormOkClicked($event)"></tip-login-id-find-form>
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>

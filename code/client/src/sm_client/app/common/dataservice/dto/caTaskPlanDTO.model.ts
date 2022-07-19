@@ -1,0 +1,40 @@
+
+export interface CaTaskPlanDTO {
+    isTaskCompleting?: boolean;
+    isTaskReopening?: boolean;
+    isExistInDb?: boolean;
+    index?: number;
+    tpsn?: number;
+    parentTpsn?: number;
+    casn?: number;
+    caLetter?: string;
+    businessUnit?: string;
+    correctCode?: string;
+    correctLongDesc?: string;
+    taskPlanMtsn?: number;
+    attachGrpTaskPlan?: number;
+    isTaskPlanTextRevised?: string;
+    correctOrPrevent?: string;
+    assignTo?: string;
+    daysRequired?: number;
+    dateActionDue?: string;
+    dateExtended?: string;
+    extendedBy?: string;
+    dateVerified?: string;
+    verifiedBy?: string;
+    nextEscDate?: string;
+    lastEscLoginid?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: string;
+    taskId?: number;
+    predecessorId?: number;
+    caLetterOrd?: number;
+    followupMtsn?: number;
+    attachGrpFollowup?: number;
+    isFollowupTextRevised?: string;
+    escsn?: number;
+    taskSequence?: number;
+    followupText?: string;
+    taskPlanText?: string;
+}

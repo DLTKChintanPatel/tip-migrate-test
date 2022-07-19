@@ -405,6 +405,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Inventory Status
   INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
   INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
+
+  //CA Escalation Grid
+  CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
+  CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName",
+
+  //CA Task Plan Grid
+  CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
+  CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

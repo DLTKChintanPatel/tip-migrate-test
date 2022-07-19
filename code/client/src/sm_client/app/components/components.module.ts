@@ -12,7 +12,7 @@ import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskA
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
-
+import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 
 @NgModule({
   imports: [
@@ -28,6 +28,7 @@ import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.m
     NcEscalationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
+    CaEscalationModule,
   ],
   entryComponents: []
 })
