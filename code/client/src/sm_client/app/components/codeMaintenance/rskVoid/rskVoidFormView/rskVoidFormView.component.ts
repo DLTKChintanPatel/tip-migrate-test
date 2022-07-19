@@ -38,7 +38,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     query: any;
     criticalView: TipQaUiElement[];
-    lookUpUIElementById: Map<string | number, import("d:/Project/TipTech/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types").TipQaUiElement>;
+    lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
     constructor(rskVoidFormViewService: RskVoidFormViewService, dataService: DataService,
