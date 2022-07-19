@@ -17,6 +17,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
+import { QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -79,9 +80,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "queryType":    'APQ',
             "accessName":   '',
             "useDefault":   true,
-            "loadFunction": this.loadApqList,
+            // "loadFunction": this.loadApqList,
             "autoLoad":     this.autoload,
-            "ctx":          this,
+            // "ctx":          this,
             "addCol":       this.addCol
         };
 
@@ -264,7 +265,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         } );
     }
 
-    loadApqList (params: ApqProcessQueryParams) {
+    loadApqList (queryLoadParams) {
+        let params = queryLoadParams.params;
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
         params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
@@ -301,7 +303,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         if ( this.domain.query ) {
             this.queryArg.autoLoad = false;
             let params = this.domain.query;
-            this.loadApqList( params );
+            this.loadApqList(params);
         }
     }
 
@@ -389,5 +391,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         dataGrid.state(state);
 
         dataGrid.refresh();
+    }
+
+    queryData(queryParams: QueryParamsType) {
+        this.loadApqList(queryParams.params);
     }
 }

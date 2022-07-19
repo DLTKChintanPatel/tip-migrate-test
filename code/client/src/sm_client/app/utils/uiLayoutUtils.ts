@@ -189,14 +189,14 @@ class UiLayoutUtils {
     }
 
     // disable changing the validation Icon shown in UI configuration screen
-    disableValidationIcons(elements: TipQaUiElement[]) {
+    disableValidationIcons(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
             element.isValidationIconDisabled = true;
         });
     }
 
     // if dataSource for a element is null/undefined, setting and empty object; Also setting the default value in model if exist.
-    setEmptyDataSourceIfNullAndDefaultValues(elements) {
+    setEmptyDataSourceIfNullAndDefaultValues(elements: TipQaUiElement[]): void {
         elements.forEach(element => {
             if (!element.dataSource) {
                 element.dataSource = {};

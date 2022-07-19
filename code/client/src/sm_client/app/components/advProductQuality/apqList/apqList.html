@@ -4,7 +4,7 @@
             <div class='col-xs-12'>
                 <div id="QueryParentId" class="white-bk">
                     <button (click)="dummyQuery()">Query Place holder</button>
-                    <!-- <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery> -->
+                    <tip-query-builder [qbContext]="queryArg" [lang]='vari[0]' (query)="loadApqList($event)"></tip-query-builder>
                 </div>
             </div>
         </div>

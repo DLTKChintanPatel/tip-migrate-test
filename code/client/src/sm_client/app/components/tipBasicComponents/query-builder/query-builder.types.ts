@@ -37,9 +37,7 @@ export type RelationSrcType = {
 }
 
 export interface QueryRecord extends QSavedQueryDTO {
-    savePublicBool?: boolean;
     allowedSecurityGroups?: LoginIdSecurityGroupDTO[];
-    isDefault?: TipBooleanType;
     details?: QueryDetailsType;
 }
 
@@ -62,7 +60,7 @@ export type QueryBuilderRowType = {
     elements?: TipQaUiElement[];
 }
 
-export type QueryLoadParamType = {
+export type QueryParamsType = {
     params: QueryBuilderQueryType;
     querySource: QuerySourceType;
 }

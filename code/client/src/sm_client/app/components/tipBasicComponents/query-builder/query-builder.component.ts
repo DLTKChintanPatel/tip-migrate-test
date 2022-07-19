@@ -5,7 +5,7 @@ import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { ColumnSrcType, QueryBuilderElement, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryLoadParamType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType } from './query-builder.types';
+import { ColumnSrcType, QueryBuilderElement, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType } from './query-builder.types';
 import { BaseInterface } from '../../../common/dataservice/domain/baseInterface.model';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
@@ -19,9 +19,12 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { QuerySetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model';
 import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
+import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
+import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
 
 @Component({
-  selector: 'query-builder',
+  selector: 'tip-query-builder',
   templateUrl: './query-builder.html'
 })
 
@@ -31,7 +34,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @Input() quickFindQuery: QueryBuilderQueryType;
 
     @Output() clearQuery = new EventEmitter();
-    @Output() loadQuery = new EventEmitter<QueryLoadParamType>();
+    @Output() query = new EventEmitter<QueryParamsType>();
     @Output() barCodeHandle = new EventEmitter();
 
 	@ViewChild('deleteQueryModal', { static: false }) deleteQueryModal: ElementRef;
@@ -118,7 +121,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         $log.info("splitRegEx: " + this.splitRegEx);
 
         this.vari = this.dataService.returnLanguage();
+    }
 
+	ngOnInit(): void {
         if (this.vari) {
             this.buildRelations();
         } else {
@@ -134,19 +139,15 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.buildRelations();
         });
 
-    }
-
-	ngOnInit(): void {
-		// Migration: init drop down settings
-
-        
-        // this.dropdownSettings = {
-        //     "scrollableHeight": '150px',
-        //     "scrollable":       true,
-        //     "showCheckAll":     false,
-        //     "showUncheckAll":   false,
-        //     "checkBoxes":       true
-        // };
+        this.dropdownSettings = {
+            "idField": "item_id",
+            "textField": "item_text",
+            "defaultOpen": false,
+            "singleSelection": false,
+            "enableCheckAll": false,
+            "allowSearchFilter": false,
+            "limitSelection": -1
+        };
 	}
 
     ngAfterViewInit(): void {
@@ -176,7 +177,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     assignDefaultValues(): void {
         this.selectedSecurityGroups = [];
-        this.newQuery.savePublicBool = false;
+        this.newQuery.savePublic = "F";
         this.showSavePublicQueryOption = false;
         this.newQuery.allowedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
         if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 0) {
@@ -193,7 +194,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.newQuery = { 
 			"id":        0,
             "name":      "",
-            "isDefault": 'F',
+            "qDefault": 'F',
             "details":   {}
         };
         this.addGroup();
@@ -202,7 +203,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     clearSelectedGroups(): void {
-        if (!this.newQuery.savePublic) {
+        if (this.newQuery.savePublic == "F") {
             if (this.newQuery.allowedSecurityGroups.length > 1) {
                 this.selectedSecurityGroups = [];
             }
@@ -211,15 +212,19 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     editQuery(query: QueryRecord): void {
         $log.info("editQuery: ", query);
+
         this.newQuery = lodash.cloneDeep(query);
         this.prepareUIFields(this.newQuery);
+
         this.showList = false;
         this.showSavePublicQueryOption = false;
         this.newQuery.savePublic = query.savePublic;
         this.newQuery.allowedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
+
         this.selectedSecurityGroups = this.newQuery.allowedSecurityGroups.filter((row) => {
             return query.securityGroups.some((elem) => elem.acSecurityGroupPk == row.acSecGrpPk);
         });
+
         if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
             this.showSavePublicQueryOption = true;
             if (this.allowedSecurityGroups.length == 1) {
@@ -230,17 +235,22 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     quickFind(): void {
         $log.info("quickFind", this);
-        let crit = {
+
+        let crit: QueryDetailsType = {
             "relation":   "AND",
             "conditions": []
         };
+        
         let condition: QueryConditionType;
+        
         let element = this.lookUpUIElementById[-3];
         condition.columnValue = element.dataSource[element.bindValue];
+
         element = this.lookUpUIElementById[-2];
         condition.operationValue = element.dataSource[element.bindValue];
+
         let op = this.getOpById(condition.operationValue as string);
-        if ( op.valueAllowed == "T" ) {
+        if (op && op.valueAllowed == "T") {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(element, op);
             if (!this.validateCriteriaValueBasedOnValidationType(op.valueType, condition.criteriaValue, op.name)) {
@@ -248,7 +258,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 return;
             }
         }
+
         crit.conditions.push(condition);
+
         let query: QueryRecord;
         query.id = 0;
         query.name = 'quickFind';
@@ -270,19 +282,17 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         this.selectQueryId = 0;
         if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol["gtTypeStockroom"] && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
-            // clear type/stockroom fields
-            this.qbContext.addCol["gtTypeStockroom"].gtType = '';
-            this.qbContext.addCol["gtTypeStockroom"].stockroom = '';
-        } else if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol["gtTypeStockroom"]) {
-            // reset to initial choice
-            this.qbContext.addCol["gtTypeStockroom"].gtType = this.userData.gtData.gtype;
-            this.qbContext.addCol["gtTypeStockroom"].stockroom = this.userData.gtData.stockRoom;
+            // clear type/stockroom fields or reset to initial choice
+            let shouldClear = this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T';
+            this.qbContext.addCol["gtTypeStockroom"].gtType = shouldClear ? "" : this.userData.gtData.gtype;
+            this.qbContext.addCol["gtTypeStockroom"].stockroom = shouldClear ? "" : this.userData.gtData.stockRoom;
         }
         if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol["active"]) {
             this.qbContext.addCol["active"].val = true;
         }
         if (this.clearQuery) {
             $log.info("clear called");
+            //emiting clearQuery event so that domain property qfQuery and other necessary properties can be cleared.
             this.clearQuery.emit();
         }
     }
@@ -327,88 +337,89 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
     }
 
-    initializeEmptyQuery() {
+    initializeEmptyQuery(): void {
         // first group for empty query
-        this.queryView = [];
-        this.counter = 1;
-        this.rowCounter = 1;
-        this.rows = [];
-        this.level = 0;
+        this.initQueryView(1);
         let newRow = this.buildGroupRow("AND", 0);
         this.rows.push(newRow);
         this.newCriteriaRow(newRow.level, 1);
         let ignoreProperties = [ "column-1", "columns", "quickFields" ];
+
         //Clear criteria from query builder
         Object.keys(this.columnSrc).forEach((key) => ignoreProperties.includes(key) || delete this.columnSrc[key]);
+
         //Clear the operation value from query builder
         Object.keys(this.operationSrc).forEach((key) => !key.startsWith("operation") || delete this.operationSrc[key]);
+
         //Clear the criteria value from query builder
         Object.keys(this.valueSrc).forEach((key) => key.startsWith("op") || delete this.valueSrc[key]);
     }
 
-    addCriteria(row) {
+    addCriteria(row: QueryBuilderRowType): void {
         $log.info("addCriteria: ", row);
-        let rindex = this.rows.findIndex( function(item) {
+
+        let rowIndex = this.rows.findIndex((item) => {
             return item.id === row.id;
         });
-        rindex++;
-        this.newCriteriaRow(row.level, rindex);
+        rowIndex++;
+        this.newCriteriaRow(row.level, rowIndex);
     }
 
-    removeCriteria(row) {
+    removeCriteria(row: QueryBuilderRowType): void {
         $log.info("removeCriteria: ", row);
-        let rindex = this.rows.findIndex( function(item) {
+
+        let rowIndex = this.rows.findIndex((item) => {
             return item.id === row.id;
         });
+
         let level = row.level;
-        this.rows.splice(rindex, 1);
+        this.rows.splice(rowIndex, 1);
         let id = row.elements[2].id;
         this.deleteCondition(id);
-        // am I last in group?
-        if (level > 0 ) {
-            if (this.rows.length == rindex) {
-                // was last row in query
-                rindex--;
-                if (this.rows[rindex].type == "group") {
-                    // we were the last criteria in the group, remove the group
-                    this.deleteSingleElement(this.rows[rindex].elements[0].id);
-                    this.rows.splice(rindex, 1);
-                }
+
+        this.checkAndRemoveIfLastInGroup(rowIndex, level);
+    }
+
+    checkAndRemoveIfLastInGroup(rowIndex: number, level: number): void {
+        if (level > 0) {
+            if (this.rows.length == rowIndex) {
+                //it was last row in query
+                this.checkPreviousRowAndDeleteIfGroup(rowIndex);
             } else {
-                // we're in the middle somewhere
-                if ( this.rows[rindex].type == "group") {
-                    // see if previous row is criteria
-                    rindex--;
-                    if ( this.rows[rindex].type == "group") {
-                        // we were the last in group, delete group
-                        this.deleteSingleElement(this.rows[rindex].elements[0].id);
-                        this.rows.splice(rindex, 1);
-                    }
+                if ( this.rows[rowIndex].type == "group") {
+                    this.checkPreviousRowAndDeleteIfGroup(rowIndex);
                 } else {
                     // row at same level?
-                    if ( this.rows[rindex].level != level ) {
-                        // step back and see if it's a criteria
-                        rindex--;
-                        if ( this.rows[rindex].type == "group") {
-                            // we're the last in group, delete group
-                            this.deleteSingleElement(this.rows[rindex].elements[0].id);
-                            this.rows.splice(rindex, 1);
-                        }
+                    if ( this.rows[rowIndex].level != level ) {
+                        this.checkPreviousRowAndDeleteIfGroup(rowIndex);
                     }
                 }
             }
         }
     }
 
+    checkPreviousRowAndDeleteIfGroup(rowIndex: number): void {
+        rowIndex--;
+        if ( this.rows[rowIndex].type == "group") {
+            //it was the last criteria in the group, remove the group
+            this.deleteSingleElement(this.rows[rowIndex].elements[0].id);
+            this.rows.splice(rowIndex, 1);
+        }
+    }
+
     setDefaultQuery(query: QueryRecord): void {
         $log.info("setDefaultQuery ", query);
         this.saveQueryData(query);
-        // clear other checks
-        if (query.isDefault == 'T') {
-            for (let item of this.savedQueries) {
-                if (item.id != query.id && item.isDefault == 'T') {
-                    item.isDefault = 'F';
-                }
+
+        if (query.qDefault == 'T') {
+            this.clearPreviousDefaultQueries(query.id);
+        }
+    }
+
+    clearPreviousDefaultQueries(id: number) {
+        for (let item of this.savedQueries) {
+            if (item.id != id && item.qDefault == 'T') {
+                item.qDefault = 'F';
             }
         }
     }
@@ -419,25 +430,129 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
     }
 
+    updateShowActive(): void {
+        let modulesWithActiveStatus = ["AM", "SM"];
+        this.showActive = modulesWithActiveStatus.includes(this.qbContext.queryType);
+    }
+
+    setQuickFindQuery(): void {
+        this.quickFindDetails = null;
+        if (this.quickFindQuery) {
+            this.quickFindDetails = JSON.parse(this.quickFindQuery.conditions);
+            
+            if (this.quickFindDetails.conditions && this.quickFindDetails.conditions.length > 0) {
+                this.columnSrc["column-1"] = (this.quickFindDetails.conditions[0] as QueryConditionType).columnValue;
+            } else {
+                this.columnSrc["column-1"] = this.firstQuick;
+            }
+        }
+        $log.info("qfDetails: ", this.quickFindDetails);
+    }
+
+    filterSetupFields(list: QFieldDTO[]): QFieldDTO[] {
+        return list.filter(item => {
+            return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
+        });
+    }
+
+    prepareFields(list: QFieldDTO[]) {
+        return list.map(item => {
+            let newCriteria: QueryFieldType = {
+                "id":           item.id,
+                "name":         this.getVariMessage(item.displayKey),
+                "group":        this.getVariMessage(item.groupingKey),
+                "qOpGroupName": item.qOpGroupName,
+                "modalName":    item.modalName,
+                "mruName":      item.mruName,
+                "forceUpper":   item.forceUpper
+            };
+            return newCriteria;
+        });
+    }
+
+    processQuerySetupFields(): void {
+        this.setup.fields = this.filterSetupFields(this.setup.fields);
+        this.columns = this.prepareFields(this.setup.fields);
+        this.setup.fields.forEach(item => {
+            if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
+                this.supplierField = item.id;
+            }
+        });
+
+        this.setup.quickFields = this.filterSetupFields(this.setup.quickFields);
+        this.quickFields = this.prepareFields(this.setup.quickFields);
+        this.firstQuick = this.setup.quickFields[0].id;
+    }
+
+    prepareChoices(): void {
+        let myOptName = "op" + item.id;
+        let choices = item.choices.map(choice => {
+            return {
+                "id": choice.id,
+                "name": choice.name && choice.name.length > 0 ? this.getVariMessage(choice.name) : choice.id,
+                "val2": choice.val2 && choice.val2.length > 0 ? choice.val2 : null;
+            };
+        });
+        this.valueSrc[myOptName] = choices;
+
+    }
+
+    checkDefaultOperation(item: QueryOperationDTO): boolean {
+        return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS") 
+            || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK")
+            || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS")
+            || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS")
+            || (item.displayKey == "TEXT_CONTAINED_IN_LIST");
+    }
+
+    processOperations(): void {
+        this.setup.operations.forEach(item => {
+            let newOperation: QueryOperationType = {
+                "id":           item.id,
+                "name":         this.getVariMessage(item.displayKey),
+                "qOpGroupName": item.qOpGroupName,
+                "valueAllowed": item.valueAllowed,
+                "valueType":    item.valueType
+            };
+
+            if (this.operations.get(item.qOpGroupName)) {
+                this.operations.get(item.qOpGroupName).push(newOperation);
+            } else {
+                this.operations.set(item.qOpGroupName, [newOperation]);
+            }
+
+            // push selection choices into valueSrc
+            if (item.choices) {
+                this.prepareChoices();
+            }
+
+            if (this.checkDefaultOperation(item)) {
+                this.ogDefaults[item.qOpGroupName] = item.id;
+            }
+        });
+
+        //push the maps into operationSrc
+        this.operations.forEach((val, key) => {
+            let name = "op" + key;
+            this.operationSrc[name] = val;
+            // if only a single operation, default it
+            if ( val.length == 1 ) {
+                this.ogDefaults[key] = val[0].id;
+            }
+        });
+    }
+
     getSetup(): void {
         $log.info("getSetup: " + this.qbContext.queryType);
+
         let params = { "queryType": this.qbContext.queryType };
-        // var self = qbContext_;
-        //add other modules with active status here &&
-        switch ( this.qbContext.queryType ) {
-            case "AM":
-            case "SM":
-                this.showActive = true;
-                break;
-            default:
-                this.showActive = false;
-                break;
-        }
+        this.updateShowActive();
 
         this.columns = [];
         this.quickFields = [];
         this.columnSrc.columns = this.columns;
         this.columnSrc.quickFields = this.quickFields;
+
         this.operations = new Map();
 
         this.angularDataService.getQuerySetup(params).subscribe(data => {
@@ -446,147 +561,19 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.showWarningMessage(data.message);
             } else {
                 this.setup = data;
+                this.processQuerySetupFields();
+                this.setQuickFindQuery();
+                this.processOperations();
 
-                let qfQuery: QueryBuilderQueryType = this.quickFindQuery;
-                this.quickFindDetails = null;
-                if (qfQuery) {
-                    this.quickFindDetails = JSON.parse(qfQuery.conditions);
-                }
-                $log.info("qfDetails: ", this.quickFindDetails);
-
-                this.setup.fields = this.setup.fields.filter(item => {
-                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
-                });
-
-                for ( let item of this.setup.fields ) {
-                    if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
-                        this.supplierField = item.id;
-                    }
-                    let newc: QueryFieldType = {
-                        "id":           item.id,
-                        "name":         this.getVariMessage(item.displayKey),
-                        "group":        this.getVariMessage(item.groupingKey),
-                        "qOpGroupName": item.qOpGroupName,
-                        "modalName":    item.modalName,
-                        "mruName":      item.mruName,
-                        "forceUpper":   item.forceUpper
-                    };
-                    this.columns.push(newc);
-                }
-
-                this.setup.quickFields = this.setup.quickFields.filter(item => {
-                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
-                });
-
-                this.firstQuick = null;
-                for ( let item of this.setup.quickFields ) {
-                    let newc: QueryFieldType = {
-                        "id":           item.id,
-                        "name":         this.getVariMessage(item.displayKey),
-                        "qOpGroupName": item.qOpGroupName,
-                        "modalName":    item.modalName,
-                        "mruName":      item.mruName,
-                        "forceUpper":   item.forceUpper
-                    };
-                    this.quickFields.push(newc);
-                    if ( !this.firstQuick ) {
-                        this.firstQuick = item.id;
-                    }
-                }
-                if (this.quickFindDetails && this.quickFindDetails.conditions && this.quickFindDetails.conditions.length > 0) {
-                    this.columnSrc["column-1"] = (this.quickFindDetails.conditions[0] as QueryConditionType).columnValue;
-                } else {
-                    this.columnSrc["column-1"] = this.firstQuick;
-                }
-
-                for ( let item2 of this.setup.operations ) {
-                    let newOperation: QueryOperationType = {
-                        "id":           item2.id,
-                        "name":         this.getVariMessage(item2.displayKey),
-                        "qOpGroupName": item2.qOpGroupName,
-                        "valueAllowed": item2.valueAllowed,
-                        "valueType":    item2.valueType
-                    };
-                    if ( this.operations.get(item2.qOpGroupName) ) {
-                        this.operations.get(item2.qOpGroupName).push(newOperation);
-                    } else {
-                        this.operations.set(item2.qOpGroupName, [ newOperation ]);
-                    }
-                    // push selection choices into valueSrc
-                    if ( item2.choices ) {
-                        let myOptName = "op" + item2.id;
-                        let choices = [];
-                        for ( let choice of item2.choices ) {
-                            let newSelect: QueryChoiceDTO = {
-                                "id": choice.id
-                            };
-                            if ( choice.name && choice.name.length > 0 ) {
-                                newSelect.name = this.getVariMessage(choice.name);
-                            } else {
-                                newSelect.name = choice.id;
+                this.getSavedQueries().then((data) => {
+                    if (data) {
+                        if ( this.qbContext.autoLoad ) {
+                            if (this.defaultQuery) {
+                                this.runQuery(this.defaultQuery, 'QB');
                             }
-                            if (choice.val2 && choice.val2.length > 0) {
-                                newSelect.val2 = choice.val2;
-                            } else {
-                                newSelect.val2 = null;
-                            }
-                            choices.push(newSelect);
                         }
-                        this.valueSrc[myOptName] = choices;
-                    }
-                    // default?
-                    if ( item2.qOpGroupName.startsWith("text") ) {
-                        if (item2.displayKey == "TEXT_WHICH_CONTAINS") {
-                            this.ogDefaults[item2.qOpGroupName] = item2.id;
-                        }
-                    } else if ( item2.qOpGroupName.startsWith("date")) {
-                        if (item2.displayKey == "WHICH_IS_NOT_BLANK") {
-                            this.ogDefaults[item2.qOpGroupName] = item2.id;
-                        }
-                    } else if ( item2.qOpGroupName.startsWith("num")) {
-                        if (item2.displayKey == "EQUALS") {
-                            this.ogDefaults[item2.qOpGroupName] = item2.id;
-                        }
-                    } else if ( item2.qOpGroupName.startsWith("mrp")) {
-                        if (item2.displayKey == "EQUALS") {
-                            this.ogDefaults[item2.qOpGroupName] = item2.id;
-                        }
-                    } else {
-                        if (item2.displayKey == "TEXT_CONTAINED_IN_LIST") {
-                            this.ogDefaults[item2.qOpGroupName] = item2.id;
-                        }
-                    }
-                }
-                //push the maps into operationSrc
-                let this_ = this;
-                this.operations.forEach(function(val, key) {
-                    let name = "op" + key;
-                    this_.operationSrc[name] = val;
-                    // if only a single operation, default it
-                    if ( val.length == 1 ) {
-                        this_.ogDefaults[key] = val[0].id;
                     }
                 });
-
-
-                // migration update the following section to promise
-                if ( this.internalUser ) {
-                    this.getUserSavedQueries();
-                } else if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
-                    this.getSupplierQuery();
-                } else if (this.userData.restrictSupplier == null && this.userData.restrictCustomer) {
-                    this.getCustomerQuery();
-                } else {
-                    this.getSupplierAndCustomerQuery();
-                }
-                // run the default
-                if ( this.qbContext.autoLoad ) {
-                    if ( this.qbContext.useDefault ) {
-                        this.waitForDefaultQuery(1);
-                    } else if (this.defaultQuery) {
-                        this.runQuery(this.defaultQuery, 'QB');
-                    }
-                }
                 this.origSrc = lodash.cloneDeep(this.valueSrc);
             }
             setTimeout(() => {
@@ -600,31 +587,33 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSavedQueries() {
-        return new Promise((resolve) => {
+        return new Promise<boolean>((resolve) => {
             if ( this.internalUser ) {
-                    this.getUserSavedQueries().then((data) => {
-                        resolve
-                    });
-                } else if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
+                this.getUserSavedQueries().then((data) => {
+                    resolve(data);
+                });
+            } else {
+                if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
                     this.getSupplierQuery();
                 } else if (this.userData.restrictSupplier == null && this.userData.restrictCustomer) {
                     this.getCustomerQuery();
                 } else {
                     this.getSupplierAndCustomerQuery();
                 }
+                resolve(true);
+            }
         });
     }
 
+    // migration: checking
     buildFindElements(): void {
         $log.info("buildFindElements");
         this.quickFindView = [];
 
         let column: TipQaUiElement = {
+            ...this.getBlankElement(),
             "id":                -3,
             "elementType":       "QBdropdown",
-            "displayLabelID":    "BLANK",
-            "isVisible":         true,
-            "isReadOnly":        false,
             "dataSource":        this.columnSrc,
             "dropdownselection": "quickFields",
             "width":             'col-xs-12 col-sm-6 col-md-2',
@@ -634,26 +623,21 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         };
 
         let operation: TipQaUiElement = {
+            ...this.getBlankElement(),
             "id":                -2,
             "elementType":       "QBdropdownOper",
-            "displayLabelID":    "BLANK",
-            "isVisible":         true,
-            "isReadOnly":        false,
             "dataSource":        this.operationSrc,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
             "bindValue":         "operation-1",
             "ngChangeEvent":     this.onOperationChangeEvent.bind(this),
         };
 
         let criteria: TipQaUiElement = {
+            ...this.getBlankElement(),
             "id":               -1,
             "elementType":      "QBinput",
             "displayLabelID":   "CRITERIA",
-            "isVisible":        true,
-            "isReadOnly":       false,
             "drawRedBorder":    false,
             "dataSource":       this.valueSrc,
-            "width":            'col-xs-12 col-sm-6 col-md-3',
             "bindValue":        "criteria-1",
             "ngEnterEvent":     this.criteriaOnEnter.bind(this)
         };
@@ -667,6 +651,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (column.dataSource[column.bindValue]) {
             this.onColumnChange("column", -3);
         }
+        
         if (this.quickFindDetails && this.quickFindDetails.conditions && this.quickFindDetails.conditions.length > 0) {
             let item = this.quickFindDetails.conditions[0] as QueryConditionType;
             let oid = item.operationValue;
@@ -713,20 +698,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
     }
 
-    waitForDefaultQuery(loop: number): void {
-        $log.info("waitForDefaultQuery", loop );
-        if (!this.defaultQuery && loop < 20) {
-            setTimeout(() => {
-                this.waitForDefaultQuery(++loop);
-            }, 100);
-        } else {
-            $log.info("defaultQueryId: " + this.defaultQueryId);
-            if (this.defaultQuery) {
-                this.runQuery(this.defaultQuery, 'QB');
-            }
-        }
-    }
-
     getUserSavedQueries(eId?: number): Promise<boolean> {
         $log.info("getUserSavedQueries:queryType: " + this.qbContext.queryType);
         let params = { "queryType": this.qbContext.queryType };
@@ -752,15 +723,15 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                             let newQuery: QueryRecord = { 
                                 "id":             item.id,
                                 "name":           item.name,
-                                "isDefault":      item.qDefault,
+                                "qDefault":       item.qDefault,
                                 "details":        queryDetails,
                                 "ownerId":        item.ownerId,
-                                "savePublicBool":     item.savePublic == 'T',
+                                "savePublic":     item.savePublic,
                                 "securityGroups": item.securityGroups
                             };
                             this.savedQueries.push(newQuery);
                             this.queryDdList.push(newQuery);
-                            if ( newQuery.isDefault == 'T' ) {
+                            if ( newQuery.qDefault == 'T' ) {
                                 this.defaultQuery = newQuery;
                                 this.defaultQueryId = newQuery.id;
                                 this.newDefQueryId = newQuery.id;
@@ -778,7 +749,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         this.selectQueryId = eId;
                         this.currentQuery = this.getSavedQueryById(eId);
                         this.currentQueryId = eId;
-                        this.isDefault = this.currentQuery.isDefault;
+                        this.isDefault = this.currentQuery.qDefault;
                         this.updateCheckBoxValues(this.currentQuery.details);
                         this.runQuery(this.currentQuery, 'QB');
                     }
@@ -814,21 +785,27 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     runQuery(query: QueryRecord, querySource: QuerySourceType) {
         let params: QueryBuilderQueryType = { "queryType": this.qbContext.queryType };
+
         let conditions = lodash.cloneDeep(query.details);
         if (conditions.checkBoxes) {
             delete conditions.checkBoxes;
         }
+        
         params.conditions = JSON.stringify(conditions);
+        this.updateParamsWithAdditionalColumnValues(params);
+        this.loadData(params, querySource);
+    }
+
+    updateParamsWithAdditionalColumnValues(params: QueryBuilderQueryType): void {
         if ( this.qbContext.addCol ) {
-            if ( this.qbContext.addCol["showLine"] ) {
-                params.showLine = this.qbContext.addCol["showLine"].val;
-            }
-            if ( this.qbContext.addCol["showTrace"] ) {
-                params.showTrace = this.qbContext.addCol["showTrace"].val;
-            }
-            if ( this.qbContext.addCol["limitToLevelOne"] ) {
-                params.limitToLevelOne = this.qbContext.addCol["limitToLevelOne"].val;
-            }
+            
+            let someAdditionalColumns = ["showLine", "showTrace", "limitToLevelOne"];
+            someAdditionalColumns.forEach(column => {
+                if ( this.qbContext.addCol[column] ) {
+                    params[column] = this.qbContext.addCol[column].val;
+                }
+            });
+
             if ( this.qbContext.addCol["radio"] && this.qbContext.addCol["radio"].model ) {
                 params.radioChoice = this.qbContext.addCol["radio"].model;
             }
@@ -840,19 +817,18 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 params.rStatus = this.qbContext.addCol["active"].val ? 'A' : 'I';
             }
         }
-        this.loadData(params, querySource);
     }
 
     loadData(params: QueryBuilderQueryType, querySource: QuerySourceType) {
         $log.info("loadData called");
-        this.loadQuery.emit({"params": params, "querySource": querySource});
+        this.query.emit({"params": params, "querySource": querySource});
     }
 
     getSupplierQuery() {
         let query: QueryRecord = {
             "id":        -1,
             "name":      "defaultSupplier",
-            "isDefault": 'F'
+            "qDefault": 'F'
         };
         query.details = { "conditions": [] } ;
         this.defaultQuery = query;
@@ -863,7 +839,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let query: QueryRecord = {
             "id":        -1,
             "name":      "defaultCustomer",
-            "isDefault": 'F'
+            "qDefault": 'F'
         };
         query.details = { "conditions": [] } ;
         this.defaultQuery = query;
@@ -874,7 +850,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let query: QueryRecord = {
             "id":        -1,
             "name":      "defaultSupplierAndCustomer",
-            "isDefault": 'F'
+            "qDefault": 'F'
         };
         query.details = { "conditions": [] } ;
         this.defaultQuery = query;
@@ -903,6 +879,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     getOpById(oid: string): QueryOperationType {
         let iter = this.operations.values();
         let arr: QueryOperationType[];
+
         while ((arr = iter.next().value)) {
             let op = arr.find((o) => {
                 return o.id === oid;
@@ -938,7 +915,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         uiLayoutUtils.setScreenViewOnly([this.queryView]);
     }
 
-    buildGroupRow(relate, level) {
+    buildGroupRow(relate: string, level: number): QueryBuilderRowType {
         let keyName = "relation" + this.rowCounter;
         this.relationSrc[keyName] = relate;
         let row: QueryBuilderRowType;
@@ -947,10 +924,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         row.level = level;
         row.elements = [];
         let rowElement: TipQaUiElement = {
+            ...this.getBlankElement(),
             "elementType":       "QBdropdown",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
             "dataSource":        this.relationSrc,
             "dropdownselection": "relations",
             "bindValue":         keyName,
@@ -1094,44 +1069,47 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
-    prepareUIFields(query) {
-        this.column = {
-            "elementType":       "QBdropdownOper",
-            "displayLabelID":    "BLANK",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.columnSrc,
-            "dropdownselection": "columns",
-            "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent": this.onColumnChangeEvent.bind(this)
-        };
-        this.operation = {
-            "elementType":       "QBdropdownOper",
-            "displayLabelID":    "BLANK",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.operationSrc,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent": this.onOperationChangeEvent.bind(this),
-        };
-        this.criteria = {
-            "displayLabelID": "CRITERIA",
+    getBlankElement(): TipQaUiElement {
+        return {
+            "displayLabelID": "BLANK",
             "isVisible":      true,
             "isReadOnly":     false,
             "isRequired":     false,
+            "width":          'col-xs-12 col-sm-6 col-md-3'
+        }
+    }
+
+    initQueryView(rowCounter: number): void {
+        this.queryView = [];
+        this.counter = 1;
+        this.rowCounter = rowCounter;
+        this.rows = [];
+        this.level = 0;
+    }
+
+    prepareUIFields(query: QueryRecord): void {
+        let blankElement: TipQaUiElement = this.getBlankElement();
+        this.column = {
+            ...blankElement,
+            "elementType":          "QBdropdownOper",
+            "dataSource":           this.columnSrc,
+            "dropdownselection":    "columns",
+            "ngChangeEvent":        this.onColumnChangeEvent.bind(this)
+        };
+        this.operation = {
+            ...blankElement,
+            "elementType":      "QBdropdownOper",
+            "dataSource":       this.operationSrc,
+            "ngChangeEvent":    this.onOperationChangeEvent.bind(this),
+        };
+        this.criteria = {
+            ...blankElement,
+            "displayLabelID": "CRITERIA",
             "drawRedBorder":  false,
-            "width":          'col-xs-12 col-sm-6 col-md-3',
             "ngEnterEvent":   this.applyQuery.bind(this)
         };
 
-        this.queryView = [];
-        this.counter = 1;
-        this.rowCounter = 0;
-        this.rows = [];
-        this.level = 0;
-
+        this.initQueryView(0);
         this.processGroup(query.details, 0);
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
@@ -1409,56 +1387,48 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return tempCondition;
     }
 
-    newCriteriaRow(level, rindex) {
+    newCriteriaRow(level: number, rindex: number): void {
         var self = this;
         $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
+        let blankElement: TipQaUiElement = this.getBlankElement();
         let columnField = {
+            ...blankElement,
             "id":                this.counter++,
             "elementType":       "QBdropdownOper",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
             "dataSourceName":    "columnSrc",
             "dataSource":        this.columnSrc,
             "dropdownselection": "columns",
             "bindValue":         "column" + this.rowCounter,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
             "ngChangeEventName": this.onColumnChangeEvent.bind(this)
         };
         this.queryView.push(columnField);
 
         let operationField = {
+            ...blankElement,
             "id":                this.counter++,
             "elementType":       "QBdropdownOper",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
             "dataSourceName":    "operationSrc",
             "dataSource":        this.operationSrc,
             "dropdownselection": "",
             "bindValue":         "operation" + this.rowCounter,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
             "ngChangeEvent":     this.onOperationChangeEvent.bind(this)
         };
 
         this.queryView.push(operationField);
 
         let criteriaField = {
+            ...blankElement,
             "id":             this.counter++,
             "elementType":    "QBinput",
-            "isVisible":      true,
-            "isReadOnly":     false,
-            "isRequired":     false,
             "drawRedBorder":  false,
             "dataSourceName": "valueSrc",
             "dataSource":     this.valueSrc,
             "bindValue":      "criteria" + this.rowCounter,
             "displayLabelID": "BLANK",
-            "width":          'col-xs-12 col-sm-6 col-md-3',
             "ngEnterEvent":   this.applyQuery.bind(this)  
         };
-        criteriaField.ngEnterEvent = this.applyQuery;
+        
         this.queryView.push(criteriaField);
 
         let row: QueryBuilderRowType = {};
@@ -1470,22 +1440,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         row.elements.push(criteriaField);
         this.rows.splice(rindex, 0, row);
 
-        //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-        //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        //this.assignUILayoutDataSources(this.queryView);
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
         $log.info('newCriteriaRow:counter: ', this.counter);
     }
 
-    deleteCondition(id) {
-        var index = -1;
-        var i;
-        for (i in this.queryView) {
-            if (this.queryView[i].id == id) {
-                index = i;
-                break;
-            }
-        }
+    deleteCondition(id: number|string): void {
+        let index = this.queryView.findIndex(q => q.id == id);
 
         if (index !== -1) {
             for (var j = index - 2; j <= index; j++) {
@@ -1527,17 +1487,17 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             return;
         }
 
-        if (this.newQuery.savePublic && this.selectedSecurityGroups && this.selectedSecurityGroups.length == 0) {
+        if (this.newQuery.savePublic == "T" && this.selectedSecurityGroups && this.selectedSecurityGroups.length == 0) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_SELECT_SECURITY_GROUP, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
         let crit = this.captureConditions();
 
-        let qdef = this.newQuery.isDefault;
+        let qdef = this.newQuery.qDefault;
 
         if ( this.qbContext.useDefault ) {
-            if ( this.newQuery.isDefault == 'T') {
+            if ( this.newQuery.qDefault == 'T') {
                 qdef = 'T';
             } else {
                 qdef = 'F';
@@ -1556,14 +1516,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.saveQueryData(this.newQuery);
     }
 
-    saveQueryData(query) {
-        var params = {
+    saveQueryData(query: QueryRecord): void {
+        var params: QuerySaveRequestDTO = {
             "id":             query.id,
             "name":           query.name,
             "queryType":      this.qbContext.queryType,
-            "qDefault":       query.isDefault,
+            "qDefault":       query.qDefault,
             "conditions":     JSON.stringify(query.details),
-            "savePublic":     query.savePublic ? 'T' : 'F',
+            "savePublic":     query.savePublic,
             "securityGroups": this.selectedSecurityGroups ? this.selectedSecurityGroups.map(row => row.acIdSecgrpRelPk) : []
         };
 
@@ -1575,7 +1535,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.querySaveComplete = true;
                 let savedId = data.id;
                 $log.info("savedId: " + savedId);
-                if ( this.internalUser && this.isDefault ) {
+                if (this.internalUser && this.isDefault) {
                     this.defaultSuppliers();
                 }
                 this.getUserSavedQueries(savedId);
@@ -1585,18 +1545,22 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     deleteQuery() {
-        var self = this;
         var params = {
             "id":        this.newQuery.id,
             "queryType": this.qbContext.queryType
         };
-        this.angularDataService.deleteUserQuery(params).subscribe( data => {
+        this.angularDataService.deleteUserQuery(params).subscribe(data => {
             if (data.message) {
 				this.showWarningMessage(data.message);
             } else {
                 $log.info('query deleted successfully');
-                self.getUserSavedQueries();
-                self.waitForDefaultQuery(1);
+                this.getUserSavedQueries().then((data) => {
+                    if (data) {
+                        if (this.defaultQuery) {
+                            this.runQuery(this.defaultQuery, 'QB');
+                        }
+                    }
+                })
             }
         });
     }
@@ -1604,7 +1568,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     defaultSuppliers() {
         this.angularDataService.getDefaultVNumbers().subscribe(data =>{
             $log.info("defaultSuppliers: " + data);
-            if ( data ) {
+            if (data) {
                 $log.info("vnumbers: " + data.vnumbers.length);
                 this.dataService.getUser().getUserData().suppliers = data.vnumbers;
                 $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
