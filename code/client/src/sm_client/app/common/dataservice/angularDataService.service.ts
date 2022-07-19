@@ -702,6 +702,9 @@ import { CaTypeListResponseDTO } from './dto/caTypeListResponseDTO.model';
 import { CaListEscalationRequestDTO } from './dto/caListEscalationRequestDTO.model';
 import { CaTaskPlanRequestDTO } from './dto/caTaskPlanRequestDTO.model';
 import { CaTaskPlanListDTO } from './dto/caTaskPlanListDTO.model';
+import { CaVoidDataRequestDTO } from './dto/caVoidDataRequestDTO.model';
+import { CaVoidDataResponseDTO } from './dto/caVoidDataResponseDTO.model';
+import { CaVoidDTO } from './dto/caVoidDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1656,6 +1659,10 @@ export class AngularDataService {
         );
     }
 
+    getCaVoidList(params: CaVoidDataRequestDTO) {
+        return this.doPut<CaVoidDataResponseDTO>('ca/getCaVoidData', params);
+    }
+
     getTmSkillClassificationList(params: SkillClassificationListRequestDTO) {
         return this.doPut<SkillClassificationListResponseDTO>('cm/getSkillClassificationList', params).pipe(
             map(response => response.body)
@@ -2402,6 +2409,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getSupplierTypeList(params : CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
+    }
+
+    voidCorrectiveAction(params: CaVoidDTO) {
+        return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
     }
 
     createSupplierType(params : CodeCreateRequestDTO) {

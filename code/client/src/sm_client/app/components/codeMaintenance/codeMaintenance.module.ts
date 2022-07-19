@@ -199,11 +199,12 @@ import { AmEscalationModule } from "./amEscalation/amEscalation.module";
     SupplierStatusModule,
     KeyWordModule,
     AssetStatusModule,
-ApqVoidModule,
-FmeVoidModule,
+    ApqVoidModule,
+    FmeVoidModule,
     AllocationStatusModule,
     InventoryStatusModule,
     SampleAdjustModule,
+    DmVoidDocumentModule,
   ],
   entryComponents: []
 })
