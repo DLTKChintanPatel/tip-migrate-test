@@ -44,7 +44,7 @@ export class ContractToLocationRelationLocationCodeService {
                 "alignment":    'center',
                 "dataField":    'locateCode',
                 "caption":      lang.LOCATION_CODE,
-                "allowEditing":       true,
+                "allowEditing": true,
                 "cellTemplate": "locationCodeViewTemplate",
                 "editCellTemplate": "locationCodeEditTemplate"
             },

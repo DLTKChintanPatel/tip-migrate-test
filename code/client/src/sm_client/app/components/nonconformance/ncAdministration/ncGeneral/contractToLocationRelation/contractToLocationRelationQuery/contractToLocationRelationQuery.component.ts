@@ -64,8 +64,7 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = lodash.get(data, 'contractList', []);
-                    this.domain.originalGridData = modifiedData;
+                    this.domain.originalGridData = lodash.get(data, 'contractList', []);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
@@ -80,5 +79,4 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     contractFindFormOkClicked(rows) {
         this.domain.queryData.contract = rows[0].contract;
     }
-
 }

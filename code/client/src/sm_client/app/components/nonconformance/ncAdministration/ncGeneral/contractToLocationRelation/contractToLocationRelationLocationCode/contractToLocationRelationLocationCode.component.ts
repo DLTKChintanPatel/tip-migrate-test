@@ -6,10 +6,10 @@ import { UIRouter } from '@uirouter/angular';
 import { ContractToLocationRelationLocationCodeService } from './contractToLocationRelationLocationCode.service';
 import { ContractToLocationRelationDomain } from '../contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+// import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+// import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
 import { LocationFindFormComponent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -19,7 +19,6 @@ import lodash from 'lodash';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
-import { ContractLocationDataResponseDTO } from '../../../../../../common/dataservice/dto/contractLocationDataResponseDTO.model';
 import { ContractLocationRelDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDTO.model';
 
 @Component({
@@ -32,10 +31,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newContractToLocationRelationRecord: any;
-    record: any;
     vari: any[];
-    readOnly: boolean;
     multiSelectLocationFindForm: boolean;
     relationDataEdited: boolean;
     contractToLocCodeRelGridContainer: string;
@@ -53,7 +49,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     locationGridkey: ContractLocationRelDTO;
     
     
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -67,19 +62,14 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.domain = contractToLocationRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
-        
         this.multiSelectLocationFindForm = false;
         this.relationDataEdited = false;
-
         this.contractToLocationRelationGridData = [];
         this.originalContractToLocRelGridData = [];
         this.oldRecord = {};
         
         this.contractToLocCodeRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_CODE_RELATION_GRID_CONTAINER;
         this.contractToLocCodeRelGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_CODE_RELATION_GRID_GENERIC_NAME;        
-        
-
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.selectedRelation = null;
@@ -407,64 +397,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.relationDataEdited = true;
 	}
 
-    validationCheck() {
-        // Add your validations here
-        return false;
-    }
-
-    saveData() {
-        if (this.validationCheck()) {
-            return;
-        }
-        // Add your save data logic here
-
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this)); //TODO: change record
-        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record); //TODO: change record
-        this.domain.clearFlags();
-    }
-
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    filterBy(record, item) {
-        // return item.countryCode == record.countryCode;
-    }
-
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
-
-    recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
-    }
-
-
-    /* *************************************************************** */
-
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
             || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
@@ -518,5 +450,25 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
         this.relationDataEdited = false;
+    }
+    
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

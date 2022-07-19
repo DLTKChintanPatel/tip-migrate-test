@@ -59,6 +59,4 @@ export class ContractToLocationRelationList extends ContractToLocationRelationCo
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 }

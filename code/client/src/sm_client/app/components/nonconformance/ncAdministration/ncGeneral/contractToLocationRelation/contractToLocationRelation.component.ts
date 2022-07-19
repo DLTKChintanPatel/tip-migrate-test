@@ -8,12 +8,8 @@ import {UIRouter} from '@uirouter/angular';
 import {ContractToLocationRelationService} from './contractToLocationRelation.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../../../baseComponent.controller';
 import { ContractToLocationRelationCommonController } from './contractToLocationRelationCommon.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX, DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
-import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
 import lodash from 'lodash';
 
 @Component({
@@ -27,7 +23,6 @@ export class ContractToLocationRelation extends ContractToLocationRelationCommon
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(contractToLocationRelationService: ContractToLocationRelationService, dataService: DataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -53,29 +48,5 @@ export class ContractToLocationRelation extends ContractToLocationRelationCommon
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CONTRACT_TO_LOCATION_RELATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
-    }
-
-    deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
-    }
-
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
     }
 }
