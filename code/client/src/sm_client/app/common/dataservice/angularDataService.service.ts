@@ -2885,4 +2885,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SuccessDTO>('audit/updateEscalation', params);
     }
 
+}
+
 

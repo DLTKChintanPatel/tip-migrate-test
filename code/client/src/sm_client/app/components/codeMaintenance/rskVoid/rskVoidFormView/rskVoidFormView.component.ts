@@ -13,7 +13,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from 'd:/Project/TipTech/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'd:/TipTech/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import Enums from '../../../common/enums';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -38,7 +38,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     query: any;
     criticalView: TipQaUiElement[];
-    lookUpUIElementById: Map<string | number, import("d:/Project/TipTech/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types").TipQaUiElement>;
+    lookUpUIElementById: Map<string | number, import("d:/TipTech/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types").TipQaUiElement>;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
     constructor(rskVoidFormViewService: RskVoidFormViewService, dataService: DataService,
