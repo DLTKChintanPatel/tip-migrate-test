@@ -1,4 +1,4 @@
-// LINT_TAG 341ABB3BA903BD84E94D2048A50212780CDE375B4E2E56F89E18711F5C49F8BB
+// LINT_TAG 3D10EA73C45DAAA81C4FE2D7D0FCA43A102544F4C6CBB9A908948C215BA6CE13
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -413,7 +413,7 @@ export default angular.module('app.components', [
     failureModeEffects.name,
     fmeType.name,
     fmeReports.name,
-    fmeVoid.name,
+    // fmeVoid.name,
     // fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,

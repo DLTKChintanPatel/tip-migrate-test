@@ -202,8 +202,6 @@ FmeVoidModule,
     AllocationStatusModule,
     InventoryStatusModule,
     SampleAdjustModule,
- FmeEscalationModule,
-    AmEscalationModule,
   ],
   entryComponents: []
 })
