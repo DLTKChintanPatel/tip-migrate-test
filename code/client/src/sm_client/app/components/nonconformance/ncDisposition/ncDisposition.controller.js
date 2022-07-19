@@ -1,4 +1,4 @@
-// LINT_TAG 8E8F82D8267E5CA046F08718B7F170583A64CE95EF4E0AECDEC59E1E81C163CE
+// LINT_TAG 5EC151DAC931E74721D954F69D3C56E506E121C3E6A81B7E6099CCD651A0D873
 
 'use strict';
 import $log from 'hlog';
@@ -1170,6 +1170,20 @@ class ncDispositionController extends NonconformanceController {
                     this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
                 }
                 this.ncLineItem.subtierSupplierList.sort();
+            }
+
+            //inactive code will not be in the list
+            if (this.ncLineItem.causeCode) {
+                let clauseCodeList = this.ncLineItem.ncCauseCodes.filter(row => row.causeCode === this.ncLineItem.causeCode);
+                if (clauseCodeList.length == 0) {
+                    this.ncLineItem.ncCauseCodes.push({ "causeCode": this.ncLineItem.causeCode });
+                }
+            }
+            if (this.ncLineItem.disposition) {
+                let dispositionList = this.ncLineItem.dispositions.filter(row => row.disCode === this.ncLineItem.disposition);
+                if (dispositionList.length == 0) {
+                    this.ncLineItem.dispositions.push({ "disCode": this.ncLineItem.disposition });
+                }
             }
         }
     }

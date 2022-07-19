@@ -1,4 +1,4 @@
-// LINT_TAG E9BC98FCE26DD884BAFAE280EE6E5FF8A17F48021C81C5FC2B80A43A68F206AB
+// LINT_TAG CCEB2EC5FE736BE6AD2E5D5EB2CCF7E4E57C9C800EBD46B0C9D482DF83D0DEB2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -445,6 +445,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
             }
             this.ncLineItem.subtierSupplierList.sort();
+        }
+
+        if (this.ncLineItem.caCode) {
+            let causeList = this.ncLineItem.causeCodeList.filter(row => row.causeCode === this.ncLineItem.caCode);
+            if (causeList.length == 0) {
+                this.ncLineItem.causeCodeList.push({ "causeCode": this.ncLineItem.caCode });
+            }
+        }
+
+        if (this.ncLineItem.corrCode) {
+            let causeList = this.ncLineItem.correctCodeList.filter(row => row.correctCode === this.ncLineItem.corrCode);
+            if (causeList.length == 0) {
+                this.ncLineItem.correctCodeList.push({ "correctCode": this.ncLineItem.corrCode });
+            }
         }
     }
 

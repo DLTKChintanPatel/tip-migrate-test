@@ -1,4 +1,4 @@
-// LINT_TAG C5540AB82F60497A35700A0F51903E33FD75A9FAC855E7AAC2EEBCFB70604421
+// LINT_TAG 2E7F3981A93AE35DB9995F62C8BF962D0472769746DB1416CFA8ECD88472D733
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1163,6 +1163,38 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncLineItem.ncDefectLocations.push( this.ncData.ncDefectLocation[i].defectLocation );
                 }
                 this.ncLineItem.ncDefectLocations.sort();
+            }
+
+            //inactive code will not be in the list
+            if (this.ncLineItem.causeCode) {
+                let clauseCodeList = this.ncLineItem.ncCauseCodes.filter(row => row.causeCode === this.ncLineItem.causeCode);
+                if (clauseCodeList.length == 0) {
+                    this.ncLineItem.ncCauseCodes.push({ "causeCode": this.ncLineItem.causeCode });
+                }
+            }
+            if (this.ncLineItem.disposition) {
+                let dispositionList = this.ncLineItem.ncPreDispCodes.filter(row => row.disCode === this.ncLineItem.disposition);
+                if (dispositionList.length == 0) {
+                    this.ncLineItem.ncPreDispCodes.push({ "disCode": this.ncLineItem.disposition });
+                }
+            }
+            if (this.ncLineItem.defectLocation) {
+                let defectLocList = this.ncLineItem.ncDefectLocations.filter(row => row.defectLocation === this.ncLineItem.defectLocation);
+                if (defectLocList.length == 0) {
+                    this.ncLineItem.ncDefectLocations.push(this.ncLineItem.defectLocation );
+                }
+            }
+            if (this.ncLineItem.defectCode) {
+                let defectList = this.ncLineItem.ncDefectCodes.filter(row => row.defectCode === this.ncLineItem.defectCode);
+                if (defectList.length == 0) {
+                    this.ncLineItem.ncDefectCodes.push({ "defectCode": this.ncLineItem.defectCode });
+                }
+            }
+            if (this.ncLineItem.processCode) {
+                let processList = this.ncLineItem.ncProcessCodes.filter(row => row.processCode === this.ncLineItem.processCode);
+                if (processList.length == 0) {
+                    this.ncLineItem.ncProcessCodes.push({ "processCode": this.ncLineItem.processCode });
+                }
             }
         }
     }
