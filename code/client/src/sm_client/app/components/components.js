@@ -1,4 +1,4 @@
-// LINT_TAG 3D10EA73C45DAAA81C4FE2D7D0FCA43A102544F4C6CBB9A908948C215BA6CE13
+// LINT_TAG 9F02797065F11EBD387996893F3B829F3BB3F1AB73FF90F93141101B817636CF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -32,8 +32,6 @@ import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
-// import './ncVoid/ncVoid';
-import './caVoid/caVoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditProcess/auditProcess';
@@ -89,7 +87,6 @@ import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
 import './codeMaintenance/dmEscalation1/dmEscalation';
-import './codeMaintenance/dmVoidDocument/dmVoidDocument';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -191,7 +188,6 @@ import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
-import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -217,8 +213,6 @@ import dmViewer from './unAuthorized/dmViewer/dmViewer';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
-    // 'app.ncvoid',
-    'app.cavoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
@@ -233,7 +227,6 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    // 'dayofweek',
     'app.caescalation',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
@@ -305,7 +298,6 @@ export default angular.module('app.components', [
     //riPriorityByProject.name,
     'app.dmtaskplantemplate',
     // 'app.dmescalation',
-    'app.dmvoiddocument',
     'app.approvalgroup',
     'app.ipglobalparams',
     'app.iptypeparams',
@@ -403,7 +395,6 @@ export default angular.module('app.components', [
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskVoid.name,
     rskReports.name,
     rskProcessReportType.name,
     ipSkipLot.name,

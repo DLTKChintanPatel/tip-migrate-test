@@ -98,8 +98,10 @@ import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
 import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
+import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
 import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./amEscalation/amEscalation.module";
+
 
 @NgModule({
   imports: [

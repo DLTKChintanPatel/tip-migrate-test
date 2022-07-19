@@ -14,6 +14,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReceiverFindFormModule } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
   imports: [
@@ -25,6 +26,7 @@ import { CommodityFindFormModule } from "../../common/findFormAngular/commodityF
     PartNumberFindFormModule,
     ReceiverFindFormModule,
     CommodityFindFormModule,
+    ReassigneeFindFormModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
