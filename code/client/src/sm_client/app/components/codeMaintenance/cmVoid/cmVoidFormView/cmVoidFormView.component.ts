@@ -324,7 +324,6 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     changeSelectedRow() {
         if ( this.domain ) {
             this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView)
         } else {
             this.query = {};
         }
