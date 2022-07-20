@@ -1,4 +1,4 @@
-// LINT_TAG 55B9EDCAC26EA09FEC13C4C7483C68F691CF4CD9E298B2A87257F6B49CB446F4
+// LINT_TAG 409200006A3DBF4E2C2F3794FDD49D39FC63051C236A28715997A71472D51C9F
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5451,6 +5451,23 @@ class NonconformanceController extends ComponentController {
                     openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO', emailData);
                 }
             } );
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser() {
+        this.readOnlyForSupplierRestrictedUser = false;
+        let deferred = this.$q.defer();
+        if (this.userData.restrictSupplier) {
+            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                if (!isValid) {
+                    this.readOnlyForSupplierRestrictedUser = true;
+                }
+                deferred.resolve();
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
     }
 }
 
