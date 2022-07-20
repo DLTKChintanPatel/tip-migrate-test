@@ -423,22 +423,23 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Ca > Void Corrective Action
   CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
   CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
+
   // RSK Void
   RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
   RSK_VOID_LIST_GENERIC_NAME =  "rskVoidListGenericName",
 
   //FME > Escalation 
-    FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
-    FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
+  FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
+  FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
 
-    //AM > Escalation
-    AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
-    AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
+  //AM > Escalation
+  AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
+  AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
 
     
-   //APQ Escalation Grid
-    APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
-    APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+  //APQ Escalation Grid
+  APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
+  APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
 
   //CA Escalation Grid
   CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
@@ -447,6 +448,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CA Task Plan Grid
   CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
   CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
+
+  // CH Void Complaint
+  CH_VOID_COMPLAINT_GRID_CONTAINER = 'chVoidComplaintListGridContainer',
+  CH_VOID_COMPLAINT_GRID_GENERIC_NAME = 'chVoidComplaintListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

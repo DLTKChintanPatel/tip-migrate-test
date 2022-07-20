@@ -149,7 +149,6 @@ import './codeMaintenance/gtEscalation/gtEscalation';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -348,7 +347,6 @@ export default angular.module('app.components', [
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',

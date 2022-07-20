@@ -710,6 +710,9 @@ import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
 import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
 import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
 import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
+import { GetChVoidComplaintRequestDTO } from './dto/getChVoidComplaintRequestDTO.model';
+import { GetChVoidComplaintResponsetDTO } from './dto/getChVoidComplaintResponsetDTO.model';
+import { VoidChIdentificationStatusRequestDTO } from './dto/voidChIdentificationStatusRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2412,6 +2415,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/capability/reactivate', params);
     }
 
+    chGetVoidComplaintList(params: GetChVoidComplaintRequestDTO) {
+        return this.doPut<GetChVoidComplaintResponsetDTO>('ch/getVoidComplaintList', params);
+    }
+
     getSupplierTypeList(params : CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
     }
@@ -2446,6 +2453,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     createSurveyApprovalClass(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/create', params);
+    }
+
+    chVoidChIdentificationStatus(params: VoidChIdentificationStatusRequestDTO) {
+        return this.doPut<BaseDTO>('ch/voidChIdentificationStatus', params);
     }
 
     reactivateSurveyApprovalClass(params : CodeUpdateRequestDTO) {
