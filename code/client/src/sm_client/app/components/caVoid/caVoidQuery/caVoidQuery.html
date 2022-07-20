@@ -12,3 +12,27 @@
     </div>
     
 </tip-code-maintenance-query>
+
+<tip-work-order-find-form
+    [lang]="vari[0]" (onOkClicked)="workOrderFindFormClickOk($event)">
+</tip-work-order-find-form>
+
+<tip-part-number-find-form
+    [lang]="vari[0]" (onOkClicked)="partNumberFindFormClickOk($event)">
+</tip-part-number-find-form>
+
+<tip-supplier-find-form
+    [lang]="vari[0]" (onOkClicked)="supplierFindFormClickOk($event)">
+</tip-supplier-find-form>
+
+<tip-commodity-find-form
+    [lang]="vari[0]" (onOkClicked)="commodityFindFormClickOk($event)">
+</tip-commodity-find-form>
+
+<tip-corrective-action-find-form
+    [lang]="vari[0]" (onOkClicked)="correctiveActionFindFormClickOk($event)">
+</tip-corrective-action-find-form>
+
+<tip-reassignee-find-form
+    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP">
+</tip-reassignee-find-form>

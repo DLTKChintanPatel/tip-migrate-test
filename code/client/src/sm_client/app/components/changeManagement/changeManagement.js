@@ -27,7 +27,6 @@ import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificat
 import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 import cmSubscription from './cmSubscription/cmSubscription';
 import cmProcessReportType from './cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType';
-import cmVoid from './cmAdministration/cmGeneral/cmVoid/cmVoid';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -51,7 +50,6 @@ let changeManagement = angular.module('app.changemanagement', [
     cmTaskPlan.name,
     cmClosure.name,
     cmProcessReportType.name,
-    cmVoid.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

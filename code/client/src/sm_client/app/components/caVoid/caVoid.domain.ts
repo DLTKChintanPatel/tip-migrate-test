@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaint
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from './../../interfaces/codeMaintenanceDomain.interface';
 
-export type CaVoidDomainEventTypes = DomainEventTypes;
+export type CaVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
   providedIn: 'root',
@@ -158,6 +158,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
             active: true,
             usingChildren : false
         };
+        this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");
     }
 
 }

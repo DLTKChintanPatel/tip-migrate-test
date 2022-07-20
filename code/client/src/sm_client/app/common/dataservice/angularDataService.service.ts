@@ -702,11 +702,17 @@ import { CaTypeListResponseDTO } from './dto/caTypeListResponseDTO.model';
 import { CaListEscalationRequestDTO } from './dto/caListEscalationRequestDTO.model';
 import { CaTaskPlanRequestDTO } from './dto/caTaskPlanRequestDTO.model';
 import { CaTaskPlanListDTO } from './dto/caTaskPlanListDTO.model';
+import { CaVoidDataRequestDTO } from './dto/caVoidDataRequestDTO.model';
+import { CaVoidDataResponseDTO } from './dto/caVoidDataResponseDTO.model';
+import { CaVoidDTO } from './dto/caVoidDTO.model';
 import { ContractListRequestDTO } from './dto/contractListRequestDTO.model';
 import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
 import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
 import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
 import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
+import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
+import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
+import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -1661,6 +1667,10 @@ export class AngularDataService {
         );
     }
 
+    getCaVoidList(params: CaVoidDataRequestDTO) {
+        return this.doPut<CaVoidDataResponseDTO>('ca/getCaVoidData', params);
+    }
+
     getTmSkillClassificationList(params: SkillClassificationListRequestDTO) {
         return this.doPut<SkillClassificationListResponseDTO>('cm/getSkillClassificationList', params).pipe(
             map(response => response.body)
@@ -2409,6 +2419,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
     }
 
+    voidCorrectiveAction(params: CaVoidDTO) {
+        return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
+    }
+
     createSupplierType(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/create', params);
     }
@@ -2942,6 +2956,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
+    }
+    getCmVoidList(params: CmVoidListRequestDTO) {
+        return this.doPut<CmVoidListResponseDTO>('cm/getCmVoidList', params);
+    }
+
+    voidCm(params: CmVoidRequestDTO) {
+        return this.doPut<ResultDTO>('cm/voidCmDocument', params);
     }
 }
 

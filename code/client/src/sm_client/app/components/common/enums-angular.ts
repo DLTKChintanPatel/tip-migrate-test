@@ -447,6 +447,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CA Task Plan Grid
   CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
   CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
+  // CM Void Grid
+  CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
+  CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
