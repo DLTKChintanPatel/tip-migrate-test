@@ -1,4 +1,4 @@
-// LINT_TAG 8931566B1D9ECEF7DF9BCE7AEA866B7E6D361527DD929686D119B8D6A12BCBCC
+// LINT_TAG A255F4393861035E322FAEE1D3340DCB5D2DAA8A8BD234F3C69D221824499208
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3213,7 +3213,7 @@ class IpInspectController extends ComponentController {
                 }
             } else {
                 if (qtySum > this.newRec.lotQty) {
-                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%', qtySum).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }
