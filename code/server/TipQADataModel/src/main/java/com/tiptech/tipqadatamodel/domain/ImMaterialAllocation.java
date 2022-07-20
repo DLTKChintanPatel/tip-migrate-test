@@ -203,4 +203,30 @@ public class ImMaterialAllocation {
     public void setTransactionSn(Long transactionSn) {
         this.transactionSn = transactionSn;
     }
+
+    @Override
+    public String toString() {
+        return "ImMaterialAllocation{" +
+                "imMaterialAllocationPk=" + imMaterialAllocationPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", inventoryItemNumber='" + inventoryItemNumber + '\'' +
+                ", allocationStatus='" + allocationStatus + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", elementId=" + elementId +
+                ", isCured='" + isCured + '\'' +
+                ", cureLoginId='" + cureLoginId + '\'' +
+                ", dateCured=" + dateCured +
+                ", ovenAutoclave='" + ovenAutoclave + '\'' +
+                ", coolerExpirationDate=" + coolerExpirationDate +
+                ", remainingCoolerMinutes=" + remainingCoolerMinutes +
+                ", suppressMatAllocToHost='" + suppressMatAllocToHost + '\'' +
+                ", lifeLimitExpDate=" + lifeLimitExpDate +
+                ", snLowerLevelPk=" + snLowerLevelPk +
+                ", matHandlingExpLifeDate=" + matHandlingExpLifeDate +
+                ", remHandlingLifeMinCure=" + remHandlingLifeMinCure +
+                ", transactionSn=" + transactionSn +
+                '}';
+    }
 }

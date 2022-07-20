@@ -1,4 +1,4 @@
-// LINT_TAG 9C3948E0A4B3685AE1AEAC0320E2C651C1FAA195AED31B6A54FAA32C8ADB8265
+// LINT_TAG 85BC7B7C3AE5D80E368C5695DB5BE3A348D5A1702F1BCC3507395DE20913BCD4
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -585,7 +585,7 @@ public class SerialDAO extends BaseDAO {
 
     private List<String> autoGenerateSerialNumber(GItemMaster itemMasterForGeneration, int targetNumberOfSerials,
                                                   String workOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
-        logger.debug(String.format("Start 'autoGenerateSerialNumber' - WorkOrder : %s, PartNumber : %s, TargetNumberOfSerials : %d",
+        logger.error(String.format("Start 'autoGenerateSerialNumber' - WorkOrder : %s, PartNumber : %s, TargetNumberOfSerials : %d",
                 workOrder, itemMasterForGeneration.getPartNumber(), targetNumberOfSerials));
         List<String> serialList = new ArrayList<>();
         boolean removeStarting = false;
@@ -930,9 +930,9 @@ public class SerialDAO extends BaseDAO {
     }
 
     public void getUniqueSerials(Session session, List<String> serials, SerialNumberRangeRequestDTO requestDTO, Pattern specialPat, boolean isAutoGenerateSerial) {
-        logger.debug(String.format("Start 'getUniqueSerials' - StartingSerial : %s, EndingSerial : %s, SerialPattern : %s, PartNumber : %s, IsRemoveStarting : %b",
+        logger.error(String.format("Start 'getUniqueSerials' - StartingSerial : %s, EndingSerial : %s, SerialPattern : %s, PartNumber : %s, IsRemoveStarting : %b",
                 requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getSerialPattern(), requestDTO.getPartNumber(), isAutoGenerateSerial));
-        logger.debug(String.format("Before generate Serials List : %s", serials));
+        logger.error(String.format("Before generate Serials List : %s", serials));
         if ( isNullorEmpty( requestDTO.getSerialPattern() ) ) {
             List<String> tempSerials = getSerialNoPattern( requestDTO, session );
             serials.addAll(tempSerials);
@@ -940,7 +940,7 @@ public class SerialDAO extends BaseDAO {
             List<String> tempSerials = getSerialWithPattern( requestDTO, session );
             serials.addAll(tempSerials);
         }
-        logger.debug(String.format("After generate Serials List : %s", serials));
+        logger.error(String.format("After generate Serials List : %s", serials));
         // serial special char check
         if ( specialPat != null ) {
             List<String> res = checkSpecialCharacters( specialPat, serials );
@@ -950,11 +950,11 @@ public class SerialDAO extends BaseDAO {
                 }
             }
         }
-        logger.debug(String.format("After remove specialPat, Serials List : %s", serials));
+        logger.error(String.format("After remove specialPat, Serials List : %s", serials));
 
         if (serials.size() > 1 && requestDTO.isRemoveStarting()) {
             serials.remove(0);
-            logger.debug(String.format("After RemoveStarting, Serials List : %s", serials));
+            logger.error(String.format("After RemoveStarting, Serials List : %s", serials));
         }
 
         if ( isSuccessful && !"N".equals( requestDTO.getCheckDupPnSn() ) && !isNullorEmpty( requestDTO.getModuleType() ) ) {
@@ -967,7 +967,7 @@ public class SerialDAO extends BaseDAO {
                 requestDTO.setQuantity(duplicateSerials.size()+1);
 
                 serials.removeAll(duplicateSerials);
-                logger.debug(String.format("After remove duplicate, Serials List : %s", serials));
+                logger.error(String.format("After remove duplicate, Serials List : %s", serials));
                 List<String> newSerialsToReplace = new ArrayList<>();
 
                 isSuccessful = true;
@@ -976,7 +976,7 @@ public class SerialDAO extends BaseDAO {
                 messageText = "";
                 getUniqueSerials(session, newSerialsToReplace, requestDTO, specialPat, isAutoGenerateSerial);
                 serials.addAll(newSerialsToReplace);
-                logger.debug(String.format("After add newSerialsToReplace, Serials List : %s", serials));
+                logger.error(String.format("After add newSerialsToReplace, Serials List : %s", serials));
             }
 
         }
@@ -1218,7 +1218,7 @@ public class SerialDAO extends BaseDAO {
     }
 
     private List<String> getSerialNumbers ( String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange, SerialNumberRangeRequestDTO requestDTO, Session session ) {
-        logger.debug(String.format("Start 'getSerialNumbers' - StartingSn : %s, EndingSn : %s, Quantity : %d", startingSn, endingSn, quantity));
+        logger.error(String.format("Start 'getSerialNumbers' - StartingSn : %s, EndingSn : %s, Quantity : %d", startingSn, endingSn, quantity));
         List<String> response = new ArrayList<>();
         String nextSn = startingSn;
         String thisSn = "";
@@ -1273,7 +1273,7 @@ public class SerialDAO extends BaseDAO {
                 }
             }
         }
-        logger.debug(String.format("Generated serial numbers : %s, Quantity : %d", response, response.size()));
+        logger.error(String.format("Generated serial numbers : %s, Quantity : %d", response, response.size()));
         return response;
     }
 
