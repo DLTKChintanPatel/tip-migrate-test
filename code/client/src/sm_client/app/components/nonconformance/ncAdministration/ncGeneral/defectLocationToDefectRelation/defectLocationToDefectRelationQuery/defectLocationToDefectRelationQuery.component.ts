@@ -9,9 +9,12 @@ import {DefectLocationToDefectRelationDomain} from '../defectLocationToDefectRel
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-
+import lodash from 'lodash';
+import $log from 'hlog';
+import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
+import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 @Component({
 	selector: 'defect-location-to-defect-relation-query',
 	templateUrl: './defectLocationToDefectRelationQuery.html'
@@ -26,6 +29,7 @@ export class DefectLocationToDefectRelationQuery extends BaseComponentController
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent;
 
     constructor(defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService, dataService: DataService, 
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -47,11 +51,33 @@ export class DefectLocationToDefectRelationQuery extends BaseComponentController
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    queryDefectLocationData() {
+        let params: MdDefectLocationListRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "defectLocation": lodash.toUpper(this.domain.queryData.defectLocation),
+            "defectLocDesc":  this.domain.queryData.defectLocDesc,
+            "queryLbu":       this.domain.queryData.usingChildren
+        };
+        this.defectLocationToDefectRelationQueryService.getDefectLocationList(params)
+            .subscribe(data => {
+                $log.info('DefectLocationList: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = lodash.get(data, 'defectLocationList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+    
+    openDefectLocationFindForm() {
+        this.defectLocationFindFormComponent.showFindForm(false);
     }
 
+    defectLocationFindFormOkClicked(rows) {
+        this.domain.queryData.defectLocation = rows[0].defectLocation;
+        this.domain.queryData.defectLocDesc = rows[0].defectLocDesc;
+    }
 }

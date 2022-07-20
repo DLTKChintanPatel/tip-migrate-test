@@ -710,6 +710,7 @@ import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
 import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
 import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
 import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
+import { MdDefectLocationListRequestDTO } from './dto/mdDefectLocationListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2953,6 +2954,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
+    }
+
+    getNcDefectLocationList(params: MdDefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationListResponseDTO>('ncGeneral/getDefectLocationList', params);
     }
 }
 

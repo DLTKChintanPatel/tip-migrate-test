@@ -1,11 +1,35 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain"
+        [showActiveCheckBox]="false" (onQuery)="queryDefectLocationData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <!-- Add your query fields here -->
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12 has-feedback">
+                            <label class="wrap-lablel">{{vari[0].DEFECT_LOCATION}}</label>
+                            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.defectLocation" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', 'e8edf02cb1f8252a8beee994e7b91e8799b33c625c42a76f2327bf6f7ceb72a2:0')" >
+                            <span (click)="openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.queryData.defectLocDesc" autocomplete="off"  name="none"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e8edf02cb1f8252a8beee994e7b91e8799b33c625c42a76f2327bf6f7ceb72a2:1')"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     
 </tip-code-maintenance-query>
+
+<tip-defect-location-find-form [lang]="vari[0]" (onOkClicked)="defectLocationFindFormOkClicked($event)"></tip-defect-location-find-form>

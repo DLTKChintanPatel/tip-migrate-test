@@ -3,7 +3,7 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -14,14 +14,14 @@ export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes;
 @Injectable({
   providedIn: 'root',
 })
-export class DefectLocationToDefectRelationDomain extends EventQueueService<DefectLocationToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, DefectLocationToDefectRelationDomainEventTypes> {
+export class DefectLocationToDefectRelationDomain extends EventQueueService<DefectLocationToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (NcGeneralDefectLocationDataDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: NcGeneralDefectLocationDataDTO;
+    originalGridData: (NcGeneralDefectLocationDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -55,7 +55,9 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false
+            usingChildren: false,
+            defectLocation: null,
+            defectLocDesc: null,
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -84,15 +86,15 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: NcGeneralDefectLocationDataDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: NcGeneralDefectLocationDataDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: NcGeneralDefectLocationDataDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -162,7 +164,9 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
+            defectLocation: null,
+            defectLocDesc: null,
         };
     }
 
