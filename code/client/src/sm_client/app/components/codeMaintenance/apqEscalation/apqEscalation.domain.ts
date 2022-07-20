@@ -38,9 +38,7 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
         this.menuAccessKey = 'APQfrmApqEscalation1079';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.apqescalation", "RESULT");
-        this.tabInfoList[2].name =  CODE_MAINTENANCE_TABS.RESULT;
-        this.tabInfoList[2].url = "apqescalationresult"
+        this.tabInfoList = this.getDefaultTabInfoList("app.apqescalation", "RESULT");
         this.clear();
     }
 

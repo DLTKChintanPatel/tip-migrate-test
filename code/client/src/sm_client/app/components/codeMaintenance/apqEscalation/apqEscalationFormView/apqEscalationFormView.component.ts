@@ -12,7 +12,6 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import loginIdFindFormComponent from '../../../common/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
@@ -58,8 +57,8 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     }
 
     saveData() {
-
-       this.validateEscalationId().then(() => {
+       this.validateEscalationId().then((isResolved: boolean) => {
+          if(isResolved) {
             this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
             let params = {
                 "apqRecord":      this.record,
@@ -78,18 +77,15 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                     } else {
                          this.domain.setOriginalGridData(data.apqList);
                          this.domain.setCurrentGridResults(data.apqList);
-                         this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
                          this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                          this.domain.clearFlags()
                     }
                 });
+          }
         });
-     
     }
   
-    filterBy(record: ApqRecord, item: ApqRecord) {
-        return item.apqsn == record.apqsn;
-    }    
+  
 
     openLoginIdFindForm() {
       if(!this.readOnly){
@@ -112,26 +108,27 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     }
 
     validateEscalationId() {
-
-        if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
-            let params = {
-                "loginId":      this.record.lastEscLoginid,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.apqEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
-                if ( data.message ) {
-                    if ( data.message.includes( "INVALID" ) ) {
-                        let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                        return Promise.reject();
+        return new Promise<boolean>((resolve) => {
+            if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
+                let params = {
+                    "loginId":      this.record.lastEscLoginid,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.apqEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
+                    if ( data.message ) {
+                        if ( data.message.includes( "INVALID" ) ) {
+                            let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                            resolve(false);
+                        }
+                    } else {
+                        resolve(true);
                     }
-                } else {
-                    return Promise.resolve();
-                }
-            } );
-        } else {
-               return Promise.resolve();
-        }
+                } );
+            } else {
+                   resolve(true);
+            }
+        })
     }
 
     drilldownEscalationId () {
@@ -159,7 +156,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
         return true;
     }
 
-    recordChanged(record: any) {
+    recordChanged(record: ApqRecord) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
