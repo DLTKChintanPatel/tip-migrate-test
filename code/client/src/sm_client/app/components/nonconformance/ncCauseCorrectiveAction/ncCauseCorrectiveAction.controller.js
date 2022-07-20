@@ -1,4 +1,4 @@
-// LINT_TAG CCEB2EC5FE736BE6AD2E5D5EB2CCF7E4E57C9C800EBD46B0C9D482DF83D0DEB2
+// LINT_TAG FD01DE7AD209F333DD2B8CFE4E326E6A4579BA0B8DE25D73E0C4B2A428DD4DB7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1109,7 +1109,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params = {
@@ -1175,15 +1176,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if ( !userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser) {
                         this.setScreenViewOnly(canEditThisStatus);
-                    } else if (this.userData.restrictSupplier) {
-                        this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                            this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                            if (!isValid) {
-                                this.setScreenViewOnly(canEditThisStatus);
-                            }
-                        });
                     }
                 }
 
@@ -1231,7 +1225,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
@@ -1257,7 +1251,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             setTimeout(() => this.enableDisableFields(), 0);
         }
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.domain.setProcessEnabled(false);
+            } else if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA' ) {
                 this.domain.setProcessEnabled( false );
@@ -1543,7 +1539,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     cancleDisable() {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ;
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V'
+            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 
