@@ -12,9 +12,22 @@ export class DefectLocationToDefectRelationListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
-           
+          {
+            "alignment": 'center',
+            "dataField": 'defectLocation',
+            "caption":   lang["DEFECT_LOCATION"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'defectLocDesc',
+              "caption":   lang["DESCRIPTION"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'businessUnit',
+              "caption":   lang["BUSINESS_UNIT"]
+          }
         ]
         return columns;
     }
