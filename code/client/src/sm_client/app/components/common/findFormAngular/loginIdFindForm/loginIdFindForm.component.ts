@@ -13,6 +13,7 @@ import {FindFormLoginIdRequestDTO} from "../../../../common/dataservice/dto/find
 import BaseComponentController from "../../../baseComponent.controller";
 import {UIRouter} from "@uirouter/angular";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
   selector: 'tip-login-id-find-form',
@@ -21,7 +22,7 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 
 export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -29,7 +30,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<FindFormLoginIdDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown : TipInfoDrilldownComponent;
@@ -225,3 +226,5 @@ type FindFormDataType = {
     securityGroup?: string;
     departmentNumber?: string;
 }
+
+export type LoginIdFindFormEvent = FindFormLoginIdDTO[];

@@ -452,6 +452,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CH Void Complaint
   CH_VOID_COMPLAINT_GRID_CONTAINER = 'chVoidComplaintListGridContainer',
   CH_VOID_COMPLAINT_GRID_GENERIC_NAME = 'chVoidComplaintListGridGenericName',
+  // CM Void Grid
+  CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
+  CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

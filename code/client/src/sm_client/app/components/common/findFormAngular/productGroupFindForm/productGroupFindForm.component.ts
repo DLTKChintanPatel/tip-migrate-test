@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormProductGroupRequestDTO } from '../../../../common/dataservice/dto/findFormProductGroupRequestDTO.model';
+import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 
 @Component({
   selector: 'tip-product-group-find-form',
@@ -17,7 +18,7 @@ import { FindFormProductGroupRequestDTO } from '../../../../common/dataservice/d
 
 export class ProductGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ProductGroupFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -25,7 +26,7 @@ export class ProductGroupFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<ChProductGroup> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -129,3 +130,5 @@ type FindFormDataType = {
     description?: string;
     productGroup?: string;
 }
+
+export type ProductGroupFindFormEvent = ChProductGroup[]

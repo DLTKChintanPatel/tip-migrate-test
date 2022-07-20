@@ -104,7 +104,7 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        //this.assignUILayoutDataSources(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
     setMemoAndAttachment() {

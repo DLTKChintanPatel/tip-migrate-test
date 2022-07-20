@@ -1,0 +1,22 @@
+<div class="reorder-panel close-panel white-bg show-on-top" [ngClass]="{'close-panel': showPanel == true}">
+    <div class="admin-drawer-container" style="height:100%">
+        <a class="reorder-handle" (click)="onClickAnchor()" id="openCloseAdminPaneAnchor">
+            <i class="close-ico glyphicon glyphicon-chevron-right"></i>
+            <i class="open-ico glyphicon glyphicon-chevron-left"></i>
+        </a>
+        <tip-ui-sortable
+            className="tipitem"
+            [connectWith]="connectWith"
+            [(list)]="elementsArray"
+            (listChange)="elementsArrayChange.emit($event)"
+            [options]="sortableOptions"
+            style="padding:10px; height: inherit;"
+            [hidden]="!isVisible">
+            <div class="form-group col-md-12 tip-ui-sortable-item" *ngFor="let element of elementsArray">
+                <tip-qa-ui [element]="element" [lang]="lang"></tip-qa-ui>
+            </div>
+            <div style="clear:both"></div>
+        </tip-ui-sortable>
+    </div>
+    
+</div>
