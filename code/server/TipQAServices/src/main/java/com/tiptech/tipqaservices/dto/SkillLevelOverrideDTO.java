@@ -24,6 +24,8 @@ public class SkillLevelOverrideDTO {
     private String businessUnit;
     private String comments;
 
+    private String module;
+
     public String getModLinkFrom() {
         return modLinkFrom;
     }
@@ -103,7 +105,15 @@ public class SkillLevelOverrideDTO {
     public void setComments(String comments) {
         this.comments = comments;
     }
-    
+
+    public String getModule() {
+        return module;
+    }
+
+    public void setModule(String module) {
+        this.module = module;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getModLinkPk() == null || StringHelper.isNullorEmpty(this.getWhoApproved()) || StringHelper.isNullorEmpty(this.getOverriddenFor()) ) {
