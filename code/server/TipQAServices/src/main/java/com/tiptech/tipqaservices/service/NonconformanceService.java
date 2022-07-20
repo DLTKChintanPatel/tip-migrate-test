@@ -7862,10 +7862,11 @@ public class NonconformanceService {
     public NonconformListResponseDTO getNonconformList(NonconformListRequestDTO req){
         NonconformListResponseDTO response = new NonconformListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
- 
-        List<NcSerialMaster> serialMasterList = nonconformanceDAO.getNcPerSerials(req.getSerialNumber(), businessUnits);
+        GItemMaster part = getItemMaster(req.getPartNumber(), req.getBusinessUnit());
+        String partNumber = !isNull(part) && "P".equals(part.getSerialNumberUniqueness()) ? part.getPartNumber() : null;
+        List<NcSerialList> serialMasterList = nonconformanceDAO.getNcSerialList(businessUnits, partNumber, req.getSerialNumber());
         List<Long> ncsnList = new ArrayList<>();
-        for (NcSerialMaster serialMasterList1 : serialMasterList) {
+        for (NcSerialList serialMasterList1 : serialMasterList) {
             ncsnList.add(serialMasterList1.getNcsn());
         }
         if(ncsnList.size() > 0){

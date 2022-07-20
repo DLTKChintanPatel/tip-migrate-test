@@ -635,6 +635,7 @@ public class ShopFloorController {
             response = shopFloorService.updateWoOperationStepBasedOnCompletionQty(req);
         } catch (Exception e) {
             System.out.println(req.toString());
+            logger.error("Request Object Causing Error: " + req.toString());
             logger.error(e.getMessage(), e);
             response = new WoOperationStepCompletionQtyUpdateResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());

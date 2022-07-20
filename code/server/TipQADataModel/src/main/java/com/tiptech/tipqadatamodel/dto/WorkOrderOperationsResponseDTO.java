@@ -801,4 +801,87 @@ public class WorkOrderOperationsResponseDTO {
     public void setGWorkOrderPk(Long GWorkOrderPk) {
         this.GWorkOrderPk = GWorkOrderPk;
     }
+
+    @Override
+    public String toString() {
+        return "WorkOrderOperationsResponseDTO{" +
+                "GWorkOrderPk=" + GWorkOrderPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", stepSn=" + stepSn +
+                ", groupId=" + groupId +
+                ", routeRev=" + routeRev +
+                ", operationCode='" + operationCode + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", altOperation='" + altOperation + '\'' +
+                ", operationHours=" + operationHours +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", deptCode='" + deptCode + '\'' +
+                ", reworkType='" + reworkType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", toolNum='" + toolNum + '\'' +
+                ", priorityOverrideType='" + priorityOverrideType + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", whoModifiedStep='" + whoModifiedStep + '\'' +
+                ", dateModifiedStep=" + dateModifiedStep +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostItemid=" + hostItemid +
+                ", stepOrderSub=" + stepOrderSub +
+                ", fromHost='" + fromHost + '\'' +
+                ", reworkStep='" + reworkStep + '\'' +
+                ", stepOrderMtsn=" + stepOrderMtsn +
+                ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", qtyAccepted=" + qtyAccepted +
+                ", qtyScrap=" + qtyScrap +
+                ", qtyNcr=" + qtyNcr +
+                ", qtyMfg=" + qtyMfg +
+                ", GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk +
+                ", opcodeRevision=" + opcodeRevision +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", operationDesc='" + operationDesc + '\'' +
+                ", workOrderQty=" + workOrderQty +
+                ", ipCompletedQty=" + ipCompletedQty +
+                ", prevFailedCount=" + prevFailedCount +
+                ", openNcCount=" + openNcCount +
+                ", closedNcCount=" + closedNcCount +
+                ", openFailchainNcCount=" + openFailchainNcCount +
+                ", ncFlagCount=" + ncFlagCount +
+                ", ncClosedFlagCount=" + ncClosedFlagCount +
+                ", reqSfeWitness='" + reqSfeWitness + '\'' +
+                ", GOperationPk=" + GOperationPk +
+                ", customDataSegments=" + customDataSegments +
+                ", minStepSn=" + minStepSn +
+                ", preventIfPriorIncomplete='" + preventIfPriorIncomplete + '\'' +
+                ", reqToolUsage='" + reqToolUsage + '\'' +
+                ", minToolsRequired=" + minToolsRequired +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", allowProcessPreReleaseTcm='" + allowProcessPreReleaseTcm + '\'' +
+                ", allowGroupOpCompletion='" + allowGroupOpCompletion + '\'' +
+                ", availableQuantity=" + availableQuantity +
+                ", associatedToGroup=" + associatedToGroup +
+                ", alternateGrp=" + alternateGrp +
+                ", commonOperation='" + commonOperation + '\'' +
+                ", cloneAssociatedSpecInst='" + cloneAssociatedSpecInst + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", GOperationHistPk=" + GOperationHistPk +
+                ", operator='" + operator + '\'' +
+                ", coolerExpirationDate=" + coolerExpirationDate +
+                ", remainingCoolerMinutes=" + remainingCoolerMinutes +
+                ", inventoryItemNumber='" + inventoryItemNumber + '\'' +
+                ", shelfLifeExpirationDate=" + shelfLifeExpirationDate +
+                ", shelfLifeWipExpirationDate=" + shelfLifeWipExpirationDate +
+                ", roomTemperatureExpirationDate=" + roomTemperatureExpirationDate +
+                ", imMaterialAllocationPk=" + imMaterialAllocationPk +
+                '}';
+    }
 }
