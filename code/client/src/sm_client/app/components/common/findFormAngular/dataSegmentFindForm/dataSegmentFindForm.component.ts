@@ -18,7 +18,7 @@ import { isNullOrEmpty } from './../../../../utils/objectUtils';
 })
 export class DataSegmentFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<CustomElementDTO[]>();
+    @Output() onOkClicked= new EventEmitter<DataSegmentFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: DataSegmentFindFormType;
     userData: any;
@@ -435,3 +435,5 @@ type Modules = {
     OperationCode?: boolean;
     SpecificInstruction?: boolean;
 }
+
+export type DataSegmentFindFormEvent = CustomElementDTO[]

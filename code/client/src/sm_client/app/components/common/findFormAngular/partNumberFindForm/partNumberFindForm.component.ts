@@ -18,12 +18,12 @@ import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.m
 
 export class PartNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GItemMaster[]>();
+    @Output() onOkClicked= new EventEmitter<PartNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     params: any = {};
-    partNumberMRUValues: string[];
-    commodityCodeMRUValues: string[];
+    partNumberMRUValues: string[] = [];
+    commodityCodeMRUValues: string[] = [];
     disableTraceBySerialNumber: boolean;
     disableIntervalControlledItem: boolean;
     disableAvailableForMtbf: boolean;
@@ -35,6 +35,7 @@ export class PartNumberFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    auxillaryDataLoaded = false;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
@@ -42,12 +43,18 @@ export class PartNumberFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
     }
 
     ngOnInit(): void {
         this.prepareGridInfo()
+    }
+
+    loadAuxillaryData() {
+        if(this.auxillaryDataLoaded) {
+            this.auxillaryDataLoaded = true;
+            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+            this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        }
     }
 
     prepareGridInfo() {
@@ -243,6 +250,7 @@ export class PartNumberFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean, params?: any) {
         this.clearFields();
+        this.loadAuxillaryData();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};
@@ -297,3 +305,5 @@ type FindFormDataType = {
     intervalControlledItem?: boolean;
     availableForMtbf?: boolean;
 }
+
+export type PartNumberFindFormEvent = GItemMaster[];
