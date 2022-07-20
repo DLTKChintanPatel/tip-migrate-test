@@ -228,7 +228,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         let params = {
                             "value":     this.selectedCriteria.critCode,
                             "valueSn":   this.selectedCriteria.gtCalResultPk,
-                            "valueType": "gtCriteria"
+                            "valueType": "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module": "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -255,7 +257,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 let params = {
                                     "value":     this.selectedCriteria.critCode,
                                     "valueSn":   this.selectedCriteria.gtCalResultPk,
-                                    "valueType": "gtCriteria"
+                                    "valueType": "gtCriteria",
+                                    "modLinkFrom": "GT_CAL_RESULT",
+                                    "module": "GT"
                                 };
                                 this.validationData = this.selectedCriteria;
                                 this.checkSkillValidation(params);
@@ -272,7 +276,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         let params = {
                             "value":     this.selectedCriteria.critCode,
                             "valueSn":   this.selectedCriteria.gtCalResultPk,
-                            "valueType": "gtCriteria"
+                            "valueType": "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module": "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -371,7 +377,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                     let params = {
                                         "value":     e.row.data.critCode,
                                         "valueSn":   e.row.data.gtCalResultPk,
-                                        "valueType": "gtCriteria"
+                                        "valueType": "gtCriteria",
+                                        "modLinkFrom": "GT_CAL_RESULT",
+                                        "module": "GT"
                                     };
                                     self.validationData = e.row.data;
                                     self.checkSkillValidation(params);
@@ -479,7 +487,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.gtCalResultPk,
-                                    "valueType": "gtCriteria"
+                                    "valueType": "gtCriteria",
+                                    "modLinkFrom": "GT_CAL_RESULT",
+                                    "module": "GT"
                                 };
                                 self.validationData = e.row.data;
                                 self.checkSkillValidation(params);
