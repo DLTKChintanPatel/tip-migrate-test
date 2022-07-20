@@ -7,7 +7,6 @@ import {UIRouter} from '@uirouter/angular';
 import { DefectLocationToDefectRelationQueryService } from './defectLocationToDefectRelationQuery.service';
 import {DefectLocationToDefectRelationDomain} from '../defectLocationToDefectRelation.domain';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -15,11 +14,13 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
 import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
+import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
+import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
 @Component({
 	selector: 'defect-location-to-defect-relation-query',
 	templateUrl: './defectLocationToDefectRelationQuery.html'
   })
-export class DefectLocationToDefectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService;
     dataService: DataService;
     vari: any[];
@@ -32,9 +33,10 @@ export class DefectLocationToDefectRelationQuery extends BaseComponentController
     @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent;
 
     constructor(defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService, dataService: DataService, 
-        defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationToDefectRelationQuery", dataService, uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
-        
+        defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
+        super("defectLocationToDefectRelationQuery", defectLocationToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
         this.defectLocationToDefectRelationQueryService = defectLocationToDefectRelationQueryService;
         this.dataService = dataService;
         this.domain = defectLocationToDefectRelationDomain;

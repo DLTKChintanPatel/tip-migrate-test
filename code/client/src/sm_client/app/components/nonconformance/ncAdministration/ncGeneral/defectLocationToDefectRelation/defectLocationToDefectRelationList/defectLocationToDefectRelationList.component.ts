@@ -7,30 +7,37 @@ import { DefectLocationToDefectRelationListService } from './defectLocationToDef
 import {DefectLocationToDefectRelationDomain, DefectLocationToDefectRelationDomainEventTypes} from '../defectLocationToDefectRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
+import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
+import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 
 @Component({
 	selector: 'defect-location-to-defect-relation-list',
 	templateUrl: './defectLocationToDefectRelationList.html'
   })
-export class DefectLocationToDefectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
     domain: DefectLocationToDefectRelationDomain;
     dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralDefectLocationDataDTO> = {};
+    messageDialogBoxService: MessageDialogBoxService;
+
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService, dataService: DataService,
-        defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationToDefectRelationList", dataService, uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+        defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, uiRouter : UIRouter,
+        tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, 
+        defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
+        super("defectLocationToDefectRelationList", defectLocationToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+
 
         this.defectLocationToDefectRelationListService = defectLocationToDefectRelationListService;
 

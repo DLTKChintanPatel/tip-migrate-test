@@ -7,16 +7,16 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import {DefectLocationToDefectRelationService} from './defectLocationToDefectRelation.service';
 import {DefectLocationToDefectRelationDomain} from './defectLocationToDefectRelation.domain';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DefectLocationToDefectRelationCommonController } from './defectLocationToDefectRelationCommon.controller';
 
 @Component({
 	selector: 'defect-location-to-defect-relation',
     templateUrl: './defectLocationToDefectRelation.html'
   })
-export class DefectLocationToDefectRelation extends BaseComponentController implements OnInit, OnDestroy{
+export class DefectLocationToDefectRelation extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy{
     defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
     dataService: DataService;
     vari: any[];
@@ -28,8 +28,8 @@ export class DefectLocationToDefectRelation extends BaseComponentController impl
     constructor(defectLocationToDefectRelationService: DefectLocationToDefectRelationService, dataService: DataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationToDefectRelation", dataService, uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
-
+        super("defectLocationToDefectRelation", defectLocationToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
         this.domain = defectLocationToDefectRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
