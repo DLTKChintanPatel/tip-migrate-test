@@ -695,6 +695,11 @@ import { ValidationAssignToDataResponseDTO} from './dto/validationAssignToDataRe
 import { SaveApqEscalationDataRequestDTO } from './dto/saveApqEscalationDataRequestDTO.model';
 import { ApqListForEscResponseDTO } from './dto/apqListForEscResponseDTO.model';
 import { ApqListEscalationRequestDTO } from './dto/ApqListEscalationRequestDTO.model';
+import { AuditCommonCriteriaUpdateRequestDTO } from './dto/auditCommonCriteriaUpdateRequestDTO.model';
+import { AuditCommonCriteriaUpdateResponseDTO } from './dto/auditCommonCriteriaUpdateResponseDTO.model';
+import { GetAuditCommonCriteriaListRequestDTO } from './dto/getAuditCommonCriteriaListRequestDTO.model';
+import { GetAuditCommonCriteriaListResponseDTO } from './dto/getAuditCommonCriteriaListResponseDTO.model';
+import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2898,6 +2903,17 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ApqTypeListResponseDTO>('apq/getApqTypeListForEscApq', params);
     }
 
+    updateAmCommonCriteria(params: AuditCommonCriteriaUpdateRequestDTO) {
+        return this.doPut<AuditCommonCriteriaUpdateResponseDTO>('audit/updateAmCommonCriteria', params);
+    }
+
+    findCommonCritForAudit(params: GetAuditCommonCriteriaListRequestDTO) {
+        return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaList', params);
+    }
+
+    getAmCriteriaDropDownInfo(params?: any) {
+        return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
+    }
 
 }
 

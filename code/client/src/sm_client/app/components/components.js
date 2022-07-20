@@ -1,4 +1,4 @@
-// LINT_TAG 36A625A09D1C72B2325AF248AAFAC8BEA7FA06F66F20FDA37ADEED9F1A89DBA4
+// LINT_TAG 1F2DAEFE1545898E893ABA1BBC38B677A43C970A5BE1B2AFF7A2C074FB27827C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -280,7 +280,7 @@ export default angular.module('app.components', [
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
     //'app.assetstatus',
-    'app.amcommoncriteria',
+    // 'app.amcommoncriteria',
     'app.amspecificcriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',

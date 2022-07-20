@@ -59,9 +59,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
 
     saveData() {
 
-        let deffered = $.Deferred();
-        this.validateEscalationId(deffered);
-        deffered.then(() => {
+       this.validateEscalationId().then(() => {
             this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
             let params = {
                 "apqRecord":      this.record,
@@ -88,17 +86,10 @@ export class ApqEscalationFormView extends BaseComponentController implements On
         });
      
     }
-
-
   
     filterBy(record: ApqRecord, item: ApqRecord) {
         return item.apqsn == record.apqsn;
-    }
-
-
-    
-
-    //Find Result Start
+    }    
 
     openLoginIdFindForm() {
       if(!this.readOnly){
@@ -113,15 +104,15 @@ export class ApqEscalationFormView extends BaseComponentController implements On
             this.codeMaintenanceFormViewComponent.valueChanged();
         }
     }
-    // //Find Result End
-
+   
     setNextEscDate(date) {
         this.record.nextEscDate = date;
         this.codeMaintenanceFormViewComponent.valueChanged();
 
     }
 
-    validateEscalationId(deffered) {
+    validateEscalationId() {
+
         if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
             let params = {
                 "loginId":      this.record.lastEscLoginid,
@@ -132,14 +123,14 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                     if ( data.message.includes( "INVALID" ) ) {
                         let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                        deffered.reject();
+                        return Promise.reject();
                     }
                 } else {
-                    deffered.resolve();
+                    return Promise.resolve();
                 }
             } );
         } else {
-            deffered.resolve();
+               return Promise.resolve();
         }
     }
 

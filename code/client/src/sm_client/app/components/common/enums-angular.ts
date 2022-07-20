@@ -430,9 +430,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
 
     
-   //APQ Escalation Grid
+   //APQ > Escalation Grid
     APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
     APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+
+     // AM > Common Criteria
+     AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
+     AM_COMMON_CRITERIA_GRID_GENERIC_NAME = "amCommonCriteriaList",
 
 }
 

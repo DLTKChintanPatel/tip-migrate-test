@@ -19,7 +19,7 @@ import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.com
 export class LocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    @Output() onCancelClicked= new EventEmitter<any>();
+    @Output() onCancelClicked= new EventEmitter();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;

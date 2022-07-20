@@ -19,6 +19,7 @@ import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
+import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 
 
 
@@ -43,6 +44,7 @@ import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalati
  FmeEscalationModule,
     AmEscalationModule,
     ApqEscalationModule,
+    AmCommonCriteriaModule,
   ],
   entryComponents: []
 })
