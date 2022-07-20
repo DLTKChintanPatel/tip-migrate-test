@@ -67,18 +67,12 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-    }
-
 
     initializeUi() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
 

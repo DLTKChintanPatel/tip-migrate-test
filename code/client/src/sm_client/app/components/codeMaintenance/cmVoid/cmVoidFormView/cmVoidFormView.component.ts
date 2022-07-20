@@ -101,11 +101,10 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        //this.assignUILayoutDataSources(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
     setMemoAndAttachment() {
-        //this.getCommentsMemoText();
         this.getVoidAttachmentSetting();
     }
 
@@ -325,7 +324,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     changeSelectedRow() {
         if ( this.domain ) {
             this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            //this.assignUILayoutDataSources(this.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView)
         } else {
             this.query = {};
         }
@@ -354,33 +353,12 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         });
     }
 
-    // getEditorConfig() {
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 350;
-    //     editorConfig.readOnly = 'false';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'query.voidComment',
-    //         "readOnly": 'false',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
-            // let instance = e.component;
-            // let quillInstane = instance.getQuillInstance();
-            // quillInstane.on('text-change', (delta, oldDelta, source) => {
-            //     if (source == 'user') {
-            //         if (!this.memoLoading) {
-            //             this.commentsUpdated();
-            //         }
-            //     }
-            // });
-        }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+        }
     }
 
     navigateToPage(pageName, params, reloadPage) {
@@ -392,3 +370,4 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         }
     }
 }
+
