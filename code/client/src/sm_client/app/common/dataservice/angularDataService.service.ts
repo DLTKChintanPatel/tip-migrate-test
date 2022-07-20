@@ -714,6 +714,10 @@ import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
 import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
 import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
 
+import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO.model';
+import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
+import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from './dto/itemMasterResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2963,6 +2967,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     voidCm(params: CmVoidRequestDTO) {
         return this.doPut<ResultDTO>('cm/voidCmDocument', params);
+    }
+
+    getItemMasterList(params: GetItemMasterQueryRequestDTO, hideLoadPanel?) {
+        return this.doPut<GetItemMasterQueryResponseDTO>('itemMaster/getItemMasterList', params, hideLoadPanel);
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
+        return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 }
 
