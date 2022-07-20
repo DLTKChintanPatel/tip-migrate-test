@@ -447,6 +447,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CA Task Plan Grid
   CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
   CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
+
+  // MD > Defect Location To Defect Grid 
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_CONTAINER = "defectLocationToDefectRelationGridContainer",
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridContainerGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
