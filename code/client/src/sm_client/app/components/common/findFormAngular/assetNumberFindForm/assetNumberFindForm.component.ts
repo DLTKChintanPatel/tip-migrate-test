@@ -19,6 +19,7 @@ import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
@@ -94,7 +95,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.clearObject = {
             "stockRoomList" : this.clearObject?.stockRoomList || null,
             "gtype": this.clearObject?.gtype || null,
-            "stockRoom": this.clearObject?.gtype || null
+            "stockRoom": this.clearObject?.stockRoom || null
         }
         this.toggleBtn = 1;
         this.selectedRows = [];
@@ -427,8 +428,14 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.findFormComponent.hideFindForm();
     }
 
+    checkBoxToggled(event : any) : void {
+        triStateCheckBoxToggled(event);
+    }
+
     clearFields() {
-        this.findFormData = {};
+        this.findFormData = {
+            ...this.clearObject
+        };
         this.selectAllOpenStatus();
     }
 
@@ -460,6 +467,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.fixedStatusList = fixedStatusList;
         this.isToolRecording = isToolRecording;
         this.initialize();
+        this.clearFields();
     }
 
     isOkDisable() {

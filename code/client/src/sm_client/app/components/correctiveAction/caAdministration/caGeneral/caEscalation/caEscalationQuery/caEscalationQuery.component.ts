@@ -5,7 +5,6 @@ import {UIRouter} from '@uirouter/angular';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
 import {CaEscalationDomain} from '../caEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -13,7 +12,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
 import { CaType } from './../../../../../../common/dataservice/domain/caType.model';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
 
 @Component({

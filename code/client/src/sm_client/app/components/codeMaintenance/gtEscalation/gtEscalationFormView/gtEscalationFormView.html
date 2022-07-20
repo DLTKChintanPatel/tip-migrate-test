@@ -1,0 +1,103 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.toolNum" readonly
+                            name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
+                        <input type="date" class="form-control" [(ngModel)]="record.escCalibDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        [disabled]="readOnly" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].LAST_CALIBRATION_ESCALATION_ID}}</label>
+                        <div class="col-sm-12 input-group add-on has-feedback">
+                            <input type="text" class="form-control" [(ngModel)]="record.escCalibLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escCalibLoginid)"
+                                [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Calibration_Escalation_ID')">
+                            <span (click)="openLoginIdFindForm('CalibId')" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationLoginId(record.escCalibLoginid)">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
+                        <input type="date" class="form-control" [(ngModel)]="record.escTransDate" name="none" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label class="wrap-lablel">{{vari[0].LAST_TRANSACTION_ESCALATION_ID}}</label>
+                        <div class="col-sm-12 input-group add-on has-feedback">
+                            <input type="text" class="form-control" [(ngModel)]="record.escTransLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escTransLoginid)"
+                                [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID')">
+                            <span (click)="openLoginIdFindForm('Trans')" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationLoginId(record.escTransLoginid)">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="white-bk">
+        <fieldset class="scheduler-border form-group">
+            <legend class="scheduler-border">{{vari[0].PREVENTIVE_MAINTENANCE}}</legend>
+            <div class="row">
+                <div class="col-xs-12">
+                    <tip-grid-angular 
+                        [gridContainer]="preventiveMaintenanceGridContainer"
+                        [gridConfig]="preventiveMaintenanceGridConfig"
+                        [results]="gtPreventiveMaintenanceGridData"
+                        [stateGenericName]="preventiveMaintenanceGridGenericName"
+                        [gridHelper]="preventiveMaintenanceGridHelper"
+                        [templates]="[
+                            {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                            {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
+                        ]"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+</tip-code-maintenance-form-view>
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm('PM', options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="currentSelectedRecord.escPmLoginid" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!readOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm('PM', options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="findFormOkClicked($event)"></tip-login-id-find-form>
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>

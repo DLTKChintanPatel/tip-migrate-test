@@ -718,6 +718,12 @@ import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO
 import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
 import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
 import { ItemMasterResponseDTO } from './dto/itemMasterResponseDTO.model';
+import { GtEscalationResponseDTO } from './dto/gtEscalationResponseDTO.model';
+import { GtListEscalationRequestDTO } from './dto/gtListEscalationRequestDTO.model';
+import { GtMasterResponseListDTO } from './dto/gtMasterResponseListDTO.model';
+import { GtPreventMaintenanceRequestDTO } from './dto/gtPreventMaintenanceRequestDTO.model';
+import { GtPreventMaintenanceResponseListDTO } from './dto/gtPreventMaintenanceResponseListDTO.model';
+import { SaveGtEscalationDataRequestDTO } from './dto/saveGtEscalationDataRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2975,6 +2981,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
         return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
+    }
+
+    getGtEscalationResultList(params: GtListEscalationRequestDTO) {
+        return this.doPut<GtMasterResponseListDTO>("gt/getGtListForEsc", params);
+    }
+
+    getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
+    }
+
+    saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
+        return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
     }
 }
 

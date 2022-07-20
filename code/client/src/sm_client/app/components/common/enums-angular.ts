@@ -450,6 +450,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Void Grid
   CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
   CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
+
+  // GT Escalation Grid
+  GT_ESCALATION_GRID_CONTAINER = "gtEscalationGridContainer",
+  GT_ESCALATION_GRID_GENERIC_NAME = "gtEscalationGridGenericName",
+
+  // GT Preventive Maintenance grid
+  GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = "gtPreventiveMaintenanceGridContainer",
+  GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME = "gtPreventiveMaintenanceGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
