@@ -4487,8 +4487,17 @@ class DataService {
         return this.doPut('saveSkillOverride', params);
     }
 
+    checkSkillOverride(params) {
+        return this.doPut('skillValidation/checkSkillOverride', params);
+    }
+
+
     supervisorAuthenticate(params) {
         return this.doPut('sf/supervisorValidate', params);
+    }
+
+    supervisorAuthenticateForSamlUsers(params) {
+        return this.doPut('sf/supervisorValidateForSamlUsers', params);
     }
 
     loginAuthenticate(params) {

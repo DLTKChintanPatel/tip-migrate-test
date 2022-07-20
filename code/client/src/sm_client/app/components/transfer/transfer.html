@@ -238,3 +238,43 @@
         </div>
     </div>
 </div>
+
+
+<!-- General warning model -->
+<div class="modal" id="generalWarnOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Skill Level Warning Modal -->
+<div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.authenticateWarningMessage }}</span></div>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-change="vm.updateResultText()" ng-class="{'required-field': vm.drawRedBorder}"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.skillLevelResultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelClickedFromSkillLevelWarnModal()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performOverride()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

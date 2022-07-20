@@ -693,7 +693,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let params = {
                         "value":     this.domain.currentSelectedRICriteria.critCode,
                         "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
-                        "valueType": "riCriteria"
+                        "valueType": "riCriteria",
+                        "modLinkFrom": "RI_RESULT",
+                        "module": "RI"
                     };
                     this.validationData = this.domain.currentSelectedRICriteria;
                     self.checkSkillValidation(params);
@@ -744,7 +746,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     let params = {
                                         "value":     e.row.data.critCode,
                                         "valueSn":   e.row.data.riResultPk,
-                                        "valueType": "riCriteria"
+                                        "valueType": "riCriteria",
+                                        "modLinkFrom": "RI_RESULT",
+                                        "module": "RI"
                                     };
                                     self.validationData = e.row.data;
                                     self.checkSkillValidation(params);
@@ -895,7 +899,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.riResultPk,
-                                    "valueType": "riCriteria"
+                                    "valueType": "riCriteria",
+                                    "modLinkFrom": "RI_RESULT",
+                                    "module": "RI"
                                 };
                                 self.validationData = e.row.data;
                                 self.checkSkillValidation(params);
@@ -947,7 +953,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             let params = {
                                 "value":     e.data.critCode,
                                 "valueSn":   e.data.riResultPk,
-                                "valueType": "riCriteria"
+                                "valueType": "riCriteria",
+                                "modLinkFrom": "RI_RESULT",
+                                "module": "RI"
                             };
                             this.validationData = e.data;
                             self.checkSkillValidation(params);
@@ -1081,7 +1089,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let params = {
                         "value":     selectedRowsData[0].critCode,
                         "valueSn":   selectedRowsData[0].riResultPk,
-                        "valueType": "riCriteria"
+                        "valueType": "riCriteria",
+                        "modLinkFrom": "RI_RESULT",
+                        "module": "RI"
                     };
                     this.validationData = selectedRowsData[0];
                     this.checkSkillValidation(params);
@@ -1120,7 +1130,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     let params = {
                                         "value":     selectedRowsData[0].critCode,
                                         "valueSn":   selectedRowsData[0].riResultPk,
-                                        "valueType": "riCriteria"
+                                        "valueType": "riCriteria",
+                                        "modLinkFrom": "RI_RESULT",
+                                        "module": "RI"
                                     };
                                     this.validationData = selectedRowsData[0];
                                     this.checkSkillValidation(params);
