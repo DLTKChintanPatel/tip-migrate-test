@@ -21,6 +21,7 @@ import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
 import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
+import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
 
 
 @NgModule({
@@ -46,6 +47,7 @@ import { ContractToLocationRelationModule } from "./nonconformance/ncAdministrat
     ApqEscalationModule,
     CaEscalationModule,
     ContractToLocationRelationModule,
+    CmVoidModule,
   ],
   entryComponents: []
 })

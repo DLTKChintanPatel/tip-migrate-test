@@ -710,6 +710,9 @@ import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
 import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
 import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
 import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
+import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
+import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
+import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2953,6 +2956,13 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
+    }
+    getCmVoidList(params: CmVoidListRequestDTO) {
+        return this.doPut<CmVoidListResponseDTO>('cm/getCmVoidList', params);
+    }
+
+    voidCm(params: CmVoidRequestDTO) {
+        return this.doPut<ResultDTO>('cm/voidCmDocument', params);
     }
 }
 
