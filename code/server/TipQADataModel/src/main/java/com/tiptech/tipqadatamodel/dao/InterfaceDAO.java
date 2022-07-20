@@ -1,4 +1,4 @@
-// LINT_TAG A34120FDAFAD48311B2ECDC0483D2E78D5428F8CEEB063BADC3ECE8E2469F339
+// LINT_TAG 2D46EE358787143A32C4D98F818436CDCD7EBFAB36C0966311891E309000C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1548,5 +1548,14 @@ public class InterfaceDAO {
         if (!StringHelper.isNullorEmpty(timeZoneId)) {
             dateUtils.convertToBuTimeZoneForObject(gHostTransDisp, fields, timeZoneId);
         }
+    }
+
+    public List<GAgentServers> getGAgentServers(List<String> agentServers) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GAgentServers> criteria = builder.createQuery(GAgentServers.class);
+        Root<GAgentServers> root = criteria.from(GAgentServers.class);
+        criteria.select(root).where(builder.in(root.get("agentServer")).value(agentServers));
+        return session.createQuery(criteria).getResultList();
     }
 }
