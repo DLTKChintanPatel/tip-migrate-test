@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { DefectLocationToDefectRelationQueryModule } from './defectLocationToDefectRelationQuery/defectLocationToDefectRelationQuery.module';
 import { DefectLocationToDefectRelationListModule } from './defectLocationToDefectRelationList/defectLocationToDefectRelationList.module';
-import { DefectLocationToDefectRelationFormViewModule } from './defectLocationToDefectRelationFormView/defectLocationToDefectRelationFormView.module';
+import { DefectLocationToDefectRelationDefectCodeModule } from './defectLocationToDefectRelationDefectCode/defectLocationToDefectRelationDefectCode.module';
 import { DefectLocationToDefectRelation }  from './defectLocationToDefectRelation.component';
 import { defectLocationToDefectRelationState } from './defectLocationToDefectRelation.state';
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     }),
     DefectLocationToDefectRelationQueryModule,
     DefectLocationToDefectRelationListModule,
-    DefectLocationToDefectRelationFormViewModule,
+    DefectLocationToDefectRelationDefectCodeModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
