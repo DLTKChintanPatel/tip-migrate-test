@@ -1,4 +1,4 @@
-// LINT_TAG A182451AF1CEFF1B9910684D439E4409A84FB80BDA52604B8FBC318B85BE3B6C
+// LINT_TAG 89BDFC81EC17922CAA380EC17AD720C3835F4A5D90ED6A2774BD77CC735F8496
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,6 +25,7 @@ class BusinessUnitSetupController extends ComponentController {
 
         super.activate();
         this.loadAllTimeZoneList();
+        this.getServerInfo();
 
         let self = this;
         $scope.$on('tip:logout', () => {
@@ -618,6 +619,15 @@ class BusinessUnitSetupController extends ComponentController {
                     this.domain.currentServerTimeZone = data.data.currentServerTimeZone;
                 });
         }
+    }
+
+    getServerInfo() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.domain.agentServers = data.data.agentServers;
+                this.domain.agentServers.sort();
+            }
+        });
     }
 }
 
