@@ -127,10 +127,10 @@ public class SkillValidationService {
             LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
             localDateTime = localDateTime.minusHours(6);
             Date currentDateMinusSixHours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
-            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkillbyDate(req.getBusinessUnit(), req.getModLinkFrom(), req.getModLinkPk(), req.getOverriddenFor(), currentDateMinusSixHours);
-            if (!skillOverrides.isEmpty()) {
-                resp.setgSkillLevelOverrideList(skillOverrides);
-            }
+//            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkillbyDate(req.getBusinessUnit(), req.getModLinkFrom(), req.getModLinkPk(), req.getOverriddenFor(), currentDateMinusSixHours);
+//            if (!skillOverrides.isEmpty()) {
+//                resp.setgSkillLevelOverrideList(skillOverrides);
+//            }
         }
         return resp;
     }
