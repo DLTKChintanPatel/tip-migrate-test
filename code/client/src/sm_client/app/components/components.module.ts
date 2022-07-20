@@ -19,6 +19,9 @@ import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
+import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
+import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
+import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 
 
@@ -41,10 +44,13 @@ import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCom
     ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
- FmeEscalationModule,
+    FmeEscalationModule,
     AmEscalationModule,
     ApqEscalationModule,
-    AmCommonCriteriaModule,
+    CaEscalationModule,
+    ContractToLocationRelationModule,
+    CmVoidModule,
+  AmCommonCriteriaModule,
   ],
   entryComponents: []
 })

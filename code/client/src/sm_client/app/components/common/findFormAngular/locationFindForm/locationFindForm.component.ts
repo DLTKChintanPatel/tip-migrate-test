@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormLocationCodeRequestDTO } from "../../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model";
 import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.component";
+import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 
 @Component({
   selector: 'tip-location-find-form',
@@ -18,8 +19,8 @@ import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.com
 
 export class LocationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
-    @Output() onCancelClicked= new EventEmitter();
+    @Output() onOkClicked= new EventEmitter<LocationFindFormEvent>();
+    @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -326,3 +327,5 @@ type FindFormDataType = {
     secondaryContact?: string;
     alternateContact?: string;
 }
+
+export type LocationFindFormEvent = GLocationCodes[];

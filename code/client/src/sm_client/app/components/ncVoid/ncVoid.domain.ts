@@ -4,22 +4,22 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
+import { NcVoidDTO } from '../../common/dataservice/dto/ncVoidDTO.model';
 
 export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
   providedIn: 'root',
 })
-export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, NcVoidDomainEventTypes> {
+export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcVoidDTO, NcVoidDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (NcVoidDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: NcVoidDTO;
+    originalGridData: (NcVoidDTO) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -78,15 +78,15 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: NcVoidDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: NcVoidDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: NcVoidDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

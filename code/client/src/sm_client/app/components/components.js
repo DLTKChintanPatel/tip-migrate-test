@@ -1,9 +1,8 @@
-// LINT_TAG 1F2DAEFE1545898E893ABA1BBC38B677A43C970A5BE1B2AFF7A2C074FB27827C
+// LINT_TAG 27328581862E05FBFA0082C1530A608F824851504FAD36AB9993C74F2E2230BC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
@@ -17,7 +16,6 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -214,7 +212,6 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
-    'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
     'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
@@ -227,7 +224,7 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    'app.caescalation',
+    // 'dayofweek',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',

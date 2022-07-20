@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 
 @Component({
   selector: 'tip-contract-find-form',
@@ -18,7 +19,7 @@ import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/
 
 export class ContractFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ContractFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -26,7 +27,7 @@ export class ContractFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GProject> = {};
     isOkButtonDisable: boolean;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -158,3 +159,5 @@ type FindFormDataType = {
     priorityRating?: string;
     fracas?: boolean;
 }
+
+export type ContractFindFormEvent = GProject[];

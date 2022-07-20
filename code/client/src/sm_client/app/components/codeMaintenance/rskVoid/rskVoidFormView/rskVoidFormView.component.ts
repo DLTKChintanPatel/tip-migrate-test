@@ -105,6 +105,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
     setMemoAndAttachment() {

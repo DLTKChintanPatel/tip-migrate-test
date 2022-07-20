@@ -63,6 +63,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
     newQuery() {

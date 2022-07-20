@@ -23,7 +23,7 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 
 export class AlternatePartFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GAltItem[]>();
+    @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -37,18 +37,19 @@ export class AlternatePartFindFormComponent implements OnInit {
     @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent : ManufacturerFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    partNumberMRUValues: string [];
-    supplierMRUValues: string [];
-    supplierPartNumberMRUValues: string [];
-    supplierPartRevisionMRUValues: string [];
-    manufacturerMRUValues: string [];
-    manufacturerPartNumberMRUValues: string [];
-    manufacturerPartRevisionMRUValues: string [];
+    partNumberMRUValues: string [] = [];
+    supplierMRUValues: string [] = [];
+    supplierPartNumberMRUValues: string [] = [];
+    supplierPartRevisionMRUValues: string [] = [];
+    manufacturerMRUValues: string [] = [];
+    manufacturerPartNumberMRUValues: string [] = [];
+    manufacturerPartRevisionMRUValues: string [] = [];
     alternatePartRowData: {
         partNumber: string,
         supplierPartNumber: string,
         mfgPartNumber: string
     };
+    auxillaryDataLoaded: boolean = false;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -64,13 +65,20 @@ export class AlternatePartFindFormComponent implements OnInit {
             mfgPartNumber: ""
         };
         this.prepareGridInfo();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.supplierPartNumberMRUValues = this.dataService.getMRUList("supplierPartNumberMRU");
-        this.supplierPartRevisionMRUValues = this.dataService.getMRUList("supplierPartRevisionMRU");
-        this.manufacturerMRUValues = this.dataService.getMRUList("manufacturerMRU");
-        this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
-        this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
+    }
+
+    loadAuxillaryData() {
+        if(!this.auxillaryDataLoaded) {
+            this.auxillaryDataLoaded = true;
+
+            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+            this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+            this.supplierPartNumberMRUValues = this.dataService.getMRUList("supplierPartNumberMRU");
+            this.supplierPartRevisionMRUValues = this.dataService.getMRUList("supplierPartRevisionMRU");
+            this.manufacturerMRUValues = this.dataService.getMRUList("manufacturerMRU");
+            this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
+            this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
+        }
     }
 
     prepareGridInfo() {
@@ -235,9 +243,11 @@ export class AlternatePartFindFormComponent implements OnInit {
         };
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, partNumber?: string) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.findFormData.partNumber = partNumber;
+        this.loadAuxillaryData();
     }
 
     isOkDisable() {
@@ -279,3 +289,5 @@ type FindFormDataType = {
     manufacturerPartNumber?: string;
     manufacturerPartRevision?: string;
 }
+
+export type AlternatePartFindFormEvent = GAltItem[]

@@ -21,6 +21,7 @@ import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
+import { firstValueFrom } from '../utils/observableUtils';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -420,14 +421,12 @@ class BaseComponentController {
         this.removeOrAddListeners(true);
     }
 
-    loadUILayout(params, disableCache) {
-        return this.dataService.loadUILayout(params).then(result => {
-            return result.data;
-        });
+    loadUILayout(params, disableCache?) {
+        return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => result.body);
     }
 
     saveUILayout(params) {
-        return this.dataService.saveUILayout(params).then(result => result.data);
+        return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
 
     //Grid stuff
@@ -460,7 +459,11 @@ class BaseComponentController {
             });
         }
     }
-
+/**
+ * @deprecated
+ * 
+ * Try to use the util method instead
+ */
     isNullOrEmptyZeroAsNotNull(field) {
         return field == undefined || field == null || field === "";
     }
@@ -888,10 +891,18 @@ class BaseComponentController {
         return result;
     }
 
+    /**
+     *  @deprecated 
+     * Instead use the util method
+    */
     isNullOrUndefined(field) {
         return (field == null || field == undefined);
     }
 
+    /**
+     *  @deprecated 
+     * Instead use the util method
+    */
     isNullOrEmpty(field) {
         return (field == null || field == '' || (field == 0 && typeof field !== "string"));
     }
@@ -1291,6 +1302,13 @@ class BaseComponentController {
     */
     buildfailedOpCode(recId) {
         throw Error("This is a deprecated Method. Use the method with the same name from tipUtils instead.");
+    }
+    /**
+     * @deprecated The method should not be used.
+     * Instead use the static method TipAdminUiDrawerComponent.handleAdminUIPaneOpenClose.
+     */
+    handleAdminUIPaneOpenClose(parentId: string, panShowHide: boolean) {
+        throw Error("The method should not be used. Instead use the static method TipAdminUiDrawerComponent.handleAdminUIPaneOpenClose.");
     }
 }
 

@@ -9,6 +9,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
   selector: 'tip-zoom-memo-form',
@@ -61,7 +62,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 if (source == 'user') {
                     this.zoomElement.textValue = lodash.cloneDeep(this.zoomMemoTextValue);
                     if (typeof this.zoomElement.ngChangeEvent == 'function') {
-                        this.zoomElement.ngChangeEvent(this.zoomElement.dataSource);
+                        this.zoomElement.ngChangeEvent(null, this.zoomElement);
                     }
                 }
             });
@@ -93,16 +94,18 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 }
 
-type ZoomElementDataType = {
-    id?: string;
-    dataSource: any;
-    bindValue: string;
-    isReadOnly?: boolean;
-    isSummaryElement?: boolean;
+interface ZoomElementDataType extends TipQaUiElement {
     textValue?: string;
-    ngChangeEvent?: any;
-    ngBlurEvent?: any;
 }
+// {
+//     id?: string;
+//     dataSource: any;
+//     bindValue: string;
+//     isReadOnly?: boolean;
+//     isSummaryElement?: boolean;
+//     ngChangeEvent?: any;
+//     ngBlurEvent?: any;
+// }
 
 type ZoomMemoFormResponse = {
     newText?: string;
