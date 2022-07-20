@@ -1,0 +1,55 @@
+<!-- --ignore-html-conversion -->
+<div  beforeGrid class="white-bk" style="padding: 20px">
+        <div class="row">
+            <div class="col-md-6">
+                <label >{{vari[0].AUDIT_TYPE}}</label>&nbsp;
+                <input id="desc" type="text" class="form-control" [(ngModel)]="domain.queryData.auditTypeQuery" name="desc" autocomplete="off"
+                (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:0')">
+                <span (click)="openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px; margin-top: 6px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+             
+            </div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
+                <button class="btn btn-sm" attr.title={{vari[0].CLEAR}}
+                    (click)="domain.clearQueryData()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-sm" attr.title={{vari[0].QUERY}}
+                    (click)="queryData()">{{vari[0].QUERY}}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label>{{vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
+                <input type="text" validateNumber class="form-control" [(ngModel)]="domain.queryData.sequenceQuery" max="9999999999"
+                (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:1')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label >{{vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
+                <tip-date-field 
+                    type="date" 
+                    class="margin-btn-rows" 
+                    (onValueChanged)="domain.queryData.fromQuery = $event"
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    showMessageInModal="true"
+                    [(value)]="domain.queryData.fromQuery" 
+                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:2')">
+                </tip-date-field>
+            </div>
+            <div class="col-md-3">
+                <label>&nbsp;</label>
+                <tip-date-field 
+                    type="date" 
+                    class="margin-btn-rows"
+                    (onValueChanged)="domain.queryData.toQuery = $event" 
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    showMessageInModal="true"
+                    [(value)]="domain.queryData.toQuery">
+                </tip-date-field>
+            </div>
+        </div>
+</div>
+
+<tip-audit-type-find-form [lang]="vari[0]"  (onOkClicked)="auditTypeFindFormGridClickOK($event)"></tip-audit-type-find-form>

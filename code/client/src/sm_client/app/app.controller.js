@@ -1,4 +1,4 @@
-// LINT_TAG 73EE6248F5CC9FF73BC53AD507636AD03E1FB61EAE1285C80C44C051B12ADC8F
+// LINT_TAG 6E9C8A805AEABC4C2A32246DC09280BD46D6CC13F7C46602B02FA8C55F012FCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4193,6 +4193,7 @@ class AppController extends ComponentController {
                                         "url":        "app.fmeescalation.fmeescalationquery",
                                         "parentName": "app.fmeescalation",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation')
+
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeVoid'),
@@ -5395,8 +5396,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('AMfrmAmEscalation389'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.amescalation.amescalationlist",
-                                        "parentName": "app.amescalation",
+                                        "url":        "app.amescalation1.amescalation1list",
+                                        "parentName": "app.amescalation1",
                                         "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmEscalation389 ? this.userData.menuAccessMap.AMfrmAmEscalation389.accessType : "N"
                                     },
                                     {

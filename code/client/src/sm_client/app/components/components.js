@@ -1,9 +1,8 @@
-// LINT_TAG 9F02797065F11EBD387996893F3B829F3BB3F1AB73FF90F93141101B817636CF
+// LINT_TAG 36A625A09D1C72B2325AF248AAFAC8BEA7FA06F66F20FDA37ADEED9F1A89DBA4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
@@ -17,7 +16,6 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -99,7 +97,7 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
-import './auditAdministration/amEscalation/amEscalation';
+// import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
@@ -214,7 +212,6 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
-    'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
     'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
@@ -227,7 +224,7 @@ export default angular.module('app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
-    'app.caescalation',
+    // 'dayofweek',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',
@@ -284,7 +281,7 @@ export default angular.module('app.components', [
     'app.amspecificcriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
-    'app.amescalation',
+    // 'app.amescalation',
     'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
@@ -391,7 +388,7 @@ export default angular.module('app.components', [
     apqType.name,
     aqpReports.name,
     apqProcessReportType.name,
-    apqEscalation.name,
+    // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
@@ -404,7 +401,8 @@ export default angular.module('app.components', [
     failureModeEffects.name,
     fmeType.name,
     fmeReports.name,
-    fmeEscalation.name,
+    // fmeVoid.name,
+    // fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,
     // preventionControl.name,
