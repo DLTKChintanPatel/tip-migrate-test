@@ -17,7 +17,7 @@ import { BinLocationDTO } from '../../../../common/dataservice/domain/binLocatio
 
 export class BinLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<BinLocationDTO[]>();
+    @Output() onOkClicked= new EventEmitter<BinLocationFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -114,3 +114,5 @@ type FindFormDataType = {
     binLocationCode?: string;
     binLocationCodeDesc?: string;
 }
+
+export type BinLocationFindFormEvent = BinLocationDTO[];
