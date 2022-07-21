@@ -29,7 +29,7 @@
         <div #quickFindTab class="querytabcontent white-bk" style="display: block;" *ngIf="!qbContext?.disableQuickFind">
             <div class="row">
                 <div *ngFor="let element of quickFindView; let i = index">
-                    <div [ngClass]="{'col-xs-3': quickFindView[i].width == null}" >
+                    <div class="form-group {{element.width}}" [ngClass]="{'col-xs-3': element.width == null}">
                         <tip-qa-ui [element]="quickFindView[i]" [lang]="lang"></tip-qa-ui>
                     </div>
                 </div>
@@ -264,38 +264,38 @@
 </div>
 </div>
 
-<!-- <tipreassigneefindform lang="vari[0]" *ngIf="findFormLoad['approvalGroup']"></tipreassigneefindform>
-<tipbinlocationfindform lang="vari[0]" *ngIf="findFormLoad['binLocation']"></tipbinlocationfindform>
-<tipcacodefindform lang="vari[0]" *ngIf="findFormLoad['caCode']"></tipcacodefindform>
-<tipcategorycodefindform lang="vari[0]" *ngIf="findFormLoad['caCategory']"></tipcategorycodefindform>
-<tipcausecodefindform lang="vari[0]" *ngIf="findFormLoad['causeCode']"></tipcausecodefindform>
-<tipcontractfindform lang="vari[0]" *ngIf="findFormLoad['contract']"></tipcontractfindform>
-<tipdefectcodefindform lang="vari[0]" *ngIf="findFormLoad['defectCode']"></tipdefectcodefindform>
-<tipdefectlocationfindform lang="vari[0]" *ngIf="findFormLoad['defectLocation']"></tipdefectlocationfindform>
-<tipdispositioncodefindform lang="vari[0]" *ngIf="findFormLoad['dispositionCode']"></tipdispositioncodefindform>
-<tipfactoryfindform lang="vari[0]" *ngIf="findFormLoad['factory']"></tipfactoryfindform>
-<tiplocationfindform lang="vari[0]" *ngIf="findFormLoad['location']"></tiplocationfindform>
-<tiploginidfindform lang="vari[0]" *ngIf="findFormLoad['loginId']"></tiploginidfindform>
-<tippartnumberfindform lang="vari[0]" *ngIf="findFormLoad['partNumber']"></tippartnumberfindform>
-<tippersonnelidfindform lang="vari[0]" *ngIf="findFormLoad['personnel']"></tippersonnelidfindform>
-<tipponumberfindform lang="vari[0]" *ngIf="findFormLoad['poNumber']"></tipponumberfindform>
-<tipprocedurecodefindform lang="vari[0]" *ngIf="findFormLoad['procedureCode']"></tipprocedurecodefindform>
-<tipprocesscodefindform lang="vari[0]" *ngIf="findFormLoad['processCode']"></tipprocesscodefindform>
-<tipproductgroupfindform lang="vari[0]" *ngIf="findFormLoad['productGroup']"></tipproductgroupfindform>
-<tipprogramfindform lang="vari[0]" *ngIf="findFormLoad['program']"></tipprogramfindform>
-<tipprojectfindform lang="vari[0]" *ngIf="findFormLoad['project']"></tipprojectfindform>
-<tipskilllevelfindform lang="vari[0]" *ngIf="findFormLoad['skillLevel']"></tipskilllevelfindform>
-<tipsupplierfindform lang="vari[0]" *ngIf="findFormLoad['supplier']"></tipsupplierfindform>
-<tipworkcenterfindform lang="vari[0]" *ngIf="findFormLoad['workCenter']"></tipworkcenterfindform>
-<tipworkorderfindform lang="vari[0]" *ngIf="findFormLoad['workOrder']"></tipworkorderfindform>
-<tipdmcategoryfindform lang="vari[0]" *ngIf="findFormLoad['dmCategory']"></tipdmcategoryfindform>
-<tipkeywordfindform lang="vari[0]" *ngIf="findFormLoad['keyword']"></tipkeywordfindform>
-<tipproductsubgroupfindform lang="vari[0]" *ngIf="findFormLoad['productSubGroup']"></tipproductsubgroupfindform>
-<tippartgroupfindform lang="vari[0]" *ngIf="findFormLoad['partGroup']"></tippartgroupfindform>
-<tipassetnumberfindform lang="vari[0]" *ngIf="findFormLoad['assetNumber']"></tipassetnumberfindform>
-<tipassetfamilyfindform lang="vari[0]" *ngIf="findFormLoad['assetFamily']"></tipassetfamilyfindform>
-<tipoperationfindform lang="vari[0]" *ngIf="findFormLoad['operationCode']"></tipoperationfindform>
-<tipworkshiftfindform lang="vari[0]" *ngIf="findFormLoad['workShift']"></tipworkshiftfindform> -->
+<!-- <tipreassigneefindform lang="vari[0]" *ngIf="findFormLoad['approvalGroup']"></tipreassigneefindform> -->
+<tip-bin-location-find-form [lang]="vari[0]" *ngIf="findFormLoad['binLocation']" (onOkClicked)="dummyOkClicked()"></tip-bin-location-find-form>
+<tip-ca-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['caCode']" (onOkClicked)="dummyOkClicked()"></tip-ca-code-find-form>
+<tip-category-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['caCategory']" (onOkClicked)="dummyOkClicked()"></tip-category-code-find-form>
+<tip-cause-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['causeCode']" (onOkClicked)="dummyOkClicked()"></tip-cause-code-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoad['contract']" (onOkClicked)="dummyOkClicked()"></tip-contract-find-form>
+<tip-defect-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['defectCode']" (onOkClicked)="dummyOkClicked()"></tip-defect-code-find-form>
+<tip-defect-location-find-form [lang]="vari[0]" [moduleType]="findFormModuleType" *ngIf="findFormLoad['defectLocation']" (onOkClicked)="dummyOkClicked()"></tip-defect-location-find-form>
+<tip-disposition-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['dispositionCode']" (onOkClicked)="dummyOkClicked()"></tip-disposition-code-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="findFormLoad['factory']" (onOkClicked)="dummyOkClicked()"></tip-factory-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoad['location']" (onOkClicked)="dummyOkClicked()"></tip-location-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoad['loginId']" (onOkClicked)="dummyOkClicked()"></tip-login-id-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['partNumber']" (onOkClicked)="dummyOkClicked()"></tip-part-number-find-form>
+<tip-personnel-id-find-form [lang]="vari[0]" *ngIf="findFormLoad['personnel']" (onOkClicked)="dummyOkClicked()"></tip-personnel-id-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['poNumber']" (onOkClicked)="dummyOkClicked()"></tip-po-number-find-form>
+<tip-procedure-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['procedureCode']" (onOkClicked)="dummyOkClicked()"></tip-procedure-code-find-form>
+<!-- <tipprocesscodefindform [lang]="vari[0]" *ngIf="findFormLoad['processCode']" (onOkClicked)="dummyOkClicked()"></tipprocesscodefindform> -->
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['productGroup']" (onOkClicked)="dummyOkClicked()"></tip-product-group-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoad['program']" (onOkClicked)="dummyOkClicked()"></tip-program-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoad['project']" (onOkClicked)="dummyOkClicked()"></tip-project-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" moduleType="TM" *ngIf="findFormLoad['skillLevel']" (onOkClicked)="dummyOkClicked()"></tip-skill-level-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="findFormLoad['supplier']" (onOkClicked)="dummyOkClicked()"></tip-supplier-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoad['workCenter']" (onOkClicked)="dummyOkClicked()"></tip-work-center-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="findFormLoad['workOrder']" (onOkClicked)="dummyOkClicked()"></tip-work-order-find-form>
+<tip-dm-category-find-form [lang]="vari[0]" *ngIf="findFormLoad['dmCategory']" (onOkClicked)="dummyOkClicked()"></tip-dm-category-find-form>
+<tip-keyword-find-form [lang]="vari[0]" *ngIf="findFormLoad['keyword']" (onOkClicked)="dummyOkClicked()"></tip-keyword-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['productSubGroup']" (onOkClicked)="dummyOkClicked()"></tip-product-sub-group-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['partGroup']" (onOkClicked)="dummyOkClicked()"></tip-part-group-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['assetNumber']" (onOkClicked)="dummyOkClicked()"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="findFormLoad['assetFamily']" (onOkClicked)="dummyOkClicked()"></tip-asset-family-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="findFormLoad['operationCode']" (onOkClicked)="dummyOkClicked()"></tip-operation-find-form>
+<tip-work-shift-find-form [lang]="vari[0]" *ngIf="findFormLoad['workShift']" (onOkClicked)="dummyOkClicked()"></tip-work-shift-find-form>
 
 
 <div #deleteQueryModal class="modal" tabindex="-1" role="dialog" data-backdrop="static">

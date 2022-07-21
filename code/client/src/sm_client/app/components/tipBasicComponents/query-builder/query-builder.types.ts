@@ -1,12 +1,13 @@
 import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
 import { QSavedQueryDTO } from "src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model";
+import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
 import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/queryOperationDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
 import { QFieldDTO } from "../../../common/dataservice/dto/qFieldDTO.model";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "../tip-qa-ui/tip-qa-ui.types";
 
-export type TipQueryBuilderModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | string;
+export type TipQueryBuilderModuleType = "RI" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | "SFE_WO" | "SFE_TI";
 
 export type QueryBuilderElement = {
     queryType?: TipQueryBuilderModuleType;
@@ -80,6 +81,14 @@ export interface QueryBuilderSecurityGroupType extends LoginIdSecurityGroupDTO {
 
 export interface QueryBuilderQueryType extends QueryRequestDTO {
     previewQuery?: boolean;
+}
+
+export interface OperationSourceType {
+    [key: string]: QueryOperationType[] | string;
+}
+
+export interface ValueSourceType {
+    [key: string]: QueryChoiceDTO[] | string;
 }
 
 export type QuerySourceType = 'QB' | 'QF';
