@@ -1,0 +1,61 @@
+'use strict';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {DefectLocationToDefectRelationDomain} from './defectLocationToDefectRelation.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import lodash from 'lodash';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { DefectLocationToDefectRelationService } from './defectLocationToDefectRelation.service';
+import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
+import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+ 
+export class DefectLocationToDefectRelationCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
+    domain: DefectLocationToDefectRelationDomain;
+
+    constructor(name: string, defectLocationToDefectRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+        this.domain = defectLocationToDefectRelationDomain;
+        this.defectLocationToDefectRelationService = defectLocationToDefectRelationService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    getDefectCodeRelData(defectLocationData: NcGeneralDefectLocationDataDTO) {
+        this.fetchDefectLocationToDefectRelationDataFromDb(defectLocationData).then(success => {
+            if (success) {
+                this.domain.dispatchEvent("DEFECT_LOCATION_CHANGED");
+            }
+        });
+    }
+
+    fetchDefectLocationToDefectRelationDataFromDb(defectLocationData: NcGeneralDefectLocationDataDTO) {
+        if (objectIsEmpty(defectLocationData)) {
+            this.domain.defectLocationDefectData = [];
+            return Promise.resolve(false);
+        } else {
+            let params: MdDefectLocationListRequestDTO = {
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
+                    defectLocationData.businessUnit : this.userData.businessUnit,
+                "defectLocation": defectLocationData.defectLocation,
+                "queryLbu":     this.domain.queryData.usingChildren
+            };
+            return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params))
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
+                            return Promise.resolve(false);
+                        });
+                    } else {                        
+                        this.domain.defectLocationDefectData = lodash.get(data, 'defectLocationDefectData', []);
+                        return Promise.resolve(true);
+                    }
+                });
+        }
+    }
+}

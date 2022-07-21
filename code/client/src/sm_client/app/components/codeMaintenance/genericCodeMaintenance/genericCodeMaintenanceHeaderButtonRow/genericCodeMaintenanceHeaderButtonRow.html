@@ -5,13 +5,13 @@
     <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
     <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-    <button class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!(domain?.getCurrentSelectedRecord()?.rstatus == 'I')" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-    <button class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!(domain?.getCurrentSelectedRecord()?.rstatus == 'I')" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+    <button class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!isStatusInactive() && showNewButton" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+    <button class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!isStatusInactive() && showDeleteButton" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
-    <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!(domain?.getCurrentSelectedRecord()?.rstatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-    <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!(this.domain?.getCurrentSelectedRecord()?.rstatus == 'I')" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+    <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+    <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
 
-    <button class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" *ngIf="!(domain?.getCurrentSelectedRecord()?.rstatus != 'I')" (click)="reactivateSelectedRecord()"> {{ lang["REACTIVATE"] }}</button>
+    <button class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" *ngIf="isStatusInactive() && showReactivateButton" (click)="reactivateSelectedRecord()"> {{ lang["REACTIVATE"] }}</button>
 </div>
 <ng-content></ng-content>
 

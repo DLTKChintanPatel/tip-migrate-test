@@ -1,45 +1,30 @@
-<div class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="pull-right">
-                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:0')" ></div>
-                    <label> {{vm.vari[0].ACTIVE}}</label>
-                    <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                    <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].REPAIR_CODE }}">{{vari[0].REPAIR_CODE}}</label>
+                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.repairCode" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:1')">
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE }}">{{vm.vari[0].REPAIR_CODE}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.repairCode" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_CODE, 'Repair_Code', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:1')">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.repairDesc" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:2')" >
-                </div>
-            </div>
-        </div>
-       
-    
-    <div class="modal" id="warningMesslistRepairQuer" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.repairDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:2')" >
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    
+</tip-code-maintenance-query>

@@ -1,0 +1,126 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { RiSkipLotGeneralFormViewService } from './riSkipLotGeneralFormView.service';
+import { RiSkipLotGeneralDomain } from '../riSkipLotGeneral.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/riSkipLotTmpl.model';
+import { PartGroupFindFormComponent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+
+@Component({
+    selector: 'ri-skip-lot-general-form-view',
+    templateUrl: './riSkipLotGeneralFormView.html'
+})
+export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
+    riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;
+    dataService: DataService;
+    domain: RiSkipLotGeneralDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newRiSkipLotGeneralRecord: any;
+    record: RiSkipLotTmpl;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
+
+
+    constructor(riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService, dataService: DataService,
+        riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("riSkipLotGeneralFormView", dataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+
+        this.riSkipLotGeneralFormViewService = riSkipLotGeneralFormViewService;
+        this.domain = riSkipLotGeneralDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    saveData() {
+        let params = {
+            riSkipLotTmplRecord: {
+                ...this.record
+            },
+            isNew: this.domain.newRecord,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.riSkipLotGeneralFormViewService.updateSaveRiSkipLotTmpl(params).subscribe(data => {
+            if(data.message){
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if(data.message === 'DUPLICATE_RI_SKIP_LOT_TEMPLATE' || data.message == 'PLEASE_ENTER_A_VALID_PART_GROUP') {
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $('#partGroup').focus();
+                    });
+                } else {
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                }
+            } else if (data.riSkipLotTmplRecord){
+                this.record = data.riSkipLotTmplRecord;
+                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                this.domain.clearFlags();
+            }
+        })
+    }
+
+
+    
+    filterBy(record: RiSkipLotTmpl, item: RiSkipLotTmpl) {
+        return item.partGroup == record.partGroup;
+    }
+
+    openPartGroupFindForm() {
+      if(!this.readOnly) {
+        this.partGroupFindFormComponent.showFindForm();
+      }
+    }
+
+    partGroupFindFormGridClickOK( rows ){
+      this.record.partGroup = rows[0].partGroup;
+    }
+
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: RiSkipLotTmpl) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
+    }
+}

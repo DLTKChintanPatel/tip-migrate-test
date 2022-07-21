@@ -1,0 +1,87 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PRIORITY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                            <select [(ngModel)]="record.inspPriority" class="form-control" style="width: 100px;"
+                            [disabled]="!domain.newRecord" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()">
+                                <option  *ngFor="let priority of priorityComboList">{{priority}}</option>
+                            </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4 has-feedback">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" list="partNumberMRUList" class="form-control required-field" [(ngModel)]="record.partNumber" [disabled]="readOnly|| !domain.newRecord"
+                                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:1')" />
+                                <datalist id="partNumberMRUList">
+                                    <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                </datalist>
+                                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="date" class="form-control" [(ngModel)]="record.clearDateText" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                        (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.dateAdded" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:3')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].ADDED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.addedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ADDED_BY, 'Added_By', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.editDate" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" class="form-control" [(ngModel)]="record.editBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:6')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <tip-part-number-find-form [lang]="vari[0]"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+
+</tip-code-maintenance-form-view>

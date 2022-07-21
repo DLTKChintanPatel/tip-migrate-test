@@ -1,0 +1,118 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import DataService from '../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import Enums from '../../enums';
+import { FindFormGridInfo } from '../findForm/findForm.types';
+import { FindFormComponent } from '../findForm/findForm.component';
+import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { ExportClassificationFindFormService } from './exportClassificationFindForm.service';
+
+@Component({
+  selector: 'tip-export-classification-find-form',
+  templateUrl: './exportClassificationFindForm.html'
+})
+
+export class ExportClassificationFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<any[]>();
+    multiSelect: boolean = false;
+    findFormData: ExportClassificationFindFormDataType;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    exportClassificationFindFormService: ExportClassificationFindFormService;
+    gridInfo: FindFormGridInfo<any> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+	constructor(exportClassificationFindFormService: ExportClassificationFindFormService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.findFormData = {}
+        this.dataService = dataService;
+        this.userData = dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+        this.exportClassificationFindFormService =exportClassificationFindFormService;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'exportClassificationFindFormGridContainer',
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.exportClassificationFindFormGridClickOK.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassification',
+                "caption":    this.lang.EXPORT_CLASSIFICATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationDesc',
+                "caption":    this.lang.DESCRIPTION
+            }
+        ];
+
+        return columns;
+    }
+
+    queryFindFormData() {
+        this.gridInfo.gridData = [];
+        let params = {
+            "exportClassification":     this.findFormData.exportClassification ? this.findFormData.exportClassification.toUpperCase() : "",
+            "exportClassificationDesc": this.findFormData.description,
+            "rStatus":                  "A",
+            "businessUnit":             this.userData.businessUnit
+        };
+        this.exportClassificationFindFormService.getExportClassificationForCodeMaintenance(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.gridInfo.gridData = data?.exportClassificationList;
+                this.findFormComponent.navigateToListTab();
+            }
+        });
+    }
+
+    exportClassificationFindFormGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    exportClassificationGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    openExportClassificationFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type ExportClassificationFindFormDataType = {
+    exportClassification?: string;
+    description?: string;
+
+}

@@ -1,0 +1,75 @@
+<!-- --ignore-html-conversion -->
+<!-- Skill Level Warning Modal -->
+<div class="modal2" #skillLevelModal id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ lang.SKILL_LEVEL_NOT_OBTAINED_OR_EXPIRED  }}</span>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid-angular [gridContainer]="skillValidationGridContainer" [gridConfig]="skillValidationGridConfig"
+                        [results]="skillValidationGridData" [stateGenericName]="skillValidationGenericName"
+                         [lang]="lang">
+                        </tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="skillLevelValidationCancel()">{{lang.OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="openSupervisorOverrideModal()" [disabled]="screenIsViewOnly || disableSupervisorOverride">{{lang.SUPERVISOR_OVERRIDE}}</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Skill Level Warning Modal -->
+<div class="modal" #supervisorOverride id="supervisorOverrideId" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{lang.SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="errorMessageShow" style="color: red"><span>{{ authenticateWarningMessage }}</span></div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label>{{ lang.LOGIN_ID }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id="loginIdInput" type="text" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="drilldownLoginId(supervisorLoginId)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{ lang.PASSWORD }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id="passwordInput" type="password" [(ngModel)]="supervisorPassword" class="form-control">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class=" col-sm-offset-9 col-sm-2">
+                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" (click)="validateSupervisor()">{{lang.AUTHENTICATE }}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
+                        <label class="wrap-lablel" style="width:80px;" [attr.title]="lang.OVERRIDE_COMMENTS">{{lang.OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                        <tip-attachment-bar #skillvalidationAttachment
+                        [(settings)]="skillvalidationAttachSettings"
+                        [vari] = "vari"
+                        (saveAttachmentGrp)="skillvalidationAttachmentSaveEvent($event)"
+                         ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" (click)="skillLevelValidationCancel()" data-dismiss="modal">{{lang.CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>

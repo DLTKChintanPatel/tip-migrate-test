@@ -38,7 +38,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     readOnly: boolean;
     tasksAttachSettings?: TipAttachmentSettings;
 
-    @ViewChildren("taskAttachments") taskAttachmentsComponent: TipAttachmentBarComponent;
+    @ViewChild("taskAttachments") taskAttachmentsComponent: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 

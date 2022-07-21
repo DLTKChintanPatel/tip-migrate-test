@@ -1,24 +1,21 @@
-// LINT_TAG 51090ED5C2E660F1239110E1E8C7FAB40D84186F110E7BE1914B2BEB23AFF47E
+// LINT_TAG DBCD56A952BA4C2BB0FA1D4D8E541616C5135E72C4D424F2ABCF94D26B7229E0
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
-import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
-import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
+//import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
+//import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 import './nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
 import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation';
-import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
+//import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation';
-import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -33,8 +30,6 @@ import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
-import './ncVoid/ncVoid';
-import './caVoid/caVoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditProcess/auditProcess';
@@ -88,10 +83,8 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/keyword/keyword';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
-import './codeMaintenance/dmEscalation/dmEscalation';
-import './codeMaintenance/dmVoidDocument/dmVoidDocument';
+import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -104,16 +97,12 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
-import './auditAdministration/amEscalation/amEscalation';
+// import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
 import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
-import './receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection';
-import riPriorityByPartNumber from './receivingInspection/riProcess/riPriorityByPartNumber/riPriorityByPartNumber';
-import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
-import riPriorityByProject from './receivingInspection/riProcess/riPriorityByProject/riPriorityByProject';
-import riClause from './riAdministration/riClause/riClause';
-import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
+// import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
+// import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
 import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 import './ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria';
@@ -147,7 +136,6 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
-import keyword from './codeMaintenance/keyword/keyword';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -156,12 +144,10 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
-import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -186,11 +172,10 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
-import './advProductQuality/advProductQuality';
+// import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
-import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -199,13 +184,10 @@ import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
-import rskVoid from './codeMaintenance/rskVoid/rskVoid';
-import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
 import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 import fmeReports from './failureModeEffects/fmeReports/fmeReports';
-import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
@@ -216,9 +198,6 @@ import changeManagement from './changeManagement/changeManagement';
 import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
-import consumableItem from './gageAndTool/consumableInventory/consumableItem/consumableItem';
-import consumableInventory from './gageAndTool/consumableInventory/consumableInventory/consumableInventory';
-import viewConsumableTransactions from './gageAndTool/consumableInventory/viewConsumableTransactions/viewConsumableTransactions';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 import snReports from './snReports/snReports';
@@ -230,25 +209,20 @@ import dmViewer from './unAuthorized/dmViewer/dmViewer';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
-    'app.ncvoid',
-    'app.cavoid',
     'app.nctypesetup',
-    'app.contracttolocationrelation',
-    'app.contracttoprogramrelation',
-    'app.defectlocationtodefectrelation',
+    //'app.contracttoprogramrelation',
+    //'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
     'app.defecttofactoryrelation',
     'app.factorytodefectrelation',
     'app.factorytooperationrelation',
     'app.processtodefectrelation',
     'app.programtoprojectrelation',
-    'app.projecttoprogramrelation',
+    //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
     // 'dayofweek',
-    'app.ncescalation',
-    'app.caescalation',
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',
@@ -300,29 +274,26 @@ export default angular.module('app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-    'app.keyword',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
-    'app.amescalation',
+    // 'app.amescalation',
     'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
-    'app.riprioritybyinspection',
+    // 'app.riprioritybyinspection',
     'app.riwarning',
-    riPriorityByPartNumber.name,
-    riPriorityByPoLineNumber.name,
-    riPriorityByProject.name,
+    //riPriorityByPartNumber.name,
+    // riPriorityByPoLineNumber.name,
+    //riPriorityByProject.name,
     'app.dmtaskplantemplate',
-    'app.dmescalation',
-    'app.dmvoiddocument',
+    // 'app.dmescalation',
     'app.approvalgroup',
-    riClause.name,
     'app.ipglobalparams',
     'app.iptypeparams',
     'app.ipdefaultcriteria',
@@ -362,7 +333,6 @@ export default angular.module('app.components', [
     checkInTransaction.name,
     checkOutTransaction.name,
     'app.assettransaction',
-    'app.gtescalation',
     //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.ipmasterrelation',
@@ -374,8 +344,7 @@ export default angular.module('app.components', [
     'app.tmpersonnelmaster',
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
-    chEscalation.name,
-    chVoidComplaint.name,
+    // chEscalation.name,
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',
@@ -395,7 +364,7 @@ export default angular.module('app.components', [
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
-    riSkipLotGeneral.name,
+    // riSkipLotGeneral.name,
     // "app.fracas",
     ncNotificationTemplate.name,
     gtNotificationTemplate.name,
@@ -410,18 +379,15 @@ export default angular.module('app.components', [
     // "rifaireport",
     "app.rifaireport",
     testInspection.name,
-    'app.advproductquality',
+    // 'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
-    apqVoid.name,
     aqpReports.name,
     apqProcessReportType.name,
-    apqEscalation.name,
+    // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',
     rskType.name,
-    rskEscalation.name,
-    rskVoid.name,
     rskReports.name,
     rskProcessReportType.name,
     ipSkipLot.name,
@@ -431,8 +397,8 @@ export default angular.module('app.components', [
     failureModeEffects.name,
     fmeType.name,
     fmeReports.name,
-    fmeVoid.name,
-    fmeEscalation.name,
+    // fmeVoid.name,
+    // fmeEscalation.name,
     fmeProcessReportType.name,
     // detectionControl.name,
     // preventionControl.name,
@@ -443,9 +409,6 @@ export default angular.module('app.components', [
     dmViewer.name,
     logEvents.name,
     cmReports.name,
-    consumableItem.name,
-    consumableInventory.name,
-    viewConsumableTransactions.name,
     consumableTransaction.name,
     reorderPoint.name,
     snReports.name

@@ -42,7 +42,7 @@ import { SubscriptionIdentifierModule } from "./subscriptionIdentifier/subscript
 import { DepartmentModule } from "./department/department.module";
 import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
-import { DetectionControlModule } from "./detectionControl/detectionControl.module"; 
+import { DetectionControlModule } from "./detectionControl/detectionControl.module";
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
@@ -50,6 +50,7 @@ import { ChangeClassificationModule } from "./changeClassification/changeClassif
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockroomModule } from './stockroom/stockroom.module';
+import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
 import { ManufacturerSiteModule } from "./manufacturerSite/manufacturerSite.module";
@@ -63,6 +64,44 @@ import { TmSurveyFollowUpFreqModule } from "./tmSurveyFollowUpFreq/tmSurveyFollo
 import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.module";
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
+import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
+import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
+import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
+import { AssetCriticalityCodeModule } from "./assetCriticalityCode/assetCriticalityCode.module";
+import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
+import { IntervalTypeModule } from "./intervalType/intervalType.module";
+import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
+import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
+import { SfeWorkOrderPriorityModule } from "./sfeWorkOrderPriority/sfeWorkOrderPriority.module";
+import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
+import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
+import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
+import { SupplierTypeModule } from "./supplierType/supplierType.module";
+import { SurveyApprovalModule } from "./surveyApproval/surveyApproval.module";
+import { AssetFamilyModule } from './assetFamily/assetFamily.module';
+import { StandardClosureModule } from "./standardClosure/standardClosure.module";
+import { IndustrialSecurityClassificationModule } from "./industrialSecurityClassification/industrialSecurityClassification.module";
+import { StandardDispositionModule } from "./standardDisposition/standardDisposition.module";
+import { RiSkipLotGeneralModule } from "./riSkipLotGeneral/riSkipLotGeneral.module";
+import { RepairModule } from "./repair/repair.module";
+import { RiClauseModule } from "../riAdministration/riClause/riClause.module";
+import { RiPriorityByPartNumberModule } from "./riPriorityByPartNumber/riPriorityByPartNumber.module";
+import { RiPriorityByProjectModule } from "./riPriorityByProject/riPriorityByProject.module";
+import { ChEscalationModule } from "./chEscalation/chEscalation.module";
+import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
+import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
+import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { KeyWordModule } from "./keyWord/keyWord.module";
+import { AssetStatusModule } from "./assetStatus/assetStatus.module";
+import { ApqVoidModule } from "./apqVoid/apqVoid.module";
+import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
+import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
+import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
+import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
+import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
+import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
+import { AmEscalationModule } from "./amEscalation/amEscalation.module";
+
 
 @NgModule({
   imports: [
@@ -116,6 +155,7 @@ import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
     PreventionControlModule,
     EnvironmentModule,
     StockroomModule,
+    StockRoomLocationModule,
     PreventionControlModule,
     ChangePriorityModule,
     EventLocationModule,
@@ -125,11 +165,46 @@ import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
     CostWorkTypeModule,
     AssetLimitationModule,
     FederalSupplyClassificationModule,
-TmSkillClassificationModule,
+    TmSkillClassificationModule,
     TmSurveyFollowUpFreqModule,
     TmTrainingMethodModule,
     TmRoomSetupModule,
     TmTrainingTypeModule,
+    ChangeDispositionModule,
+    AssetCategoryModule,
+    AssetClassificationModule,
+    AssetCriticalityCodeModule,
+    FederalSupplyCodeModule,
+    IntervalTypeModule,
+    ProcedureCodeModule,
+    TmEscalationModule,
+    SfeWorkOrderPriorityModule,
+    PotentialAreasOfImpactModule,
+    CapabilityCodeModule,
+    QualitativeIndicatorModule,
+    SupplierTypeModule,
+    SurveyApprovalModule,
+    AssetFamilyModule,
+    StandardClosureModule,
+    IndustrialSecurityClassificationModule,
+    StandardDispositionModule,
+    RiSkipLotGeneralModule,
+    RepairModule,
+    RiClauseModule,
+    RiPriorityByPartNumberModule,
+    RiPriorityByProjectModule,
+    ChEscalationModule,
+    DmEscalationModule,
+    DispositionCodeModule,
+    SupplierStatusModule,
+    KeyWordModule,
+    AssetStatusModule,
+    ApqVoidModule,
+    FmeVoidModule,
+    AllocationStatusModule,
+    InventoryStatusModule,
+    SampleAdjustModule,
+    DmVoidDocumentModule,
   ],
   entryComponents: []
 })

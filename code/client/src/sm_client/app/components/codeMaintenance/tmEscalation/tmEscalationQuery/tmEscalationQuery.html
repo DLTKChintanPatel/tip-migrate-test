@@ -1,0 +1,48 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label >{{vari[0].SKILL_LEVEL}}</label>
+                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:0')"/>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 has-feedback">
+                        <label >{{vari[0].LOGIN_ID}}</label>
+                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.loginId" tolowercase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:1')"/>
+                        <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESCALATION_DUE}} (focus)="helpModalListener(vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:2')" >{{vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel" >{{vari[0].DATE_FROM}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDateFrom" (ngModelChange)="dateChanged('nextEscDateFrom')" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:3')">
+                            </div>
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel" >{{vari[0].DATE_TO}}</label>
+                            </div>
+                            <div class="col-sm-5" style="padding-left: 0 !important;">
+                                <input type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDateTo" (ngModelChange)="dateChanged('nextEscDateTo')" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Next_Escalation', 'eaac3442ed29ebe975ad7c66a198f9ef9c68dc0dafda487c2c532952d1b1883d:4')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

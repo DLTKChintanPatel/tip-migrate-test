@@ -1,4 +1,4 @@
-// LINT_TAG A7B781CDA46E6F1631D4455E4C22DD09E0A8A88D0ADC327D0DCCAFD34E8E38F0
+// LINT_TAG 39A3779B18D921D67D20E0613FAE4C2F3E5D3C76375A14347A2E0B7B147756F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,14 +13,10 @@ import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
 import capabilityCode from './capabilityCode/capabilityCode';
 import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
-import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
-import dispositionCode from './dispositionCode/dispositionCode';
-import standardClosure from './standardClosure/standardClosure';
-import standardDisposition from './standardDisposition/standardDisposition';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
@@ -33,43 +29,28 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
-import assetStatus from './assetStatus/assetStatus';
-import keyword from './keyword/keyword';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
-import assetCategory from './assetCategory/assetCategory';
-import assetClassification from './assetClassification/assetClassification';
-import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
-//import assetLimitation from './assetLimitation/assetLimitation';
-//import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
-import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
-import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
-import intervalType from './intervalType/intervalType';
-import procedureCode from './procedureCode/procedureCode';
 // import stockRoom from './stockRoom/stockRoom';
-import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
-import repair from './repair/repair';
+// import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 // import partCriticalityCode from './partCriticalityCode/partCriticalityCode';
 // import manufacturer from './manufacturer/manufacturer';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
-import sampleAdjust from './sampleAdjust/sampleAdjust';
+//import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 
 // import environment from './environment/environment';
 // import customerType from './customerType/customerType';
 import repairOrder from './repairOrder/repairOrder';
-import productGroup from './productGroup/productGroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
-import assetFamily from './assetFamily/assetFamily';
-import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
+// import assetFamily from './assetFamily/assetFamily';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
-import changeDisposition from './changeDisposition/changeDisposition';
 
 import 'angular-ui-sortable';
 
@@ -80,17 +61,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    capabilityCode.name,
-    sfeWorkOrderPriority.name,
-    qualitativeIndicator.name,
-    supplierStatus.name,
-    supplierType.name,
-    surveyApproval.name,
     specificInstruction.name,
-    // binLocation.name,
-    dispositionCode.name,
-    standardClosure.name,
-    standardDisposition.name,
     // taskCode.name,
     customerMaster.name,
     // processCode.name,
@@ -102,24 +73,12 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
-    assetStatus.name,
-    keyword.name,
-    assetCategory.name,
-    assetClassification.name,
-    assetCriticalitycode.name,
-    // assetLimitation.name,
-    //federalSupplyClassification.name,
-    federalSupplyCode.name,
-    industrialSecurityClassification.name,
-    intervalType.name,
-    procedureCode.name,
     // stockRoom.name,
-    stockRoomLocation.name,
-    repair.name,
+    // stockRoomLocation.name,
     // partCriticalityCode.name,
     standardText.name,
     inspectionLevel.name,
-    sampleAdjust.name,
+    //sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
     // environment.name,
@@ -128,9 +87,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // mdTaskCode.name,
     // productGroup.name,
     popupCodeSetup.name,
-    assetFamily.name,
-    potentialAreasOfImpact.name,
-    changeDisposition.name,
+    // assetFamily.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -19,7 +19,9 @@ import { Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
+import { firstValueFrom } from '../utils/observableUtils';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -60,6 +62,7 @@ class BaseComponentController {
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[];
+    supplierRestrictionObj: any;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -239,6 +242,22 @@ class BaseComponentController {
         this.vari = this.dataService.returnLanguage();
     }
 
+    objectIsNullOrEmpty(obj) {
+        if(typeof obj === 'object' && obj != null && Object.keys(obj).length !== 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    objectIsEmpty(obj) {
+        if(typeof obj === 'object' && Object.keys(obj).length !== 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     /**
      * Perform initialization actions in this method
      */
@@ -402,14 +421,12 @@ class BaseComponentController {
         this.removeOrAddListeners(true);
     }
 
-    loadUILayout(params, disableCache) {
-        return this.dataService.loadUILayout(params).then(result => {
-            return result.data;
-        });
+    loadUILayout(params, disableCache?) {
+        return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => result.body);
     }
 
     saveUILayout(params) {
-        return this.dataService.saveUILayout(params).then(result => result.data);
+        return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
 
     //Grid stuff
@@ -441,6 +458,14 @@ class BaseComponentController {
                 }
             });
         }
+    }
+/**
+ * @deprecated
+ * 
+ * Try to use the util method instead
+ */
+    isNullOrEmptyZeroAsNotNull(field) {
+        return field == undefined || field == null || field === "";
     }
 
     restoreOriginalGridConfig(gridContainer) {
@@ -776,17 +801,7 @@ class BaseComponentController {
     }
 
     getVariMessage(keyFori18nTranslation) {
-        /** Trim the key first and then
-         * if it exists in property file return value  else return key
-         **/
-        let translatedi18nPropertyValue = "";
-        if (keyFori18nTranslation) {
-            translatedi18nPropertyValue = keyFori18nTranslation.trim();
-            if (this.vari[0][translatedi18nPropertyValue]) {
-                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
-            }
-        }
-        return translatedi18nPropertyValue;
+        return getVariMessage(this.vari, keyFori18nTranslation)
     }
 
     IsJsonString(str) {
@@ -876,10 +891,18 @@ class BaseComponentController {
         return result;
     }
 
+    /**
+     *  @deprecated 
+     * Instead use the util method
+    */
     isNullOrUndefined(field) {
         return (field == null || field == undefined);
     }
 
+    /**
+     *  @deprecated 
+     * Instead use the util method
+    */
     isNullOrEmpty(field) {
         return (field == null || field == '' || (field == 0 && typeof field !== "string"));
     }
@@ -1167,6 +1190,125 @@ class BaseComponentController {
         this.deregisterLanguageListener = this.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
+    }
+
+    getSupplierRestrictionInformation() {
+        this.supplierRestrictionObj = {};
+        if (!this.userData) {
+            return this.supplierRestrictionObj;
+        }
+        this.supplierRestrictionObj.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        this.supplierRestrictionObj.supplierRestricted = (!isNullOrEmptyZeroAsNotNull(this.userData.restrictSupplier) ? true : false);
+        this.supplierRestrictionObj.hasMultipleSupplier = this.supplierRestrictionObj.supplierRestricted ? this.doesMultipleSupplierExist() : false;
+        if (this.supplierRestrictionObj.supplierRestricted && !this.supplierRestrictionObj.hasMultipleSupplier) {
+            this.supplierRestrictionObj.defaultSupplier = this.userData.suppliers[0];
+            this.supplierRestrictionObj.defaultSiteCode = this.userData.supplierSiteCodeMap[this.userData.suppliers[0]][0];
+            this.supplierRestrictionObj.supplierRestrictedWithSingleSupplier = true;
+        }
+        return this.supplierRestrictionObj;
+    }
+
+    doesMultipleSupplierExist() {
+        if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
+            return false;
+        }
+        return this.userData.suppliers.length > 1 ? true :
+            (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
+    }
+
+    getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+        if(!self) {
+            self = this;
+        }
+        return getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData)
+    }
+
+    isMessageTypeInfo(message, messageType) {
+        if (messageType == "INFO") {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
+    }
+
+    // Record Lock
+    
+
+    fetchRecordLockStatus(sn, moduleCode) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       sn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.recordLockStatus(params);
+    }
+
+    handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
+        showPromptIfLockedInOtherSession,
+        handleLockInOtherSession,
+        onClickOkInPrompt,
+        handleLockInSameSession,
+        messageDialogBoxService
+    } = {
+        "showPromptIfLockedInOtherSession": true,
+        handleLockInOtherSession: null,
+        onClickOkInPrompt: null,
+        handleLockInSameSession: null,
+        messageDialogBoxService: null,
+    }) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    if (messageDialogBoxService) {
+                        messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.isLockedByLoggedInUserButInDifferentSession({
+                        "isLocked":             data.isLocked,
+                        "lockedBy":             data.lockedBy,
+                        "lockedInOtherSession": data.lockedInOtherSession
+                    })) {
+                        if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
+                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(() => onClickOkInPrompt && onClickOkInPrompt());
+                        }
+                        if (handleLockInOtherSession) {
+                            handleLockInOtherSession();
+                        }
+                    } else if (handleLockInSameSession) {
+                        handleLockInSameSession();
+                    }
+                }
+            });
+    }
+
+    isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {isLocked: false, lockedBy: null, lockedInOtherSession: null}) {
+        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T';
+    }
+
+    /**
+    * @deprecated The method should not be used
+    * Use TipSfeIncompleteOperationComponent instead
+    */
+    getOpCodeFailiedDataGridConfig(gridId) {
+        throw Error("This is a deprecated Method. Use TipSfeIncompleteOperationComponent instead.");
+    }
+
+    /**
+    * @deprecated The method should not be used
+    * Use the method with the same name from tipUtils instead.
+    */
+    buildfailedOpCode(recId) {
+        throw Error("This is a deprecated Method. Use the method with the same name from tipUtils instead.");
+    }
+    /**
+     * @deprecated The method should not be used.
+     * Instead use the static method TipAdminUiDrawerComponent.handleAdminUIPaneOpenClose.
+     */
+    handleAdminUIPaneOpenClose(parentId: string, panShowHide: boolean) {
+        throw Error("The method should not be used. Instead use the static method TipAdminUiDrawerComponent.handleAdminUIPaneOpenClose.");
     }
 }
 

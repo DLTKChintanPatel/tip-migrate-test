@@ -1,0 +1,32 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { viewConsumableTransactionsQueryState } from './viewConsumableTransactionsQuery.state';
+import { ViewConsumableTransactionsQuery } from './viewConsumableTransactionsQuery.component';
+import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { WorkOrderFindFormModule } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { ConsumableInventoryFindFormModule } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.module';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    WorkOrderFindFormModule,
+    GenericCodeMaintenanceQueryModule,
+    ConsumableInventoryFindFormModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    UIRouterModule.forChild({
+      states: [
+        viewConsumableTransactionsQueryState
+      ]
+    }),
+  ],
+  declarations: [ViewConsumableTransactionsQuery]
+})
+class ViewConsumableTransactionsQueryModule { }
+
+export { ViewConsumableTransactionsQueryModule };

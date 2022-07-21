@@ -1,197 +1,202 @@
-<div id="reporting" class="white-bk" style="padding:20px">
-    <form>
-        <div class="row equal-margin">
-            <div class="col-md-12">
-                <div class="pull-right">
-                    <button type="button" class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                    <button type="submit" class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-md-6">
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label>{{vari[0].CH_NUMBER}}</label>
+                        <input type="text" capitalize="true" list="chNumberMRUListChVoidComplaint" class="form-control" [(ngModel)]="domain.queryData.chnumber"
+                            maxlength='10'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:0')" />
+                        <span (click)="openComplaintFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="chNumberMRUListChVoidComplaint">
+                            <option *ngFor="let mruData of domain.chNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label>{{vm.vari[0].CH_NUMBER}}</label>
-                            <input type="text" capitalize="true" list="chNumberMRUListChVoidComplaint" class="form-control" ng-model="vm.domain.queryData.chnumber"
-                                maxlength='10'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:0')" />
-                            <span ng-click="vm.openComplaintFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
-                                class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                            <datalist id="chNumberMRUListChVoidComplaint">
-                                <option ng-repeat="mruData in vm.domain.chNumberMRUValues" value="{{mruData}}"></option>
-                            </datalist>
-                        </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label>{{vari[0].SOURCE_CODE}}</label>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.sourceCode"
+                            maxlength='10'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].SOURCE_CODE, 'Source_Code', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:1')" />
+                        <span (click)="openSourceCodeFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label>{{vm.vari[0].SOURCE_CODE}}</label>
-                            <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.sourceCode"
-                                maxlength='10'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_CODE, 'Source_Code', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:1')" />
-                            <span ng-click="vm.openSourceCodeFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
-                                class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                        </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label>{{vari[0].CUSTOMER}}</label>
+                        <input type="text" capitalize="true" list="customerMRUListChVoidComplaint" class="form-control"
+                            [(ngModel)]="domain.queryData.customerNumber" maxlength='30'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:2')" />
+                        <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="customerMRUListChVoidComplaint">
+                            <option *ngFor="let mruData of domain.customerMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label>{{vm.vari[0].CUSTOMER}}</label>
-                            <input type="text" capitalize="true" list="customerMRUListChVoidComplaint" class="form-control"
-                                ng-model="vm.domain.queryData.customerNumber" maxlength='30'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:2')" />
-                            <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
-                                class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                            <datalist id="customerMRUListChVoidComplaint">
-                                <option ng-repeat="mruData in vm.domain.customerMRUValues" value="{{mruData}}"></option>
-                            </datalist>
-                        </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label>{{vari[0].CUSTOMER_TYPE}}</label>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.customerType"
+                            maxlength='6'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:3')" />
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
-                            <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.customerType"
-                                maxlength='6'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:3')" />
-                        </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label>{{vari[0].PART_NUMBER}}</label>
+                        <input type="text" capitalize="true" list="partNumberMRUListChVoidComplaint" class="form-control"
+                            [(ngModel)]="domain.queryData.partNumber" maxlength='50'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:4')" />
+                        <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="partNumberMRUListChVoidComplaint" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:5')" >
+                            <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label>{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" capitalize="true" list="partNumberMRUListChVoidComplaint" class="form-control"
-                                ng-model="vm.domain.queryData.partNumber" maxlength='50'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:4')" />
-                            <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
-                                class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                            <datalist id="partNumberMRUListChVoidComplaint" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:5')" >
-                                <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
-                            </datalist>
-                        </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label >{{vari[0].MODEL_NUMBER}}</label>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.productModelNum"
+                            maxlength='20'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].MODEL_NUMBER, 'Model_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:6')"/>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label >{{vm.vari[0].MODEL_NUMBER}}</label>
-                            <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.productModelNum"
-                                maxlength='20'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].MODEL_NUMBER, 'Model_Number', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:6')"/>
-                        </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label>{{vari[0].LOT_CODE}}</label>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.lotNumber"
+                            maxlength='50'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:7')" />
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label>{{vm.vari[0].LOT_CODE}}</label>
-                            <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.lotNumber"
-                                maxlength='50'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:7')" />
-                        </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label >{{vari[0].SERIAL_NUMBER}}</label>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="domain.queryData.serialNum"
+                            maxlength='40'  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:8')"/>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label >{{vm.vari[0].SERIAL_NUMBER}}</label>
-                            <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.serialNum"
-                                maxlength='40'  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:8')"/>
-                        </div>
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_AWARE}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_AWARE, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:9')" >{{vm.vari[0].DATE_AWARE}}</label>
-                            <div class="row equal-margin">
-                                <div class="col-sm-1">
-                                    <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
-                                </div>
-                                <div class="col-sm-5">
-                                    <input type="date" class="form-control" ng-change="vm.dateChanged('chDateAwareFrom')"
-                                        ng-model="vm.domain.queryData.chDateAwareFrom"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:10')" />
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
-                                </div>
-                                <div class="col-sm-5" style="padding-left: 0 !important;">
-                                    <input type="date" class="form-control" ng-change="vm.dateChanged('chDateAwareTo')"
-                                        ng-model="vm.domain.queryData.chDateAwareTo"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:11')" />
-                                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DATE_AWARE" (focus)="helpModalListener(vari[0].DATE_AWARE, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:9')" >{{vari[0].DATE_AWARE}}</label>
+                        <div class="row equal-margin">
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-md-12 col-sm-12">
-                        <div class="has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INCIDENT}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_INCIDENT, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:12')" >{{vm.vari[0].DATE_OF_INCIDENT}}</label>
-                            <div class="row equal-margin">
-                                <div class="col-sm-1">
-                                    <label class="wrap-lablel" >{{vm.vari[0].DATE_FROM}}</label>
-                                </div>
-                                <div class="col-sm-5">
-                                    <input type="date" class="form-control" ng-change="vm.dateChanged('dateOfIncidentFrom')"
-                                        ng-model="vm.domain.queryData.dateOfIncidentFrom"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:13')"/>
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
-                                </div>
-                                <div class="col-sm-5" style="padding-left: 0 !important;">
-                                    <input type="date" class="form-control" ng-change="vm.dateChanged('dateOfIncidentTo')"
-                                        ng-model="vm.domain.queryData.dateOfIncidentTo"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:14')" />
-                                </div>
+                            <div class="col-sm-5">
+                                <input type="date" class="form-control" (change)="dateChanged('chDateAwareFrom')"
+                                    [(ngModel)]="domain.queryData.chDateAwareFrom"
+                                    (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:10')" />
+                            </div>
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
+                            </div>
+                            <div class="col-sm-5" style="padding-left: 0 !important;">
+                                <input type="date" class="form-control" (change)="dateChanged('chDateAwareTo')"
+                                    [(ngModel)]="domain.queryData.chDateAwareTo"
+                                    (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:11')" />
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-2">
-                <div class="row">
-                    <div class="col-xs-12">
-                        <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br />
-                        <div class="text-center">
-                            <button type="button" class="btn btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.domain.toggleBtn
-                                ? vm.vari[0].ALL_OPEN : vm.vari[0].CLEAR}}</button>
+            <div class="row equal-margin">
+                <div class="col-md-12 col-sm-12">
+                    <div class="has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DATE_OF_INCIDENT" (focus)="helpModalListener(vari[0].DATE_OF_INCIDENT, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:12')" >{{vari[0].DATE_OF_INCIDENT}}</label>
+                        <div class="row equal-margin">
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel" >{{vari[0].DATE_FROM}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input type="date" class="form-control" (change)="dateChanged('dateOfIncidentFrom')"
+                                    [(ngModel)]="domain.queryData.dateOfIncidentFrom"
+                                    (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:13')"/>
+                            </div>
+                            <div class="col-sm-1">
+                                <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
+                            </div>
+                            <div class="col-sm-5" style="padding-left: 0 !important;">
+                                <input type="date" class="form-control" (change)="dateChanged('dateOfIncidentTo')"
+                                    [(ngModel)]="domain.queryData.dateOfIncidentTo"
+                                    (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:14')" />
+                            </div>
                         </div>
-                        <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.domain.queryData.selectedStatus"
-                            style="margin-top: 5px; height: 150px;" ng-focus="vm.helpModalListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:15')" >
-                            <option value="NEW">{{vm.vari[0].CH_STATUS_NEW_FOR_VOID_COMPLAINT}}</option>
-                            <option value="WE">{{vm.vari[0].CH_STATUS_WE}}</option>
-                            <option value="WCA">{{vm.vari[0].CH_STATUS_WCA}}</option>
-                            <option value="WA">{{vm.vari[0].CH_STATUS_WA}}</option>
-                            <option value="WCL">{{vm.vari[0].CH_STATUS_WCL}}</option>
-                            <option value="CLS">{{vm.vari[0].CH_STATUS_CLS}}</option>
-                        </select><br />
                     </div>
                 </div>
             </div>
         </div>
+        <div class="col-md-2">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br />
+                    <div class="text-center">
+                        <button type="button" class="btn btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.toggleBtn
+                            ? vari[0].ALL_OPEN : vari[0].CLEAR}}</button>
+                    </div>
+                    <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
+                        style="margin-top: 5px; height: 150px;" (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:15')" >
+                        <option value="NEW">{{vari[0].CH_STATUS_NEW_FOR_VOID_COMPLAINT}}</option>
+                        <option value="WE">{{vari[0].CH_STATUS_WE}}</option>
+                        <option value="WCA">{{vari[0].CH_STATUS_WCA}}</option>
+                        <option value="WA">{{vari[0].CH_STATUS_WA}}</option>
+                        <option value="WCL">{{vari[0].CH_STATUS_WCL}}</option>
+                        <option value="CLS">{{vari[0].CH_STATUS_CLS}}</option>
+                    </select><br />
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-query>
 
-    </form>
-</div>
+<tip-part-number-find-form
+    [lang]="vari[0]" (onOkClicked)="partNumberFindFormClickOk($event)">
+</tip-part-number-find-form>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tipsourcecodefindform lang="vm.vari[0]" pagescope="vm"></tipsourcecodefindform>
-<tipcomplaintfindform lang="vm.vari[0]" pagescope="vm"></tipcomplaintfindform>
+<tip-source-code-find-form
+    [lang]="vari[0]" (onOkClicked)="sourceCodeFindFormClickOk($event)">
+</tip-source-code-find-form>
+
+<tip-customer-find-form
+    [lang]="vari[0]" (onOkClicked)="customerFindFormClickOk($event)">
+</tip-customer-find-form>
+
+<tip-complaint-find-form
+    [lang]="vari[0]" (onOkClicked)="complaintFindFormClickOk($event)">
+</tip-complaint-find-form>

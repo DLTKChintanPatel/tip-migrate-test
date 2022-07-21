@@ -1,0 +1,358 @@
+'use strict';
+import $log from 'hlog';
+import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import DataService from '../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import Enums from '../enums';
+import { TipInfoDrilldownComponent } from "../tipInfoDrilldown/tipInfoDrilldown.component";
+import { UserSkillLevelAccessInfo } from '../../../common/dataservice/domain/userSkillLevelAccessInfo.model';
+
+const USER = new WeakMap();
+
+@Component({
+    selector: 'tip-skill-validation',
+    templateUrl: './tipSkillValidation.html'
+})
+export class TipSkillValidationComponent implements OnInit, AfterViewInit {
+
+    @Input() lang: any;
+    @Output() onOkClicked = new EventEmitter<any>();
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild("skillValidationAttachment") skillValidationAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("skillLevelModal") skillLevelModalComponent: ElementRef;
+    @ViewChild("supervisorOverride") supervisorOverrideComponent: ElementRef;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    skillValidationGridContainer: string;
+    skillValidationGenericName: string;
+    skillValidationGridConfig: TipGridConfig<any>;
+    skillValidationGridData: UserSkillLevelAccessInfo[];
+    skillvalidationAttachSettings: TipAttachmentSettings;
+    userData: any;
+    vari: any[];
+    overrideComments: any;
+    supervisorPassword: string;
+    supervisorLoginId: string;
+    supervisorAuthenticateSuccess: boolean;
+    errorMessageShow: boolean;
+    screenIsViewOnly: any;
+    disableSupervisorOverride: boolean;
+    lookupParams: LookupParamsType;
+    enums: Enums;
+    drawRedBorder: boolean;
+    authenticateWarningMessage: string;
+
+    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+        this.dataService = dataService;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        USER.set(this, dataService.getUser());
+
+        this.skillValidationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SKILL_VALIDATION_LIST_GRID_CONTAINER;
+        this.skillValidationGenericName = GRID_CONTAINERS_GENERIC_NAMES.SKILL_VALIDATION_GENERIC_NAME;
+        this.vari = this.dataService.returnLanguage();
+        this.initAttachmentBars();
+    }
+
+    ngOnInit(): void {
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.languageObject;
+
+        $("#supervisorOverrideId").keyup((event) => {
+            let currentlyFocusedId = document?.activeElement?.id;
+            if (event.keyCode == 13) {
+                this.carriageReturnPressed(currentlyFocusedId);
+            } else if (event.keyCode == 9) {
+                this.tabPressed(currentlyFocusedId);
+            }
+        });
+    }
+
+
+    ngAfterViewInit(): void {
+        makeModalResizableAndDraggable(this.skillLevelModalComponent.nativeElement);
+        this.initialize();
+    }
+
+    initAttachmentBars() {
+        this.skillvalidationAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+        this.setupAttachBars(this.skillvalidationAttachSettings);
+    }
+
+    initialize() {
+        this.skillValidationGridConfig = this.getSkillValidationListGridConfig();
+        this.skillValidationGridData = [];
+        this.initAttachmentBars();
+        this.overrideComments = null;
+        this.supervisorPassword = "";
+        this.supervisorLoginId = this.userData.supervisor;
+        this.errorMessageShow = false;
+        this.supervisorAuthenticateSuccess = false;
+        this.skillvalidationAttachSettings.isViewOnly = true;
+        this.skillvalidationAttachSettings.attachmentGrp = 0;
+        this.screenIsViewOnly = this.lookupParams?.screenIsViewOnly;
+        // TWJ-5314 - Disable skill override function if user is samlUser and suppressSSOApproval param is true
+        this.disableSupervisorOverride = (this.userData.samlUser === true && this.userData.setupObj.suppressSsoApproval == 'T');
+        this.checkSkill();
+    }
+
+    checkSkill() {
+        this.skillValidationGridData = [];
+        if (this.lookupParams) {
+            let params = {
+                "value": this.lookupParams.value,
+                "valueSn": this.lookupParams.valueSn,
+                "valueType": this.lookupParams.valueType,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.angularDataService.getSkillLevelValidation(params).subscribe(data => {
+                if (data?.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.skillValidationGridData = data?.skillList;
+                    let lacksSkill = false;
+                    for (let skill of this.skillValidationGridData) {
+                        if (skill.skillCurrent == 'No') {
+                            lacksSkill = true;
+                            break;
+                        }
+                    }
+                    if (lacksSkill) {
+                        showModal(this.skillLevelModalComponent.nativeElement)
+                    } else {
+                        let skillLevelValidationResponse: SkillLevelValidationResponse = {
+                            "validation": true
+                        }
+                        this.onOkClicked.emit(skillLevelValidationResponse);
+                        hideModal(this.skillLevelModalComponent.nativeElement);
+                    }
+                }
+            });
+        }
+    }
+
+    openSupervisorOverrideModal() {
+        showModal(this.supervisorOverrideComponent.nativeElement)
+        $("#loginIdInput").trigger("focus");
+        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            $("#loginIdInput").select();
+        }
+    }
+
+    performOverride() {
+        if (this.overrideComments) {
+            let skillLevelValidationResponse: SkillLevelValidationResponse = {
+                "validation": true,
+                "overrideComments": this.overrideComments,
+                "attachmentGrp": this.skillvalidationAttachSettings.attachmentGrp,
+                "whoApproved": this.supervisorLoginId
+            }
+            this.onOkClicked.emit(skillLevelValidationResponse);
+            hideModal(this.supervisorOverrideComponent.nativeElement);
+            let warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.drawRedBorder = true;
+            this.authenticateWarningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
+            this.errorMessageShow = true;
+        }
+    }
+
+    validateSupervisor() {
+        if (this.supervisorLoginId && this.supervisorPassword) {
+            let params = {
+                "loginId": this.supervisorLoginId,
+                "password": this.supervisorPassword
+            };
+            this.angularDataService.supervisorAuthenticate(params).subscribe(data => {
+                if (data?.message == "INVALID_LOGIN_PASS") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.errorMessageShow = true;
+                } else if (data?.message == "CONTACT_SYSTEM_ADMIN") {
+                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data?.message) {
+                    this.authenticateWarningMessage = data.message;
+                    this.errorMessageShow = true;
+                } else {
+                    this.errorMessageShow = false;
+                    this.supervisorAuthenticateSuccess = true;
+                    this.skillvalidationAttachSettings.isViewOnly = false;
+                }
+            });
+        } else {
+            this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
+            this.errorMessageShow = true;
+            $("#loginIdInput").trigger("focus");
+            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
+        }
+    }
+
+    skillLevelValidationCancel() {
+        let skillLevelValidationResponse: SkillLevelValidationResponse = {
+            "validation": false
+        }
+        this.onOkClicked.emit(skillLevelValidationResponse);
+    }
+
+    setupAttachBars(settings: TipAttachmentSettings) {
+        let user = this.getUser();
+        let userData = user.getUserData();
+        settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
+        settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
+        settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
+        if (!settings.businessUnit) {
+            settings.businessUnit = userData.businessUnit;
+        }
+    }
+
+    skillvalidationAttachmentSaveEvent(event) {
+        this.skillvalidationAttachSettings.attachmentGrp = event;
+    }
+
+    getUser() {
+        return USER.get(this);
+    }
+
+    getSkillValidationListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.skillValidationGridContainer);
+        gridConfig.columns = this.getListGridColumns(this.lang);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig['selection'] = {
+            "mode": 'single'
+        };
+        gridConfig['height'] = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        };
+        return gridConfig;
+    }
+
+    getListGridColumns(lang: Map<string, string>) {
+        let columns: Array<TipGridColumn> = [
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption": lang['SKILL_LEVEL']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption": lang['SKILL_DESCRIPTION']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillCurrent',
+                "caption": lang['SKILL_CURRENT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hasSkillObtained',
+                "caption": lang['OBTAINED']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hasSkillExpired',
+                "caption": lang['EXPIRED']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExpired',
+                "dataType": 'date',
+                "caption": lang['DATE_EXPIRED']
+            }
+        ];
+        return columns;
+    }
+
+    drilldownLoginId(value) {
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang.LOGIN_ID, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    carriageReturnPressed(id) {
+        switch (id) {
+            case "loginIdInput":
+                $("#passwordInput").trigger("focus");
+                break;
+            case "passwordInput":
+            case "authenticateSupervisor":
+                this.validateSupervisor();
+                break;
+            default:
+                $("#loginIdInput").trigger("focus");
+                break;
+        }
+    }
+
+    tabPressed(id) {
+        switch (id) {
+            case "passwordInput":
+                break;
+            case "authenticateSupervisor":
+                this.validateSupervisor();
+                break;
+            default:
+                break;
+        }
+    }
+
+    isNullOrEmptyString(field) {
+        return field == null || field == "";
+    }
+
+    checkSkillValidation(params: LookupParamsType) {
+        if (params) {
+            this.lookupParams = params;
+        } else {
+            this.lookupParams = {};
+        }
+        this.initialize();
+    }
+
+}
+
+type LookupParamsType = {
+    value?: string;
+    valueSn?: number;
+    valueType?: string;
+    businessUnit?: string;
+    screenIsViewOnly?: boolean;
+}
+
+type SkillLevelValidationResponse = {
+    validation: boolean,
+    overrideComments?: string,
+    attachmentGrp?: number,
+    whoApproved?: string
+}

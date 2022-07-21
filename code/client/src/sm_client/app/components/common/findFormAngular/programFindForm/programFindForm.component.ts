@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { FindFormProgramListRequestDTO } from "../../../../common/dataservice/dto/findFormProgramListRequestDTO.model";
+import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 
 @Component({
   selector: 'tip-program-find-form',
@@ -18,7 +19,7 @@ import { FindFormProgramListRequestDTO } from "../../../../common/dataservice/dt
 
 export class ProgramFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ProgramFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -26,7 +27,7 @@ export class ProgramFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GProgramCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
@@ -158,3 +159,5 @@ type FindFormDataType = {
     description?: string;
     appliesToFracas?: boolean;
 }
+
+export type ProgramFindFormEvent = GProgramCode[]

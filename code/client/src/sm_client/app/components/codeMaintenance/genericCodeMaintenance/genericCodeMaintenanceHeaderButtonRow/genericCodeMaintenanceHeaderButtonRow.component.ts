@@ -18,7 +18,12 @@ import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
-    
+    @Input() statusFieldName: string = "rstatus";
+    @Input() sampleType: string = "";
+    @Input() showNewButton: boolean = true;
+    @Input() showDeleteButton: boolean = true;
+    @Input() showSaveCancelButton: boolean = true;
+    @Input() showReactivateButton: boolean = true; 
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
@@ -40,22 +45,22 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.domain.isViewOnly();
+        return this.domain.isRecordEdited() || this.domain.isViewOnly() || this.isDisabledForSampling();
     }
-    
+
     isDeleteDisable() {
         return this.domain.isRecordEdited() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
-            || this.checkBusinessUnit();
+            || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
-    
+
     isSaveDisable() {
         return !this.domain.isRecordEdited() || this.domain.isViewOnly();
     }
-    
+
     isCancelDisable() {
         return !this.domain.isRecordEdited();
     }
-    
+
     isReactiveDisable() {
         return this.domain.isViewOnly() || this.checkBusinessUnit();
     }
@@ -85,7 +90,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
@@ -130,5 +135,19 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
 
     saveChanges() {
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.SAVE_CHANGES);
+    }
+
+    isStatusInactive() {
+        if (this.domain && this.domain.getCurrentSelectedRecord()) {
+            return this.domain.getCurrentSelectedRecord()[this.statusFieldName] == "I";
+        }
+        return false;
+    }
+
+    isDisabledForSampling() {
+        if (this.domain && this.sampleType && this.domain[this.sampleType] != 'AUTO') {
+            return true;
+        }
+        return false;
     }
 }
