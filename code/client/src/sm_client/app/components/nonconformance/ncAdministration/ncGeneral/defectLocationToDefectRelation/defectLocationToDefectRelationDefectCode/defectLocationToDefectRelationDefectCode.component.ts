@@ -6,10 +6,8 @@ import { DefectLocationToDefectRelationDefectCodeService } from './defectLocatio
 import { DefectLocationToDefectRelationDomain } from '../defectLocationToDefectRelation.domain';
 import $log from 'hlog';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -39,7 +37,6 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    readOnly: boolean;
     gridListContainer: string;
     gridListGenericName: string;
     gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>;

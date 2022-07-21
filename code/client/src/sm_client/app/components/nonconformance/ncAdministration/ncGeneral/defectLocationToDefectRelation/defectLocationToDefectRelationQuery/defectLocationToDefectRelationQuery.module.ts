@@ -4,7 +4,6 @@ import { defectLocationToDefectRelationQueryState } from './defectLocationToDefe
 import { DefectLocationToDefectRelationQuery } from './defectLocationToDefectRelationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { DefectLocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.module";
@@ -13,7 +12,6 @@ import { DefectLocationFindFormModule } from "src/sm_client/app/components/commo
   imports: [
     CommonModule,
     FormsModule,
-    TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     DefectLocationFindFormModule,
