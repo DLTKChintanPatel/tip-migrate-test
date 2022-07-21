@@ -1,0 +1,165 @@
+// LINT_TAG F46804D09E66BDEC9BA4E794C1EB56F14CBD3110CAD8FFE6509B2BDC322E56DF
+'use strict';
+
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from '../../../../../../common/dataservice/dataService';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component'
+import { ApqTypeListService } from './apqTypeList.service';
+import { ApqTypeService } from '../apqType.service';
+import {ApqTypeDomain} from '../apqType.domain';
+import ApqTypeCommonController from '../apqTypeCommonController';
+
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+
+@Component({
+	selector: 'apq-type-list',
+	templateUrl: './apqTypeList.html'
+  })
+export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    apqTypeListService: ApqTypeListService;
+    apqTypeService: ApqTypeService;
+    apqTypeListGridContainer: string;
+    apqTypeListGenericName: string;
+    apqTypeGridData: any[];
+    apqTypeGridDataSource: TipGridDataSource<any>;
+    domain: ApqTypeDomain;
+    apqTypeListCurrentGridConfig: TipGridConfig<any>;
+    apqTypeGridHelper: GridHelper;
+    dataService: DataService;
+    uiRouter: UIRouter;
+    vari: any[];
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+
+    constructor(apqTypeListService: ApqTypeListService, 
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqTypeList", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        this.apqTypeListService = apqTypeListService;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.userData = this.dataService.getUser().getUserData();
+        this.apqTypeListGridContainer = this.enums.APQ_TYPE_LIST_GRID_CONTAINER;
+        this.apqTypeListGenericName = this.enums.APQ_TYPE_LIST_GRID_GENERIC_NAME;
+        
+        this.subscribeToEventQueueService(this.domain, "APQ_TYPE_RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "APQ_SHOW_HISTORY_CHANGED", () => {
+            // this.domain.createMapSource();
+            // getGridInstance(this.apqTypeListGridContainer).refresh();
+            this.domain.dataGrid.getGridInstance().refresh();
+        });
+    }
+    
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.apqTypeGridHelper = new GridHelper(this.dataService, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.dataGrid.getGridInstance());
+        this.apqTypeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentApqTypeGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentApqTypeGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        )
+        this.loadData();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadData() {
+        if (this.domain.apqTypeGridData.length == 0 && !this.domain.showHistory) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.apqTypeListService.getApqTypeList(params).subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data?.apqTypeList) {
+                        let dateModifiedData = data.apqTypeList.map(row => {
+                            this.prepareDataForUi(row);
+                            return row;
+                        });
+                        this.domain.apqTypeGridOriginalData = lodash.cloneDeep(dateModifiedData);
+                        this.domain.apqTypeGridData = lodash.cloneDeep(dateModifiedData);
+                        this.domain.createMapSource();
+                    } else {
+                        this.domain.apqTypeGridData = [];
+                    }
+                }
+            });
+        }
+        this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig(this);
+    }
+
+    getApqTypeListCurrentGridConfig(self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.apqTypeListGridContainer);
+        gridConfig.columns = this.apqTypeListService.getApqTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 500;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+             $log.info('onContentReady');
+            e.component.beginUpdate();
+            if (superOnContentReady) {
+                superOnContentReady(e);
+            }
+            this.apqTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.apqTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.apqTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+        };
+        gridConfig.stateStoring = this.apqTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.apqTypeGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.uiRouter.stateService.go('app.apqtype.apqtypeactivation');
+                } else {
+                    this.setRecord(e.data);
+                    this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance(this.apqTypeListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+}

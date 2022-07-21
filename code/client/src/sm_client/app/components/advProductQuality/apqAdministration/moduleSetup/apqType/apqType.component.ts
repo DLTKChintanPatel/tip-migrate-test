@@ -2,59 +2,69 @@
 'use strict';
 
 import $log from 'hlog';
-import ComponentController from '../../../../components.controller';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { ApqTypeService } from './apqType.service';
+import { ApqTypeDomain } from './apqType.domain';
+import ApqTypeCommonController from './apqTypeCommonController';
+import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
+@Component({
+	selector: 'apq-type',
+    templateUrl: './apqType.html'
+  })
+export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
+    apqTypeService: ApqTypeService;
+    apqTypeDomain: ApqTypeDomain;
+    uiRouter: UIRouter;
+    angularDataService: AngularDataService;
+    stateInfoService: StateInfoService;
+    messageDialogBoxService: MessageDialogBoxService;
+    useHistory: boolean | null;
+    domain: ApqTypeDomain;
+    dataService: DataService;
+    hasSavedAttachmentBars: boolean;
 
-class ApqTypeController extends ComponentController {
-    constructor(name, apqTypeService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
-        this.scope = $scope;
-        this.useHistory = null;
+    constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
+            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("ApqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.domain = apqTypeDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.apqTypeService = apqTypeService;
-        this.vari = this.dataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.stateInfoService = tipSharedService.stateInfoService;
+        
+        // $scope.$on('tip:logout', (event) => {
+        //     this.removeOrAddListeners(false);
+        //     let doLogout = this.cleanup("tip:logout");
+        //     if (angular.isUndefined(doLogout)) {
+        //         doLogout = true;
+        //     }
+        //     if (doLogout) {
+        //         this.logout(true);
+        //     } else {
+        //         this.springlogout();
+        //     }
+        // });
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.useHistory = null;
         this.domain.allAttachmentBarSettings = [];
         this.hasSavedAttachmentBars = false;
         this.setScreenReadOnly();
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            let doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
     }
 
-    setScreenReadOnly() {
-        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E' &&
-            this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
-            this.domain.isScreenReadOnly = this.domain.showHistory;
-            this.domain.savedIsScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-            this.domain.savedIsScreenReadOnly = true;
-        }
-    }
-
-    setRecord(record) {
-        this.domain.currentSelectedRecordOriginalData = record;
-        this.domain.currentSelectedRecord = angular.copy(record);
-        this.setScreenReadOnly();
-        this.scope.$broadcast('APQ_TYPE_RECORD_CHANGED');
-    }
-
-    dataModified() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     enablePrevRecord() {
@@ -90,7 +100,7 @@ class ApqTypeController extends ComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         this.domain.currentSelectedRecord = this.getNewApqType();
-        this.$state.go('app.apqtype.apqtypeactivation');
+        this.uiRouter.stateService.go('app.apqtype.apqtypeactivation');
     }
 
     openDeleteConfirmModal() {
@@ -106,7 +116,7 @@ class ApqTypeController extends ComponentController {
             "type":         this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.apqTypeService.deleteApqType(params).then(data => {
+        this.apqTypeService.deleteApqType(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -152,7 +162,7 @@ class ApqTypeController extends ComponentController {
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
-            this.domain.currentSelectedRecord.nextRunDate = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.nextRunDate, true);
+            this.domain.currentSelectedRecord.nextRunDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.nextRunDate, false);
             let params = {
                 "apqType":           this.domain.currentSelectedRecord,
                 "isNew":             this.domain.newRecord,
@@ -161,7 +171,7 @@ class ApqTypeController extends ComponentController {
                 "useHistory":        this.useHistory
             };
             if (this.validateApqType(params)) {
-                this.apqTypeService.saveOrUpdateApqType(params).then(data => {
+                this.apqTypeService.saveOrUpdateApqType(params).subscribe(data => {
                     if (data.message == "DUPLICATE_APQ_TYPE_USE_HISTORY") {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -180,10 +190,10 @@ class ApqTypeController extends ComponentController {
                         this.useHistory = null;
                         this.domain.currentSelectedRecordOriginalData = data.apqType;
                         this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
-                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                         this.updateApqTypeGridData();
                         this.domain.clearFlags();
-                        this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
+                        this.domain.dispatchEvent('APQ_TYPE_RECORD_CHANGED', true);
                     }
                 });
             }
@@ -229,10 +239,10 @@ class ApqTypeController extends ComponentController {
 
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService.cancelChanges();
-            this.scope.$broadcast("CANCEL_APQ_TYPE_CHANGES");
+            this.domain.dispatchEvent('CANCEL_APQ_TYPE_CHANGES');
         });
     }
 
@@ -243,7 +253,7 @@ class ApqTypeController extends ComponentController {
                     "type":         this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
-                this.apqTypeService.getApqTypeHistList(params).then(data => {
+                this.apqTypeService.getApqTypeHistList(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -259,12 +269,12 @@ class ApqTypeController extends ComponentController {
                             return row;
                         });
                         this.domain.apqTypeGridOriginalData = dateModifiedData;
-                        this.domain.apqTypeGridData = angular.copy(dateModifiedData);
+                        this.domain.apqTypeGridData = lodash.cloneDeep(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.apqTypeGridData[0];
-                        this.domain.apqTypeGridResults = angular.copy(this.domain.apqTypeGridData);
+                        this.domain.apqTypeGridResults = lodash.cloneDeep(this.domain.apqTypeGridData);
                         this.domain.isScreenReadOnly = true;
-                        this.scope.$broadcast('APQ_SHOW_HISTORY_CHANGED');
+                        this.domain.dispatchEvent('APQ_SHOW_HISTORY_CHANGED');
                     }
                 });
             }
@@ -276,7 +286,7 @@ class ApqTypeController extends ComponentController {
             this.domain.apqTypeGridData = this.domain.savedApqTypeGridData;
             this.domain.apqTypeGridResults = this.domain.savedApqTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
-            this.scope.$broadcast('APQ_SHOW_HISTORY_CHANGED');
+            this.domain.dispatchEvent('APQ_SHOW_HISTORY_CHANGED');
         }
     }
 
@@ -286,27 +296,27 @@ class ApqTypeController extends ComponentController {
             "typeRev":                   0,
             "typeDesc":                  null,
             "typeOrder":                 null,
-            "autoAssignAuthorWa":        false,
-            "autoAssignAuthorWcl":       false,
+            "autoAssignAuthorWa":        'F',
+            "autoAssignAuthorWcl":       'F',
             "approveAssignmnt":          null,
             "waitClsAssignmnt":          null,
-            "alwVdFromNew":              true,
-            "alwVdFromWp":               true,
-            "alwVdFromWa":               true,
-            "alwVdFromWcl":              true,
-            "alwVdFromCls":              true,
-            "restrictTaskCompletion":    false,
-            "editTaskPlanDateComplete":  false,
-            "activateParallelEmails":    false,
-            "restrictCls":               false,
-            "alwRvrsFromCls":            false,
-            "rvrsCmntPrmpt":             false,
-            "forceReverseComment":       false,
-            "reasCmntPrmpt":             false,
-            "forceReassignComment":      false,
-            "resetEscIfReassign":        true,
-            "limitReassignToAuthor":     false,
-            "sendEmailReassigned":       true,
+            "alwVdFromNew":              'T',
+            "alwVdFromWp":               'T',
+            "alwVdFromWa":               'T',
+            "alwVdFromWcl":              'T',
+            "alwVdFromCls":              'T',
+            "restrictTaskCompletion":    'F',
+            "editTaskPlanDateComplete":  'F',
+            "activateParallelEmails":    'F',
+            "restrictCls":               'F',
+            "alwRvrsFromCls":            'F',
+            "rvrsCmntPrmpt":             'F',
+            "forceReverseComment":       'F',
+            "reasCmntPrmpt":             'F',
+            "forceReassignComment":      'F',
+            "resetEscIfReassign":        'T',
+            "limitReassignToAuthor":     'F',
+            "sendEmailReassigned":       'T',
             "notifiTempltReassigned":    'Default Reassignment Template',
             "notifiTempltWarnUser":      'Default Warn User Template',
             "notifiTempltEscalation":    'Default Escalation Template',
@@ -324,18 +334,18 @@ class ApqTypeController extends ComponentController {
             "sendTaskEmailPrior":        'T',
             "commentsMtsn":              0,
             "attachmentGrp":             0,
-            "forceApqSummary":           false,
-            "lockSupplierFld":           false,
-            "lockPnFld":                 false,
-            "lockContractFld":           false,
-            "lockProjectFld":            false,
-            "lockPoFld":                 false,
-            "lockPlannerFld":            false,
-            "lockProgramFld":            false,
-            "lockCustomerNumber":        false,
-            "lockPoLineFld":             false,
-            "lockSiteCode":              false,
-            "lockBuyerFld":              false,
+            "forceApqSummary":           'F',
+            "lockSupplierFld":           'F',
+            "lockPnFld":                 'F',
+            "lockContractFld":           'F',
+            "lockProjectFld":            'F',
+            "lockPoFld":                 'F',
+            "lockPlannerFld":            'F',
+            "lockProgramFld":            'F',
+            "lockCustomerNumber":        'F',
+            "lockPoLineFld":             'F',
+            "lockSiteCode":              'F',
+            "lockBuyerFld":              'F',
             "poNumberValidate":          'O',
             "snValidate":                'O',
             "pnValidate":                'O',
@@ -351,50 +361,11 @@ class ApqTypeController extends ComponentController {
         };
     }
 
-    validateNotificationTemplate(field) {
-        if (!this.domain.currentSelectedRecord[field]) {
-            return;
-        }
-        if (this.templateList && this.templateList.length > 0) {
-            this.checkTemplateExist(field);
-        } else {
-            let params = {
-                "moduleType":   'APQ',
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
-                    this.checkTemplateExist(field);
-                }
-            });
-        }
-    }
+    
 
-    checkTemplateExist(field) {
-        let isFound = false;
-        this.templateList.forEach((item) => {
-            if (item.description == this.domain.currentSelectedRecord[field]) {
-                isFound = true;
-            }
-        });
-
-        if (!isFound) {
-            this.domain.currentSelectedRecord[field] = "";
-            this.dataModified();
-            this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    $(`#${field}`).focus();
-                }, 0);
-            });
-        }
-    }
-
-    checkShouldPreventStateChange() {
+    checkShouldPreventStateChange(transitionInfo) {
         let shouldPreventStateChange = false;
-        let goingToState = super.getGoingToState();
+        let goingToState = transitionInfo.goingToState;
         let relationTabList = [ 'apqTypeRelApprovalGroup', 'apqTypeRelProcessReport', 'apqTypeRelTaskPlanTemplate' ];
         let apqTypeTabListWithoutListAndUiConfigTab = [ 'apqTypeActivation', 'apqTypeComments', 'apqEscalation', 'apqTypeVoidRevisionReassignment', 'apqTypeNotifications' ];
         let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypenotifications.apqnotification' ];
@@ -408,14 +379,13 @@ class ApqTypeController extends ComponentController {
         return shouldPreventStateChange;
     }
 
-    cleanup (eventType, event) {
+    cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
-        let doLogout = true;
         switch (eventType) {
-            case "stateChange": {
+            case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     event.preventDefault();
                     if (!this.domain.saveDataWarningModalActive) {
@@ -423,24 +393,29 @@ class ApqTypeController extends ComponentController {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
-                } else if (this.$state.current.name.includes('apqtypecomments')) {
+                    return false; 
+                } else if (this.stateInfoService.getCurrentState().includes('apqtypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
-                        let goingToState = super.getGoingToState();
-                        let goingToStateParams = super.getGoingToStateParams();
+                        let goingToState = transitionInfo.goingToState;
+                        let goingToStateParams = transitionInfo.goingToStateParams;
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(goingToState, goingToStateParams);
+                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });
                     }
+                    return false; 
                 }
-                if (!super.getGoingToState().includes("app.apqtype")) {
+                if (!transitionInfo.goingToState.includes("app.apqtype")) {
                     this.domain.apqTypeGridData = [];
                 }
-                doLogout = false; }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 
     validateApqType(params) {
@@ -450,9 +425,9 @@ class ApqTypeController extends ComponentController {
         }
         if (params.apqType.scheduleAutomation == "A" && this.isNullOrEmpty(params.apqType.nextRunDate)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                if (!this.$state.current.name.includes('apqtypeactivation')) {
+                if (!this.uiRouter.stateService.includes('apqtypeactivation')) {
                     this.domain.timeOfDayWarn = true;
-                    this.$state.go('app.apqtype.apqtypeactivation');
+                    this.uiRouter.stateService.go('app.apqtype.apqtypeactivation');
                 } else {
                     this.doFocus("nextRunDate");
                 }
@@ -462,16 +437,10 @@ class ApqTypeController extends ComponentController {
         return true;
     }
 
-    doFocus(focusId) {
-        if (focusId) {
-            $('#' + focusId).focus();
-        }
-    }
-
     prepareDataForUi(record) {
-        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        record.dateModified = dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
-        record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+        record.nextRunDate = frmtDateToDate(record.nextRunDate);
     }
 
     isLanguageEdited() {
@@ -483,4 +452,3 @@ class ApqTypeController extends ComponentController {
     }
 }
 
-export default ApqTypeController;

@@ -734,6 +734,10 @@ import { GtMasterResponseListDTO } from './dto/gtMasterResponseListDTO.model';
 import { GtPreventMaintenanceRequestDTO } from './dto/gtPreventMaintenanceRequestDTO.model';
 import { GtPreventMaintenanceResponseListDTO } from './dto/gtPreventMaintenanceResponseListDTO.model';
 import { SaveGtEscalationDataRequestDTO } from './dto/saveGtEscalationDataRequestDTO.model';
+import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestDTO.model';
+import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
+import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -3022,10 +3026,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
     }
 
-    saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
-        return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
-    }
-
     getNcDefectLocationList(params: MdDefectLocationListRequestDTO) {
         return this.doPut<DefectLocationListResponseDTO>('ncGeneral/getDefectLocationList', params);
     }
@@ -3040,6 +3040,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteDefectLocationToDefectCode(params: DefectLocationDefectRelDeleteRequestDTO) {
         return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/deleteDefectLocationToDefectCode', params);
+    }
+
+    saveOrUpdateApqType(params: ApqTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<ApqTypeSaveOrUpdateResponseDTO>('apq/saveOrUpdateApqType', params);
+    }
+
+    getApqTypeHistList(params: ApqTypeRequestDTO) {
+        return this.doPut<ApqTypeHistListResponseDTO>('apq/getApqTypeHistList', params);
+    }
+
+    deleteApqType(params: ApqTypeRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqType', params);
+    }
+
+    getApqTypeList(params: BaseRequestDTO) {
+        return this.doPut<ApqTypeResponseDTO>('apq/getApqTypeList', params);
     }
 }
 

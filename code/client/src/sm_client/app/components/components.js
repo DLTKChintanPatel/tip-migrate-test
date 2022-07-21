@@ -175,7 +175,7 @@ import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
-import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+// import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -381,7 +381,7 @@ export default angular.module('app.components', [
     testInspection.name,
     // 'app.advproductquality',
     apqNotificationTemplate.name,
-    apqType.name,
+    // apqType.name,
     aqpReports.name,
     apqProcessReportType.name,
     // apqEscalation.name,

@@ -1,32 +1,33 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
+                <legend class="scheduler-border">{{vari[0].GENERAL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].APQ_TYPE}}</label>
+                        <label>{{vari[0].APQ_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="2" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APQ_TYPE, 'APQ_Type')" />
+                        <input type="text" maxlength="2" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <label>{{vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
+                        <input type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
+                        <label>{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
+                        <input type="text" validate-number maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
+                        (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
                     </div>
                 </div>
             </fieldset>
@@ -36,71 +37,81 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
+                <legend class="scheduler-border">{{vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
                 <div class="row">
-                    <div class="col-sm-4" ng-attr-title="{{ vm.vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
-                        <label>{{vm.vari[0].WAITING_APPROVAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWa" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_APPROVAL, 'Waiting_Approval')" ></div>
+                    <div class="col-sm-4" attr.title="{{ vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
+                        <label>{{vari[0].WAITING_APPROVAL}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" 
+                        (focus)="helpModalListener(vari[0].WAITING_APPROVAL, 'Waiting_Approval')" />
                     </div>
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].WAITING_CLOSE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcl" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Waiting_Close')" ></div>
+                        <label>{{vari[0].WAITING_CLOSE}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" 
+                        (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Waiting_Close')" />
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].TASK_PLANNING}}</legend>
+                <legend class="scheduler-border">{{vari[0].TASK_PLANNING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictTaskCompletion" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></div>
+                        <label>{{vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" 
+                        (focus)="helpModalListener(vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editTaskPlanDateComplete" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></div>
-                    </div>
-                </div>
-            </fieldset>
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].DOCUMENT_REVIEW}}</legend>
-                <div class="row equal-margin">
-                    <div class="col-sm-12">
-                        <label>{{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not)" ></div>
+                        <label>{{vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" 
+                        (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" />
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].SCHEDULE_STATUS_MANAGEMENT}}</legend>
+                <legend class="scheduler-border">{{vari[0].DOCUMENT_REVIEW}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].SCHEDULE_AUTOMATION}}</label>
+                        <label>{{vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
+                        <input type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails" 
+                        (focus)="helpModalListener(vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')" />
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].SCHEDULE_STATUS_MANAGEMENT}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].SCHEDULE_AUTOMATION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.scheduleStatusChanged()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.scheduleAutomation" value="M">
-                                <label> {{vm.vari[0].MANUAL}}</label>
+                                <input type="radio" (ngModelChange)="scheduleStatusChanged()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.scheduleAutomation" value="M">
+                                <label> {{vari[0].MANUAL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.scheduleStatusChanged()" ng-disabled="vm.domain.isScreenReadOnly"
-                                ng-model="vm.domain.currentSelectedRecord.scheduleAutomation" value="A">
-                                <label> {{vm.vari[0].AUTOMATED}}</label>
+                                <input type="radio" (ngModelChange)="scheduleStatusChanged()" [disabled]="domain.isScreenReadOnly"
+                                [(ngModel)]="domain.currentSelectedRecord.scheduleAutomation" value="A">
+                                <label> {{vari[0].AUTOMATED}}</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].TIME_OF_DAY_TO_RUN}}</label>
+                        <label>{{vari[0].TIME_OF_DAY_TO_RUN}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="time" id="nextRunDate" ng-model="vm.domain.currentSelectedRecord.nextRunDate" 
-                            ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.scheduleAutomation == 'M'" 
-                            style="color: rgb(153, 153, 153);" ng-change="vm.dataModified()" step="60">
+                        <input type="time" id="nextRunDate" [(ngModel)]="domain.currentSelectedRecord.nextRunDate" 
+                            [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.scheduleAutomation == 'M'" 
+                            style="color: rgb(153, 153, 153);" (ngModelChange)="dataModified()" step="60">
                     </div>
                 </div>
             </fieldset>
@@ -108,6 +119,8 @@
     </div>
 </div>
 
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<!-- 
+    <tipnotificationtemplatefindform lang="vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
+<tiploginidfindform lang="vari[0]" pagescope="vm"></tiploginidfindform>
+<tipreassigneefindform lang="vari[0]" pagescope="vm"></tipreassigneefindform> 
+-->

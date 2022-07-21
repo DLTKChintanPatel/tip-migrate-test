@@ -1,17 +1,26 @@
 // LINT_TAG FD4E992A19B797076C28ABCA4B0E45BF4AD91DAAA6F4A5F8C973AB58A79DA00
 'use strict';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
-class ApqTypeListService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+  providedIn: 'root',
+})
+export class ApqTypeListService {
+    angularDataService: AngularDataService
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getApqTypeList(params) {
-        return this.dataService.getApqTypeList(params).then(result => result.data);
+        return this.angularDataService.getApqTypeList(params).pipe(map(response => response.body));
     }
 
     getApqTypeListCurrentGridColumns(lang) {
-        let columns = [ {
+        let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'type',
             "caption":   lang.APQ_TYPE
@@ -50,12 +59,4 @@ class ApqTypeListService {
         ];
         return columns;
     }
-
-    static factory(dataService) {
-        return new ApqTypeListService(dataService);
-    }
 }
-
-ApqTypeListService.factory.$inject = [ 'dataService' ];
-
-export default ApqTypeListService;

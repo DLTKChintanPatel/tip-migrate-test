@@ -16,7 +16,7 @@ export type ApqTypeDomainEventTypes =
   })
 export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, any> implements DomainInterface {
     dataToConvert: string[];
-    localizationService: any;
+    localizationService: any;   // To Do with Ui Config
     saveDataWarningModalActive: boolean;
     recordEdited: boolean;
     newRecord: boolean;
@@ -27,13 +27,13 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     isCommentsUpdated: boolean;
     comments: string
     currentRecordIndex: number;
-    currentSelectedRecord: ApqType;
-    currentSelectedRecordOriginalData: ApqType;
+    currentSelectedRecord: ApqType | ApqTypeHist;
+    currentSelectedRecordOriginalData: ApqType | ApqTypeHist;
     apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
     apqTypeGridData: ApqType[] | ApqTypeHist[];
     apqTypeGridResults: ApqType[] | ApqTypeHist[];
     savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: ApqType;
+    savedCurrentSelectedRecord: ApqType | ApqTypeHist;
     savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
     savedApqTypeGridData: ApqType[] | ApqTypeHist[];
     savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
@@ -42,6 +42,8 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     timeOfDayWarn: boolean;
     allAttachmentBarSettings: any[];
     businessUnit: string;
+    gridSettings: any;
+    dataGrid: any;
 
     constructor () {
         super();
@@ -129,5 +131,45 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
             "store":    this.apqTypeGridData.slice(),
             "paginate": false
         });
+    }
+
+    getOriginalGridData() {
+        return this.apqTypeGridOriginalData;
+    }
+
+    getCurrentApqTypeGridResults() {
+        return this.apqTypeGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: any[]) {
+        this.apqTypeGridOriginalData = originalGridData;
+    }
+
+    setCurrentApqTypeGridResults(currentApqTypeGridResults: any[]) {
+        this.apqTypeGridResults = currentApqTypeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: any) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }
