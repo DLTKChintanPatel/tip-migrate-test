@@ -149,13 +149,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                     this.selectedRelation = e.data;
                 }
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-                if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.domain.isViewOnly()) {
-                    this.disableDeleteButton = true;
-                    e.component.columnOption("defectCode", "allowEditing", false);
-                } else {
-                    this.disableDeleteButton = false;
-                    e.component.columnOption("defectCode", "allowEditing", true);
-                }
+                this.disableDeleteButton = this.selectedRelation.businessUnit != this.userData.businessUnit;
             }
         };
 
@@ -195,9 +189,9 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "origBusinessUnit":       this.userData.businessUnit,
-            "businessUnit":           this.userData.businessUnit,
-            "gdefectLocRelPk": 0
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
+            "gdefectLocRelPk":  0
         };
         this.defectLocationToDefectRelationGridData.push(params);
         this.selectedRelation = params;
@@ -226,7 +220,6 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
             } else {
                 this.defectLocationToDefectRelationGridData = lodash.get(data, 'defectLocationDefectData', []);
                 this.domain.defectLocationDefectData = lodash.get(data, 'defectLocationDefectData', []);
-                // this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData; TODO:
                 this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
                 this.dataGrid.getGridInstance().refresh();
             }
@@ -237,7 +230,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         let data: DefectCodeToSave[] = [];
         let param: DefectCodeToSave = {
             "gdefectLocRelPk": 0,
-            "defectCode":      this.selectedRelation.defectCode ? lodash.toUpper(this.selectedRelation.defectCode) : null,
+            "defectCode":      lodash.toUpper(this.selectedRelation.defectCode),
             "businessUnit":    this.selectedRelation.origBusinessUnit
         };
         data.push(param);
@@ -387,7 +380,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         return !this.relationDataEdited || this.domain.isViewOnly();
     }
 
-    openGridDefectCodeFindForm(index) {
+    openGridDefectCodeFindForm(index: number) {
         this.defectGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
         if (this.relationDataEdited && this.defectGridkey != this.selectedRelation) {
             return;
@@ -462,9 +455,4 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         }
         return true;
     }
-
-    // recordChanged(record: any) {
-    //     this.record = record;
-    //     this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
-    // }
 }
