@@ -215,6 +215,14 @@ function parseProperty(propertyContent, level) {
         if (line.startsWith('//')) {
             continue;
         }
+        if(line.startsWith("@Getter")) {
+            info("Ignore line because it starts with @Getter", level);
+            continue;
+        }
+        if(line.startsWith("@Setter")) {
+            info("Ignore line because it starts with @Setter", level);
+            continue;
+        }
         allCommented = false;
         if (line.startsWith('@JsonSerialize')) {
             hasSerializer = true;

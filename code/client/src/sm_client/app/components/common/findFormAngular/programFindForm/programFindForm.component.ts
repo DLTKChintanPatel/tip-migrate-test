@@ -27,7 +27,7 @@ export class ProgramFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GProgramCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
@@ -160,4 +160,4 @@ type FindFormDataType = {
     appliesToFracas?: boolean;
 }
 
-export type ProgramFindFormEvent = GProgramCode[];
+export type ProgramFindFormEvent = GProgramCode[]

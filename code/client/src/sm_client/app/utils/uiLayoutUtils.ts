@@ -206,6 +206,28 @@ class UiLayoutUtils {
             }
         });
     }
+    /**
+     * @deprecated and removed
+     * 
+     * Instead of this now use setEmptyDataSourceIfNullAndDefaultValues
+     */
+    assignUILayoutDataSources(elements) {
+        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues"
+    }
+
+    /** Set the typeCodeChage event*/
+    assignTypeCodeChangeEvent(combinedArrayOfAllSection, typeCodeValueChangeEvent) {
+        let tempLayoutArray = combinedArrayOfAllSection;
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        temp[i].typeCodeChangeEvent = typeCodeValueChangeEvent;
+                    }
+                }
+            }
+        }
+    }
 }
 
 export const uiLayoutUtils = new UiLayoutUtils();

@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { FindSupplierRequestDTO } from '../../../../common/dataservice/dto/findSupplierRequestDTO.model';
+import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
 
 @Component({
   selector: 'tip-supplier-find-form',
@@ -18,7 +19,7 @@ import { FindSupplierRequestDTO } from '../../../../common/dataservice/dto/findS
 
 export class SupplierFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<SupplierFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -26,7 +27,7 @@ export class SupplierFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<FindSupplierRecordDataDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -256,3 +257,5 @@ type SupplierDetailsType = {
     supplier?: string;
     siteCode?: string;
 };
+
+export type SupplierFindFormEvent = FindSupplierRecordDataDTO[]

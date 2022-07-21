@@ -17,11 +17,11 @@ import { FindFormCustomerResponseDTO } from '../../../../common/dataservice/dto/
 
 export class CustomerFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<FindFormCustomerResponseDTO[]>();
+    @Output() onOkClicked= new EventEmitter<CustomerFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData:  CustomerFindFormData;
-    customerNumberMRUValues: string[];
+    customerNumberMRUValues: string[] = [];
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
@@ -30,18 +30,24 @@ export class CustomerFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     moduleType: String;
-    
+    auxillaryDataLoaded = false;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
         this.userData = dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.customerNumberMRUValues = this.dataService.getMRUList("caCategoryMRU");
 	}
 
     ngOnInit(): void {
         this.prepareGridInfo()
+    }
+
+    loadAuxillaryData() {
+        if(!this.auxillaryDataLoaded) {
+            this.auxillaryDataLoaded = true;
+            this.customerNumberMRUValues = this.dataService.getMRUList("caCategoryMRU");
+        }
     }
 
     prepareGridInfo() {
@@ -144,6 +150,7 @@ export class CustomerFindFormComponent implements OnInit {
 
     showFindForm(type?: String, multiSelect?: boolean) {
         this.clearFields();
+        this.loadAuxillaryData();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;
@@ -164,3 +171,5 @@ type CustomerFindFormData = {
     hostAddressId?: string;
 
 }
+
+export type CustomerFindFormEvent = FindFormCustomerResponseDTO[];

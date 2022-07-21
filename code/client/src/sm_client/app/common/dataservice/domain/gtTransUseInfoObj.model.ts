@@ -17,7 +17,7 @@ export class GtTransUseInfoObj implements BaseInterface {
     location?: string;
     lastCalDate?: Date;
     testStationNum?: string;
-    parentIdExpr?: string;
+    parentIdExpr?: string | number;
     inToolType?: string;
     inStockRoom?: string;
 }
