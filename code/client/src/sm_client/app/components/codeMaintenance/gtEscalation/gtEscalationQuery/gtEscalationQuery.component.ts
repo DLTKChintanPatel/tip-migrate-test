@@ -11,7 +11,8 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
 
 @Component({
 	selector: 'gt-escalation-query',
@@ -42,7 +43,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        let params = {
+        let params: GtListEscalationRequestDTO = {
             "gtype":        this.userData.gtData.gtype,
             "stockRoom":    this.userData.gtData.stockRoom,
             "toolNum":      this.domain.queryData.toolNum ? this.domain.queryData.toolNum : null,
@@ -83,7 +84,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
         this.assetNumberFindFormComponent.showFindForm(false, gtData);
      }
      
-     findFormOkClicked(rows) {
+     findFormOkClicked(rows: AssetNumberFindFormResponseType) {
         this.domain.queryData.toolNum = rows.selectedRows[0].toolNum;
      }
 }

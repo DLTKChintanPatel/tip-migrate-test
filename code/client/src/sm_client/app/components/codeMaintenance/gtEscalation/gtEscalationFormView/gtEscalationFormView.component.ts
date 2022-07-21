@@ -9,7 +9,7 @@ import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -20,6 +20,9 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
+import { SaveGtEscalationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtEscalationDataRequestDTO.model';
+import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
+import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
 
 @Component({
     selector: 'gt-escalation-form-view',
@@ -103,6 +106,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             $log.info( 'onCellClick ', e );
             if ( e.columnIndex != 0 ) {
                 e.component.selectRows( e.key, false );
+                this.setCurrentSelectedRecord(e.key);
             }
         };
         gridConfig.onEditingStart = ( e ) => {
@@ -146,7 +150,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     }
 
     loadGtPreventiveMaintenanceGridData () {
-        let params = {
+        let params: GtPreventMaintenanceRequestDTO = {
             "toolNum":      this.record.toolNum,
             "businessUnit": this.userData.businessUnit
         };
@@ -166,7 +170,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     validateEscalationId(loginId: string, fromGrid?: boolean) {
         return new Promise<boolean>((resolve) => {
             if ((this.domain.isRecordEdited() || fromGrid) && loginId) {
-                let params = {
+                let params: NcBaseDTO = {
                     "loginId":      loginId,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -193,7 +197,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     saveData() {
         this.prepareDateFieldsForServer();
-        let params = {
+        let params: SaveGtEscalationDataRequestDTO = {
             "gtype":                 this.userData.gtData.gtype,
             "stockRoom":             this.userData.gtData.stockRoom,
             "toolNum":               this.record.toolNum ? this.record.toolNum : null,
@@ -264,7 +268,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         this.loginIdFindFormComponent.showFindForm();
     }
      
-    findFormOkClicked(rows) {
+    findFormOkClicked(rows: LoginIdFindFormEvent) {
         if (this.findFormOpenFrom == "CalibId") {
             this.record.escCalibLoginid = rows[0].loginId;
             this.codeMaintenanceFormViewComponent.valueChanged();
@@ -290,6 +294,8 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             .then((isResolved: boolean) => {
                 if (isResolved) {
                     this.codeMaintenanceFormViewComponent.valueChanged();
+                } else {
+                    this.currentSelectedRecord.escPmLoginid = e.previousValue;
                 }
             });
 	}

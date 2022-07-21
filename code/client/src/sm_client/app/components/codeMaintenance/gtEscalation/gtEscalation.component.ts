@@ -19,8 +19,7 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
     domain: GtEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(private gtEscalationService: GtEscalationService, dataService: DataService,
-        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
+    constructor( dataService: DataService, gtEscalationDomain: GtEscalationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("gtEscalation", dataService, uiRouter, gtEscalationDomain, tipSharedService);
         this.domain = gtEscalationDomain;

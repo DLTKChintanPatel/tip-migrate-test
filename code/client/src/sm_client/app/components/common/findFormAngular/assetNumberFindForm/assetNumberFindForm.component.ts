@@ -20,6 +20,11 @@ import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/componen
 import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
+import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
+import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 
 @Component({
   selector: 'tip-asset-number-find-form',
@@ -28,7 +33,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any>();
+    @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -44,15 +49,15 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     statusCodeGridContainer: string;
     statusCodeGridConfig: TipGridConfig<any>;
     assetNumberTreeListConfig: TipTreeListConfig<any>
-    statusCodeList: any[];
+    statusCodeList: GtStatus[];
     fixedStatusList: string[];
-    selectedRows: any;
+    selectedRows: GtMaster[] | GtTransUseInfoObj[];
     partNumberMRUValues: string[];
     supplierMRUValues: string[];
     customerMRUValues: string[];
     isToolRecording: boolean = false;
     findFormLoaded: FindFormLoadedType;
-    assetNumberListGridData: any;
+    assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[];
     assetNumberListGridContainer: string;
     toolNumbersToIdMap: any;
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent : AssetCategoryFindFormComponent;
@@ -117,9 +122,9 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     getAssetStatusList() {
-        let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "toolRecording": this.isToolRecording
+        let params: GetAssetStatusListRequestDTO = {
+            businessUnit:  this.userData.businessUnit,
+            isToolRecording: this.isToolRecording,
         };
         this.angularDataService.getAssetStatusList(params).subscribe(data => {
             if (data.message) {
@@ -357,7 +362,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 
         this.assetNumberListGridData = [];
         this.findFormData.isForTransfer = this.isForTransfer;
-        let params: any = {
+        let params: FindFormAssetNumberRequestDTO = {
             ...this.findFormData
         };
         let dataGrid = this.assetStatusDataGrid.getGridInstance();
@@ -367,7 +372,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             this.messageDialogBoxService.show('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING', new Enums().MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        params.calStandard = params.calStandard == true ? 'T' : ((params.calStandard == 'F' || params.calStandard == false) ? 'F' : null);
+        params.calStandard = params.calStandard ? params.calStandard : null;
         this.saveMRUItems();
         params.businessUnit = this.userData.businessUnit;
         this.angularDataService.findAssetNumberList(params).subscribe(data => {
@@ -380,7 +385,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 } else {
                     this.assetNumberListGridData = data.transactionList || [];
                     for (let i = 0; i < this.assetNumberListGridData.length; i++) {
-                        let item = this.assetNumberListGridData[i];
+                        let item = this.assetNumberListGridData[i] as GtTransUseInfoObj;
                         item.gtype = item.inToolType;
                         item.stockRoom = item.inStockRoom;
                         item["keyId"] = i + 1;
@@ -416,7 +421,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     clickOK() {
-        let findFormResponse = {
+        let findFormResponse: AssetNumberFindFormResponseType = {
             "selectedRows": this.selectedRows,
             "multiSelect": this.multiSelect
         }
@@ -531,12 +536,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     processSelection() {
-        let parentList = [];
-        let allTools = [];
-        parentList = this.selectedRows.map(row => row.toolNum);
-        allTools = this.selectedRows.map(row => row.toolNum);
+        let parentList: string[] = [];
+        let allTools: string[] = [];
+        parentList = this.selectedRows.map((row: GtMaster) => row.toolNum);
+        allTools = this.selectedRows.map((row: GtMaster) => row.toolNum);
         while (parentList.length) {
-            let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) 
+            let assetNumberListTmp = this.assetNumberListGridData as GtMaster[];
+            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum)) 
                 && (parentList.includes(row.testStationNum)));
             parentList = [];
             newList.forEach(row=>{
@@ -825,4 +831,9 @@ type FindFormLoadedType = {
     partNumberFindForm?: boolean;
     assetFamilyFindForm?: boolean;
     stockRoomLocFindForm?: boolean;
+}
+
+export type AssetNumberFindFormResponseType = {
+    selectedRows: GtMaster[] | GtTransUseInfoObj[],
+    multiSelect: boolean,
 }

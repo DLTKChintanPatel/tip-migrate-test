@@ -47,7 +47,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
     }
 
     clear () {
-        this.queryData = {};
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
