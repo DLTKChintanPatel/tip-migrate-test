@@ -3037,6 +3037,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteDefectLocationToDefectCode(params: DefectLocationDefectRelDeleteRequestDTO) {
         return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/deleteDefectLocationToDefectCode', params);
     }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
+        return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
+    }
 }
 
  
