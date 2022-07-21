@@ -1,0 +1,88 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { ContractToProgramRelationQueryService } from './contractToProgramRelationQuery.service';
+import {ContractToProgramRelationDomain} from '../contractToProgramRelation.domain';
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import BaseComponentController from "../../../../../baseComponent.controller";
+import {GenericCodeMaintenanceQueryComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import DataService from "../../../../../../common/dataservice/dataService";
+import {CODE_MAINTENANCE_TABS} from "../../../../../common/enums-angular";
+import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import lodash from 'lodash';
+import $log from 'hlog';
+import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractListRequestDTO.model';
+import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
+import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
+
+
+@Component({
+	selector: 'contract-to-program-relation-query',
+	templateUrl: './contractToProgramRelationQuery.html'
+  })
+export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
+    contractToProgramRelationQueryService: ContractToProgramRelationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: ContractToProgramRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
+
+    constructor(contractToProgramRelationQueryService: ContractToProgramRelationQueryService, dataService: DataService,
+        contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
+        super("contractToProgramRelationQuery", contractToProgramRelationService, dataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+
+        this.contractToProgramRelationQueryService = contractToProgramRelationQueryService;
+        this.dataService = dataService;
+        this.domain = contractToProgramRelationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params: ContractListRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "contract":     this.domain.queryData.contract ? lodash.toUpper(this.domain.queryData.contract) : "",
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.contractToProgramRelationQueryService.getContractList(params)
+            .subscribe(data => {
+                $log.info('ContractList: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let contractList = lodash.get(data, 'contractList', []);
+                    this.domain.originalGridData = contractList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+    openFindForm() {
+        this.contractFindFormComponent.showFindForm();
+    }
+
+    findFormOkClicked(rows) {
+        this.domain.queryData.contract = rows[0].contract;
+    }
+
+}

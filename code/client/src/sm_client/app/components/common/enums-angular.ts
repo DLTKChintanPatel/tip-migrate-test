@@ -412,6 +412,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
   INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
 
+  //MD> Contract To Location
+  CONTRACT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'contractToProgramRelGridContainer',
+  CONTRACT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'contractToProgramRelGridGenericName',
+
   //MD > Adjustment Level
   SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
   SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
