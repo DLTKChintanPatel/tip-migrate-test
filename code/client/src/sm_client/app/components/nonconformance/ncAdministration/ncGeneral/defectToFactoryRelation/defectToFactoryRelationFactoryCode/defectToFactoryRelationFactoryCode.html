@@ -1,66 +1,70 @@
-<div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
-    <div class="row ">
-        <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedDefect.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)" ng-click="vm.openFactoryFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openFactoryFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
+                        (click)="addFactoryCodeRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
+                        (click)="deleteFactoryCodeRelation()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.recordEdited == false || readOnly"
+                        (click)="saveLocationDataRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.recordEdited == false || readOnly"
+                        (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
         </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.recordEdited == true || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedDefect.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
-                    ng-click="vm.addFactoryCodeRelation()">
-                    <i class="glyphicon glyphicon-plus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.recordEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
-                    ng-click="vm.deleteFactoryCodeRelation()">
-                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.recordEdited == false || vm.domain.screenIsViewOnly"
-                    ng-click="vm.saveLocationDataRelation()">
-                    <i class="glyphicon glyphicon-ok noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.recordEdited == false || vm.domain.screenIsViewOnly"
-                    ng-click="vm.rowCancelChanges()">
-                    <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="defectToFactoryRelationFactoryCodeGridContainer"
+                    [gridConfig]="defectToFactoryRelationFactoryCodeGridConfig"
+                    [results]="defectToFactoryRelationGridData"
+                    [stateGenericName]="defectToFactoryRelationFactoryCodeGridGenericName"
+                    [gridHelper]="defectToFactoryRelationFactoryCodeGridHelper"
+                    [templates]="[
+                        {templateName: 'factoryCodeViewTemplate', template: factoryCodeViewTemplate},
+                        {templateName: 'factoryCodeEditTemplate', template: factoryCodeEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.defectToFactoryRelationGridData"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tipgrid>
+    
+    <ng-template #factoryCodeViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openGridFactoryFindForm(options.rowIndex)">
+            </i>
         </div>
-    </div>
-</div>
-
-<!-- Find Form -->
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-
-<!-- General Warning -->
-<div class="modal" id="defectToFactoryRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+    </ng-template>
+    
+    <ng-template #factoryCodeEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="selectedRelation.factorycode" [maxLength]="60" (onValueChanged)="onfactoryCodeValueChanged($event)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openGridFactoryFindForm(options.rowIndex)">
+            </i>
         </div>
-    </div>
-</div>
-
-<!-- General routing yes model -->
-<div class="modal" id="yesNoFactoryRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+    </ng-template>
+    
+    <tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+</tip-code-maintenance-form-view>

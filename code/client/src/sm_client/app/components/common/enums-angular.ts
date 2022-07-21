@@ -450,6 +450,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Void Grid
   CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
   CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
+
+  // Defect to Factory Relation
+  DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer",
+  DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
