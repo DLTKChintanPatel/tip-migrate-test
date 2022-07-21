@@ -308,7 +308,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "conditions": []
         };
         
-        let condition: QueryConditionType;
+        let condition: QueryConditionType = {};
         
         let element: TipQaUiElement = this.lookUpUIElementById.get(-3);
         condition.columnValue = element.dataSource[element.bindValue];
@@ -328,7 +328,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         crit.conditions.push(condition);
 
-        let query: QueryRecord;
+        let query: QueryRecord = {};
         query.id = 0;
         query.name = 'quickFind';
         query.details = crit;
@@ -544,6 +544,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         this.setup.quickFields = this.filterSetupFields(this.setup.quickFields);
         this.quickFields = this.prepareFields(this.setup.quickFields);
+        this.columnSrc.quickFields = this.quickFields;
         this.firstQuick = this.setup.quickFields[0].id;
     }
 
@@ -991,7 +992,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     buildGroupRow(relate: string, level: number): QueryBuilderRowType {
         let keyName: string = "relation" + this.rowCounter;
         this.relationSrc[keyName] = relate;
-        let row: QueryBuilderRowType;
+        let row: QueryBuilderRowType = {};
         row.id = this.rowCounter;
         row.type = "group";
         row.level = level;
@@ -1254,26 +1255,27 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 element.isReadOnly = false;
                 element.dataSource[element.bindValue] = "";
                 this.setCriteriaElementType(element, op);
-
-                switch (op.valueType) {
-                    case "choice":
-                        element.dataSource[element.bindValue] = element.dataSource[element.dropdownselection as string][1].id;
-                        break;
-                    case "choicemulti":
-                        this.updateChoiceMultiElement(element, opId);
-                        break;
-                    case "textfind":
-                    case "listtextfind":
-                        element.multi = op.valueType == "listtextfind";
-                        let listColField: QueryFieldType = this.getColumnField(id);
-                        element.elementType = listColField.forceUpper ? "QBfindtextUpper" : "QBfindtext";
-                        element.ngClickEvent2 = this[listColField.modalName].bind(this);
-                        $log.info(op.valueType + ": ", element);
-                        break;
-                    default:
-                        let colField: QueryFieldType = this.getColumnField(id);
-                        element.elementType = colField.forceUpper ? "QBinputUpper" : "QBinput";
-                        break;
+                if (!["date", "number", "doubledate", "doublenumber"].includes(op.valueType)) {
+                    switch (op.valueType) {
+                        case "choice":
+                            element.dataSource[element.bindValue] = element.dataSource[element.dropdownselection as string][1].id;
+                            break;
+                        case "choicemulti":
+                            this.updateChoiceMultiElement(element, opId);
+                            break;
+                        case "textfind":
+                        case "listtextfind":
+                            element.multi = op.valueType == "listtextfind";
+                            let listColField: QueryFieldType = this.getColumnField(id);
+                            element.elementType = listColField.forceUpper ? "QBfindtextUpper" : "QBfindtext";
+                            element.ngClickEvent2 = this[listColField.modalName].bind(this);
+                            $log.info(op.valueType + ": ", element);
+                            break;
+                        default:
+                            let colField: QueryFieldType = this.getColumnField(id);
+                            element.elementType = colField.forceUpper ? "QBinputUpper" : "QBinput";
+                            break;
+                    }
                 }
             }
     }
@@ -1380,7 +1382,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     captureRow(row: QueryBuilderRowType): QueryConditionType {
         let tempCondition: QueryConditionType = {};
-        let self = this;
         
         let keys: string[] = ["columnValue", "operationValue", "criteriaValue"];
 
@@ -1388,9 +1389,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             if (index < 2 && element.dataSource && element.dataSource[element.bindValue]) {
                 tempCondition[keys[index]] = element.dataSource[element.bindValue];
             } else {
-                let op = self.getOpById(tempCondition.operationValue as string);
+                let op = this.getOpById(tempCondition.operationValue as string);
                 if (op.valueAllowed == "T") {
-                    tempCondition[keys[index]] = self.captureValue(element, op);
+                    tempCondition[keys[index]] = this.captureValue(element, op);
                 }
             }
         });
@@ -1398,7 +1399,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     newCriteriaRow(level: number, rowIndex: number): void {
-        var self = this;
         $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
         let blankElement: TipQaUiElement = this.getBlankElement();
@@ -1436,7 +1436,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.queryView.push(columnField, operationField, criteriaField);
 
         let row: QueryBuilderRowType = {};
-        row.id = self.rowCounter;
+        row.id = this.rowCounter;
         row.level = level;
         row.elements = [];
         row.elements.push(columnField, operationField, criteriaField);
@@ -1729,15 +1729,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     //     angular.element('#findAssigneeModel').modal('hide');
     // }
 
-    // binLocationFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.binLocation = true;
-    //     setTimeout( () => {
-    //         angular.element( '#binLocationQuery' ).modal( 'show' );
-    //         openBinLocationFindForm(qbc, null, multi);
-    //     });
-    // }
+    binLocationFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;;
+        this.findFormLoad['binLocation'] = true;
+        setTimeout( () => {
+            this.binLocationFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
     // binLocFindFormGridClickOK(rows) {
     //     let res = rows.map(item => {

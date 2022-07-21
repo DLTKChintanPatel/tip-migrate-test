@@ -718,7 +718,7 @@
 			</select>
 		</div>
 		<div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-			<input type="text" [(ngModel)]="element.dataSource[element.inputBindValue]" class="form-control" [readonly]="true" autocomplete="off" name="none"/>
+			<input type="text" [(ngModel)]="element.dataSource[element.inputBindValue]" class="form-control" [readonly]="true" autocomplete="off" name="{{element.id}}"/>
 		</div>
 	</div>
 </div>
@@ -1345,13 +1345,13 @@
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SEGMENT_NAME']">{{lang['SEGMENT_NAME']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['CRITERIA_CODE_SEQUENCE']">{{lang['CRITERIA_CODE_SEQUENCE']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 		</div>
@@ -1359,29 +1359,29 @@
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_METHOD']">{{lang['SAMPLE_METHOD']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['MINIMUM']">{{lang['MINIMUM']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['TARGET_']">{{lang['TARGET_']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['MAXIMUM']">{{lang['MAXIMUM']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 			<div class="col-sm-6">
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_SIZE']">{{lang['SAMPLE_SIZE']}}</label>
-					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 				<div class="equal-margin">
 					<label class="wrap-lable1" style="width:100px;" [attr.title]="lang['SAMPLE_QUANTITY']">{{lang['SAMPLE_QUANTITY']}}</label>
-					<input type="text" class="form-control" style="width:100px;" style="width:100px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="none">
+					<input type="text" class="form-control" style="width:100px;" style="width:100px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
 				</div>
 			</div>
 		</div>
@@ -1548,7 +1548,7 @@
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none"/>
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}"/>
 		</div>
 	</div>
 </div>
@@ -1560,7 +1560,7 @@
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none" capitalize="true"/>
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}" capitalize="true"/>
 		</div>
 	</div>
 </div>
@@ -1573,7 +1573,7 @@
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none"/>
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}"/>
 			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent2 && element.ngClickEvent && element.ngClickEvent2($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>
 			</span>
@@ -1587,7 +1587,7 @@
 			<input type="text" [(ngModel)]="element.dataSource[element.bindValue]" maxlength="{{element.maxlength}}" class="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="none" capitalize="true"/>
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" name="{{element.id}}" capitalize="true"/>
 			<span (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent2 && element.ngClickEvent && element.ngClickEvent2($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>
 			</span>
@@ -1601,7 +1601,7 @@
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
 			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" name=/>
 		</div>
 	</div>
 </div>
@@ -2275,46 +2275,46 @@
 		<span>
 			<span>
 				<label style="width: 155px;" [attr.title]="lang['SEGMENT_NAME']">{{lang['SEGMENT_NAME']}}</label>
-				<input type="text" style="width: 200px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="none">
+				<input type="text" style="width: 200px;" [(ngModel)]="element.label" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 			</span>
 		</span>
 		<span>
 			<span>
 				<label style="width: 155px;" [attr.title]="lang['CRITERIA_CODE_SEQUENCE']">{{lang['CRITERIA_CODE_SEQUENCE']}}</label>
-				<input type="text" style="width: 200px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="none">
+				<input type="text" style="width: 200px;" [(ngModel)]="element.spcCritSn" [disabled]="true"  autocomplete="off" name="{{element.id}}">
 			</span>
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['MINIMUM']">{{lang['MINIMUM']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="none">
+			<input type="text" style="width: 200px;" [(ngModel)]="element.minimum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['TARGET_']">{{lang['TARGET_']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="none">
+			<input type="text" style="width: 200px;" [(ngModel)]="element.target" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_METHOD']">{{lang['SAMPLE_METHOD']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="none">
+			<input type="text" style="width: 200px;" [(ngModel)]="element.methodDesc" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['MAXIMUM']">{{lang['MAXIMUM']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="none">
+			<input type="text" style="width: 200px;" [(ngModel)]="element.maximum" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_SIZE']">{{lang['SAMPLE_SIZE']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="none">
+			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleQty" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">	
 		<span>
 			<label style="width: 155px;" [attr.title]="lang['SAMPLE_QUANTITY']">{{lang['SAMPLE_QUANTITY']}}</label>
-			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="none">
+			<input type="text" style="width: 200px;" [(ngModel)]="element.sampleSize" [disabled]="true" autocomplete="off" name="{{element.id}}">
 		</span>
 	</span>
 	<span style="margin-bottom: 10px; display: block;">
