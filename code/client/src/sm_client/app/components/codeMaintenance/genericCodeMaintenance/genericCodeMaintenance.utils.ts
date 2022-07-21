@@ -157,7 +157,7 @@ export class GenericCodeMaintenanceUtils {
  * @param url is the url to be appended to the baseUrl, i.e. "query"
  * @param title is the title of the tab to be displayed.
 */
-type CustomTabInfoListSettings = {
+export type CustomTabInfoListSettings = {
     name: string, 
     url: string, 
     title: string,
