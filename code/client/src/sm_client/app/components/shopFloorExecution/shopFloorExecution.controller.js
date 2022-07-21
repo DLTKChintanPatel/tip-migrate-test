@@ -1925,7 +1925,57 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                     self.domain.userHasSkill = false;
                     if (!self.$state.current.name.includes('sfelist')) {
-                        self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                        if (this.userData.samlUser != true) {
+                            self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                        } else if (this.userData.samlUser === true && (!this.materialExpirSupOverrideFlag || this.materialExpirSupOverrideFlag === false)) {
+                            // check skill already override for current user by supervisor
+                            console.log("Check skill level");
+                            this.skillLevelOverrideListData = [];
+                            let params = {
+                                "modLinkFrom": "SN",
+                                "modLinkPk": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                                "overriddenFor": this.userData.loginId,
+                                "businessUnit": this.userData.businessUnit,
+                            }
+                            this.dataService.checkSkillOverride(params).then(skillData => {
+                                console.log("data" + skillData);
+                                if (skillData.data.message) {
+                                    self.warningMessage = this.vari[0][skillData.data.message] ? this.vari[0][skillData.data.message] : skillData.data.message;
+                                    angular.element("#warningModalParent").modal("show");
+                                } else {
+                                    this.skillLevelOverrideListData = skillData.data.gSkillLevelOverrideList;
+                                    if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
+                                        // After authenticate
+                                        console.log("hasbeenOverriden");
+                                        let overrideComments;
+                                        if (this.skillLevelOverrideListData[0].overrideMtsn) {
+                                            let params1 = {
+                                                "moduleType": "G",
+                                                "rStatus": "A",
+                                                "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
+                                                "businessUnit": this.skillLevelOverrideListData[0].businessUnit
+                                            };
+                                            this.dataService.getMemoText(params1).then(data => {
+                                                overrideComments = data.data.text;
+                                            });
+                                        }
+                                        this.$timeout(() => {
+                                            self.domain.currentOperationInfo.isOperationEditable = true;
+                                            self.domain.currentOperationInfo.isOperationReadOnly = false;
+                                            self.domain.currentOperationInfo.hasBeenOverridden = true;
+                                            self.domain.currentOperationInfo.overrideComments = overrideComments;
+                                            self.domain.currentOperationInfo.overrideAttachmentGrp = this.skillLevelOverrideListData[0].attachmentGrp;
+                                            self.domain.userHasSkill = true;
+                                            this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
+                                        }, 300);
+                                    } else {
+                                        console.log("Open Modal");
+                                        self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                                    }
+                                }
+
+                            });
+                        }
                     }
                     self.disableSubMenu(self);
                     if (!self.domain.opChngEventBroadcastedFromOpSelChange) {
@@ -2122,10 +2172,26 @@ class ShopFloorExecutionController extends ComponentController {
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = false;
         angular.element("#skillLevelModal").modal("hide");
-        angular.element("#supervisorOverride").modal("show");
-        $("#loginIdInput").trigger("focus");
-        if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
-            $("#loginIdInput").select();
+        if (this.userData.samlUser === true) {
+            // To open SAML login window for supervisor authentication SAML User
+            console.log ("Open SSO Login");
+            window.localStorage.setItem('modLinkFrom', 'SN');
+            window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn);
+            window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
+            window.localStorage.setItem('overriddenFor', this.userData.loginId);
+            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+            window.localStorage.setItem('validateSuperviseOverride', true);
+            window.localStorage.setItem('overConsumptionAuthorizationFromTransactionModal', false);
+            window.localStorage.setItem('overConsumptionWarningDetail',  null);
+            window.localStorage.setItem('moduleName', 'SFE_SUPERVISOR_OVERRIDE');
+            window.open("../saml/login", '_blank');
+            $('#newuserDetectMessage').modal('show');
+        } else {
+            angular.element("#supervisorOverride").modal("show");
+            $("#loginIdInput").trigger("focus");
+            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+                $("#loginIdInput").select();
+            }
         }
     }
 
@@ -13324,7 +13390,50 @@ class ShopFloorExecutionController extends ComponentController {
                                         }
                                     };
                                     continuing = false;
-                                    angular.element("#supervisorOverride").modal("show");
+                                    if (this.userData.samlUser != true) {
+                                        angular.element("#supervisorOverride").modal("show");
+                                    } else if (this.userData.samlUser === true) {
+                                        // check already override or not
+                                        this.skillLevelOverrideListData = [];
+                                        let params = {
+                                            "modLinkFrom": "SN",
+                                            "modLinkPk": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                                            "overriddenFor": this.userData.loginId,
+                                            "businessUnit": this.userData.businessUnit,
+                                        }
+                                        this.dataService.checkSkillOverride(params).then(skillData => {
+                                            if (skillData.data.message) {
+                                                self.warningMessage = this.vari[0][skillData.data.message] ? this.vari[0][skillData.data.message] : skillData.data.message;
+                                                angular.element("#warningModalParent").modal("show");
+                                            } else {
+                                                this.skillLevelOverrideListData = skillData.data.gSkillLevelOverrideList;
+                                                if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
+                                                    // After authenticate
+                                                    angular.element("#transactMaterialModal").modal("hide");
+                                                    this.overConsumptionAuthorizationFromTransactionModal = false;
+                                                    if (this.resumeIssuedQuantity) {
+                                                        this.resumeIssuedQuantity(true);
+                                                    } else {
+                                                        this.calculateTransaction(this.issuedQuantityValidation);
+                                                    }
+                                                } else {
+                                                    // To open SAML login window for supervisor authentication SAML User
+                                                    console.log("Open SSO Login");
+                                                    window.localStorage.setItem('modLinkFrom', 'SN');
+                                                    window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn);
+                                                    window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
+                                                    window.localStorage.setItem('overriddenFor', this.userData.loginId);
+                                                    window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                                    window.localStorage.setItem('validateSuperviseOverride', true);
+                                                    window.localStorage.setItem('overConsumptionAuthorizationFromTransactionModal', true);
+                                                    window.localStorage.setItem('overConsumptionWarningDetail', this.overConsumptionWarningDetail);
+                                                    window.localStorage.setItem('moduleName', 'SFE_SUPERVISOR_OVERRIDE');
+                                                    window.open("../saml/login", '_blank');
+                                                    $('#newuserDetectMessage').modal('show');
+                                                }
+                                            }
+                                        });
+                                    }
                                     return;
                                 } else if (entry.lowerRecord.tcmOverConsumptionValid == 'M') {
                                     let warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ;
@@ -13417,7 +13526,51 @@ class ShopFloorExecutionController extends ComponentController {
                                 warningMessage = warningMessage.replace('%1%', currentRow.llQuantity);
                                 warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(currentRow) );
                                 this.overConsumptionWarningDetail = warningMessage;
-                                angular.element("#supervisorOverride").modal("show");
+
+                                if (this.userData.samlUser != true) {
+                                    angular.element("#supervisorOverride").modal("show");
+                                } else if (this.userData.samlUser === true) {
+                                    // check already override or not
+                                    this.skillLevelOverrideListData = [];
+                                    let params = {
+                                        "modLinkFrom": "SN",
+                                        "modLinkPk": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                                        "overriddenFor": this.userData.loginId,
+                                        "businessUnit": this.userData.businessUnit,
+                                    }
+                                    this.dataService.checkSkillOverride(params).then(skillData => {
+                                        if (skillData.data.message) {
+                                            self.warningMessage = this.vari[0][skillData.data.message] ? this.vari[0][skillData.data.message] : skillData.data.message;
+                                            angular.element("#warningModalParent").modal("show");
+                                        } else {
+                                            this.skillLevelOverrideListData = skillData.data.gSkillLevelOverrideList;
+                                            if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
+                                                // After authenticate
+                                                angular.element("#transactMaterialModal").modal("hide");
+                                                this.overConsumptionAuthorizationFromTransactionModal = false;
+                                                if (this.resumeIssuedQuantity) {
+                                                    this.resumeIssuedQuantity(true);
+                                                } else {
+                                                    this.calculateTransaction(this.issuedQuantityValidation);
+                                                }
+                                            } else {
+                                                // To open SAML login window for supervisor authentication SAML User
+                                                console.log("Open SSO Login");
+                                                window.localStorage.setItem('modLinkFrom', 'SN');
+                                                window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn);
+                                                window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
+                                                window.localStorage.setItem('overriddenFor', this.userData.loginId);
+                                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                                window.localStorage.setItem('validateSuperviseOverride', true);
+                                                window.localStorage.setItem('overConsumptionAuthorizationFromTransactionModal', true);
+                                                window.localStorage.setItem('overConsumptionWarningDetail', this.overConsumptionWarningDetail);
+                                                window.localStorage.setItem('moduleName', 'SFE_SUPERVISOR_OVERRIDE');
+                                                window.open("../saml/login", '_blank');
+                                                $('#newuserDetectMessage').modal('show');
+                                            }
+                                        }
+                                    });
+                                }
                                 return;
                             }
                         }

@@ -259,7 +259,9 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+                <h5 ng-if="vm.expirationWarningFromMaterialAllocationLoad" class="modal-title">{{vm.vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
+                <h5 ng-if="!vm.expirationWarningFromMaterialAllocationLoad && !vm.overConsumptionAuthorizationFromTransactionModal"class="modal-title">{{vm.vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+                <h5 ng-if="vm.overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{vm.vari[0].OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
             </div>
             <div class="modal-body">
                 <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.authenticateWarningMessage }}</span></div>
