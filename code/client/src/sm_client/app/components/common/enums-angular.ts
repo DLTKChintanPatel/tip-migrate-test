@@ -464,6 +464,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Factory to Operation Relation
   FACTORY_TO_OPERATION_RELATION_GRID_CONTAINER = 'factoryToOperationRelationListGridContainer',
   FACTORY_TO_OPERATION_RELATION_GRID_GENERIC_NAME = 'factoryToOperationRelationListGridGenericName',
+  FACTORY_TO_OPERATION_CODE_RELATION_GRID_CONTAINER = 'factoryToOperationCodeRelationGridContainer',
+  FACTORY_TO_OPERATION_CODE_RELATION_GRID_GENERIC_NAME = 'factoryToOperationCodeRelationGridGenericName',
 
   // GT Escalation Grid
   GT_ESCALATION_GRID_CONTAINER = "gtEscalationGridContainer",
