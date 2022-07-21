@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MDCategoryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
+import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
 
 @Component({
   selector: 'tip-category-code-find-form',
@@ -17,14 +18,14 @@ import { MDCategoryCodeQueryRequestDTO } from '../../../../common/dataservice/dt
 
 export class CategoryCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CategoryCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CategoryCodeFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -165,3 +166,5 @@ type CategoryCodeFindFormDataType = {
     appliesToCa?: string;
     appliesToApq?: string;
 }
+
+export type CategoryCodeFindFormEvent = GCategory[];

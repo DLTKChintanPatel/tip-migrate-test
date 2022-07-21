@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/findFormCauseCodeRequestDTO.model';
+import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 
 @Component({
   selector: 'tip-cause-code-find-form',
@@ -17,14 +18,14 @@ import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/
 
 export class CauseCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CauseCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CauseCodeFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GCauseCodes> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -154,3 +155,5 @@ type CauseCodeFindFormDataType = {
     causeCode?: string;
     description?: string;
 }
+
+export type CauseCodeFindFormEvent = GCauseCodes[];

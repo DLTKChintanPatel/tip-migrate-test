@@ -412,6 +412,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
   INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
 
+  //MD> Contract To Location
+  CONTRACT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'contractToProgramRelGridContainer',
+  CONTRACT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'contractToProgramRelGridGenericName',
+
   //MD > Adjustment Level
   SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
   SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
@@ -460,6 +464,23 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Factory to Operation Relation
   FACTORY_TO_OPERATION_RELATION_GRID_CONTAINER = 'factoryToOperationRelationListGridContainer',
   FACTORY_TO_OPERATION_RELATION_GRID_GENERIC_NAME = 'factoryToOperationRelationListGridGenericName',
+
+  // GT Escalation Grid
+  GT_ESCALATION_GRID_CONTAINER = "gtEscalationGridContainer",
+  GT_ESCALATION_GRID_GENERIC_NAME = "gtEscalationGridGenericName",
+
+  // GT Preventive Maintenance grid
+  GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = "gtPreventiveMaintenanceGridContainer",
+  GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME = "gtPreventiveMaintenanceGridGenericName",
+
+  PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
+  PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
+
+  // MD > Defect Location To Defect Grid 
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_CONTAINER = "defectLocationToDefectRelationGridContainer",
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridGenericName",  
+  DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_CONTAINER = "defectLocToDefectCodeRelGridContainer",
+  DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "defectLocToDefectCodeRelGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
