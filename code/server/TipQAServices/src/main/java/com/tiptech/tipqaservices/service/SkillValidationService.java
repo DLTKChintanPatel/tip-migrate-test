@@ -112,7 +112,8 @@ public class SkillValidationService {
             BeanUtils.copyProperties(overriddenSkill, req);
             req.setDateApproved(dateUtils.getCurrentUTCDate());
             if(!StringHelper.isNullorEmpty(overriddenSkill.getComments())) {
-                long mtsn = memoService.saveMemo(overriddenSkill.getModule(), overriddenSkill.getBusinessUnit(), overriddenSkill.getComments(), new Long(0));
+                String module = overriddenSkill.getModule() != null ? overriddenSkill.getModule() : "G";
+                long mtsn = memoService.saveMemo(module, overriddenSkill.getBusinessUnit(), overriddenSkill.getComments(), new Long(0));
                 req.setOverrideMtsn(mtsn);
             }
             riCriteriaDAO.saveObject(req);
@@ -127,10 +128,10 @@ public class SkillValidationService {
             LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
             localDateTime = localDateTime.minusHours(6);
             Date currentDateMinusSixHours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
-//            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkillbyDate(req.getBusinessUnit(), req.getModLinkFrom(), req.getModLinkPk(), req.getOverriddenFor(), currentDateMinusSixHours);
-//            if (!skillOverrides.isEmpty()) {
-//                resp.setgSkillLevelOverrideList(skillOverrides);
-//            }
+            List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkillbyDate(req.getBusinessUnit(), req.getModLinkFrom(), req.getModLinkPk(), req.getOverriddenFor(), currentDateMinusSixHours);
+            if (!skillOverrides.isEmpty()) {
+                resp.setgSkillLevelOverrideList(skillOverrides);
+            }
         }
         return resp;
     }

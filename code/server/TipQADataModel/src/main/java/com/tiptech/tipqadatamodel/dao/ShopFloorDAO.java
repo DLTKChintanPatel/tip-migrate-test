@@ -2148,6 +2148,60 @@ public class ShopFloorDAO extends BaseDAO {
         return results;
     }
 
+    public List<GSkillLevelOverride> getOverriddedSkillbyDate( String businessUnitList, String modLinkFrom, long modLinkPk, String overriddenFor, Date currentDate ) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT\n"
+                + "     MOD_LINK_FROM,\n"
+                + "     MOD_LINK_PK,\n"
+                + "     MOD_LINK_REV,\n"
+                + "     OVERRIDE_MTSN,\n"
+                + "     OVERRIDE_ATTACHMENT_GRP,\n"
+                + "     WHO_APPROVED,\n"
+                + "     OVERRIDDEN_FOR,\n"
+                + "     DATE_APPROVED,\n"
+                + "     BUSINESS_UNIT\n"
+                + " FROM G_SKILL_LEVEL_OVERRIDE\n"
+                + " WHERE  \n"
+                + "     BUSINESS_UNIT = :businessUnit\n"
+                + " AND MOD_LINK_PK = :modLinkPk\n"
+                + " AND MOD_LINK_FROM = :modLinkFrom\n"
+                + " AND (DATE_APPROVED >= :currentDate)\n");
+        if (!isNullorEmpty(overriddenFor)) {
+            sql.append(" AND OVERRIDDEN_FOR = :overriddenFor\n");
+        }
+        sql.append(" ORDER BY DATE_APPROVED DESC\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnitList);
+        query.setParameter("modLinkPk", modLinkPk);
+        query.setParameter("modLinkFrom", modLinkFrom);
+        query.setParameter("currentDate", currentDate);
+
+        if (!isNullorEmpty(overriddenFor)) {
+            query.setParameter("overriddenFor", overriddenFor);
+        }
+
+        List<Object[]> objects = query.list();
+        List<GSkillLevelOverride> results = new ArrayList<>();
+
+        for(Object[] object : objects) {
+            GSkillLevelOverride result = new GSkillLevelOverride();
+            result.setModLinkFrom((String)object[0]);
+            result.setModLinkPk(!isNull(object[1]) ? ((Number)object[1]).longValue() : 0);
+            result.setModLinkRev(!isNull(object[2]) ? ((Number)object[2]).longValue() : 0);
+            result.setOverrideMtsn(!isNull(object[3]) ? ((Number)object[3]).longValue() : 0);
+            result.setOverrideAttachmentGrp(!isNull(object[4]) ? ((Number)object[4]).longValue() : 0);
+            result.setWhoApproved((String)object[5]);
+            result.setOverriddenFor((String)object[6]);
+            result.setDateApproved((Date)object[7]);
+            result.setBusinessUnit((String)object[8]);
+            results.add(result);
+        }
+
+        return results;
+    }
+
     public List<SfeWitnessTrans> getWitnessOpStepTransListForWitness ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, List<String> serialNums, String whoWitnessed ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SfeWitnessTrans.class );

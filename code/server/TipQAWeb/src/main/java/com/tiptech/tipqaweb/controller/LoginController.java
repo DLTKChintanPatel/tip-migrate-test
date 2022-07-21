@@ -365,15 +365,17 @@ public class LoginController {
                 requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
             }
 
+            if(samlAuthEnabled) {
+                response.setSamlUser(true);
+                requestDTO.setSamlUser(true);
+            }
+
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
 
             } else {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""), request.getSession().getId());
-            }
-            if(samlAuthEnabled) {
-                response.setSamlUser(true);
             }
 
             System.out.println("userParams: " + userParams);
