@@ -3014,10 +3014,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtMasterResponseListDTO>("gt/getGtListForEsc", params);
     }
 
-    saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
-        return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
-    }
-
     getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
         return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
     }
