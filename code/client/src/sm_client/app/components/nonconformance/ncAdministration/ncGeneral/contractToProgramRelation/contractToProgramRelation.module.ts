@@ -9,9 +9,6 @@ import { contractToProgramRelationState } from './contractToProgramRelation.stat
 import {GenericCodeMaintenanceModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import {GenericCodeMaintenanceHeaderButtonRowModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import {GenericCodeMaintenanceTabsModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-//import { ContractToProgramRelationProgramCodeModule } from "./contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.module";
-//import { ContractToProgramRelationFormView } from "./contractToProgramRelationFormView/contractToProgramRelationFormView.component";
-//import { ContractToProgramRelationFormViewModule } from "./contractToProgramRelationFormView/contractToProgramRelationFormView.module";
 import { ContractToProgramRelationProgramCodeModule } from "./contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.module";
 
 @NgModule({

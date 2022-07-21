@@ -6,10 +6,9 @@ import {UIRouter} from '@uirouter/angular';
 import {ContractToProgramRelationService} from './contractToProgramRelation.service';
 import {ContractToProgramRelationDomain} from './contractToProgramRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../../../baseComponent.controller';
 import DataService from "../../../../../common/dataservice/dataService";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
-import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
+import { DOMAIN_EVENT_TYPES } from "../../../../common/enums-angular";
 import { ContractToProgramRelationCommonController } from './contractToProgramRelationCommon.controller';
 
 

@@ -7,7 +7,6 @@ import {UIRouter} from '@uirouter/angular';
 import { ContractToProgramRelationQueryService } from './contractToProgramRelationQuery.service';
 import {ContractToProgramRelationDomain} from '../contractToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import BaseComponentController from "../../../../../baseComponent.controller";
 import {GenericCodeMaintenanceQueryComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import DataService from "../../../../../../common/dataservice/dataService";
 import {CODE_MAINTENANCE_TABS} from "../../../../../common/enums-angular";

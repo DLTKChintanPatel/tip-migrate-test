@@ -6,7 +6,6 @@ import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import lodash from 'lodash';
 import $log from 'hlog';
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';

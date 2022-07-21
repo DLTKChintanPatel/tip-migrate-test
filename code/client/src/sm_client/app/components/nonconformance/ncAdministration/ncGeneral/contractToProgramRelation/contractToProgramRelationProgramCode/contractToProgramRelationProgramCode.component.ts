@@ -5,9 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { ContractToProgramRelationProgramCodeService } from './contractToProgramRelationProgramCode.service';
 import { ContractToProgramRelationDomain } from '../contractToProgramRelation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-//import BaseComponentController from "../../../../../baseComponent.controller";
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
 import DataService from "../../../../../../common/dataservice/dataService";
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
@@ -56,7 +54,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     originalContractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
     oldRecord: ContractProgramRelDTO = {};
     selectedRelationIndex: number;
-    locationGridkey: ContractProgramRelDTO = null;
+    programGridkey: ContractProgramRelDTO = null;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
@@ -80,7 +78,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "CONTRACT_CHANGED", () => {
-            this.refreshContractToLocationRelGrid();
+            this.refreshContractToProgramRelGrid();
         });
     }
 
@@ -97,7 +95,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     loadGridConfigAndData() {
         this.contractToProgramRelGridConfig = this.getListGridConfigs();
-        this.loadContractToLocationData();
+        this.loadContractToProgramData();
     }
 
     getListGridConfigs() {
@@ -191,7 +189,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         return gridConfig;
     }
 
-    refreshContractToLocationRelGrid() {
+    refreshContractToProgramRelGrid() {
         this.contractToProgramRelationGridData = this.domain.contractProgramData;
         if (this.contractToProgramRelationGridData && this.contractToProgramRelationGridData.length > 0) {
             this.selectedRelation = this.contractToProgramRelationGridData[0];
@@ -200,7 +198,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         this.relationDataEdited = false;
     }
 
-    loadContractToLocationData() {
+    loadContractToProgramData() {
         this.fetchContractToProgramDataFromDb(this.domain.currentSelectedRecord).then(success => {
             if (success) {
                 this.contractToProgramRelationGridData = lodash.cloneDeep(this.domain.contractProgramData);
@@ -280,9 +278,9 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             this.contractToProgramRelationProgramCodeService.saveContractToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {
-                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_LOCATION_CODE, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_Program_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gcontractProgramRelPk != 0) {
-                            this.loadContractToLocationData();
+                            this.loadContractToProgramData();
                         }
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -303,7 +301,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     }
 
     
-    isNewLocationCodeAlreadyExists(newProgramCode: string) {
+    isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
         for (let j = 0; j < this.contractToProgramRelationGridData.length; j++) {
             exists = this.multiSelectProgramFindForm ? this.contractToProgramRelationGridData[j].programCode == newProgramCode 
@@ -327,7 +325,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         let exists = false;
         for (let i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].programCode) {
-                exists = this.isNewLocationCodeAlreadyExists(recordsToSave[i].programCode);
+                exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {
                     let contractProgramRel = {
                         "gcontractProgramRelPk": 0,
@@ -391,12 +389,12 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     }
 
     openGridProgramFindForm(index) {
-        this.locationGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
-        if (this.relationDataEdited && this.locationGridkey != this.selectedRelation) {
+        this.programGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
+        if (this.relationDataEdited && this.programGridkey != this.selectedRelation) {
             return;
         }
         this.originalContractToProgramRelationGridData = lodash.cloneDeep(this.contractToProgramRelationGridData);
-        this.oldRecord = this.locationGridkey;
+        this.oldRecord = this.programGridkey;
         let findFormParams = {
             "moduleType": "NC"
         };
@@ -410,12 +408,12 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         if (this.multiSelectProgramFindForm) {
             this.saveContractToProgramRel(data);
         } else {
-            this.locationGridkey.programCode = data[0].programCode;
-            this.locationGridkey.programDesc = data[0].programDesc;
-            this.locationGridkey.whoModified = this.userData.loginId;
-            this.locationGridkey.dateModified = this.getCurrentDate();
-            this.locationGridkey.businessUnit = this.userData.businessUnit;
-            this.locationGridkey.origBusinessUnit = data[0].businessUnit;
+            this.programGridkey.programCode = data[0].programCode;
+            this.programGridkey.programDesc = data[0].programDesc;
+            this.programGridkey.whoModified = this.userData.loginId;
+            this.programGridkey.dateModified = this.getCurrentDate();
+            this.programGridkey.businessUnit = this.userData.businessUnit;
+            this.programGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
     }
@@ -431,11 +429,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     getCurrentDate() {
         return dateToFrmtDate(new Date());
-    }
-
-    recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
     isCreateRelationDisabled() {
@@ -457,7 +450,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;

@@ -55,7 +55,7 @@
 
 <ng-template #programCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.locateCode" [maxLength]="60" (onValueChanged)="onProgramCodeValueChanged($event)" 
+        <dx-text-box [value]="selectedRelation.programCode" [maxLength]="60" (onValueChanged)="onProgramCodeValueChanged($event)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
