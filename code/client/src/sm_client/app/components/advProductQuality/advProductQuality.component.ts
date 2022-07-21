@@ -280,16 +280,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         if (this.isNullOrEmpty(this.apqTypeSelect)) {
             return;
         }
-        let apqType = this.apqTypeSelect;
-        let apqData = this.getEmptyApqData();
-        apqData.apqRecord = this.getNewApqRecord(apqType);
-        apqData.apqType = apqType;
-        apqData.isApqViewOnly = false;
-        this.setOriginalCurrentApqRecord();
-        this.domain.selectedApqListRow = {};
-        this.setDomainFlagsForApqCreation();
-        this.setApqDataInScreen(apqData);
-        this.navigateToIdentification({}, "CREATE_APQ");
+     
     }
 
     getNewApqRecord(apqType: ApqType) {

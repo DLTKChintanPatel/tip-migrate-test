@@ -373,7 +373,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //DM > DM Escalation
   DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
-   DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
+  DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
+
+  // MD > Contract To Relation 
+  CONTRACT_TO_LOCATION_GRID_CONTAINER = "contractToLocationGridContainer",
+  CONTRACT_TO_LOCATION_GRID_GENERIC_NAME = "contractToLocationGridGenericName",
+  CONTRACT_TO_LOCATION_CODE_RELATION_GRID_CONTAINER = "contractToLocationCodeRelationGridContainer",
+  CONTRACT_TO_LOCATION_CODE_RELATION_GRID_GENERIC_NAME = "contractToLocationCodeRelationGridGenericName",
 
   //NC Disposition Code Grid
   NC_DISPOSITION_CODE_GRID_CONTAINER = "ncDispositionCodeGridContainer",
@@ -408,8 +414,47 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //MD > Adjustment Level
   SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
-  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName'
+  SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
 
+  // DM > Void Document
+  DM_VOID_DOCUMENT_GRID_CONTAINER = 'dmVoidDocumentListGridContainer',
+  DM_VOID_DOCUMENT_GRID_GENERIC_NAME = 'dmVoidDocumentListGridGenericName',
+
+  // Ca > Void Corrective Action
+  CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
+  CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
+
+  // RSK Void
+  RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
+  RSK_VOID_LIST_GENERIC_NAME =  "rskVoidListGenericName",
+
+  //FME > Escalation 
+  FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
+  FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
+
+  //AM > Escalation
+  AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
+  AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
+
+    
+  //APQ Escalation Grid
+  APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
+  APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+
+  //CA Escalation Grid
+  CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
+  CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName",
+
+  //CA Task Plan Grid
+  CA_TASK_PLAN_GRID_CONTAINER =  "caTaskPlanListGridContainer",
+  CA_TASK_PLAN_LIST_GENERIC_NAME =  "caTaskPlanListGenericName",
+
+  // CH Void Complaint
+  CH_VOID_COMPLAINT_GRID_CONTAINER = 'chVoidComplaintListGridContainer',
+  CH_VOID_COMPLAINT_GRID_GENERIC_NAME = 'chVoidComplaintListGridGenericName',
+  // CM Void Grid
+  CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
+  CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -428,7 +473,8 @@ export enum MESSAGE_DIALOG_BOX {
 export enum CODE_MAINTENANCE_TABS {
   QUERY =     "query",
   LIST =      "list",
-  FORM_VIEW = "formView"
+  FORM_VIEW = "formView",
+  RESULT = "result",
 }
 
 export enum DOMAIN_EVENT_TYPES {

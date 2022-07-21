@@ -19,7 +19,7 @@ import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/
 
 export class ProjectFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GProject[]>();
+    @Output() onOkClicked= new EventEmitter<ProjectFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -160,3 +160,5 @@ type FindFormDataType = {
     priorityRating?: string;
     fracas?: string;
 }
+
+export type ProjectFindFormEvent = GProject[]
