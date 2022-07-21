@@ -8,7 +8,6 @@ import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelati
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 import './nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
 import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
@@ -216,7 +215,6 @@ export default angular.module('app.components', [
     'app.nctaskplantemplate',
     'app.defecttofactoryrelation',
     'app.factorytodefectrelation',
-    'app.factorytooperationrelation',
     'app.processtodefectrelation',
     'app.programtoprojectrelation',
     'app.projecttoprogramrelation',

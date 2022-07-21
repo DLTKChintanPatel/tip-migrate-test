@@ -721,6 +721,8 @@ import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO
 import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
 import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
 import { ItemMasterResponseDTO } from './dto/itemMasterResponseDTO.model';
+import { FactoryListRequestDTO } from './dto/factoryListRequestDTO.model';
+import { FactoryListResponseDTO } from './dto/factoryListResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -2456,6 +2458,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateSurveyApprovalClass(params : CodeUpdateRequestDTO ) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/update', params);
+    }
+
+    getNcFactoryList(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryListResponseDTO>('ncGeneral/getFactoryList', params);
     }
 
     createSurveyApprovalClass(params : CodeCreateRequestDTO) {

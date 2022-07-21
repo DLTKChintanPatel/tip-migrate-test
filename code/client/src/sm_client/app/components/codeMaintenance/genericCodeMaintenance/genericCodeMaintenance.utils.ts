@@ -42,6 +42,28 @@ export class GenericCodeMaintenanceUtils {
     }
 
     /**
+     * getCustomTabInfoList can generate a large amount of tabs when needed by the user. Simply declare a list of tab settings and a base URL
+     * provide it to this method and apply it to the tabInfoList of generic module.
+     * @param baseUrl the state url of the parent module, i.e. countryCode.module
+     * @param settings Settings array for the tabs to be displayed.
+     */
+    static getCustomTabInfoList(baseUrl: string, settings: CustomTabInfoListSettings) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        
+        let tabInfoList = [];
+        for(let setting of settings) {
+            tabInfoList.push({
+                name: setting.name,
+                url: baseUrl + setting.url,
+                title: setting.title,
+            });
+        }
+        
+        return tabInfoList;
+    }
+
+    /**
     * @param  gridInfo  CodeMaintenanceGridInfo, it contains the gridContainer and gridGenericName
     * @param  dataService  injected DataService to the module
     * @param  domain  the domain of the module
@@ -129,3 +151,14 @@ export class GenericCodeMaintenanceUtils {
         return gridConfig;
     }
 }
+
+/** 
+ * @param name is the name of the tab, i.e. CODE_MAINTENANCE_TABS.QUERY or "query"
+ * @param url is the url to be appended to the baseUrl, i.e. "query"
+ * @param title is the title of the tab to be displayed.
+*/
+type CustomTabInfoListSettings = {
+    name: string, 
+    url: string, 
+    title: string,
+}[];
