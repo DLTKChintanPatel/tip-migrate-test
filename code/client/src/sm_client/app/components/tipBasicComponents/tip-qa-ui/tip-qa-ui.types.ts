@@ -167,7 +167,9 @@ export type TipQaUiElement = {
     viewPastResultsEvent?: TipQaUiEvent;   
     attachmentSaveEvent?: TipQaUiEvent;   
     startDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
-    stopDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
+    stopDateFieldChangeEvent?: TipQaUiDateChangeEvent;
+    isCustomElement?: boolean;
+    memoTextOriginal?: any; // for custom element
 }
 
 export type TipQaDropDownSelectOptions = {

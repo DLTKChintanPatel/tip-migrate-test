@@ -20,11 +20,16 @@ import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalati
 import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
 import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
+import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
+import { ChAdministrationModule } from "./complaintHandling/chAdministration/chAdministration.module";
+import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
+
 
 @NgModule({
   imports: [
     BrowserModule,
     CodeMaintenanceModule,
+    ChAdministrationModule,
     MasterDataModule,
     NonconformanceModule,
     AuditAdministrationModule,
@@ -43,6 +48,8 @@ import { CaEscalationModule } from "./correctiveAction/caAdministration/caGenera
     AmEscalationModule,
     ApqEscalationModule,
     CaEscalationModule,
+    ContractToLocationRelationModule,
+    CmVoidModule,
   ],
   entryComponents: []
 })

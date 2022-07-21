@@ -18,7 +18,7 @@ import { ChProductSubgroup } from "../../../../common/dataservice/domain/chProdu
 
 export class ProductSubGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<ChProductSubgroup[]>();
+    @Output() onOkClicked= new EventEmitter<ProductSubGroupFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -121,3 +121,5 @@ type FindFormDataType = {
     productSubGroup?: string;
     description?: string;
 }
+
+export type ProductSubGroupFindFormEvent = ChProductSubgroup[];

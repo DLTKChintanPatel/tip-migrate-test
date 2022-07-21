@@ -3,7 +3,6 @@
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
@@ -150,7 +149,6 @@ import './codeMaintenance/gtEscalation/gtEscalation';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -213,7 +211,6 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
-    'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
     'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
@@ -350,7 +347,6 @@ export default angular.module('app.components', [
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',

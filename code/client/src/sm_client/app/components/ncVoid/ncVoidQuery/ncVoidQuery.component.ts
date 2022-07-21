@@ -69,9 +69,6 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
             this.defaultUiFields();
-            // this.criticalView.forEach(element => {
-            //     element.dataSource[element.bindValue] = undefined;
-            // });
             this.domain.queryData.statusList = this.buildStatusList();
         });
     }

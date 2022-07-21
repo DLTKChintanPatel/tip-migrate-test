@@ -37,6 +37,14 @@ export type TipUiSortableOptions = {
     * The synchronous callback that is fired when an item's position gets changed. The ideal callback for cancelling transitions. If add/remove of element needs to be canceled then make sure to cancel from both of the container.
     */
    update?: CommonCallback;
+   /**
+    * If true then the sortable options will be disabled. Note that, it will not be effective on direct change, assign a new object to options instead.
+    * 
+    * E.g. For <tip-ui-sortable [options]="sortableOptions">
+    * after loading, if we do options.disabled = true then it will not work.
+    * Instead we have to do, options = {..options, disabled: true}
+    */
+   disabled?: boolean;
 }
 /**
  * This component is using jquery sortable plugins and also following quite same pattern of angular-js ui sortable.
@@ -82,9 +90,16 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
         this.refresh();
       }, 100)
     }
+    if(changes['options'] && !changes["options"].firstChange) {
+      this.initializeSortable();
+    }
   }
 
   ngAfterViewInit(): void {
+    this.initializeSortable();
+  }
+
+  initializeSortable() {
     const jqSortable = $(this.sortable.nativeElement) as any;
     jqSortable.sortable({
       connectWith: this.connectWith,
@@ -93,7 +108,8 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
       start: this.startCallback.bind(this),
       update: this.updateCallback.bind(this),
       remove: this.removeCallback.bind(this),
-      receive: this.receiveCallback.bind(this)
+      receive: this.receiveCallback.bind(this),
+      disabled: this.options.disabled
     });
   }
 

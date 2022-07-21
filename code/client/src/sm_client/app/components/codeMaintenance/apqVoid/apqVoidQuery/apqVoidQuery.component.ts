@@ -54,7 +54,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-       // this.assignUILayoutDataSources(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
 
     newQuery() {

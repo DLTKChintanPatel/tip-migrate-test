@@ -18,7 +18,7 @@ import {RiPoLineItemDTO} from "../../../../common/dataservice/domain/riPoLineIte
 
 export class PoNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<RiPoLineItemDTO[]>();
+    @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -29,16 +29,17 @@ export class PoNumberFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    poNumberMRUValues: string[];
-    releaseNumberMRUValues: number[];
-    poLineNumberMRUValues: number[];
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    partGroupMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    siteCodeMRUValues: string[];
+    poNumberMRUValues: string[] = [];
+    releaseNumberMRUValues: number[] = [];
+    poLineNumberMRUValues: number[] = [];
+    partNumberMRUValues: string[] = [];
+    supplierMRUValues: string[] = [];
+    partGroupMRUValues: string[] = [];
+    commodityCodeMRUValues: string[] = [];
+    siteCodeMRUValues: string[] = [];
     readOnlySupplierAndSite: boolean;
     isSupplierSiteReadOnly: boolean;
+    auxillaryDataLoaded: boolean = false;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -49,14 +50,20 @@ export class PoNumberFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo();
-        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
-        this.releaseNumberMRUValues = this.dataService.getMRUList('releaseNumbersMRU');
-        this.poLineNumberMRUValues = this.dataService.getMRUList('poLineNumberMRU');
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
-        this.partGroupMRUValues = this.dataService.getMRUList('partGroupMRU');
-        this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
-        this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
+    }
+
+    loadAuxillaryData() {
+        if(!this.auxillaryDataLoaded) {
+            this.auxillaryDataLoaded = true;
+            this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+            this.releaseNumberMRUValues = this.dataService.getMRUList('releaseNumbersMRU');
+            this.poLineNumberMRUValues = this.dataService.getMRUList('poLineNumberMRU');
+            this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+            this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
+            this.partGroupMRUValues = this.dataService.getMRUList('partGroupMRU');
+            this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
+            this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
+        }
     }
 
     prepareGridInfo() {
@@ -206,6 +213,7 @@ export class PoNumberFindFormComponent implements OnInit {
                 }
             }
         }
+        this.loadAuxillaryData();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
@@ -243,3 +251,5 @@ type FindFormDataType = {
     commodityCode?: string;
     siteCode?: string;
 }
+
+export type PoNumberFindFormEvent = RiPoLineItemDTO[];

@@ -9,7 +9,7 @@
             <div *ngIf="zoomElement?.isSummaryElement" class="modal-body">
                 <textarea rows="15" id="{{zoomElement.id + '_textarea'}}" name="{{zoomElement.bindValue}}" 
                     maxlength="{{zoomElement.maxlength}}" [ngModel]="zoomMemoTextValue" ngModelChange="zoomElement.ngChangeEvent()" 
-                    (focusout)="element.ngBlurEvent()" class="form-control" [disabled]="zoomElement.isReadOnly"></textarea>
+                    (focusout)="element.ngBlurEvent($event, zoomElement)" class="form-control" [disabled]="zoomElement.isReadOnly"></textarea>
             </div>
             <div *ngIf="!zoomElement?.isSummaryElement" class="modal-body">
                 <dx-html-editor #zoomMemoHtmlEditor

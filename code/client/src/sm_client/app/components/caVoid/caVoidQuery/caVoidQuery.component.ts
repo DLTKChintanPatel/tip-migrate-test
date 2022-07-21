@@ -13,6 +13,14 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import $log from 'hlog'; 
+
+import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CorrectiveActionFindFormComponent } from '../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 @Component({
 	selector: 'ca-void-query',
@@ -29,6 +37,12 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm: WorkOrderFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
+    @ViewChild(CommodityFindFormComponent) commodityFindForm: CommodityFindFormComponent;
+    @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindForm: CorrectiveActionFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     criticalView?: TipQaUiElement[];
     constructor(caVoidQueryService: CaVoidQueryService, dataService: DataService, 
@@ -43,10 +57,22 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.vari = this.dataService.languageObject;
 
         this.defaultUiFields();
+        this.domain.queryData.statusList = this.buildStatusList();
+        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
+        this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
+        this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
     }
 
     ngOnInit(): void {
         super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
+            this.defaultUiFields();
+            this.domain.queryData.statusList = this.buildStatusList();
+            this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
+            this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
+            this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
+        });
     }
 
     ngOnDestroy(): void {
@@ -54,10 +80,58 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     queryData(){
-        // Add your query logic here
+        let params = Object.assign({}, this.domain.queryData, { "statusList": undefined });
+        if (this.domain.queryData.caStatus) {
+            if ( Array.isArray(this.domain.queryData.caStatus) ) {
+                params.caStatus = this.domain.queryData.caStatus;
+            } else {
+                params.caStatus = [ this.domain.queryData.caStatus ];
+            }
+        } else {
+            this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        this.caVoidQueryService.getCaVoidList(params).subscribe(data => {
+            $log.info("runQuery", data);
+            if (data?.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data?.list;
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = {};
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+
+    buildStatusList() {
+        let list = [
+            { "id": "NEW", "name": this.getVariMessage('NEW') },
+            { "id": "WCA", "name": this.getVariMessage('WCA') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
+            { "id": "WFL", "name": this.getVariMessage('WFL') },
+            { "id": "WCL", "name": this.getVariMessage('WCL') },
+            { "id": "CLS", "name": this.getVariMessage('CLS') }
+        ];
+        return list;
+    }
+
+    buildLinkedModuleList() {
+        let list = [
+            {"id": "", "name": ""},
+            {"id": "AM", "name": "AM"},
+            {"id": "CH", "name": "CH"},
+            {"id": "CM", "name": "CM"},
+            {"id": "FME", "name": "FME"},
+            {"id": "NC", "name": "NC"},
+            {"id": "RSK", "name": "RSK"},
+            {"id": "SPC", "name": "SPC"},
+        ];
+        return list;
     }
 
     defaultUiFields() {
@@ -240,35 +314,69 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     openCaNumberFindForm() {
+        this.correctiveActionFindForm.showFindForm();
+    }
 
+    correctiveActionFindFormClickOk(data) {
+        if ( data && data[0].canumber) {
+            this.domain.queryData.canumber = data[0].canumber;
+        }
     }
 
     lookupWorkOrder() {
+        this.workOrderFindForm.showFindForm();
+    }
 
+    workOrderFindFormClickOk(data) {
+        this.domain.queryData.workOrder = data[0].workOrder;
     }
 
     lookupSupplier() {
+        this.supplierFindForm.showFindForm();
+    }
 
+    supplierFindFormClickOk(data) {
+        this.domain.queryData.caSupplier = data[0].supplierNumber;
     }
 
     openPersonApprovalGroupFindForm() {
+        this.reassigneeFindForm.showPersonApprovalFindForm();
+    }
 
+    approvalGroupFindFormGridClickOK(data) {
+        if (data && data[0]) {
+            if (data[0].apprGrp || data[0].description) {
+                this.domain.queryData.caWhoResp = data[0].apprGrp;
+            } else if (data[0].loginId) {
+                this.domain.queryData.caWhoResp = data[0].loginId;
+            }
+        }
     }
 
     lookupCommodity() {
+        this.commodityFindForm.showFindForm();
+    }
 
+    commodityFindFormClickOk(data) {
+        this.domain.queryData.caCommodity = data[0].commRefNum;
     }
     
     lookupPartNumber() {
-
+        this.partNumberFindForm.showFindForm();
     }
 
-    allOpenCaStatus() {
-
+    partNumberFindFormClickOk(data) {
+        this.domain.queryData.caPn = data[0].partNumber;
     }
 
-    clearCaStatus() {
+    allOpenCaStatus(element?: any) {
+        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
+        let index = this.domain.queryData.caStatus.indexOf('CLS');
+        this.domain.queryData.caStatus.splice(index, 1);
+    }
 
+    clearCaStatus(element?: any) {
+        this.domain.queryData.caStatus = [];
     }
 
 }

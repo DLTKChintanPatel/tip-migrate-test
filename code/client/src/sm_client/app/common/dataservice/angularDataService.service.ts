@@ -702,6 +702,25 @@ import { CaTypeListResponseDTO } from './dto/caTypeListResponseDTO.model';
 import { CaListEscalationRequestDTO } from './dto/caListEscalationRequestDTO.model';
 import { CaTaskPlanRequestDTO } from './dto/caTaskPlanRequestDTO.model';
 import { CaTaskPlanListDTO } from './dto/caTaskPlanListDTO.model';
+import { CaVoidDataRequestDTO } from './dto/caVoidDataRequestDTO.model';
+import { CaVoidDataResponseDTO } from './dto/caVoidDataResponseDTO.model';
+import { CaVoidDTO } from './dto/caVoidDTO.model';
+import { ContractListRequestDTO } from './dto/contractListRequestDTO.model';
+import { ContractListResponseDTO } from './dto/ContractListResponseDTO.model';
+import { ContractLocationRelSaveRequestDTO } from './dto/contractLocationRelSaveRequestDTO.model';
+import { ContractLocationDataResponseDTO } from './dto/contractLocationDataResponseDTO.model';
+import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDeleteRequestDTO.model';
+import { GetChVoidComplaintRequestDTO } from './dto/getChVoidComplaintRequestDTO.model';
+import { GetChVoidComplaintResponsetDTO } from './dto/getChVoidComplaintResponsetDTO.model';
+import { VoidChIdentificationStatusRequestDTO } from './dto/voidChIdentificationStatusRequestDTO.model';
+import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
+import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
+import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
+
+import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO.model';
+import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
+import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from './dto/itemMasterResponseDTO.model';
 import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
 import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
 import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
@@ -1666,6 +1685,10 @@ export class AngularDataService {
         );
     }
 
+    getCaVoidList(params: CaVoidDataRequestDTO) {
+        return this.doPut<CaVoidDataResponseDTO>('ca/getCaVoidData', params);
+    }
+
     getTmSkillClassificationList(params: SkillClassificationListRequestDTO) {
         return this.doPut<SkillClassificationListResponseDTO>('cm/getSkillClassificationList', params).pipe(
             map(response => response.body)
@@ -2410,8 +2433,16 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/capability/reactivate', params);
     }
 
+    chGetVoidComplaintList(params: GetChVoidComplaintRequestDTO) {
+        return this.doPut<GetChVoidComplaintResponsetDTO>('ch/getVoidComplaintList', params);
+    }
+
     getSupplierTypeList(params : CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
+    }
+
+    voidCorrectiveAction(params: CaVoidDTO) {
+        return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
     }
 
     createSupplierType(params : CodeCreateRequestDTO) {
@@ -2440,6 +2471,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     createSurveyApprovalClass(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/create', params);
+    }
+
+    chVoidChIdentificationStatus(params: VoidChIdentificationStatusRequestDTO) {
+        return this.doPut<BaseDTO>('ch/voidChIdentificationStatus', params);
     }
 
     reactivateSurveyApprovalClass(params : CodeUpdateRequestDTO) {
@@ -2676,7 +2711,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getApqTaskPlanList(params: ApqTaskPlanListRequestDTO) {
         return this.doPut<ApqTaskPlanListResponseDTO>('apq/getApqTaskPlanList', params);
     }
- getDmEscalationList(params: GetDmEscalationListRequestDTO) {
+
+    getDmEscalationList(params: GetDmEscalationListRequestDTO) {
         return this.doPut<GetDmEscalationListResponseDTO>('dm/getDmEscalationList', params);
     }
 
@@ -2930,6 +2966,37 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getCaTaskPlans(params: CaTaskPlanRequestDTO) {
         return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
+    }
+
+    getContractLocationData(params: ContractListRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
+    }
+
+    getContractList(params: ContractListRequestDTO) {
+        return this.doPut<ContractListResponseDTO>('ncGeneral/getContractList', params);
+    }
+
+    saveContractToLocationCode(params: ContractLocationRelSaveRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/saveContractToLocationCode', params);
+    }
+
+    deleteContractToLocationCode(params: ContractLocationRelDeleteRequestDTO) {
+        return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/deleteContractToLocationCode', params);
+    }
+    getCmVoidList(params: CmVoidListRequestDTO) {
+        return this.doPut<CmVoidListResponseDTO>('cm/getCmVoidList', params);
+    }
+
+    voidCm(params: CmVoidRequestDTO) {
+        return this.doPut<ResultDTO>('cm/voidCmDocument', params);
+    }
+
+    getItemMasterList(params: GetItemMasterQueryRequestDTO, hideLoadPanel?) {
+        return this.doPut<GetItemMasterQueryResponseDTO>('itemMaster/getItemMasterList', params, hideLoadPanel);
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
+        return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
     getQuerySetup(params: QuerySetupRequestDTO) {
