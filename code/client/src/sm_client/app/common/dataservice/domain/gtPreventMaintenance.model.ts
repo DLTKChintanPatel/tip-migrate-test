@@ -11,7 +11,7 @@ export class GtPreventMaintenance {
     certificateNum?: string;
     whoModified?: string;
     ateModified?: Date;
-    escPmDate?: Date;
+    escPmDate?: string;
     escPmLoginid?: string;
     pmStatus?: string;
     pmComplete?: string;
