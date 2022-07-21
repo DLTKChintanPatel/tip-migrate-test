@@ -1,4 +1,77 @@
-<!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
-    <!-- Add all formView fields here -->
-</tip-code-maintenance-form-view>
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_defectLocationToProgram">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openDefectCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="New" [disabled]="disabledCreateRelation()"
+                    (click)="addDefectCodeRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
+                    (click)="deleteDefectCodeRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" title="Save" [disabled]="disableSaveRelation()"
+                    (click)="saveDefectDataRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular 
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [results]="defectLocationToDefectRelationGridData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [templates]="[
+                    {templateName: 'defectCodeViewTemplate', template: defectCodeViewTemplate},
+                    {templateName: 'defectCodeEditTemplate', template: defectCodeEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
+        </div>
+    </div>
+</div>
+
+<!-- <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectLocationToProgram">
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.defectLocationToDefectRelationGridData"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tipgrid>
+        </div>
+    </div>
+</div> -->
+
+<ng-template #defectCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridDefectCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #defectCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.defectCode" [maxLength]="25" (onValueChanged)="onDefectCodeValueChanged($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridDefectCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-defect-code-find-form [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>

@@ -9,7 +9,7 @@ import {DefectLocationToDefectRelationService} from './defectLocationToDefectRel
 import {DefectLocationToDefectRelationDomain} from './defectLocationToDefectRelation.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DefectLocationToDefectRelationCommonController } from './defectLocationToDefectRelationCommon.controller';
 
 @Component({
@@ -42,6 +42,9 @@ export class DefectLocationToDefectRelation extends DefectLocationToDefectRelati
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.getDefectCodeRelData(this.domain.currentSelectedRecord);
+        });
     }
 
     ngOnDestroy(): void {

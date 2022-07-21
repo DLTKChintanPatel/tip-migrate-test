@@ -18,7 +18,7 @@ import { GDefectCodes } from '../../../../common/dataservice/domain/gDefectCodes
 
 export class DefectCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GDefectCodes[]>();
+    @Output() onOkClicked= new EventEmitter<DefectCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -349,3 +349,5 @@ type FindFormDataType = {
     operErrorDefect?: boolean;
     businessUnit?: string;
 }
+
+export type DefectCodeFindFormEvent = GDefectCodes[];

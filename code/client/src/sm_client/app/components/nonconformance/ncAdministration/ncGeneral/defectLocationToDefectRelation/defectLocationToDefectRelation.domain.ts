@@ -3,13 +3,14 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { DefectLocationDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDTO.model';
 import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
-export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes;
+export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes | "DEFECT_LOCATION_CHANGED";
 
 @Injectable({
   providedIn: 'root',
@@ -29,18 +30,13 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    defectLocationDefectData: DefectLocationDefectRelDTO[]
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'MDfrmDefectLocToDefect953';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.defectlocationtodefectrelation", "DEFECT_LOCATION_TO_DEFECT_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("app.defectlocationtodefectrelation", "DEFECT_CODE_RELATION");
         this.clear();
     }
 
@@ -64,6 +60,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.defectLocationDefectData = [];
     }
 
     getOriginalGridData() {
@@ -170,4 +167,25 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         };
     }
 
+    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + "defectcode",
+                "title":    formViewTitle
+            }
+        ];
+    }
 }

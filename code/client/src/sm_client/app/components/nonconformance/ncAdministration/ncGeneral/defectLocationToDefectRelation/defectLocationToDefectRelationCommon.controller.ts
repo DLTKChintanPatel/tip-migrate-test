@@ -9,6 +9,9 @@ import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { DefectLocationToDefectRelationService } from './defectLocationToDefectRelation.service';
+import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
+import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectLocationToDefectRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -21,5 +24,38 @@ export class DefectLocationToDefectRelationCommonController extends BaseComponen
         this.domain = defectLocationToDefectRelationDomain;
         this.defectLocationToDefectRelationService = defectLocationToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    getDefectCodeRelData(defectLocationData: NcGeneralDefectLocationDataDTO) {
+        this.fetchDefectLocationToDefectRelationDataFromDb(defectLocationData).then(success => {
+            if (success) {
+                this.domain.dispatchEvent("DEFECT_LOCATION_CHANGED");
+            }
+        });
+    }
+
+    fetchDefectLocationToDefectRelationDataFromDb(defectLocationData: NcGeneralDefectLocationDataDTO) {
+        if (objectIsEmpty(defectLocationData)) {
+            this.domain.defectLocationDefectData = [];
+            return Promise.resolve(false);
+        } else {
+            let params: MdDefectLocationListRequestDTO = {
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
+                    defectLocationData.businessUnit : this.userData.businessUnit,
+                "defectLocation": defectLocationData.defectLocation,
+                "queryLbu":     this.domain.queryData.usingChildren
+            };
+            return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params))
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
+                            return Promise.resolve(false);
+                        });
+                    } else {                        
+                        this.domain.defectLocationDefectData = lodash.get(data, 'defectLocationDefectData', []);
+                        return Promise.resolve(true);
+                    }
+                });
+        }
     }
 }
