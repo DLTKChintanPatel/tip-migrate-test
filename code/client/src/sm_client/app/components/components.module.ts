@@ -24,6 +24,7 @@ import { ContractToLocationRelationModule } from "./nonconformance/ncAdministrat
 import { ChAdministrationModule } from "./complaintHandling/chAdministration/chAdministration.module";
 import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
 import { GtEscalationModule } from "./codeMaintenance/gtEscalation/gtEscalation.module";
+import { ContractToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.module";
 
 @NgModule({
   imports: [
@@ -51,6 +52,7 @@ import { GtEscalationModule } from "./codeMaintenance/gtEscalation/gtEscalation.
     ContractToLocationRelationModule,
     CmVoidModule,
     GtEscalationModule,
+    ContractToProgramRelationModule,
   ],
   entryComponents: []
 })
