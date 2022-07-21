@@ -18,8 +18,9 @@ export class FindFormGridComponent {
     }
 
     ngOnChanges(changes: SimpleChanges) {
-		if (changes.multiSelect && this.dataGrid) {
+		if (changes.multiSelect && this.dataGrid && !changes.multiSelect.isFirstChange()) {
 			this.dataGrid.getGridInstance().option( 'selection.mode', changes.multiSelect.currentValue ? 'multiple' : 'single');
+			this.dataGrid.getGridInstance().option( 'selection.showCheckBoxesMode', changes.multiSelect.currentValue ? 'always' : 'none');
 		}
     }
 

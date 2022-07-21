@@ -713,6 +713,9 @@ import { ContractLocationRelDeleteRequestDTO } from './dto/contractLocationRelDe
 import { GetChVoidComplaintRequestDTO } from './dto/getChVoidComplaintRequestDTO.model';
 import { GetChVoidComplaintResponsetDTO } from './dto/getChVoidComplaintResponsetDTO.model';
 import { VoidChIdentificationStatusRequestDTO } from './dto/voidChIdentificationStatusRequestDTO.model';
+import { ContractProgramDataResponseDTO } from './dto/contractProgramDataResponseDTO.model';
+import { ContractProgramRelDeleteRequestDTO } from './dto/contractProgramRelDeleteRequestDTO.model';
+import { ContractProgramRelSaveRequestDTO } from './dto/contractProgramRelSaveRequestDTO.model';
 import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
 import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
 import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
@@ -1471,7 +1474,8 @@ export class AngularDataService {
       saveOrUpdateSubscriptionIdentForCodeMaintenance(params: SubscriptionIdentifierUpdateRequestDTO) {
         return this.doPut<SubscriptionIdentifierUpdateResponseDTO>('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
     }
- getSubscriptionIdentsForCodeMaintenance(params: SubscriptionIdentifierListRequestDTO) {
+
+    getSubscriptionIdentsForCodeMaintenance(params: SubscriptionIdentifierListRequestDTO) {
         return this.doPut<SubscriptionIdentifierListResponseDTO>('cm/getSubscriptionIdentsForCodeMaintenance', params);
     }
 
@@ -2722,7 +2726,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ResultDTO>('fme/voidFmeDocument', params);
     }
 
- saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
+    saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
         return this.doPut<DispositionCodeUpdateResponseDTO>('cm/updateSaveDispositionCode', params);
     }
 
@@ -2939,7 +2943,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SuccessDTO>('audit/updateEscalation', params);
     }
 
- saveApqEscalationData(params: SaveApqEscalationDataRequestDTO) {
+    saveApqEscalationData(params: SaveApqEscalationDataRequestDTO) {
         return this.doPut<ApqListForEscResponseDTO>('apq/saveApqEscalationData', params)
     }
 
@@ -2990,16 +2994,28 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ResultDTO>('cm/voidCmDocument', params);
     }
 
+    getContractProgramData(params: ContractListRequestDTO) {
+        return this.doPut<ContractProgramDataResponseDTO>('ncGeneral/getContractProgramData', params);
+    }
+
+    saveContractToProgramCode(params: ContractProgramRelSaveRequestDTO) {
+        return this.doPut<ContractProgramDataResponseDTO>('ncGeneral/saveContractToProgramCode', params);
+    }
+
+    deleteContractToProgramCode(params: ContractProgramRelDeleteRequestDTO) {
+        return this.doPut<ContractProgramDataResponseDTO>('ncGeneral/deleteContractToProgramCode', params);
+    }
+
     getItemMasterList(params: GetItemMasterQueryRequestDTO, hideLoadPanel?) {
         return this.doPut<GetItemMasterQueryResponseDTO>('itemMaster/getItemMasterList', params, hideLoadPanel);
     }
 
-    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
-        return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
-    }
-
     getGtEscalationResultList(params: GtListEscalationRequestDTO) {
         return this.doPut<GtMasterResponseListDTO>("gt/getGtListForEsc", params);
+    }
+
+    saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
+        return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
     }
 
     getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
