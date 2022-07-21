@@ -26,37 +26,36 @@ import { QuerySetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/q
 import { QSavedQueryDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model';
 import { QueryUserSavedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryUserSavedRequestDTO.model';
 import { QueryDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryDeleteRequestDTO.model';
-import { BinLocationFindFormComponent } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
-import { CaCodeFindFormComponent } from "../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component";
-import { CategoryCodeFindFormComponent } from "../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component";
-import { CauseCodeFindFormComponent } from "../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component";
-import { DefectCodeFindFormComponent } from "../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component";
-import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
-import { DispositionCodeFindFormComponent } from "../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component";
-import { FactoryFindFormComponent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { PersonnelIdFindFormComponent } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
-import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { ProcedureCodeFindFormComponent } from "../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component";
-import { ProductGroupFindFormComponent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SkillLevelFindFormComponent } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
-import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { WorkCenterFindFormComponent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { DmCategoryFindFormComponent } from "../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component";
-import { KeywordFindFormComponent } from "../../common/findFormAngular/keywordFindForm/keywordFindForm.component";
-import { ProductSubGroupFindFormComponent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { PartGroupFindFormComponent } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import { AssetNumberFindFormComponent } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { AssetCategoryFindFormComponent } from "../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component";
-import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkShiftFindFormComponent } from "../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
-import { ContractFindFormComponent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { BinLocationDTO } from 'src/sm_client/app/common/dataservice/domain/binLocationDTO.model';
+import { BinLocationFindFormComponent, BinLocationFindFormEvent } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
+import { CaCodeFindFormComponent, CaCodeFindFormEvent } from "../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component";
+import { CategoryCodeFindFormComponent, CategoryCodeFindFormEvent } from "../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component";
+import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from "../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component";
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from "../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component";
+import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
+import { DispositionCodeFindFormComponent, DispositionCodeFindFormEvent } from "../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component";
+import { FactoryFindFormComponent, FactoryFindFormEvent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from "../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from "../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component";
+import { KeywordFindFormComponent, KeywordFindFormEvent } from "../../common/findFormAngular/keywordFindForm/keywordFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 
 @Component({
   selector: 'tip-query-builder',
@@ -107,8 +106,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(ProductSubGroupFindFormComponent) productSubGroupFindFormComponent: ProductSubGroupFindFormComponent; 
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent; 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent; 
-    @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent: AssetCategoryFindFormComponent; 
-    @ViewChild(OperationFindFormComponent) pperationFindFormComponent: OperationFindFormComponent; 
+    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent; 
+    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent; 
     @ViewChild(WorkShiftFindFormComponent) workShiftFindFormComponent: WorkShiftFindFormComponent; 
     //Find form component view child - end
 
@@ -1732,805 +1731,478 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     binLocationFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
-        this.findElementMulti = element.multi;;
+        this.findElementMulti = element.multi;
         this.findFormLoad['binLocation'] = true;
         setTimeout( () => {
             this.binLocationFindFormComponent.showFindForm(this.findElementMulti);
         });
     }
 
-    binLocFindFormGridClickOK(rows: BinLocationDTO[]) {
+    binLocFindFormGridClickOK(rows: BinLocationFindFormEvent) {
         let res = rows.map(item => item.binLocationCode).join();
         this.setFindValue(res);
     }
 
-    // categoryCodeFindFormGridClickOK(row) {
-    //     let res = row.category;
-    //     angular.element( '#categoryCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // categoryCodeFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.category;
-    //     }).join();
-    //     angular.element( '#categoryCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // caCategoryFindFormGridClickCancel() {
-    //     angular.element( '#categoryCodeQuery' ).modal( 'hide' );
-    // }
+    caCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["caCode"] = true;
+        setTimeout( () => {
+            this.caCodeFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // caCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.caCode = true;
+    caCodeFindFormGridClickOK(rows: CaCodeFindFormEvent) {
+        let res = rows.map(item => item.correctCode).join();
+        this.setFindValue(res);
+    }
+
+    caCategoryFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["caCategory"] = true;
+        setTimeout( () => {
+            this.categoryCodeFindFormComponent.showFindForm("CA", this.findElementMulti);
+        });
+    }
+
+    categoryCodeFindFormGridClickOK(rows: CategoryCodeFindFormEvent) {
+        let res = rows.map(item => item.category).join();
+        this.setFindValue(res);
+    }
+
+    dmCategoryFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["dmCategory"] = true;
+        setTimeout( () => {
+            this.dmCategoryFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    dmCategoryFindFormGridClickOK(rows: DmCategoryFindFormEvent) {
+        let res = rows.map(item => item.dmCategory).join();
+        this.setFindValue(res);
+    }
+
+    keywordFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["keyword"] = true;
+        setTimeout( () => {
+            this.keywordFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    keywordFindFormGridClickOK(rows: KeywordFindFormEvent) {
+        let res = rows.map(item => item.keyword).join();
+        this.setFindValue(res);
+    }
+
+    causeCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["causeCode"] = true;
+        setTimeout( () => {
+            let modType = ["CA", "CH", "NC"].find(type => type === this.qbContext.queryType);
+            this.causeCodeFindFormComponent.showFindForm(modType, this.findElementMulti);
+        });
+    }
+
+    causeCodeFindFormGridClickOK(rows: CauseCodeFindFormEvent) {
+        let res = rows.map(item => item.causeCode).join();
+        this.setFindValue(res);
+    }
+
+    contractFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["contract"] = true;
+        setTimeout( () => {
+            this.contractFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    contractFindFormGridClickOK(rows: ContractFindFormEvent) {
+        let res = rows.map(item => item.contract).join();
+        this.setFindValue(res);
+    }
+
+    defectCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["defectCode"] = true;
+        let modType = {
+            "moduleType": ["IP", "CH", "NC", "SN"].find(type => type === this.qbContext.queryType)
+        };
+        setTimeout( () => {
+            this.defectCodeFindFormComponent.showFindForm(this.findElementMulti, modType);
+        });
+    }
+
+    defectCodeFindFormGridClickOK(rows: DefectCodeFindFormEvent) {
+        let res = rows.map(item => item.defectCode).join();
+        this.setFindValue(res);
+    }
+
+    defectLocationFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormModuleType = this.qbContext.queryType.startsWith("SFE") ? "SFE" : ["IP", "CA", "NC", "RI"].find(type => type === this.qbContext.queryType);
+        this.findFormLoad["defectLocation"] = true;
+        setTimeout( () => {
+            this.defectLocationFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    defectLocationFindFormGridClickOK(rows: DefectLocationFindFormEvent) {
+        let res = rows.map(item => item.defectLocation).join();
+        this.setFindValue(res);
+    }
+
+    dispositionCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["dispositionCode"] = true;
+        setTimeout( () => {
+            this.dispositionCodeFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    dispositionCodeFindFormGridClickOK(rows: DispositionCodeFindFormEvent) {
+        let res = rows.map(item => item.disCode).join();
+        this.setFindValue(res);
+    }
+
+    factoryFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        let modType = ["AM", "CA", "DM", "IP", "RI", "NC"].find(type => type === this.qbContext.queryType);
+        this.findFormLoad["factory"] = true;
+        setTimeout( () => {
+            this.factoryFindFormComponent.showFindForm(modType, this.findElementMulti);
+        });
+    }
+
+    factoryFindFormGridClickOK(rows: FactoryFindFormEvent) {
+        let res = rows.map(item => item.factoryCode).join();
+        this.setFindValue(res);
+    }
+
+    instructorFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["personnel"] = true;
+        setTimeout( () => {
+            this.personnelIdFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    personnelIdFindFormGridClickOK(rows: PersonnelIdFindFormEvent) {
+        let res = rows.map(item => item.personnelId).join();
+        this.setFindValue(res);
+    }
+
+    locationFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["location"] = true; 
+        let modType = null;
+        switch (this.qbContext.queryType) {
+            case "SN_TC":
+                modType = "SN";
+                break;
+            case "TM_CLS":
+            case "TM_CTP":
+            case "TM_PM":
+            case "TM_PTS":
+                modType = "TM";
+                break;
+            case "GT_AT":
+            case "GT_MS":
+            case "GT_PR":
+                modType = "GT";
+                break;
+            case "SI":
+                modType = "RI";
+                break;
+            default:
+                modType = ["AM", "CA", "CH", "DM", "IP", "RI", "NC"].find(type => type === this.qbContext.queryType);
+                break;
+        }
+        let params = modType ? { "moduleType": modType } : null;
+        setTimeout( () => {
+            this.locationFindFormComponent.showFindForm(params, this.findElementMulti);
+        });
+    }
+
+    locationFindFormGridClickOK(rows: LocationFindFormEvent) {
+        let res = rows.map(item => item.locateCode).join();
+        this.setFindValue(res);
+    }
+
+    loginIdFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["loginId"] = true;
+        setTimeout( () => {
+            this.loginIdFindFormComponent.showFindForm(null, this.findElementMulti);
+        });
+    }
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        let res = rows.map(item => item.loginId).join();
+        this.setFindValue(res);
+    }
+
+    partNumberFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["partNumber"] = true;
+        setTimeout( () => {
+            this.partNumberFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
+        let res = rows.map(item => item.partNumber).join();
+        this.setFindValue(res);
+    }
+
+    partGroupFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["partGroup"] = true;
+        setTimeout( () => {
+            this.partGroupFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    partGroupFindFormGridClickOK(rows: PartGroupFindFormEvent) {
+        let res = rows.map(item => item.partGroup).join();
+        this.setFindValue(res);
+    }
+
+    poNumberFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["poNumber"] = true;
+        setTimeout( () => {
+            this.poNumberFindFormComponent.showFindForm(this, this.findElementMulti);
+        });
+    }
+
+    poNumberFindFormGridClickOK(rows: PoNumberFindFormEvent) {
+        let res = rows.map(item => item.poNumber).join();
+        this.setFindValue(res);
+    }
+
+    procedureCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["procedureCode"] = true;
+        setTimeout( () => {
+            this.procedureCodeFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
+
+    procedureCodeFindFormGridClickOK(rows: ProcedureCodeFindFormEvent) {
+        let res = rows.map(item => item.commRefNum).join();
+        this.setFindValue(res);
+    }
+
+    // processCodeFindForm($event: Event, element: TipQaUiElement) {
+    //     this.findElementId = element.id;
+    //     this.findElementMulti = element.multi;
+    //     this.findFormLoad["processCode"] = true;
     //     setTimeout( () => {
-    //         angular.element( '#caCodeQuery' ).modal( 'show' );
-    //         openCaCodeFindForm(qbc, multi);
+    //         this.processCodeFindFormComponent.showFindForm(this.findElementMulti);
     //     });
     // }
 
-    // caCodeFindFormGridClickOK(row) {
-    //     let res = row.correctCode;
-    //     angular.element( '#caCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // caCodeFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.correctCode;
-    //     }).join();
-    //     angular.element( '#caCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // caCodeFindFormGridClickCancel() {
-    //     angular.element( '#caCodeQuery' ).modal( 'hide' );
-    // }
-
-    // caCategoryFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.caCategory = true;
-    //     setTimeout( () => {
-    //         angular.element( '#categoryCodeQuery' ).modal( 'show' );
-    //         openCategoryCodeFindForm(qbc, multi, "CA");
-    //     });
-    // }
-
-    // dmCategoryFindFormGridClickOK(rows) {
-    //     let res = rows[0].dmCategory;
-    //     angular.element( '#dmCategoryQuery' ).modal( 'hide' );
+    // processCodeFindFormGridClickOK(rows: ProcessCodeFindFormEvent) {
+    //     let res = rows.map(item => item.commRefNum).join();
     //     this.setFindValue(res);
     // }
 
-    // dmCategoryFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.dmCategory;
-    //     }).join();
-    //     angular.element( '#dmCategoryQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
+    productGroupFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["productGroup"] = true;
+        setTimeout( () => {
+            this.productGroupFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // dmCategoryFindFormGridClickCancel() {
-    //     angular.element( '#dmCategoryQuery' ).modal( 'hide' );
-    // }
+    productGroupFindFormGridClickOK(rows: ProductGroupFindFormEvent) {
+        let res = rows.map(item => item.productGroup).join();
+        this.setFindValue(res);
+    }
 
-    // dmCategoryFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.dmCategory = true;
-    //     setTimeout( () => {
-    //         angular.element( '#dmCategoryQuery' ).modal( 'show' );
-    //         openDMCategoryFindForm(qbc, null, multi);
-    //     });
-    // }
+    programFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["program"] = true;
+        setTimeout( () => {
+            this.programFindFormComponent.showFindForm(null, this.findElementMulti);
+        });
+    }
 
-    // keywordFindFormGridClickOK(rows) {
-    //     let res = rows[0].keyword;
-    //     angular.element( '#keywordQueryDm' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
+    programFindFormGridClickOK(rows: ProgramFindFormEvent) {
+        let res = rows.map(item => item.programCode).join();
+        this.setFindValue(res);
+    }
 
-    // keywordFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.keyword;
-    //     }).join();
-    //     angular.element( '#keywordQueryDm' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
+    projectFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["project"] = true;
+        setTimeout( () => {
+            this.projectFindFormComponent.showFindForm(null, this.findElementMulti);
+        });
+    }
 
-    // keywordGridClickCancel() {
-    //     angular.element( '#keywordQueryDm' ).modal( 'hide' );
-    // }
+    projectFindFormGridClickOK(rows: ProjectFindFormEvent) {
+        let res = rows.map(item => item.project).join();
+        this.setFindValue(res);
+    }
 
-    // keywordFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.keyword = true;
-    //     setTimeout( () => {
-    //         angular.element( '#keywordQueryDm' ).modal( 'show' );
-    //         openkeywordFindForm(qbc, multi);
-    //     });
-    // }
+    supplierFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["supplier"] = true;
+        this.findFormLoad["siteCode"] = false;
+        setTimeout( () => {
+            this.supplierFindFormComponent.showFindForm(this, null, this.findElementMulti);
+        });
+    }
 
-    // causeCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.causeCode = true;
-    //     setTimeout( () => {
-    //         angular.element( '#causeCodeQuery' ).modal( 'show' );
-    //         let modType = null;
-    //         switch (this.qbContext.queryType) {
-    //             case "CA":
-    //             case "CH":
-    //             case "NC":
-    //                 modType = this.qbContext.queryType;
-    //                 break;
-    //             default:
-    //                 // no modType
-    //                 break;
-    //         }
-    //         openCauseCodeFindForm(qbc, modType, multi);
-    //     });
-    // }
+    siteCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["supplier"] = true;
+        this.findFormLoad["siteCode"] = true;
+        setTimeout( () => {
+            this.supplierFindFormComponent.showFindForm(this, null, true, this.findElementMulti);
+        });
+    }
 
-    // causeCodeFindFormGridClickOK(row) {
-    //     let res = row.causeCode;
-    //     angular.element( '#causeCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // causeCodeFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.causeCode;
-    //     }).join();
-    //     angular.element( '#causeCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // causeCodeFindFormGridClickCancel() {
-    //     angular.element( '#causeCodeQuery' ).modal( 'hide' );
-    // }
+    supplierSiteCodeFindFormGridClickOK(rows: SupplierFindFormEvent) {
+        let fieldToRead = this.findFormLoad.get("siteCode") ? "siteCode" : "supplierNumber";
+        let res = rows.map(item => item[fieldToRead]).join();
+        this.setFindValue(res);
+    }
 
-    // contractFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.contract = true;
-    //     setTimeout( () => {
-    //         angular.element( '#contractQuery' ).modal( 'show' );
-    //         openContractFindForm(qbc, multi);
-    //     });
-    // }
+    skillLevelFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["skillLevel"] = true;
+        setTimeout( () => {
+            this.skillLevelFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // contractFindFormGridClickOK(rows) {
-    //     angular.element( '#contractQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.contract;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // contractFindFormGridClickCancel() {
-    //     angular.element( '#contractQuery' ).modal( 'hide' );
-    // }
+    skillLevelFindFormGridClickOK(rows: SkillLevelFindFormEvent) {
+        let res = rows.map(item => item.skillLevel).join();
+        this.setFindValue(res);
+    }
 
-    // defectCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     let modType = null;
-    //     switch (this.qbContext.queryType) {
-    //         case "IP":
-    //         case "CH":
-    //         case "NC":
-    //             modType = {
-    //                 "moduleType": this.qbContext.queryType
-    //             };
-    //             break;
-    //         case "SN":
-    //             modType = {
-    //                 "moduleType": "SN"
-    //             };
-    //             break;
-    //         default:
-    //             // no modType
-    //             break;
-    //     }
-    //     this.findFormLoad.defectCode = true;
-    //     setTimeout( () => {
-    //         angular.element( '#defectCodeFindForm' ).modal( 'show' );
-    //         openDefectCodeFindForm(qbc, modType, multi);
-    //     });
-    // }
+    workCenterFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["workCenter"] = true;
+        setTimeout( () => {
+            this.workCenterFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // defectCodeFindFormGridClickOK(rows) {
-    //     angular.element('#defectCodeFindForm').modal("hide");
-    //     let res = rows.map(item => {
-    //         return item.defectCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // defectCodeFindFormGridClickCancel() {
-    //     angular.element('#defectCodeFindForm').modal("hide");
-    // }
+    workCenterFindFormGridClickOK(rows: WorkCenterFindFormEvent) {
+        let res = rows.map(item => item.workCenter).join();
+        this.setFindValue(res);
+    }
 
-    // defectLocationFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.defectLocation = true;
-    //     setTimeout( () => {
-    //         angular.element( '#defectLocationQuery' ).modal( 'show' );
-    //         let modType = null;
-    //         switch (this.qbContext.queryType) {
-    //             case "CA":
-    //             case "IP":
-    //             case "NC":
-    //             case "RI":
-    //                 modType = this.qbContext.queryType;
-    //                 break;
-    //             case "SFE_WO":
-    //             case "SFE_TI":
-    //                 modType = "SFE";
-    //                 break;
-    //             default:
-    //                 // no modType
-    //                 break;
-    //         }
-    //         openDefectLocationFindForm(qbc, modType, multi);
-    //     });
-    // }
+    workOrderFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["workOrder"] = true;
+        setTimeout( () => {
+            this.workOrderFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // defectLocationFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.defectLocation;
-    //     }).join();
-    //     angular.element( '#defectLocationQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // defectLocationFindFormGridClickOK(row) {
-    //     let res = row.defectLocation;
-    //     angular.element( '#defectLocationQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // defectLocationFindFormGridClickCancel() {
-    //     angular.element( '#defectLocationQuery' ).modal( 'hide' );
-    // }
+    selectWorkOrderFind(rows: WorkOrderFindFormEvent) {
+        let res = rows.map(item => item.workOrder).join();
+        this.setFindValue(res);
+    }
 
-    // dispositionCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.dispositionCode = true;
-    //     setTimeout( () => {
-    //         angular.element( '#dispositionCodeQuery' ).modal( 'show' );
-    //         openDispositionCodeFindForm(qbc, multi);
-    //     });
-    // }
+    productSubGroupFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["productSubGroup"] = true;
+        setTimeout( () => {
+            this.procedureCodeFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // dispositionCodeFindFormGridClickOK(row) {
-    //     angular.element( '#dispositionCodeQuery' ).modal( 'show' );
-    //     let res = row.disCode;
-    //     this.setFindValue(res);
-    // }
-    // dispositionCodeFindFormMultipleGridClickOK(rows) {
-    //     angular.element( '#dispositionCodeQuery' ).modal( 'show' );
-    //     let res = rows.map(item => {
-    //         return item.disCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // dispositionCodeFindFormGridClickCancel() {
-    //     angular.element( '#dispositionCodeQuery' ).modal( 'show' );
-    // }
+    productSubGroupFindFormGridClickOK(rows: ProductSubGroupFindFormEvent) {
+        let res = rows.map(item => item.productSubgroup).join();
+        this.setFindValue(res);
+    }
 
-    // factoryFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     let modType = null;
-    //     switch (this.qbContext.queryType) {
-    //         case "AM":
-    //         case "CA":
-    //         case "DM":
-    //         case "IP":
-    //         case "RI":
-    //         case "NC":
-    //             modType = this.qbContext.queryType;
-    //             break;
-    //         default:
-    //             // no modType
-    //             break;
-    //     }
-    //     this.findFormLoad.factory = true;
-    //     setTimeout( () => {
-    //         openFactoryFindForm(qbc, modType, multi);
-    //     });
-    // }
+    assetNumberFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["assetNumber"] = true;
+        setTimeout( () => {
+            this.assetNumberFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // factoryFindFormGridClickOK(rows) {
-    //     angular.element('#factoryQuery').modal("hide");
-    //     let res = rows.map(item => {
-    //         return item.factoryCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // factoryFindFormClickCancel() {
-    //     angular.element('#factoryQuery').modal("hide");
-    // }
+    assetNumberFindFormGridClickOK(event: AssetNumberFindFormResponseType) {
+        let res = event.selectedRows.map(item => item.toolNum).join();
+        this.setFindValue(res);
+    }
 
-    // instructorFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.personnel = true;
-    //     setTimeout( () => {
-    //         angular.element( '#personnelIdQuery' ).modal( 'show' );
-    //         openPersonnelIdFindForm(qbc, multi, true);
-    //     });
-    // }
+    assetFamilyFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["assetFamily"] = true;
+        setTimeout( () => {
+            this.assetFamilyFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // personnelIdFindFormGridClickOK(row) {
-    //     this.setFindValue(row.personnelId);
-    // }
-    // personnelIdFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.personnelId;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
+    assetFamilyFindFormGridClickOK(event: AssetFamilyFindFormEvent) {
+        let res = event.map(item => item.toolFamily).join();
+        this.setFindValue(res);
+    }
 
-    // locationFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.location = true;
-    //     setTimeout( () => {
-    //         angular.element( '#locationQuery' ).modal( 'show' );
-    //         let modType = null;
-    //         switch (this.qbContext.queryType) {
-    //             case "AM":
-    //             case "CA":
-    //             case "CH":
-    //             case "DM":
-    //             case "IP":
-    //             case "NC":
-    //             case "RI":
-    //                 modType = this.qbContext.queryType;
-    //                 break;
-    //             case "SN_TC":
-    //                 modType = "SN";
-    //                 break;
-    //             case "TM_CLS":
-    //             case "TM_CTP":
-    //             case "TM_PM":
-    //             case "TM_PTS":
-    //                 modType = "TM";
-    //                 break;
-    //             case "GT_AT":
-    //             case "GT_MS":
-    //             case "GT_PR":
-    //                 modType = "GT";
-    //                 break;
-    //             case "SI":
-    //                 modType = "RI";
-    //                 break;
-    //             default:
-    //                 // no modType
-    //                 break;
-    //         }
-    //         let params = modType ? { "moduleType": modType } : null;
-    //         openLocationFindForm(qbc, params, multi);
-    //     });
-    // }
+    operationFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["operationCode"] = true;
+        setTimeout( () => {
+            this.operationFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // locationFindFormGridClickOK(rows) {
-    //     angular.element( '#locationQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.locateCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // locationFindFormClickCancel() {
-    //     angular.element( '#locationQuery' ).modal( 'hide' );
-    // }
+    selectOperationFind(event: OperationFindFormEvent) {
+        let res = event.map(item => item.operationCode).join();
+        this.setFindValue(res);
+    }
 
-    // loginIdFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.loginId = true;
-    //     setTimeout( () => {
-    //         angular.element( '#loginIdQuery' ).modal( 'show' );
-    //         openLoginIdFindForm(qbc, multi, null);
-    //     });
-    // }
+    workShiftFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["workShift"] = true;
+        setTimeout( () => {
+            this.workShiftFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // loginIdFindFormGridClickOK(rows) {
-    //     angular.element( '#loginIdQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.loginId;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // loginIdFindFormGridClickCancel() {
-    //     angular.element( '#loginIdQuery' ).modal( 'hide' );
-    // }
-
-    // partNumberFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.partNumber = true;
-    //     setTimeout( () => {
-    //         openPartNumberFindForm(qbc, multi);
-    //     });
-    // }
-
-    // partNumberFindFormGridClickOK(rows) {
-    //     angular.element( '#partNumberQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.partNumber;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // partNumberFindFormClickCancel() {
-    //     angular.element( '#partNumberQuery' ).modal( 'hide' );
-    // }
-
-    // partGroupFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.partGroup = true;
-    //     setTimeout( () => {
-    //         angular.element( '#partGroupQuery' ).modal( 'show' );
-    //         openPartGroupFindForm(qbc, multi);
-    //     });
-    // }
-
-    // partGroupFindFormGridClickOK(rows) {
-    //     angular.element( '#partGroupQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.partGroup;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-
-    // poNumberFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.poNumber = true;
-    //     setTimeout( () => {
-    //         angular.element( '#poNumberQuery' ).modal( 'show' );
-    //         openPoNumberFindForm(qbc, multi);
-    //     });
-    // }
-
-    // poNumberFindFormGridClickOK(rows) {
-    //     angular.element( '#poNumberQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.poNumber;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // poNumberGridClickCancel() {
-    //     angular.element( '#poNumberQuery' ).modal( 'hide' );
-    // }
-
-    // procedureCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.procedureCode = true;
-    //     setTimeout( () => {
-    //         angular.element( '#ProcedureCodeQuery' ).modal( 'show' );
-    //         openProcedureCodeFindForm(qbc, multi);
-    //     });
-    // }
-
-    // procedureCodeFindFormGridClickOK(rows) {
-    //     angular.element( '#ProcedureCodeQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.commRefNum;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // procedureCodeFindFormGridClickCancel() {
-    //     angular.element( '#ProcedureCodeQuery' ).modal( 'hide' );
-    // }
-
-    // processCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.processCode = true;
-    //     setTimeout( () => {
-    //         angular.element( '#processCodeQuery' ).modal( 'show' );
-    //         openProcessCodeFindForm(qbc, multi);
-    //     });
-    // }
-
-    // processCodeFindFormGridClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.processCode;
-    //     }).join();
-    //     angular.element( '#processCodeQuery' ).modal( 'hide' );
-    //     this.setFindValue(res);
-    // }
-    // processCodeFindFormClickCancel() {
-    //     angular.element( '#processCodeQuery' ).modal( 'hide' );
-    // }
-
-    // productGroupFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.productGroup = true;
-    //     setTimeout( () => {
-    //         angular.element( '#productGroupQuery' ).modal( 'show' );
-    //         openProductGroupFindForm(qbc, multi);
-    //     });
-    // }
-
-    // productGroupFindFormGridClickOK(rows) {
-    //     angular.element( '#productGroupQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.productGroup;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // productGroupFindFormClickCancel() {
-    //     angular.element( '#productGroupQuery' ).modal( 'hide' );
-    // }
-
-    // programFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.program = true;
-    //     setTimeout( () => {
-    //         angular.element( '#programQuery' ).modal( 'show' );
-    //         openProgramFindForm(qbc, null, multi);
-    //     });
-    // }
-
-    // programFindFormGridClickOK(rows) {
-    //     angular.element( '#programQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.programCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // programFindFormClickCancel() {
-    //     angular.element( '#programQuery' ).modal( 'hide' );
-    // }
-
-    // projectFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.project = true;
-    //     setTimeout( () => {
-    //         angular.element( '#projectQuery' ).modal( 'show' );
-    //         openProjectFindForm(qbc, null, multi, null);
-    //     });
-    // }
-
-    // projectFindFormGridClickOK(rows) {
-    //     angular.element( '#projectQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.project;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // projectFindFormClickCancel() {
-    //     angular.element( '#projectQuery' ).modal( 'hide' );
-    // }
-
-    // siteCodeFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.supplier = true;
-    //     setTimeout( () => {
-    //         angular.element( '#supplierQuery' ).modal( 'show' );
-    //         openSupplierFindForm(qbc, null, multi, true);
-    //     });
-    // }
-
-    // siteCodeFindFormGridClickOK(rows) {
-    //     angular.element( '#supplierQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.siteCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // siteCodeFindFormClickCancel() {
-    //     angular.element( '#supplierQuery' ).modal( 'hide' );
-    // }
-
-    // skillLevelFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.skillLevel = true;
-    //     setTimeout( () => {
-    //         angular.element( '#skillLevelQuery' ).modal( 'show' );
-    //         openSkillLevelFindForm(qbc, "TM", multi);
-    //     });
-    // }
-
-    // skillLevelFindFormGridClickOK(row) {
-    //     this.setFindValue(row.skillLevel);
-    // }
-    // skillLevelFindFormGridMutipleClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.skillLevel;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-
-    // supplierFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.supplier = true;
-    //     setTimeout( () => {
-    //         angular.element( '#supplierQuery' ).modal( 'show' );
-    //         openSupplierFindForm(qbc, null, multi);
-    //     });
-    // }
-
-    // supplierFindFormGridClickOK(row) {
-    //     angular.element( '#supplierQuery' ).modal( 'hide' );
-    //     this.setFindValue(row.supplierNumber);
-    // }
-    // supplierFindFormGridClickMultiOK(rows) {
-    //     angular.element( '#supplierQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.supplierNumber;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // supplierFindFormClickCancel() {
-    //     angular.element( '#supplierQuery' ).modal( 'hide' );
-    // }
-
-    // workCenterFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.workCenter = true;
-    //     setTimeout( () => {
-    //         openWorkCenterFindForm(qbc, multi);
-    //     });
-    // }
-
-    // workCenterFindFormGridClickOK(rows) {
-    //     let res;
-    //     res = rows.map(item => {
-    //         return item.workCenter;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-
-    // workOrderFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.workOrder = true;
-    //     setTimeout( () => {
-    //         //angular.element( '#WorkOrderFind' ).modal('show');
-    //         openWorkOrderFindForm(qbc, null, null, null, multi, null, false);
-    //     });
-    // }
-
-    // selectWorkOrderFind(rows) {
-    //     angular.element( '#WorkOrderFind' ).modal('hide');
-    //     if (this.findElementMulti) {
-    //         let res = rows.map(item => {
-    //             return item.workOrder;
-    //         }).join();
-    //         this.setFindValue(res);
-    //     } else {
-    //         this.setFindValue(rows.workOrder);
-    //     }
-    // }
-
-    // workOrderFindFormClickCancel() {
-    //     angular.element( '#WorkOrderFind' ).modal('hide');
-    // }
-
-    // productSubGroupFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.productSubGroup = true;
-    //     setTimeout( () => {
-    //         angular.element( '#productSubGroupQuery' ).modal( 'show' );
-    //         openProductSubGroupFindForm(qbc, multi);
-    //     });
-    // }
-
-    // productSubGroupFindFormGridClickOK(rows) {
-    //     angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-    //     let res = rows.map(item => {
-    //         return item.productSubgroup;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // productSubGroupFindFormClickCancel() {
-    //     angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-    // }
-
-    // assetNumberFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.assetNumber = true;
-    //     setTimeout( () => {
-    //         angular.element('#assetNumberQuery').modal('show');
-    //         openAssetNumberFindForm(qbc, multi);
-    //     });
-    // }
-
-    // assetNumberFindFormGridClickOK(rows, multi) {
-    //     angular.element( '#assetNumberQuery' ).modal('hide');
-    //     if (this.findElementMulti) {
-    //         let res = rows.map(item => {
-    //             return item.toolNum;
-    //         }).join();
-    //         this.setFindValue(res);
-    //     } else {
-    //         this.setFindValue(rows[0].toolNum);
-    //     }
-    // }
-
-    // assetNumberGridClickCancel() {
-    //     angular.element( '#assetNumberQuery' ).modal('hide');
-    // }
-
-    // assetFamilyFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.assetFamily = true;
-    //     setTimeout( () => {
-    //         angular.element( '#assetFamilyQuery' ).modal( 'show' );
-    //         openAssetFamilyFindForm(qbc, multi);
-    //     });
-    // }
-
-    // assetFamilyFindFormGridClickOK(rows) {
-    //     angular.element( '#assetFamilyQuery' ).modal( 'hide' );
-    //     if (this.findElementMulti) {
-    //         let res = rows.map(item => {
-    //             return item.toolFamily;
-    //         }).join();
-    //         this.setFindValue(res);
-    //     } else {
-    //         this.setFindValue(rows[0].toolFamily);
-    //     }
-    // }
-
-    // operationFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.operationCode = true;
-    //     setTimeout( () => {
-    //         openOperationFindForm(qbc, multi);
-    //     });
-    // }
-
-    // selectOperationFind(rows) {
-    //     if (this.findElementMulti) {
-    //         let res = rows.map(item => {
-    //             return item.operationCode;
-    //         }).join();
-    //         this.setFindValue(res);
-    //     } else {
-    //         this.setFindValue(rows[0].operationCode);
-    //     }
-    // }
-
-    // workShiftFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     this.findFormLoad.workShift = true;
-    //     setTimeout( () => {
-    //         angular.element("#workShiftFind").modal("show");
-    //         openWorkShiftFindForm(qbc, multi);
-    //     });
-    // }
-
-    // workShiftFindFormGridClickOK(rows) {
-    //     angular.element("#workShiftFind").modal("hide");
-    //     if (this.findElementMulti) {
-    //         let res = rows.map(item => {
-    //             return item.workShift;
-    //         }).join();
-    //         this.setFindValue(res);
-    //     } else {
-    //         this.setFindValue(rows[0].workShift);
-    //     }
-    // }
-    dummyOkClicked() {
-        console.log("ok");
+    workShiftFindFormGridClickOK(event: WorkShiftFindFormEvent) {
+        let res = event.map(item => item.workShift).join();
+        this.setFindValue(res);
     }
 
     updateCheckBoxValues(queryDetails: QueryDetailsType): void {

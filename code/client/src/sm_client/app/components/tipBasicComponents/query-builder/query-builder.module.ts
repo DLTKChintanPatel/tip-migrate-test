@@ -32,10 +32,10 @@ import { KeywordFindFormModule } from "../../common/findFormAngular/keywordFindF
 import { ProductSubGroupFindFormModule } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
 import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { AssetCategoryFindFormModule } from "../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.module";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { WorkShiftFindFormModule } from "../../common/findFormAngular/workShiftFindForm/workShiftFindForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
+import { AssetFamilyFindFormModule } from "../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 
 @NgModule({
     imports: [
@@ -73,7 +73,7 @@ import { ContractFindFormModule } from "../../common/findFormAngular/contractFin
         ProductSubGroupFindFormModule,
         PartGroupFindFormModule,
         AssetNumberFindFormModule,
-        AssetCategoryFindFormModule,
+        AssetFamilyFindFormModule,
         OperationFindFormModule,
         WorkShiftFindFormModule,
         //Find form module imports - end
