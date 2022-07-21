@@ -17,14 +17,14 @@ import { BinLocationDTO } from '../../../../common/dataservice/domain/binLocatio
 
 export class BinLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<BinLocationDTO[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<BinLocationDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     

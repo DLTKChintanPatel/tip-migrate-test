@@ -56,6 +56,7 @@ import { AssetCategoryFindFormComponent } from "../../common/findFormAngular/ass
 import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkShiftFindFormComponent } from "../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
 import { ContractFindFormComponent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { BinLocationDTO } from 'src/sm_client/app/common/dataservice/domain/binLocationDTO.model';
 
 @Component({
   selector: 'tip-query-builder',
@@ -1738,12 +1739,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
-    // binLocFindFormGridClickOK(rows) {
-    //     let res = rows.map(item => {
-    //         return item.binLocationCode;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
+    binLocFindFormGridClickOK(rows: BinLocationDTO[]) {
+        let res = rows.map(item => item.binLocationCode).join();
+        this.setFindValue(res);
+    }
 
     // categoryCodeFindFormGridClickOK(row) {
     //     let res = row.category;
