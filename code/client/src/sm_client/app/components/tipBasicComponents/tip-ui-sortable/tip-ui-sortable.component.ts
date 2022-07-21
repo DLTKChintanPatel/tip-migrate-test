@@ -90,7 +90,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
         this.refresh();
       }, 100)
     }
-    if(changes['options'] && !changes["options"].firstChange) {
+    if(changes['options'] && this.sortable) {
       this.initializeSortable();
     }
   }
@@ -109,7 +109,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
       update: this.updateCallback.bind(this),
       remove: this.removeCallback.bind(this),
       receive: this.receiveCallback.bind(this),
-      disabled: this.options.disabled
+      disabled: this.options ? this.options.disabled: false
     });
   }
 

@@ -412,6 +412,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   INVENTORY_STATUS_GRID_CONTAINER="inventoryStatusGridContainer",
   INVENTORY_STATUS_GRID_GENERIC_NAME="inventoryStatusGridGenericName",
 
+  //MD> Contract To Location
+  CONTRACT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'contractToProgramRelGridContainer',
+  CONTRACT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'contractToProgramRelGridGenericName',
+
   //MD > Adjustment Level
   SAMPLE_ADJUST_GRID_CONTAINER = 'sampleAdjustListGridContainer',
   SAMPLE_ADJUST_GRID_GENERIC_NAME = 'sampleAdjustListGridGenericName',
@@ -455,6 +459,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Void Grid
   CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
   CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
+
+  // GT Escalation Grid
+  GT_ESCALATION_GRID_CONTAINER = "gtEscalationGridContainer",
+  GT_ESCALATION_GRID_GENERIC_NAME = "gtEscalationGridGenericName",
+
+  // GT Preventive Maintenance grid
+  GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = "gtPreventiveMaintenanceGridContainer",
+  GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME = "gtPreventiveMaintenanceGridGenericName",
+
+  PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
+  PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

@@ -7,7 +7,7 @@ import { TipAttachmentBarMaintenanceComponent } from './tip-attachment-bar-maint
 import { TipAttachmentCoreSetting, TipAttachmentModuleType, TipAttachmentSettings } from './tip-attachment-bar.component';
 import { TipAttachmentBarService } from './tip-attachment-bar.service';
 
-const ATTACHMENT_LOAD_DELAY_IN_MS = 300;
+const ATTACHMENT_LOAD_DELAY_IN_MS = 100;
 
 export interface ExtendedTipAttachment extends AttachmentResponseDTO {
   filenameShort: string
@@ -120,7 +120,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   }
 
   shouldChangeSettings(changes: SimpleChanges) {
-    return Boolean(Object.keys(this.settings).find(field => Boolean(changes[field])))
+    return changes["refreshCount"] || Boolean(Object.keys(this.settings).find(field => Boolean(changes[field])))
   }
 
   shouldLoadSettings(changes: SimpleChanges): boolean {
