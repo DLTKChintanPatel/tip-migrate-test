@@ -1,4 +1,4 @@
-// LINT_TAG A40809C30D11E7142ECBCD34AE04E950DC1BC29DE4667BDCB73FC3989404A3A4
+// LINT_TAG 2003AA009DED73D153BCD0246FEBD21B60228DB1570DF730B4C2F2A4C0C06F6A
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -3119,6 +3119,8 @@ class CharManagementFormViewController extends CharManagementController {
                 ?  String.fromCharCode(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) - yLoc)
                 : String.fromCharCode(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) + yLoc);
             return xLocStr + "." + yLocStr + "." + this.currentPage + "." + bubbleId;
+        } else {
+            return this.currentPage + "." + bubbleId;
         }
     }
 
@@ -3962,9 +3964,11 @@ class CharManagementFormViewController extends CharManagementController {
 
     updateReferenceLocation(bubble) {
         let charDimensionList = JSON.parse(bubble.charDimProperties);
-        bubble.charDimProperties = JSON.stringify(this.updateRefLocationInList(charDimensionList, bubble.bubbleNo));
-        let critRecordList = JSON.parse(bubble.critRecordList);
-        bubble.critRecordList = JSON.stringify(this.updateRefLocationInList(critRecordList, bubble.bubbleNo));
+        if (charDimensionList[0].referenceLocation) {
+            bubble.charDimProperties = JSON.stringify(this.updateRefLocationInList(charDimensionList, bubble.bubbleNo));
+            let critRecordList = JSON.parse(bubble.critRecordList);
+            bubble.critRecordList = JSON.stringify(this.updateRefLocationInList(critRecordList, bubble.bubbleNo));
+        }
     }
 
     updateRefLocationInList(list, id) {
