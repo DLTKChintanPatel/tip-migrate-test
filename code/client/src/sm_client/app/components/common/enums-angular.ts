@@ -471,6 +471,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
   PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
 
+  // MD > Defect Location To Defect Grid 
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_CONTAINER = "defectLocationToDefectRelationGridContainer",
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridGenericName",  
+  DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_CONTAINER = "defectLocToDefectCodeRelGridContainer",
+  DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "defectLocToDefectCodeRelGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

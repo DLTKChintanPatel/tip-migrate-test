@@ -1,79 +1,28 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-8">
-            <div class="row">
-                <div class="col-sm-3 col-md-2 col-lg-2">
-                    <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-                </div>
-                <div class="col-md-5 col-md-4 col-lg-4">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedDefectLocation.defectLocation" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', 'cdb9bdbdedbcfcdc8ad45b8e99d909f15a2b2eb2776a4b542abcce1be88521cc:0')" >
-                </div>
-                <div class="col-sm-3 col-md-2 col-lg-2">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                </div>
-                <div class="col-md-5 col-md-4 col-lg-4">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedDefectLocation.defectLocDesc" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'cdb9bdbdedbcfcdc8ad45b8e99d909f15a2b2eb2776a4b542abcce1be88521cc:1')" >
-                </div>
-            </div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="DEFECT_LOCATION_TO_DEFECT_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    <div class="row" headerFields>
+        <div class="col-md-2">
+            <label>{{vari[0].DEFECT_LOCATION}}</label>
         </div>
         <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-            </div>
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.defectLocation" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', 'cdb9bdbdedbcfcdc8ad45b8e99d909f15a2b2eb2776a4b542abcce1be88521cc:0')" >
+        </div>
+        <div class="col-md-2">
+            <label>{{vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.defectLocDesc" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cdb9bdbdedbcfcdc8ad45b8e99d909f15a2b2eb2776a4b542abcce1be88521cc:1')" >
         </div>
     </div>
-</div>
-<div class="Header-drawable-wrapper">
-    <div class="row">
-        <div class="col-md-12">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.defectlocationtodefectrelation.defectlocationtodefectrelationquery"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].QUERY}}
-                    </a>
-                </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.defectlocationtodefectrelation.defectlocationtodefectrelationlist"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-                <li id="locationCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].DEFECT_CODE_REL}}" class="inner_tab wrap-lablel" ui-sref="app.defectlocationtodefectrelation.defectlocationtodefectrelationdefectcode"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].DEFECT_CODE_REL}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <ui-view></ui-view>
-</div>
 
-<!-- General routing Warning -->
-<div class="modal" id="generalDefectLocationWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

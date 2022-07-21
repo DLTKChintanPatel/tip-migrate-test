@@ -719,6 +719,10 @@ import { ContractProgramRelSaveRequestDTO } from './dto/contractProgramRelSaveRe
 import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
 import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
 import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
+import { MdDefectLocationListRequestDTO } from './dto/mdDefectLocationListRequestDTO.model';
+import { DefectLocationDefectRelSaveRequestDTO } from './dto/defectLocationDefectRelSaveRequestDTO.model';
+import { DefectLocationDefectDataResponseDTO } from './dto/defectLocationDefectDataResponseDTO.model';
+import { DefectLocationDefectRelDeleteRequestDTO } from './dto/defectLocationDefectRelDeleteRequestDTO.model';
 
 import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO.model';
 import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
@@ -3016,6 +3020,26 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
         return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
+    }
+
+    saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
+        return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
+    }
+
+    getNcDefectLocationList(params: MdDefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationListResponseDTO>('ncGeneral/getDefectLocationList', params);
+    }
+
+    getDefectLocationDefectData(params: MdDefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/getDefectLocationDefectData', params);
+    }
+
+    saveDefectLocationToDefectCode(params: DefectLocationDefectRelSaveRequestDTO) {
+        return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/saveDefectLocationToDefectCode', params);
+    }
+
+    deleteDefectLocationToDefectCode(params: DefectLocationDefectRelDeleteRequestDTO) {
+        return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/deleteDefectLocationToDefectCode', params);
     }
 }
 
