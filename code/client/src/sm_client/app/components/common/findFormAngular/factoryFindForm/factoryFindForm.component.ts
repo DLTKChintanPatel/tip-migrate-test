@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
 
 @Component({
   selector: 'tip-factory-find-form',
@@ -16,7 +17,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class FactoryFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<FactoryFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FactoryFindFormDataType;
@@ -24,7 +25,7 @@ export class FactoryFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GFactoryCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -161,3 +162,5 @@ type FactoryFindFormDataType = {
     factoryCode?: string;
     description?: string;
 }
+
+export type FactoryFindFormEvent = GFactoryCode[];

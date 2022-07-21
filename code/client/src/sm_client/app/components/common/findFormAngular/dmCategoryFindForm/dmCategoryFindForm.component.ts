@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
 
 @Component({
   selector: 'tip-dm-category-find-form',
@@ -17,14 +18,14 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class DmCategoryFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() type: string;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<DmCategoryFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: DMCategoryFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<DmCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -122,3 +123,5 @@ type DMCategoryFindFormDataType = {
     dmCategory?: string;
     dmCategoryName?: string;
 }
+
+export type DmCategoryFindFormEvent = DmCategory[];
