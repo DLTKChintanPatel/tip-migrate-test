@@ -1,4 +1,4 @@
-// LINT_TAG 802F78667553AA6E0B02EB5BEE8470FA79A45C7D1C3A02526FE6998C24ECC74A
+// LINT_TAG 81AF8D612C01974371F53AC596CA88595F295215B5489178E5FD06C4E1EB2608
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -488,6 +488,9 @@ class inventoryController extends InventoryMasterController {
                                         this.partNumberOnly = this.isPartNumberOnly(this);
                                     } else if (data.data.inventoryList && data.data.inventoryList.length > 1) {
                                         self.inventoryList = angular.copy(data.data.inventoryList);
+                                        for ( let inventoryItem = 0 ; inventoryItem <  self.inventoryList.length; inventoryItem++) {
+                                            self.inventoryList[inventoryItem].siteCode = self.record.siteCode;
+                                        }
                                         if (self.domain.addCol.showLine.val) {
                                             self.domain.currentInventoryMasterListGridResults.push(...self.inventoryList);
                                             self.domain.inventoryMasterListGridData.push(...self.inventoryList);
