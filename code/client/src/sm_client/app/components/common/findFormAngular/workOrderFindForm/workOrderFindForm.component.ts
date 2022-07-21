@@ -14,6 +14,7 @@ import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/d
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
+import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 
 @Component({
   selector: 'tip-work-order-find-form',
@@ -22,7 +23,7 @@ import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldo
 
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -30,7 +31,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<SfeWorkOrderDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(ContractFindFormComponent) contractFindForm : ContractFindFormComponent;
@@ -507,3 +508,5 @@ type FindFormDataType = {
     disablePartNumber?: boolean;
     excludeClsWorkOrders?: any;
 }
+
+export type WorkOrderFindFormEvent = SfeWorkOrderDTO[];

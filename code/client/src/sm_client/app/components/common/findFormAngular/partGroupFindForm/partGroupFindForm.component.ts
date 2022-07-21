@@ -17,7 +17,7 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
 
 export class PartGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GPartGroup[]>();
+    @Output() onOkClicked= new EventEmitter<PartGroupFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: PartGroupFindFormType;
@@ -121,3 +121,5 @@ type PartGroupFindFormType = {
     partGroup?: string;
     description?: string;
 }
+
+export type PartGroupFindFormEvent = GPartGroup[];
