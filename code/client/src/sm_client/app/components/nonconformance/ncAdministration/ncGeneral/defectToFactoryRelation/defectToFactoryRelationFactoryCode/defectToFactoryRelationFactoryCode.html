@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.currentSelectedRecord" (recordChange)="recordChanged($event)">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
         <div class="row ">
             <div class="col-md-8 col-xs-12">

@@ -33,34 +33,6 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
-    
-    getDefectData(defectData, onClick) {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? defectData.businessUnit : this.userData.businessUnit,
-            "defectCode":   defectData.defectCode,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.defectToFactoryRelationService.getDefectFactoryData(params)
-            .subscribe(data => {
-                $log.info('defectFactoryData: ', data);
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.defectFactoryData) {
-                        this.domain.defectFactoryData = data.defectFactoryData;
-                    } else {
-                        this.domain.defectFactoryData = [];
-                    }
-
-                    if (onClick) {
-                        this.navigateToFactoryCodeRelTab();
-                    } else {
-                        this.domain.dispatchEvent('DEFECT_CODE_CHANGED');
-                    }
-                }
-            });
-    }
 
     navigateToListTab() {
         this.uiRouter.stateService.go('app.defecttofactoryrelation.defecttofactoryrelationlist');
