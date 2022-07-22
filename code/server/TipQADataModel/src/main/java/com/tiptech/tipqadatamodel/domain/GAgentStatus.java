@@ -1,4 +1,4 @@
-// LINT_TAG 2C81F73D30ED3B3C6876D28DD7ABCD2F7F27371993C91F277BB2CA09DE042DC8
+// LINT_TAG D433D9051A013A162269CB002AFA2709EDCCDB727773E1244D0250BD5457599D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -14,7 +14,6 @@ public class GAgentStatus  extends DomainBase {
      private long agentStatusPk;
      private GAgentOptions GAgentOptionsByInterfaceOptionsPk;
      private GAgentOptions GAgentOptionsByAgentOptionsPk;
-     private GAgentServers GAgentServers;
      private GAgents GAgents;
      private String agentStatus;
      private Date nextStartTime;
@@ -24,17 +23,15 @@ public class GAgentStatus  extends DomainBase {
     }
 
 	
-    public GAgentStatus(long agentStatusPk, GAgentServers GAgentServers, GAgents GAgents, String agentStatus) {
+    public GAgentStatus(long agentStatusPk, GAgents GAgents, String agentStatus) {
         this.agentStatusPk = agentStatusPk;
-        this.GAgentServers = GAgentServers;
         this.GAgents = GAgents;
         this.agentStatus = agentStatus;
     }
-    public GAgentStatus(long agentStatusPk, GAgentOptions GAgentOptionsByInterfaceOptionsPk, GAgentOptions GAgentOptionsByAgentOptionsPk, GAgentServers GAgentServers, GAgents GAgents, String agentStatus, Date nextStartTime, Date lastRunTime) {
+    public GAgentStatus(long agentStatusPk, GAgentOptions GAgentOptionsByInterfaceOptionsPk, GAgentOptions GAgentOptionsByAgentOptionsPk, GAgents GAgents, String agentStatus, Date nextStartTime, Date lastRunTime) {
        this.agentStatusPk = agentStatusPk;
        this.GAgentOptionsByInterfaceOptionsPk = GAgentOptionsByInterfaceOptionsPk;
        this.GAgentOptionsByAgentOptionsPk = GAgentOptionsByAgentOptionsPk;
-       this.GAgentServers = GAgentServers;
        this.GAgents = GAgents;
        this.agentStatus = agentStatus;
        this.nextStartTime = nextStartTime;
@@ -61,13 +58,6 @@ public class GAgentStatus  extends DomainBase {
     
     public void setGAgentOptionsByAgentOptionsPk(GAgentOptions GAgentOptionsByAgentOptionsPk) {
         this.GAgentOptionsByAgentOptionsPk = GAgentOptionsByAgentOptionsPk;
-    }
-    public GAgentServers getGAgentServers() {
-        return this.GAgentServers;
-    }
-    
-    public void setGAgentServers(GAgentServers GAgentServers) {
-        this.GAgentServers = GAgentServers;
     }
     public GAgents getGAgents() {
         return this.GAgents;
@@ -104,7 +94,6 @@ public class GAgentStatus  extends DomainBase {
                 "agentStatusPk=" + agentStatusPk +
                 (GAgentOptionsByInterfaceOptionsPk == null || GAgentOptionsByInterfaceOptionsPk.getAgentOptionsPk() == 0  ? "" : ", GAgentOptionsByInterfaceOptionsPk=" + GAgentOptionsByInterfaceOptionsPk) +
                 (GAgentOptionsByAgentOptionsPk == null || GAgentOptionsByAgentOptionsPk.getAgentOptionsPk() == 0  ? "" : ", GAgentOptionsByAgentOptionsPk=" + GAgentOptionsByAgentOptionsPk) +
-                (GAgentServers == null || GAgentServers.getAgentServersPk() == 0  ? "" : ", GAgentServers=" + GAgentServers) +
                 (GAgents == null || GAgents.getAgentPk() == 0  ? "" : ", GAgents=" + GAgents) +
                 ", agentStatus='" + agentStatus + '\'' +
                 ", nextStartTime=" + nextStartTime +

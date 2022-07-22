@@ -1,4 +1,4 @@
-// LINT_TAG 3E589CCD26C33997CCC713B285BC911D215537075279981E6173E81AC6594390
+// LINT_TAG FF00EFF2DCBCB43E08A53C3E5C42A09F849BE4B0AC4970E92309A4B10BF4A8A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9399,14 +9399,12 @@ stgSpecificCriteria.getSiteCode() : null,
                         "A");
 
                 BigDecimal oldUlRev = null;
+                GItemMaster upperPartItemMaster = itemDAO.getItemMaster(stgSnConfig.getUlPartNumber(), buList);
 
                 // Create new SN Upper Level
                 if (snUpperLevelList.isEmpty()) {
-
-                    StandaloneTcCreateRequestDTO requestDTO = createSnUpperLevelCreateDTO(stgSnConfig, logId,
-                            agentInfo);
-                    TcCreateResponseDTO resp = traceableConfigListService.createTraceableStandAloneConfiguration(
-                            requestDTO);
+                    StandaloneTcCreateRequestDTO requestDTO = createSnUpperLevelCreateDTO(stgSnConfig, logId, agentInfo, upperPartItemMaster);
+                    TcCreateResponseDTO resp = traceableConfigListService.createTraceableStandAloneConfiguration(requestDTO);
                     if (resp.getMessage() != null) {
                         String errorMessage = PropertyUtil.getString(resp.getMessage());
                         if (resp.getMessage().equals("SINGLE_TC_BOM_FOUND")) {
@@ -9443,7 +9441,6 @@ stgSpecificCriteria.getSiteCode() : null,
                     continue;
                 }
 
-                GItemMaster upperPartItemMaster = itemDAO.getItemMaster(stgSnConfig.getUlPartNumber(), buList);
                 GItemMasterExt upperPartItemMasterExt = itemDAO.getItemMasterExt(stgSnConfig.getUlPartNumber(), buList);
                 if(shouldCreateInventoryForSnConfig(stgSnConfig, upperPartItemMaster, upperPartItemMasterExt)) {
                     TcmInventory tcmInventory = createSingleInventoryForSnConfig(stgSnConfig, agentInfo, logId, logs);
@@ -9489,8 +9486,8 @@ stgSpecificCriteria.getSiteCode() : null,
         }
     }
 
-    StandaloneTcCreateRequestDTO createSnUpperLevelCreateDTO(StgSnConfig stgSnConfig, long logId,
-                                                             AgentInfoDTO agentInfo) throws IOException, SQLException {
+    StandaloneTcCreateRequestDTO createSnUpperLevelCreateDTO(StgSnConfig stgSnConfig, long logId, AgentInfoDTO agentInfo,
+                                                             GItemMaster upperPartItemMaster) throws IOException, SQLException {
         StandaloneTcCreateRequestDTO requestDTO = new StandaloneTcCreateRequestDTO();
         SnUpperLevel snUpperLevel = new SnUpperLevel();
         snUpperLevel.setLineReplaceableUnit(stgSnConfig.getUlLineReplaceableUnit());
@@ -9521,6 +9518,10 @@ stgSpecificCriteria.getSiteCode() : null,
         requestDTO.setIsPnSnCombAccepted(false);
         requestDTO.setSkipBomUpperLevelValidation(false);
         requestDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+
+        if (!isNull(upperPartItemMaster) && !isNullorEmpty(upperPartItemMaster.getPartRevision())) {
+            requestDTO.setUlPartRevision(upperPartItemMaster.getPartRevision());
+        }
         return requestDTO;
     }
 
