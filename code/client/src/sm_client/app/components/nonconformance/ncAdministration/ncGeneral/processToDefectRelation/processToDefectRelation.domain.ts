@@ -3,7 +3,7 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -14,14 +14,14 @@ export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes;
 @Injectable({
   providedIn: 'root',
 })
-export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProcessToDefectRelationDomainEventTypes> {
+export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (NcGeneralProcessDataDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: NcGeneralProcessDataDTO;
+    originalGridData: (NcGeneralProcessDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -55,7 +55,9 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false
+            usingChildren: false,
+            processCode: null,
+            processDesc: null,
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -84,15 +86,15 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: NcGeneralProcessDataDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: NcGeneralProcessDataDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: NcGeneralProcessDataDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -162,7 +164,9 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
+            processCode: null,
+            processDesc: null
         };
     }
 

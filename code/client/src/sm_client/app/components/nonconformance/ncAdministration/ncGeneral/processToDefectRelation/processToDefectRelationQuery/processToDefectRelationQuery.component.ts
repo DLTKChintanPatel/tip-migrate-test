@@ -9,8 +9,11 @@ import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import $log from 'hlog';
+import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
 
 @Component({
 	selector: 'process-to-defect-relation-query',
@@ -47,11 +50,25 @@ export class ProcessToDefectRelationQuery extends BaseComponentController implem
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    queryProcessList() {
+        let params: ProcessListRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "processCode":  lodash.toUpper(this.domain.queryData.processCode),
+            "processDesc":  this.domain.queryData.processDesc,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.processToDefectRelationQueryService.getProcessList(params)
+            .subscribe(data => {
+                $log.info('ProcessList: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = lodash.get(data, 'processList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 
 }
