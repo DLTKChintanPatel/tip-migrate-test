@@ -2756,6 +2756,9 @@ public class ReceivingInspectionService {
             if(StringUtils.isNotEmpty(req.getIitype()) && !StringUtils.equals(riRecord.getIitype(), req.getIitype())) {
                 riRecord.setIitype(req.getIitype());
             }
+            if(StringUtils.isNotEmpty(req.getPartGroup()) && !StringUtils.equals(riRecord.getPartGroup(), req.getPartGroup())) {
+                riRecord.setPartGroup(req.getPartGroup());
+            }
             if(StringUtils.isNotEmpty(req.getReinspect())) {
                 String reinspect = req.getReinspect().toUpperCase();
                 if(reinspect.length() > 1) {
