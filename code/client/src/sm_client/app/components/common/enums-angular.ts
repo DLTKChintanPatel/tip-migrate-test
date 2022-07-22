@@ -483,6 +483,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridGenericName",  
   DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_CONTAINER = "defectLocToDefectCodeRelGridContainer",
   DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "defectLocToDefectCodeRelGenericName",
+
+  // MD > Factory To Defect Code 
+  FACTORY_TO_DEFECT_CODE_GRID_CONTAINER = "factoryToDefectCodeGridContainer",
+  FACTORY_TO_DEFECT_CODE_GRID_GENERIC_NAME = "factoryToDefectCodeGridGenericName",
+  FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_CONTAINER = "factoryToDefectCodeCodeRelationGridContainer",
+  FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_GENERIC_NAME = "factoryToDefectCodeCodeRelationGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
