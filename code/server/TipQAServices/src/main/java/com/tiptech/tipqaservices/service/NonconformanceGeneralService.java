@@ -1,4 +1,4 @@
-// LINT_TAG 5F8A0CE09BD78B8EBFA2C8EBEB7ACADE09FD003A29ACE9274AEA72C53B9781A2
+// LINT_TAG 9013FD03E782F0133A62E56502BD361B77F2E3C7F4B1A087F23FDCDD04C2C236
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -638,10 +638,11 @@ public class NonconformanceGeneralService extends BaseDAO {
                         break;
                     }
                     rel.setOrigBusinessUnit(factoryCodeData.getBusinessUnit());
+                    rel.setDateModified(dateUtils.getCurrentUTCDate());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_FACTORY_CODE");
-                    break;
+                    return response;
                 }
             }
             if(isNullorEmpty(response.getMessage())) {
