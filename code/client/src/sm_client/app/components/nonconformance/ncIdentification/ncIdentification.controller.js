@@ -1,4 +1,4 @@
-// LINT_TAG A6E0885B4E043C6FFAE10C6EF5E8DF70445C351CE2AC52357355B0EFA5C867CE
+// LINT_TAG 13BAFAF9C215BBA5386CD2250DB5BE838A4ABCE77191818D2CCF9233C05E8949
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1125,12 +1125,21 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSections();
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
             this.warningMessage = this.ncData.message;
             angular.element('#warningMessNcIdent').modal('show');
         }
+    }
+
+    restoreScreenViewable() {
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSections();
+        super.restoreScreenViewable(combinedArrayOfAllSection);
+    }
+
+    getCombinedArrayOfAllSections() {
+        return [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
     }
 
     setIsStatusViewOnly(disabled, canEditThisStatus) {
@@ -2349,8 +2358,14 @@ class NcIdentificationController extends NonconformanceController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
+        //View only records get exposed as editable when the application keeps
+        //on loading data and evaluating view only logic, that's why making all the sections
+        //view only initially and then will update the editability after the logic evaluation
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSections();
+        super.setScreenViewOnly(combinedArrayOfAllSection);
         let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
-        Promise.all([ loadCustomElementPromise ]).then(() => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all([ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
@@ -2359,6 +2374,9 @@ class NcIdentificationController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
+                //Initially made everything view only to prevent view only records from getting exposed while data loading
+                //now restoring the default logics to make it prepared for further view only logic evaluation
+                this.restoreScreenViewable();
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
@@ -2490,15 +2508,8 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
-            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser) {
                 this.setScreenViewOnly(this.canEditThisStatus);
-            } else if (this.userData.restrictSupplier) {
-                this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                    this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                    if (!isValid) {
-                        this.setScreenViewOnly(this.canEditThisStatus);
-                    }
-                });
             }
         }
     }
@@ -2560,7 +2571,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         let supplierFieldId = [ "ncSupplier" ];
         let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
-        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        if (this.readOnlyForSupplierRestrictedUser || (supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(element) ) {
             return true;
         }
