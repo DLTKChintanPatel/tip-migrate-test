@@ -16,6 +16,7 @@ import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
+import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -43,7 +44,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     messageDialogBoxService: MessageDialogBoxService;
     searchBy: string;
     hideSearchOn: boolean;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<AssigneeRecordDataDTO> = {};
     @ViewChild(FindFormComponent) PersonApprovalFindFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -672,7 +673,7 @@ export class ReassigneeFindFormComponent implements OnInit {
 
 
     assigneeGridClickOK() {
-        let rows = this.findFormGridComponent.getSelectedRows();
+        let rows: AssigneeRecordDataDTO[] = this.findFormGridComponent.getSelectedRows();
         let assigneeRowData = rows[0];
         let multiResults = [];
         if (assigneeRowData) {
