@@ -1,4 +1,4 @@
-// LINT_TAG 8333C7B952C9F402E07DED684BCBBA01A42BE433A567C17397E5DC9FD729B09B
+// LINT_TAG FA1BE848D5791302AF17C2182AE7943742E543D67D9D7EED301EFB9580531B34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -615,9 +615,6 @@ public class InterfaceService {
             String scheduleType = AgentUtil.getScheduleType(agentInfoDTO);
             String scheduleInterval = AgentUtil.getScheduleInterval(agentInfoDTO);
             interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), scheduleType, scheduleInterval,request.getBusinessUnit());
-            if(request.getAgentServer() != null) {
-                interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
-            }
         }
         if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
             interfaceDAO.updateAgentOptions(

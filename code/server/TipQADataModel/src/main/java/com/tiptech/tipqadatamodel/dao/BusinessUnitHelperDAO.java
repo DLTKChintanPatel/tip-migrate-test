@@ -1,4 +1,4 @@
-// LINT_TAG 8CC7CED6222E8221D5DE0821F8D224C867F2B75AEDC5A14CBFD962B1F369E0CF
+// LINT_TAG BD91F32645E12CE0B588B183864B63A853599AC6D0E43B79C2071E7B72B2629E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2257,15 +2257,14 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         
         if(isNull(interfaceOptionsPk) || interfaceOptionsPk.longValue() == 0){
-            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
+            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
                         " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :AGENT_OPTIONS_PK)");            
         } else {
-            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
+            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
                         " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
         }
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("AGENT_SERVERS_PK", agentServerPk);
         query.setParameter("AGENT_PK", agentPk);
         query.setParameter("AGENT_STATUS", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
         if(!isNull(interfaceOptionsPk) && interfaceOptionsPk.longValue() != 0){

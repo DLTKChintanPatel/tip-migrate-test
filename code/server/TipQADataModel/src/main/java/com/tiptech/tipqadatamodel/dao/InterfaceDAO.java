@@ -1,4 +1,4 @@
-// LINT_TAG 1157431F465B97903D29C84587AEAF06998DCE4D7061798BA4D08143546F1FA8
+// LINT_TAG 1DBA2C25CC9A5A0161330BF18171C738F89629892B281D4B6B5E8A011363692D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -559,7 +559,8 @@ public class InterfaceDAO {
                     "\tWHEN AGENT_STATUS = :Running THEN :Active \n" +
                     "END\n" +
                     "WHERE AGENT_STATUS IN(:RunOnce, :Running) " +
-                    "AND AGENT_SERVER = :serverName ");
+                    "AND AGENT_STATUS_PK IN ( select DISTINCT  STATUS.AGENT_STATUS_PK from G_AGENT_STATUS_V STATUS join G_BUSINESS_UNIT_EXT EXT_BU ON STATUS.BUSINESS_UNIT  = EXT_BU.BUSINESS_UNIT  and EXT_BU.BUSINESS_UNIT_REV =(\n" +
+                    " select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT INNER_EX where INNER_EX.BUSINESS_UNIT = STATUS.BUSINESS_UNIT ) and EXT_BU.AGENT_SERVER = :agentServer) \t");
 
             Session session = sessionFactory.getCurrentSession();
 
@@ -570,7 +571,8 @@ public class InterfaceDAO {
             query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
             query.setParameter("Stopped", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
             query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            query.setParameter("serverName", agentServer);
+            query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+            query.setParameter("agentServer", agentServer);
             query.executeUpdate();
 
         } catch(Exception e) {
@@ -936,23 +938,6 @@ public class InterfaceDAO {
         query.setParameter("agentStatusPk", agentStatusPk);
         query.setParameter("agentStatus", agentStatus);
         query.setParameter("nextStartTime", nextStartTime, TemporalType.DATE);
-        query.executeUpdate();
-        return true;
-    }
-
-    public boolean updateAgentServerForAgent(long agentStatusPk, String agentServer) {
-        long agentServerPk = getAgentServerPkByAgentServer(agentServer);
-        if(agentServerPk == 0) {
-            return false;
-        }
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(" UPDATE G_AGENT_STATUS "
-                + " SET AGENT_SERVERS_PK = :agentServerPk ");
-        sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("agentStatusPk", agentStatusPk);
-        query.setParameter("agentServerPk", agentServerPk);
         query.executeUpdate();
         return true;
     }
