@@ -7,6 +7,7 @@ import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
@@ -42,7 +43,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.processtodefectrelation", "DEFECT_CODE_REL");
+        this.tabInfoList = this.getDefaultTabInfoList("app.processtodefectrelation", "DEFECT_CODE_REL");
         this.clear();
     }
 
@@ -172,5 +173,26 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
             processDesc: null
         };
     }
-
+    
+    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + "defectcode",
+                "title":    formViewTitle
+            }
+        ];
+    }
 }
