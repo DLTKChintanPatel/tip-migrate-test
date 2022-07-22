@@ -56,7 +56,7 @@
 
 <ng-template #defectCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.defectCode" [maxLength]="60" (onValueChanged)="onDefectCodeValueChanged($event)" 
+        <dx-text-box [value]="selectedRelation.defectCode" [maxLength]="8" (onValueChanged)="onDefectCodeValueChanged($event)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 

@@ -12,7 +12,6 @@ import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.compo
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
-import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
@@ -65,7 +64,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         this.relationDataEdited = false;
         this.factoryToDefectRelationGridData = [];
         this.originalFactoryToDefectRelGridData = [];
-        this.oldRecord = {} as DefectFactoryRelDTO;
+        this.oldRecord = {};
         
         this.factoryToDefectCodeRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_CONTAINER;
         this.factoryToDefectCodeRelGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_GENERIC_NAME;        
@@ -114,16 +113,15 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             "scrollByThumb": true
         };
         gridConfig.onContentReady = (e) => {
-            let dataGrid = this.dataGrid.getGridInstance();
             var keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
             if (!this.factoryToDefectRelationGridData || this.factoryToDefectRelationGridData.length == 0) {
                 this.selectedRelation = null;
             } else if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes([0]);
-                this.selectedRelation = dataGrid.getKeyByRowIndex(0);
+                this.selectedRelation = e.component.getKeyByRowIndex(0);
             } else if (lastSelectedRow) {
-                dataGrid.selectRows([this.selectedRelation], false);
+                e.component.selectRows([this.selectedRelation], false);
             }
             if ((this.selectedRelation && this.selectedRelation.businessUnit != this.userData.businessUnit) || this.domain.viewOnly || !this.selectedRelation) {
                 this.disableDeleteButton = true;
@@ -133,17 +131,13 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 e.component.columnOption("defectCode", "allowEditing", true);
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.relationDataEdited == false) {
+                if (!this.relationDataEdited) {
                     this.selectedRelation = e.data;
                 }
-                let dataGrid = this.dataGrid.getGridInstance();
-                dataGrid.selectRows([this.selectedRelation], false);
+                e.component.selectRows([this.selectedRelation], false);
 
                 if ((this.selectedRelation.businessUnit != this.userData.businessUnit)) {
                     this.disableDeleteButton = true;
@@ -152,11 +146,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 }
             }
         };
-
         gridConfig.onCellClick = (e) => {
-            if (this.relationDataEdited == false) {
-                this.selectedRelation = e.data;
-            }
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.domain.viewOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("defectCode", "allowEditing", false);
@@ -164,15 +154,15 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 this.disableDeleteButton = false;
                 e.component.columnOption("defectCode", "allowEditing", true);
             }
-            if (this.relationDataEdited == false) {
+            if (!this.relationDataEdited) {
+                this.selectedRelation = e.data;
                 this.selectedRelationCopy = lodash.cloneDeep(e.data);
             }
         };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            var index = this.factoryToDefectRelationGridData.indexOf(e.data);
-            if (this.relationDataEdited == true && e.data != this.selectedRelation) {
+            if (this.relationDataEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
                 this.selectedRelation = e.data;
@@ -219,9 +209,9 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.factoryToDefectRelationGridData = lodash.get(data, 'factoryDefectData', []) as DefectFactoryRelDTO[];
+                this.factoryToDefectRelationGridData = lodash.get(data, 'factoryDefectData', []);
                 this.domain.currentDefectCodeData = lodash.get(data, 'factoryDefectData', []);
-                this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {} as DefectFactoryRelDTO;
+                this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                 this.dataGrid.getGridInstance().refresh();
             }
         });
@@ -287,8 +277,6 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                         gfctryDfctRelPk:  recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0,
                         factoryCode:      this.domain.currentSelectedRecord.factoryCode,
                         defectCode:       recordsToSave[i].defectCode,
-                        whoModified:      this.userData.loginId,
-                        dateModified:     this.getCurrentDate(),
                         businessUnit:     this.userData.businessUnit,
                         origBusinessUnit: recordsToSave[i].businessUnit,
                     };
@@ -342,8 +330,8 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     this.multiSelectDefectCodeFindForm = false;
-                    this.factoryToDefectRelationGridData = lodash.get(data, 'factoryDefectData', []) as DefectFactoryRelDTO[];
-                    this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {} as DefectFactoryRelDTO;
+                    this.factoryToDefectRelationGridData = lodash.get(data, 'factoryDefectData', []);
+                    this.selectedRelation = this.factoryToDefectRelationGridData[0] ? this.factoryToDefectRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
                 }
             });
@@ -353,10 +341,6 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
-    }
-
-    getCurrentDate() {
-        return dateToFrmtDate(new Date()); 
     }
 
     onDefectCodeValueChanged(e: ValueChangedEvent) {
@@ -380,9 +364,9 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     openDefectCodeFindForm(index?: number) {
         this.multiSelectDefectCodeFindForm = true;
-        if (index) {
+        if (index != undefined) {
             this.defectCodeGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
-            if (this.relationDataEdited && this.defectCodeGridkey != this.selectedRelation) {
+            if (this.defectCodeGridkey != this.selectedRelation) {
                 return;
             }
             this.originalFactoryToDefectRelGridData = lodash.cloneDeep(this.factoryToDefectRelationGridData);
@@ -402,8 +386,6 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         } else {
             this.defectCodeGridkey.defectCode = rows[0].defectCode;
             this.defectCodeGridkey.defLongDesc = rows[0].defLongDesc;
-            this.defectCodeGridkey.whoModified = this.userData.loginId;
-            this.defectCodeGridkey.dateModified = this.getCurrentDate();
             this.defectCodeGridkey.businessUnit = this.userData.businessUnit;
             this.defectCodeGridkey.origBusinessUnit = rows[0].businessUnit;
             this.relationDataEdited = true;

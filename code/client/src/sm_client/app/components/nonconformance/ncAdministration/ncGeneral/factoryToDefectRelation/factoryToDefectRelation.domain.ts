@@ -47,10 +47,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     }
 
     clear () {
-        this.queryData = {
-            usingChildren: false,
-            factoryCode: ''
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];

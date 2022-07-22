@@ -10,7 +10,7 @@
                 <div class="row">
                     <div class="col-md-12 has-feedback">
                         <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
-                        <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.factoryCode" name="none" autocomplete="off"
+                        <input type="text" class="form-control" [(ngModel)]="domain.queryData.factoryCode" name="none" autocomplete="off" capitalize="true"
                         (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', 'd783300f701777c8b9ff144c5726e447253cf7cc88cdfed36c2a1b17e38ecd96:0')">
                         <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>

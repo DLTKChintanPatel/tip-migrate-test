@@ -14,12 +14,9 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
     templateUrl: './factoryToDefectRelation.html'
   })
 export class FactoryToDefectRelation extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy{
-    factoryToDefectRelationService: FactoryToDefectRelationService;
     dataService: DataService;
     vari: any[];
     domain: FactoryToDefectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
 
     constructor(factoryToDefectRelationService: FactoryToDefectRelationService, dataService: DataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -28,11 +25,8 @@ export class FactoryToDefectRelation extends FactoryToDefectRelationCommonContro
 
         this.domain = factoryToDefectRelationDomain;
         this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.factoryToDefectRelationService = factoryToDefectRelationService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
