@@ -80,17 +80,6 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
-                </div>
-                <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:6')">
-                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-4" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PAGE_CONTENT}}">{{vm.vari[0].EMAIL_PAGE_CONTENT}}</label>
                 </div>
                 <div class="col-md-8">
