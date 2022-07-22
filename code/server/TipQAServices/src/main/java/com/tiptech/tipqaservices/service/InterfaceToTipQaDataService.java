@@ -2906,7 +2906,10 @@ public class InterfaceToTipQaDataService {
                             businessUnit);
                     routingExists = routeHeader != null;
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
-                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
+                    GItemMasterExt gItemMasterExt = new GItemMasterExt();
+                    if (gItemMaster != null) {
+                         gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
+                    }
 
                     //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
                     if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
