@@ -1,0 +1,34 @@
+import { BaseDTO } from '../dto/baseDTO.model';
+export interface GtPreventMaintenanceRequestDTO extends BaseDTO {
+    toolNum?: string;
+    pmType?: string;
+    businessUnit?: string;
+    commRefNum?: string;
+    maintainedIntOrExt?: string;
+    lastPmDate?: string;
+    pmDueDate?: string;
+    certificateNum?: string;
+    whoModified?: string;
+    dateModified?: string;
+    escPmDate?: string;
+    escPmLoginid?: string;
+    pmStatus?: string;
+    pmComplete?: string;
+    completeDate?: string;
+    ncsn?: number;
+    gtsn?: number;
+    nextPmDate?: string;
+    VNumber?: string;
+    pmFrequency?: number;
+    pmTotalNumUses?: number;
+    pmCalUses?: number;
+    intervalType?: string;
+    pmIntervalFrequency?: number;
+    intervalsQtyToDate?: number;
+    gtPmSn?: number;
+    pmMaintUpdated?: string;
+    pmIntervalsDue?: number;
+    pmLastIntervalCompleted?: number;
+    isNew?: boolean;
+    isDeleted?: boolean;
+}

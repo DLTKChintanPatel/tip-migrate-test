@@ -67,7 +67,7 @@ export type TipQaUiElement = {
     integerLen?: number;
     floatLen?: number;
     dataSource?: object;
-    bindValue?: string;
+    bindValue?: string | number;
     bindValue2?: string;
     bindValue3?: string;
     inputBindValue?: string;
@@ -162,7 +162,9 @@ export type TipQaUiElement = {
     viewPastResultsEvent?: TipQaUiEvent;   
     attachmentSaveEvent?: TipQaUiEvent;   
     startDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
-    stopDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
+    stopDateFieldChangeEvent?: TipQaUiDateChangeEvent;
+    isCustomElement?: boolean;
+    memoTextOriginal?: any; // for custom element
 }
 
 export type TipQaDropDownSelectOptions = {

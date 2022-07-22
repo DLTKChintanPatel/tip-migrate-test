@@ -1,16 +1,15 @@
-// LINT_TAG E0673A35FA31C12859238AF9EC75B850034BD8B94EE9D05846EBA3D46946133E
+// LINT_TAG DBCD56A952BA4C2BB0FA1D4D8E541616C5135E72C4D424F2ABCF94D26B7229E0
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
-import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
+//import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
+//import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
 import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation';
-import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
+//import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
@@ -143,12 +142,10 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
-import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -211,14 +208,13 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
-    'app.contracttoprogramrelation',
-    'app.defectlocationtodefectrelation',
+    //'app.contracttoprogramrelation',
+    //'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
     'app.factorytodefectrelation',
-    'app.factorytooperationrelation',
     'app.processtodefectrelation',
     'app.programtoprojectrelation',
-    'app.projecttoprogramrelation',
+    //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
@@ -333,7 +329,6 @@ export default angular.module('app.components', [
     checkInTransaction.name,
     checkOutTransaction.name,
     'app.assettransaction',
-    'app.gtescalation',
     //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.ipmasterrelation',
@@ -346,7 +341,6 @@ export default angular.module('app.components', [
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',
