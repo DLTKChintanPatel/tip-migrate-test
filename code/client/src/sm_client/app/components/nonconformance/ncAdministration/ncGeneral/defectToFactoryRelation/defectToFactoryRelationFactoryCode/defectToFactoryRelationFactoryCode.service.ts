@@ -46,7 +46,13 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "caption":      lang["FACTORY_CODE"],
                 //"customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": "factoryCodeViewTemplate",
-                "editCellTemplate": "factoryCodeEditTemplate"
+                "editCellTemplate": "factoryCodeEditTemplate",
+                "validationRules":  [
+                    {
+                        "type":    "required",
+                        "message": lang["ENTER_VALID_FACTORY_CODE"]
+                    },
+                ]
             },
             {
                 "alignment":    'center',

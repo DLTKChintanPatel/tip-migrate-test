@@ -56,7 +56,7 @@
     
     <ng-template #factoryCodeEditTemplate let-options="options">
         <div class="cell-findform-editbox">
-            <dx-text-box [value]="selectedRelation.factorycode" [maxLength]="60" (onValueChanged)="onfactoryCodeValueChanged($event)" 
+            <dx-text-box [value]="selectedRelation.factoryCode" [maxLength]="60" (onValueChanged)="onFactoryCodeValueChanged($event)" 
                 [inputAttr]="{'style': 'text-transform: uppercase'}">
             </dx-text-box>
             <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
