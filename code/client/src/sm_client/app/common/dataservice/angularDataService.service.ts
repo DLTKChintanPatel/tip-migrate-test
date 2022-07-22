@@ -728,6 +728,8 @@ import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO
 import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
 import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
 import { ItemMasterResponseDTO } from './dto/itemMasterResponseDTO.model';
+import { FactoryListRequestDTO } from './dto/factoryListRequestDTO.model';
+import { FactoryListResponseDTO } from './dto/factoryListResponseDTO.model';
 import { GtEscalationResponseDTO } from './dto/gtEscalationResponseDTO.model';
 import { GtListEscalationRequestDTO } from './dto/gtListEscalationRequestDTO.model';
 import { GtMasterResponseListDTO } from './dto/gtMasterResponseListDTO.model';
@@ -2472,6 +2474,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/update', params);
     }
 
+    getNcFactoryList(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryListResponseDTO>('ncGeneral/getFactoryList', params);
+    }
+
     createSurveyApprovalClass(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/create', params);
     }
@@ -3036,6 +3042,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteDefectLocationToDefectCode(params: DefectLocationDefectRelDeleteRequestDTO) {
         return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/deleteDefectLocationToDefectCode', params);
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
+        return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 }
 
