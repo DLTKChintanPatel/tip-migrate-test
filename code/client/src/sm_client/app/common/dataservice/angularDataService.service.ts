@@ -730,6 +730,11 @@ import { GtMasterResponseListDTO } from './dto/gtMasterResponseListDTO.model';
 import { GtPreventMaintenanceRequestDTO } from './dto/gtPreventMaintenanceRequestDTO.model';
 import { GtPreventMaintenanceResponseListDTO } from './dto/gtPreventMaintenanceResponseListDTO.model';
 import { SaveGtEscalationDataRequestDTO } from './dto/saveGtEscalationDataRequestDTO.model';
+import { ProjectListRequestDTO } from './dto/projectListRequestDTO.model';
+import { ProjectProgramDataResponseDTO } from './dto/projectProgramDataResponseDTO.model';
+import { ProjectListResponseDTO } from './dto/projectListResponseDTO.model';
+import { ProjectProgramRelSaveRequestDTO } from './dto/projectProgramRelSaveRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from './dto/projectProgramRelDeleteRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3016,6 +3021,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
         return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
+    }
+
+    getProjectProgramData(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/getProjectProgramData', params);
+    }
+
+    getNCProjectList(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectListResponseDTO>('ncGeneral/getProjectList', params);
+    }
+
+    saveProjectToProgramCode(params: ProjectProgramRelSaveRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/saveProjectToProgramCode', params);
+    }
+
+    deleteProjectToProgramCode(params: ProjectProgramRelDeleteRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/deleteProjectToProgramCode', params);
     }
 }
 
