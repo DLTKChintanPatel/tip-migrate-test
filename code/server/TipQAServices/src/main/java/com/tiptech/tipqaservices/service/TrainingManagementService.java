@@ -1,4 +1,4 @@
-// LINT_TAG 5F6607947F62F7F51AF73498F46EB438EA7BC5991D663153BE8C68E9197C56E7
+// LINT_TAG A49FC72951DFCDC5EC3D92380D765AACCB89C2F2A506628BBB616D2F10177937
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,10 +123,12 @@ import javax.sql.rowset.serial.SerialClob;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.rtf.RTFEditorKit;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -1348,7 +1350,7 @@ public class TrainingManagementService {
 
     private void savePersonnelToSkillRelComments(GSkillsToEmp record) throws InvalidParameterException, IOException{
         if(!isNull(record.getIsCommentTextRevised()) && "T".equals(record.getIsCommentTextRevised())){
-            long instMtsn = memoService.saveMemoHtml("G", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
+            long instMtsn = memoService.saveMemoHtml("TM", record.getBusinessUnit(), record.getCommentText(), record.getSkillRelMtsn());
             record.setSkillRelMtsn(instMtsn);
         }
     }
@@ -2004,6 +2006,48 @@ public class TrainingManagementService {
         for(TmPersonnelDTO tmPersonnelDTO: list){
             TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate.stream().filter(record -> record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()).findAny().orElse(null);
             if(duplicateTmPersonnel == null) {
+                //we need to convert the memo text here. The Personnel Memo is stored in TM_PERSONNEL.
+                //Legacy memo data will be in RTF so we need to do the conversion
+                if(tmPersonnelDTO.getCommentsText() != null){
+                    InputStream inForText = null;
+                    InputStream inForHtml = null;
+                    String text = null;
+                    String htmlText = null;
+
+                    htmlText = tmPersonnelDTO.getCommentsText();
+                    if (htmlText.startsWith("{\\rtf1")) {
+                        inForText = new ByteArrayInputStream(tmPersonnelDTO.getCommentsText().getBytes());
+                        inForHtml = new ByteArrayInputStream(tmPersonnelDTO.getCommentsText().getBytes());
+                        RTFEditorKit rtfParser = new RTFEditorKit();
+                        Document document = rtfParser.createDefaultDocument();
+                        rtfParser.read(inForText, document, 0);
+                        text = document.getText(0, document.getLength());
+                        String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                        // create a converter instance
+                        ScroogeXHTML scrooge = new ScroogeXHTML();
+                        //                 configure conversion options
+                        scrooge.setAddOuterHTML(true);
+                        scrooge.setConvertTables(true);
+                        scrooge.setDocumentType(DocumentType.HTML5);
+                        htmlText = scrooge.convert(rtfText);
+                    } else {
+                        htmlText = tmPersonnelDTO.getCommentsText();
+                        text = htmlText;
+                    }
+
+                    if (!isNull(htmlText)) { // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
+                        htmlText = htmlText.replace("<title>Untitled document</title>", "");
+                    }
+                    if (text.length() == 0) {
+                        StringWriter w = new StringWriter();
+                        Clob commentsText = new SerialClob(tmPersonnelDTO.getCommentsText().toCharArray());
+                        IOUtils.copy(commentsText.getCharacterStream(), w);
+                        text = w.toString();
+                        htmlText = text;
+                    }
+                    tmPersonnelDTO.setCommentsText(htmlText);
+                }
+
                 filteredListWithoutDuplicate.add(tmPersonnelDTO);
                 List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelDTO.getPisn(), tmPersonnelDTO.getBusinessUnit());
                 tmPersonnelDTO.setTmpersonnelJobDTO(jobList);

@@ -11437,4 +11437,5 @@ OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE = Operation cannot be com
 TIMEOUTS = Timeouts
 TC_REQUIRED_ASSOCIATED_FIELD_YES_NO=The Traceability Method being used requires the associated field(s) to be populated. Do you wish to continue?
 TC_REQUIRED_ASSOCIATED_FIELD=The Traceability Method being used requires the associated field(s) to be populated.
+SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS=The Current sum of all quantities %1% must be less than or equal to the Lot Quantity %2%
 SELECT_AGENT_SERVER_TO_REMOVE = Select Agent Server to remove

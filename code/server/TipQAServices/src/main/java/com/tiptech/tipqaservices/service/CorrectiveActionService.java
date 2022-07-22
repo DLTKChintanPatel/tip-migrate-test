@@ -1,4 +1,4 @@
-// LINT_TAG 60347A2C15D01004199D55E939E0C62555F2C368C0A1EC1E5D29FBC848071AFA
+// LINT_TAG 3D13A73E4E8FF3531B6BD130A485A2D8169DF37EEF37C26B042009159053C873
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -445,6 +445,9 @@ public class CorrectiveActionService extends BaseDAO {
     @Autowired
     private ProjectDAO projectDAO;
     
+    @Autowired
+    private UserSettingsService userSettingsService;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -814,6 +817,7 @@ public class CorrectiveActionService extends BaseDAO {
             caRecords.addAll(caRecordsWithCauseCode);
         } else {
             //Filter those which doesn't have cause code
+            GBusinessUnit userBusinessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
             for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
                 if ("VD".equals(caRecord.getCaStatus())) {
                     continue;
@@ -821,7 +825,7 @@ public class CorrectiveActionService extends BaseDAO {
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
                 //TWJ-4571 Now grabbing max type record not rev specific
                 CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
-                if (userInfo.getLoginId().equals(caRecord.getCaWhoResp()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                if (isCaRecordBeDisplayedForSupplierRestrictedBasedOnCurrentAssignee(caRecord, userBusinessUnitObj, hasSite)) {
                     caRecords.add(caRecord);
                 } else if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
                     caRecords.add(caRecord);
@@ -883,6 +887,15 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaPwadmin(caPwAdmin);
 
         return response;
+    }
+    
+    public boolean isCaRecordBeDisplayedForSupplierRestrictedBasedOnCurrentAssignee(CAListResultDTO caRecord, GBusinessUnit businessUnitObj, boolean hasSite) {
+        if(!isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+            return userInfo.getLoginId().equals(caRecord.getCaWhoResp()) || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), caRecord.getCaWhoResp(), "CA", 
+                    userInfo.getBusinessUnit()) || userSettingsService.isValidRecordForSupplierRestrictedUser(caRecord.getCaSupplier(), caRecord.getSiteCode(), caRecord.getCaWhoResp(), userInfo.getBusinessUnit(),
+                    businessUnitObj.getActivateSupplierBySiteCode());       
+        }
+        return false;
     }
 
     public CaApprovalsListResponseDTO getCAApprovalsList(CaApprovalsListRequestDTO request) throws Exception {

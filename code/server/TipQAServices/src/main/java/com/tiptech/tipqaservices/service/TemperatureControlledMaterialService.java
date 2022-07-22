@@ -1,4 +1,4 @@
-// LINT_TAG E7DB9BA59BE7F8BAF9E97FE3F2B49C95F74346CD30C260C808C78ECE6DF514BD
+// LINT_TAG 76644CC18D00FB748CDE2265BF995CB104162D5711BB6B67A6D56CD03ED24BB2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -410,7 +410,7 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn","remainingRoomMinutes", "workOrder");
                     if(transactionInRecord != null) {
-                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn", "workOrder");
+                        BeanUtils.copyProperties(transactionInRecord, transactionRecord, "transactionSn", "workOrder", "partNumber");
                     }
                     transactionRecord.setInventoryStatus(req.getInventoryStatus());
                     transactionRecord.setRevisedBy(req.getLoginId());

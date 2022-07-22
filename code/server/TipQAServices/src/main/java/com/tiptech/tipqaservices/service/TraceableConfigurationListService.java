@@ -1,4 +1,4 @@
-// LINT_TAG B36D81454F1DC3684A1C76BCB8BB93D14439D6940AC8A2455F652FC1057D7EBA
+// LINT_TAG AD6A68A13877EB63B10719C76C2993947D12CC4001C45315F4F5D557237FE2F1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -61,6 +61,8 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -101,6 +103,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateTraceableConfigurationFromNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpperLevelConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -413,6 +416,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private AgentLog agentLog;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1234,7 +1240,11 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO) throws SQLException, Exception {
+    public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO)  throws  Exception {
+        return updateLowerLevel(requestDTO, null, 0, null);
+    }
+
+    public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, Exception {
         TraceableConfigurationUpdateLowerLevelResponseDTO response = new TraceableConfigurationUpdateLowerLevelResponseDTO();
         SnUpperLevel oldSnUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(oldSnUpperLevel.getBusinessUnit());
@@ -1373,7 +1383,7 @@ public class TraceableConfigurationListService {
                     if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now, businessUnits);
+                                requestDTO.getBusinessUnit(), now, businessUnits, agentInfo, logId, logs);
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1408,7 +1418,7 @@ public class TraceableConfigurationListService {
                     if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
-                                requestDTO.getBusinessUnit(), now, businessUnits);
+                                requestDTO.getBusinessUnit(), now, businessUnits, agentInfo, logId, logs);
                     }
 
                     //Insert old revision back into table for history - audit trail.
@@ -1483,7 +1493,8 @@ public class TraceableConfigurationListService {
     }
 
     private void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
-                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList) throws Exception {
+                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList, AgentInfoDTO agentInfo,
+                                                     long logId, List<AgentLogDTO> logs) throws Exception {
         ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
         imMaterialAllocation.setWorkOrder(workOrder);
         imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
@@ -1503,6 +1514,13 @@ public class TraceableConfigurationListService {
         imMaterialAllocation.setImMaterialAllocationPk(0);
         Date curDate = dateUtils.getCurrentUTCDate();
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, newSnLowerLevel.getLlPartNumber(), imMaterialAllocation.getInventoryItemNumber(), null);
+        if(isNull(inventory)) {
+            if(!isNull(agentInfo)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Skipping the material allocation process to lower level record as no matching inventory record found", logs);
+            }
+            return;
+        }
         TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
 
         TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate);
@@ -3487,7 +3505,7 @@ public class TraceableConfigurationListService {
             }
         }
 
-        if("T".equals(workOrderAsLotCode)) {
+        if("T".equals(workOrderAsLotCode) && isNullorEmpty(requestDTO.getUlLotCode())) {
             requestDTO.setUlLotCode(requestDTO.getWorkOrder());
         }
 

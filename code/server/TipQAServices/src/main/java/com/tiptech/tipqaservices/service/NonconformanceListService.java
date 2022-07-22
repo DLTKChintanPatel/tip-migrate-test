@@ -1,11 +1,13 @@
-// LINT_TAG 6EA56B2CEAB1A9343DD536C60F3BDAED4C2682D5D0332B542F75AD5A1D241F2F
+// LINT_TAG 48938DDBBC5F86383167E3F1DD6290CA0CD2829669E72F54448642597E288B1A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
@@ -81,6 +83,12 @@ public class NonconformanceListService {
     
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private UserSettingsService userSettingsService;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -1005,12 +1013,17 @@ public class NonconformanceListService {
             List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
                     ncsnList, userInfo.getBusinessUnit());
 
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 if(!hasSite) {
                     continue;
                 }
-                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
+                if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp()) 
+                        || userSettingsService.isSameLoginIdOrValidApprGrpMember(userInfo.getLoginId(), ncRecord.getNcWhoResp(), "NC", userInfo.getBusinessUnit())
+                        || userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), 
+                        userInfo.getBusinessUnit(), businessUnitObj.getActivateSupplierBySiteCode())) {
                     ncRecords.add(ncRecord);
                 } else {
                     List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();

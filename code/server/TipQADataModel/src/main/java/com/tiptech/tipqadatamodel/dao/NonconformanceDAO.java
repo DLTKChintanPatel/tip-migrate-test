@@ -1,4 +1,4 @@
-// LINT_TAG 183803D6AEFFF49F76A6FBAF9314030A20D709E4508540727CFEBFF01CDC9323
+// LINT_TAG 7F95E9B620DD5059911F2ABC17BC9976F64A0EC51F03E1676E00530CE7343600
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6390,6 +6390,47 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setSn((String) item[3]);
             dto.setNcDateCreat((Date) item[4]);
 
+            response.add(dto);
+        }
+        return response;
+    }
+
+    public List<NcSerialList> getNcSerialList(List<String> busUnitList, String partNumber, String serialNumber){
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT \n");
+        sql.append("NONCONFORM.NCSN, \n");
+        sql.append("NONCONFORM.NC_PN, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NC_SERIAL_MASTER.SN, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT IN :busUnitList \n");
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        }
+        sql.append("AND (NC_SERIAL_MASTER.SN = :serialNumber) \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("busUnitList", busUnitList);
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        query.setParameter("serialNumber", serialNumber);
+        List<Object[]> queryResponse = query.list();
+        List<NcSerialList> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            NcSerialList dto = new NcSerialList();
+            dto.setNcsn(((Number) item[0]).longValue());
+            dto.setNcPn((String) item[1]);
+            dto.setNcStatus((String) item[2]);
+            dto.setSn((String) item[3]);
+            dto.setNcDateCreat((Date) item[4]);
             response.add(dto);
         }
         return response;

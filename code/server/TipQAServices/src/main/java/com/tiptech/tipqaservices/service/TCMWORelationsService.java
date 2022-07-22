@@ -1,4 +1,4 @@
-// LINT_TAG 2136C38CA03CC55BB039786EED4795B8CA8B6081B9BEE4E7B4C11253E1420113
+// LINT_TAG 605358D84DDB9451B70D50DB75D4D1B8A90F5909FA33DA0BF3F1B6326EB03BFC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -303,7 +303,7 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                results.add(new MaterialInfoQueryResultDTO(raw, null));
             }
 
             result = new WOMaterialInfoResponseDTO(parentWorkOrder, currentDate);
@@ -398,7 +398,7 @@ public class TCMWORelationsService {
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                results.add(new MaterialInfoQueryResultDTO(raw, null));
             }
 
             result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
@@ -462,9 +462,9 @@ public class TCMWORelationsService {
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
         sql.add("LEFT JOIN TCM_TRANSACTION ON (")
-                .add("TCM_TRANSACTION.TRANSACTION_SN  = TCM_INVENTORY.TRANSACTION_SN")
+                .add("TCM_TRANSACTION.TRANSACTION_SN  = IM_MATERIAL_ALLOCATION.TRANSACTION_SN")
                 .add("AND")
-                .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
+                .add("TCM_TRANSACTION.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
 
         sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
@@ -481,7 +481,7 @@ public class TCMWORelationsService {
         sql.add("LEFT JOIN G_ITEM_MASTER ON (")
                 .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
                 .add("AND")
-                .add("G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
+                .add("G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
 
 
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
@@ -491,14 +491,15 @@ public class TCMWORelationsService {
         Session session = factory.openSession();
         try {
             NativeQuery query = session.createNativeQuery(sql.toString());
-
+             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnitList", businessUnitList);
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
                 Object[] raw = (Object[]) item;
-                results.add(new MaterialInfoQueryResultDTO(raw));
+                results.add(new MaterialInfoQueryResultDTO(raw, userInfo.getLoginId()));
             }
 
             result = new ViewAllocationResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
@@ -525,14 +526,8 @@ public class TCMWORelationsService {
                     isCured = false;
                 }
             }
-            if(isCured) {
-                result.setCured(isCured);
-                return result;
-            }
-
-            result.setCured(false);
+            result.setCured(isCured);
             result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> Objects.isNull(k.getAuthor()) || k.getAuthor().isEmpty())
                     .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                     .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                     .map(k -> k.getRoomExpiresAt().getTime())

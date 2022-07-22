@@ -2756,6 +2756,9 @@ public class ReceivingInspectionService {
             if(StringUtils.isNotEmpty(req.getIitype()) && !StringUtils.equals(riRecord.getIitype(), req.getIitype())) {
                 riRecord.setIitype(req.getIitype());
             }
+            if(StringUtils.isNotEmpty(req.getPartGroup()) && !StringUtils.equals(riRecord.getPartGroup(), req.getPartGroup())) {
+                riRecord.setPartGroup(req.getPartGroup());
+            }
             if(StringUtils.isNotEmpty(req.getReinspect())) {
                 String reinspect = req.getReinspect().toUpperCase();
                 if(reinspect.length() > 1) {
@@ -3584,7 +3587,7 @@ public class ReceivingInspectionService {
                         }
                     }
 
-                    if ((!"S".equals(req.getInspOrigin())) && (first.isHasBeenOverridden())) {
+                    if ( !userInfo.isSamlUser()  &&  (!"S".equals(req.getInspOrigin())) && (first.isHasBeenOverridden())) {
                             long overrideMtsn = memosDAO.updateMemo(session, "RI", first.getOverrideComments(), req.getBusinessUnit(), 0);
                             GSkillLevelOverride skillOverride = new GSkillLevelOverride("RI_RESULT", riResult.getRiResultPk(), riResult.getRevision(), overrideMtsn, first.getOverrideAttachmentGrp(), first.getWhoApprovedOverride(), who, now, riResult.getBusinessUnit());
                             riResultDAO.saveRiResultSkillOverride(session, skillOverride);

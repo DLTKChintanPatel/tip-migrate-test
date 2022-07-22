@@ -4110,12 +4110,14 @@ public class GageAndToolService {
         if(!isNullorEmpty(updateCalRecord.getCritCode())){
         gtProcessDAO.saveGtCalResult(updateCalRecord);
 
-        for(gtToolCriteriaSaveDTO crit : toolCriteria){
-            if (!isNull(crit) && crit.isHasBeenOverridden()) {
-                long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
-                GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
-                gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
-                break;
+        if (!userInfo.isSamlUser()) {
+            for (gtToolCriteriaSaveDTO crit : toolCriteria) {
+                if (!isNull(crit) && crit.isHasBeenOverridden()) {
+                    long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
+                    GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
+                    gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
+                    break;
+                }
             }
         }
 
