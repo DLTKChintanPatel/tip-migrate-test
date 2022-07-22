@@ -5,12 +5,20 @@ import { processToDefectRelationDefectCodeState } from './processToDefectRelatio
 import { ProcessToDefectRelationDefectCode } from './processToDefectRelationDefectCode.component';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DefectCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   imports: [
     FormsModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
+    DefectCodeFindFormModule,
+    DxTextBoxModule,
+    GridModule,
+    CommonModule,
     UIRouterModule.forChild({
       states: [
         processToDefectRelationDefectCodeState

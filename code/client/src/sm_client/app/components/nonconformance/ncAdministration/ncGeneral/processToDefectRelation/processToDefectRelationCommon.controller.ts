@@ -27,20 +27,29 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
     }
     
     getProcessDefectData(processData: NcGeneralProcessDataDTO) {
+        this.fetchProcessToDefectRelationDataFromDb(processData).then(success => {
+            if (success) {
+                this.domain.dispatchEvent("PROCESS_CODE_CHANGED");
+            }
+        });
+    }
+
+    fetchProcessToDefectRelationDataFromDb(processData: NcGeneralProcessDataDTO) {
         let params: ProcessListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                 processData.businessUnit : this.userData.businessUnit,
             "processCode":  processData.processCode,
             "queryLbu":     this.domain.queryData.usingChildren
         };
-        this.processToDefectRelationService.getProcessDefectData(params)
-            .subscribe(data => {
+        return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params))
+            .then(data => {
                 $log.info('ProcessDefectData: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 } else {
                     this.domain.processDefectData = lodash.get(data, 'processDefectData', []);
-                    this.domain.dispatchEvent("PROCESS_CODE_CHANGED");
+                    return true;
                 }
             });
     }
