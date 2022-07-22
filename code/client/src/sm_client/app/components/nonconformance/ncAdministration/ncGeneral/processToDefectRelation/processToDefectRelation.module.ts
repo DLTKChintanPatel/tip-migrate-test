@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { ProcessToDefectRelationQueryModule } from './processToDefectRelationQuery/processToDefectRelationQuery.module';
 import { ProcessToDefectRelationListModule } from './processToDefectRelationList/processToDefectRelationList.module';
-import { ProcessToDefectRelationFormViewModule } from './processToDefectRelationFormView/processToDefectRelationFormView.module';
+import { ProcessToDefectRelationDefectCodeModule } from './processToDefectRelationDefectCode/processToDefectRelationDefectCode.module';
 import { ProcessToDefectRelation }  from './processToDefectRelation.component';
 import { processToDefectRelationState } from './processToDefectRelation.state';
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     }),
     ProcessToDefectRelationQueryModule,
     ProcessToDefectRelationListModule,
-    ProcessToDefectRelationFormViewModule,
+    ProcessToDefectRelationDefectCodeModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule

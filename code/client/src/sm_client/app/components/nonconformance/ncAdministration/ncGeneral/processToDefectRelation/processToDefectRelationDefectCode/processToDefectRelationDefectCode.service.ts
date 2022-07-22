@@ -7,7 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
   
-export class ProcessToDefectRelationFormViewService {
+export class ProcessToDefectRelationDefectCodeService {
     angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {
