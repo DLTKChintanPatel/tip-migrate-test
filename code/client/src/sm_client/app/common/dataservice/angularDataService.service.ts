@@ -736,6 +736,11 @@ import { GtMasterResponseListDTO } from './dto/gtMasterResponseListDTO.model';
 import { GtPreventMaintenanceRequestDTO } from './dto/gtPreventMaintenanceRequestDTO.model';
 import { GtPreventMaintenanceResponseListDTO } from './dto/gtPreventMaintenanceResponseListDTO.model';
 import { SaveGtEscalationDataRequestDTO } from './dto/saveGtEscalationDataRequestDTO.model';
+import { DefectListRequestDTO } from './dto/defectListRequestDTO.model';
+import { DefectListResponseDTO } from './dto/defectListResponseDTO.model';
+import { DefectFactoryDataResponseDTO } from './dto/defectFactoryDataResponseDTO.model';
+import { DefectFactoryRelDeleteRequestDTO } from './dto/defectFactoryRelDeleteRequestDTO.model';
+import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3046,6 +3051,21 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
         return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
+    }
+    getDefectList(params: DefectListRequestDTO) {
+        return this.doPut<DefectListResponseDTO>('ncGeneral/getDefectList', params);
+    }
+
+    getDefectFactoryData(params: DefectListRequestDTO) {
+        return this.doPut<DefectFactoryDataResponseDTO>('ncGeneral/getDefectFactoryData', params);
+    }
+
+    saveDefectToFactoryCode(params: DefectFactoryRelSaveRequestDTO) {
+        return this.doPut<DefectFactoryDataResponseDTO>('ncGeneral/saveDefectToFactoryCode', params);
+    }
+
+    deleteDefectToFactoryCode(params: DefectFactoryRelDeleteRequestDTO) {
+        return this.doPut<DefectFactoryDataResponseDTO>('ncGeneral/deleteDefectToFactoryCode', params);
     }
 }
 
