@@ -11,7 +11,7 @@ import { getTreeListInstance } from './treeList/treeList.controller';
 import Enums from './common/enums';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/core';
+import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
@@ -147,13 +147,17 @@ class BaseComponentController {
 
     registerDefaultTransitionStart() {
         this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
-            let stateTransitionInfo: StateTransitionInfo = {
-                goingToState: transition.to().name,
-                leavingState: transition.from().name,
-                goingToStateParams: transition.to().params,
-            }
-            return this.cleanup("stateChange", stateTransitionInfo);
+            return this.beforeTransitionStart(transition)
         });
+    }
+
+    beforeTransitionStart(transition: Transition) {
+        let stateTransitionInfo: StateTransitionInfo = {
+            goingToState: transition.to().name,
+            leavingState: transition.from().name,
+            goingToStateParams: transition.to().params,
+        }
+        return this.cleanup("stateChange", stateTransitionInfo);
     }
 
     deregisterAllEvents() {
@@ -1142,13 +1146,6 @@ class BaseComponentController {
         unhideBackgroundTab(tabElementId)
     }
 
-    setFocusOnAParticularCellOfGrid(indexOfTheRow, gridContainer, cellName, timeout) {
-        let dataGrid = getGridInstance(gridContainer);
-        timeout(() => {
-            dataGrid.editCell(indexOfTheRow, cellName);
-        }, 0);
-    }
-
     commonLogoutEventListener() {
         $log.info("tip:logout");
         this.removeOrAddListeners(false);
@@ -1309,6 +1306,13 @@ class BaseComponentController {
      */
     handleAdminUIPaneOpenClose(parentId: string, panShowHide: boolean) {
         throw Error("The method should not be used. Instead use the static method TipAdminUiDrawerComponent.handleAdminUIPaneOpenClose.");
+    }
+    /**
+     * @deprecated The method should not be used.
+     * Instead use setFocusOnAParticularCellOfGrid api of GridComponent.
+     */
+    setFocusOnAParticularCellOfGrid() {
+        throw Error("The method should not be used. Instead use setFocusOnAParticularCellOfGrid api of GridComponent.")
     }
 }
 
