@@ -1,4 +1,4 @@
-// LINT_TAG AC89488B3710647AD4D52A1771325A68451852CBE1E6DCB2F5DFD0AD3FB3527F
+// LINT_TAG FA1BE848D5791302AF17C2182AE7943742E543D67D9D7EED301EFB9580531B34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.ActiveDirectoryConfigurationObj;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
+import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -172,6 +173,7 @@ import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -613,9 +615,6 @@ public class InterfaceService {
             String scheduleType = AgentUtil.getScheduleType(agentInfoDTO);
             String scheduleInterval = AgentUtil.getScheduleInterval(agentInfoDTO);
             interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), scheduleType, scheduleInterval,request.getBusinessUnit());
-            if(request.getAgentServer() != null) {
-                interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
-            }
         }
         if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
             interfaceDAO.updateAgentOptions(
@@ -3458,4 +3457,30 @@ public class InterfaceService {
                 .anyMatch(profile -> profile.getMrpType().equals(mrpType.getValue()));
     }
 
+    public AgentServersResponseDTO refreshAgentServers() {
+        AgentServersResponseDTO response = new AgentServersResponseDTO();
+        try {
+            String serverName = InetAddress.getLocalHost().getHostName();
+            if (!StringHelper.isNullorEmpty(serverName)) {
+                List<GAgentServers> gAgentServers = interfaceDAO.getGAgentServers(Collections.singletonList(serverName));
+                if(gAgentServers.isEmpty()) {
+                    GAgentServers gAgentServer = new GAgentServers();
+                    gAgentServer.setAgentServer(serverName);
+                    interfaceDAO.saveOrUpdateObjectList(Collections.singletonList(gAgentServer));
+                }
+            }
+            response.setAgentServers(interfaceDAO.getAgentServers());
+        } catch (Exception e) {
+            logger.error(String.format("%s: %s", InterfaceService.class.getName(), e), e);
+        }
+        return response;
+    }
+
+    public AgentServersResponseDTO removeAgentServers(AgentServersResponseDTO request) {
+        AgentServersResponseDTO response = new AgentServersResponseDTO();
+        List<GAgentServers> gAgentServers = interfaceDAO.getGAgentServers(request.getAgentServers());
+        utilDAO.deleteObjects(gAgentServers);
+        response.setAgentServers(interfaceDAO.getAgentServers());
+        return response;
+    }
 }

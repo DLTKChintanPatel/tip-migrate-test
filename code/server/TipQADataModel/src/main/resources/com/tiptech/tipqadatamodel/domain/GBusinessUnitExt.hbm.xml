@@ -72,6 +72,9 @@
                 <comment>Parameter to check if data is sent to External API or not.</comment>
             </column>
         </property>
+        <property name="agentServer" type="string">
+            <column length="64" name="AGENT_SERVER"/>
+        </property>
     </class>
 
     <database-object>
