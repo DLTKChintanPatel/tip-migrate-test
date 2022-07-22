@@ -719,11 +719,17 @@ import { ContractProgramRelSaveRequestDTO } from './dto/contractProgramRelSaveRe
 import { CmVoidRequestDTO } from './dto/cmVoidRequestDTO.model';
 import { CmVoidListRequestDTO } from './dto/cmVoidListRequestDTO.model';
 import { CmVoidListResponseDTO } from './dto/cmVoidListResponseDTO.model';
+import { MdDefectLocationListRequestDTO } from './dto/mdDefectLocationListRequestDTO.model';
+import { DefectLocationDefectRelSaveRequestDTO } from './dto/defectLocationDefectRelSaveRequestDTO.model';
+import { DefectLocationDefectDataResponseDTO } from './dto/defectLocationDefectDataResponseDTO.model';
+import { DefectLocationDefectRelDeleteRequestDTO } from './dto/defectLocationDefectRelDeleteRequestDTO.model';
 
 import { GetItemMasterQueryRequestDTO } from './dto/getItemMasterQueryRequestDTO.model';
 import { GetItemMasterQueryResponseDTO } from './dto/getItemMasterQueryResponseDTO.model';
 import { ItemMasterRequestDTO } from './dto/itemMasterRequestDTO.model';
 import { ItemMasterResponseDTO } from './dto/itemMasterResponseDTO.model';
+import { FactoryListRequestDTO } from './dto/factoryListRequestDTO.model';
+import { FactoryListResponseDTO } from './dto/factoryListResponseDTO.model';
 import { GtEscalationResponseDTO } from './dto/gtEscalationResponseDTO.model';
 import { GtListEscalationRequestDTO } from './dto/gtListEscalationRequestDTO.model';
 import { GtMasterResponseListDTO } from './dto/gtMasterResponseListDTO.model';
@@ -2478,6 +2484,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/update', params);
     }
 
+    getNcFactoryList(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryListResponseDTO>('ncGeneral/getFactoryList', params);
+    }
+
     createSurveyApprovalClass(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/create', params);
     }
@@ -3020,12 +3030,32 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtMasterResponseListDTO>("gt/getGtListForEsc", params);
     }
 
+    getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
+    }
+
     saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
         return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
     }
 
-    getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
-        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
+    getNcDefectLocationList(params: MdDefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationListResponseDTO>('ncGeneral/getDefectLocationList', params);
+    }
+
+    getDefectLocationDefectData(params: MdDefectLocationListRequestDTO) {
+        return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/getDefectLocationDefectData', params);
+    }
+
+    saveDefectLocationToDefectCode(params: DefectLocationDefectRelSaveRequestDTO) {
+        return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/saveDefectLocationToDefectCode', params);
+    }
+
+    deleteDefectLocationToDefectCode(params: DefectLocationDefectRelDeleteRequestDTO) {
+        return this.doPut<DefectLocationDefectDataResponseDTO>('ncGeneral/deleteDefectLocationToDefectCode', params);
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?) {
+        return this.doPut<ItemMasterResponseDTO>('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
     getQuerySetup(params: QuerySetupRequestDTO) {

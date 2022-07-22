@@ -68,7 +68,7 @@ export type TipQaUiElement = {
     integerLen?: number;
     floatLen?: number;
     dataSource?: object;
-    bindValue?: string;
+    bindValue?: string | number;
     bindValue2?: string;
     bindValue3?: string;
     inputBindValue?: string;
