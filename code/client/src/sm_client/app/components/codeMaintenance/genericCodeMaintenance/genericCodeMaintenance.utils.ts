@@ -19,9 +19,10 @@ export class GenericCodeMaintenanceUtils {
     * @param  formViewTitle  the title of the formView tab shown in the screen
     * @returns tab info for 3 tabs - query, list, form view
     */
-    static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+    static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
         let baseScreenName = baseUrl.split(".").pop();
         baseUrl = baseUrl + "." + baseScreenName;
+        formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
@@ -35,7 +36,7 @@ export class GenericCodeMaintenanceUtils {
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "formview",
+                "url":      baseUrl + formViewUrl,
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
