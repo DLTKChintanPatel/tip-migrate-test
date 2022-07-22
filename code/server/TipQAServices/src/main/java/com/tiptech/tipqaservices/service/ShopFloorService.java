@@ -2095,6 +2095,24 @@ public class ShopFloorService {
         return response;
     }
 
+    public SupervisorAuthenticateResponseDTO validateSupervisorForSamlUsers ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
+        //included the AcId loginId
+        SupervisorAuthenticateResponseDTO response = new SupervisorAuthenticateResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds( req.getLoginId() );
+        AcIds alias = businessUnitDAO.getLoginAlias( req.getLoginId() );
+
+        if ( !isNull( acIds ) ) {
+            completeSupervisorValidateForSamlUsers(acIds, req, response);
+        } else if(!isNull(alias)){
+            completeSupervisorValidateForSamlUsers(alias, req, response);
+        }
+        else{
+            response.setMessage( "INVALID_LOGIN_PASS" );
+        }
+
+        return response;
+    }
+
     private void completeSupervisorValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
         if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( acIds.getLoginid(), req.getPassword(), acIds ) ) {
                 response.setMessage( "INVALID_LOGIN_PASS" );
@@ -2116,6 +2134,37 @@ public class ShopFloorService {
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
 
+        if(req.getValidateSuperviseOverride()) {
+            List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+            AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
+
+            if ("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+                response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+            } else {
+                response.setMessage("USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE");
+            }
+        } else {
+            response.setLoginId(acIds.getLoginid());
+        }
+
+        return;
+    }
+
+
+    private void completeSupervisorValidateForSamlUsers(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+
+        if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
+            response.setMessage( "CONTACT_SYSTEM_ADMIN" );
+            return;
+        }
+
+        if (!isNullorEmpty(req.getApprovalGroup()) && !validateSuperVisorApprovalGroup(req)) {
+            response.setMessage("LOGIN_ID_NOT_ASSOCIATED_WITH_AUTHORIZED_APPROVAL_GROUP");
+            return;
+        }
+
+        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
         if(req.getValidateSuperviseOverride()) {
             List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
             AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);

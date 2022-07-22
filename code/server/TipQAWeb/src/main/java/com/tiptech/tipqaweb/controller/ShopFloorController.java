@@ -222,6 +222,20 @@ public class ShopFloorController {
         }
         return response;
     }
+
+    @RequestMapping(value = "sf/supervisorValidateForSamlUsers", method = RequestMethod.PUT)
+    public SupervisorAuthenticateResponseDTO supervisorValidationForSamlUsers(@RequestBody SupervisorAuthenticateRequestDTO req) {
+        SupervisorAuthenticateResponseDTO response = null;
+        try {
+            response = shopFloorService.validateSupervisorForSamlUsers(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SupervisorAuthenticateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
     
     @RequestMapping(value = "sfe/loginValidate", method = RequestMethod.PUT)
     public SupervisorAuthenticateResponseDTO loginValidation(@RequestBody SupervisorAuthenticateRequestDTO req) {

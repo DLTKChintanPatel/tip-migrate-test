@@ -489,6 +489,9 @@ public class UserService {
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
 
+        // set SAML user flag
+        userLoginResponseDTO.setSamlUser(userLoginRequestDTO.isSamlUser());
+
         //Set Skill Level list
         List<GSkillsToEmp> skillToEmpList = getGSkillsToEmpList(userLoginResponseDTO.getLoginId(), userLoginResponseDTO.getBusinessUnit());
         userLoginResponseDTO.setEmpSkillLevel(getListOfSkill(skillToEmpList));
