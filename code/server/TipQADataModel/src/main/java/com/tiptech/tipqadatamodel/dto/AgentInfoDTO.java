@@ -1,4 +1,4 @@
-// LINT_TAG 25AAAE360D4690B9F672E8BFF3F131BDC1A379F33CC35E4E5CF8A51A44A72D35
+// LINT_TAG A78C9FB0469A14EF4E357D307F266134A09CD009C05BF61484A144034B8EB673
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,29 +68,27 @@ public class AgentInfoDTO {
 
     public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
         this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
-        this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
-        this.agentServer = (String)queryResult[2];
-        this.agentPk = ((BigDecimal)queryResult[3]).longValue();
-        this.businessUnit = (String)queryResult[4];
-        this.mrpType = (String)queryResult[5];
-        this.interfaceType = (String)queryResult[6];
-        this.agentType = (String)queryResult[7];
-        this.agentStatus = (String)queryResult[8];
-        this.nextStartTime = (Date)queryResult[9];
-        this.lastRunTime = (Date)queryResult[10];
+        this.agentPk = ((BigDecimal)queryResult[1]).longValue();
+        this.businessUnit = (String)queryResult[2];
+        this.mrpType = (String)queryResult[3];
+        this.interfaceType = (String)queryResult[4];
+        this.agentType = (String)queryResult[5];
+        this.agentStatus = (String)queryResult[6];
+        this.nextStartTime = (Date)queryResult[7];
+        this.lastRunTime = (Date)queryResult[8];
 
-        if (queryResult[11] != null) {
-            this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+        if (queryResult[9] != null) {
+            this.interfaceOptionsPk = ((BigDecimal)queryResult[9]).longValue();
         }
 
 
         
         //temporary fix to check for dbtype until we figure out the common solution for both oracle and mssql
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            this.interfaceOptionsString = TipUtils.clobToString(queryResult[12]);
+            this.interfaceOptionsString = TipUtils.clobToString(queryResult[10]);
         }
         else {
-            this.interfaceOptionsString = (String)queryResult[12];
+            this.interfaceOptionsString = (String)queryResult[10];
         }
 
         if(interfaceOptionsString == null || interfaceOptionsString.isEmpty()){
@@ -98,26 +96,26 @@ public class AgentInfoDTO {
         }
         
         this.interfaceOptions = jsonToTypeOptions(InterfaceOptions.class, this.interfaceOptionsString);
-        this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
+        this.agentOprionsPk = ((BigDecimal)queryResult[11]).longValue();
         
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            this.agentOptionsString = TipUtils.clobToString(queryResult[14]);
+            this.agentOptionsString = TipUtils.clobToString(queryResult[12]);
         }
         else {
-            this.agentOptionsString = (String)queryResult[14];
+            this.agentOptionsString = (String)queryResult[12];
         }
 
         if(agentOptionsString == null || agentOptionsString.isEmpty()){
             this.agentOptionsString = BusinessUnitHelperDAO.getAgentOptions(this.agentType);
         }
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
-        this.revisedBy = (String)queryResult[15];
-        this.dateRevised = (Date)queryResult[16];
-        if (queryResult.length > 17) {
-            this.mrpVersion = (String)queryResult[17];
+        this.revisedBy = (String)queryResult[13];
+        this.dateRevised = (Date)queryResult[14];
+        if (queryResult.length > 15) {
+            this.mrpVersion = (String)queryResult[15];
         }
-        if (queryResult.length > 18) {
-            this.mrpDateRevised = (Date) queryResult[18];
+        if (queryResult.length > 16) {
+            this.mrpDateRevised = (Date) queryResult[16];
         }
     }
 

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 07/20/2022
+       date: 07/22/2022
    versions: 10.0.0.17
       issue: TWJ-7999
        desc: Add AGENT_SERVER to G_BUSINESS_UNIT_EXT
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @ex int;
-SELECT @filename = 'm220720a';
+SELECT @filename = 'm220722a';
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 
