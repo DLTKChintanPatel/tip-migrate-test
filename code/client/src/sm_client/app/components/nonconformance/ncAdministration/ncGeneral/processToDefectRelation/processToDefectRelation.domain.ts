@@ -4,12 +4,13 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
+import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
-export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes;
+export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes | "PROCESS_CODE_CHANGED";
 
 @Injectable({
   providedIn: 'root',
@@ -29,6 +30,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    processDefectData: ProcessToDefectRelDTO[];
 
     constructor () {
         super();
@@ -64,6 +66,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.processDefectData = [];
     }
 
     getOriginalGridData() {

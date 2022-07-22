@@ -8,7 +8,7 @@ import {UIRouter} from '@uirouter/angular';
 import {ProcessToDefectRelationService} from './processToDefectRelation.service';
 import {ProcessToDefectRelationDomain} from './processToDefectRelation.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ProcessToDefectRelationCommonController } from './processToDefectRelationCommon.controller';
 
@@ -43,6 +43,9 @@ export class ProcessToDefectRelation extends ProcessToDefectRelationCommonContro
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.getProcessDefectData(this.domain.currentSelectedRecord);
+        });
     }
 
     ngOnDestroy(): void {
