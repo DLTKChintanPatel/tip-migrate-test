@@ -12,10 +12,23 @@ export class ProcessToDefectRelationListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
-           
-        ]
+          {
+            "alignment": 'center',
+            "dataField": 'processCode',
+            "caption":   lang["PROCESS_CODE"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'processDesc',
+              "caption":   lang["DESCRIPTION"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'businessUnit',
+              "caption":   lang["BUSINESS_UNIT"]
+          }
+        ];
         return columns;
     }
 }
