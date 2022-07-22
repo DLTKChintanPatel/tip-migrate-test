@@ -8,18 +8,20 @@ import {ProcessToDefectRelationDomain, ProcessToDefectRelationDomainEventTypes} 
 import {UIRouter} from '@uirouter/angular';
 
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
+import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
+import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'process-to-defect-relation-list',
 	templateUrl: './processToDefectRelationList.html'
   })
-export class ProcessToDefectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     processToDefectRelationListService: ProcessToDefectRelationListService;
     domain: ProcessToDefectRelationDomain;
     dataService: DataService;
@@ -28,9 +30,10 @@ export class ProcessToDefectRelationList extends BaseComponentController impleme
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(processToDefectRelationListService: ProcessToDefectRelationListService, dataService: DataService,
-        processToDefectRelationDomain: ProcessToDefectRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToDefectRelationList", dataService, uiRouter, processToDefectRelationDomain, tipSharedService);
+        processToDefectRelationDomain: ProcessToDefectRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
+        processToDefectRelationService: ProcessToDefectRelationService, messageDialogBoxService: MessageDialogBoxService) {
+        super("processToDefectRelationList", processToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, processToDefectRelationDomain, tipSharedService);
 
         this.processToDefectRelationListService = processToDefectRelationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER;

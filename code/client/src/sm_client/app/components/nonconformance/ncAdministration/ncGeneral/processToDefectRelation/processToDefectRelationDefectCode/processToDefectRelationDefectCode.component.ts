@@ -6,17 +6,18 @@ import { ProcessToDefectRelationDefectCodeService } from './processToDefectRelat
 import { ProcessToDefectRelationDomain } from '../processToDefectRelation.domain';
 import $log from 'hlog';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
+import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
 
 @Component({
     selector: 'process-to-defect-relation-defect-code',
     templateUrl: './processToDefectRelationDefectCode.html'
 })
-export class ProcessToDefectRelationDefectCode extends BaseComponentController implements OnInit, OnDestroy {
+export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
     dataService: DataService;
     domain: ProcessToDefectRelationDomain;
@@ -31,8 +32,9 @@ export class ProcessToDefectRelationDefectCode extends BaseComponentController i
 
     constructor(processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService, dataService: DataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("processToDefectRelationDefectCode", dataService, uiRouter, processToDefectRelationDomain, tipSharedService);
+        uiRouter: UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
+        super("processToDefectRelationDefectCode", processToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, processToDefectRelationDomain, tipSharedService);
 
         this.processToDefectRelationDefectCodeService = processToDefectRelationDefectCodeService;
         this.domain = processToDefectRelationDomain;

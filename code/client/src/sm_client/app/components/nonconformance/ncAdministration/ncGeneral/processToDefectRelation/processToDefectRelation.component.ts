@@ -7,16 +7,16 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import {ProcessToDefectRelationService} from './processToDefectRelation.service';
 import {ProcessToDefectRelationDomain} from './processToDefectRelation.domain';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { ProcessToDefectRelationCommonController } from './processToDefectRelationCommon.controller';
 
 @Component({
 	selector: 'process-to-defect-relation',
     templateUrl: './processToDefectRelation.html'
   })
-export class ProcessToDefectRelation extends BaseComponentController implements OnInit, OnDestroy{
+export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{
     processToDefectRelationService: ProcessToDefectRelationService;
     dataService: DataService;
     vari: any[];
@@ -28,7 +28,8 @@ export class ProcessToDefectRelation extends BaseComponentController implements 
     constructor(processToDefectRelationService: ProcessToDefectRelationService, dataService: DataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToDefectRelation", dataService, uiRouter, processToDefectRelationDomain, tipSharedService);
+        super("processToDefectRelation", processToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, processToDefectRelationDomain, tipSharedService);
 
         this.domain = processToDefectRelationDomain;
         this.dataService = dataService;

@@ -7,19 +7,20 @@ import {UIRouter} from '@uirouter/angular';
 import { ProcessToDefectRelationQueryService } from './processToDefectRelationQuery.service';
 import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import $log from 'hlog';
 import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
+import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
+import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
 
 @Component({
 	selector: 'process-to-defect-relation-query',
 	templateUrl: './processToDefectRelationQuery.html'
   })
-export class ProcessToDefectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationQueryService: ProcessToDefectRelationQueryService;
     dataService: DataService;
     vari: any[];
@@ -31,9 +32,10 @@ export class ProcessToDefectRelationQuery extends BaseComponentController implem
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, dataService: DataService, 
-        processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToDefectRelationQuery", dataService, uiRouter, processToDefectRelationDomain, tipSharedService);
-        
+        processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
+        super("processToDefectRelationQuery", processToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, processToDefectRelationDomain, tipSharedService);
         this.processToDefectRelationQueryService = processToDefectRelationQueryService;
         this.dataService = dataService;
         this.domain = processToDefectRelationDomain;
