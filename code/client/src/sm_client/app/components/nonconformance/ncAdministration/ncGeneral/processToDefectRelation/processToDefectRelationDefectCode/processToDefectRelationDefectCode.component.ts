@@ -6,10 +6,8 @@ import { ProcessToDefectRelationDefectCodeService } from './processToDefectRelat
 import { ProcessToDefectRelationDomain } from '../processToDefectRelation.domain';
 import $log from 'hlog';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
 import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
@@ -37,10 +35,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newProcessToDefectRelationRecord: any;
-    record: any;
     vari: any[];
-    readOnly: boolean;
 
     gridListContainer: string;
     gridListGenericName: string;
@@ -59,7 +54,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     defectGridkey: ProcessToDefectRelDTO;
     newRec: number;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -73,7 +67,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         this.domain = processToDefectRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME;

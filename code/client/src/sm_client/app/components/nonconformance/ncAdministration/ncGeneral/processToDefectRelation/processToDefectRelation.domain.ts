@@ -6,7 +6,6 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
 import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
@@ -35,14 +34,8 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
-        
-        // Set your menu access param key here
+        this.buIndependent = true;        
         this.menuAccessKey = 'MDfrmProcessToDefect953';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = this.getDefaultTabInfoList("app.processtodefectrelation", "DEFECT_CODE_REL");
         this.clear();
     }

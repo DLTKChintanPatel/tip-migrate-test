@@ -4,7 +4,6 @@ import { processToDefectRelationQueryState } from './processToDefectRelationQuer
 import { ProcessToDefectRelationQuery } from './processToDefectRelationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 
@@ -12,7 +11,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
   imports: [
     CommonModule,
     FormsModule,
-    TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({
