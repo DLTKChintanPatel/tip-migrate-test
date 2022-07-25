@@ -4,25 +4,24 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 
 export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAuditTypeToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AmAuditTypeToCommonRelationDomainEventTypes> {
+export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAuditTypeToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmType, AmAuditTypeToCommonRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (AmType) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: AmType;
+    originalGridData: (AmType) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -56,7 +55,9 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false
+            usingChildren: false,
+            auditTypeCode: null,
+            description: null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -85,15 +86,15 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: AmType[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: AmType[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: AmType) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -163,7 +164,9 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
+            auditTypeCode: null,
+            description: null,
         };
     }
 

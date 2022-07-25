@@ -11,6 +11,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import lodash from 'lodash';
+import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
 
 @Component({
 	selector: 'am-audit-type-query',
@@ -46,11 +48,29 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
         super.onDestroy();
     }
 
-    queryData(){
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    queryAuditTypeList() {
+        let params: ViewableAuditTypeListRequestDTO = {
+            "typeDesc":      this.domain.queryData.description,
+            "auditTypeCode": lodash.toUpper(this.domain.queryData.auditTypeCode),
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.queryData.usingChildren
+        };
+        this.amAuditTypeQueryService.getAuditTypeViewList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = lodash.get(data, 'amTypes', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 
+    onKeyup(event) {
+        if (event.key == "Enter") {
+            this.queryAuditTypeList();
+        }
+    }
 }
