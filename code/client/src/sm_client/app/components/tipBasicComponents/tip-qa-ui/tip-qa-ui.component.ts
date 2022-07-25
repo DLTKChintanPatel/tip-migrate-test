@@ -57,4 +57,12 @@ export class TipQaUiComponent {
     getAttachmentBarComponent() : TipAttachmentBarComponent {
         return this.attachmentBarComponent;
     }
+
+    isString(value: any): boolean {
+        return typeof value === 'string' || value instanceof String;
+    }
+
+    getDropDownList(): TipQaDropDownSelectOptions[]{
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection as string] : this.element.dropdownselection;
+    }
 }
