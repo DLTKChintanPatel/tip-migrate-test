@@ -1,79 +1,27 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-6">
-            <div class="row">
-                <div class="col-sm-2 col-md-1 col-lg-1">
-                    <label>{{vm.vari[0].FACTORY_CODE}}</label>
-                </div>
-                <div class="col-md-4 col-md-4 col-lg-4">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryCode" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '07d2791271e22b5f589a543456d81d362849b96c02a5f2c9d1ec69be18a44227:0')" >
-                </div>
-                <div class="col-sm-3 col-md-2 col-lg-2">
-                    <label>{{vm.vari[0].DESCRIPTION}}</label>
-                </div>
-                <div class="col-md-5 col-md-5 col-lg-5">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryDesc" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '07d2791271e22b5f589a543456d81d362849b96c02a5f2c9d1ec69be18a44227:1')" >
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="Header-drawable-wrapper">
-    <div class="row">
-        <div class="col-md-12">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.factorytooperationrelation.factorytooperationrelationquery"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].QUERY}}
-                    </a>
-                </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.factorytooperationrelation.factorytooperationrelationlist"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-                <li id="locationCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].OPERATION_CODE_REL}}" class="inner_tab wrap-lablel" ui-sref="app.factorytooperationrelation.factorytooperationrelationoperationcode"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].OPERATION_CODE_REL}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <ui-view></ui-view>
-</div>
+<tip-code-maintenance titleLabel="" [lang]="vari[0]" [domain]="domain">
 
-<!-- General routing Warning -->
-<div class="modal" id="generalfactoryoperationWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+    <div headerFields class="row">
+        <div class="col-sm-2 col-md-1 col-lg-1">
+            <label>{{vari[0].FACTORY_CODE}}</label>
+        </div>
+        <div class="col-md-4 col-md-4 col-lg-4">
+            <input type="text" class="form-control" value="{{domain.currentSelectedRecord?.factoryCode}}" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '07d2791271e22b5f589a543456d81d362849b96c02a5f2c9d1ec69be18a44227:0')" >
+        </div>
+        <div class="col-sm-3 col-md-2 col-lg-2">
+            <label>{{vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-md-5 col-md-5 col-lg-5">
+            <input type="text" class="form-control" value="{{domain.currentSelectedRecord?.factoryDesc}}" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '07d2791271e22b5f589a543456d81d362849b96c02a5f2c9d1ec69be18a44227:1')" >
         </div>
     </div>
-</div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

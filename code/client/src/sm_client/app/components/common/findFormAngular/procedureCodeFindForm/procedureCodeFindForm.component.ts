@@ -17,7 +17,7 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 
 export class ProcedureCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ProcedureCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -126,3 +126,5 @@ type FindFormDataType = {
     commRefNum?: string;
     commDesc?: string;
 }
+
+export type ProcedureCodeFindFormEvent = GtCommCodeReponseDTO[];

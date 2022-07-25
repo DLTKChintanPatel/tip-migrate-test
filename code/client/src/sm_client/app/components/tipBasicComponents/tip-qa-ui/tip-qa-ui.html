@@ -225,7 +225,7 @@
 <div *ngIf="element.elementType == 'lowercasesearchableinput'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12 has-feedback tipui-has-feedback">
-			<tip-qa-ui-label element="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 

@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { WorkShiftFindFormRequestDTO } from '../../../../common/dataservice/dto/workShiftFindFormRequestDTO.model';
+import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkShift.model';
 
 @Component({
   selector: 'tip-work-shift-find-form',
@@ -17,14 +18,14 @@ import { WorkShiftFindFormRequestDTO } from '../../../../common/dataservice/dto/
 
 export class WorkShiftFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<WorkShiftFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<TmWorkShift> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -126,3 +127,5 @@ type FindFormDataType = {
     workShift?: string;
     workShiftDesc?: string;
 }
+
+export type WorkShiftFindFormEvent = TmWorkShift[];

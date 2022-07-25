@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { ApqPwadmin } from "../../common/dataservice/domain/apqPwadmin.model";
 import { ApqRecord } from "../../common/dataservice/domain/apqRecord.model";
+import { ApqTaskPlan } from "../../common/dataservice/domain/apqTaskPlan.model";
 import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { AdvProductQualityResponseDTO } from "../../common/dataservice/dto/advProductQualityResponseDTO.model";
@@ -80,7 +81,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     userHasEditAccess: boolean;
     subscribedRecords: any[];
     showTaskPlanningDetail: boolean;
-    apqTaskPlanGridData: any[];
+    apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
     lockedByOther: any;

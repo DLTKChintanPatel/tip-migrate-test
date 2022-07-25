@@ -10,7 +10,9 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { AdvProductQualityComponent } from "./advProductQuality.component";
 import { advProductQualityState } from "./advProductQuality.state";
+import { ApqIdentificationModule } from "./apqIdentification/apqIdentification.module";
 import { ApqListModule } from "./apqList/apqList.module";
+import { ApqProcessingModule } from "./apqProcessing/apqProcessing.module";
 import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module";
 @NgModule({
   imports: [
@@ -24,6 +26,8 @@ import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module"
     ReassigneeFindFormModule,
     ApqSubscriptionModule,
     ApqListModule,
+    ApqIdentificationModule,
+    ApqProcessingModule,
     UIRouterModule.forChild({
       states: [
         advProductQualityState

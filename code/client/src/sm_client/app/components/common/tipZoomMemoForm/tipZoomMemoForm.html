@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <!-- Zoom Memo modal : from tipqaUI.html -->
-<div class="modal" #zoomMemo id="zoomMemo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #zoomMemo tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="width: 95%">
         <div class="modal-content">
             <div class="modal-header" *ngIf="header">
@@ -8,8 +8,8 @@
             </div>
             <div *ngIf="zoomElement?.isSummaryElement" class="modal-body">
                 <textarea rows="15" id="{{zoomElement.id + '_textarea'}}" name="{{zoomElement.bindValue}}" 
-                    maxlength="{{zoomElement.maxlength}}" [ngModel]="zoomMemoTextValue" ngModelChange="zoomElement.ngChangeEvent()" 
-                    (focusout)="element.ngBlurEvent($event, zoomElement)" class="form-control" [disabled]="zoomElement.isReadOnly"></textarea>
+                    maxlength="{{zoomElement.maxlength}}" [(ngModel)]="zoomMemoTextValue" (ngModelChange)="zoomElement?.ngChangeEvent && zoomElement.ngChangeEvent()"
+                    (blur)="zoomElement?.ngBlurEvent && zoomElement.ngBlurEvent($event, zoomElement)" class="form-control" [disabled]="zoomElement.isReadOnly"></textarea>
             </div>
             <div *ngIf="!zoomElement?.isSummaryElement" class="modal-body">
                 <dx-html-editor #zoomMemoHtmlEditor

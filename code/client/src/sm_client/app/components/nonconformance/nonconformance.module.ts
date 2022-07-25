@@ -1,12 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
-import { DayOfWeekModule } from './ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.module';
+import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 
 @NgModule({
     imports: [
         CommonModule,
-        DayOfWeekModule,
+        NcAdministrationModule,
     ],
     declarations: [],
 })

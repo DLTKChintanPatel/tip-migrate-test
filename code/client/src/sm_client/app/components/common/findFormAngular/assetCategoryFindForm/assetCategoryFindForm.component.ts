@@ -17,7 +17,7 @@ import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCatego
 
 export class AssetCategoryFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<CaCategory[]>();
+    @Output() onOkClicked= new EventEmitter<AssetCategoryFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: AssetCategoryFindFormType;
     assetCategoryMRUValues: string[];
@@ -122,3 +122,5 @@ type AssetCategoryFindFormType = {
     assetCategory?: string;
     assetCategoryDesc?: string;
 }
+
+export type AssetCategoryFindFormEvent = CaCategory[];

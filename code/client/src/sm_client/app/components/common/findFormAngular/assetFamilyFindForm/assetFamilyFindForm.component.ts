@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
 
 @Component({
   selector: 'tip-asset-family-find-form',
@@ -16,14 +17,14 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class AssetFamilyFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<AssetFamilyFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: AssetFamilyFindFormType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GtToolFamilyResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -112,3 +113,5 @@ type AssetFamilyFindFormType = {
     assetFamily?: string;
     description?: string;
 }
+
+export type AssetFamilyFindFormEvent = GtToolFamilyResponseDTO[];

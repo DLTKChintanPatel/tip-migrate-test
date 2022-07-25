@@ -5,10 +5,10 @@ import DataService from "../../common/dataservice/dataService";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
-import { DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { AdvProductQualityDomain, ApqData, ApqDateTypeKeys, APQDomainEvents, ExtendedApqRecord } from "./advProductQuality.domain";
 import { AdvProductQualityService } from "./advProductQuality.svc";
 import { AdvProductQualityRequestDTO } from "../../common/dataservice/dto/advProductQualityRequestDTO.model";
@@ -18,23 +18,34 @@ import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.mode
 import { ApqCustomDataSaveRequestDTO } from "../../common/dataservice/dto/apqCustomDataSaveRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
-import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { ApqListResultDTO } from "../../common/dataservice/dto/apqListResultDTO.model";
 import { PickKeysByType } from "../../types/utils";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.model";
+import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+
+type ApqValidationError = {
+    [key: string]: string
+}
 
 export class AdvProductQualityCommonController extends BaseComponentController {
     focusId: string;
     isFromUIConfig: boolean;
-    lookUpUIElementById: any;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
     adminDrawerView: any[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     customElementData: any;
     goingToStateWithoutSaving: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService) {
@@ -55,7 +66,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     setScreenViewOnly(value: boolean) {
-        // this is a placeholder method, the child class should implement this method
+        // this is a placeholder, this child class should implement this
     }
 
     updateApqType(self: any) {
@@ -174,7 +185,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "apqsn": record.apqsn,
         };
-        return this.advProductQualityService.getApqData(params).toPromise();
+        return firstValueFrom(this.advProductQualityService.getApqData(params));
     }
 
     setOriginalCurrentApqRecord() {
@@ -195,6 +206,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             let pageIndex = Math.floor(rowIndex / pgSize);
             dataGrid.pageIndex(pageIndex);
         }
+    }
+
+    tipUiDataModified() {
+        // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
+        this.dataModified();
     }
 
     dataModified(lockRecord = true) {
@@ -225,18 +241,18 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow: CustomElementDTO[]) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                     this.updateApqType(this);
@@ -245,10 +261,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         }
     }
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView, isReadOnly) {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
+        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
-        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
-        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isRequired = customElement.isRequired === "T" ? true : false;
+        elementToView.mruCapable = customElement.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = isReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
@@ -277,10 +294,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
-        elementToView.bindValue = elementToView.elementId;
+        elementToView.dataSource = this.customElementData;
+        elementToView.ngChangeEvent = this.tipUiDataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.bindValue = customElement.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
@@ -288,14 +305,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         } else {
             this.customElementData[elementToView.bindValue] = null;
         }
-        if (elementToView.maxLimitTc) {
-            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+        if ((elementToView as any).maxLimitTc) {
+            (elementToView as any).minLimitTc = (elementToView as any).minLimitTc ? (elementToView as any).minLimitTc : 0;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
+            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
         }
     }
 
@@ -317,10 +332,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     updateCustomElementsValidations() {
         if (this.lookUpUIElementById) {
-            for (let key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key].isCustomElement) {
-                    if (this.lookUpUIElementById[key].isRequired != this.lookUpUIElementById[key].forceRequired) {
-                        this.lookUpUIElementById[key].isRequired = this.lookUpUIElementById[key].forceRequired;
+            for (let key of this.lookUpUIElementById.keys()) {
+                const element = this.lookUpUIElementById.get(key)
+                if (element.isCustomElement) {
+                    if (element.isRequired != element.forceRequired) {
+                        element.isRequired = element.forceRequired;
                         this.isCustomElementUpdated = true;
                     }
                 }
@@ -343,7 +359,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         };
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.advProductQualityService.getAllCustomElements(params).toPromise().then(data => {
+            return firstValueFrom(this.advProductQualityService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
@@ -365,12 +381,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData(apqRecord) {
+    loadCustomElementsData(apqRecord: ExtendedApqRecord) {
         let elementIdList = [];
         if (this.lookUpUIElementById) {
-            for (let key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
                 }
             }
         }
@@ -382,7 +398,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "screenName": this.name,
                 "businessUnit": apqRecord.businessUnit
             };
-            return this.advProductQualityService.getSavedCustomElementDataForApq(params).toPromise().then(data => {
+            return firstValueFrom(this.advProductQualityService.getSavedCustomElementDataForApq(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
@@ -396,12 +412,13 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb) {
+    assignCustomDataToElement(dataFromDb: ApqCustomData[]) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key in this.lookUpUIElementById) {
-                    if (dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId) {
-                        switch (this.lookUpUIElementById[key].elementType) {
+                for (let key of this.lookUpUIElementById.keys()) {
+                    const element = this.lookUpUIElementById.get(key);
+                    if (dataFromDb[i].elementId == element.elementId) {
+                        switch (element.elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -413,13 +430,13 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
+                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementData[dataFromDb[i].elementId] = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -450,7 +467,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "rStatus": 'A',
             "mtsn": mtsn
         };
-        return this.advProductQualityService.getMemoText(params).toPromise().then(data => {
+        return firstValueFrom(this.advProductQualityService.getMemoText(params)).then(data => {
             if (data) {
                 return data;
             }
@@ -458,33 +475,172 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData(apqRecord) {
-        let dataToSave = this.createCustomElemenetDataDto();
-        return new Promise((resolve, reject) => {
-            if (apqRecord && apqRecord.apqsn) {
-                let params: ApqCustomDataSaveRequestDTO = {
-                    "customElementsData": dataToSave,
-                    "loginId": this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "apqsn": apqRecord.apqsn,
-                    "screenName": this.name
-                };
-                this.advProductQualityService.saveCustomElementDataForApq(params).subscribe(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.showWarningMessage(message);
-                    }
-                    resolve([]);
-                });
-            } else {
-                resolve([]);
+    saveCustomElementsData(apqRecord: ExtendedApqRecord) {
+        let dataToSave = this.createCustomElementDataDto();
+        if (apqRecord && apqRecord.apqsn) {
+            let params: ApqCustomDataSaveRequestDTO = {
+                "customElementsData": dataToSave,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "apqsn": apqRecord.apqsn,
+                "screenName": this.name
+            };
+            firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                }
+                return [];
+            });
+        }
+        return Promise.resolve([]);
+    }
+
+    validateRequiredCustomFields(viewList = []) {
+        let isValid = true;
+        let invalidCustomElements: TipQaUiElement[] = [];
+        viewList.forEach(viewName => {
+            this.getInvalidCustomElements(viewName, invalidCustomElements);
+        });
+        if (invalidCustomElements && invalidCustomElements.length > 0) {
+            isValid = false;
+            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        }
+        return isValid;
+    }
+
+    prepareErrorMessageForCustomElements(invalidCustomElements: TipQaUiElement[]) {
+        let errorMessage = '';
+        invalidCustomElements.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
+            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
+        });
+        return errorMessage;
+    }
+
+    showErrorMessageForInvalidFields(errorMessage) {
+        this.showWarningMessage(errorMessage)
+            .then(() => this.doFocus());
+    }
+
+    getInvalidCustomElements(viewName, invalidCustomElements: TipQaUiElement[]) {
+        this[viewName].forEach(element => {
+            if (!this.isElementValid(element)) {
+                invalidCustomElements.push(element.label);
             }
         });
     }
 
-    /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto() {
-        let customElementDataDTO = [];
+    isElementValid(element: TipQaUiElement) {
+        let isValid = true;
+        if (element.isCustomElement && element.isRequired && isNullOrEmpty(this.customElementData[element.bindValue])) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.focusId = "" + element.id;
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    handleValidationErrors(message: string, ignoreUiElements?) {
+        let notFoundFields: string[] = [];
+        let invalidFields: string[] = [];
+        let errors: ApqValidationError = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                if (!ignoreUiElements && this.lookUpUIElementById.get(key)) {
+                    this.lookUpUIElementById.get(key).drawRedBorder = true;
+                }
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
+    }
+
+    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]) {
+        let errorAndWarningMessageObj: {errorMessage?: string, warningMessage?: string} = {};
+        if (invalidFields && invalidFields.length > 0) {
+            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
+        }
+        return errorAndWarningMessageObj;
+    }
+
+    prepareErrorMessage(invalidFields: string[]) {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            if (key == 'apqPo') {
+                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
+            } else {
+                errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            }
+        });
+        return errorMessage;
+    }
+
+    prepareWarningMessage(notFoundFields: string[]) {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            if (key == 'apqPo') {
+                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
+            } else {
+                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
+                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            }
+        });
+        return warningMessage;
+    }
+
+    getDisplayLabel(key: string) {
+        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
+        return displayLabelOfAllValidationRequiredField[key];
+    }
+
+    getAllValidationRequiredFieldWithDisplayLabel() {
+        return {
+            'apqSummary': 'APQ_SUMMARY',
+            'apqPo': 'PO_NUMBER',
+            'apqSupplier': 'SUPPLIER',
+            'siteCode': 'SITE_CODE',
+            'apqPn': 'PART_NUMBER',
+            'apqProgramcode': 'PROGRAM_CODE',
+            'apqProject': 'PROJECT',
+            'apqContract': 'CONTRACT',
+            'customerNumber': 'CUSTOMER',
+            'owner': 'OWNER',
+            'dueDate': 'DATE_DUE',
+            'category': 'CATEGORY_CODE',
+            'riskAssessmentLevel': 'RISK_ASSESSMENT_LEVEL',
+            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
+        };
+    }
+
+    isUserAcceptedWarning(errorMessage: string, warningMessage: string) {
+        if (!isNullOrEmpty(errorMessage)) {
+            this.showErrorMessageForInvalidFields(errorMessage);
+            return Promise.resolve(false);
+        } else if (!isNullOrEmpty(warningMessage)) {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    return Promise.resolve(true);
+                } else {
+                    this.doFocus();
+                    return Promise.resolve(false);
+                }
+            });
+        }
+    }
+
+    /**Create custom element data dto for save request*/
+    createCustomElementDataDto() {
+        let customElementDataDTO: CustomElementDataDTO[] = [];
         if (this.customElementData) {
             for (let key in this.customElementData) {
                 if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
@@ -499,9 +655,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
+                    const element = this.lookUpUIElementById.get(key)
                     data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch (this.lookUpUIElementById[key].elementType) {
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch (element.elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -511,11 +668,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != element.memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if (element.attachmentSettings && element.attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -538,12 +695,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec: any = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+        let elementSpecData: ElementSpecificDataDTO[] = [];
+        for (let element of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
+                let spec: ElementSpecificDataDTO = {};
+                // spec.elementId = this.lookUpUIElementById.get(element).elementId; // no usage
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -571,7 +728,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         }
     }
 
-    lockApq(lockSn) {
+    lockApq(lockSn: number) {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
                 const cleanUpPromise = this.unlockApq(this.getRecordLockedInCurrentSession(), true);
@@ -583,7 +740,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "moduleCode": "APQ",
             };
 
-            return this.tipSharedService.angularDataService.lockRecord(params).toPromise()
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params))
                 .then(result => result.body)
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
@@ -650,7 +807,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": "APQ"
         };
-        return this.tipSharedService.angularDataService.recordLockStatus(params).toPromise()
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
             .then(result => result.body)
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
@@ -693,7 +850,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": moduleCode
         };
-        return this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).toPromise()
+        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params))
             .then(result => result.body)
             .then(data => {
                 if (data) {
@@ -713,7 +870,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
     }
 
-    setRecordLockedByOther(recordLockStatus) {
+    setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO) {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!objectIsEmpty(recordLockStatus)) {
@@ -728,7 +885,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.domain.recordLockStatusMessage = "";
     }
 
-    setRecordLockedInCurrentSession(sn: number, recordLockStatus) {
+    setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO) {
         this.domain.lockedSnInCurrentSession = sn;
         this.domain.currentRecordLockedByOther = false;
         this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
@@ -802,6 +959,79 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         return goingToState.includes("app.advproductquality.apqidentification") && this.domain.isApqCreating;
     }
 
+    isViewOnlyUIConfig() {
+        return lodash.get(this, 'userData.menuAccessMap.APQfrmApqType1080.accessType', null) != 'E';
+    }
+
+    getListQueryConditions() {
+        return lodash.get(this, "domain.query.conditions", null);
+    }
+
+    saveDataCompleted(apqData: ApqData, apqListRow: ApqListResultDTO, insertNewRecord: boolean, unlock = true) {
+        if (unlock) {
+            this.unlockApq(this.domain.getApqRecord().apqsn, true);
+        }
+        this.resetEditFlags();
+        if (!objectIsEmpty(apqData)) {
+            this.setApqDataInScreen(apqData);
+        }
+        if (!objectIsEmpty(apqListRow)) {
+            if (insertNewRecord) {
+                this.insertRecordIntoGrid(apqListRow);
+            }
+            this.updateSelectedListRow(apqListRow);
+        }
+    }
+
+    updateSelectedListRow(apqListRow: ApqListResultDTO) {
+        let selectedListRow = this.domain.getSelectedListRow();
+        if (objectIsEmpty(selectedListRow)) {
+            selectedListRow = {};
+        }
+        lodash.merge(selectedListRow, apqListRow);
+        let matchFunction = (apqRec1: ApqListResultDTO, apqRec2: ApqListResultDTO) => apqRec1.apqsn == apqRec2.apqsn && apqRec1.businessUnit == apqRec2.businessUnit;
+        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), apqListRow, matchFunction);
+        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), apqListRow, matchFunction);
+        this.domain.setSelectedListRow(selectedListRow);
+        this.domain.setOriginalCurrentSelectedRow(selectedListRow);
+    }
+
+    findAndMergeRecordOnList(list: ApqListResultDTO[], record: ApqListResultDTO, match = (a: ApqListResultDTO, b: ApqListResultDTO) => false) {
+        let item = list.find(element => match(element, record));
+        if (item) {
+            lodash.merge(item, record);
+        }
+    }
+
+    insertRecordIntoGrid(listRow: ApqListResultDTO) {
+        let originalGridList = this.getOriginalGridRecords();
+        let gridListResult = this.getCurrentGridRecords();
+
+        gridListResult.push(listRow);
+        originalGridList.push(listRow);
+        this.domain.currentApqRecordIndex = gridListResult.length - 1;
+        this.domain.setSelectedListRow(listRow);
+    }
+
+    getCurrentGridRecords() {
+        if (!this.domain.currentGridResults) {
+            this.domain.currentGridResults = [];
+        }
+        return this.domain.currentGridResults;
+    }
+
+    getOriginalGridRecords() {
+        if (!this.domain.originalApqGridData) {
+            this.domain.originalApqGridData = [];
+        }
+        return this.domain.originalApqGridData;
+    }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
@@ -812,9 +1042,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
                         this.goingToStateWithoutSaving = goingToState;
                         doLogout = false;
-                        if (this.name != "advproductquality") {
-                            this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
-                        }
+                        this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         return false;
                     }
                 }

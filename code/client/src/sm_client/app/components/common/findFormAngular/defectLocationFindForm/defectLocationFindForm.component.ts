@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
 
 @Component({
   selector: 'tip-defect-location-find-form',
@@ -17,7 +18,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class DefectLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<DefectLocationFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: DefectLocationFindFormDataType;
     dataService: DataService;
@@ -25,7 +26,7 @@ export class DefectLocationFindFormComponent implements OnInit {
     userData: any;
     defectLocationMRUValues: string[];
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GDefectLocation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -124,3 +125,5 @@ type DefectLocationFindFormDataType = {
     defectLocation?: string;
     description?: string;
 }
+
+export type DefectLocationFindFormEvent = GDefectLocation[];
