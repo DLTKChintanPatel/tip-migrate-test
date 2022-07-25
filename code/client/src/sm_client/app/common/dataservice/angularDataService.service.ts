@@ -741,6 +741,11 @@ import { DefectListResponseDTO } from './dto/defectListResponseDTO.model';
 import { DefectFactoryDataResponseDTO } from './dto/defectFactoryDataResponseDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from './dto/defectFactoryRelDeleteRequestDTO.model';
 import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
+import { ProgramListRequestDTO } from './dto/programListRequestDTO.model';
+import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
+import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
+import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
+import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3066,6 +3071,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteDefectToFactoryCode(params: DefectFactoryRelDeleteRequestDTO) {
         return this.doPut<DefectFactoryDataResponseDTO>('ncGeneral/deleteDefectToFactoryCode', params);
+    }
+
+    getNCProgramList(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
+    }
+
+    getProgramProjectData(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/getProgramProjectData', params);
+    }
+
+    saveProgramToProjectCode(params: ProgramProjectRelSaveRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/saveProgramToProjectCode', params);
+    }
+
+    deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
     }
 }
 

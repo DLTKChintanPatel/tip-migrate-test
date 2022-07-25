@@ -487,6 +487,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Defect to Factory Relation
   DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer",
   DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName",
+
+  // Program to Project Relation
+  PROGRAM_TO_PROJECT_RELATION_GRID_CONTAINER = "programToProjectRelListGridContainer",
+  PROGRAM_TO_PROJECT_RELATION_GRID_GENERIC_NAME = "programToProjectRelListGridGenericName",
+
+  // Program to Project Relation Project code relation grid
+  PROGRAM_TO_PROJECT_RELATION_PROJECT_CODE_GRID_CONTAINER='programToProjectRelationProjectCodeGridContainer',
+  PROGRAM_TO_PROJECT_RELATION_GRID_PROJECT_CODE_GENERIC_NAME='programToProjectRelationProjectCodeGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
