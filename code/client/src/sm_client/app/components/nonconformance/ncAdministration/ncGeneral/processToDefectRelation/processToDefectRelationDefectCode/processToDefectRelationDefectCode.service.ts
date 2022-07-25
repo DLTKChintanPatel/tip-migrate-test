@@ -1,20 +1,44 @@
-// LINT_TAG 7D3493DD38E241350F12177F953B8FD1A4857A85F85A94F328863896ADE7A4B1
+// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
-import $log from 'hlog';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { ProcessDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelDeleteRequestDTO.model';
+import { ProcessDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelSaveRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
-class processToDefectRelationDefectCodeService {
-    constructor (dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+  
+export class ProcessToDefectRelationDefectCodeService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getListGridColumns ( lang, userData) {
-        let columns = [
+    saveProcessToDefectCode(params: ProcessDefectRelSaveRequestDTO) {
+        return this.angularDataService.saveProcessToDefectCode(params).pipe(
+          map(response => response.body)
+        );
+    }
+
+    deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
+        return this.angularDataService.deleteProcessToDefectCode(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getListGridColumns(lang) {
+        let columns:TipGridColumn[] = [
             {
                 "alignment":    'center',
                 "dataField":    'defectCode',
                 "caption":      lang.DEFECT_CODE,
-                //"validationRules": [{ type: "required" }],
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                "allowEditing": true,
+                "cellTemplate": "defectCodeViewTemplate",
+                "editCellTemplate": "defectCodeEditTemplate"
             },
             {
                 "alignment":    'center',
@@ -50,16 +74,9 @@ class processToDefectRelationDefectCodeService {
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
+            }
         ];
         return columns;
     }
-
-    static factory (dataService) {
-        return new processToDefectRelationDefectCodeService(dataService);
-    }
 }
 
-
-processToDefectRelationDefectCodeService.factory.$inject = ['dataService'];
-export default processToDefectRelationDefectCodeService;
