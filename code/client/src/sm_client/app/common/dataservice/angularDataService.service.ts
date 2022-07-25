@@ -742,9 +742,14 @@ import { DefectFactoryDataResponseDTO } from './dto/defectFactoryDataResponseDTO
 import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 import { FactoryDefectDataResponseDTO } from './dto/factoryDefectDataResponseDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from './dto/defectFactoryRelDeleteRequestDTO.model';
-import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 import { ApqTaskPlanSaveRequestDTO } from './dto/apqTaskPlanSaveRequestDTO.model';
 import { ApqTypeTaskPlanTempRelListResponseDTO } from './dto/apqTypeTaskPlanTempRelListResponseDTO.model';
+import { ProjectListRequestDTO } from './dto/projectListRequestDTO.model';
+import { ProjectProgramDataResponseDTO } from './dto/projectProgramDataResponseDTO.model';
+import { ProjectListResponseDTO } from './dto/projectListResponseDTO.model';
+import { ProjectProgramRelSaveRequestDTO } from './dto/projectProgramRelSaveRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from './dto/projectProgramRelDeleteRequestDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -3092,6 +3097,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getFactoryDefectData(params: FactoryListRequestDTO) {
         return this.doPut<FactoryDefectDataResponseDTO>('ncGeneral/getFactoryDefectData', params);
+    }
+
+    getProjectProgramData(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/getProjectProgramData', params);
+    }
+
+    getNCProjectList(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectListResponseDTO>('ncGeneral/getProjectList', params);
+    }
+
+    saveProjectToProgramCode(params: ProjectProgramRelSaveRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/saveProjectToProgramCode', params);
+    }
+
+    deleteProjectToProgramCode(params: ProjectProgramRelDeleteRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/deleteProjectToProgramCode', params);
     }
 }
 
