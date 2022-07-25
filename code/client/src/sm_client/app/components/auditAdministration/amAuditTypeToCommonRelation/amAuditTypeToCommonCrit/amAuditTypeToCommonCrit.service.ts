@@ -7,7 +7,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
     providedIn: 'root',
 })
   
-export class AmAuditTypeToCommonRelationFormViewService {
+export class AmAuditTypeToCommonCritService {
     angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {

@@ -3,7 +3,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
-import { AmAuditTypeToCommonRelationFormViewService } from './amAuditTypeToCommonRelationFormView.service';
+import { AmAuditTypeToCommonCritService } from './amAuditTypeToCommonCrit.service';
 import { AmAuditTypeToCommonRelationDomain } from '../amAuditTypeToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -13,11 +13,11 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenanc
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
-    selector: 'am-audit-type-to-common-relation-form-view',
-    templateUrl: './amAuditTypeToCommonRelationFormView.html'
+    selector: 'am-audit-type-to-common-crit',
+    templateUrl: './amAuditTypeToCommonCrit.html'
 })
-export class AmAuditTypeToCommonRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeToCommonRelationFormViewService: AmAuditTypeToCommonRelationFormViewService;
+export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
+    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
     dataService: DataService;
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,12 +29,12 @@ export class AmAuditTypeToCommonRelationFormView extends BaseComponentController
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(amAuditTypeToCommonRelationFormViewService: AmAuditTypeToCommonRelationFormViewService, dataService: DataService,
+    constructor(amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService, dataService: DataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonRelationFormView", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeToCommonCrit", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
 
-        this.amAuditTypeToCommonRelationFormViewService = amAuditTypeToCommonRelationFormViewService;
+        this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
         this.domain = amAuditTypeToCommonRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;

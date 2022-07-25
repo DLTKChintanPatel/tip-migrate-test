@@ -41,7 +41,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.amaudittypetocommonrelation", "AM_AUDIT_TYPE_TO_COMMON_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("app.amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
 
@@ -181,7 +181,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.formView',
+                "url":      baseUrl + '.amaudittypetocommoncrit',
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

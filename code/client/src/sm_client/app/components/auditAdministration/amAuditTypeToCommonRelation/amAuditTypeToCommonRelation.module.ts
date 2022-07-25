@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { AmAuditTypeQueryModule } from "./amAuditTypeQuery/amAuditTypeQuery.module";
 import { AmAuditTypeListModule } from './amAuditTypeList/amAuditTypeList.module';
-import { AmAuditTypeToCommonRelationFormViewModule } from './amAuditTypeToCommonRelationFormView/amAuditTypeToCommonRelationFormView.module';
+import { AmAuditTypeToCommonCritModule } from "./amAuditTypeToCommonCrit/amAuditTypeToCommonCrit.module";
 import { AmAuditTypeToCommonRelation }  from './amAuditTypeToCommonRelation.component';
 import { amAuditTypeToCommonRelationState } from './amAuditTypeToCommonRelation.state';
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     }),
     AmAuditTypeQueryModule,
     AmAuditTypeListModule,
-    AmAuditTypeToCommonRelationFormViewModule,
+    AmAuditTypeToCommonCritModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule

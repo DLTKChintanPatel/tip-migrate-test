@@ -1,8 +1,8 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { amAuditTypeToCommonRelationFormViewState } from './amAuditTypeToCommonRelationFormView.state';
-import { AmAuditTypeToCommonRelationFormView } from './amAuditTypeToCommonRelationFormView.component';
+import { amAuditTypeToCommonCritState } from './amAuditTypeToCommonCrit.state';
+import { AmAuditTypeToCommonCrit } from './amAuditTypeToCommonCrit.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
@@ -13,12 +13,12 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({
       states: [
-        amAuditTypeToCommonRelationFormViewState
+        amAuditTypeToCommonCritState
       ]
     }),
   ],
-  declarations: [AmAuditTypeToCommonRelationFormView]
+  declarations: [AmAuditTypeToCommonCrit]
 })
-class AmAuditTypeToCommonRelationFormViewModule { }
+class AmAuditTypeToCommonCritModule { }
 
-export { AmAuditTypeToCommonRelationFormViewModule };
+export { AmAuditTypeToCommonCritModule };
