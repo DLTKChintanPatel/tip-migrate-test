@@ -5,7 +5,7 @@ import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { ColumnSrcType, QueryBuilderElement, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
+import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
@@ -65,7 +65,7 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/fin
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: Map<string, string>;
-    @Input() qbContext: QueryBuilderElement = {};
+    @Input() qbContext: QueryBuilderConfig = {};
     @Input() quickFindQuery: QueryBuilderQueryType;
 
     @Output() clearQuery = new EventEmitter();
@@ -125,7 +125,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 
     operationSrc: OperationSourceType = {}; 
     valueSrc: ValueSourceType = {};
-    selectList: QueryChoiceDTO[];
     origSrc: ValueSourceType = {};
     relationSrc: RelationSrcType = {};
     queryView: TipQaUiElement[] = [];
@@ -1215,7 +1214,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             element.dataSource[element.bindValue] = list.map((x: QueryChoiceDTO) => x.id);
             element.showCheckbox = true;
             element.displayCheckBoxLabelID = 'ACTIVE';
-            element.bindCheckboxValue = true;
+            element.bindCheckboxValue = "T";
             element.ngChangeCheckboxEvent = this.checkBoxToggle.bind(this);
         } else {
             element.showCheckbox = false;
@@ -1279,14 +1278,15 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
     }
 
-    checkBoxToggle(bindValue: boolean) {
+    checkBoxToggle($event: Event, element: TipQaUiElement) {
+        let bindValue = element.bindCheckboxValue;
         if (bindValue != undefined) {
-            let list: QueryChoiceDTO[] = this.selectList.filter(x => x.val2 == (bindValue? 'T' : 'F'));
-            this.dataSource[this.dropdownselection] = list;
-            this.dataSource[this.bindValue] = list.map(x => x.id);
+            let list: QueryChoiceDTO[] = element.selectList.filter(x => x.val2 == bindValue);
+            element.dataSource[element.dropdownselection as string] = list;
+            element.dataSource[element.bindValue] = list.map(x => x.id);
         } else {
-            this.dataSource[this.dropdownselection] = this.selectList;
-            this.dataSource[this.bindValue] = this.selectList.map(x => x.id);
+            element.dataSource[element.dropdownselection as string] = element.selectList;
+            element.dataSource[element.bindValue] = element.selectList.map(x => x.id);
         }
     }
 
@@ -2026,7 +2026,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findFormLoad["supplier"] = true;
         this.findFormLoad["siteCode"] = false;
         setTimeout( () => {
-            this.supplierFindFormComponent.showFindForm(this, null, this.findElementMulti);
+            this.supplierFindFormComponent.showFindForm(this, null, false, this.findElementMulti);
         });
     }
 
@@ -2041,7 +2041,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     supplierSiteCodeFindFormGridClickOK(rows: SupplierFindFormEvent) {
-        let fieldToRead = this.findFormLoad.get("siteCode") ? "siteCode" : "supplierNumber";
+        let fieldToRead = this.findFormLoad["siteCode"] ? "siteCode" : "supplierNumber";
         let res = rows.map(item => item[fieldToRead]).join();
         this.setFindValue(res);
     }
@@ -2093,7 +2093,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["productSubGroup"] = true;
         setTimeout( () => {
-            this.procedureCodeFindFormComponent.showFindForm(this.findElementMulti);
+            this.productSubGroupFindFormComponent.showFindForm(this.findElementMulti);
         });
     }
 

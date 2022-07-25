@@ -260,11 +260,10 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         } );
     }
 
-    loadApqList (queryLoadParams) {
-        let params = queryLoadParams.params;
+    loadApqList (params) {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
-        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
+        params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
         this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.tipSharedService.angularDataService.queryApqList( params )

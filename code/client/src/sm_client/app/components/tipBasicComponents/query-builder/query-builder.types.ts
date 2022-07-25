@@ -10,14 +10,18 @@ import { TipQaDropDownSelectOptions, TipQaUiElement } from "../tip-qa-ui/tip-qa-
 export type TipQueryBuilderModuleType = "RI" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" 
     | "TCM" | "APQ" | "FME" | "SFE_WO" | "SFE_TI" | "SN_TC" | "SI"| "TM_CLS"| "TM_CTP" | "TM_PTS" | "TM_PM" | "GT_AT"| "GT_MS" | "GT_PR";
 
-export type QueryBuilderElement = {
+export type QueryBuilderConfig = {
     queryType?: TipQueryBuilderModuleType;
     accessName?: string;
     useDefault?: boolean;
     autoLoad?: boolean;
+    /**
+     * additional checkboxes that needs to be in the query builder for the screen
+     * Each checkbox will have a QueryBuilderField type object and saved against a key
+     */
     addCol?: Map<string, QueryBuilderField>;
     disableQuickFind?: boolean;
-    qfQuery?: any;
+    qfQuery?: QueryBuilderQueryType;
 }
 
 export type QueryBuilderField = {
