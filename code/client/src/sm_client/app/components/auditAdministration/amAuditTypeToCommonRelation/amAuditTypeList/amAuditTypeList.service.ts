@@ -12,10 +12,23 @@ export class AmAuditTypeListService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
-           
-        ]
+          {
+            alignment: 'center',
+            dataField: 'auditTypeCode',
+            caption: lang["AUDIT_TYPE"]
+          }, 
+          {
+              alignment: 'center',
+              dataField: 'typeDesc',
+              caption: lang["DESCRIPTION"]
+          }, 
+          {
+              alignment: 'center',
+              dataField: 'businessUnit',
+              caption: lang["BUSINESS_UNIT"]
+          }
+        ];
         return columns;
     }
 }

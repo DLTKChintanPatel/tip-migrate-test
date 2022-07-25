@@ -502,7 +502,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer",
   MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName",
   MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
-  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName"
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName",
+
+  // AM > Audit Type To Common Relation Grid
+  AM_AUDIT_TYPE_LIST_GRID_CONTAINER = 'amAuditTypeListGridContainer',
+  AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME = 'amAuditTypeListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

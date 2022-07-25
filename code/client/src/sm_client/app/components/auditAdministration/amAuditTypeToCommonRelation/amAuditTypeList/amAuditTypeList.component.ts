@@ -14,6 +14,7 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 
 @Component({
 	selector: 'am-audit-type-to-common-relation-list',
@@ -38,8 +39,8 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
         // this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_CONTAINER;
         // this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_GENERIC_NAME;
         
-        this.gridInfo.gridContainer = "AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_CONTAINER";
-        this.gridInfo.gridGenericName = "AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_GENERIC_NAME";
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME;
 
         this.domain = amAuditTypeToCommonRelationDomain;
         this.dataService = dataService;
@@ -52,8 +53,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AmAuditTypeToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmType, AmAuditTypeToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.amAuditTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
