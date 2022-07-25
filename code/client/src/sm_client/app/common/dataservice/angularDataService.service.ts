@@ -754,6 +754,11 @@ import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO
 import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
 import { ProcessDefectRelSaveRequestDTO } from './dto/processDefectRelSaveRequestDTO.model';
 import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
+import { AmTypeListResponseDTO } from './dto/amTypeListResponseDTO.model';
+import { AuditTypeCommCritSaveRequestDTO } from './dto/auditTypeCommCritSaveRequestDTO.model';
+import { AuditTypeCommonCritRequestDTO } from './dto/auditTypeCommonCritRequestDTO.model';
+import { AuditTypeCommonCritResponseDTO } from './dto/auditTypeCommonCritResponseDTO.model';
+import { ViewableAuditTypeListRequestDTO } from './dto/viewableAuditTypeListRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3133,6 +3138,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
+    }
+
+    getAuditTypeViewList(params: ViewableAuditTypeListRequestDTO) {
+        return this.doPut<AmTypeListResponseDTO>('audit/getViewableAuditTypeList', params);
+    }
+
+    getAuditTypeToCommonCriteriaList(params: AuditTypeCommonCritRequestDTO) {
+        return this.doPut<AuditTypeCommonCritResponseDTO>('audit/getAuditTypeToCommonCriteriaRelList', params);
+    }
+
+    saveAuditTypeToCommonCritData(params: AuditTypeCommCritSaveRequestDTO) {
+        return this.doPut<AuditTypeCommonCritResponseDTO>('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
     }
 }
 
