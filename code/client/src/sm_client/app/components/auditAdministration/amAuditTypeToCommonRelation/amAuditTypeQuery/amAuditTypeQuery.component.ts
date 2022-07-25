@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
-import { AmAuditTypeToCommonRelationQueryService } from './amAuditTypeToCommonRelationQuery.service';
+import { AmAuditTypeQueryService } from './amAuditTypeQuery.service';
 import {AmAuditTypeToCommonRelationDomain} from '../amAuditTypeToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -13,11 +13,11 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
 @Component({
-	selector: 'am-audit-type-to-common-relation-query',
-	templateUrl: './amAuditTypeToCommonRelationQuery.html'
+	selector: 'am-audit-type-query',
+	templateUrl: './amAuditTypeQuery.html'
   })
-export class AmAuditTypeToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeToCommonRelationQueryService: AmAuditTypeToCommonRelationQueryService;
+export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
+    amAuditTypeQueryService: AmAuditTypeQueryService;
     dataService: DataService;
     vari: any[];
     domain: AmAuditTypeToCommonRelationDomain;
@@ -26,12 +26,11 @@ export class AmAuditTypeToCommonRelationQuery extends BaseComponentController im
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
-    constructor(amAuditTypeToCommonRelationQueryService: AmAuditTypeToCommonRelationQueryService, dataService: DataService, 
+    constructor(amAuditTypeQueryService: AmAuditTypeQueryService, dataService: DataService, 
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonRelationQuery", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeQuery", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
         
-        this.amAuditTypeToCommonRelationQueryService = amAuditTypeToCommonRelationQueryService;
+        this.amAuditTypeQueryService = amAuditTypeQueryService;
         this.dataService = dataService;
         this.domain = amAuditTypeToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;

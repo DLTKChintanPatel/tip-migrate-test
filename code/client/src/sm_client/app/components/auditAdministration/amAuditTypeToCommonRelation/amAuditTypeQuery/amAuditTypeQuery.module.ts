@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { amAuditTypeToCommonRelationQueryState } from './amAuditTypeToCommonRelationQuery.state';
-import { AmAuditTypeToCommonRelationQuery } from './amAuditTypeToCommonRelationQuery.component';
+import { amAuditTypeQueryState } from './amAuditTypeQuery.state';
+import { AmAuditTypeQuery } from './amAuditTypeQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -17,12 +17,12 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMainten
     GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({
       states: [
-        amAuditTypeToCommonRelationQueryState
+        amAuditTypeQueryState
       ]
     }),
   ],
-  declarations: [AmAuditTypeToCommonRelationQuery]
+  declarations: [AmAuditTypeQuery]
 })
-class AmAuditTypeToCommonRelationQueryModule { }
+class AmAuditTypeQueryModule { }
 
-export { AmAuditTypeToCommonRelationQueryModule };
+export { AmAuditTypeQueryModule };
