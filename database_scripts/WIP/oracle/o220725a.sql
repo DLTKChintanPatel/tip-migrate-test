@@ -34,17 +34,8 @@ BEGIN
             -- ----------------------------------------------------------------------
             --			Put all SQL statements here
             -- ----------------------------------------------------------------------
-        --    DECLARE
-		--	CURSOR partNumberList
-		--	IS
-		--	SELECT  G_ITEM_MASTER.PART_NUMBER, G_ITEM_MASTER.BUSINESS_UNIT, G_ITEM_MASTER.G_ITEM_MASTER_PK
-		--	FROM G_ITEM_MASTER
-		--	LEFT JOIN  G_ITEM_MASTER_EXT  ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT = G_ITEM_MASTER_EXT.BUSINESS_UNIT 
-		--	WHERE G_ITEM_MASTER_EXT.PART_NUMBER IS NULL;
-		    OPEN partNumberList;
 			
-			-- FOR value IN partNumberList
-		 
+		    OPEN partNumberList;
 			  LOOP
 			    FETCH partNumberList INTO partNumber, businessUnit, itemMasterPK;
 			   EXIT WHEN partNumberList % notfound;
@@ -65,11 +56,7 @@ BEGIN
 					 
 				END LOOP;
 			CLOSE partNumberList;
-            
 			
-			 
-            
-
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------
