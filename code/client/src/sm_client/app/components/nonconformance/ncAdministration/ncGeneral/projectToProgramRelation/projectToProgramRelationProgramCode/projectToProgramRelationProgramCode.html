@@ -1,0 +1,71 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_projectToProgram">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="isCreateRelationDisabled()" (click)="openProgramFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="New" [disabled]="isCreateRelationDisabled()"
+                    (click)="addProgramCodeRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" title="Delete" [disabled]="isDeleteRelationDisabled()"
+                    (click)="deleteProgramCodeRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" title="Save" [disabled]="isSaveRelationDisabled()"
+                    (click)="saveProgramDataRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" title="Cancel" [disabled]="isSaveRelationDisabled()"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular 
+                [gridContainer]="projectToProgramRelGridContainer"
+                [gridConfig]="projectToProgramRelGridConfig"
+                [results]="projectToProgramRelationGridData"
+                [stateGenericName]="projectToProgramRelGridGenericName"
+                [gridHelper]="projectToProgramRelGridHelper"
+                [templates]="[
+                    {templateName: 'programCodeViewTemplate', template: programCodeViewTemplate},
+                    {templateName: 'programCodeEditTemplate', template: programCodeEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
+        </div>
+    </div>
+</div>
+
+<ng-template #programCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridProgramFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #programCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.programCode" [maxLength]="60" (onValueChanged)="onProgramCodeValueChanged($event)" (keydown)="onKeyDown($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridProgramFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-program-find-form 
+    [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)"> 
+</tip-program-find-form>
+

@@ -27,6 +27,8 @@ import { GtEscalationModule } from "./codeMaintenance/gtEscalation/gtEscalation.
 import { ContractToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.module";
 import { DefectLocationToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation.module";
 import { DefectToFactoryRelationModule } from "./nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.module";
+import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.module";
+import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
 
 @NgModule({
   imports: [
@@ -57,6 +59,8 @@ import { DefectToFactoryRelationModule } from "./nonconformance/ncAdministration
     ContractToProgramRelationModule,
     DefectLocationToDefectRelationModule,
 DefectToFactoryRelationModule,
+    FactoryToDefectRelationModule,
+    ProjectToProgramRelationModule,
   ],
   entryComponents: []
 })

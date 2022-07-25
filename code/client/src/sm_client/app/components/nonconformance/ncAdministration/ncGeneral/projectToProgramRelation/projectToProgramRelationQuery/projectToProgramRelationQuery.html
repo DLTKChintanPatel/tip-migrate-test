@@ -1,11 +1,32 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <!-- Add your query fields here -->
+        <div class="row">
+            <div class="col-md-8 has-feedback">
+                <label>{{vari[0].PROJECT}}</label>
+                <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.project" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'cee1e649077863802385380ceb83a0ea6006cdb126b57b3a61b6454fdf27c9a8:0')" >
+                <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8 has-feedback">
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.queryData.projectDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cee1e649077863802385380ceb83a0ea6006cdb126b57b3a61b6454fdf27c9a8:1')" >
+            </div>
+        </div>
     </div>
     
 </tip-code-maintenance-query>
+
+<tip-project-find-form [lang]="vari[0]" 
+    (onOkClicked)="projectFindFormOkClicked($event)">
+</tip-project-find-form>
+
