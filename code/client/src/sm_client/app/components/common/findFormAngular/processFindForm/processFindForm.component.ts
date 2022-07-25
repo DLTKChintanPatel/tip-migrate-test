@@ -18,7 +18,7 @@ import { GProcessCode } from "../../../../common/dataservice/domain/gProcessCode
 
 export class ProcessFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GProcessCode[]>();
+    @Output() onOkClicked= new EventEmitter<ProcessFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -227,3 +227,5 @@ type FindFormDataType = {
     internalSpecification?: string;
     internalSpecificationRevision?: string;
 }
+
+export type ProcessFindFormEvent = GProcessCode[];

@@ -35,6 +35,7 @@ import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
 import { ApqReportRequestDTO } from "../../common/dataservice/dto/apqReportRequestDTO.model";
 import { map } from "rxjs/operators";
 import { ApqDeleteRequestDTO } from "../../common/dataservice/dto/apqDeleteRequestDTO.model";
+import { firstValueFrom } from "../../utils/observableUtils";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -555,72 +556,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         return lodash.cloneDeep(this.domain.getApqRecord());
     }
 
-    insertRecordIntoGrid(listRow: ApqListResultDTO) {
-        let originalGridList = this.getOriginalGridRecords();
-        let gridListResult = this.getCurrentGridRecords();
-
-        gridListResult.push(listRow);
-        originalGridList.push(listRow);
-        this.domain.currentApqRecordIndex = gridListResult.length - 1;
-        this.domain.setSelectedListRow(listRow);
-    }
-
-    updateSelectedListRow(apqListRow: ApqListResultDTO) {
-        let selectedListRow = this.domain.getSelectedListRow();
-        if (objectIsEmpty(selectedListRow)) {
-            selectedListRow = {};
-        }
-        lodash.merge(selectedListRow, apqListRow);
-        let matchFunction = (apqRec1: ApqListResultDTO, apqRec2: ApqListResultDTO) => apqRec1.apqsn == apqRec2.apqsn && apqRec1.businessUnit == apqRec2.businessUnit;
-        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), apqListRow, matchFunction);
-        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), apqListRow, matchFunction);
-        this.domain.setSelectedListRow(selectedListRow);
-        this.domain.setOriginalCurrentSelectedRow(selectedListRow);
-    }
-
-    findAndMergeRecordOnList(list: ApqListResultDTO[], record: ApqListResultDTO, match = (a: ApqListResultDTO, b: ApqListResultDTO) => false) {
-        let item = list.find(element => match(element, record));
-        if (item) {
-            lodash.merge(item, record);
-        }
-    }
-
-    saveDataCompleted(apqData: ApqData, apqListRow: ApqListResultDTO, insertNewRecord: boolean, unlock = true) {
-        if (unlock) {
-            this.unlockApq(this.domain.getApqRecord().apqsn, true);
-        }
-        this.resetEditFlags();
-        if (!objectIsEmpty(apqData)) {
-            this.setApqDataInScreen(apqData);
-        }
-        if (!objectIsEmpty(apqListRow)) {
-            if (insertNewRecord) {
-                this.insertRecordIntoGrid(apqListRow);
-            }
-            this.updateSelectedListRow(apqListRow);
-        }
-    }
-
-    getCurrentGridRecords() {
-        if (!this.domain.currentGridResults) {
-            this.domain.currentGridResults = [];
-        }
-        return this.domain.currentGridResults;
-    }
-
-    getOriginalGridRecords() {
-        if (!this.domain.originalApqGridData) {
-            this.domain.originalApqGridData = [];
-        }
-        return this.domain.originalApqGridData;
-    }
-
     setCurrentGridRecords(recordList: ApqListResultDTO[]) {
         this.domain.currentGridResults = recordList;
-    }
-
-    getListQueryConditions() {
-        return lodash.get(this, "domain.query.conditions", null);
     }
 
     // #Record Lock
@@ -682,152 +619,6 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
 
         this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
-    }
-
-    isViewOnlyUIConfig() {
-        return lodash.get(this, 'userData.menuAccessMap.APQfrmApqType1080.accessType', null) != 'E';
-    }
-
-    validateRequiredCustomFields(viewList = []) {
-        let isValid = true;
-        let invalidCustomElements = [];
-        viewList.forEach(viewName => {
-            this.getInvalidCustomElements(viewName, invalidCustomElements);
-        });
-        if (invalidCustomElements && invalidCustomElements.length > 0) {
-            isValid = false;
-            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
-            this.showErrorMessageForInvalidFields(errorMessage);
-        }
-        return isValid;
-    }
-
-    getInvalidCustomElements(viewName, invalidCustomElements) {
-        this[viewName].forEach(element => {
-            if (!this.isElementValid(element)) {
-                invalidCustomElements.push(element.label);
-            }
-        });
-    }
-
-    isElementValid(element) {
-        let isValid = true;
-        if (element.isCustomElement && element.isRequired && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
-            this.focusId = element.id;
-            isValid = false;
-        }
-        return isValid;
-    }
-
-    prepareErrorMessageForCustomElements(invalidCustomElements) {
-        let errorMessage = '';
-        invalidCustomElements.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
-            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
-        });
-        return errorMessage;
-    }
-
-    showErrorMessageForInvalidFields(errorMessage) {
-        this.showWarningMessage(errorMessage)
-            .then(() => this.doFocus());
-    }
-
-    handleValidationErrors(message, ignoreUiElements) {
-        let notFoundFields = [];
-        let invalidFields = [];
-        let errors = JSON.parse(message);
-
-        Object.keys(errors).forEach(key => {
-            if (errors[key] == 'V' || errors[key] == 'N') {
-                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
-                    this.lookUpUIElementById[key].drawRedBorder = true;
-                }
-                invalidFields.push(key);
-            } else {
-                notFoundFields.push(key);
-            }
-        });
-        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
-    }
-
-    getPreventOrWarningMessages(invalidFields, notFoundFields) {
-        let errorAndWarningMessageObj = {};
-        if (invalidFields && invalidFields.length > 0) {
-            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
-        } else if (notFoundFields && notFoundFields.length > 0) {
-            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
-        }
-        return errorAndWarningMessageObj;
-    }
-
-    prepareErrorMessage(invalidFields) {
-        let errorMessage = '';
-        this.focusId = invalidFields[0];
-        invalidFields.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
-            if (key == 'apqPo') {
-                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
-            } else {
-                errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
-        });
-        return errorMessage;
-    }
-
-    prepareWarningMessage(notFoundFields) {
-        let warningMessage = '';
-        this.focusId = notFoundFields[0];
-        notFoundFields.forEach(key => {
-            if (key == 'apqPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
-        });
-        return warningMessage;
-    }
-
-    isUserAcceptedWarning(errorMessage, warningMessage) {
-        if (!this.isNullOrEmpty(errorMessage)) {
-            this.showErrorMessageForInvalidFields(errorMessage);
-            return Promise.resolve(false);
-        } else if (!this.isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    return Promise.resolve(true);
-                } else {
-                    this.doFocus();
-                    return Promise.resolve(false);
-                }
-            });
-        }
-    }
-
-    getDisplayLabel(key) {
-        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
-        return displayLabelOfAllValidationRequiredField[key];
-    }
-
-    getAllValidationRequiredFieldWithDisplayLabel() {
-        return {
-            'apqSummary': 'APQ_SUMMARY',
-            'apqPo': 'PO_NUMBER',
-            'apqSupplier': 'SUPPLIER',
-            'siteCode': 'SITE_CODE',
-            'apqPn': 'PART_NUMBER',
-            'apqProgramcode': 'PROGRAM_CODE',
-            'apqProject': 'PROJECT',
-            'apqContract': 'CONTRACT',
-            'customerNumber': 'CUSTOMER',
-            'owner': 'OWNER',
-            'dueDate': 'DATE_DUE',
-            'category': 'CATEGORY_CODE',
-            'riskAssessmentLevel': 'RISK_ASSESSMENT_LEVEL',
-            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
-        };
     }
 
     allowReverse() {
@@ -1040,7 +831,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            const data = await this.advProductQualityService.getApqProcessReportTypeList(params).toPromise()
+            const data = await firstValueFrom(this.advProductQualityService.getApqProcessReportTypeList(params))
             
             if (data.message) {
                 let warningMessage = data.message;

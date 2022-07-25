@@ -1,49 +1,36 @@
-<div class="white-bk">
-    <div class="row">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.defectCode" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', '8bef61141df83b91ca672e17426f901c290e307cf47248acdade6a2d5cfc2c2e:0')" >
-                            <span ng-click="vm.openDefectCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            <label class="wrap-lablel" attr.title="{{vari[0].DEFECT_CODE}}">{{vari[0].DEFECT_CODE}}</label>
+                            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.defectCode" name="defectCode" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '8bef61141df83b91ca672e17426f901c290e307cf47248acdade6a2d5cfc2c2e:0')" >
+                            <span (click)="openDefectCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.defLongDesc" autocomplete="off"  name="none"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '8bef61141df83b91ca672e17426f901c290e307cf47248acdade6a2d5cfc2c2e:1')" />
+                            <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="domain.queryData.defLongDesc" autocomplete="off"  name="defLongDesc"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8bef61141df83b91ca672e17426f901c290e307cf47248acdade6a2d5cfc2c2e:1')" />
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearDefect()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryDefect()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
 
-<!-- General defectCode Warning -->
-<div class="modal" id="generalDefectWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipdefectcodefindform lang="vm.vari[0]" pagescope="vm"></tipdefectcodefindform>
+<tip-defect-code-find-form
+    [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"> 
+</tip-defect-code-find-form>
