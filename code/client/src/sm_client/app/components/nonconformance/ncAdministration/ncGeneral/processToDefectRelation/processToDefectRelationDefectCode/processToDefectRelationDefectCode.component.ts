@@ -57,7 +57,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     selectedRelationCopy: ProcessToDefectRelDTO;
     selectedRelationIndex: number;
     defectGridkey: ProcessToDefectRelDTO;
-
     newRec: number;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -85,7 +84,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         this.disableDeleteButton = false;
         this.multiSelectDefectCodeFindForm = false;
         this.oldRecord = {};
-
         this.newRec = 0;
     }
 
@@ -153,17 +151,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
             }
         };
 
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.relationDataEdited == false) {
-                    this.selectedRelation = e.data;
-                }
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-                this.disableDeleteButton = this.selectedRelation.businessUnit != this.userData.businessUnit;
-            }
-        };
-
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
@@ -188,8 +175,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
             }
 
             if (this.relationDataEdited == false) {
-                //TODO: 
-                // this.selectedRelationCopy = lodash.cloneDeep(e.data);
                 this.newRec = this.processToDefectRelationGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([this.newRec]);
             }
@@ -198,15 +183,12 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (this.relationDataEdited == true && e.data != this.selectedRelation) {
+            let index = this.processToDefectRelationGridData.indexOf(e.data);
+            if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
-            } else {
-                this.selectedRelation = e.data;
-                this.relationDataEdited = true;
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-                this.oldRecord.gprocessToDefectRelPk = e.data.gprocessToDefectRelPk;
-                this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.processToDefectRelationGridData);
             }
+            this.oldRecord.gprocessToDefectRelPk = e.data.gprocessToDefectRelPk;
+            this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.processToDefectRelationGridData);
         };
         return gridConfig;
     }
@@ -382,7 +364,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                     this.relationNewRecord = false;
                     this.multiSelectDefectCodeFindForm = false;
                     this.processToDefectRelationGridData = lodash.get(data, 'processDefectData', []);
-                    // this.selectedRelation = this.processToDefectRelationGridData[0] ? this.processToDefectRelationGridData[0] : {};
                     this.dataGrid.getGridInstance().refresh();
                 }
             });
@@ -398,8 +379,9 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         return dateToFrmtDate(new Date());
     }
 
-    onDefectCodeValueChanged(e: ValueChangedEvent) {
-		this.selectedRelation.defectCode = lodash.toUpper(e.value);
+    onDefectCodeValueChanged(e: ValueChangedEvent, options) {
+        options.data.defectCode = lodash.toUpper(e.value);
+        this.setRelationEditedFlagValue(true);
 	}
 
     disabledCreateRelation() {
@@ -458,7 +440,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         this.fetchProcessToDefectRelationDataFromDb(this.domain.currentSelectedRecord).then(success => {
             if (success) {
                 this.processToDefectRelationGridData = this.domain.processDefectData;
-                // this.selectedRelation = this.processToDefectRelationGridData[0] ? this.processToDefectRelationGridData[0] : {};
                 this.dataGrid.getGridInstance().refresh();
             }
         });

@@ -45,7 +45,7 @@
 
 <ng-template #defectCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.defectCode}}
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openGridDefectCodeFindForm(options.rowIndex)">
@@ -55,7 +55,7 @@
 
 <ng-template #defectCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.defectCode" [maxLength]="25" (onValueChanged)="onDefectCodeValueChanged($event)" 
+        <dx-text-box [value]="options.data.defectCode" [maxLength]="8" (onValueChanged)="onDefectCodeValueChanged($event, options)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
