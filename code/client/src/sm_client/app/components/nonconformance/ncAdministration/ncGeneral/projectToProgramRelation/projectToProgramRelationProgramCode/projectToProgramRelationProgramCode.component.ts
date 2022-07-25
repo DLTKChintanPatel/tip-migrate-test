@@ -1,14 +1,12 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectToProgramRelationProgramCodeService } from './projectToProgramRelationProgramCode.service';
 import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import BaseComponentController from "../../../../../baseComponent.controller";
-import {MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
 import DataService from "../../../../../../common/dataservice/dataService";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
@@ -22,14 +20,15 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { ProjectProgramRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelSaveRequestDTO.model';
 import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDTO.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { KeyDownEvent } from 'devextreme/ui/data_grid';
+import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
 
 interface ProgramCodeToSave extends GProgramCode {
     gprojectProgramRelPk?: number
 };
 
 @Component({
-    selector: 'project-to-program-relation-form-view',
+    selector: 'project-to-program-relation-program-code',
     templateUrl: './projectToProgramRelationProgramCode.html'
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
@@ -52,9 +51,9 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     selectedRelationIndex: number;
     disableDeleteButton: boolean = false;
     projectToProgramRelGridHelper: GridHelper;
-    projectToProgramRelGridContainer: any;
+    projectToProgramRelGridContainer: string;
     projectToProgramRelGridConfig: TipGridConfig<ProjectProgramRelDTO>;
-    projectToProgramRelGridGenericName: any;
+    projectToProgramRelGridGenericName: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
@@ -69,6 +68,9 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         this.domain = projectToProgramRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.projectToProgramRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER;
+        this.projectToProgramRelGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME;        
+        
     }
 
     ngOnInit(): void {
@@ -90,7 +92,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     getProgramCodeList() {
-        let params = {
+        let params: ProgramCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         this.projectToProgramRelationProgramCodeService.getProgramCodeList(params)
@@ -210,23 +212,13 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     loadProjectToProgramData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "project":      this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.projectToProgramRelationService.getProjectProgramData(params)
-            .subscribe(data => {
-                $log.info('projectProgramData: ', data);
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.projectProgramData = lodash.get(data, 'projectProgramData', []);
-                    this.projectToProgramRelationGridData = this.domain.projectProgramData;
-                    this.selectedRelation = this.projectToProgramRelationGridData[0] ? this.projectToProgramRelationGridData[0] : {};
-                    this.dataGrid.getGridInstance().refresh();
-                }
-            });
+        this.fetchProjectToProgramDataFromDb(this.domain.currentSelectedRecord).then(success => {
+            if (success) {
+                this.projectToProgramRelationGridData = this.domain.projectProgramData;
+                this.selectedRelation = this.projectToProgramRelationGridData[0] ? this.projectToProgramRelationGridData[0] : {};
+                this.dataGrid.getGridInstance().refresh();
+            }
+        });
     }
 
 
@@ -234,7 +226,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         this.multiSelectProgramFindForm = false;
-        let params = {
+        let params: ProjectProgramRelDTO = {
             "origBusinessUnit":      this.userData.businessUnit,
             "businessUnit":          this.userData.businessUnit,
             "gprojectProgramRelPk": 0
@@ -254,7 +246,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     deleteRelation() {
-        let params = {
+        let params: ProjectProgramRelDeleteRequestDTO = {
             "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
             "project":              this.domain.currentSelectedRecord.project,
             "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
@@ -446,7 +438,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     onKeyDown(event) {
         if(event.key == "Enter" || event.key == "Tab") {
-            let programCode = event.target.value ? event.target.value.toUpperCase() : '';
+            let programCode = event.target.value ? lodash.toUpper(event.target.value) : '';
             this.prepareUpdatedGridRow(programCode);
         }
     }

@@ -57,9 +57,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
             active: true,
             usingChildren: false,
             project: "",
-            projectDesc: "",
-            contract: "",
-            priorityRating: ""
+            projectDesc: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -168,9 +166,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
             active: true,
             usingChildren : false,
             project: "",
-            projectDesc: "",
-            contract: "",
-            priorityRating: ""
+            projectDesc: ""
         };
     }
 
@@ -181,6 +177,4 @@ export interface QueryData {
     usingChildren: boolean;
     project?: string;
     projectDesc?: string;
-    contract?: string;
-    priorityRating?: string;
 }

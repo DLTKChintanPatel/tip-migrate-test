@@ -10,6 +10,9 @@ import { ProjectToProgramRelationService } from './projectToProgramRelation.serv
 import { ProjectToProgramRelationDomain } from './projectToProgramRelation.domain';
 import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
+import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class ProjectToProgramRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -24,21 +27,35 @@ export class ProjectToProgramRelationCommonController extends BaseComponentContr
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
-    getProjectData(projectData) {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
-            "project":      projectData.project,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.projectToProgramRelationService.getProjectProgramData(params)
-            .subscribe(data => {
-                $log.info('ProjectProgramData: ', data);
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK); 
-                } else {
-                    this.domain.projectProgramData = lodash.get(data, 'projectProgramData', []);
-                    this.domain.dispatchEvent("PROJECT_CHANGED");
-                }
-            });
+    getProjectData(projectData: NcGeneralProjectDataDTO) {
+        this.fetchProjectToProgramDataFromDb(projectData).then(success => {
+            if (success) {
+                this.domain.dispatchEvent("PROJECT_CHANGED");
+            }
+        });
+    }
+
+    fetchProjectToProgramDataFromDb(projectData: NcGeneralProjectDataDTO) {
+        if (this.objectIsEmpty(projectData)) {
+            this.domain.projectProgramData = [];
+            return Promise.resolve(false);
+        } else {
+            let params: ProjectListRequestDTO = {
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
+                "project":      projectData.project,
+                "queryLbu":     this.domain.queryData.usingChildren
+            };
+            return firstValueFrom(this.projectToProgramRelationService.getProjectProgramData(params))
+                .then(data => {
+                    $log.info('ProjectProgramData: ', data);
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                        return Promise.resolve(false);
+                    } else {
+                        this.domain.projectProgramData = lodash.get(data, 'projectProgramData', []);
+                        return Promise.resolve(true);
+                    }
+                });
+        }
     }
 }

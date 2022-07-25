@@ -7,7 +7,6 @@ import {UIRouter} from '@uirouter/angular';
 import { ProjectToProgramRelationQueryService } from './projectToProgramRelationQuery.service';
 import {ProjectToProgramRelationDomain} from '../projectToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import BaseComponentController from "../../../../../baseComponent.controller";
 import {GenericCodeMaintenanceQueryComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import DataService from "../../../../../../common/dataservice/dataService";
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
@@ -16,6 +15,7 @@ import { ProjectToProgramRelationService } from '../projectToProgramRelation.ser
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import lodash from 'lodash';
 import $log from 'hlog'
+import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 
 
 @Component({
@@ -60,12 +60,10 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
 
     projectFindFormOkClicked(rows) {
         this.domain.queryData.project = rows[0].project;
-        this.domain.queryData.contract = rows[0].contract;
-        this.domain.queryData.priorityRating = rows[0].priorityRating;
     }
 
     queryData(){
-        let params = {
+        let params: ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "project":      this.domain.queryData.project ? lodash.toUpper(this.domain.queryData.project) : "",
             "projectDesc":  this.domain.queryData.projectDesc ? this.domain.queryData.projectDesc : "",
