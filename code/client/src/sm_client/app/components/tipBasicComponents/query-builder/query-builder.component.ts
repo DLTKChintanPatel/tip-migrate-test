@@ -8,7 +8,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ColumnSrcType, QueryBuilderElement, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
-import { LoginIdSecurityGroupDTO } from '../../../common/dataservice/dto/loginIdSecurityGroupDTO.model';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -56,6 +55,8 @@ import { OperationFindFormComponent, OperationFindFormEvent } from "../../common
 import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 
 @Component({
   selector: 'tip-query-builder',
@@ -109,6 +110,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent; 
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent; 
     @ViewChild(WorkShiftFindFormComponent) workShiftFindFormComponent: WorkShiftFindFormComponent; 
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent; 
+    @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent; 
     //Find form component view child - end
 
     dataService: DataService;
@@ -168,6 +171,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findElementId: string|number;
     findElementMulti: boolean;
     findFormModuleType: string;
+    scope: QueryBuilderComponent;
 	
     constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
@@ -177,9 +181,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.userData = this.dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        
-		this.columnSrc.columns = this.columns;
-        this.columnSrc.quickFields = this.quickFields;
+        this.scope = this;
         
         this.internalUser = this.userData.restrictSupplier == null && this.userData.restrictCustomer == null;
         
@@ -238,8 +240,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.relationSrc.relations.push({"id": "OR", "name": this.vari[0].ANY_MET}, {"id": "AND", "name": this.vari[0].ALL_MET});
     }
 
-    getSpace(row: QueryBuilderRowType): string {
-        return "{'margin-left':'" + (row.level * 20) + "px'}";
+    getSpace(row: QueryBuilderRowType): object {
+        return {'margin-left.px': row.level * 20};
     }
 
     assignDefaultValues(): void {
@@ -388,9 +390,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     addGroup(row?: QueryBuilderRowType): void {
         $log.info("addGroup: ", row);
         if (row) {
-            let rowIndex: number = this.rows.findIndex( (item) => {
-                return item.id === row.id;
-            });
+            let rowIndex: number = this.rows.findIndex( (item) => item.id === row.id);
             // add group
             rowIndex++;
             this.rowCounter++;
@@ -425,9 +425,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     addCriteria(row: QueryBuilderRowType): void {
         $log.info("addCriteria: ", row);
 
-        let rowIndex: number = this.rows.findIndex((item) => {
-            return item.id === row.id;
-        });
+        let rowIndex: number = this.rows.findIndex((item) => item.id === row.id);
         rowIndex++;
         this.newCriteriaRow(row.level, rowIndex);
     }
@@ -435,9 +433,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     removeCriteria(row: QueryBuilderRowType): void {
         $log.info("removeCriteria: ", row);
 
-        let rowIndex: number = this.rows.findIndex((item) => {
-            return item.id === row.id;
-        });
+        let rowIndex: number = this.rows.findIndex((item) => item.id === row.id);
 
         let level: number = row.level;
         this.rows.splice(rowIndex, 1);
@@ -536,6 +532,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     processQuerySetupFields(): void {
         this.setup.fields = this.filterSetupFields(this.setup.fields);
         this.columns = this.prepareFields(this.setup.fields);
+        this.columnSrc.columns = this.columns;
         this.setup.fields.forEach(item => {
             if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
                 this.supplierField = item.id;
@@ -932,22 +929,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getColumnById(cId: number): QueryFieldType|null {
-        return this.columns.find((o) => {
-            return o.id == cId;
-        });
+        return this.columns.find((o) => o.id == cId);
     }
 
     getQuickColumnById(cId: number): QueryFieldType|null {
-        return this.quickFields.find((o) => {
-            return o.id == cId;
-        });
+        return this.quickFields.find((o) => o.id == cId);
     }
 
     getOpByGroupAndId(opGroup: string, oId: string): QueryOperationType|null {
         var operationList = this.operations.get(opGroup);
-        return operationList.find((o) => {
-            return o.id == oId;
-        });
+        return operationList.find((o) => o.id == oId);
     }
 
     getOpById(oid: string): QueryOperationType|null {
@@ -955,9 +946,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let arr: QueryOperationType[];
 
         while ((arr = iter.next().value)) {
-            let op: QueryOperationType = arr.find((o) => {
-                return o.id === oid;
-            });
+            let op: QueryOperationType = arr.find((o) => o.id === oid);
             if (op) {
                 return op;
             }
@@ -965,15 +954,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSavedQueryById(id: number): QueryRecord|null {
-        return this.savedQueries.find((q) => {
-            return q.id === id;
-        });
+        return this.savedQueries.find((q) => q.id === id);
     }
 
     getSavedQueryByName(name: string): QueryRecord|null {
-        return this.savedQueries.find((q) => {
-            return q.name === name;
-        });
+        return this.savedQueries.find((q) => q.name === name);
     }
 
     applyMenuItemAccess() {
@@ -1184,7 +1169,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     onColumnChangeEvent($event: Event, element: TipQaUiElement): void {
-        this.onColumnChange(element.bindValue, element.id as number);
+        this.onColumnChange(element.bindValue as string, element.id as number);
     }
 
     onColumnChange(bindValue: string, id: number): void {
@@ -1203,7 +1188,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             let qfOpId: string = this.ogDefaults.get(ogName);
             if (qfOpId) {
                 opElement.dataSource[opElement.bindValue] = qfOpId;
-                this.onOperationChange(opElement.bindValue, opElement.id as number);
+                this.onOperationChange(opElement.bindValue as string, opElement.id as number);
                 return;
             }
         } else {
@@ -1216,7 +1201,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         valField.dataSource[valField.bindValue] = "";
 
         if (ogName == "tfOnly") {
-            this.onOperationChange(opElement.bindValue, id + 1);
+            this.onOperationChange(opElement.bindValue as string, id + 1);
         }
     }
 
@@ -1281,7 +1266,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     onOperationChangeEvent($event: Event, element: TipQaUiElement) {
-        this.onOperationChange(element.bindValue, element.id as number);
+        this.onOperationChange(element.bindValue as string, element.id as number);
     }
 
     onOperationChange(bindValue: string, id: number) {
@@ -1365,13 +1350,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 result.push(dateToFrmtDate(element.dataSource[element.bindValue]), dateToFrmtDate(element.dataSource[element.bindValue2]));
                 break;
             case "doublenumber":
-                result.push(element.dataSource[element.bindValue], element.dataSource[element.bindValue2]);
+                result.push(+element.dataSource[element.bindValue], +element.dataSource[element.bindValue2]);
                 break;
             case "date":
                 result.push(dateToFrmtDate(element.dataSource[element.bindValue]));
                 break;
             case "choicemulti":
                 result = element.dataSource[element.bindValue];
+                break;
+            case "number":
+                result.push(+element.dataSource[element.bindValue]);
                 break;
             default:
                 result.push(element.dataSource[element.bindValue]);
@@ -1648,7 +1636,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         && dateRegExp.test(criteriaValue[0]) && dateRegExp.test(criteriaValue[1]);
                     break;
                 case "number":
-                    isValid = criteriaValue[0] && criteriaValue[0] === 'number' 
+                    isValid = criteriaValue[0] && typeof criteriaValue[0] === 'number' 
                         && ((criteriaValue[0] == 0 && opName == "Is greater than") || isFinite(criteriaValue[0]));
                     if ( !criteriaValue[0] ) {
                         isValid = false;
@@ -1674,60 +1662,47 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         element.dataSource[element.bindValue] = res;
     }
 
-    // approvalFindForm(elementId, multi) {
-    //     this.findElementId = elementId;
-    //     this.findElementMulti = multi;
-    //     let modType = null;
-    //     switch (this.qbContext.queryType) {
-    //         case "AM":
-    //         case "CA":
-    //         case "CH":
-    //         case "DM":
-    //         case "IP":
-    //         case "NC":
-    //         case "RI":
-    //         case "FME":
-    //             modType = this.qbContext.queryType;
-    //             break;
-    //         case "SN_TC":
-    //             modType = "SN";
-    //             break;
-    //         case "TM_CLS":
-    //         case "TM_CTP":
-    //         case "TM_PM":
-    //         case "TM_PTS":
-    //             modType = "TM";
-    //             break;
-    //         case "GT_AT":
-    //         case "GT_MS":
-    //         case "GT_PR":
-    //             modType = "GT";
-    //             break;
-    //         case "SI":
-    //             modType = "RI";
-    //             break;
-    //         default:
-    //             // no modType
-    //             break;
-    //     }
-    //     modType = "QB-" + modType;
-    //     this.findFormLoad.approvalGroup = true;
-    //     setTimeout( () => {
-    //         //angular.element('#findAssigneeModel').modal('show');
-    //         openPersonApprovalGroupModal(qbc, modType, false, multi);
-    //     });
-    // }
+    setModuleType(): string {
+        switch (this.qbContext.queryType) {
+            case "SN_TC":
+                return "SN";
+                break;
+            case "TM_CLS":
+            case "TM_CTP":
+            case "TM_PM":
+            case "TM_PTS":
+                return "TM";
+                break;
+            case "GT_AT":
+            case "GT_MS":
+            case "GT_PR":
+                return "GT";
+                break;
+            case "SI":
+                return "RI";
+                break;
+            default:
+                return ["AM", "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.qbContext.queryType);
+                break;
+        }
+    }
 
-    // approvalGroupFindFormGridClickOK(rows) {
-    //     angular.element('#findAssigneeModel').modal('hide');
-    //     let res = rows.map(item => {
-    //         return item.approver;
-    //     }).join();
-    //     this.setFindValue(res);
-    // }
-    // approvalGroupFindFormGridClickCancel() {
-    //     angular.element('#findAssigneeModel').modal('hide');
-    // }
+
+    approvalFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad['approvalGroup'] = true;
+        let moduleType = this.setModuleType();
+        this.findFormModuleType = "QB-" + (moduleType ? moduleType : "");
+        setTimeout( () => {
+            this.reassigneeFindFormComponent.showPersonApprovalFindForm(this.findElementMulti);
+        });
+    }
+
+    approvalGroupFindFormGridClickOK(rows: ReassignFindFormPersonApprovalEvent) {
+        let res = rows.map(item => item.approver).join();
+        this.setFindValue(res);
+    }
 
     binLocationFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
@@ -1907,30 +1882,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementId = element.id;
         this.findElementMulti = element.multi;
         this.findFormLoad["location"] = true; 
-        let modType = null;
-        switch (this.qbContext.queryType) {
-            case "SN_TC":
-                modType = "SN";
-                break;
-            case "TM_CLS":
-            case "TM_CTP":
-            case "TM_PM":
-            case "TM_PTS":
-                modType = "TM";
-                break;
-            case "GT_AT":
-            case "GT_MS":
-            case "GT_PR":
-                modType = "GT";
-                break;
-            case "SI":
-                modType = "RI";
-                break;
-            default:
-                modType = ["AM", "CA", "CH", "DM", "IP", "RI", "NC"].find(type => type === this.qbContext.queryType);
-                break;
-        }
-        let params = modType ? { "moduleType": modType } : null;
+        let moduleType = this.setModuleType();
+        let params = moduleType ? { "moduleType": moduleType } : null;
         setTimeout( () => {
             this.locationFindFormComponent.showFindForm(params, this.findElementMulti);
         });
@@ -2011,19 +1964,19 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setFindValue(res);
     }
 
-    // processCodeFindForm($event: Event, element: TipQaUiElement) {
-    //     this.findElementId = element.id;
-    //     this.findElementMulti = element.multi;
-    //     this.findFormLoad["processCode"] = true;
-    //     setTimeout( () => {
-    //         this.processCodeFindFormComponent.showFindForm(this.findElementMulti);
-    //     });
-    // }
+    processCodeFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["processCode"] = true;
+        setTimeout( () => {
+            this.processFindFormComponent.showFindForm(this.findElementMulti);
+        });
+    }
 
-    // processCodeFindFormGridClickOK(rows: ProcessCodeFindFormEvent) {
-    //     let res = rows.map(item => item.commRefNum).join();
-    //     this.setFindValue(res);
-    // }
+    processCodeFindFormGridClickOK(rows: ProcessFindFormEvent) {
+        let res = rows.map(item => item.commRefNum).join();
+        this.setFindValue(res);
+    }
 
     productGroupFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;

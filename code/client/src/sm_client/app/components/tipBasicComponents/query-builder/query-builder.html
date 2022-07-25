@@ -5,7 +5,7 @@
         <div style="display:inline-block">{{lang.SAVED_QUERIES}}&nbsp;</div>
         <div style="display:inline-block;width: 75%" >
             <select [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" class="form-control current-query">
-                <option *ngFor="let query of queryDdList" [value]="query.id">
+                <option *ngFor="let query of queryDdList" [ngValue]="query.id">
                     {{query.name}}
                 </option>
             </select>
@@ -258,7 +258,7 @@
 </div>
 </div>
 
-<!-- <tipreassigneefindform lang="vari[0]" *ngIf="findFormLoad['approvalGroup']"></tipreassigneefindform> -->
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoad['approvalGroup']" [parentScope]="scope" [approvalOnly]="false" [fromModuleScreen]="findFormModuleType"></tip-reassignee-find-form>
 <tip-bin-location-find-form [lang]="vari[0]" *ngIf="findFormLoad['binLocation']" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>
 <tip-ca-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['caCode']" (onOkClicked)="caCodeFindFormGridClickOK($event)"></tip-ca-code-find-form>
 <tip-category-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['caCategory']" (onOkClicked)="categoryCodeFindFormGridClickOK($event)"></tip-category-code-find-form>
@@ -274,7 +274,7 @@
 <tip-personnel-id-find-form [lang]="vari[0]" *ngIf="findFormLoad['personnel']" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
 <tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['poNumber']" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
 <tip-procedure-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['procedureCode']" (onOkClicked)="procedureCodeFindFormGridClickOK($event)"></tip-procedure-code-find-form>
-<!-- <tipprocesscodefindform [lang]="vari[0]" *ngIf="findFormLoad['processCode']" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tipprocesscodefindform> -->
+<tip-process-find-form [lang]="vari[0]" *ngIf="findFormLoad['processCode']" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 <tip-product-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['productGroup']" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
 <tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoad['program']" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
 <tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoad['project']" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>

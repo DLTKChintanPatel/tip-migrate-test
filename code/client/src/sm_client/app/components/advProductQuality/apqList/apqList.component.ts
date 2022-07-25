@@ -125,11 +125,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         }
     }
 
-    dummyQuery() {
-        const params = { "queryType": "APQ", "conditions": "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":909,\"operationValue\":\"3\",\"criteriaValue\":[\"\"]}]}", "showTaskPlanningDetail": false, "supplierSiteCodeMap": {} };
-        this.loadApqList(params);
-    }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
