@@ -365,7 +365,7 @@ public class LoginController {
                 requestDTO.setBusinessUnit(userParamsResp.get("businessUnit"));
             }
 
-            if(samlAuthEnabled) {
+            if(samlAuthEnabled || userLoginRequestDTO.isSamlUser()) {
                 response.setSamlUser(true);
                 requestDTO.setSamlUser(true);
             }

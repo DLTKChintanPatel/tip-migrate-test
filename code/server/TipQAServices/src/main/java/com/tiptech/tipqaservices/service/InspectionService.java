@@ -3745,7 +3745,7 @@ public class InspectionService {
                     }
                 }
 
-                if(!req.isSamlUser()  &&  inspectionSaveCritDTO.isHasBeenOverridden()) {
+                if(!userInfo.isSamlUser()  &&  inspectionSaveCritDTO.isHasBeenOverridden()) {
                     long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
                     GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), req.getWhoModified(), currentDBDate, ipResult.getBusinessUnit());
                     inspectionDAO.saveObject(skillOverride);
