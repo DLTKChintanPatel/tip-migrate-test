@@ -667,6 +667,22 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('siteCode');
                             window.localStorage.removeItem('supplierNumber');
                             window.localStorage.removeItem('securityGroups');
+                            window.localStorage.removeItem('modLinkFrom');
+                            window.localStorage.removeItem('modLinkPk');
+                            window.localStorage.removeItem('supervisorLoginId');
+                            window.localStorage.removeItem('overriddenFor');
+                            window.localStorage.removeItem('validateSuperviseOverride');
+                            window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                            window.localStorage.removeItem('overConsumptionWarningDetail');
+                            window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                            window.localStorage.removeItem('whoApproved');
+                            window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                            window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                            window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                            window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                            window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                            window.localStorage.removeItem('sfeMatAllocationItemNumbers');
+                            window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1371,7 +1387,8 @@ class AppController extends ComponentController {
         let self = this;
         let buObj = {
             "businessUnit": this.userData.businessUnit,
-            "moduleId":     newModuleId
+            "moduleId":     newModuleId,
+            "samlUser":     this.userData.samlUser
         };
         this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
             // console.log("NEW User Data", result.data);
@@ -1424,6 +1441,22 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('siteCode');
                     window.localStorage.removeItem('supplierNumber');
                     window.localStorage.removeItem('securityGroups');
+                    window.localStorage.removeItem('modLinkFrom');
+                    window.localStorage.removeItem('modLinkPk');
+                    window.localStorage.removeItem('supervisorLoginId');
+                    window.localStorage.removeItem('overriddenFor');
+                    window.localStorage.removeItem('validateSuperviseOverride');
+                    window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                    window.localStorage.removeItem('overConsumptionWarningDetail');
+                    window.localStorage.removeItem('inventoryItemNumberTransactionIn');
+                    window.localStorage.removeItem('whoApproved');
+                    window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                    window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
+                    window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+                    window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
+                    window.localStorage.removeItem('inventoryItemNumberTransactionOut');
+                    window.localStorage.removeItem('sfeMatAllocationItemNumbers');
+                    window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
