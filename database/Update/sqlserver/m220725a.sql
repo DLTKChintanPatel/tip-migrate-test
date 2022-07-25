@@ -1,6 +1,6 @@
 /*
    Quality Database Modification Oracle Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
+   Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: tab
    date: 07/25/2022
    versions: WEB
