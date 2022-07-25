@@ -675,7 +675,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     assigneeGridClickOK() {
         let rows: AssigneeRecordDataDTO[] = this.findFormGridComponent.getSelectedRows();
         let assigneeRowData = rows[0];
-        let multiResults = [];
+        let multiResults: ReassignFindFormPersonApprovalEvent = [];
         if (assigneeRowData) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
@@ -1007,3 +1007,8 @@ type ReassignParams = {
 }
 
 export type ReassignFindFormReassignEvent = ReassignParams
+
+export type ReassignFindFormPersonApprovalEvent = {
+    approver: string;
+    businessUnit: string;
+}[]
