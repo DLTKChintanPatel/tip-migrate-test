@@ -95,7 +95,7 @@ export type TipQaUiElement = {
     spcCritSn?: number;
     methodDesc?: string;
     measure?: string;
-    bindCheckboxValue?: boolean;
+    bindCheckboxValue?: string;
     hasValidInput?: boolean;
     isFlowOverIconVisible?: boolean;
     isSummaryElement?: boolean;

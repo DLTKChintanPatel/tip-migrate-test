@@ -749,6 +749,11 @@ import { ProjectProgramDataResponseDTO } from './dto/projectProgramDataResponseD
 import { ProjectListResponseDTO } from './dto/projectListResponseDTO.model';
 import { ProjectProgramRelSaveRequestDTO } from './dto/projectProgramRelSaveRequestDTO.model';
 import { ProjectProgramRelDeleteRequestDTO } from './dto/projectProgramRelDeleteRequestDTO.model';
+import { ProcessListRequestDTO } from './dto/processListRequestDTO.model';
+import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO.model';
+import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
+import { ProcessDefectRelSaveRequestDTO } from './dto/processDefectRelSaveRequestDTO.model';
+import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
 import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
 import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
 import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
@@ -3122,6 +3127,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProjectToProgramCode(params: ProjectProgramRelDeleteRequestDTO) {
         return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/deleteProjectToProgramCode', params);
+    }
+
+    getProcessList(params: ProcessListRequestDTO) {
+        return this.doPut<ProcessListResponseDTO>('ncGeneral/getProcessList', params);
+    }
+
+    getProcessDefectData(params: ProcessListRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/getProcessDefectData', params);
+    }
+
+    saveProcessToDefectCode(params: ProcessDefectRelSaveRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/saveProcessToDefectCode', params);
+    }
+
+    deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
     }
 
     getQuerySetup(params: QuerySetupRequestDTO) {

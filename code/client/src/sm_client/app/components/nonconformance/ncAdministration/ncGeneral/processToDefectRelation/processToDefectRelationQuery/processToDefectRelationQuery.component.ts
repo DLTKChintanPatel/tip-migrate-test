@@ -1,0 +1,85 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { ProcessToDefectRelationQueryService } from './processToDefectRelationQuery.service';
+import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import lodash from 'lodash';
+import $log from 'hlog';
+import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
+import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
+import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+
+@Component({
+	selector: 'process-to-defect-relation-query',
+	templateUrl: './processToDefectRelationQuery.html'
+  })
+export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
+    processToDefectRelationQueryService: ProcessToDefectRelationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: ProcessToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, dataService: DataService, 
+        processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
+        super("processToDefectRelationQuery", processToDefectRelationService, dataService, messageDialogBoxService, 
+            uiRouter, processToDefectRelationDomain, tipSharedService);
+        this.processToDefectRelationQueryService = processToDefectRelationQueryService;
+        this.dataService = dataService;
+        this.domain = processToDefectRelationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryProcessList() {
+        let params: ProcessListRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "processCode":  lodash.toUpper(this.domain.queryData.processCode),
+            "processDesc":  this.domain.queryData.processDesc,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.processToDefectRelationQueryService.getProcessList(params)
+            .subscribe(data => {
+                $log.info('ProcessList: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = lodash.get(data, 'processList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+    openProcessCodeFindForm() {
+        this.processFindFormComponent.showFindForm(false);
+    }
+
+    processCodeFindFormOkClicked(rows: ProcessFindFormEvent) {
+        this.domain.queryData.processCode = rows[0].processCode;
+    }
+}

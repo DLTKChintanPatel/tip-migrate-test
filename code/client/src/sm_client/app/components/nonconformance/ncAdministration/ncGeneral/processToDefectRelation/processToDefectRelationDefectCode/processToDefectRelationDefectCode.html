@@ -1,24 +1,25 @@
-<div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.selectedProcess) || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedProcess.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)" ng-click="vm.openDefectCodeFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openDefectCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.selectedProcess) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly) || (vm.userData.businessUnit != vm.domain.selectedProcess.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
-                    ng-click="vm.addDefectCodeRelation()">
+                <button class="btn" title="New" [disabled]="disabledCreateRelation()"
+                    (click)="addDefectCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.domain.selectedProcess) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
-                    ng-click="vm.deleteDefectCodeRelation()">
+                <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
+                    (click)="deleteDefectCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
-                    ng-click="vm.saveDefectDataRelation()">
+                <button class="btn" title="Save" [disabled]="disableSaveRelation()"
+                    (click)="saveDefectDataRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
-                    ng-click="vm.rowCancelChanges()">
+                <button class="btn" title="Cancel" [disabled]="disableSaveRelation()"
+                    (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -26,41 +27,42 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.processToDefectRelationGridData"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tipgrid>
+            <tip-grid-angular 
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [results]="processToDefectRelationGridData" 
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [templates]="[
+                    {templateName: 'defectCodeViewTemplate', template: defectCodeViewTemplate},
+                    {templateName: 'defectCodeEditTemplate', template: defectCodeEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
 
-<!-- Find Form -->
-<tipdefectcodefindform lang="vm.vari[0]" pagescope="vm"></tipdefectcodefindform>
-
-<!-- General Warning -->
-<div class="modal" id="processToDefectRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
+<ng-template #defectCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.defectCode}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridDefectCodeFindForm(options.rowIndex)">
+        </i>
     </div>
-</div>
+</ng-template>
 
-<!-- General routing yes model -->
-<div class="modal" id="yesNoDefectRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
+<ng-template #defectCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.defectCode" [maxLength]="8" (onValueChanged)="onDefectCodeValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridDefectCodeFindForm(options.rowIndex)">
+        </i>
     </div>
-</div>
+</ng-template>
+
+<tip-defect-code-find-form [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
