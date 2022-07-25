@@ -168,22 +168,20 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "amaudittypequery",
+                "url":      baseUrl + ".amaudittypequery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
+                "url":      baseUrl + ".amaudittypelist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + 'formView',
+                "url":      baseUrl + '.formView',
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

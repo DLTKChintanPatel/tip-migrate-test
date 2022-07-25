@@ -1,8 +1,8 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
-import { amAuditTypeToCommonRelationListState } from './amAuditTypeToCommonRelationList.state';
-import { AmAuditTypeToCommonRelationList } from './amAuditTypeToCommonRelationList.component';
+import { amAuditTypeListState } from './amAuditTypeList.state';
+import { AmAuditTypeList } from './amAuditTypeList.component';
 import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
@@ -10,12 +10,12 @@ import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/gener
     GenericCodeMaintenanceListModule,
     UIRouterModule.forChild({
       states: [
-        amAuditTypeToCommonRelationListState
+        amAuditTypeListState
       ]
     }),
   ],
-  declarations: [AmAuditTypeToCommonRelationList]
+  declarations: [AmAuditTypeList]
 })
-class AmAuditTypeToCommonRelationListModule { }
+class AmAuditTypeListModule { }
 
-export { AmAuditTypeToCommonRelationListModule };
+export { AmAuditTypeListModule };

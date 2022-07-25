@@ -7,7 +7,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
   providedIn: 'root',
 })
 
-export class AmAuditTypeToCommonRelationListService {
+export class AmAuditTypeListService {
     constructor() {
     }
 

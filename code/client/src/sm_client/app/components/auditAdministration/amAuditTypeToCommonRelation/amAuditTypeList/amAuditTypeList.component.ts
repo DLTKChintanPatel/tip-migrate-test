@@ -4,7 +4,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
-import { AmAuditTypeToCommonRelationListService } from './amAuditTypeToCommonRelationList.service';
+import { AmAuditTypeListService } from './amAuditTypeList.service';
 import {AmAuditTypeToCommonRelationDomain, AmAuditTypeToCommonRelationDomainEventTypes} from '../amAuditTypeToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 
@@ -17,22 +17,22 @@ import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/ge
 
 @Component({
 	selector: 'am-audit-type-to-common-relation-list',
-	templateUrl: './amAuditTypeToCommonRelationList.html'
+	templateUrl: './amAuditTypeList.html'
   })
-export class AmAuditTypeToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    amAuditTypeToCommonRelationListService: AmAuditTypeToCommonRelationListService;
+export class AmAuditTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    amAuditTypeListService: AmAuditTypeListService;
     domain: AmAuditTypeToCommonRelationDomain;
     dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(amAuditTypeToCommonRelationListService: AmAuditTypeToCommonRelationListService, dataService: DataService,
+    constructor(amAuditTypeListService: AmAuditTypeListService, dataService: DataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonRelationList", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeList", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
 
-        this.amAuditTypeToCommonRelationListService = amAuditTypeToCommonRelationListService;
+        this.amAuditTypeListService = amAuditTypeListService;
 
         // Add your grid container and generic name.
         // this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_CONTAINER;
@@ -55,7 +55,7 @@ export class AmAuditTypeToCommonRelationList extends BaseComponentController imp
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AmAuditTypeToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.amAuditTypeToCommonRelationListService.getListGridColumns(this.vari[0]), 
+            this.amAuditTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
