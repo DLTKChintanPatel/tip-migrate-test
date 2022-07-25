@@ -1,6 +1,15 @@
 <tip-code-maintenance titleLabel="PROJECT_TO_PROGRAM_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
     
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain">
+    <div class="row" headerFields>
+        <div class="col-md-5" >
+            <label>{{vari[0].PROJECT}}</label>
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.project" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'e6f097b6394731784d746c5f0b60c4b936b550cab0fce728c5b4ed9d7b47061e:0')" >
+        </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">

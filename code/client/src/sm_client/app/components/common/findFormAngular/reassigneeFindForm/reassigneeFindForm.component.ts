@@ -335,21 +335,21 @@ export class ReassigneeFindFormComponent implements OnInit {
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
-                this.fromModuleScreen = "NC";
+                this.funcModule = "NC";
                 break;
             case "CH_APPROVALS":
-                this.fromModuleScreen = "CH";
+                this.funcModule = "CH";
                 break;
             case "CA_APPROVALS":
             case "CA_APPROVALS_NO_DEFAULT":
-                this.fromModuleScreen = "CA";
+                this.funcModule = "CA";
                 break;
             default:
-                this.fromModuleScreen = this.fromModuleScreen;
+                this.funcModule = this.fromModuleScreen;
                 break;
         }
         if (this.fromModuleScreen.startsWith("QB-")) {
-            this.fromModuleScreen = this.fromModuleScreen.substring(3, this.fromModuleScreen.length);
+            this.funcModule = this.fromModuleScreen.substring(3, this.fromModuleScreen.length);
         }
         this.searchBy = "person";
         this.forceCloseOperationWhenNoData = false;

@@ -744,6 +744,11 @@ import { FactoryDefectDataResponseDTO } from './dto/factoryDefectDataResponseDTO
 import { DefectFactoryRelDeleteRequestDTO } from './dto/defectFactoryRelDeleteRequestDTO.model';
 import { ApqTaskPlanSaveRequestDTO } from './dto/apqTaskPlanSaveRequestDTO.model';
 import { ApqTypeTaskPlanTempRelListResponseDTO } from './dto/apqTypeTaskPlanTempRelListResponseDTO.model';
+import { ProjectListRequestDTO } from './dto/projectListRequestDTO.model';
+import { ProjectProgramDataResponseDTO } from './dto/projectProgramDataResponseDTO.model';
+import { ProjectListResponseDTO } from './dto/projectListResponseDTO.model';
+import { ProjectProgramRelSaveRequestDTO } from './dto/projectProgramRelSaveRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from './dto/projectProgramRelDeleteRequestDTO.model';
 import { ProcessListRequestDTO } from './dto/processListRequestDTO.model';
 import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO.model';
 import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
@@ -3098,6 +3103,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<FactoryDefectDataResponseDTO>('ncGeneral/getFactoryDefectData', params);
     }
 
+    getProjectProgramData(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/getProjectProgramData', params);
+    }
+
+    getNCProjectList(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectListResponseDTO>('ncGeneral/getProjectList', params);
+    }
+
+    saveProjectToProgramCode(params: ProjectProgramRelSaveRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/saveProjectToProgramCode', params);
+    }
+
+    deleteProjectToProgramCode(params: ProjectProgramRelDeleteRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/deleteProjectToProgramCode', params);
+    }
+
     getProcessList(params: ProcessListRequestDTO) {
         return this.doPut<ProcessListResponseDTO>('ncGeneral/getProcessList', params);
     }
@@ -3114,4 +3135,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
     }
 }
+
+ 
 

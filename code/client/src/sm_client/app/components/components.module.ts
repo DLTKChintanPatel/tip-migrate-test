@@ -28,6 +28,7 @@ import { ContractToProgramRelationModule } from "./nonconformance/ncAdministrati
 import { DefectLocationToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation.module";
 import { DefectToFactoryRelationModule } from "./nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.module";
 import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.module";
+import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 
 @NgModule({
@@ -60,6 +61,7 @@ import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration
     DefectLocationToDefectRelationModule,
     DefectToFactoryRelationModule,
     FactoryToDefectRelationModule,
+    ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
   ],
   entryComponents: []
