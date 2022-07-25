@@ -15,6 +15,7 @@ import $log from 'hlog';
 import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 
 @Component({
 	selector: 'process-to-defect-relation-query',
@@ -29,6 +30,7 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     uiRouter: UIRouter;
     
 
+    @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, dataService: DataService, 
@@ -73,4 +75,11 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
             });
     }
 
+    openProcessCodeFindForm() {
+        this.processFindFormComponent.showFindForm(false);
+    }
+
+    processCodeFindFormOkClicked(rows: ProcessFindFormEvent) {
+        this.domain.queryData.processCode = rows[0].processCode;
+    }
 }

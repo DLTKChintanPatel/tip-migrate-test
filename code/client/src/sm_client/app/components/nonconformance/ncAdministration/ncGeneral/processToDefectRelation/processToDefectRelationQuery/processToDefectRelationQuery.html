@@ -14,7 +14,7 @@
                             <label class="wrap-lablel">{{vari[0].PROCESS_CODE}}</label>
                             <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '57ecdcc58ed0d31b2e23a5bbeeefefcd5295873301fe8935dd8fa685acf2f7d3:0')" >
-                            <!-- <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
+                            <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
@@ -30,3 +30,5 @@
     </div>
     
 </tip-code-maintenance-query>
+
+<tip-process-find-form [lang]="vari[0]" (onOkClicked)="processCodeFindFormOkClicked($event)"></tip-process-find-form>

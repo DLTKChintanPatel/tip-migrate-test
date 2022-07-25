@@ -742,7 +742,6 @@ import { DefectFactoryDataResponseDTO } from './dto/defectFactoryDataResponseDTO
 import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 import { FactoryDefectDataResponseDTO } from './dto/factoryDefectDataResponseDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from './dto/defectFactoryRelDeleteRequestDTO.model';
-import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 import { ApqTaskPlanSaveRequestDTO } from './dto/apqTaskPlanSaveRequestDTO.model';
 import { ApqTypeTaskPlanTempRelListResponseDTO } from './dto/apqTypeTaskPlanTempRelListResponseDTO.model';
 import { ProcessListRequestDTO } from './dto/processListRequestDTO.model';
