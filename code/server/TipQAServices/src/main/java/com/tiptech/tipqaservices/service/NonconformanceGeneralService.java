@@ -1,4 +1,4 @@
-// LINT_TAG 4734DA8B790BB8A4CDFD509EA70D1E9F3AD054E93E7095BE1A14B9B942C490F5
+// LINT_TAG 74F15FA283901810C1B8877A61CA3034180334314463F0D7E26569657567A949
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -1032,6 +1032,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         break;
                     }
                     rel.setOrigBusinessUnit(projectCodeData.getBusinessUnit());
+                    rel.setDateModified(dateUtils.getCurrentUTCDate());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_PROJECT_CODE");
