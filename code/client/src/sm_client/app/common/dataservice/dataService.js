@@ -1,4 +1,4 @@
-// LINT_TAG A821EEF009177597E70E27B5FD6827F8CD4B171900E8A2FDF876B443AD8A7D95
+// LINT_TAG DD2E0FD25FAA9EA9BEFFE6FD0D83F513000DEB6F270D60B9AF8D994D007BC379
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11130,6 +11130,14 @@ class DataService {
 
     getServerIpInfo(params = { "businessUnit": this.getUser().getUserData().businessUnit }) {
         return this.doPut('getServerIp', params);
+    }
+
+    refreshAgentServers() {
+        return this.doPut('interface/refreshAgentServers');
+    }
+
+    removeAgentServers(params) {
+        return this.doPut('interface/removeAgentServers', params);
     }
 
     static factory($q, $http, restService) {
