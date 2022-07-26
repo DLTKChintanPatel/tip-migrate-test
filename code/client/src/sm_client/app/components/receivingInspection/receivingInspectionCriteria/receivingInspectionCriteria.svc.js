@@ -201,9 +201,9 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.VARIABLE_ACTUAL,
             "allowEditing": allowEdit,
             "cellTemplate": function (container, options) {
-                if (options.data.measure && options.data.minDecimalPrecision != null) {
+                if (!thisScope.isNullOrEmptyZeroAsNotNull(options.data.measure) && !thisScope.isNullOrEmptyZeroAsNotNull(options.data.minDecimalPrecision)) {
                     container.append(`${Number(options.data.measure).toFixed(options.data.minDecimalPrecision)} `);
-                } else if (options.data.measure) {
+                } else if (!thisScope.isNullOrEmptyZeroAsNotNull(options.data.measure)) {
                     container.append(`${options.data.measure}`);
                 } else {
                     container.append(`${""} `);
