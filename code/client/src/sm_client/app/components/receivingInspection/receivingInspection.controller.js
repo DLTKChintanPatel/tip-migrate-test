@@ -1,4 +1,4 @@
-// LINT_TAG 344E461170ECFA3CA7D57F8A90BEB200AAD26966F1E34524A8D737538CA0140F
+// LINT_TAG 6CBCC33963CF65538B00FA9E89FEE465273265C4D9C4C84CA812704FA8107955
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1300,6 +1300,9 @@ class ReceivingInspectionController extends ComponentController {
         let params = angular.copy(this.domain.modifiedRiIdentRec);
         params.riRecord.dateInsp = this.dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
         params.riRecord.dateCreated = this.dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+        if (params.riRecord.srcDateInserted && params.riRecord.srcDateInserted != null && params.riRecord.srcDateInserted != undefined) {
+            params.riRecord.srcDateInserted = this.dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
+        }
         params.validationNotRequired = true;
         params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
