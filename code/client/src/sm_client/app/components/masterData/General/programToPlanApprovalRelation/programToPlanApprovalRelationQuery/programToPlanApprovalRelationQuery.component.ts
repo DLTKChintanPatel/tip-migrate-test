@@ -4,9 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
 import {ProgramToPlanApprovalRelationDomain} from '../programToPlanApprovalRelation.domain';
-import { ProgramToPlanApprovalRelationCommonController } from '../programToPlanApprovalRelationCommon.controller';
 import lodash from 'lodash';
-import { ProgramToPlanApprovalRelationService } from '../programToPlanApprovalRelation.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
@@ -14,12 +12,13 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
 	selector: 'program-to-plan-approval-relation-query',
 	templateUrl: './programToPlanApprovalRelationQuery.html'
   })
-export class ProgramToPlanApprovalRelationQuery extends ProgramToPlanApprovalRelationCommonController implements OnInit, OnDestroy {
+export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;
     dataService: DataService;
     vari: any[];
@@ -32,9 +31,8 @@ export class ProgramToPlanApprovalRelationQuery extends ProgramToPlanApprovalRel
 
     constructor(programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService, dataService: DataService, 
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService, programToPlanApprovalRelationService: ProgramToPlanApprovalRelationService) {
-        super("programToPlanApprovalRelationQuery", programToPlanApprovalRelationService, dataService, messageDialogBoxService, 
-            uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        uiRouter : UIRouter, tipSharedService: TipSharedService ) {
+        super("programToPlanApprovalRelationQuery", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
         this.dataService = dataService;
         this.domain = programToPlanApprovalRelationDomain;

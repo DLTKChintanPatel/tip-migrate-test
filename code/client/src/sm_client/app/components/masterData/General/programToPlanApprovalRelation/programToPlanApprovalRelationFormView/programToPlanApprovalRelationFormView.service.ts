@@ -5,11 +5,11 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DeleteGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProgramToLoginRequestDTO.model';
 import { SaveUpdateGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
 })
-  
 export class ProgramToPlanApprovalRelationFormViewService {
     angularDataService: AngularDataService;
 
@@ -28,6 +28,12 @@ export class ProgramToPlanApprovalRelationFormViewService {
             map(response => response.body)
           );
     }
+
+    getGdProgramToLoginList(params: GdProgramToLoginListRequestDTO) {
+        return this.angularDataService.getGdProgramToLoginList(params).pipe(
+          map(response => response.body)
+        );
+      }
 
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [

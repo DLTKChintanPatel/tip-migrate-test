@@ -8,7 +8,7 @@ import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeM
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 
-export type ProgramToPlanApprovalRelationDomainEventTypes = DomainEventTypes | "PLAN_APPROVAL_CHANGED";
+export type ProgramToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
@@ -40,7 +40,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = userData.businessUnit;
     }
 
     shouldClear(userData: any): boolean {

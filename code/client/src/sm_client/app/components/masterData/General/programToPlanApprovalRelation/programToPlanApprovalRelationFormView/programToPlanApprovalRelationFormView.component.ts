@@ -1,13 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProgramToPlanApprovalRelationCommonController } from '../programToPlanApprovalRelationCommon.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ProgramToPlanApprovalRelationService } from '../programToPlanApprovalRelation.service';
 import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -19,13 +17,17 @@ import { GdProgramToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gd
 import { DeleteGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProgramToLoginRequestDTO.model';
 import { SaveUpdateGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProgramToLoginRequestDTO.model';
 import { GdProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/gdProgramToLogin.model';
-
+import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
     selector: 'program-to-plan-approval-relation-form-view',
     templateUrl: './programToPlanApprovalRelationFormView.html'
 })
-export class ProgramToPlanApprovalRelationFormView extends ProgramToPlanApprovalRelationCommonController implements OnInit, OnDestroy {
+export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
     dataService: DataService;
     domain: ProgramToPlanApprovalRelationDomain;
@@ -52,9 +54,8 @@ export class ProgramToPlanApprovalRelationFormView extends ProgramToPlanApproval
 
     constructor(programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService, dataService: DataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, programToPlanApprovalRelationService: ProgramToPlanApprovalRelationService) {
-        super("programToPlanApprovalRelationFormView", programToPlanApprovalRelationService, dataService, messageDialogBoxService, 
-            uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("programToPlanApprovalRelationFormView", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.programToPlanApprovalRelationFormViewService = programToPlanApprovalRelationFormViewService;
         this.domain = programToPlanApprovalRelationDomain;
@@ -76,8 +77,11 @@ export class ProgramToPlanApprovalRelationFormView extends ProgramToPlanApproval
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "PLAN_APPROVAL_CHANGED", () => {
-            this.refreshProgramToPlanApprovalRelationGrid(); 
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.fetchProgramToPlanApprovalRelDataFromDb(this.domain.currentSelectedRecord)
+            .then(() => {
+                this.refreshProgramToPlanApprovalRelationGrid();
+            });
         });
     }
 
@@ -235,7 +239,8 @@ export class ProgramToPlanApprovalRelationFormView extends ProgramToPlanApproval
     saveRelation() {
         let data: GdProgramToLoginDTO[] = [];
         let param: GdProgramToLoginDTO = {
-            "loginid":          this.selectedRelation.loginid,
+            "gdProgramToLoginPk":   this.selectedRelation.gdProgramToLoginPk ? this.selectedRelation.gdProgramToLoginPk : 0,
+            "loginid":              this.selectedRelation.loginid,
             "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
         };
         data.push(param);
@@ -326,6 +331,30 @@ export class ProgramToPlanApprovalRelationFormView extends ProgramToPlanApproval
         }
     }
 
+    fetchProgramToPlanApprovalRelDataFromDb(programCodeData: GProgramCode): Promise<boolean> {
+        if (objectIsEmpty(programCodeData)) {
+            this.domain.currentLoginIdData = [];
+            return Promise.resolve(false);
+        } else {
+            let params: GdProgramToLoginListRequestDTO = {
+                "programCode":  programCodeData.programCode,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+                "queryLbu":     this.domain.queryData.usingChildren
+            };
+            return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params))
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            return false;
+                        });
+                    } else {                        
+                        this.domain.currentLoginIdData = lodash.get(data, 'gdProgrmaToLoginList', []);
+                        return true;
+                    }
+                });
+        }
+    }
+
     rowCancelChanges() {
         this.selectedRelationIndex = this.programToPlanApprovalRelationGridData.indexOf(this.selectedRelation);
         if (this.relationNewRecord) {
@@ -353,7 +382,7 @@ export class ProgramToPlanApprovalRelationFormView extends ProgramToPlanApproval
     }
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
-		this.selectedRelation.loginid = lodash.toUpper(e.value);
+		this.selectedRelation.loginid = e.value;
         this.relationDataEdited = true;
 	}
 

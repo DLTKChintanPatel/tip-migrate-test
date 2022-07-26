@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { UIRouter } from '@uirouter/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -10,15 +11,13 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProgramToPlanApprovalRelationDomain, ProgramToPlanApprovalRelationDomainEventTypes } from '../programToPlanApprovalRelation.domain';
-import { ProgramToPlanApprovalRelationService } from '../programToPlanApprovalRelation.service';
-import { ProgramToPlanApprovalRelationCommonController } from '../programToPlanApprovalRelationCommon.controller';
 import { ProgramToPlanApprovalRelationListService } from './programToPlanApprovalRelationList.service';
 
 @Component({
 	selector: 'program-to-plan-approval-relation-list',
 	templateUrl: './programToPlanApprovalRelationList.html'
   })
-export class ProgramToPlanApprovalRelationList extends ProgramToPlanApprovalRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class ProgramToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService;
     domain: ProgramToPlanApprovalRelationDomain;
     dataService: DataService;
@@ -30,9 +29,8 @@ export class ProgramToPlanApprovalRelationList extends ProgramToPlanApprovalRela
 
     constructor(programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService, dataService: DataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, programToPlanApprovalRelationService: ProgramToPlanApprovalRelationService) {
-        super("programToPlanApprovalRelationList", programToPlanApprovalRelationService, dataService, messageDialogBoxService,
-            uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("programToPlanApprovalRelationList", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.programToPlanApprovalRelationListService = programToPlanApprovalRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;
