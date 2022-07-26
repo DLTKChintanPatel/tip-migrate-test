@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
 
+  // MD > Inspection Level
+  INSPECTION_LEVEL_GRID_CONTAINER = "inspectionLevelGridContainer",
+  INSPECTION_LEVEL_GRID_GENERIC_NAME = "inspectinLevelGridGenericName",
+
  // MD > Bin Location
   BIN_LOCATION_LIST_GRID_CONTAINER = "binLocationGridContainer",
   BIN_LOCATION_LIST_GRID_GENERIC_NAME = "binLocationListGenericName",

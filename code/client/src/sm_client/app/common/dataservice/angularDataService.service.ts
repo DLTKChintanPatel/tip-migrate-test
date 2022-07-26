@@ -770,6 +770,10 @@ import { DeleteGdProgramToLoginRequestDTO } from './dto/deleteGdProgramToLoginRe
 import { GdProgramToLoginListRequestDTO } from './dto/gdProgramToLoginListRequestDTO.model';
 import { GdProgramToLoginListResponseDTO } from './dto/gdProgramToLoginListResponseDTO.model';
 import { SaveUpdateGdProgramToLoginRequestDTO } from './dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { InspectionLevelListRequestDTO } from './domain/inspectionLevelListRequestDTO.model';
+import { InspectionLevelListResponseDTO } from './domain/inspectionLevelListResponseDTO.model';
+import { InspectionLevelUpdateRequestDTO } from './domain/inspectionLevelUpdateRequestDTO.model';
+import { InspectionLevelUpdateResponseDTO } from './domain/inspectionLevelUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2415,6 +2419,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveUpdateProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/saveOrUpdateProcedureCode", params);
+    }
+
+    getInspectionLevelListForCodeMaintenance(params: InspectionLevelListRequestDTO) {
+        return this.doPut<InspectionLevelListResponseDTO>('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params: InspectionLevelUpdateRequestDTO) {
+        return this.doPut<InspectionLevelUpdateResponseDTO>('cm/updateSaveInspectionLevel', params);
     }
 
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
