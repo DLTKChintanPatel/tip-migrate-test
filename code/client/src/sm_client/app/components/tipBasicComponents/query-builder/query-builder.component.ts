@@ -209,13 +209,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
 
         this.dropdownSettings = {
-            "idField": "item_id",
-            "textField": "item_text",
+            "idField": "securityGroup",
+            "textField": "label",
             "defaultOpen": false,
             "singleSelection": false,
             "enableCheckAll": false,
             "allowSearchFilter": false,
-            "limitSelection": -1
+            "limitSelection": -1,
+            "maxHeight": 150
         };
 	}
 
@@ -2186,5 +2187,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.buildFindElements();
         hideTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
         showTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
+    }
+
+    refreshQueryBuilder(): void {
+        if (this.qbContext.queryType) {
+            this.getSetup();
+        }
     }
 }

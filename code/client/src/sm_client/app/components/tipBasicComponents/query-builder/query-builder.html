@@ -137,15 +137,18 @@
                     </div>
                     <div class="col-sm-6" *ngIf="showSavePublicQueryOption && !showList">
                         <div>
-                            <input type="checkbox" [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"/>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"/>
                             <label>{{lang.PUBLIC}}</label>
                         </div>
                         <div>
-                            <label>{{lang.SECURITY_GROUPS}}</label>
-                            <ng-multiselect-dropdown name="secGrp" [data]="newQuery.allowedSecurityGroups" [disabled]="!newQuery.savePublic"
-                                style="width:500px;" *ngIf="!isSingleSecGrp" [settings]="dropdownSettings" [(ngModel)]="selectedSecurityGroups">
-                            </ng-multiselect-dropdown>
+                            <div *ngIf="!isSingleSecGrp" class="row col-sm-8">
+                                <label>{{lang.SECURITY_GROUPS}}</label>
+                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="!newQuery.savePublic"
+                                    style="width:400px;font-size: 13px;"[(ngModel)]="selectedSecurityGroups">
+                                </ng-multiselect-dropdown>
+                            </div>
                             <div *ngIf="isSingleSecGrp">
+                                <label>{{lang.SECURITY_GROUPS}}</label>
                                 <input type="checkbox" [checked]="newQuery.savePublic == 'T'" disabled/>
                                 <label>{{selectedSecurityGroups.length > 0 ? selectedSecurityGroups[0].label : ""}}</label>
                             </div>
