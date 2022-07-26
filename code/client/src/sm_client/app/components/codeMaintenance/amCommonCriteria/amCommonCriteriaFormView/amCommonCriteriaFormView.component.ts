@@ -1,0 +1,590 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { AmCommonCriteriaFormViewService } from './amCommonCriteriaFormView.service';
+import { AmCommonCriteriaDomain } from '../amCommonCriteria.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import lodash from 'lodash';
+import { dateToFrmtDate} from 'src/sm_client/app/utils/dateUtils';
+import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
+import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+
+
+
+
+ interface ExtAmCommCrit extends Omit<AmCommCrit, ""> {
+    minimumDecimalPrecision?: number,
+    instText?: string,
+    reviewText?: string
+}
+
+@Component({
+    selector: 'am-common-criteria-form-view',
+    templateUrl: './amCommonCriteriaFormView.html'
+})
+export class AmCommonCriteriaFormView extends BaseComponentController implements OnInit, OnDestroy {
+    amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;
+    dataService: DataService;
+    domain: AmCommonCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: ExtAmCommCrit;
+    vari: any[];
+    readOnly: boolean;
+    skillLevelDesc: string;
+    skillLevelList: GInspSkillLevel[];
+    expanded: boolean;
+    edInstance: any;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    auditTextAttachSettings: TipAttachmentSettings;
+    memoLoading: boolean = false;
+    skillLevelElementArrayList: string[];
+    isToolNumberDisable: boolean;
+    critDate: string;
+    validData: boolean;
+    lookupObj: any;
+    gridInfo: GridInfo<any> = {};
+    auditMemoText: string;
+    allAttachMent: TipAttachmentBarComponent[];
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
+    @ViewChild("dmAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("auditTrailAttachment") auditTextAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("auditCommentsHtmlEditor") auditCommentsHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
+
+
+    constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, dataService: DataService,
+        amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("amCommonCriteriaFormView", dataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+
+        this.amCommonCriteriaFormViewService = amCommonCriteriaFormViewService;
+        this.domain = amCommonCriteriaDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+
+        this.setMemoAndAttachment();
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachMent)
+             .then(() => {
+                this.setMemoAndAttachment();
+             });
+        })
+        
+    }
+
+    ngAfterViewInit(): void {  
+        this.setEditorConfig();
+        this.setAuditEditorConfig();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = {
+            "gridContainer":    'amCommCriteriaHistoryGridContainer',
+            "gridConfig":       this.getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.amCommonCriteriaFormViewService.getGridColumns(this.vari[0])),
+            "gridData":         []
+        }
+    }
+
+    getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean) {
+        let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);   
+        gridConfig.columns = columns;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        gridConfig.selection = {
+            "mode": multiSelect ? 'multiple' : 'single'
+        }
+    
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+                let rowdata = e.component.getSelectedRowsData()[0];
+                if (rowdata) {
+                    this.loadAuditInstructionMemoText(rowdata);
+                }
+            }
+        };
+        
+     gridConfig.onRowClick = (e) => {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    this.loadAuditInstructionMemoText(e.data);
+                }
+            };
+        return gridConfig;
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText: string ) {
+        let htmlText = memoText;
+        $log.info( 'Original text :' + htmlText );
+        let wrapped = $( "<div>" + htmlText + "</div>" );
+        wrapped.find( "meta" ).remove();
+        wrapped.find( "title" ).remove();
+        memoText = wrapped.html();
+        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        return memoText;
+    }
+
+    saveRecord () {
+        if ( this.domain.isRecordEdited() ) {
+            this.record.instText = this.removeHeadAndBodyTagsFromHTML( this.record.instText );
+            this.record.reviewText = this.removeHeadAndBodyTagsFromHTML( this.record.reviewText );
+            if ( this.domain.isNewRecord() ) {
+                if ( !this.record.critCode || this.record.critCode.trim() == '' ) {
+                    let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                     return;
+                }
+            }
+            this.domain.userAcceptedWarnings = [];
+            this.saveData();
+        }
+    }
+
+    saveData() {    
+        TipAttachmentBarComponent.saveAttachmentBars(this.allAttachMent).then(() => {
+            $log.info( "saveDataToDb" );
+            let params = {
+                "auditCommonCriteria": this.record,
+                "businessUnit":        this.userData.businessUnit,
+                "memoText":            this.domain.memoText,
+                "memoTextEdited":      this.domain.memoTextEdited,
+                "isDeleting":          false,
+                "histReactivate":      this.domain.histReactivate
+            };
+            this.amCommonCriteriaFormViewService.saveAmCommonCriteria( params ).subscribe( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.message ) {
+                    if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
+                        let warningMessage = this.vari[0][data.message];
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
+                        let warningMessage = this.vari[0][data.message];
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message == "USE_AM_COMM_HISTORY") {
+                        let warningYesNoMessage = this.vari[0][data.message];
+                        this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if(response == MESSAGE_DIALOG_BOX.YES) {
+
+                            }
+                        })
+                     } else {
+                        this.handleValidationErrors( data.message );
+                    }
+                } else {
+                    this.record = lodash.cloneDeep(data.auditCommonCriteria);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                    this.domain.clearFlags();
+                }
+            } );
+        });
+        
+    }
+
+    handleValidationErrors ( message ) {
+        let errors;
+        let isJson = true;
+        var self = this;
+        try {
+            errors = JSON.parse( message );
+        } catch ( e ) {
+            isJson = false;
+        }
+        if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
+            let warningMessage = this.getVariMessage( message );
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.warningMessage = '' ;
+            this.domain.focusId = "";
+            this.validData = true;
+            this.domain.savedDataWarningMsgs = [];
+            this.domain.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys( errors ).forEach( key => {
+                let valType = errors[key][0];
+                if ( valType == 'V' || valType == 'N' ) {
+                    self.validData = false;
+                    //
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = self.lookupObj[key];
+                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    if ( self.domain.focusId == "" ) {
+                        self.domain.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    self.domain.savedDataWarningMsgs.push( pair );
+                }
+            } );
+
+            if ( !this.validData ) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataWarningMsgs = [];
+                let warningMessage = errorMsg;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if ( this.domain.savedDataWarningMsgs != [] ) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage () {
+        if ( this.domain.savedDataWarningMsgs.length ) {
+            let key = this.domain.savedDataWarningMsgs[0][0];
+            let ekey = this.domain.savedDataWarningMsgs[0][1];
+            let dkey = this.lookupObj[key];
+
+            this.domain.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO);
+            return false;
+        } else {
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            this.saveData();
+            return true;
+        }
+    }
+
+    filterBy(record: ExtAmCommCrit, item: ExtAmCommCrit) {
+        return item.critSn == record.critSn;
+    }
+
+
+    loadDescriptionListsData () {
+        this.skillLevelElementArrayList = [];
+        this.skillLevelList = [];
+        return new Promise<boolean>((resolve) => {
+            this.amCommonCriteriaFormViewService.getAmCriteriaDropDownInfo().subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                    resolve(false);
+                } else {
+                    this.skillLevelList = data.skillLevelList;
+                    this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
+                    this.skillLevelElementArrayList.sort();
+                    resolve(true);
+                }
+            } );
+        })
+        
+    }
+
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+        if ( objectArrayToBeConverted ) {
+            resultElementArrayList.length = 0;
+            resultElementArrayList.push( "" );
+            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+            }
+        }
+    }
+
+    setMemoAndAttachment() {
+        this.loadInstructionMemoText();
+        this.getAttachmentSettings();
+    }
+
+    getAttachmentSettings() {
+       
+        this.dmTemplateAttachmentSettings = {
+            "isViewOnly":          this.readOnly,
+            "moduleType":          "AM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+            "attachmentGrp":       lodash.get(this.record, 'attachmentGrpTemplate', 0),
+            "viewingDoc":          false,
+            "useDmTemplate":       true,
+            "excludeDocRev":       true
+        };
+
+        this.instructionAttachSettings = {
+            "isViewOnly":          this.readOnly,
+            "moduleType":          "AM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+            "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "AM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+        this.setupAttachBars(this.dmTemplateAttachmentSettings);
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.auditTextAttachSettings);
+        this.allAttachMent = [this.dmTemplateAttachmentBar, this.instructionAttachmentBar, this.auditTextAttachmentBar];
+    }
+
+    dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
+        this.record.attachmentGrpTemplate = attachmentGrp;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    instAttachmentSaveEvent ( attachmentGrp ) {
+        this.record.attachmentGrp = attachmentGrp;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    skillLevelChanged (val: string) {
+        this.record.skillLevel = val;
+        this.populateDescriptionField(this.skillLevelList );
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    loadInstructionMemoText () {
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         this.record.instMtsn,
+            "businessUnit": this.record.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto )
+               .subscribe( data => {
+                   $log.info("getMemoText results: ", data);
+                   if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                       this.setCommentsElement(data.memoHtml);
+                   } else {
+                       this.setCommentsElement("");
+                   }
+               });
+       } else {
+            this.setCommentsElement("");
+       }
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto )
+                .subscribe( data => {
+                    this.setAuditCommentsElement(data.memoHtml);
+                } );
+        } else {
+            this.setAuditCommentsElement("");
+        }
+    }
+
+    setCommentsElement(memoHtml) {
+        this.memoLoading = true;
+        this.domain.memoText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
+    }
+
+    setAuditCommentsElement(memoHtml) {
+        this.memoLoading = true;
+        this.auditMemoText = memoHtml;
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
+    }
+
+    convertToDecimalPlaces ( fieldValue ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.record.minimumDecimalPrecision != null && this.record.minimumDecimalPrecision > 0 ) {
+            return parseFloat( fieldValue ).toFixed( this.record.minimumDecimalPrecision );
+        }
+        return fieldValue;
+    }
+
+    populateDescriptionField ( listOfObjects ) {
+        let val = lodash.find(listOfObjects, {skillLevel: this.record.skillLevel});
+        $log.info( "populateDescriptionField: ", val );
+
+        this.skillLevelDesc = val ?  val.skillDesc : "";
+    }
+
+    getFieldValue ( fieldName, value, indexField, listOfObjects ) {
+        let val = null;
+        if ( listOfObjects && value ) {
+            let row = listOfObjects.find( function ( item ) {
+                return item[indexField] == value;
+            } );
+            if ( row ) {
+                val = row[ fieldName ];
+            }
+        }
+        $log.info( "getFieldValue: ", val );
+        return val;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.edInstance.option('height', '1000px');
+        } else {
+            this.edInstance.option('height', '150px');
+        }
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        editorConfig.onContentReady = (e) => {
+            this.edInstance = e.component;
+            let quillInstane = this.edInstance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    if (!this.memoLoading) {
+                        this.commentsUpdated();
+                    }
+                }
+            });
+        }
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+    }
+
+    setAuditEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {}
+            });
+        }
+        setHtmlConfigToComponent(this.auditCommentsHtmlEditorComponent, editorConfig);
+    }
+
+    commentsUpdated() {
+        this.domain.memoTextEdited = true;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    openAmCommonCriteriaHistory () {
+
+        this.gridInfo.gridData = [];
+
+        if ( this.record && this.record.critCode ) {
+            let params = {
+                "critSn":       this.record.critSn,
+                "businessUnit": this.record.businessUnit
+            };
+            this.amCommonCriteriaFormViewService.getAmCommonCriteriaHistory( params ).subscribe( data =>{
+                if ( data.message ) {
+                  this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX);
+                } else {
+                    this.auditMemoText = "";
+                    this.prepareGridInfo();
+                    this.gridInfo.gridData = data.auditCommonCriteriaList;
+                    ($(this.auditTrailElement.nativeElement) as any).modal('show');
+  
+                }
+            } );
+        }
+  }
+
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: ExtAmCommCrit) {
+        this.record = record;
+        this.loadDescriptionListsData().then((resolve: boolean) => {
+            if(resolve) {
+                this.critDate = dateToFrmtDate( this.record.critDate );
+                this.record.minScore = this.convertToDecimalPlaces( this.record.minScore );
+                this.record.maxScore = this.convertToDecimalPlaces( this.record.maxScore );
+                this.populateDescriptionField( this.skillLevelList );
+                this.domain.critCode = this.record.critCode;      
+                this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
+                this.setMemoAndAttachment(); 
+            }
+        })
+    }
+}
+
+interface GridInfo<TRowData>  {
+    gridConfig?: TipGridConfig<TRowData>;
+    gridContainer?: string;
+    gridData?: TRowData[];
+}

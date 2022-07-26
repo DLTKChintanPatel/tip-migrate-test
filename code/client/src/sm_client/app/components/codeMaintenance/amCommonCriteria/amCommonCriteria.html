@@ -1,0 +1,30 @@
+<tip-code-maintenance titleLabel="COMMON_CRITERIA" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
+
+    <h1>nahid</h1>
+
+    <div class="row margin-btn-rows" headerFields>
+        <div class="col-sm-9">
+            <div class="row">
+                <div class="col-sm-6 form-group has-feedback">
+                    <label>{{vari[0].COMMON_CRITERIA_CODE}}</label>
+                    <input id="commonCriteriaCode" type="text" class="form-control input" [(ngModel)]="domain.critCode" readonly capitalize="true"
+                    name="commonCriteriaCode" autocomplete="off" (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '9f60d2938f0f2753f9593b97444c982c656e90190d3debb799d25a4220c45f1a:0')" />
+                </div>
+
+                <div class="col-sm-3 form-group has-feedback">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control input" [(ngModel)]="domain.businessUnit" readonly  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9f60d2938f0f2753f9593b97444c982c656e90190d3debb799d25a4220c45f1a:1')" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>
