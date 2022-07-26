@@ -21,22 +21,19 @@ export class ProgramToProjectRelation extends BaseComponentController implements
     dataService: DataService;
     vari: any[];
     domain: ProgramToProjectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(programToProjectRelationService: ProgramToProjectRelationService, dataService: DataService,
-        programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
+        programToProjectRelationDomain: ProgramToProjectRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("programToProjectRelation", dataService, uiRouter, programToProjectRelationDomain, tipSharedService);
 
         this.domain = programToProjectRelationDomain;
         this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.programToProjectRelationService = programToProjectRelationService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {

@@ -45,7 +45,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     gridDataCopyBeforeInserting: ProgramProjectRelDTO[];
     oldRecord: ProgramProjectRelDTO;
     programToProjectRelationProjectCodeGridContainer: string;
-    gridListConfig: any;
     relationDataEdited: boolean;
     relationNewRecord: boolean;
     disableDeleteButton: boolean;
@@ -95,7 +94,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     }
 
     ngAfterViewInit() {
-        this.gridListConfig = this.getListGridConfigs();
         this.programToProjectRelationProjectCodeGridConfig = this.getListGridConfigs();
         this.programToProjectRelationProjectCodeGridHelper = new GridHelper(this.dataService, this.programToProjectRelationProjectCodeGridContainer, 
                 this.programToProjectRelationProjectCodeGridGenericName, this.dataGrid.getGridInstance());
@@ -371,8 +369,41 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             "programCode":        null
         };
 
-        let exists = false;
+        let exists = this.checkDuplicateFactoryCodeExists(data,params);
 
+        if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.usingChildren;
+            this.programToProjectRelationProjectCodeService.saveProgramToProjectCode(params).subscribe(result => {
+                if (result.message) {
+                    if (result.message == "ENTER_VALID_PROJECT_CODE") {
+                        this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        if (this.oldRecord.gprogramProjectRelPk != 0) {
+                            this.loadProgramToProjectData();
+                        }
+                    } else {
+                        this.warningMessage = result.message;
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    }
+                    if (!this.multiSelectProgramFindForm) {
+                        this.setParamOnError();
+                    }
+                } else {
+                    if (this.multiSelectLocationFindForm) {
+                        this.relationDataEdited = false;
+                        this.domain.recordEdited = false;
+                        this.relationNewRecord = false;
+                        this.multiSelectLocationFindForm = false;
+                    }
+                    this.programToProjectRelationGridData = result.programProjectData;
+                    this.dataGrid.getGridInstance().refresh();
+                }
+            });
+        }
+    }
+    checkDuplicateFactoryCodeExists(data: any, params: ProgramProjectRelSaveRequestDTO) {
+        let exists : boolean = false;
         for (var i = 0; i < data.length; i++) {
             if (data[i].project) {
                 exists = false;
@@ -416,36 +447,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                 this.setParamOnError();
             }
         }
-        if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.usingChildren;
-            this.programToProjectRelationProjectCodeService.saveProgramToProjectCode(params).subscribe(result => {
-                if (result.message) {
-                    if (result.message == "ENTER_VALID_PROJECT_CODE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
-                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                        if (this.oldRecord.gprogramProjectRelPk != 0) {
-                            this.loadProgramToProjectData();
-                        }
-                    } else {
-                        this.warningMessage = result.message;
-                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    }
-                    if (!this.multiSelectProgramFindForm) {
-                        this.setParamOnError();
-                    }
-                } else {
-                    if (this.multiSelectLocationFindForm) {
-                        this.relationDataEdited = false;
-                        this.domain.recordEdited = false;
-                        this.relationNewRecord = false;
-                        this.multiSelectLocationFindForm = false;
-                    }
-                    this.programToProjectRelationGridData = result.programProjectData;
-                    this.dataGrid.getGridInstance().refresh();
-                }
-            });
-        }
+        return exists;
     }
 
     setParamOnError() {

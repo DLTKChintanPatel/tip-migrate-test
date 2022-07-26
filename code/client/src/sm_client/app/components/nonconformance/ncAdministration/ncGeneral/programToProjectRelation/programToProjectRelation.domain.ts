@@ -8,6 +8,7 @@ import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMa
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { ProgramProjectRelDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDTO.model';
 
 export type ProgramToProjectRelationDomainEventTypes = DomainEventTypes;
 
@@ -29,9 +30,8 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    programProjectData: any[];
-    selectedProgram: any;
-    usingChildren: any;
+    programProjectData: ProgramProjectRelDTO[];
+    usingChildren: boolean;
     screenIsViewOnly: boolean;
 
     constructor () {
@@ -78,11 +78,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            programCode: null
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
