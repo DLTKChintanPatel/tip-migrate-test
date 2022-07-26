@@ -723,6 +723,7 @@ import { AuditCommonCriteriaUpdateResponseDTO } from './dto/auditCommonCriteriaU
 import { GetAuditCommonCriteriaListRequestDTO } from './dto/getAuditCommonCriteriaListRequestDTO.model';
 import { GetAuditCommonCriteriaListResponseDTO } from './dto/getAuditCommonCriteriaListResponseDTO.model';
 import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
+import { AmCommonCriteriaHistRequestDTO } from './dto/amCommonCriteriaHistRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -1099,7 +1100,7 @@ export class AngularDataService {
     saveUpdateProductGroup(params: ProductGroupUpdateRequestDTO) {
         return this.doPut<ProductGroupUpdateResponseDTO>('ch/saveUpdateProductGroup', params);
     }
-    getMemo(memoRequestDto : MemoRequestDTO) {
+    getMemo(memoRequestDto : MemoRequestDTO, hideLoadPanel: boolean = true) {
         if (this.isUndefinedOrNull(memoRequestDto.businessUnit)) {
             throw 'getMemo::memoRequestDto missing businessUnit';
         }
@@ -1113,7 +1114,7 @@ export class AngularDataService {
             memoRequestDto.mtsn = 0;
         }
 
-        return this.doPut<MemoResponseDTO>('memo', memoRequestDto, true);
+        return this.doPut<MemoResponseDTO>('memo', memoRequestDto, hideLoadPanel);
     }
     getGCategoryList(params: MDCategoryCodeQueryRequestDTO) {
         return this.doPut<MDCategoryCodeQueryResponseDTO>("cm/getGCategoryList", params);
@@ -2993,6 +2994,12 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getAmCriteriaDropDownInfo(params?: any) {
         return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
+    }
+
+    getAmCommonCriteriaHistory(params: AmCommonCriteriaHistRequestDTO) {
+        return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaHist', params).pipe(
+            map(response => response.body)
+        )
     }
 
 
