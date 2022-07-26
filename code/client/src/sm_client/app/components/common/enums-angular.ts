@@ -518,6 +518,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer",
   LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName"
 
+  //Program to Plan Approval Relation
+  PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
+  PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
