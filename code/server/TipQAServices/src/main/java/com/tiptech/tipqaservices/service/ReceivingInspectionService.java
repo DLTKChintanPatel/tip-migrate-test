@@ -1,4 +1,4 @@
-// LINT_TAG DF84B016F317ED9E7EFDF2F2ED7D853D943CB9A04ADC9564EE2A36E3ACC61EEF
+// LINT_TAG D5BBDA72242FBC02BBA93AA39DAE38D19B18C2D1817F9F96739DFAF941C40E50
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1527,6 +1527,9 @@ public class ReceivingInspectionService {
         critReq.setCommodity(riRecord.getCommRefNum());
         critReq.setWarehouse(riRecord.getWarehouse());
         String iiType = riRecord.getIitype();
+        if("S".equals(riRecord.getInspOrigin())) {
+            iiType = "O";
+        }
         if(StringUtils.isEmpty(iiType)) {
             iiType = "L";
         }
