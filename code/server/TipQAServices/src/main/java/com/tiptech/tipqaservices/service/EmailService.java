@@ -1,4 +1,4 @@
-// LINT_TAG 45E855C43FF18ED776CBE49B2211E653B97FD9515C009DCCAD8ECEFF458EA930
+// LINT_TAG A95C63C5B68A3E0D3F3A866987E6452F6A8D47BA25180CBE937CCD1BBFEDBAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -808,7 +808,7 @@ public class EmailService {
                 }
                 return false;
             }
+            return false;
         }
-        return true;
     }
 }
