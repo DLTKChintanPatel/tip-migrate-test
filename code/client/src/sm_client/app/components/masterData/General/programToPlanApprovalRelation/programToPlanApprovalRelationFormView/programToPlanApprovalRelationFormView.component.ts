@@ -289,7 +289,10 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             } else {
                 exists = true;
                 let warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_LOGIN_ID);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                    .then(() => {
+                        this.focusGridLoginIdField();
+                    });
                 this.setParamOnError();
                 break;
             }
@@ -311,7 +314,10 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     if (data.message == "ENTER_VALID_LOGIN_ID") {
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {
+                                this.focusGridLoginIdField();
+                            });
                         if (!this.relationNewRecord) {
                             this.loadProgramToPlanApprovalRelationData();
                         }
