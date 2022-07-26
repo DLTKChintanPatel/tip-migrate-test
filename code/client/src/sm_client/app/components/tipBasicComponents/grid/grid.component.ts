@@ -241,6 +241,12 @@ export class GridComponent implements OnInit{
   closeModal ( modal:string ) {
       hideModal( '#' + modal );
   }
+
+  setFocusOnAParticularCellOfGrid(indexOfTheRow, cellName) {
+      setTimeout(() => {
+          this.getGridInstance().editCell(indexOfTheRow, cellName);
+      }, 0);
+  }
   
 }
 

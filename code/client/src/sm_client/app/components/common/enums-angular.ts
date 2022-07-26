@@ -475,6 +475,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = "gtPreventiveMaintenanceGridContainer",
   GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME = "gtPreventiveMaintenanceGridGenericName",
 
+  //MD> Project To Program Relation List grid
   PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
   PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
 
@@ -488,6 +489,20 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer",
   DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName",
 
+  // MD > Factory To Defect Code 
+  FACTORY_TO_DEFECT_CODE_GRID_CONTAINER = "factoryToDefectCodeGridContainer",
+  FACTORY_TO_DEFECT_CODE_GRID_GENERIC_NAME = "factoryToDefectCodeGridGenericName",
+  FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_CONTAINER = "factoryToDefectCodeCodeRelationGridContainer",
+  FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_GENERIC_NAME = "factoryToDefectCodeCodeRelationGridGenericName",
+  //MD> Project To Program Relation Program Code grid
+  PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER = 'projectToProgramRelGridContainer',
+  PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME = 'projectToProgramRelGridGenericName',
+
+  // MD > Prcess To Defect Grid      
+  MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer",
+  MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName",
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName"
   // Program to Project Relation
   PROGRAM_TO_PROJECT_RELATION_GRID_CONTAINER = "programToProjectRelListGridContainer",
   PROGRAM_TO_PROJECT_RELATION_GRID_GENERIC_NAME = "programToProjectRelListGridGenericName",

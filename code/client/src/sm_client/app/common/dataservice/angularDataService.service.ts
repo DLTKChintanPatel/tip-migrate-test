@@ -739,7 +739,24 @@ import { SaveGtEscalationDataRequestDTO } from './dto/saveGtEscalationDataReques
 import { DefectListRequestDTO } from './dto/defectListRequestDTO.model';
 import { DefectListResponseDTO } from './dto/defectListResponseDTO.model';
 import { DefectFactoryDataResponseDTO } from './dto/defectFactoryDataResponseDTO.model';
+import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
+import { FactoryDefectDataResponseDTO } from './dto/factoryDefectDataResponseDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from './dto/defectFactoryRelDeleteRequestDTO.model';
+import { ApqTaskPlanSaveRequestDTO } from './dto/apqTaskPlanSaveRequestDTO.model';
+import { ApqTypeTaskPlanTempRelListResponseDTO } from './dto/apqTypeTaskPlanTempRelListResponseDTO.model';
+import { ProjectListRequestDTO } from './dto/projectListRequestDTO.model';
+import { ProjectProgramDataResponseDTO } from './dto/projectProgramDataResponseDTO.model';
+import { ProjectListResponseDTO } from './dto/projectListResponseDTO.model';
+import { ProjectProgramRelSaveRequestDTO } from './dto/projectProgramRelSaveRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from './dto/projectProgramRelDeleteRequestDTO.model';
+import { ProcessListRequestDTO } from './dto/processListRequestDTO.model';
+import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO.model';
+import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
+import { ProcessDefectRelSaveRequestDTO } from './dto/processDefectRelSaveRequestDTO.model';
+import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
+import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
+import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
+import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
 import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 import { ProgramListRequestDTO } from './dto/programListRequestDTO.model';
 import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
@@ -2416,6 +2433,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/create', params);
     }
 
+    getFactoryOperationData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/getFactoryOperationData', params);
+    }
+
+    deleteFactoryToOperationCode(params: FactoryOperationRelDeleteRequest) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/deleteFactoryToOperationCode', params);
+    }
+
+    saveFactoryToOperationCode(params: FactoryOperationRelSaveRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/saveFactoryToOperationCode', params);
+    }
+
     updateQICCode(params : CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/update', params);
     }
@@ -3073,6 +3102,59 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<DefectFactoryDataResponseDTO>('ncGeneral/deleteDefectToFactoryCode', params);
     }
 
+    getDmTaskCodeList(params: GTaskCodeRequestDTO) {
+        return this.doPut<DmTaskCodeResponseDTO>("dm/getDmTaskCodeList", params);
+    }
+    saveApqTaskPlans(params: ApqTaskPlanSaveRequestDTO) {
+        return this.doPut<ApqTaskPlanListResponseDTO>('apq/saveApqTaskPlans', params);
+    }
+    getApqTypeTaskPlanTempRelList(params: ApqTypeRequestDTO) {
+        return this.doPut<ApqTypeTaskPlanTempRelListResponseDTO>('apq/getApqTypeTaskPlanTempRelList', params);
+    }
+
+    saveFactoryToDefectCode(params: DefectFactoryRelSaveRequestDTO) {
+        return this.doPut<FactoryDefectDataResponseDTO>('ncGeneral/saveFactoryToDefectCode', params);
+    }
+
+    deleteFactoryToDefectCode(params: DefectFactoryRelDeleteRequestDTO) {
+        return this.doPut<FactoryDefectDataResponseDTO>('ncGeneral/deleteFactoryToDefectCode', params);
+    }
+
+    getFactoryDefectData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryDefectDataResponseDTO>('ncGeneral/getFactoryDefectData', params);
+    }
+
+    getProjectProgramData(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/getProjectProgramData', params);
+    }
+
+    getNCProjectList(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectListResponseDTO>('ncGeneral/getProjectList', params);
+    }
+
+    saveProjectToProgramCode(params: ProjectProgramRelSaveRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/saveProjectToProgramCode', params);
+    }
+
+    deleteProjectToProgramCode(params: ProjectProgramRelDeleteRequestDTO) {
+        return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/deleteProjectToProgramCode', params);
+    }
+
+    getProcessList(params: ProcessListRequestDTO) {
+        return this.doPut<ProcessListResponseDTO>('ncGeneral/getProcessList', params);
+    }
+
+    getProcessDefectData(params: ProcessListRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/getProcessDefectData', params);
+    }
+
+    saveProcessToDefectCode(params: ProcessDefectRelSaveRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/saveProcessToDefectCode', params);
+    }
+
+    deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
+    }
     getNCProgramList(params: ProgramListRequestDTO) {
         return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
     }

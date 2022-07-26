@@ -1,4 +1,70 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
-    <!-- Add all formView fields here -->
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openOperationFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" [attr.title]="vari[0].NEW" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
+                    (click)="addOperationCodeRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" [attr.title]="vari[0].DELETE" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
+                    (click)="deleteOperationCodeRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" [attr.title]="vari[0].SAVE" [disabled]="domain.recordEdited == false || readOnly"
+                    (click)="saveOperationDataRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" [attr.title]="vari[0].CANCEL" [disabled]="domain.recordEdited == false || readOnly"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular 
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [results]="factoryToOperationRelationGridData" 
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [templates]="[
+                    {templateName: 'defectCodeViewTemplate', template: defectCodeViewTemplate},
+                    {templateName: 'defectCodeEditTemplate', template: defectCodeEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
+        </div>
+    </div>
 </tip-code-maintenance-form-view>
+
+<ng-template #defectCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridOperationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #defectCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.operationCode" [maxLength]="8" (onValueChanged)="onOperationCodeValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridOperationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-operation-find-form 
+    [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)">
+</tip-operation-find-form>

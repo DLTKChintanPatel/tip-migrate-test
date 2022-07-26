@@ -16,6 +16,7 @@ import lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
+import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -43,7 +44,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     messageDialogBoxService: MessageDialogBoxService;
     searchBy: string;
     hideSearchOn: boolean;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<AssigneeRecordDataDTO> = {};
     @ViewChild(FindFormComponent) PersonApprovalFindFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -334,21 +335,21 @@ export class ReassigneeFindFormComponent implements OnInit {
         switch (this.fromModuleScreen) {
             case "NC_APPROVALS":
             case "NC_APPROVALS_NO_DEFAULT":
-                this.fromModuleScreen = "NC";
+                this.funcModule = "NC";
                 break;
             case "CH_APPROVALS":
-                this.fromModuleScreen = "CH";
+                this.funcModule = "CH";
                 break;
             case "CA_APPROVALS":
             case "CA_APPROVALS_NO_DEFAULT":
-                this.fromModuleScreen = "CA";
+                this.funcModule = "CA";
                 break;
             default:
-                this.fromModuleScreen = this.fromModuleScreen;
+                this.funcModule = this.fromModuleScreen;
                 break;
         }
         if (this.fromModuleScreen.startsWith("QB-")) {
-            this.fromModuleScreen = this.fromModuleScreen.substring(3, this.fromModuleScreen.length);
+            this.funcModule = this.fromModuleScreen.substring(3, this.fromModuleScreen.length);
         }
         this.searchBy = "person";
         this.forceCloseOperationWhenNoData = false;
@@ -672,9 +673,9 @@ export class ReassigneeFindFormComponent implements OnInit {
 
 
     assigneeGridClickOK() {
-        let rows = this.findFormGridComponent.getSelectedRows();
+        let rows: AssigneeRecordDataDTO[] = this.findFormGridComponent.getSelectedRows();
         let assigneeRowData = rows[0];
-        let multiResults = [];
+        let multiResults: ReassignFindFormPersonApprovalEvent = [];
         if (assigneeRowData) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
@@ -1006,3 +1007,8 @@ type ReassignParams = {
 }
 
 export type ReassignFindFormReassignEvent = ReassignParams
+
+export type ReassignFindFormPersonApprovalEvent = {
+    approver: string;
+    businessUnit: string;
+}[]

@@ -12,6 +12,7 @@ import { AdvProductQualityComponent } from "./advProductQuality.component";
 import { advProductQualityState } from "./advProductQuality.state";
 import { ApqIdentificationModule } from "./apqIdentification/apqIdentification.module";
 import { ApqListModule } from "./apqList/apqList.module";
+import { ApqProcessingModule } from "./apqProcessing/apqProcessing.module";
 import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module";
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module"
     ApqSubscriptionModule,
     ApqListModule,
     ApqIdentificationModule,
+    ApqProcessingModule,
     UIRouterModule.forChild({
       states: [
         advProductQualityState
