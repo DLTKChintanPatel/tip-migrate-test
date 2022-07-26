@@ -757,7 +757,6 @@ import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
 import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
 import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
-import { DefectFactoryRelSaveRequestDTO } from './dto/defectFactoryRelSaveRequestDTO.model';
 import { ProgramListRequestDTO } from './dto/programListRequestDTO.model';
 import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
 import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
