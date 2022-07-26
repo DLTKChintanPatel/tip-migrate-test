@@ -138,6 +138,9 @@ class TransferController extends ComponentController {
         this.errorMessageShow = false;
         this.overrideComments = null;
         this.supervisorAuthenticateSuccess = false;
+        this.overConsumptionAuthorizationFromTransactionModal = false;
+        this.expirationWarningFromMaterialAllocationLoad = false;
+        this.overConsumptionWarningDetail = null;
     }
 
     doTransfer() {
@@ -236,8 +239,78 @@ class TransferController extends ComponentController {
                             angular.element('#supervisorOverride').modal('show');
                         }
                     });
+                    return;
+                }  else if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "SFE_SUPERVISOR_OVERRIDE") {
+                    console.log ("SFE_SUPERVISOR_OVERRIDE Module");
+                        this.overConsumptionAuthorizationFromTransactionModal =  window.localStorage.getItem("overConsumptionAuthorizationFromTransactionModal");
+                        this.overConsumptionWarningDetail = window.localStorage.getItem("overConsumptionWarningDetail");
+                        console.log ("overConsumptionAuthorizationFromTransactionModal" + this.overConsumptionAuthorizationFromTransactionModal);
+                        console.log ("overConsumptionWarningDetail" + this.overConsumptionWarningDetail);
+                        let params = {
+                            "loginId": this.userData.loginId,
+                            "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
+                            "ssoUser": true
+                        };
+
+                        this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
+                            console.log ("Data" + data);
+                            if ( data.data.message) {
+                                this.warningMessage =  data.data.message;
+                                console.log(data.data.message);
+                                angular.element( '#generalWarnOk' ).modal( 'show' );
+                            } else {
+                                console.log("Supervisor Authentication successfull..");
+                                this.skillOverrideModuleType = "SFE";
+                                this.supervisorAuthenticateSuccess = true;
+                                angular.element('#supervisorOverride').modal('show');
+                            }
+                        });
+                    return;
+                } else if (window.localStorage.getItem("moduleName") && (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE" ||
+                    window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_IN_SUPERVISOR_OVERRIDE" ||
+                    window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE")) {
+                    console.log("Module = " + window.localStorage.getItem("moduleName"));
+                    this.expirationWarningFromMaterialAllocationLoad = true;
+                    let params = {
+                        "loginId": this.userData.loginId,
+                        "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
+                        "ssoUser": true
+                    };
+
+                    this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
+                        console.log("Data" + data);
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            console.log(data.data.message);
+                            angular.element('#generalWarnOk').modal('show');
+                        } else {
+                            this.supervisorAuthenticateSuccess = true;
+                            angular.element('#supervisorOverride').modal('show');
+                        }
+                    });
+                    return;
+                } else if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "TCM_MAT_ALLOC_OVERRIDE") {
+                    console.log("Module = " + window.localStorage.getItem("moduleName"));
+                        this.overConsumptionAuthorizationFromTransactionModal =  true;
+                        let params = {
+                            "loginId": this.userData.loginId,
+                            "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
+                            "ssoUser": true
+                        };
+
+                        this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
+                            console.log ("Data" + data);
+                            if ( data.data.message) {
+                                this.warningMessage =  data.data.message;
+                                console.log(data.data.message);
+                                angular.element( '#generalWarnOk' ).modal( 'show' );
+                            } else {
+                                this.supervisorAuthenticateSuccess = true;
+                                angular.element('#supervisorOverride').modal('show');
+                            }
+                        });
+                    return;
                 }
-                return;
             }
         }
         //}
@@ -414,7 +487,34 @@ class TransferController extends ComponentController {
 
     performOverride() {
         let self = this;
-        if ((this.skillOverrideModuleType == "RI" || this.skillOverrideModuleType == "IP" || this.skillOverrideModuleType == "GT") && this.overrideComments) {
+        if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "SFE_SUPERVISOR_OVERRIDE" && this.skillOverrideModuleType == "SFE" && this.overrideComments) {
+           console.log("saving SFE Skill override comments");
+            saveAttachmentBars([ this.skillLevelResultsAttachSettings ]).then(() => {
+                let params = {
+                    "modLinkFrom": localStorage.getItem('modLinkFrom'),
+                    "modLinkPk": localStorage.getItem('modLinkPk'),
+                    "overrideAttachmentGrp": this.skillLevelResultsAttachSettings.attachmentGrp,
+                    "whoApproved": this.userData.loginId,
+                    "overriddenFor": localStorage.getItem('overriddenFor'),
+                    "businessUnit": this.userData.businessUnit,
+                    "comments": this.overrideComments,
+                    "module": "G"
+                };
+                this.dataService.saveSkillOverride(params).then(data => {
+                    if (data.data.message) {
+                        self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element("#generalWarnOk").modal("show");
+                    } else {
+                            angular.element("#supervisorOverride").modal("hide");
+                            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+                            angular.element('#generalWarnOk').modal('show');
+                            this.$timeout(() => {
+                                this.clearOverrideLocalStorage();
+                            }, 300);
+                    }
+                });
+            });
+        } else if ((this.skillOverrideModuleType == "RI" || this.skillOverrideModuleType == "IP" || this.skillOverrideModuleType == "GT") && this.overrideComments) {
             console.log("Perform Override" + this.skillOverrideModuleType);
             saveAttachmentBars([this.skillLevelResultsAttachSettings]).then(() => {
                 let params = {
@@ -441,6 +541,59 @@ class TransferController extends ComponentController {
                     }
                 });
             });
+        }  else if (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE" && this.overrideComments) {
+            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers')) : [];
+            let record = {};
+            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTransactionOut");
+            record.overrideComments = this.overrideComments;
+            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp
+            inventoryOverrideItemNumbers.push(record);
+
+            window.localStorage.setItem('whoApproved', this.userData.loginId);
+            window.localStorage.setItem('inventoryOverrideTransactionOutItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
+            angular.element("#supervisorOverride").modal("hide");
+            this.$timeout(() => {
+                this.clearMaterialExpLocalStorage();
+            }, 300);
+        } else if (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_IN_SUPERVISOR_OVERRIDE" && this.overrideComments) {
+            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTransactionInItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionInItemNumbers')) : [];
+            let record = {};
+            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTransactionIn");
+            record.overrideComments = this.overrideComments;
+            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp
+            inventoryOverrideItemNumbers.push(record);
+            window.localStorage.setItem('whoApproved', this.userData.loginId);
+            window.localStorage.setItem('inventoryOverrideTransactionInItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
+            angular.element("#supervisorOverride").modal("hide");
+            this.$timeout(() => {
+                this.clearMaterialExpLocalStorage();
+            }, 300);
+        } else if (window.localStorage.getItem("moduleName") == "TCM_MAT_ALLOC_OVERRIDE" && this.overrideComments) {
+            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')) : [];
+            let record = {};
+            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTcmMatAlloc");
+            record.overrideComments = this.overrideComments;
+            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp
+            inventoryOverrideItemNumbers.push(record);
+            window.localStorage.setItem('inventoryOverrideTcmMatAllocItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
+            window.localStorage.setItem('whoApproved', this.userData.loginId);
+            angular.element("#supervisorOverride").modal("hide");
+            this.$timeout(() => {
+                this.clearMaterialExpLocalStorage();
+            }, 300);
+        } else if (window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE" && this.overrideComments) {
+            let inventoryOverrideItemNumbers = window.localStorage.getItem('sfeMatAllocationItemNumbers') != null ? JSON.parse(window.localStorage.getItem('sfeMatAllocationItemNumbers')) : [];
+            let record = {};
+            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberSfeMatAlloc");
+            record.overrideComments = this.overrideComments;
+            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp
+            inventoryOverrideItemNumbers.push(record);
+            window.localStorage.setItem('sfeMatAllocationItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
+            window.localStorage.setItem('whoApproved', this.userData.loginId);
+            angular.element("#supervisorOverride").modal("hide");
+            this.$timeout(() => {
+                this.clearMaterialExpLocalStorage();
+            }, 300);
         } else {
             this.drawRedBorder = true;
             this.authenticateWarningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
@@ -448,9 +601,12 @@ class TransferController extends ComponentController {
         }
     }
 
+    saveResultAttachments (attachmentGrp) {
+    }
+
     cancelClickedFromSkillLevelWarnModal() {
         cancelAttachmentBars([ this.skillLevelResultsAttachSettings ]).then(() => {
-            this.timeout(() => {
+            this.$timeout(() => {
                 angular.element("#supervisorOverride").modal("hide");
             }, 0);
         });
@@ -1104,7 +1260,17 @@ class TransferController extends ComponentController {
         window.localStorage.removeItem('supervisorLoginId');
         window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('businessUnit');
-        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('validateSuperviseOverride');
+        window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+        window.localStorage.removeItem('overConsumptionWarningDetail');
+        window.localStorage.removeItem('moduleName');
+    }
+
+    clearMaterialExpLocalStorage() {
+        console.log("Clear MaterialExp Local Storage");
+        window.localStorage.removeItem('modLinkFrom');
+        window.localStorage.removeItem('supervisorLoginId');
+        window.localStorage.removeItem('businessUnit');
         window.localStorage.removeItem('validateSuperviseOverride');
         window.localStorage.removeItem('moduleName');
     }

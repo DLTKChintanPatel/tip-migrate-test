@@ -2091,8 +2091,7 @@ class IpInspectInspectController extends IpInspectController {
                 "ipCrit":              [],
                 "serialNumbers":       this.inspectionData.serialList,
                 "inspBy":              this.inspectionData.ipRec.inspBy,
-                "isUpdatingOperation": true,
-                "samlUser":            this.userData.samlUser? this.userData.samlUser : false
+                "isUpdatingOperation": true
             };
             let findingPopulatedWithoutAction = false;
 

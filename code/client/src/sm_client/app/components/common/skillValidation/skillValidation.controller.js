@@ -189,7 +189,6 @@ class SkillValidationController {
                             } else {
                                 this.skillLevelOverrideListData = data.data.gSkillLevelOverrideList;
                                 if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
-                                    console.log("response" + this.skillLevelOverrideListData.length);
                                     console.log("hasbeenOverriden");
                                     let overrideCommentsText;
                                     let params1 = {

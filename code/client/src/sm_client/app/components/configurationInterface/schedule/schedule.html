@@ -11,16 +11,6 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
-                </div>
-                <div class="col-md-5">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()">
-                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">

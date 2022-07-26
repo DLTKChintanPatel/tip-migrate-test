@@ -7,7 +7,7 @@
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.canSubmit"
                     ng-click="vm.saveData()">Submit</button>
-                <button ng-disabled="vm.cancelButtonDisabled()" class="btn btn-md btn-primary" ng-mousedown="vm.cancelAllChanges()">Cancel</button>
+                <button ng-disabled="vm.cancelButtonDisabled();vm.clearInventoryNumberLocalStorage()" class="btn btn-md btn-primary" ng-mousedown="vm.cancelAllChanges()">Cancel</button>
             </div>
         </div>
     </div>
