@@ -1,4 +1,4 @@
-// LINT_TAG 3D13A73E4E8FF3531B6BD130A485A2D8169DF37EEF37C26B042009159053C873
+// LINT_TAG 9057786FBDBEC4217B684C6A6D12A54715DD038A41D8BB5B310F605A7032DD5D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -827,23 +827,25 @@ public class CorrectiveActionService extends BaseDAO {
                 CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
                 if (isCaRecordBeDisplayedForSupplierRestrictedBasedOnCurrentAssignee(caRecord, userBusinessUnitObj, hasSite)) {
                     caRecords.add(caRecord);
-                } else if ("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-                    caRecords.add(caRecord);
                 } else {
                     List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
                     boolean hasCauseCode = false;
-                    for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                        //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-                        //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
-                        if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
-                            GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
-                            if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
-                                hasCauseCode = true;
+                    if((calineCaCo == null || calineCaCo.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                        caRecords.add(caRecord);
+                    } else {
+                        for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
+                            //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                            //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
+                            if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
+                                GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
+                                if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
+                                    hasCauseCode = true;
+                                }
                             }
                         }
-                    }
-                    if (hasCauseCode && hasSite) {
-                        caRecords.add(caRecord);
+                        if (hasCauseCode && hasSite) {
+                            caRecords.add(caRecord);
+                        }
                     }
                 }
 

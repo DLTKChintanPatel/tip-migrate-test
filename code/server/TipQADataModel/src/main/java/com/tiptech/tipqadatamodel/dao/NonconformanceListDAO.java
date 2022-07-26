@@ -1,4 +1,4 @@
-// LINT_TAG BA572B85E9879B9D74A86D8A33FE31D909CF823AE10EB15B14469088B615E410
+// LINT_TAG 1B8B3F2193AA5D02DBED9F9ADDFB6EE56CEB49DFB82B79B219AC5627B220942
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -932,7 +933,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return causeCodeLineObjLists;
     }
 
-    private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
+private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
                                                                   String tabCode,
                                                                   List<Long> ncsnList,
                                                                   String businessUnit) {
@@ -954,7 +955,9 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append(getInClause("NCSN", ncsnList));
         sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND " + fieldName + " IS NOT NULL \n");
-        sql.append("    AND " + fieldName + " <> '' \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("    AND " + fieldName + " <> '' \n");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

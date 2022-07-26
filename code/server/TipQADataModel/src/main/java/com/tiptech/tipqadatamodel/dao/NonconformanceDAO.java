@@ -1,4 +1,4 @@
-// LINT_TAG 7F95E9B620DD5059911F2ABC17BC9976F64A0EC51F03E1676E00530CE7343600
+// LINT_TAG 486417A8A6A59C4F5B1D5C85D5AACD43C47C2D0DEDCFA61118AF47257904E0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2042,7 +2042,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP, ");
         sql.append(" HOLD_STATUS, DATE_MODIFIED)");
         sql.append(" VALUES (:MODULE_CODE, :QA_ORDER_NUMBER, :NCSN, :NC_SUMMARY, ");
-        if (outboundType != null) {
+        if ("N".equals(outboundType)) {
             sql.append("0,0,0,:QTY_MRB,0,");
         } else {
             sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
@@ -2067,7 +2067,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCSN", aNonconformance.getNcsn());
         query.setParameter("NC_SUMMARY", aNonconformance.getNcSummary());
-        if (outboundType != null) {
+        if ("N".equals(outboundType)) {
             query.setParameter("QTY_MRB", aNonconformance.getNcQtyNc());
         }
         Date currentDate = dateUtils.getCurrentUTCDate();

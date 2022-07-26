@@ -1,4 +1,4 @@
-// LINT_TAG E36DCBE21C5B7247B019D45B1D9CB33B0DE2AAD870C7C479772DD91070E5EA53
+// LINT_TAG ABA932DD7223AB6CDAB77810E04AE4CE6B456231B2AFA0D1E9DFECD778A4473D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,6 +136,9 @@ public class BusinessUnitService {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private UtilService utilService;
 
     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
@@ -579,7 +582,6 @@ public class BusinessUnitService {
         BeanUtils.copyProperties(currentBusinessUnit, businessUnitExt);
         currentBusinessUnit.setgBusinessUnitExt(businessUnitExt);
         businessUnitExt.setgBusinessUnit(currentBusinessUnit);
-
     }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
@@ -599,8 +601,9 @@ public class BusinessUnitService {
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
         addBusinessUnitExtension(request.getBusinessUnitObj(), businessUnit);
-
-
+        if(isNullorEmpty(businessUnit.getgBusinessUnitExt().getAgentServer())) {
+            businessUnit.getgBusinessUnitExt().setAgentServer(utilService.getServerName());
+        }
         if (isNullorEmpty(businessUnit.getParentBu())) {
             businessUnit.setParentBu(businessUnit.getBusinessUnit());
         } else  {

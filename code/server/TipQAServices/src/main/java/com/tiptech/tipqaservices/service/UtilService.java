@@ -1,4 +1,4 @@
-// LINT_TAG DD76C2325376DD3FA1E9F1EDFEB934B59240CCD581D03B316BFBFFF9E1A45987
+// LINT_TAG 904333C1E56900C1F65415C965FB5DCED39FF335AF9B66AD54C8BC3C1C772A0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,12 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
@@ -33,6 +36,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.net.InetAddress;
 import java.net.URL;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -74,6 +78,12 @@ public class UtilService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     static Set<String> selfClosingHtmlElements = new HashSet<>(Arrays.asList("area", "base", "br", "col", "embed", "hr",
             "img", "input", "link", "meta", "param", "source", "track", "wbr"));
@@ -470,6 +480,44 @@ public class UtilService {
     public String getBasicAuthenticationHeader(String username, String password) {
         String valueToEncode = username + ":" + password;
         return "Basic " + Base64.getEncoder().encodeToString(valueToEncode.getBytes());
+    }
+
+    public String getServerName() throws Exception {
+        return InetAddress.getLocalHost().getHostName();
+    }
+
+    public boolean canRunScheduler(List<String> businessUnitList) {
+        String serverName = "";
+        try {
+            serverName = getServerName();
+        } catch (Exception ex) {
+            logger.error("Could not parse server Name", ex);
+            return false;
+        }
+        return canRunScheduler(businessUnitList, serverName);
+    }
+    public boolean canRunScheduler(List<String> businessUnitList, String serverName) {
+        if(businessUnitList.isEmpty()) {
+            return false;
+        }
+        return utilDAO.canRunSchedulerServices(serverName, businessUnitList);
+    }
+
+    public boolean checkWhetherAllowedToRunSchedulerForConFormat(List<ConditionalFormat> conditionalFormatList)  throws Exception{
+        Set<String> businessUnitList = new HashSet<>();
+        for (ConditionalFormat conditionalFormat : conditionalFormatList) {
+            businessUnitList.addAll(getBusinessUnitList(conditionalFormat.getOwnerId()));
+        }
+        if (canRunScheduler(new ArrayList<>(businessUnitList))) {
+            return true;
+        }
+        return false;
+    }
+
+    public List<String> getBusinessUnitList(String ownerId) throws Exception {
+        List<String> businessUnitList;
+        businessUnitList = businessUnitDAO.getUserAllowedBU(ownerId).stream().distinct().collect(Collectors.toList());
+        return businessUnitList;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG FF00EFF2DCBCB43E08A53C3E5C42A09F849BE4B0AC4970E92309A4B10BF4A8A4
+// LINT_TAG 6F8061A7CF968EA123263B3BA05F753F6BFBB4C21CC98F38406D1FAD5AE30570
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2906,7 +2906,10 @@ public class InterfaceToTipQaDataService {
                             businessUnit);
                     routingExists = routeHeader != null;
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
-                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
+                    GItemMasterExt gItemMasterExt = new GItemMasterExt();
+                    if (gItemMaster != null) {
+                         gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
+                    }
 
                     //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
                     if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
@@ -5658,7 +5661,7 @@ public class InterfaceToTipQaDataService {
                 boolean add = true;
                 for(StgRouting stgRouting : stgRoutingEntry.getValue()) {
                     GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
-                            businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
+                            businessUnitService.getChildParentBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
                     if(isNull(gOperation) || gOperation.getGOperationPk() == 0L) {
                         add = false;
                         break;
@@ -5807,7 +5810,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
-                                    businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
+                                    businessUnitService.getChildParentBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L) {
                                 op.setLaunchExternalType(gOperation.getLaunchExternalType());
@@ -5960,7 +5963,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         String businessUnit = agentInfo.getBusinessUnit();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         long logId = interfaceAgentLogDTO.getLogId();
         String uniqueIdentifier = "";
         Pair<String, String> operationAgentLogStrings = getOperationAgentLogStrings(agentInfo);

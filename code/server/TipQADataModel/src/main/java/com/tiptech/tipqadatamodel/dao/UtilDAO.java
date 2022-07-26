@@ -1,4 +1,4 @@
-// LINT_TAG 4BFC5597FCC830C21198C251394CE008741429B40C3344175F436CE50505A661
+// LINT_TAG EF8FC7CA69325A28F6309AA2E240061996D7A7D6E3CF2AAC503B384D20BF7B58
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -282,4 +282,28 @@ public class UtilDAO extends BaseDAO {
         return joinQuery;
     }
 
+    public boolean canRunSchedulerServices(String serverName, List<String> buList) {
+        StringBuffer queryStr = new StringBuffer(11000);
+        Session session = sessionFactory.getCurrentSession();
+        queryStr.append("SELECT \n");
+        if(!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryStr.append(" TOP 1 ");
+        }
+        queryStr.append(" AGENT_SERVER ");
+        queryStr.append(" FROM G_BUSINESS_UNIT BU\n");
+        queryStr.append(" JOIN G_BUSINESS_UNIT_EXT BU_EXT ON BU.BUSINESS_UNIT = BU_EXT.BUSINESS_UNIT AND BU.BUSINESS_UNIT_REV = BU_EXT.BUSINESS_UNIT_REV\n");
+        queryStr.append(" WHERE BU.BUSINESS_UNIT_REV = (\n");
+        queryStr.append("    SELECT MAX(BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT BU_INNER WHERE BU_INNER.BUSINESS_UNIT = BU.BUSINESS_UNIT GROUP BY BUSINESS_UNIT\n");
+        queryStr.append(" )\n");
+        queryStr.append(" AND BU.BUSINESS_UNIT IN (:buList) and BU_EXT.AGENT_SERVER IS NOT NULL");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryStr.append(" AND ROWNUM < 2 ");
+        }
+        queryStr.append(" ORDER BY BU.BUSINESS_UNIT\n");
+        NativeQuery query = session.createNativeQuery(queryStr.toString());
+        query.setParameterList("buList", buList);
+
+        String serverOfTopBusinessUnit = (String)query.uniqueResult();
+        return (serverName.equals(serverOfTopBusinessUnit));
+    }
 }
