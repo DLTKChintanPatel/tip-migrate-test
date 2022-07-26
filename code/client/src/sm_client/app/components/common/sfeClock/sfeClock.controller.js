@@ -1,4 +1,4 @@
-// LINT_TAG 9265B3002A32908049B1D72E3DC34F2B3D074A4DC8AA2B068A61ABA73A520127
+// LINT_TAG A9A4749907CC9D52FC7652FDEE03BD7958910230AFF9E78F2C626039EF980021
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -808,7 +808,7 @@ class SFEClockController extends ComponentController {
                         angular.element('#sfeClockWarning').modal('show');
                     } else {
                         this.clockState = data.data.updatedSfeClockData;
-                        this.removeClockedOffDataFromList(this.clockState);
+                        this.removeClockedOffDataFromPendingList(this.clockState);
                         this.sfeMultiClockProcessInternalClockInBeforeSave(this.multiClockedInPendingData, true);
                     }
                 });
@@ -819,7 +819,7 @@ class SFEClockController extends ComponentController {
         }
     }
 
-    removeClockedOffDataFromList(removedClock) {
+    removeClockedOffDataFromPendingList(removedClock) {
         if (this.multiClockedInPendingData && this.multiClockedInPendingData.length && removedClock) {
             this.multiClockedInPendingData = this.multiClockedInPendingData.filter((currentClock) => {
                 return !(removedClock.loginid == currentClock.loginid &&
@@ -828,7 +828,6 @@ class SFEClockController extends ComponentController {
                     removedClock.stepOrderSub == currentClock.stepOrderSub
                 );
             });
-            this.removedClock = undefined;
         }
     }
 
