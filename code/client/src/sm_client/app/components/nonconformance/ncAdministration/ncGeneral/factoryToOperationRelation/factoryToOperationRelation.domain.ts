@@ -31,6 +31,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     customTabSettings: any;
+    factoryOperationData: any;
 
     constructor () {
         super();

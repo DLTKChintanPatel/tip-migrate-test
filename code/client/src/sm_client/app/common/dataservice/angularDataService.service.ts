@@ -754,6 +754,9 @@ import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO
 import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
 import { ProcessDefectRelSaveRequestDTO } from './dto/processDefectRelSaveRequestDTO.model';
 import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
+import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
+import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
+import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
 import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
 import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
 import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
@@ -2432,6 +2435,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     createQICCode(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/create', params);
+    }
+
+    getFactoryOperationData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/getFactoryOperationData', params);
+    }
+
+    deleteFactoryToOperationCode(params: FactoryOperationRelDeleteRequest) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/deleteFactoryToOperationCode', params);
+    }
+
+    saveFactoryToOperationCode(params: FactoryOperationRelSaveRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/saveFactoryToOperationCode', params);
     }
 
     updateQICCode(params : CodeUpdateRequestDTO) {
