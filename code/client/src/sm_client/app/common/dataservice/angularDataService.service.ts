@@ -757,6 +757,10 @@ import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
 import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
 import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
+import { DeleteGdProgramToLoginRequestDTO } from './dto/deleteGdProgramToLoginRequestDTO.model';
+import { GdProgramToLoginListRequestDTO } from './dto/gdProgramToLoginListRequestDTO.model';
+import { GdProgramToLoginListResponseDTO } from './dto/gdProgramToLoginListResponseDTO.model';
+import { SaveUpdateGdProgramToLoginRequestDTO } from './dto/saveUpdateGdProgramToLoginRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3148,6 +3152,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
+    }
+
+    getGdProgramToLoginList(params: GdProgramToLoginListRequestDTO) {
+        return this.doPut<GdProgramToLoginListResponseDTO>('gd/getGdProgramToLoginList', params);
+    }
+
+    saveUpdateGdProgramToLogin(params: SaveUpdateGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProgramToLogin', params);
+    }
+
+    deleteGdProgramToLogin(params: DeleteGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProgramToLogin', params);
     }
 }
 

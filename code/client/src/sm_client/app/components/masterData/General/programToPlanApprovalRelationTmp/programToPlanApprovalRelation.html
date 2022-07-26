@@ -1,0 +1,76 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-2 col-md-1 col-lg-1">
+                    <label>{{vm.vari[0].PROGRAM}}</label>
+                </div>
+                <div class="col-md-5 col-md-5 col-lg-5">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedProgramCodeRecord.programCode" readonly
+                    ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM, 'Program', '303f8092e28af7f981d5b5c87ccd8b8c5d90bb32bc41852c00c4c4ac8b24c0e6:0')" >
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="Header-drawable-wrapper">
+    <div class="row">
+        <div class="col-md-12">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.programtoplanapprovalrelation.programtoplanapprovalrelationquery"
+                        aria-controls="" role="tab">
+                        {{vm.vari[0].QUERY}}
+                    </a>
+                </li>
+                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.programtoplanapprovalrelation.programtoplanapprovalrelationlist"
+                        aria-controls="" role="tab">
+                        {{vm.vari[0].LIST}}
+                    </a>
+                </li>
+                <li id="programCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].PLAN_APPROVAL_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.programtoplanapprovalrelation.programtoplanapprovalrelationformview"
+                        aria-controls="" role="tab">
+                        {{vm.vari[0].PLAN_APPROVAL_RELATION}}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <ui-view></ui-view>
+</div>
+
+<!-- General routing Warning -->
+<div class="modal" id="generalProgramPlanWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
