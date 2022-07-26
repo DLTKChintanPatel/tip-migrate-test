@@ -197,13 +197,14 @@ class RIInitiationController extends ReceivingInspectionController {
         // get list of fai
         let riFaiList = [];
         let params = {
-            "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
-            "partNumber":   this.domain.currentSelectedRI.partNumber,
-            "partRevision": this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
-            "vnumber":      this.domain.currentSelectedRI.supplier,
-            "siteCode":     this.domain.currentSelectedRI.siteCode,
-            "manufacturer": this.domain.currentSelectedRI.manufacturer,
-            "includeMbu":   false // this.userData.businessUnitObj.inspMbuLevel == 'T'
+            "businessUnit":              this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
+            "partNumber":                this.domain.currentSelectedRI.partNumber,
+            "partRevision":              this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
+            "vnumber":                   this.domain.currentSelectedRI.supplier,
+            "siteCode":                  this.domain.currentSelectedRI.siteCode,
+            "manufacturer":              this.domain.currentSelectedRI.manufacturer,
+            "includeMbu":                false, // this.userData.businessUnitObj.inspMbuLevel == 'T'
+            "filterWithFirstRcptKeyRel": true
         };
         let faiPromise = this.dataService.queryRiFai(params).then( result => {
             riFaiList = result.data.riFaiList;
