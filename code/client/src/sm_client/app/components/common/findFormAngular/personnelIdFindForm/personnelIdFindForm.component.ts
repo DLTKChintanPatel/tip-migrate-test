@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import lodash from 'lodash';
+import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
   selector: 'tip-personnel-id-find-form',
@@ -18,14 +19,14 @@ import lodash from 'lodash';
 
 export class PersonnelIdFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<PersonnelIdFindFormEvent>();
     multiSelect: boolean = false;
     findForm: PersonnelIdFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<PersonnelIdResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     supplierMRUValues: any;
@@ -194,3 +195,5 @@ type PersonnelIdFindFormDataType = {
     supplier?: string;
     pIdExist?: boolean;
 }
+
+export type PersonnelIdFindFormEvent = PersonnelIdResponseDTO[];

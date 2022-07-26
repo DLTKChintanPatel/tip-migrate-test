@@ -14,7 +14,7 @@
                         <label>{{lang.ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.toolNum"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.toolNum"  name="toolNum" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="!isForTransfer">
@@ -22,7 +22,7 @@
                         <label>{{lang.DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="findFormData.toolNumDesc"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.toolNumDesc"  name="toolNumDesc" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -30,7 +30,7 @@
                         <label>{{lang.TOOL_TYPE}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input id="findFormGtype" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.gtype" [disabled]="gtDataReadOnly == true" name="none" autocomplete="off"/>
+                        <input id="findFormGtype" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.gtype" [disabled]="gtDataReadOnly == true" name="gtype" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -38,7 +38,7 @@
                         <label>{{lang.STOCK_ROOM}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input id="findFormStockRoom" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.stockRoom" [disabled]="gtDataReadOnly == true" name="none" autocomplete="off"/>
+                        <input id="findFormStockRoom" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.stockRoom" [disabled]="gtDataReadOnly == true" name="stockRoom" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="isForTransfer">
@@ -46,7 +46,7 @@
                         <label>{{lang.REQUESTING_EMPLOYEE}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="findFormData.requestingEmployee"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.requestingEmployee"  name="requestingEmployee" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="!isForTransfer">
@@ -54,7 +54,7 @@
                         <label>{{lang.PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" class="form-control" capitalize="true" list="assetNumberPartNumberMRUList" [(ngModel)]="findFormData.partNumber" name="none" autocomplete="off">
+                        <input type="text" class="form-control" capitalize="true" list="assetNumberPartNumberMRUList" [(ngModel)]="findFormData.partNumber" name="partNumber" autocomplete="off">
                         <span (click)="openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -69,7 +69,7 @@
                         <label>{{lang.CATEGORY_CODE}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.category"  name="none" autocomplete="off"/>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.category"  name="category" autocomplete="off"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             (click)="openAssetCategoryFindForm()">
                             <i class="fa fa-ellipsis-v"></i>
@@ -81,7 +81,7 @@
                         <label>{{lang.STOCK_ROOM_LOCATION}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.location"  name="none" autocomplete="off"/>
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.location"  name="location" autocomplete="off"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             (click)="openStockRoomLocFindForm()">
                             <i class="fa fa-ellipsis-v"></i>
@@ -93,8 +93,7 @@
                         <label>{{lang.STANDARD_TOOL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <div id="findFormCalStandard" dx-check-box="{value: null, onValueChanged: checkBoxToggled}"
-                            [(ngModel)]="findFormData.calStandard"></div>
+                        <dx-check-box id="findFormCalStandard" [(value)]="findFormData.calStandard" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="!isForTransfer">
@@ -102,7 +101,7 @@
                         <label>{{lang.MANUFACTURER_SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="findFormData.manufacturerSn"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.manufacturerSn"  name="manufacturerSn" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="!isForTransfer">
@@ -110,7 +109,7 @@
                         <label>{{lang.RANGE}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" class="form-control" [(ngModel)]="findFormData.rangeNum"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" [(ngModel)]="findFormData.rangeNum"  name="rangeNum" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="!isForTransfer">
@@ -118,7 +117,7 @@
                         <label>{{lang.CALIBRATION_SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" capitalize="true" class="form-control" list="supplierFindFormMRUList" [(ngModel)]="findFormData.vnumber"  name="none" autocomplete="off"/>
+                        <input type="text" capitalize="true" class="form-control" list="supplierFindFormMRUList" [(ngModel)]="findFormData.vnumber"  name="vnumber" autocomplete="off"/>
                         <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="supplierFindFormMRUList">
@@ -131,7 +130,7 @@
                         <label>{{lang.CUSTOMER}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" capitalize="true" class="form-control" list="customerFindFormMRUList" [(ngModel)]="findFormData.owningOrganization"  name="none" autocomplete="off"/>
+                        <input type="text" capitalize="true" class="form-control" list="customerFindFormMRUList" [(ngModel)]="findFormData.owningOrganization"  name="owningOrganization" autocomplete="off"/>
                         <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="customerFindFormMRUList">
@@ -144,7 +143,7 @@
                         <label>{{lang.ASSET_FAMILY}}</label>
                     </div>
                     <div class="col-sm-9 input-group add-on">
-                        <input type="text" capitalize="true" maxlength="80" class="form-control" [(ngModel)]="findFormData.toolFamily"  name="none" autocomplete="off"/>
+                        <input type="text" capitalize="true" maxlength="80" class="form-control" [(ngModel)]="findFormData.toolFamily"  name="toolFamily" autocomplete="off"/>
                         <span (click)="openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>

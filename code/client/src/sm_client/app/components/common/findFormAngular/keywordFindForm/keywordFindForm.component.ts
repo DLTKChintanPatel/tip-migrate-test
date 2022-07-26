@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.model';
 
 @Component({
   selector: 'tip-keyword-find-form',
@@ -16,14 +17,14 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class KeywordFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<KeywordFindFormEvent>();
     multiSelect: boolean = false;
     findForm: KeyWordFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GKeyword> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -125,3 +126,5 @@ export class KeywordFindFormComponent implements OnInit {
 type KeyWordFindFormDataType = {
     keyword?: string;
 }
+
+export type KeywordFindFormEvent = GKeyword[];

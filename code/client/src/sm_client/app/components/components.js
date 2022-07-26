@@ -1,17 +1,14 @@
-// LINT_TAG 27328581862E05FBFA0082C1530A608F824851504FAD36AB9993C74F2E2230BC
+// LINT_TAG 6773CDAC5E4B1AA1AABFAF3A902379C7AA9A4042DCD6942173D8CEC25A985DA9
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
-import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
-import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
+//import './nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
+//import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
-import './nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
-import './nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
-import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
+// import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation';
-import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
+//import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
@@ -144,12 +141,10 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
-import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
 import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -212,15 +207,12 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
     'app.nctypesetup',
-    'app.contracttoprogramrelation',
-    'app.defectlocationtodefectrelation',
+    //'app.contracttoprogramrelation',
+    //'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
-    'app.defecttofactoryrelation',
-    'app.factorytodefectrelation',
-    'app.factorytooperationrelation',
-    'app.processtodefectrelation',
+    // 'app.processtodefectrelation',
     'app.programtoprojectrelation',
-    'app.projecttoprogramrelation',
+    //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
@@ -335,7 +327,6 @@ export default angular.module('app.components', [
     checkInTransaction.name,
     checkOutTransaction.name,
     'app.assettransaction',
-    'app.gtescalation',
     //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.ipmasterrelation',
@@ -348,7 +339,6 @@ export default angular.module('app.components', [
     'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    chVoidComplaint.name,
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',

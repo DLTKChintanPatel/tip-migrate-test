@@ -7,6 +7,7 @@ export type HandleClickedEvent = { "showPanel": boolean }
 @Component({
   selector: 'tip-admin-ui-drawer',
   templateUrl: './tip-admin-ui-drawer.component.html',
+  styleUrls: ['./tip-admin-ui-drawer.component.scss']
 })
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];
@@ -35,8 +36,8 @@ export class TipAdminUiDrawerComponent implements OnInit {
   }
 
   // Change size based on Admin UI Pan open/close
-  static handleAdminUIPaneOpenClose(parentId: string, panShowHide: boolean) {
-      $("#openCloseAdminPaneAnchor").trigger('click', function () {
+  handleAdminUIPaneOpenClose(parentId: string, panShowHide: boolean) {
+      $("#openCloseAdminPaneAnchor").on('click', function () {
           if (panShowHide) {
               panShowHide = false;
               $("#" + parentId).css("width", "100%");

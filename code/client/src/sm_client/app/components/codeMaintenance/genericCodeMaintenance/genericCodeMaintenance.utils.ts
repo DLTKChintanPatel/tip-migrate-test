@@ -19,9 +19,10 @@ export class GenericCodeMaintenanceUtils {
     * @param  formViewTitle  the title of the formView tab shown in the screen
     * @returns tab info for 3 tabs - query, list, form view
     */
-    static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
+    static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
         let baseScreenName = baseUrl.split(".").pop();
         baseUrl = baseUrl + "." + baseScreenName;
+        formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
@@ -35,10 +36,32 @@ export class GenericCodeMaintenanceUtils {
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "formview",
+                "url":      baseUrl + formViewUrl,
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
+    }
+
+    /**
+     * getCustomTabInfoList can generate a large amount of tabs when needed by the user. Simply declare a list of tab settings and a base URL
+     * provide it to this method and apply it to the tabInfoList of generic module.
+     * @param baseUrl the state url of the parent module, i.e. countryCode.module
+     * @param settings Settings array for the tabs to be displayed.
+     */
+    static getCustomTabInfoList(baseUrl: string, settings: CustomTabInfoListSettings) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        
+        let tabInfoList = [];
+        for(let setting of settings) {
+            tabInfoList.push({
+                name: setting.name,
+                url: baseUrl + setting.url,
+                title: setting.title,
+            });
+        }
+        
+        return tabInfoList;
     }
 
     /**
@@ -129,3 +152,14 @@ export class GenericCodeMaintenanceUtils {
         return gridConfig;
     }
 }
+
+/** 
+ * @param name is the name of the tab, i.e. CODE_MAINTENANCE_TABS.QUERY or "query"
+ * @param url is the url to be appended to the baseUrl, i.e. "query"
+ * @param title is the title of the tab to be displayed.
+*/
+export type CustomTabInfoListSettings = {
+    name: string, 
+    url: string, 
+    title: string,
+}[];

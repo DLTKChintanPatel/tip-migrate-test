@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service'; 
 import { CaCodeListRequestDTO } from '../../../../common/dataservice/dto/caCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 
 @Component({
   selector: 'tip-ca-code-find-form',
@@ -18,14 +19,14 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 
 export class CaCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CaCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CaFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GCaCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -178,3 +179,5 @@ type CaFindFormDataType = {
     appliesToFracas?: boolean;
     appliestoSpr?: boolean;
 }
+
+export type CaCodeFindFormEvent = GCaCode[];

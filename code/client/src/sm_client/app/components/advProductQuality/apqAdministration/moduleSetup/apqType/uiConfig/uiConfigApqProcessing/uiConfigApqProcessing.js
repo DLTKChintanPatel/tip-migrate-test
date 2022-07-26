@@ -1,4 +1,4 @@
-// LINT_TAG CC58B64AD5378FCCF762C8EB5F3F9CA2A5585120D2847BA2E59E489932ABD16C
+// LINT_TAG 438E56F2ACC12F2F453B1F3AE6D91CA9801C9B1B5E1FAB0A20D876872B6BF79C
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
-import apqProcessingService from '../../../../../apqProcessing/apqProcessing.svc';
+// import apqProcessingService from '../../../../../apqProcessing/apqProcessing.svc';
 import template from '../../../../../apqProcessing/apqProcessing.html-modified.js';
 import controller from '../../../../../apqProcessing/apqProcessing.controller';
 
@@ -34,7 +34,7 @@ let apqTypeUiConfigApqProcessing = angular.module('apqTypeUiConfigApqProcessing'
                 "template": '<apqprocessing></apqprocessing>'
             });
     })
-    .directive('apqtypeuiconfigapqprocessing', apqTypeUiConfigApqProcessingComponent)
-    .factory('apqProcessingService', apqProcessingService.factory);
+    .directive('apqtypeuiconfigapqprocessing', apqTypeUiConfigApqProcessingComponent);
+    // .factory('apqProcessingService', apqProcessingService.factory);
 
 export default apqTypeUiConfigApqProcessing;

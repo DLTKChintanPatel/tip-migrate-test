@@ -4,11 +4,12 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DmType } from '../../../common/dataservice/domain/dmType.model';
 import { DmDocument } from '../../../common/dataservice/domain/dmDocument.model';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 
 export type DmVoidDocumentDomainEventTypes = DomainEventTypes;
 
@@ -39,13 +40,35 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     allOpenStatusSelected: boolean = true;
     allOpenTypeSelected: boolean = false;
+    customTabSettings: CustomTabInfoListSettings;
 
     constructor () {
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'DMfrmDmVoid657';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmvoiddocument", "VOID_DOCUMENT");
+        this.customTabSettings = this.setCustomTabSettings();
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.dmvoiddocument", this.customTabSettings);
         this.clear();
+    }
+
+    setCustomTabSettings() {
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     "form",
+                "url":      "form",
+                "title":    "VOID_DOCUMENT"
+            }
+        ]
     }
 
     onBusinessUnitUpdated(userData: any) {

@@ -18,7 +18,7 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 export class SkillLevelFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string = null;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<SkillLevelFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -176,3 +176,5 @@ type FindFormDataType = {
     skillClass?: string;
     trainingTypeCode?: string;
 }
+
+export type SkillLevelFindFormEvent = GInspSkillLevel[];

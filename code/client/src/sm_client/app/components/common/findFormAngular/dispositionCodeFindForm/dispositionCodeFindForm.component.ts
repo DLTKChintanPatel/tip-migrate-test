@@ -19,7 +19,7 @@ import { GDispCodes } from "../../../../common/dataservice/domain/gDispCodes.mod
 
 export class DispositionCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GDispCodes[]>();
+    @Output() onOkClicked= new EventEmitter<DispositionCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -168,3 +168,5 @@ type FindFormDataType = {
     useForRework?: boolean;
     markNoNaAppr?: boolean;
 }
+
+export type DispositionCodeFindFormEvent = GDispCodes[];

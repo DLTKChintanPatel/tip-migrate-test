@@ -78,6 +78,7 @@ export type TipGridConfig<TRowData> = {
     columnResizingMode?: DxDataGridComponent["columnResizingMode"];
     customizeColumns?: (columns: Array<DxGridColumn<TRowData>>) => any;
 	focusedRowEnabled?: DxDataGridComponent["focusedRowEnabled"];
+    hoverStateEnabled?: DxDataGridComponent["hoverStateEnabled"];
     height?: DxDataGridComponent["height"];
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];

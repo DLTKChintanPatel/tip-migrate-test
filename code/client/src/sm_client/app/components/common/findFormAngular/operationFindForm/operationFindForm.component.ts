@@ -24,7 +24,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 export class OperationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() lookupParams: any = {  "appliesTo": "NC" };
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
     dataService: DataService;
@@ -440,3 +440,5 @@ type FindFormDataType = {
     allowGrpOpCompletion?: string;
     launchExternalTypeList? : string[]
 }
+
+export type OperationFindFormEvent = GOperation[];
