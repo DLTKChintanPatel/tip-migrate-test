@@ -1,4 +1,4 @@
-// LINT_TAG CC58B64AD5378FCCF762C8EB5F3F9CA2A5585120D2847BA2E59E489932ABD16C
+// LINT_TAG 59BF8D32F895ED320078D1374D477661ADA8900A47E9A69A609C2AC6C35DE2C3
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -34,7 +34,7 @@ let apqTypeUiConfigApqProcessing = angular.module('apqTypeUiConfigApqProcessing'
                 "template": '<apqprocessing></apqprocessing>'
             });
     })
-    .directive('apqtypeuiconfigapqprocessing', apqTypeUiConfigApqProcessingComponent)
+    .directive('apqtypeuiconfigapqprocessing', apqTypeUiConfigApqProcessingComponent);
     // .factory('apqProcessingService', apqProcessingService.factory);
 
 export default apqTypeUiConfigApqProcessing;

@@ -498,6 +498,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER = 'projectToProgramRelGridContainer',
   PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME = 'projectToProgramRelGridGenericName',
 
+  // MD > Prcess To Defect Grid      
+  MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer",
+  MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName",
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName",
+  // Program to Project Relation
+  PROGRAM_TO_PROJECT_RELATION_GRID_CONTAINER = "programToProjectRelListGridContainer",
+  PROGRAM_TO_PROJECT_RELATION_GRID_GENERIC_NAME = "programToProjectRelListGridGenericName",
+
+  // Program to Project Relation Project code relation grid
+  PROGRAM_TO_PROJECT_RELATION_PROJECT_CODE_GRID_CONTAINER='programToProjectRelationProjectCodeGridContainer',
+  PROGRAM_TO_PROJECT_RELATION_GRID_PROJECT_CODE_GENERIC_NAME='programToProjectRelationProjectCodeGenericName',
   //MD> Project To Plan Approval Relation Grid
   PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_CONTAINER = 'projectToPlanApprovalGridContainer',
   PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_GENERIC_NAME = 'projectToPlanApprovalGridGenericName',
@@ -505,6 +517,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //MD> Project To Plan Approval loginId Relation Grid
   LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer",
   LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName"
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

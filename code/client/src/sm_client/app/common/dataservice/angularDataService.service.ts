@@ -749,6 +749,19 @@ import { ProjectProgramDataResponseDTO } from './dto/projectProgramDataResponseD
 import { ProjectListResponseDTO } from './dto/projectListResponseDTO.model';
 import { ProjectProgramRelSaveRequestDTO } from './dto/projectProgramRelSaveRequestDTO.model';
 import { ProjectProgramRelDeleteRequestDTO } from './dto/projectProgramRelDeleteRequestDTO.model';
+import { ProcessListRequestDTO } from './dto/processListRequestDTO.model';
+import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO.model';
+import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
+import { ProcessDefectRelSaveRequestDTO } from './dto/processDefectRelSaveRequestDTO.model';
+import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
+import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
+import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
+import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
+import { ProgramListRequestDTO } from './dto/programListRequestDTO.model';
+import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
+import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
+import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
+import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
 import { GdProjectToLoginListRequestDTO } from './dto/gdProjectToLoginListRequestDTO.model';
 import { GdProjectToLoginListResponseDTO } from './dto/gdProjectToLoginListResponseDTO.model';
 import { DeleteGdProjectToLoginRequestDTO } from './dto/deleteGdProjectToLoginRequestDTO.model';
@@ -2424,6 +2437,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/create', params);
     }
 
+    getFactoryOperationData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/getFactoryOperationData', params);
+    }
+
+    deleteFactoryToOperationCode(params: FactoryOperationRelDeleteRequest) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/deleteFactoryToOperationCode', params);
+    }
+
+    saveFactoryToOperationCode(params: FactoryOperationRelSaveRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/saveFactoryToOperationCode', params);
+    }
+
     updateQICCode(params : CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/update', params);
     }
@@ -3119,6 +3144,36 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ProjectProgramDataResponseDTO>('ncGeneral/deleteProjectToProgramCode', params);
     }
 
+    getProcessList(params: ProcessListRequestDTO) {
+        return this.doPut<ProcessListResponseDTO>('ncGeneral/getProcessList', params);
+    }
+
+    getProcessDefectData(params: ProcessListRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/getProcessDefectData', params);
+    }
+
+    saveProcessToDefectCode(params: ProcessDefectRelSaveRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/saveProcessToDefectCode', params);
+    }
+
+    deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
+        return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
+    }
+    getNCProgramList(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
+    }
+
+    getProgramProjectData(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/getProgramProjectData', params);
+    }
+
+    saveProgramToProjectCode(params: ProgramProjectRelSaveRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/saveProgramToProjectCode', params);
+    }
+
+    deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
+    }
     getContractProjectList(params: GetContractRequestDTO) {
         return this.doPut<GetContractListRequestDTO>('gd/getContractProjectList', params);
     }
@@ -3134,6 +3189,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateGdProjectToLogin(params: SaveUpdateGdProjectToLoginRequestDTO) {
         return this.doPut<BaseDTO>('gd/saveUpdateGdProjectToLogin', params);
     }
+
 }
 
  

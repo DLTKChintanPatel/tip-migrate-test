@@ -55,7 +55,7 @@
 </div>
 
 <tip-approval-ids 
-    [lang]="lang" (onOkClicked)="approvalIdsOkClick($event)"> 
+    [lang]="lang" (onOkClicked)="approvalIdsOkClick($event)" [fromModuleScreen]="funcModule" [isApproval]="isApproval"> 
 </tip-approval-ids>
 <find-form [lang]="lang"  modalTitle="{{lang.VIEW_PERSON_APPR_GRP}}" >
 

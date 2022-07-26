@@ -8,7 +8,6 @@ import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } f
 
 export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     @Input() dropDownSelection: string | TipQaDropDownSelectOptions[];
-    @Input() dataSource: any;
     @Input() element: TipQaUiElement;
     @Input() multiple: boolean = false;
     @Output() onFocus = new EventEmitter();
@@ -25,20 +24,14 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges(changes: SimpleChanges): void {
-        if (changes["dropDownSelection"] || changes["dataSource"]) {
+        if (changes["dropDownSelection"]) {
           this.setDropDownSelection();
         }
     }
 
     setDropDownSelection(): void {
         if (this.dropDownSelection) {
-            if (this.isString(this.dropDownSelection)) {
-                if (this.dataSource[this.dropDownSelection as string] && this.dataSource[this.dropDownSelection as string].length > 0) {
-                    this.dropDownSelectionOptions = this.dataSource[this.dropDownSelection as string];
-                }
-            } else {
-                this.dropDownSelectionOptions = this.dropDownSelection as TipQaDropDownSelectOptions[];
-            }
+            this.dropDownSelectionOptions = this.dropDownSelection as TipQaDropDownSelectOptions[];
             this.prepareGroupedByDropDownList();
         }
     }
@@ -55,9 +48,5 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
 
     dropDownHasGroups(): boolean {
         return this.groupedSelectionOptions && this.groupedSelectionOptions.length > 1;
-    }
-
-    isString(value: any): boolean {
-        return typeof value === 'string' || value instanceof String;
     }
 }
