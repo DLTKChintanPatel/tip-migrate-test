@@ -18,7 +18,7 @@ import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
 
 import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
 import mdProgramToPlanApprovalRelationModule from './General/programToPlanApprovalRelation/programToPlanApprovalRelation';
-import projectToPlanApprovalRelation from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation';
+//import projectToPlanApprovalRelation from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation';
 
 //import planningType from './General/planningType/planningType';
 import 'angular-ui-sortable';
@@ -33,7 +33,7 @@ let masterData = angular.module('app.masterdata', [
     woQuery.name,
     mdManufacturingPlan.name,
     mdProgramToPlanApprovalRelationModule.name,
-    projectToPlanApprovalRelation.name,
+    //projectToPlanApprovalRelation.name,
     // planningType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

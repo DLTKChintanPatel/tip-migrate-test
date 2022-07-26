@@ -762,6 +762,11 @@ import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
 import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
 import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
 import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
+import { GdProjectToLoginListRequestDTO } from './dto/gdProjectToLoginListRequestDTO.model';
+import { GdProjectToLoginListResponseDTO } from './dto/gdProjectToLoginListResponseDTO.model';
+import { DeleteGdProjectToLoginRequestDTO } from './dto/deleteGdProjectToLoginRequestDTO.model';
+import { SaveUpdateGdProjectToLoginRequestDTO } from './dto/saveUpdateGdProjectToLoginRequestDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -3169,6 +3174,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
         return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
     }
+    getContractProjectList(params: GetContractRequestDTO) {
+        return this.doPut<GetContractListRequestDTO>('gd/getContractProjectList', params);
+    }
+
+    getGdProjectToLoginList(params: GdProjectToLoginListRequestDTO) {
+        return this.doPut<GdProjectToLoginListResponseDTO>('gd/getGdProjectToLoginList', params);
+    }
+
+    deleteGdProjectToLogin(params: DeleteGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProjectToLogin', params);
+    }
+
+    saveUpdateGdProjectToLogin(params: SaveUpdateGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProjectToLogin', params);
+    }
+
 }
 
  
