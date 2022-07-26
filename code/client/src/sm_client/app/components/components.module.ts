@@ -29,6 +29,7 @@ import { DefectLocationToDefectRelationModule } from "./nonconformance/ncAdminis
 import { DefectToFactoryRelationModule } from "./nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.module";
 import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.module";
 import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
+import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
 
 @NgModule({
   imports: [

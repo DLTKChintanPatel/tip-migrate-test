@@ -1,54 +1,10 @@
-<div class="white-bk">
-    <div class="row">
-        <div class="col-md-6">
-            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].PROJECT_TO_PLAN_APPROVAL_RELATION}}">{{vm.vari[0].PROJECT_TO_PLAN_APPROVAL_RELATION}}</label>
-        </div>
-        <div class="col-md-6">
-            <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="Header-drawable-wrapper">
-    <div class="row">
-        <div class="col-md-12">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationquery"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].QUERY}}
-                    </a>
-                </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationlist"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-                <li id="programCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].PROJECT_APPROVAL_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationformview"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].PROJECT_APPROVAL_RELATION}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <ui-view></ui-view>
-</div>
+<tip-code-maintenance titleLabel="PROJECT_TO_PLAN_APPROVAL_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

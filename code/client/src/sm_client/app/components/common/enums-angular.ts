@@ -498,6 +498,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER = 'projectToProgramRelGridContainer',
   PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME = 'projectToProgramRelGridGenericName',
 
+  //MD> Project To Plan Approval Relation Grid
+  PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_CONTAINER = 'projectToPlanApprovalGridContainer',
+  PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_GENERIC_NAME = 'projectToPlanApprovalGridGenericName',
+
+  //MD> Project To Plan Approval loginId Relation Grid
+  LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer",
+  LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName"
 }
 
 export enum MESSAGE_DIALOG_BOX {
