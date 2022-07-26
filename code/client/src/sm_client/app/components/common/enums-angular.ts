@@ -516,7 +516,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //MD> Project To Plan Approval loginId Relation Grid
   LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer",
-  LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName"
+  LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName",
 
   //Program to Plan Approval Relation
   PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
