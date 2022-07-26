@@ -51,7 +51,11 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false
+            usingChildren: false,
+            project: "",
+            contract: "",
+            priorityRating: "",
+            loginId: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -158,7 +162,11 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
+            project: "",
+            contract: "",
+            priorityRating: "",
+            loginId: ""
         };
     }
 

@@ -83,8 +83,7 @@
 
 <ng-template #loginIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.loginid" [maxLength]="60" (onValueChanged)="onloginIdValueChanged($event)" 
-            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        <dx-text-box [value]="selectedRelation.loginid" [maxLength]="60" (onValueChanged)="onloginIdValueChanged($event)" >
         </dx-text-box>
         <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v pull-right form-control-feedback" 

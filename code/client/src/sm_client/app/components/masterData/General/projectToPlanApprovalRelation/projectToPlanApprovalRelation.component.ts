@@ -7,7 +7,6 @@ import {ProjectToPlanApprovalRelationService} from './projectToPlanApprovalRelat
 import {ProjectToPlanApprovalRelationDomain} from './projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 import DataService from "../../../../common/dataservice/dataService";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 

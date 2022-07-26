@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/angular';
 import { ProjectToPlanApprovalRelationFormViewService } from './projectToPlanApprovalRelationFormView.service';
 import { ProjectToPlanApprovalRelationDomain } from '../projectToPlanApprovalRelation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
@@ -16,11 +15,11 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GdProjectToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginDTO.model';
 import { GdProjectToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
-import loginIdDetailsHtmlModified from 'src/sm_client/app/components/accessControl/loginId/loginIdDetails/loginIdDetails.html-modified';
 import lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
 
 
 @Component({
@@ -147,7 +146,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             superOnContentReady(e);
             if (this.loginIdApprovalGridData.length > 0) {
                 let dataGrid = this.dataGrid.getGridInstance();
-                var keys = e.component.getSelectedRowKeys();
+                let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes([0]);
@@ -175,10 +174,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if (this.relationDataEdited == false) {
-                if (e.data) {
-                    this.selectedRelation = e.data;
-                }
+            if (this.relationDataEdited == false && e.data) {
+                this.selectedRelation = e.data;
             }
             let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.selectRows([this.selectedRelation], false);
@@ -212,32 +209,37 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         return gridConfig;
     }
 
+    prepareParams(rows: LoginIdFindFormEvent) {
+        let relationList = [];
+        rows.forEach(element => {
+            if (element.loginId) {
+                let relationRecord: GdProjectToLoginDTO = {
+                    "project":          this.domain.currentSelectedRecord.project,
+                    "loginid":          element.loginId,
+                    "origBusinessUnit": element.businessUnit,
+                    "businessUnit":     this.userData.businessUnit
+                };
+                relationList.push(relationRecord);
+            }
+        });
+        let params: SaveUpdateGdProjectToLoginRequestDTO = {
+            "gdProjectToLoginList": relationList,
+            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "queryLbu":             this.domain.queryData.usingChildren
+        };
+
+        return params;
+    }
+
     loginIdFindFormOkClicked(selectedRows: LoginIdFindFormEvent) {
         if (this.selectMultipleRelation) {
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.loginIdApprovalGridData.some(item2 => item2.loginid == item.loginid));
-                let relationList = [];
                 if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let self = this;
-                    selectedRows.forEach(element => {
-                        if (element.loginId) {
-                            let relationRecord = {
-                                "project":          self.domain.currentSelectedRecord.project,
-                                "loginid":          element.loginId,
-                                "origBusinessUnit": element.businessUnit,
-                                "businessUnit":     self.userData.businessUnit
-                            };
-                            relationList.push(relationRecord);
-                        }
-                    });
-                    let params = {
-                        "gdProjectToLoginList": relationList,
-                        "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                        "queryLbu":             this.domain.queryData.usingChildren
-                    };
+                    let params = this.prepareParams(selectedRows);
                     this.saveRelations(params);
                 }
             }
@@ -253,7 +255,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         }
     }
 
-    saveRelations(params) {
+    saveRelations(params: SaveUpdateGdProjectToLoginRequestDTO) {
         this.projectToPlanApprovalRelationFormViewService.saveUpdateGdProjectToLogin(params).subscribe(result => {
             if (result.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
@@ -272,7 +274,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             }).indexOf(this.selectedRelation.loginid) == this.loginIdApprovalGridData.map(item => {
                 return item.loginid;
             }).lastIndexOf(this.selectedRelation.loginid)) {
-                let params = {
+                let params: SaveUpdateGdProjectToLoginRequestDTO = {
                     "gdProjectToLoginList": [ this.selectedRelation ],
                     "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
                     "queryLbu":             this.domain.queryData.usingChildren
@@ -364,7 +366,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         this.loginIdFindFormComponent.showFindForm(undefined, this.selectMultipleRelation);
     }
 
-    openGridLoginIdFindForm(index) {
+    openGridLoginIdFindForm(index: number) {
         let dataGrid = this.dataGrid.getGridInstance();
         let record = dataGrid.getKeyByRowIndex(index);
         if (!(this.relationDataEdited && record != this.selectedRelation)) {
@@ -376,7 +378,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     onloginIdValueChanged(e: ValueChangedEvent) {
-		this.selectedRelation.loginid = lodash.toUpper(e.value);
+		this.selectedRelation.loginid = e.value;
+        this.relationDataEdited = true;
 	}
 
     disabledCreateRelation() {
@@ -398,7 +401,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
