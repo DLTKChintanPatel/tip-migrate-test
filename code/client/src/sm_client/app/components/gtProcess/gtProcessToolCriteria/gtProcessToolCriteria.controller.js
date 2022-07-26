@@ -390,6 +390,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                                 let measureValue = args.event.target.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
                                 e.setValue(measureValue);
                                 e.component.saveEditData().done(() => {
                                     let index = e.component.getRowIndexByKey(e.row.key);
