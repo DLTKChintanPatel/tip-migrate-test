@@ -1,4 +1,4 @@
-// LINT_TAG EB53A1CC48969ECD24258333F9104A52C21A3EB814832AABC2DFB015337D0EA5
+// LINT_TAG 10C18CC54E42FEBA2C5AC18FAAF8F00078E5999257349FFCCE047D6C58730DBC
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -8,7 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
-import apqIdentificationService from '../../../../../apqIdentification/apqIdentification.svc';
+// import apqIdentificationService from '../../../../../apqIdentification/apqIdentification.svc';
 import template from '../../../../../apqIdentification/apqIdentification.html-modified.js';
 import controller from '../../../../../apqIdentification/apqIdentification.controller';
 
@@ -36,7 +36,7 @@ let apqTypeUiConfigApqIdentification = angular.module('apqTypeUiConfigApqIdentif
                 "template": '<apqidentification></apqidentification>'
             });
     })
-    .directive('apqtypeuiconfigapqidentification', apqTypeUiConfigApqIdentificationComponent)
-    .factory('apqIdentificationService', apqIdentificationService.factory);
+    .directive('apqtypeuiconfigapqidentification', apqTypeUiConfigApqIdentificationComponent);
+    // .factory('apqIdentificationService', apqIdentificationService.factory);
 
 export default apqTypeUiConfigApqIdentification;

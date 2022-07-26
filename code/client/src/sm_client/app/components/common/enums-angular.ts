@@ -456,9 +456,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CH Void Complaint
   CH_VOID_COMPLAINT_GRID_CONTAINER = 'chVoidComplaintListGridContainer',
   CH_VOID_COMPLAINT_GRID_GENERIC_NAME = 'chVoidComplaintListGridGenericName',
+  
   // CM Void Grid
   CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
   CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
+
+  // MD > Factory to Operation Relation
+  FACTORY_TO_OPERATION_RELATION_GRID_CONTAINER = 'factoryToOperationRelationListGridContainer',
+  FACTORY_TO_OPERATION_RELATION_GRID_GENERIC_NAME = 'factoryToOperationRelationListGridGenericName',
+  FACTORY_TO_OPERATION_CODE_RELATION_GRID_CONTAINER = 'factoryToOperationCodeRelationGridContainer',
+  FACTORY_TO_OPERATION_CODE_RELATION_GRID_GENERIC_NAME = 'factoryToOperationCodeRelationGridGenericName',
 
   // GT Escalation Grid
   GT_ESCALATION_GRID_CONTAINER = "gtEscalationGridContainer",
@@ -468,6 +475,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = "gtPreventiveMaintenanceGridContainer",
   GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME = "gtPreventiveMaintenanceGridGenericName",
 
+  //MD> Project To Program Relation List grid
   PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
   PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
 
@@ -476,6 +484,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridGenericName",  
   DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_CONTAINER = "defectLocToDefectCodeRelGridContainer",
   DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "defectLocToDefectCodeRelGenericName",
+
+  // Defect to Factory Relation
+  DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer",
+  DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName",
+
+  // MD > Factory To Defect Code 
+  FACTORY_TO_DEFECT_CODE_GRID_CONTAINER = "factoryToDefectCodeGridContainer",
+  FACTORY_TO_DEFECT_CODE_GRID_GENERIC_NAME = "factoryToDefectCodeGridGenericName",
+  FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_CONTAINER = "factoryToDefectCodeCodeRelationGridContainer",
+  FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_GENERIC_NAME = "factoryToDefectCodeCodeRelationGridGenericName",
+  //MD> Project To Program Relation Program Code grid
+  PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER = 'projectToProgramRelGridContainer',
+  PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME = 'projectToProgramRelGridGenericName',
+
+  // MD > Prcess To Defect Grid      
+  MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer",
+  MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName",
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
+  MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName"
 }
 
 export enum MESSAGE_DIALOG_BOX {

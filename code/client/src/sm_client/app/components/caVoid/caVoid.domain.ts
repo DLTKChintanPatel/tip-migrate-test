@@ -5,9 +5,10 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../common/dataservice/domain/tempEmptyModel.model';
-import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from './../../interfaces/codeMaintenanceDomain.interface';
+import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
 
 export type CaVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
@@ -29,13 +30,35 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    customTabSettings: CustomTabInfoListSettings;
 
     constructor () {
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'CAfrmCaVoid160';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cavoid", "VOID_CORRECTIVE_ACTION");
+        this.customTabSettings = this.setCustomTabSettings();
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.cavoid", this.customTabSettings);
         this.clear();
+    }
+
+    setCustomTabSettings() {
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     "form",
+                "url":      "form",
+                "title":    "VOID_CORRECTIVE_ACTION"
+            }
+        ]
     }
 
     onBusinessUnitUpdated(userData: any) {

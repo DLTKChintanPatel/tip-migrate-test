@@ -1,6 +1,6 @@
 
 export class GDefectCodes {
-    GDefectCodesPk?: number;
+    gdefectCodesPk?: number;
     defectCode?: string;
     defLongDesc?: string;
     RStatus?: string;

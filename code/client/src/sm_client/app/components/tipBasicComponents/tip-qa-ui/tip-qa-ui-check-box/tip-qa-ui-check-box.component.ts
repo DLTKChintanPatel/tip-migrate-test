@@ -38,7 +38,9 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
         if (this.element.ngClickEvent) {
             this.element.ngClickEvent(event, this.element);
         }
-
+        if (this.element.ngChangeCheckboxEvent) {
+            this.element.ngChangeCheckboxEvent(event, this.element);
+        }
     }
 
     setCheckBoxValue(): void {

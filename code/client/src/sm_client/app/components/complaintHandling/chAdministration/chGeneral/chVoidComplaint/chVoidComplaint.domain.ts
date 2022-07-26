@@ -4,10 +4,11 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { ChVoidComplaintResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chVoidComplaintResponseDTO.model';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 
 export type ChVoidComplaintDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
@@ -33,13 +34,35 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     partNumberMRUValues?: string[];
     customerMRUValues?: string[];
     chNumberMRUValues?: string[];
+    customTabSettings: CustomTabInfoListSettings;
 
     constructor () {
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'CHfrmChVoid508';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chvoidcomplaint", "VOID_COMPLAINT");
+        this.customTabSettings = this.setCustomTabSettings();
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.chvoidcomplaint", this.customTabSettings);
         this.clear();
+    }
+
+    setCustomTabSettings() {
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     "form",
+                "url":      "form",
+                "title":    "VOID_COMPLAINT"
+            }
+        ]
     }
 
     onBusinessUnitUpdated(userData: any) {
