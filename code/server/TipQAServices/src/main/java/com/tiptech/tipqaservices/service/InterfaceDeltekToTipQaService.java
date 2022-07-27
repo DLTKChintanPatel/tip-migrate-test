@@ -955,7 +955,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setEcpNumber((lowerQueryResult[30] != null) ? String.valueOf(lowerQueryResult[30]) : null);
             stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[31])) : null);
 
-            if("A".equalsIgnoreCase(stgBomLower.getLlQtyType())) {
+            if("A".equalsIgnoreCase(stgBomLower.getLlQtyType()) &&
+                    stgBomLower.getLlQuantity() != null && workOrderInSystem.getOrderQty() != null &&
+                    (BigDecimal.ZERO.compareTo(workOrderInSystem.getOrderQty()) != 0)) {
+                /**
+                 * Quantity Type explanation below :
+                 *      A = 'Quantity Per Assembly' - Number of components required to make 1 assembly
+                 *      R = 'Quantity As Required' - Always '0' by default, adjusted during manufacturing as component is needed.
+                 *      O = 'Quantity Per Order' - A fixed number of components this assembly will require in total.
+                 */
                 BigDecimal correctLLQty = stgBomLower.getLlQuantity().divide(workOrderInSystem.getOrderQty());
                 stgBomLower.setLlQuantity(correctLLQty);
             }
