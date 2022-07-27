@@ -552,6 +552,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             window.localStorage.setItem('inventoryOverrideTransactionOutItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             angular.element("#supervisorOverride").modal("hide");
+            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
@@ -565,6 +566,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             window.localStorage.setItem('inventoryOverrideTransactionInItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             angular.element("#supervisorOverride").modal("hide");
+            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
@@ -578,6 +580,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('inventoryOverrideTcmMatAllocItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             angular.element("#supervisorOverride").modal("hide");
+            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
@@ -591,6 +594,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('sfeMatAllocationItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             angular.element("#supervisorOverride").modal("hide");
+            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
