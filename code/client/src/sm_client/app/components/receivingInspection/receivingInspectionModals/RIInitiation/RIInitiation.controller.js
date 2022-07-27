@@ -1,4 +1,4 @@
-// LINT_TAG 51AEF30671326D2714383B7D53F3AFEAADF506F53FE7DACB123909FB3DA06075
+// LINT_TAG 478C6C32323A8CE9B216BBFAAC99669D19594F8733C538DB66D0CFEBF52B007C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -287,6 +287,8 @@ class RIInitiationController extends ReceivingInspectionController {
         if (!this.isSourceInspRecord()) {
             self.oldIiType = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
             self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+        } else {
+            self.inspectionParams.iitype = 'O';
         }
         self.inspectionParams.faiIncomplete = 'F';
         if (self.criticalView) {
@@ -305,11 +307,9 @@ class RIInitiationController extends ReceivingInspectionController {
         self.dataService.getItemMaster(params1).then(result => result.data).then(data1 => {
             if (data1.message) {
                 self.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' ) {
-                if ( !this.isSourceInspRecord() ) {
-                    self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
-                }
-            } else if (self.domain.riSetup.activateFirstArticle == 'T') {
+            } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
+                self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+            } else if (self.domain.riSetup.activateFirstArticle == 'T' && !this.isSourceInspRecord()) {
                 // We are using first article inspections
                 self.checkInspectType().then( chkData => {
                     let dateCompleted = null;
@@ -318,14 +318,10 @@ class RIInitiationController extends ReceivingInspectionController {
                     }
                     self.inspectionParams.faiIncomplete = chkData.completeFai ? false : true;
                     if (chkData.completeFai && chkData.refDate && dateCompleted && dateCompleted < chkData.refDate && !chkData.hasReg) {
-                        if ( !this.isSourceInspRecord() ) {
-                            self.inspectionParams.iitype = 'F';
-                        }
+                        self.inspectionParams.iitype = 'F';
                         self.initialFaiMessage('FAI_EXPIRED');
                     } else if (!chkData.completeFai) {
-                        if ( !this.isSourceInspRecord() ) {
-                            self.inspectionParams.iitype = 'F';
-                        }
+                        self.inspectionParams.iitype = 'F';
                         self.initialFaiMessage('FAI_NOT_ON_FILE');
                     } else if (chkData.doReactivate) {
                         let line1 = self.getVariMessage('REACTIVATED_FAI_1');
@@ -333,13 +329,9 @@ class RIInitiationController extends ReceivingInspectionController {
                         let line3 = self.getVariMessage('REACTIVATED_FAI_3');
                         self.messageDialogBoxService.show(`${line1}\n\n${line2}\n\n${line3}`, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
                             if (choice == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                if (!this.isSourceInspRecord()) {
-                                    self.inspectionParams.iitype = 'F';
-                                }
+                                self.inspectionParams.iitype = 'F';
                             } else if (choice == self.enums.MESSAGE_DIALOG_BOX.NO) {
-                                if (!this.isSourceInspRecord()) {
-                                    self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
-                                }
+                                self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
                             } else if (choice == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                                 self.cancelChanges();
                                 angular.element('#riinitiationmodal').modal('hide');
@@ -349,9 +341,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     }
                     self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
                 });
-                if (!this.isSourceInspRecord()) {
-                    self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
-                }
+                self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
             } else {
                 if (!this.isSourceInspRecord()) {
                     self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
