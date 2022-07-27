@@ -31,6 +31,7 @@ import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
+import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
 
 @NgModule({
   imports: [
@@ -65,6 +66,7 @@ import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministratio
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    PartGroupToCommonCritModule,
   ],
   entryComponents: []
 })

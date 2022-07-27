@@ -510,6 +510,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Program to Project Relation Project code relation grid
   PROGRAM_TO_PROJECT_RELATION_PROJECT_CODE_GRID_CONTAINER='programToProjectRelationProjectCodeGridContainer',
   PROGRAM_TO_PROJECT_RELATION_GRID_PROJECT_CODE_GENERIC_NAME='programToProjectRelationProjectCodeGenericName',
+
+  // AM  > Part Group to Common Criteria
+  PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'amPartGroupListGridContainer',
+  PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amPartGroupListGridGenericName',
+
+    // AM  > Part Group to Common Criteria Relation grid
+  PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_CONTAINER='amPartGroupToCommCritGridContainer',
+  PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_GENERIC_NAME='amPartGroupToCommCritGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {

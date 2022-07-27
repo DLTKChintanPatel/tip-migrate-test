@@ -762,6 +762,9 @@ import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
 import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
 import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
 import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
+import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
+import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
+import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3168,6 +3171,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
         return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
+    }
+
+    getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
+        return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params: GetAmPartGroupToCommonCritListRequestDTO) {
+        return this.doPut<GetAmPartGroupToCommonCritListResponseDTO>('audit/getAmPartGroupToCommonCritRelList', params);
+    }
+
+    saveAMPartGroupToCommonCritData(params: AmPartGroupToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<AmPartGroupToCritSaveOrUpdateRequestDTO>('audit/amPartGroupToCommonCritSaveOrUpdate', params);
     }
 }
 
