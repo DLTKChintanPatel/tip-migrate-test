@@ -12,6 +12,10 @@ import { RiCommonCritQueryRequestDTO } from "../../../../common/dataservice/dto/
 import { FindFormCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormCommonCriteriaRequestDTO.model";
 import { FindFormIpCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
 import { GtCommCritRequestDTO } from "../../../../common/dataservice/dto/gtCommCritRequestDTO.model";
+import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
+import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
+import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
+import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
 
 @Component({
   selector: 'tip-common-criteria-find-form',
@@ -20,7 +24,7 @@ import { GtCommCritRequestDTO } from "../../../../common/dataservice/dto/gtCommC
 
 export class CommonCriteriaFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CommonCriteriaFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -205,3 +209,5 @@ type FindFormDataType = {
     critDesc?: string;
     classification?: string;
 }
+
+export type CommonCriteriaFindFormEvent = RiCommCrit[] | AmCommCrit[] | IpCommCrit[] | GtCommCrit[];

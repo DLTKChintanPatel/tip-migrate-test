@@ -529,7 +529,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // AM > Audit Type To Common Relation Grid
   AM_AUDIT_TYPE_LIST_GRID_CONTAINER = 'amAuditTypeListGridContainer',
   AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME = 'amAuditTypeListGridGenericName',
-
+  AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER = 'amAuditTypeToCommonCriTGridContainer',
+  AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amAuditTypeToCommonCritGridGenericName', 
 }
 
 export enum MESSAGE_DIALOG_BOX {

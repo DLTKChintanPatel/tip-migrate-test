@@ -1,4 +1,70 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
-    <!-- Add all formView fields here -->
-</tip-code-maintenance-form-view>
+<div role="tabpanel" class="tab-pane active" id="tab_audit_list">
+    <div class="white-bk">
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="disabledCreateRelation()" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button class="btn" title="New" [disabled]="disabledCreateRelation()"
+                        (click)="addAuditTypeCommonCrit()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()"
+                        (click)="openDeleteConfirmationModal()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button class="btn" title="Save" [disabled]="disableSaveRelation()"
+                        (click)="saveAuditTypeToCommonCritData()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn" title="Cancel" [disabled]="disableSaveRelation()"
+                        (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="amAuditTypeToCommonCritGridContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="amAuditTypeToCommonCritListGridData" 
+                    [stateGenericName]="amAuditTypeToCommonCritGridGenericName"
+                    [gridHelper]="gridListHelper"
+                    [templates]="[
+                        {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
+                        {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #critCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.critCode}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCritGridFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #critCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.critCode" [maxLength]="20" (onValueChanged)="onCriteriaCodeValueChanged($event, options)"
+            [inputAttr]="{'style': 'text-transform: uppercase'}">   
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCritGridFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
