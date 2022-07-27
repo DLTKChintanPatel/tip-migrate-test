@@ -5,10 +5,18 @@ import { factoryToOperationRelationOperationCodeState } from './factoryToOperati
 import { FactoryToOperationRelationOperationCode } from './factoryToOperationRelationOperationCode.component';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
 
 @NgModule({
   imports: [
+    CommonModule,
     FormsModule,
+    OperationFindFormModule,
+    DxTextBoxModule,
+    GridModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({

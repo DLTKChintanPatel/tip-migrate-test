@@ -754,6 +754,26 @@ import { ProcessDefectDataResponseDTO } from './dto/processDefectDataResponseDTO
 import { ProcessDefectRelDeleteRequestDTO } from './dto/processDefectRelDeleteRequestDTO.model';
 import { ProcessDefectRelSaveRequestDTO } from './dto/processDefectRelSaveRequestDTO.model';
 import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
+import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
+import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
+import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
+import { ProgramListRequestDTO } from './dto/programListRequestDTO.model';
+import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
+import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
+import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
+import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
+import { GdProjectToLoginListRequestDTO } from './dto/gdProjectToLoginListRequestDTO.model';
+import { GdProjectToLoginListResponseDTO } from './dto/gdProjectToLoginListResponseDTO.model';
+import { DeleteGdProjectToLoginRequestDTO } from './dto/deleteGdProjectToLoginRequestDTO.model';
+import { SaveUpdateGdProjectToLoginRequestDTO } from './dto/saveUpdateGdProjectToLoginRequestDTO.model';
+import { DeleteGdProgramToLoginRequestDTO } from './dto/deleteGdProgramToLoginRequestDTO.model';
+import { GdProgramToLoginListRequestDTO } from './dto/gdProgramToLoginListRequestDTO.model';
+import { GdProgramToLoginListResponseDTO } from './dto/gdProgramToLoginListResponseDTO.model';
+import { SaveUpdateGdProgramToLoginRequestDTO } from './dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { InspectionLevelListRequestDTO } from './domain/inspectionLevelListRequestDTO.model';
+import { InspectionLevelListResponseDTO } from './domain/inspectionLevelListResponseDTO.model';
+import { InspectionLevelUpdateRequestDTO } from './domain/inspectionLevelUpdateRequestDTO.model';
+import { InspectionLevelUpdateResponseDTO } from './domain/inspectionLevelUpdateResponseDTO.model';
 import { AmTypeListResponseDTO } from './dto/amTypeListResponseDTO.model';
 import { AuditTypeCommCritSaveRequestDTO } from './dto/auditTypeCommCritSaveRequestDTO.model';
 import { AuditTypeCommonCritRequestDTO } from './dto/auditTypeCommonCritRequestDTO.model';
@@ -2405,6 +2425,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/saveOrUpdateProcedureCode", params);
     }
 
+    getInspectionLevelListForCodeMaintenance(params: InspectionLevelListRequestDTO) {
+        return this.doPut<InspectionLevelListResponseDTO>('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params: InspectionLevelUpdateRequestDTO) {
+        return this.doPut<InspectionLevelUpdateResponseDTO>('cm/updateSaveInspectionLevel', params);
+    }
+
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
     }
@@ -2427,6 +2455,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     createQICCode(params : CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/create', params);
+    }
+
+    getFactoryOperationData(params: FactoryListRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/getFactoryOperationData', params);
+    }
+
+    deleteFactoryToOperationCode(params: FactoryOperationRelDeleteRequest) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/deleteFactoryToOperationCode', params);
+    }
+
+    saveFactoryToOperationCode(params: FactoryOperationRelSaveRequestDTO) {
+        return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/saveFactoryToOperationCode', params);
     }
 
     updateQICCode(params : CodeUpdateRequestDTO) {
@@ -3138,6 +3178,48 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
+    }
+    getNCProgramList(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
+    }
+
+    getProgramProjectData(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/getProgramProjectData', params);
+    }
+
+    saveProgramToProjectCode(params: ProgramProjectRelSaveRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/saveProgramToProjectCode', params);
+    }
+
+    deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
+    }
+    getContractProjectList(params: GetContractRequestDTO) {
+        return this.doPut<GetContractListRequestDTO>('gd/getContractProjectList', params);
+    }
+
+    getGdProjectToLoginList(params: GdProjectToLoginListRequestDTO) {
+        return this.doPut<GdProjectToLoginListResponseDTO>('gd/getGdProjectToLoginList', params);
+    }
+
+    deleteGdProjectToLogin(params: DeleteGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProjectToLogin', params);
+    }
+
+    saveUpdateGdProjectToLogin(params: SaveUpdateGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProjectToLogin', params);
+    }
+
+    getGdProgramToLoginList(params: GdProgramToLoginListRequestDTO) {
+        return this.doPut<GdProgramToLoginListResponseDTO>('gd/getGdProgramToLoginList', params);
+    }
+
+    saveUpdateGdProgramToLogin(params: SaveUpdateGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProgramToLogin', params);
+    }
+
+    deleteGdProgramToLogin(params: DeleteGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProgramToLogin', params);
     }
 
     getAuditTypeViewList(params: ViewableAuditTypeListRequestDTO) {

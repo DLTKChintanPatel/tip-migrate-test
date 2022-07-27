@@ -79,6 +79,7 @@
         [customLoad]="gridConfig.stateStoring.customLoad" [customSave]="gridConfig.stateStoring.customSave">
     </dxo-state-storing>
     <dxo-toolbar *ngIf="gridConfig.toolbar" [items]="gridConfig.toolbar.items"></dxo-toolbar>
+    <dxo-row-dragging *ngIf="gridConfig.rowDragging" [allowReordering]="gridConfig.rowDragging.allowReordering" [onReorder]="gridConfig.rowDragging.onReorder" [showDragIcons]="gridConfig.rowDragging.showDragIcons"></dxo-row-dragging>
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
     <ng-content></ng-content>

@@ -17,11 +17,7 @@ import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGr
 
 export class ApprovalIdsComponent implements OnInit {
 	@Input() lang: any;
-    @Input() personOnlyFindForm: boolean;
     @Input() fromModuleScreen: string;
-    @Input() parentType: string;
-    @Input() showCCLoginFld: boolean;
-    @Input() parentScope: any;
     @Input() isApproval: boolean;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;

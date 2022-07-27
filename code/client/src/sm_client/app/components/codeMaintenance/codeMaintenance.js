@@ -40,7 +40,6 @@ import exportLicense from './exportLicense/exportLicense';
 import criteriaClassification from './criteriaClassification/criteriaClassification';
 
 import standardText from './standardText/standardText';
-import inspectionLevel from './inspectionLevel/inspectionLevel';
 //import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
@@ -77,7 +76,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // stockRoomLocation.name,
     // partCriticalityCode.name,
     standardText.name,
-    inspectionLevel.name,
     //sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
