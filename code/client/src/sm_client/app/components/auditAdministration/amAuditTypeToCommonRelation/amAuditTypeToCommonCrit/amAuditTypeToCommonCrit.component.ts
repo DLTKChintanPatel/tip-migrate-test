@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -72,7 +72,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     ngOnInit(): void {
         super.onInit();
         this.refreshMapSource();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadCommonCritList();
         });
     }
