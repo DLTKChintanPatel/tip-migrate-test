@@ -140,3 +140,5 @@ type AuditTypeFindFormDataType = {
     auditType?: string;
     description?: string;
 }
+
+export type AuditTypeFindFormEvent = AmType[];
