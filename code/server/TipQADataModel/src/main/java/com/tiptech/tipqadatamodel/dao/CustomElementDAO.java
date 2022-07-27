@@ -1,4 +1,4 @@
-// LINT_TAG 354C2C57689EAED6790AE30C2129C7EB9B1E1E0A01E81574C98195751CAE757E
+// LINT_TAG 622991DE664035EA596415DA9C359F517596DB56A36E48E576EE85E3E9148CD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,6 +140,13 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         // TCS-2246 SN_CUSTOM_DATA has no unique constrant atm so this is a fail safe.
         List<SnCustomData> resultList = cr.list();
+        if(resultList.size() > 1) {
+            //This block is only for further debugging, no real impact on the logic
+            //Logically, there should be only one record with element id, snsn and batch number combination
+            logger.error("TCS-2246: Multipe sn_custom_data found for (elementId, snsn, batchNumber) combination ( " + elementId + ", " + snsn + ", " + batchNumber + " )");
+            logger.error("TCS-2246: SN_CUSTOM_DATA_LIST For same element, batch and snsn: ");
+            logger.error("TCS-2246: Sn custom data list: " + resultList.toString());
+        }
         SnCustomData result = null;
         if(resultList != null && resultList.size() > 0) {
             result = resultList.get(0);

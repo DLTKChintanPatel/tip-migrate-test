@@ -1,4 +1,4 @@
-// LINT_TAG 468B2E2C4CCC7A47C6597A2E95E9DD339667E772D73D8109658913D391216398
+// LINT_TAG F27ABA222469E5D4D1C0A3AEAE67B8AC5286822B01860C0E3489B9FD89D9D909
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4019,6 +4019,10 @@ public class ShopFloorService {
     public void updateBatchRecordsOnOperationCompletion(Session session, SfeBatchRecords batchRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, long minStepSn, Date now) throws Exception {
         if (request.getBatchNumber() != null) {
             //Partial completion, update batch status
+            logger.error("TCS-2246: serialized wo, Batch records update starts here on operation completion partial");
+            logger.error("TCS-2246: Work order: " + request.getCurrentWoOperationStep().getWorkOrder() + ", step order: " + request.getCurrentWoOperationStep().getStepOrder() 
+                + ", step order sub: " + request.getCurrentWoOperationStep().getStepOrderSub());
+            logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
             batchRecord.setStatus("C");
             batchRecord.setWhoModified(userInfo.getLoginId());
             batchRecord.setDateModified(now);
@@ -4033,14 +4037,19 @@ public class ShopFloorService {
             } else {
                 shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
             }
+            logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation partial completion");
         } else {
             //Complete all, update all batches in that particular step
             List<String> businessUnits = session != null ? businessUnitService.getBusinessUnitList(session, request.getCurrentWoOperationStep().getBusinessUnit())
                     :businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit()) ;
             List<SfeBatchRecords> batchRecords = session != null ? shopFloorDAO.getBatchRecordsBySnsn(session, minStepSn, businessUnits)
                     :  shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnits);
+            logger.error("TCS-2246: serialized wo, Batch records update starts here on operation completion all, it will complete all open batches");
+            logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                    + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub());
             if (batchRecords != null && batchRecords.size() > 0) {
                 for (SfeBatchRecords record : batchRecords) {
+                    logger.error("TCS-2246: Batch number: " + record.getBatchNumber() + ", snsn: " + record.getSnsn() + ", Batch quantity: " + record.getQuantity());
                     record.setStatus("C");
                     record.setWhoModified(userInfo.getLoginId());
                     record.setDateModified(now);
@@ -4055,7 +4064,9 @@ public class ShopFloorService {
                     } else {
                         shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null, null);
                     }
+                    logger.error("TCS-2246: Batch " + record.getBatchNumber() + " completed on operation completion all");
                 }
+                logger.error("TCS-2246 All batch completed on operation complete all");
             }
         }
     }
@@ -4157,6 +4168,10 @@ public class ShopFloorService {
                                 minStepSn,
                                 request.getCurrentWoOperationStep().getBusinessUnit());
                         //Update Batch record
+                        logger.error("TCS-2246: non-serialized wo, Batch records update starts here on operation completion partial");
+                        logger.error("TCS-2246: Work order: " + request.getCurrentWoOperationStep().getWorkOrder() + ", step order: " + request.getCurrentWoOperationStep().getStepOrder()
+                                + ", step order sub: " + request.getCurrentWoOperationStep().getStepOrderSub());
+                        logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
                         batchRecord.setStatus("C");
                         batchRecord.setWhoModified(userInfo.getLoginId());
                         batchRecord.setDateModified(now);
@@ -4167,6 +4182,7 @@ public class ShopFloorService {
                             batchRecord.setRevision(histRecord.getRevision()+1);
                         }
                         shopFloorDAO.updateOrSaveSfeBatchRecords(session, batchRecord, false, null, null);
+                        logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation complete partial");
                     }
                 } else {
                     if (request.getCustomElementsData() != null && request.getCustomElementsData().size() > 0) {
@@ -4175,6 +4191,9 @@ public class ShopFloorService {
                                 businessUnitList);
                         if (currentOpBatchRecords != null && currentOpBatchRecords.size() > 0) {
                             currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
+                            logger.error("TCS-2246: nonserialized wo, Batch records update starts here on operation completion all, it will complete all open batches");
+                            logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
+                                    + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub());
                             for (SfeBatchRecords batchRecord : currentOpBatchRecords) {
                                 snTransHistRecord = new SnTransHist();
                                 snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams, session);
@@ -4184,6 +4203,7 @@ public class ShopFloorService {
                                             dateUtils.getCurrentUTCDate(), null, batchRecord.getBatchNumber(), session);
                                     updateToolUsageForAssetNumber(request, session);
                                     //Update Batch record
+                                    logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
                                     batchRecord.setStatus("C");
                                     batchRecord.setWhoModified(userInfo.getLoginId());
                                     batchRecord.setDateModified(now);
@@ -4194,8 +4214,10 @@ public class ShopFloorService {
                                         batchRecord.setRevision(histRecord.getRevision()+1);
                                     }
                                     shopFloorDAO.updateOrSaveSfeBatchRecords(session, batchRecord, false, null, null);
+                                    logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation completion all");
                                 }
                             }
+                            logger.error("TCS-2246 All batch completed on operation complete all");
                         }
                     } else {
                         //There is no data segments
