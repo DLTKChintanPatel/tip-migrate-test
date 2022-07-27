@@ -7,11 +7,7 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
-import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
-import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -549,7 +545,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT WORK_ORDER, " +
                 "PART_NUMBER, " +
-                "ORDER_QTY, " +
+                "ORDER_QTY, " + //BUILD_QTY
                 "PROJECT, " +
                 "JOB_DATE, " +
                 "SCH_COMPLETE_DATE, " +
@@ -771,19 +767,19 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<Object[]> getHostWorkOrderBomLowers(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                                     String viewName, String workOrder){
+                                                     String viewName, StgWorkOrder workOrder){
         StringBuilder woBomLowerSql = new StringBuilder(1024);
         woBomLowerSql.append("SELECT LL_ORDER, " +
                 "LL_PART_NUMBER, " +
                 "LL_PART_REV, " +
-                "LL_QUANTITY, " +
+                "LL_QUANTITY, " +  //MR.REQD_QTY
                 "LL_CUST_CODE ," +
                 "LL_REF_DESIGNATOR ," +
                 "TRACE_BY_SERIAL_NUMBER ," +
                 "TRACE_BY_LOT_CODE ," +
                 "TRACE_BY_DATE_CODE ," +
                 "TRACE_BY_RECEIVER_NUMBER ," +
-                "LL_QTY_TYPE ," +
+                "LL_QTY_TYPE ," + //MR.S_QTY_TYP_CD
                 "LL_COMPONENT_FIND_NUMBER, " +
                 "LL_COMPONENT_LN_NUMBER, " +
                 "LL_COMPONENT_TYPE, " +
@@ -828,7 +824,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery woBomLowerQuery = session.createSQLQuery(woBomLowerSql.toString());
             String[] orgIds = getOrganizationIDFilters(agentOptions);
             woBomLowerQuery.setParameterList("orgIds", orgIds);
-            woBomLowerQuery.setParameter("workOrder", workOrder);
+            woBomLowerQuery.setParameter("workOrder", workOrder.getWorkOrder());
             hostBomLowers = woBomLowerQuery.list();
         } finally {
             if(session != null) {
