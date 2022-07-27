@@ -762,9 +762,22 @@ import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
 import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
 import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
 import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
+import { GdProjectToLoginListRequestDTO } from './dto/gdProjectToLoginListRequestDTO.model';
+import { GdProjectToLoginListResponseDTO } from './dto/gdProjectToLoginListResponseDTO.model';
+import { DeleteGdProjectToLoginRequestDTO } from './dto/deleteGdProjectToLoginRequestDTO.model';
+import { SaveUpdateGdProjectToLoginRequestDTO } from './dto/saveUpdateGdProjectToLoginRequestDTO.model';
+import { DeleteGdProgramToLoginRequestDTO } from './dto/deleteGdProgramToLoginRequestDTO.model';
+import { GdProgramToLoginListRequestDTO } from './dto/gdProgramToLoginListRequestDTO.model';
+import { GdProgramToLoginListResponseDTO } from './dto/gdProgramToLoginListResponseDTO.model';
+import { SaveUpdateGdProgramToLoginRequestDTO } from './dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { InspectionLevelListRequestDTO } from './domain/inspectionLevelListRequestDTO.model';
+import { InspectionLevelListResponseDTO } from './domain/inspectionLevelListResponseDTO.model';
+import { InspectionLevelUpdateRequestDTO } from './domain/inspectionLevelUpdateRequestDTO.model';
+import { InspectionLevelUpdateResponseDTO } from './domain/inspectionLevelUpdateResponseDTO.model';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
 import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -2411,6 +2424,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/saveOrUpdateProcedureCode", params);
     }
 
+    getInspectionLevelListForCodeMaintenance(params: InspectionLevelListRequestDTO) {
+        return this.doPut<InspectionLevelListResponseDTO>('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params: InspectionLevelUpdateRequestDTO) {
+        return this.doPut<InspectionLevelUpdateResponseDTO>('cm/updateSaveInspectionLevel', params);
+    }
+
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
     }
@@ -3172,7 +3193,33 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
         return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
     }
+    getContractProjectList(params: GetContractRequestDTO) {
+        return this.doPut<GetContractListRequestDTO>('gd/getContractProjectList', params);
+    }
 
+    getGdProjectToLoginList(params: GdProjectToLoginListRequestDTO) {
+        return this.doPut<GdProjectToLoginListResponseDTO>('gd/getGdProjectToLoginList', params);
+    }
+
+    deleteGdProjectToLogin(params: DeleteGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProjectToLogin', params);
+    }
+
+    saveUpdateGdProjectToLogin(params: SaveUpdateGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProjectToLogin', params);
+    }
+
+    getGdProgramToLoginList(params: GdProgramToLoginListRequestDTO) {
+        return this.doPut<GdProgramToLoginListResponseDTO>('gd/getGdProgramToLoginList', params);
+    }
+
+    saveUpdateGdProgramToLogin(params: SaveUpdateGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProgramToLogin', params);
+    }
+
+    deleteGdProgramToLogin(params: DeleteGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProgramToLogin', params);
+    }
     getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
         return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
     }

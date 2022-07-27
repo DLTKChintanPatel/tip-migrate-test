@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
 
+  // MD > Inspection Level
+  INSPECTION_LEVEL_GRID_CONTAINER = "inspectionLevelGridContainer",
+  INSPECTION_LEVEL_GRID_GENERIC_NAME = "inspectinLevelGridGenericName",
+
  // MD > Bin Location
   BIN_LOCATION_LIST_GRID_CONTAINER = "binLocationGridContainer",
   BIN_LOCATION_LIST_GRID_GENERIC_NAME = "binLocationListGenericName",
@@ -510,6 +514,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Program to Project Relation Project code relation grid
   PROGRAM_TO_PROJECT_RELATION_PROJECT_CODE_GRID_CONTAINER='programToProjectRelationProjectCodeGridContainer',
   PROGRAM_TO_PROJECT_RELATION_GRID_PROJECT_CODE_GENERIC_NAME='programToProjectRelationProjectCodeGenericName',
+  //MD> Project To Plan Approval Relation Grid
+  PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_CONTAINER = 'projectToPlanApprovalGridContainer',
+  PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_GENERIC_NAME = 'projectToPlanApprovalGridGenericName',
+
+  //MD> Project To Plan Approval loginId Relation Grid
+  LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer",
+  LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName",
+
+  //Program to Plan Approval Relation
+  PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
+  PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
+
 
   // AM  > Part Group to Common Criteria
   PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'amPartGroupListGridContainer',

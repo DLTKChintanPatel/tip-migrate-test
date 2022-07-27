@@ -101,12 +101,14 @@ import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
 import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./amEscalation/amEscalation.module";
+import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module";
 
 
 @NgModule({
   imports: [
     BrowserModule,
     MachineCodeModule,
+    InspectionLevelModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
     ActionModule,
