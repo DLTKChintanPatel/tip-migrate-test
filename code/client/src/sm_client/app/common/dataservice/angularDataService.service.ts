@@ -783,6 +783,13 @@ import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
 import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
 import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
 import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
+import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
+import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
+import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.model';
+import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
+import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
+import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3245,6 +3252,23 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getDefaultVNumbers() {
         return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
+    }
+    getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
+        return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params: GetAmPartGroupToCommonCritListRequestDTO) {
+        return this.doPut<GetAmPartGroupToCommonCritListResponseDTO>('audit/getAmPartGroupToCommonCritRelList', params);
+    }
+
+    saveAMPartGroupToCommonCritData(params: AmPartGroupToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<AmPartGroupToCritSaveOrUpdateRequestDTO>('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+    getSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
+        return this.doPut<SampleMethodListResponseDTO>('cm/getSampleMethodList', params);
+    }
+    saveOrUpdateSampleMethod(params: SampleMethodUpdateRequestDTO) {
+        return this.doPut<SampleMethodUpdateResponseDTO>('cm/updateSaveSampleMethod', params);
     }
 }
 
