@@ -1,4 +1,4 @@
-// LINT_TAG 9722D2D5EFB776F748397CF8D0EA3229834288A128CDBAC619B1CDC3C1871D9C
+// LINT_TAG 4ECBA02DD3C2ED0D6B5EBE081E78DB011905E1B8DA361DB8E7CBEC0C9E266F14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -469,7 +469,7 @@ public class SupplierPerformanceReportService {
             }
         }
         if(!emailSent && doSend && !reportList.isEmpty()) {
-            response.setMessage("NO_EMAIL_ADDRESS_PRESENT");
+            response.setMessage("INVALID_EMAIL_ADDRESS");
         }
 
         if(reportList.isEmpty()){
