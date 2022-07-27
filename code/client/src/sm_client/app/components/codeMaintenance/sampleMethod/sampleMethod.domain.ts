@@ -29,6 +29,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    loadData: boolean;
 
     constructor () {
         super();
@@ -63,6 +64,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.loadData = true;
     }
 
     getOriginalGridData() {

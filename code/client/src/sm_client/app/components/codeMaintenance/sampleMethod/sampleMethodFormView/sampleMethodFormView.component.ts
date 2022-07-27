@@ -12,6 +12,8 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
+import { SampleMethodUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodUpdateRequestDTO.model';
+import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
 
 @Component({
     selector: 'sample-method-form-view',
@@ -23,8 +25,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
     domain: SampleMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newSampleMethodRecord: any;
-    record: any;
+    newSampleMethodRecord: GSamplePlansDTO;
+    record: GSamplePlansDTO;
     vari: any[];
     readOnly: boolean;
 
@@ -41,46 +43,6 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
-
-
-
-        // let newSampleMethodRecord = {
-        //     businessUnit: this.userData.businessUnit,
-        //     samplForRiTrace: false,
-        //     samplForIpTrace: false,
-        //     tipDefault: 'F',
-        // };
-
-        // if (this.domain.newRecord) {
-        //     this.domain.recordEdited = true;
-        //     this.domain.saveDataDisable = false;
-        //     this.changeRecordTo(newSampleMethodRecord)
-        // } else {
-        //     this.changeRecordTo(this.domain.currentSelectedRecord);
-        // }
-        // let self = this;
-
-        // $scope.$on('SAMPLE_METHOD_RECORD_CHANGED', function (event, arg) {
-        //     self.changeRecordTo(self.domain.currentSelectedRecord);
-        // });
-
-        // $scope.$on('CANCEL_SAMPLE_METHOD_CHANGES', function() {
-        //     self.changeRecordTo(self.domain.currentSelectedRecord);
-        // });
-
-        // $scope.$on('CREATE_SAMPLE_METHOD_RECORD', function (event, arg) {
-        //     self.domain.recordEdited = true;
-        //     self.domain.saveDataDisable = false;
-        //     self.changeRecordTo(newSampleMethodRecord);
-        // } );
-
-        // $scope.$on('DELETE_SAMPLE_METHOD_RECORD', function (event, arg) {
-        //     self.changeRecordTo(self.domain.currentSelectedRecord);
-        // } );
-        
-        // $scope.$on('SAVE_SAMPLE_METHOD_CHANGES', (event) => {
-        //     this.saveData();
-        // });
     }
 
     ngOnInit(): void {
@@ -106,11 +68,12 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
         if (this.validationCheck()) {
             return;
         }
-        let params = {
+        let params : SampleMethodUpdateRequestDTO = {
             sampleMethod: {
                 ...this.record,
                 samplForRiTrace: this.record.samplForRiTrace ? 'T' : 'F',
                 samplForIpTrace: this.record.samplForIpTrace ? 'T' : 'F',
+                businessUnit: this.userData.businessUnit,
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit
@@ -129,33 +92,12 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.sampleMethodRecord, this.filterBy.bind(this));
                 this.codeMaintenanceFormViewComponent.changeRecordTo(data.sampleMethodRecord);
                 this.domain.clearFlags();
-                // if (!params.isNew) {
-                //     let sampleMethodRecord = lodash.cloneDeep(data.sampleMethodRecord);
-                //     let index = this.domain.originalGridData.findIndex(row => lodash.isEqual(row, this.domain.currentSelectedRecord));
-                //     if (index != -1) {
-                //         this.domain.originalGridData[index] = sampleMethodRecord;
-                //     }
-                //     if (lodash.isEqual(this.domain.currentGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
-                //         this.domain.currentGridResults[this.domain.currentRecordIndex] = sampleMethodRecord;
-                //     }
-                //     this.domain.currentSelectedRecord = sampleMethodRecord;
-                //     this.record = data.sampleMethodRecord;
-                // } else {
-                //     this.record = data.sampleMethodRecord;
-                //     this.domain.originalGridData.push(this.record);
-                //     this.domain.currentGridResults.push(this.record);
-                //     this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                //     this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                // }
-                // this.timeout(() => {
-                //     this.clearDomainFlags();
-                // }, 0);
             }
         });
     }
 
     filterBy(record, item) {
-         return item.planCode == record.planCode;
+         return item.gSamplePlansPk == record.gSamplePlansPk;
     }
 
 

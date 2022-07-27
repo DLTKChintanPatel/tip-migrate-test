@@ -25,21 +25,23 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DISPLAY_ORDER}}</label>
-                    <input type="text" validate-number class="form-control" [(ngModel)]="record.planOrder" [disabled]="readOnly"
+                    <input type="text" validateNumber class="form-control" [(ngModel)]="record.planOrder" [disabled]="readOnly"
                         (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='10' (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:2')"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <dx-check-box (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()" [(value)]="record.samplForRiTrace" text={{vari[0].APPLIES_TO_RECEIVING_INSPECTION}}
-                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')"></dx-check-box>
+                <label> {{vari[0].APPLIES_TO_RECEIVING_INSPECTION}} </label>
+                <input type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()"  [(ngModel)]="record.samplForRiTrace"
+                (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')">
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
-                <dx-check-box (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()" [(value)]="record.samplForIpTrace" text={{vari[0].APPLIES_TO_INPROCESS_INSPECTION}}
-                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')"></dx-check-box>
+                <label> {{vari[0].APPLIES_TO_INPROCESS_INSPECTION}} </label>
+                <input type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.samplForIpTrace"
+                (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')">
             </div>
         </div>
         <div class="row">

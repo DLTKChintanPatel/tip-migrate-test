@@ -17,6 +17,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
 
+
 @Component({
 	selector: 'sample-method-list',
 	templateUrl: './sampleMethodList.html'
@@ -52,8 +53,8 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
     }
     
     ngAfterViewInit() {
-        this.loadData().then(() => {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        let promise : Promise<string> = (!this.domain.loadData) ? Promise.resolve('') : this.loadData();
+        promise.then(() => {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSamplePlansDTO, SampleMethodDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.sampleMethodListService.getListGridColumns(this.vari[0]), 
@@ -83,6 +84,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
+                    this.domain.loadData = false;
                     resolve('');
                 }
             });

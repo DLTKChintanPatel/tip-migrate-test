@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SampleMethodUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodUpdateRequestDTO.model';
 
 @Component({
 	selector: 'sample-method',
@@ -36,7 +37,6 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
         this.userData = this.dataService.getUser().getUserData();
         this.sampleMethodService = sampleMethodService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
@@ -55,7 +55,7 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        let params = {
+        let params : SampleMethodUpdateRequestDTO = {
             "sampleMethod": {
                 ...this.domain.currentSelectedRecord,
                 "samplForRiTrace": this.domain.currentSelectedRecord.samplForRiTrace ? 'T' : 'F',
