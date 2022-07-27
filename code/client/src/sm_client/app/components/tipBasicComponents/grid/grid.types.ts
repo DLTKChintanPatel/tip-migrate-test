@@ -1,5 +1,5 @@
 import { DxDataGridComponent } from "devextreme-angular";
-import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
+import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent, 
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent, 
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent, 
@@ -67,6 +67,12 @@ export type ScrollingConfig = {
 export type StateStoringConfig = CommonStateStoringConfig;
 
 export type ToolbarConfig = CommonToolbarConfig;
+
+export type RowDraggingConfig = {
+    allowReordering?: DxoRowDraggingComponent["allowReordering"],
+    onReorder?: DxoRowDraggingComponent["onReorder"],
+    showDragIcons?: DxoRowDraggingComponent["showDragIcons"],
+}
 export type TipGridConfig<TRowData> = {
     // Grid types
     dataSource?: DxDataGridComponent["dataSource"];
@@ -114,4 +120,5 @@ export type TipGridConfig<TRowData> = {
     scrolling?: ScrollingConfig,
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
+    rowDragging?: RowDraggingConfig,
 }

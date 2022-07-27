@@ -8,11 +8,11 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubscriptionIdent.model';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { FindFormTextAttachmentUtils } from '../FindForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
+import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 
 @Component({
   selector: 'tip-dm-task-code-find-form',
@@ -20,11 +20,11 @@ import { Properties } from "devextreme/ui/html_editor";
 })
 export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GSubscriptionIdent[]>();
+    @Output() onOkClicked= new EventEmitter<DmTaskCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: DmTaskCodeFindFormType;
     userData: any;
-    gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
+    gridInfo: FindFormGridInfo<GTaskCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     fromDmModule: boolean;
@@ -229,3 +229,5 @@ type DmTaskCodeFindFormType = {
     appliesToCM?: boolean;
     taskPlanCompletion?: string;
 }
+
+export type DmTaskCodeFindFormEvent = GTaskCode[]
