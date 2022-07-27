@@ -105,19 +105,19 @@
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MINIMUM}}>{{vari[0].MINIMUM }}</label>
                             <input type="text" validateNumber [(ngModel)]="record.minScore" [disabled]="readOnly"
-                                   class="form-control" ngClass="{'required-field': drawRedBorder}" oninput="makeValidFloatingPointData(this, 6, 1)"
+                                   class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:11')" />
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MAXIMUM}}>{{vari[0].MAXIMUM }}</label>
                             <input type="text" validateNumber [(ngModel)]="record.maxScore" [disabled]="readOnly"
-                                   class="form-control" ngClass="{'required-field': drawRedBorder}" oninput="makeValidFloatingPointData(this, 6, 1)"
+                                   class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:12')" />
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].WEIGHT}}>{{vari[0].WEIGHT }}</label>
                             <input type="text" validateNumber [(ngModel)]="record.weight" [disabled]="readOnly"
-                                   class="form-control" ngClass="{'required-field': drawRedBorder}" oninput="makeValidFloatingPointData(this, 6, 1)"
+                                   class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:13')" />
                         </div>
                     </div>       
@@ -144,8 +144,6 @@
             </div>
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
-                    <!-- <attachmentbar class="dropdown" settings="instructionAttachSettings" save-parent="instAttachmentSaveEvent(attachmentGrp)" [disabled]="readOnly"
-                    (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:15')" ></attachmentbar> -->
                     <tip-attachment-bar #commentsAttachment
                     [vari]="vari"
                     [(settings)]="instructionAttachSettings"
@@ -156,21 +154,6 @@
         </div>
     </div>
     
-    <!-- Warning Modal -->
-    <div class="modal2" id="amCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-   
     
   
 </tip-code-maintenance-form-view>
@@ -187,11 +170,11 @@
                 <div class="row">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid-angular 
-                        [gridContainer]="gridInfo.gridContainer"
-                        [gridConfig]="gridInfo.gridConfig"
-                        [results]="gridInfo.gridData"
-                        [lang]="lang">
-                    </tip-grid-angular>
+                            [gridContainer]="gridInfo.gridContainer"
+                            [gridConfig]="gridInfo.gridConfig"
+                            [results]="gridInfo.gridData"
+                            [lang]="lang">
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class="row">

@@ -35,7 +35,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmEscalation389';
-        this.tabInfoList = this.getDefaultTabInfoList("app.amescalation1", "FORM");
+        this.tabInfoList = this.getDefaultTabInfoList("app.amescalation", "FORM");
         this.clear();
     }
 
@@ -72,6 +72,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.currentRecordIndex = 0;
     }
 
     getOriginalGridData() {

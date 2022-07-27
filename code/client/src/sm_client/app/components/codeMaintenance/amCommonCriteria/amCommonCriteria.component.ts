@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
 
 @Component({
 	selector: 'am-common-criteria',
@@ -37,6 +38,10 @@ export class AmCommonCriteria extends BaseComponentController implements OnInit,
         this.amCommonCriteriaService = amCommonCriteriaService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
+
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {
@@ -65,8 +70,7 @@ export class AmCommonCriteria extends BaseComponentController implements OnInit,
             
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-    
-            let params = {
+            let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.domain.currentSelectedRecord,
                 "businessUnit":        this.userData.businessUnit,
                 "memoText":            this.domain.memoText,
@@ -82,6 +86,5 @@ export class AmCommonCriteria extends BaseComponentController implements OnInit,
                     this.headerButtonRowComponent.removeFromGrid();
                 }
             } )
-     
     }
 }

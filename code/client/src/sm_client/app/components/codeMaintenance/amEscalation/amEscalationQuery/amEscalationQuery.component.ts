@@ -13,6 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AuditTypeFindFormComponent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 import $log from 'hlog';
+import { AmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationListRequestDTO.model';
 
 
 @Component({
@@ -60,7 +61,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        let params = {
+        let params: AmEscalationListRequestDTO = {
             businessUnit: this.userData.businessUnit,
             auditType: this.domain.queryData.auditTypeQuery,
             amsn: this.domain.queryData.sequenceQuery,

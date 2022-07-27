@@ -13,8 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/AmCommCrit.model';
 
 @Component({
 	selector: 'am-common-criteria-list',
@@ -25,7 +24,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
     domain: AmCommonCriteriaDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<AmCommCrit> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amCommonCriteriaListService: AmCommonCriteriaListService, dataService: DataService,
@@ -51,7 +50,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AmCommonCriteriaDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmCommCrit, AmCommonCriteriaDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.amCommonCriteriaListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

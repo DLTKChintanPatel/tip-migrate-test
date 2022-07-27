@@ -35,7 +35,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     histReactivate: string;
     modifiedCritRecord: any;
     headerData: string;
-    userAcceptedWarnings: any[];
+    userAcceptedWarnings: string[];
     savedDataWarningMsgs: any[];
     focusId: string;
     ipDto: string;
@@ -49,7 +49,6 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmCommCrit389';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.amcommoncriteria", "COMMON_CRITERIA");
-        // this.tabInfoList[2].name = "detail"
         this.tabInfoList[2].url = "app.amcommoncriteria.amcommoncriteriadetail";
         this.clear();
     }

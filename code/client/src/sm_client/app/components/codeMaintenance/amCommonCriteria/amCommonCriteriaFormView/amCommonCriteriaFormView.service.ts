@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
+import { AmCommonCriteriaHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCommonCriteriaHistRequestDTO.model';
 import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -36,7 +37,7 @@ export class AmCommonCriteriaFormViewService {
         );
     }
 
-    getAmCommonCriteriaHistory(request) {
+    getAmCommonCriteriaHistory(request: AmCommonCriteriaHistRequestDTO) {
         return this.angularDataService.getAmCommonCriteriaHistory(request);
     }
 

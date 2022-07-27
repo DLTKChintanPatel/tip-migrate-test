@@ -504,9 +504,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
   MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName",
 
- // AM > Common Criteria
-     AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
-     AM_COMMON_CRITERIA_GRID_GENERIC_NAME = "amCommonCriteriaList",
+  // AM > Common Criteria
+  AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
+  AM_COMMON_CRITERIA_GRID_GENERIC_NAME = "amCommonCriteriaList",
+  
+ // MD > Location Code
+  MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer",
+  MD_LOCATION_CODE_GRID_GENERIC_NAME = "mdLocationCodeGridGenericName",
+
+  LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer",
+  LOCATION_CODE_BIN_LOCATION_GRID_GENERIC_NAME = "locationCodeBinLocationGenericName",
 
 }
 

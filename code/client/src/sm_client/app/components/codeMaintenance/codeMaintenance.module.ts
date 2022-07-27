@@ -101,6 +101,7 @@ import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
 import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./amEscalation/amEscalation.module";
+import { LocationCodeModule } from "./locationCode/locationCode.module";
 
 
 @NgModule({
@@ -205,6 +206,7 @@ import { AmEscalationModule } from "./amEscalation/amEscalation.module";
     InventoryStatusModule,
     SampleAdjustModule,
     DmVoidDocumentModule,
+    LocationCodeModule,
   ],
   entryComponents: []
 })

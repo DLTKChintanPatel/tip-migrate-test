@@ -21,6 +21,9 @@ import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCr
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { AmCommonCriteriaHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCommonCriteriaHistRequestDTO.model';
+import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 
 
@@ -57,9 +60,9 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
     critDate: string;
     validData: boolean;
     lookupObj: any;
-    gridInfo: GridInfo<any> = {};
+    gridInfo: GridInfo<AmCommCrit> = {};
     auditMemoText: string;
-    allAttachMent: TipAttachmentBarComponent[];
+    allAttachment: TipAttachmentBarComponent[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
@@ -89,7 +92,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachMent)
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachment)
              .then(() => {
                 this.setMemoAndAttachment();
              });
@@ -127,7 +130,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 let rowdata = e.component.getSelectedRowsData()[0];
@@ -137,11 +140,11 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
             }
         };
         
-     gridConfig.onRowClick = (e) => {
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    this.loadAuditInstructionMemoText(e.data);
-                }
-            };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadAuditInstructionMemoText(e.data);
+            }
+        };
         return gridConfig;
     }
 
@@ -173,9 +176,9 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
     }
 
     saveData() {    
-        TipAttachmentBarComponent.saveAttachmentBars(this.allAttachMent).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.allAttachment).then(() => {
             $log.info( "saveDataToDb" );
-            let params = {
+            let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.record,
                 "businessUnit":        this.userData.businessUnit,
                 "memoText":            this.domain.memoText,
@@ -196,7 +199,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                         let warningYesNoMessage = this.vari[0][data.message];
                         this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if(response == MESSAGE_DIALOG_BOX.YES) {
-
+                                //todo
                             }
                         })
                      } else {
@@ -216,7 +219,6 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
     handleValidationErrors ( message ) {
         let errors;
         let isJson = true;
-        var self = this;
         try {
             errors = JSON.parse( message );
         } catch ( e ) {
@@ -240,19 +242,19 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
             Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
-                    self.validData = false;
+                    this.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
-                    dkey = self.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
-                    if ( self.domain.focusId == "" ) {
-                        self.domain.focusId = key;
+                    str = this.vari[0][ekey];
+                    dkey = this.lookupObj[key];
+                    errorMsg += ( str.replace( "%1%", this.vari[0][dkey] ) + '\n' );
+                    if ( this.domain.focusId == "" ) {
+                        this.domain.focusId = key;
                     }
                 } else {
                     ekey = errors[key][1];
                     let pair = [ key, ekey ];
-                    self.domain.savedDataWarningMsgs.push( pair );
+                    this.domain.savedDataWarningMsgs.push( pair );
                 }
             } );
 
@@ -263,7 +265,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( this.domain.savedDataWarningMsgs != [] ) {
+                if ( this.domain.savedDataWarningMsgs.length > 0 ) {
                     this.showNextWarningMessage();
                 }
             }
@@ -313,7 +315,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted: GInspSkillLevel[], resultElementArrayList: string[] , fieldName: string ) {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
@@ -372,17 +374,17 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.auditTextAttachSettings);
-        this.allAttachMent = [this.dmTemplateAttachmentBar, this.instructionAttachmentBar, this.auditTextAttachmentBar];
+        this.allAttachment = [this.dmTemplateAttachmentBar, this.instructionAttachmentBar, this.auditTextAttachmentBar];
     }
 
-    dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
+    dmTemplateAttachmentSaveEvent ( attachmentGrp: number ) {
         this.record.attachmentGrpTemplate = attachmentGrp;
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
-    instAttachmentSaveEvent ( attachmentGrp ) {
+    instAttachmentSaveEvent ( attachmentGrp: number ) {
         this.record.attachmentGrp = attachmentGrp;
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.codeMaintenanceFormViewComponent.valueChanged();``
     }
 
     skillLevelChanged (val: string) {
@@ -393,7 +395,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
 
     loadInstructionMemoText () {
         // crit instruction
-        let memoTextReqDto = {
+        let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "AM",
             "rStatus":      "A",
             "mtsn":         this.record.instMtsn,
@@ -415,8 +417,8 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
        }
     }
 
-    loadAuditInstructionMemoText (rowData) {
-        let memoTextReqDto = {
+    loadAuditInstructionMemoText (rowData: AmCommCrit) {
+        let memoTextReqDto: MemoRequestDTO ={
             "moduleType":   "AM",
             "rStatus":      "A",
             "mtsn":         rowData.instMtsn,
@@ -434,7 +436,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         }
     }
 
-    setCommentsElement(memoHtml) {
+    setCommentsElement(memoHtml: string) {
         this.memoLoading = true;
         this.domain.memoText = memoHtml;
         setTimeout(() => {
@@ -442,7 +444,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         }, 300);
     }
 
-    setAuditCommentsElement(memoHtml) {
+    setAuditCommentsElement(memoHtml: string) {
         this.memoLoading = true;
         this.auditMemoText = memoHtml;
         setTimeout(() => {
@@ -450,14 +452,14 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         }, 300);
     }
 
-    convertToDecimalPlaces ( fieldValue ) {
+    convertToDecimalPlaces ( fieldValue: any ) {
         if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.record.minimumDecimalPrecision != null && this.record.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.record.minimumDecimalPrecision );
         }
         return fieldValue;
     }
 
-    populateDescriptionField ( listOfObjects ) {
+    populateDescriptionField ( listOfObjects: GInspSkillLevel[] ) {
         let val = lodash.find(listOfObjects, {skillLevel: this.record.skillLevel});
         $log.info( "populateDescriptionField: ", val );
 
@@ -527,7 +529,7 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
         this.gridInfo.gridData = [];
 
         if ( this.record && this.record.critCode ) {
-            let params = {
+            let params: AmCommonCriteriaHistRequestDTO = {
                 "critSn":       this.record.critSn,
                 "businessUnit": this.record.businessUnit
             };

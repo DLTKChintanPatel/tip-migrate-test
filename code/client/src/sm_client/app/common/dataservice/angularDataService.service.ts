@@ -763,6 +763,13 @@ import { GetAuditCommonCriteriaListRequestDTO } from './dto/getAuditCommonCriter
 import { GetAuditCommonCriteriaListResponseDTO } from './dto/getAuditCommonCriteriaListResponseDTO.model';
 import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
 import { AmCommonCriteriaHistRequestDTO } from './dto/amCommonCriteriaHistRequestDTO.model';
+import { LocationCodeListRequestDTO } from './dto/locationCodeListRequestDTO.model';
+import { LocationCodeListResponseDTO } from './dto/locationCodeListResponseDTO.model';
+import { SaveLocationCodeRequestDTO } from './dto/saveLocationCodeRequestDTO.model';
+import { SaveLocationCodeResponseDTO } from './dto/saveLocationCodeResponseDTO.model';
+import { LocCodeBinRelListRequestDTO } from './dto/locCodeBinRelListRequestDTO.model';
+import { LocCodeBinRelResponseDTO } from './dto/locCodeBinRelResponseDTO.model';
+import { LocCodeBinRelSaveRequestDTO } from './dto/locCodeBinRelSaveRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -3174,7 +3181,21 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         )
     }
 
+    listLocationCodes(params: LocationCodeListRequestDTO) {
+        return this.doPut<LocationCodeListResponseDTO>('cm/getLocationCodeList', params);
+    }
 
+    saveUpdateLocationCode(params:SaveLocationCodeRequestDTO) {
+        return this.doPut<SaveLocationCodeResponseDTO>('cm/saveOrUpdateLocationCode', params);
+    }
+
+    listLocationCodeBinLocations(params: LocCodeBinRelListRequestDTO) {
+        return this.doPut< LocCodeBinRelResponseDTO>('cm/locCodeBinRelList', params);
+    }
+
+    saveUpdateLocationCodeBinLocation(params: LocCodeBinRelSaveRequestDTO) {
+        return this.doPut<LocCodeBinRelResponseDTO>('cm/locCodeBinRelUpdate', params);
+    }
 
 }
 

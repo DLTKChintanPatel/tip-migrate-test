@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GetAuditCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model';
 
 @Component({
 	selector: 'am-common-criteria-query',
@@ -22,7 +23,6 @@ export class AmCommonCriteriaQuery extends BaseComponentController implements On
     vari: any[];
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -35,7 +35,6 @@ export class AmCommonCriteriaQuery extends BaseComponentController implements On
         this.dataService = dataService;
         this.domain = amCommonCriteriaDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
     }
 
@@ -48,7 +47,7 @@ export class AmCommonCriteriaQuery extends BaseComponentController implements On
     }
 
     queryData(){
-        let params = {
+        let params: GetAuditCommonCriteriaListRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
             "commonCritCode": this.domain.queryData.critCode || "",
             "description":    this.domain.queryData.critDesc || "",

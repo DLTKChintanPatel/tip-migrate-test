@@ -1,4 +1,4 @@
-// LINT_TAG 6E9C8A805AEABC4C2A32246DC09280BD46D6CC13F7C46602B02FA8C55F012FCE
+// LINT_TAG 242063719AB24032A4F9C9CD005993DC5672090BB309327482E812956D9AE57A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5396,8 +5396,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('AMfrmAmEscalation389'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.amescalation1.amescalation1list",
-                                        "parentName": "app.amescalation1",
+                                        "url":        "app.amescalation.amescalationlist",
+                                        "parentName": "app.amescalation",
                                         "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmEscalation389 ? this.userData.menuAccessMap.AMfrmAmEscalation389.accessType : "N"
                                     },
                                     {
