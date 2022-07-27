@@ -8,6 +8,6 @@ export interface LoginIdSecurityGroupDTO {
     acIdSecgrpRelPk?: number;
     businessUnit?: string;
     loginid?: string;
-    acSecGrpPk?: number;
+    acIdSecGrpPk?: number;
     primarySecGroup?: string;
 }

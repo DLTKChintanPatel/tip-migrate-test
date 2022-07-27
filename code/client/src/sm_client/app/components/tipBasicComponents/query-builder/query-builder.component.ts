@@ -209,7 +209,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
 
         this.dropdownSettings = {
-            "idField": "securityGroup",
+            "idField": "acIdSecGrpPk",
             "textField": "label",
             "defaultOpen": false,
             "singleSelection": false,
@@ -229,7 +229,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	}
 
     ngOnChanges(changes: SimpleChanges): void {
-        if (changes['qbContext']) {
+        if (changes['qbContext'] && this.qbContext.queryType) {
             this.getSetup();
         }
     }
@@ -291,7 +291,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.newQuery.allowedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
 
         this.selectedSecurityGroups = this.newQuery.allowedSecurityGroups.filter((row) => {
-            return query.securityGroups.some((elem) => elem.acSecurityGroupPk == row.acSecGrpPk);
+            return query.securityGroups.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
         });
 
         if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
@@ -1503,7 +1503,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "qDefault":       query.qDefault,
             "conditions":     JSON.stringify(query.details),
             "savePublic":     query.savePublic,
-            "securityGroups": this.selectedSecurityGroups ? this.selectedSecurityGroups.map(row => row.acIdSecgrpRelPk) : []
+            "securityGroups": this.selectedSecurityGroups ? this.selectedSecurityGroups.map(row => row.acIdSecGrpPk) : []
         };
 
         this.angularDataService.saveUserQuery(params).subscribe(data => {
@@ -2190,6 +2190,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     refreshQueryBuilder(): void {
+        this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes = "T";
         if (this.qbContext.queryType) {
             this.getSetup();
         }

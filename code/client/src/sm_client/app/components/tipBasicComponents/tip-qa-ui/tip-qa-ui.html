@@ -1503,12 +1503,12 @@
 			max="{{element.max || '2999-12-31'}}"
 			min="{{element.min ||'1753-01-01'}}"
 			[(value)]="element.dataSource[element.bindValue]"
-			(click)="element.ngClickEvent(element)"
+			(click)="element.ngClickEvent && element.ngClickEvent(element)"
 			className="form-control" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
 			(onValueChanged)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
 			[readonly]="element.isReadOnly"
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent()"
+			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
 			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 			showMessageInModal="true"></tip-date-field>
@@ -1599,21 +1599,48 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" name=/>
+			<tip-date-field 
+				inputId="{{element.id}}"
+				type="date"
+				max="{{element.max || '2999-12-31'}}"
+				min="{{element.min ||'1753-01-01'}}"
+				[(value)]="element.dataSource[element.bindValue]"
+				className="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[readonly]="element.isReadOnly"
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
+				showMessageInModal="true">
+			</tip-date-field>
 		</div>
 	</div>
 </div>
 <div *ngIf="element.elementType == 'QBinputDoubledate'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
-			<input type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue2]" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
+			<tip-date-field 
+				inputId="{{element.id}}"
+				type="date"
+				max="{{element.max || '2999-12-31'}}"
+				min="{{element.min ||'1753-01-01'}}"
+				[(value)]="element.dataSource[element.bindValue]"
+				className="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[readonly]="element.isReadOnly"
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
+				showMessageInModal="true">
+			</tip-date-field>
+			<tip-date-field 
+				inputId="{{element.id}}"
+				type="date"
+				max="{{element.max || '2999-12-31'}}"
+				min="{{element.min ||'1753-01-01'}}"
+				[(value)]="element.dataSource[element.bindValue2]"
+				className="form-control" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
+				[readonly]="element.isReadOnly"
+				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
+				showMessageInModal="true">
+			</tip-date-field>
 		</div>
 	</div>
 </div>

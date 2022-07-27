@@ -143,8 +143,8 @@
                         <div>
                             <div *ngIf="!isSingleSecGrp" class="row col-sm-8">
                                 <label>{{lang.SECURITY_GROUPS}}</label>
-                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="!newQuery.savePublic"
-                                    style="width:400px;font-size: 13px;"[(ngModel)]="selectedSecurityGroups">
+                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="newQuery.savePublic == 'F'"
+                                    style="width:400px;font-size: 12px;"[(ngModel)]="selectedSecurityGroups">
                                 </ng-multiselect-dropdown>
                             </div>
                             <div *ngIf="isSingleSecGrp">
