@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 
@@ -19,7 +19,6 @@ export class AmAuditTypeToCommonRelation extends BaseComponentController impleme
     dataService: DataService;
     vari: any[];
     domain: AmAuditTypeToCommonRelationDomain;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService, dataService: DataService,

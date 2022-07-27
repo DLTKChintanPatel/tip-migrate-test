@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -138,7 +138,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
         gridConfig.rowDragging = {
             allowReordering: !this.domain.isViewOnly(),
-            onReorder: this.initDragging.bind(this),
+            onReorder: this.handleReorder.bind(this),
             showDragIcons: false
         };
 
@@ -206,7 +206,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         dataGrid.selectRows([this.selectedRelationRecord], false);
     }
 
-    initDragging(e: RowDraggingReorderEvent) {
+    handleReorder(e: RowDraggingReorderEvent) {
         const visibleRows = e.component.getVisibleRows();
         const targetIndex = this.amAuditTypeToCommonCritListGridData.indexOf(visibleRows[e.toIndex].data);
         const draggingIndex = this.amAuditTypeToCommonCritListGridData.indexOf(e.itemData);
@@ -216,8 +216,6 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         const targetSequence = targetRowKey.critCodeOrder;
         
         let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-        let moveTo = lodash.cloneDeep(this.amAuditTypeToCommonCritListGridData[targetIndex]);
-
         const changedCriterias: AmAuditToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
             if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
@@ -228,7 +226,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             }
         }
         this.amAuditTypeToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
-        this.amAuditTypeToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+        this.amAuditTypeToCommonCritListGridData[draggingIndex].critCodeOrder = targetRowKey.critCodeOrder;
         changedCriterias.push(this.amAuditTypeToCommonCritListGridData[targetIndex]);
         changedCriterias.push(this.amAuditTypeToCommonCritListGridData[draggingIndex]);
         this.saveAuditTypeToCommonCritList(changedCriterias);
