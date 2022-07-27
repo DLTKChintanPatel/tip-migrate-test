@@ -203,7 +203,7 @@ class RIInitiationController extends ReceivingInspectionController {
             "vnumber":                   this.domain.currentSelectedRI.supplier,
             "siteCode":                  this.domain.currentSelectedRI.siteCode,
             "manufacturer":              this.domain.currentSelectedRI.manufacturer,
-            "includeMbu":                false, // this.userData.businessUnitObj.inspMbuLevel == 'T'
+            "includeMbu":                this.userData.businessUnitObj && this.userData.businessUnitObj.controlInspectionsAtMbu && this.userData.businessUnitObj.controlInspectionsAtMbu == 'T' ? true : false,
             "filterWithFirstRcptKeyRel": true
         };
         let faiPromise = this.dataService.queryRiFai(params).then( result => {
