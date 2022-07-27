@@ -1,0 +1,78 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import angular from 'angular';
+import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { PartGroupToCommonCritDomain } from '../amPartGroupToCommonRelation.domain';
+import { PartGroupToCommonCritQueryService } from './amPartGroupQuery.service';
+import lodash from 'lodash';
+import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getPartGroupForAMRequestDTO.model';
+
+
+@Component({
+	selector: 'part-group-to-common-crit-query',
+	templateUrl: './amPartGroupQuery.html'
+  })
+export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
+    partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: PartGroupToCommonCritDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    partGroupDesc: any;
+    partGroup: any;
+    amPartGroupQueryService: any;
+    $state: any;
+
+    constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, dataService: DataService, 
+        partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("partGroupToCommonCritQuery", dataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        
+        this.partGroupToCommonCritQueryService = partGroupToCommonCritQueryService;
+        this.dataService = dataService;
+        this.domain = partGroupToCommonCritDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : GetPartGroupForAMRequestDTO = {
+            "description":   this.domain.queryData.partGroupDesc,
+            "partGroup":     this.domain.queryData.partGroup ? this.domain.queryData.partGroup.toUpperCase() : this.domain.queryData.partGroup,
+            "usingChildren": this.domain.usingChildren
+        };
+        this.partGroupToCommonCritQueryService.getPartGroupListForPartGroupToCommonRel(params).subscribe(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = lodash.get(data, 'partGroupList', []);
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+
+}

@@ -526,6 +526,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
   PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
 
+  // AM  > Part Group to Common Criteria
+  PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'amPartGroupListGridContainer',
+  PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amPartGroupListGridGenericName',
+
+    // AM  > Part Group to Common Criteria Relation grid
+  PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_CONTAINER='amPartGroupToCommCritGridContainer',
+  PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_GENERIC_NAME='amPartGroupToCommCritGenericName',
+
+  // MD > Sample method
+  SAMPLE_METHOD_GRID_CONTAINER='sampleMethodCodeMaintenanceGridContainer',
+  SAMPLE_METHOD_GRID_GENERIC_NAME='sampleMethodCodeMaintenanceGridGenericName',
+
   // DM Category grid
   DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer",
   DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName",

@@ -1,0 +1,288 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="APQTaskPlan" class="white-bk">
+        <div class="tipitem margin-betn-divs">
+            <tipgrid
+                gridcontainer="vm.apqTaskPlanGridContainer"
+                gridconfig="vm.apqTaskPlanGridConfig"
+                results="vm.apqTaskPlanGridData"
+                gridcanedit="vm.gridCanEdit"
+                stategenericname="vm.apqTaskPlanGridGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.apqTaskPlanGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups="vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+        <div class="tipitem margin-betn-divs">
+            <div class="row">
+                <div class="slimAttachmentBar col-md-6 col-sm-12">
+                    <div ng-attr-title="{{vm.vari[0].TASK_DESCRIPTION}}">
+                        <span>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].TASK_DESCRIPTION}}</label>
+                            <label ng-click="vm.openZoomMemoForm(vm.taskDescriptionComment)"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
+                                class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <div id="taskDescriptionContainer" dx-html-editor="vm.getEditorConfigTaskDescription()"></div>
+                        <attachmentbar class="dropdown" settings="vm.taskDescriptionAttachSettings"
+                            save-parent="vm.saveTaskDescriptionAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+                <div class="slimAttachmentBar col-md-6 col-sm-12">
+                    <div ng-attr-title="{{vm.vari[0].RESULTS_ACTION_TAKEN}}">
+                        <span>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULTS_ACTION_TAKEN}}</label>
+                            <label ng-click="vm.openZoomMemoForm(vm.taskResultsComment)"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
+                                class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <div id="taskResultsContainer" dx-html-editor="vm.getEditorConfigForTaskResults()"></div>
+                        <attachmentbar class="dropdown" settings="vm.taskResultsAttachSettings"
+                            save-parent="vm.saveTaskResultsAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE_CLOSE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button"
+                    ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.openApqTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.openTaskPlanTemplateGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.clickDelete()">{{vm.vari[0].DELETE_TASKS}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
+                    ng-click="vm.clickResequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"
+                   ng-disabled="vm.completeDisabled()">{{vm.vari[0].COMPLETE_REOPEN}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickApproveDisapprove()"
+                   ng-disabled="vm.approveDisapproveDisabled()">{{vm.vari[0].APPROVE_DISAPPROVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Insert Task Modal -->
+<div class="modal" id="ApqTaskCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_CODES}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.apqTaskCodeGridContainer"
+                                    gridconfig="vm.apqTaskCodeGridConfig"
+                                    results="vm.apqTaskCodeGridData">
+                                </tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="apqTaskCodeText" dx-html-editor="vm.getEditorConfigTaskCodeText()"></div>
+                                <attachmentbar class="dropdown" settings="vm.apqTaskCodeAttachSettings">
+                                </attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                    ng-click="vm.insertTaskByApqTaskCode()">{{vm.vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task plan templates Modal -->
+<div class="modal" id="ApqTaskPlanTemplateModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.taskPlanTemplateUpperGridContainer"
+                                    gridconfig="vm.taskPlanTemplateUpperGridConfig"
+                                    results="vm.taskPlanTemplateUpper">
+                                </tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.taskPlanTemplateLowerGridContainer"
+                                    gridconfig="vm.taskPlanTemplateLowerGridConfig"
+                                    results="vm.taskPlanTemplateLower">
+                                </tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div contenteditable="false" class="form-control input-md"
+                                    style="overflow:auto;height:100px" readonly id="apqTaskTemplateText" readonly
+                                    ng-model="vm.apqTaskTemplateText" rows="4" cols="55"></div>
+                                <attachmentbar class="dropdown" settings="vm.apqTaskTemplateAttachSettings">
+                                </attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                    ng-click="vm.insertTaskUsingTemplate()">{{vm.vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Risk Assessment Modal -->
+<div class="modal" id="riskAssessmentModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-2">
+                    <label>{{vm.vari[0].RISK_ASSESSMENT}}</label>
+                </div>
+                <div class="col-sm-4">
+                    <div class="col-sm-6">
+                        <label class="pull-right">{{vm.vari[0].TASK_CODE}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedApqTaskPlanRow.taskCode" readonly autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="col-sm-4">
+                        <label class="pull-right">{{vm.vari[0].TASK_DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedApqTaskPlanRow.taskDesc" readonly autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].RISK_ASSESSMENT_LEVEL }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <select class="form-control" ng-model="vm.riskAssessmentLevel" ng-change="vm.setRiskModalModified()"
+                        ng-options="x for x in vm.domain.riskAssessmentLevelList" ng-disabled="vm.calculateRiskNumber() === 0"> </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].RISK_DESCRIPTION }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].RISK_MITIGATIONS }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <textarea ng-model="vm.riskDesc" ng-change="vm.setRiskModalModified()" style="height:83px;width:100%;"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <textarea ng-model="vm.riskMitigations" ng-change="vm.setRiskModalModified()" style="height:83px;width:100%;"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].LIKELIHOOD_OF_OCCURRENCE }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].CONTROLS_EFFECTIVENESS_RATING }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <select class="form-control" ng-model="vm.occurrence" ng-change="vm.setRiskModalModified()"
+                            ng-options="x for x in [1, 2, 3, 4, 5]"> </select>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-control" ng-model="vm.effectiveness" ng-change="vm.setRiskModalModified()"
+                            ng-options="x for x in [1, 2, 3, 4, 5]"> </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].IMPACT_TO_THE_ORGANIZATION }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].RISK_NUMBER }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <select class="form-control" ng-model="vm.organization" ng-change="vm.setRiskModalModified()"
+                            ng-options="x for x in [1, 2, 3, 4, 5]"> </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" ng-value="vm.calculateRiskNumber()" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                    </div>
+                    <div class="col-md-6">
+                        <label>{{ vm.vari[0].OCCURRENCE_X_ORGANIZATION_X_EFFECTIVENESS }}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.riskAssessmentModalClickOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal2" id="warningMessApqTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tipreassigneefindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipdmtaskcodefindform lang="vm.vari[0]" pagescope="vm"></tipdmtaskcodefindform>

@@ -774,6 +774,22 @@ import { InspectionLevelListRequestDTO } from './domain/inspectionLevelListReque
 import { InspectionLevelListResponseDTO } from './domain/inspectionLevelListResponseDTO.model';
 import { InspectionLevelUpdateRequestDTO } from './domain/inspectionLevelUpdateRequestDTO.model';
 import { InspectionLevelUpdateResponseDTO } from './domain/inspectionLevelUpdateResponseDTO.model';
+import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
+import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
+import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
+import { QueryUserSavedResponseDTO } from './dto/queryUserSavedResponseDTO.model';
+import { QuerySaveRequestDTO } from './dto/querySaveRequestDTO.model';
+import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
+import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
+import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
+import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
+import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
+import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
+import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.model';
+import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
+import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
+import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
 import { DmCategoryDeleteOrReactivateRequestDTO } from './dto/dmCategoryDeleteOrReactivateRequestDTO.model';
 import { DMCategoryUpdateRequestDTO } from './dto/dMCategoryUpdateRequestDTO.model';
 import { DmCategoryUpdateResponseDTO } from './dto/dmCategoryUpdateResponseDTO.model';
@@ -3223,6 +3239,43 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteGdProgramToLogin(params: DeleteGdProgramToLoginRequestDTO) {
         return this.doPut<BaseDTO>('gd/deleteGdProgramToLogin', params);
+    }
+
+    getQuerySetup(params: QuerySetupRequestDTO) {
+        return this.doPut<QuerySetupResponseDTO>('query/getQuerySetup', params).pipe(map(response => response.body));
+    }
+
+    getUserSavedQueries(params: QueryUserSavedRequestDTO) {
+        return this.doPut<QueryUserSavedResponseDTO>('query/getUserSavedQueries', params).pipe(map(response => response.body));
+    }
+
+    saveUserQuery(params: QuerySaveRequestDTO) {
+        return this.doPut<QuerySaveResponseDTO>('query/saveUserQuery', params).pipe(map(response => response.body));
+    }
+
+    deleteUserQuery(params: QueryDeleteRequestDTO) {
+        return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params).pipe(map(response => response.body));
+    }
+
+    getDefaultVNumbers() {
+        return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
+    }
+    getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
+        return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params: GetAmPartGroupToCommonCritListRequestDTO) {
+        return this.doPut<GetAmPartGroupToCommonCritListResponseDTO>('audit/getAmPartGroupToCommonCritRelList', params);
+    }
+
+    saveAMPartGroupToCommonCritData(params: AmPartGroupToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<AmPartGroupToCritSaveOrUpdateRequestDTO>('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+    getSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
+        return this.doPut<SampleMethodListResponseDTO>('cm/getSampleMethodList', params);
+    }
+    saveOrUpdateSampleMethod(params: SampleMethodUpdateRequestDTO) {
+        return this.doPut<SampleMethodUpdateResponseDTO>('cm/updateSaveSampleMethod', params);
     }
 
     deleteOrReactivateDmCategory(params: DmCategoryDeleteOrReactivateRequestDTO) {

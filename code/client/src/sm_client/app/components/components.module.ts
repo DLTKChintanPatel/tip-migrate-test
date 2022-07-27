@@ -32,6 +32,7 @@ import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministratio
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
 import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 
 
@@ -68,6 +69,7 @@ import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    PartGroupToCommonCritModule,
     ProjectToPlanApprovalRelationModule,
     DmCategoryModule,
   ],

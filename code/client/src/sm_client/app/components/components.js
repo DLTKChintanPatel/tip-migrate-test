@@ -69,7 +69,6 @@ import './receivingInspection/riReports/riWarning/riWarning';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
-import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
@@ -262,7 +261,6 @@ export default angular.module('app.components', [
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
-    'app.ampartgrouptocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
