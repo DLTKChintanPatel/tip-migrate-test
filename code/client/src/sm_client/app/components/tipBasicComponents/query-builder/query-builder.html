@@ -1,0 +1,315 @@
+
+<div class="panel-group" id="accordion" *ngIf="internalUser">
+<div class="col-sm-12 ">
+    <div class="pull-right" style="width: 45%">
+        <div style="display:inline-block">{{lang.SAVED_QUERIES}}&nbsp;</div>
+        <div style="display:inline-block;width: 75%" >
+            <select [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" class="form-control current-query">
+                <option *ngFor="let query of queryDdList" [ngValue]="query.id">
+                    {{query.name}}
+                </option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="panel panel-default panel-border">
+        <ul class="nav nav-tabs" role="tablist">
+            <li #quickFindTabMenuItem role="presentation" class="querytablinks active" (click)="moveToQuickFind()" [hidden]="queryBuilderConfig?.disableQuickFind">
+                <a [attr.title]="vari[0].FIND" class="inner_tab wrap-lablel">
+                    {{vari[0].FIND}}
+                </a>
+            </li>
+            <li #queryBuilderTabMenuItem role="presentation" class="querytablinks" (click)="moveToQueryBuilder()">
+                <a [attr.title]="vari[0].QUERY_BUILDER" class="inner_tab wrap-lablel">
+                    {{vari[0].QUERY_BUILDER}}
+                </a>
+            </li>
+        </ul>
+        <!-- Find Panel-->
+        <div #quickFindTab class="querytabcontent white-bk" style="display: block;" *ngIf="!queryBuilderConfig?.disableQuickFind">
+            <div class="row">
+                <div *ngFor="let element of quickFindView; let i = index">
+                    <div class="form-group {{element.width}}" [ngClass]="{'col-xs-3': element.width == null}">
+                        <tip-qa-ui [element]="quickFindView[i]" [lang]="lang"></tip-qa-ui>
+                    </div>
+                </div>
+                <div class="col-xs-2" style="padding: 0px 0px;">
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showLine?.display">
+                        <input id="cb1" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showLine.val" (ngModelChange)="showLineClick()" />
+                        <label for="cb1">{{lang[queryBuilderConfig.addCol.showLine.display]}}</label>
+                    </div>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showTrace?.display">
+                        <input id="cb2" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTrace.val" 
+                            [disabled]="queryBuilderConfig?.addCol?.showLine && !queryBuilderConfig.addCol.showLine.val" />
+                        <label for="cb2">{{lang[queryBuilderConfig.addCol.showTrace.display]}}</label>
+                    </div>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.limitToLevelOne?.display">
+                        <input id="cb3" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.limitToLevelOne.val"/>
+                        <label for="cb3">{{lang[queryBuilderConfig.addCol.limitToLevelOne.display]}}</label>
+                    </div>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showTaskPlanningDetail?.display">
+                        <input type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"/>
+                        <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showTaskPlanningDetail.label]}}</label>
+                    </div>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showDetail?.display">
+                        <input type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showDetail.val"/>
+                        <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showDetail.label]}}</label>
+                    </div>
+                </div>
+                <div class="col-xs-4" *ngIf="!queryBuilderConfig?.addCol?.activeOnly && (queryBuilderConfig?.addCol?.gtTypeStockroom?.display || queryBuilderConfig?.addCol?.active?.display)">
+                    <div class="row">
+                        <div class="col-xs-5" *ngIf="queryBuilderConfig?.addCol?.gtTypeStockroom?.display">
+                            <div class="row">
+                                <div class="col-xs-7">
+                                    <label for="gtTypeSelect" class="pull-right">{{lang[queryBuilderConfig.addCol.gtTypeStockroom.gtTypeLabel]}}</label>
+                                </div>
+                                <div class="col-xs-5">
+                                    <select id="gtTypeSelect" class="form-control" style="width: 85px; display: inline-block !important;" 
+                                        [disabled]="userData.consolidatedSecurityGroup.allowCombAccessToTooltypes != 'T'" 
+                                        [(ngModel)]="queryBuilderConfig.addCol.gtTypeStockroom.gtType">
+                                        <option *ngFor="let x of queryBuilderConfig.addCol.gtTypeStockroom.gtTypeList" [value]="x">
+                                            {{x}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-7">
+                                    <label for="stockroomSelect" class="pull-right">{{lang[queryBuilderConfig.addCol.gtTypeStockroom.stockroomLabel]}}</label>
+                                </div>
+                                <div class="col-xs-5">
+                                    <select id="stockroomSelect" class="form-control" style="width: 85px; display: inline-block !important;" 
+                                        [disabled]="userData.consolidatedSecurityGroup.allowCombAccessToTooltypes != 'T'" 
+                                        [(ngModel)]="queryBuilderConfig.addCol.gtTypeStockroom.stockroom">
+                                        <option *ngFor="let x of queryBuilderConfig.addCol.gtTypeStockroom.stockroomList" [value]="x">
+                                            {{x}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-4">
+                            <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" (click)="quickFind()" [disabled]="isQueryViewOnly" 
+                                style="margin-left: 30px;">{{lang.FIND}}
+                            </button>
+                            <button class="btn btn-md btn-primary" type="button" (click)="clearQuickFind()" [disabled]="isQueryViewOnly" style="margin-top: 5px; margin-left: 30px;">
+                                {{lang.CLEAR}}
+                            </button>
+                        </div>
+                        <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.active?.display">
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.active.display]}}</label>    
+                        </div>
+                        <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.scheduledAssetsOnly?.display">
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.scheduledAssetsOnly.val"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.scheduledAssetsOnly.label]}}</label>    
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-4" *ngIf="queryBuilderConfig?.addCol?.activeOnly">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.active.display]}}</label>   
+                        </div>
+                        <div class="col-xs-6">
+                            <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" (click)="quickFind()" [disabled]="isQueryViewOnly">
+                                {{lang.FIND}}
+                            </button>
+                            <button class="btn btn-md btn-primary" type="button" (click)="clearQuickFind()" [disabled]="isQueryViewOnly">{{lang.CLEAR}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-2" *ngIf="!queryBuilderConfig?.addCol?.gtTypeStockroom?.display && !queryBuilderConfig?.addCol?.active?.display">
+                    <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" (click)="quickFind()" [disabled]="isQueryViewOnly">{{lang.FIND}}</button>
+                    <button class="btn btn-md btn-primary" type="button" (click)="clearQuickFind()" [disabled]="isQueryViewOnly">{{lang.CLEAR}}</button>
+                </div>
+            </div>
+        </div>
+        <!-- Query Builder Panel-->
+        <div #queryBuilderTab class="querytabcontent white-bk" style="display: block;">
+             <div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <button class="btn btn-md" type="button" (click)="addQuery()" [disabled]="isQueryViewOnly" *ngIf="showList">{{lang.ADD_QUERY}}</button>
+                        <button class="btn btn-md" type="button" (click)="saveQuery()" [disabled]="isQueryViewOnly" *ngIf="!showList">{{lang.SAVE}}</button>
+                        <button class="btn btn-md" type="button" (click)="cancelQuery()" [disabled]="isQueryViewOnly" *ngIf="!showList">{{lang.CANCEL}}</button>
+                    </div>
+                    <div class="col-sm-6" *ngIf="showSavePublicQueryOption && !showList">
+                        <div>
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"/>
+                            <label>{{lang.PUBLIC}}</label>
+                        </div>
+                        <div>
+                            <div *ngIf="!isSingleSecGrp" class="row col-sm-8">
+                                <label>{{lang.SECURITY_GROUPS}}</label>
+                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="newQuery.savePublic == 'F'"
+                                    style="width:400px;font-size: 12px;"[(ngModel)]="selectedSecurityGroups">
+                                </ng-multiselect-dropdown>
+                            </div>
+                            <div *ngIf="isSingleSecGrp">
+                                <label>{{lang.SECURITY_GROUPS}}</label>
+                                <input type="checkbox" [checked]="newQuery.savePublic == 'T'" disabled/>
+                                <label>{{selectedSecurityGroups.length > 0 ? selectedSecurityGroups[0].label : ""}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2" *ngIf="queryBuilderConfig?.addCol?.active?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.active.display]}}</label>    
+                    </div>
+                    <div class="col-sm-3" *ngIf="queryBuilderConfig?.addCol?.scheduledAssetsOnly?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.scheduledAssetsOnly.val"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.scheduledAssetsOnly.label]}}</label>    
+                    </div>
+                    <div class="col-sm-3" *ngIf="queryBuilderConfig?.addCol?.showTaskPlanningDetail?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.showTaskPlanningDetail.label]}}</label>    
+                    </div>
+                </div>
+            </div>
+            <!-- List of saved queries -->
+            <div class="row" *ngIf="showList" style="height: 100px; overflow: auto;">
+                <div class="form-group" class='col-xs-12 col-sm-12 col-md-8' *ngFor="let query of savedQueries">
+                    <div class="row" style="padding-top: 5px; padding-bottom: 5px;">
+                        <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
+                        <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" *ngIf="queryBuilderConfig?.useDefault"> 
+                            <input type="checkbox" [(ngModel)]="query.qDefault" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (ngModelChange)="setDefaultQuery(query)" class="sqm-checkbox">
+                            <span style="margin-left:5px;">{{lang.DEFAULT}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="editQuery(query)" [attr.title]="lang.EDIT" 
+                                [disabled]="query.ownerId != userData.loginId">
+                                <i class="fa fa-gears"></i>
+                            </button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="cloneQuery(query)" [attr.title]="lang.CLONE">
+                                <i class="fa fa-clone"></i>
+                            </button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeQuery(query)" [attr.title]="lang.DELETE" 
+                                [disabled]="query.ownerId != userData.loginId">
+                                <i class="fa fa-remove"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- New/Edit query -->
+            <div class="row" *ngIf="!showList">
+                <div class="form-group col-xs-12">
+                    <div style="text-align:left;display:inline-block">{{lang.QUERY_NAME}}: </div>
+                    <div style="text-align:left;display:inline-block">
+                        <input type="text" maxlength="50" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
+                    </div>
+                    <div class="pull-right">
+                            <button class="btn btn-md" type="button" (click)="applyQuery()">{{lang.PREVIEW_QUERY}}</button>
+                    </div>
+                </div>
+                <div class="form-group" [ngClass]="{'col-xs-12': row.width == null}" *ngFor="let row of rows">
+                    <div class="row" [ngStyle]="getSpace(row)">
+                        <hr *ngIf="row.type == 'group'">
+                        <div *ngFor="let element of row.elements; let i = index">
+                            <div class="form-group {{element.width}}">
+                                <tip-qa-ui [element]="row.elements[i]" [lang]="lang"></tip-qa-ui>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang.ADD_CRITERIA">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang.ADD_GROUP">
+                                <i class="fa fa-code"></i>
+                            </button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang.DELETE" 
+                                *ngIf="row.type != 'group'">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div style="display:inline-block; margin-left: 5px; margin-top:-10px;" *ngIf="queryBuilderConfig?.addCol?.radio?.model">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" [attr.title]="vari[0].QUERY_FILTER">{{vari[0].QUERY_FILTER}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>
+                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio1.val}} 
+                                        [checked]="queryBuilderConfig.addCol.radio.radio1.check" name="radioModel"/>
+                                    {{lang[queryBuilderConfig.addCol.radio.radio1.display]}}
+                                </label>
+                                <label>
+                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio2.val}} 
+                                        [checked]="queryBuilderConfig.addCol.radio.radio2.check" name="radioModel"/>
+                                        {{lang[queryBuilderConfig.addCol.radio.radio2.display]}}
+                                </label>
+                                <label *ngIf="queryBuilderConfig?.addCol?.radio?.radio3">
+                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio3.val}} 
+                                        [checked]="queryBuilderConfig.addCol.radio.radio3.check" name="radioModel"/>
+                                        {{lang[queryBuilderConfig.addCol.radio.radio3.display]}}
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoad['approvalGroup']" [parentScope]="scope" [approvalOnly]="false" [fromModuleScreen]="findFormModuleType"></tip-reassignee-find-form>
+<tip-bin-location-find-form [lang]="vari[0]" *ngIf="findFormLoad['binLocation']" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>
+<tip-ca-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['caCode']" (onOkClicked)="caCodeFindFormGridClickOK($event)"></tip-ca-code-find-form>
+<tip-category-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['caCategory']" (onOkClicked)="categoryCodeFindFormGridClickOK($event)"></tip-category-code-find-form>
+<tip-cause-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['causeCode']" (onOkClicked)="causeCodeFindFormGridClickOK($event)"></tip-cause-code-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoad['contract']" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-defect-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['defectCode']" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
+<tip-defect-location-find-form [lang]="vari[0]" [moduleType]="findFormModuleType" *ngIf="findFormLoad['defectLocation']" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
+<tip-disposition-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['dispositionCode']" (onOkClicked)="dispositionCodeFindFormGridClickOK($event)"></tip-disposition-code-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="findFormLoad['factory']" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoad['location']" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoad['loginId']" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['partNumber']" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-personnel-id-find-form [lang]="vari[0]" *ngIf="findFormLoad['personnel']" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['poNumber']" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-procedure-code-find-form [lang]="vari[0]" *ngIf="findFormLoad['procedureCode']" (onOkClicked)="procedureCodeFindFormGridClickOK($event)"></tip-procedure-code-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="findFormLoad['processCode']" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['productGroup']" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoad['program']" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoad['project']" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" moduleType="TM" *ngIf="findFormLoad['skillLevel']" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="findFormLoad['supplier']" (onOkClicked)="supplierSiteCodeFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoad['workCenter']" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="findFormLoad['workOrder']" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-dm-category-find-form [lang]="vari[0]" *ngIf="findFormLoad['dmCategory']" (onOkClicked)="dmCategoryFindFormGridClickOK($event)"></tip-dm-category-find-form>
+<tip-keyword-find-form [lang]="vari[0]" *ngIf="findFormLoad['keyword']" (onOkClicked)="keywordFindFormGridClickOK($event)"></tip-keyword-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['productSubGroup']" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="findFormLoad['partGroup']" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoad['assetNumber']" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="findFormLoad['assetFamily']" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="findFormLoad['operationCode']" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-work-shift-find-form [lang]="vari[0]" *ngIf="findFormLoad['workShift']" (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
+
+
+<div #deleteQueryModal class="modal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{lang['DELETE_QUERY_MODAL_TITLE']}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{lang['DELETE_QUERY_MODAL_DESC'] }}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{lang['CANCEL']}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteQuery();">{{ lang['DELETE_QUERY_MODAL_TITLE']}}</button>
+            </div>
+        </div>
+    </div>
+</div>
