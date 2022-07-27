@@ -25,6 +25,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { TipDxListHelper } from '../../../tipBasicComponents/abstracts/tip-dx-list-helper';
 import { ShownEvent } from 'devextreme/ui/popup';
+import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 
 
 @Component({
@@ -219,6 +220,12 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 this.changeSelectedRow();
             }
         };
+        gridConfig.rowDragging = {
+            allowReordering: !this.domain.isViewOnly(),
+            onReorder: this.onReorderTask.bind(this),
+            showDragIcons: false
+        };
+
         // gridConfig['onRowPrepared'] = (e) => {
         //     $log.info('rowPrepared', e);
         //     if (e.rowType != 'data')
@@ -319,6 +326,35 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         };
         return gridConfig;
     }
+
+    onReorderTask(e: RowDraggingReorderEvent) {
+        const visibleRows = e.component.getVisibleRows();
+        const targetIndex = this.amPartGroupToCommonCritListGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this.amPartGroupToCommonCritListGridData.indexOf(e.itemData);
+        const draggingRowKey = this.amPartGroupToCommonCritListGridData[draggingIndex];
+        const targetRowKey = this.amPartGroupToCommonCritListGridData[targetIndex];
+        let draggingSequence = null;
+        let targetSequence = null;
+        draggingSequence = draggingRowKey.critCodeOrder;
+        targetSequence = targetRowKey.critCodeOrder;
+        var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
+        var moveTo = lodash.cloneDeep(this.amPartGroupToCommonCritListGridData[targetIndex]);
+        const changedCriterias = [];
+        for (var dataIndex = 0; dataIndex < this.amPartGroupToCommonCritListGridData.length; dataIndex++) {
+            if ((this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
+                this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                changedCriterias.push(this.amPartGroupToCommonCritListGridData[dataIndex]);
+            }
+        }
+        this.amPartGroupToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
+        this.amPartGroupToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+        changedCriterias.push(this.amPartGroupToCommonCritListGridData[targetIndex]);
+        changedCriterias.push(this.amPartGroupToCommonCritListGridData[draggingIndex]);
+        this.dataGrid.getGridInstance().refresh();
+        this.dataGrid.getGridInstance().repaint();
+        this.saveAMPartGroupToCommonCritList(changedCriterias);
+    }
+
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
