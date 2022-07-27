@@ -5,7 +5,7 @@
         <div id="" class="white-bk">
             <div class="row ">
                 <div class="col-md-8 col-xs-12">
-                    <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.isViewOnly() || relationDataEdited || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                    <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!domain.currentSelectedRecord || domain.isViewOnly() || relationDataEdited || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
                 </div>
                 <div class="col-md-4">
                     <div class="pull-right">
