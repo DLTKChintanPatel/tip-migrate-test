@@ -1,0 +1,58 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DmCategoryDomain, DmCategoryDomainEventTypes } from '../dmCategory.domain';
+import { DmCategoryListService } from './dmCategoryList.service';
+
+@Component({
+	selector: 'program-to-plan-approval-relation-list',
+	templateUrl: './dmCategoryList.html'
+  })
+export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    dmCategoryListService: DmCategoryListService;
+    domain: DmCategoryDomain;
+    dataService: DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<DmCategory> = {};
+    messageDialogBoxService: MessageDialogBoxService;
+
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(dmCategoryListService: DmCategoryListService, dataService: DataService,
+        dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("dmCategoryList", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+
+        this.dmCategoryListService = dmCategoryListService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_GRID_GENERIC_NAME;
+        this.domain = dmCategoryDomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmCategory, DmCategoryDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
+            this.dmCategoryListService.getListGridColumns(this.vari[0]),
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

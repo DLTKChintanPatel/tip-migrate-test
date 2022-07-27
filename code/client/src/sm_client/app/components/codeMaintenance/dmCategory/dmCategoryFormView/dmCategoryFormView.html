@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <style>
     .approval-notification-grid-container {
         padding: 16px;
@@ -12,114 +13,122 @@
         padding-bottom: 24px !important;
     }
 </style>
-<div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-4 col-sm-6">
-            <div class="equal-margin form-group">
-                <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategory" maxlength="30" class="form-control input-sm"
-                    ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DM_CATEGORY_CODE, 'DM_Category_Code', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:0')" >
-            </div>
-            <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategoryDesc" maxlength="40" class="form-control input-sm"
-                    ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:1')" >
-            </div>
-            <div class="equal-margin form-group"></div>
-            <div class="row">
-                <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:2')" >
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-4 col-sm-6">
+                <div class="equal-margin form-group">
+                    <label class="wrap-lablel">{{vari[0].DM_CATEGORY_CODE}}</label>
+                    <input type="text" id="dmCategory" class="form-control" [disabled]="readOnly || !domain.isNewRecord()" maxlength="30" class="form-control input-sm"
+                        [(ngModel)]="record.dmCategory" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DM_CATEGORY_CODE, 'DM_Category_Code', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:0')" >
                 </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12 col-sm-12">
-            <div class="equal-margin form-group-checkbox pl128 active-box">
-                <input type="checkbox" ng-disabled="vm.domain.viewOnly || vm.disabledState.appliesToDmViewer" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"
-                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Category_Code_to_be_available', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:3')" />
-                <!-- <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}'
-                    ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"></div>&nbsp; -->
-                <label
-                    ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}">
-                    {{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
-                </label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:4')" >
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:5')" >
-            </div>
-        </div>
-    </div>
-    <div class="row approval-notification-grid-container">
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vm.vari[0].APPROVALS_NOTIFICATION}}</legend>
-            <div class="row">
-                <div class="text-right approval-notification-nav-bar">
-                    <button class="btn" title="Beginning" ng-disabled="vm.disableBtn.First"
-                        ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="vm.disableBtn.Prev" ng-click="vm.prevRecord()">
-                        <i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="vm.disableBtn.Next" ng-click="vm.nextRecord()">
-                        <i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="vm.disableBtn.Last" ng-click="vm.lastRecord()">
-                        <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-disabled="vm.domain.viewOnly || vm.disableBtn.New || !vm.record.dmCategoryPk" ng-hide="vm.hideBtn.New"
-                        ng-click="vm.newRecord()">
-                        <i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Delete" ng-hide="vm.hideBtn.Delete"
-                        ng-click="vm.deleteRecord()">
-                        <i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Accept" ng-hide="vm.hideBtn.Accept"
-                        ng-click="vm.acceptChange()">
-                        <i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Cancel" ng-hide="vm.hideBtn.Cancel"
-                        ng-mousedown="vm.cancelChange()">
-                        <i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <div class="equal-margin form-group">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [disabled]="readOnly" maxlength="40" class="form-control input-sm"
+                        [(ngModel)]="record.dmCategoryDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:1')" >
                 </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-xs-12">
-                <tipgrid gridcontainer="vm.gridParameters.containerName" gridconfig="vm.gridParameters.gridConfig"
-                    stategenericname="vm.gridParameters.stateGenericName"
-                    selectedgridlayoutconfig="vm.gridParameters.selectedgridlayoutconfig" lang="vm.gridParameters.lang"
-                    securitygroups="vm.gridParameters.securityGroups" savestate="vm.gridParameters.savestate"
-                    deletestate="vm.gridParameters.deletestate" pagescope="vm" results="vm.gridData"></tipgrid>
+                <div class="equal-margin form-group"></div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:2')" >
                     </div>
-            </div>
-        </fieldset>
-    </div>
-</div>
-<!-- <span ng-click="vm.openReassignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
-
-<div class="modal" id="warningMessAssetCriticalityFormView" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="equal-margin form-group-checkbox pl128 active-box">
+                    <input type="checkbox" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToDmViewer"
+                    (focus)="helpModalListener(vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Category_Code_to_be_available', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:3')" />
+                    <label>
+                        {{vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:4')" >
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:5')" >
+                </div>
+            </div>
+        </div>
+        <div class="row approval-notification-grid-container">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].APPROVALS_NOTIFICATION}}</legend>
+                <div class="row">
+                    <div class="text-right approval-notification-nav-bar">
+                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                            <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                            <i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                            <i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                            <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
+                            <i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
+                            <i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
+                            <i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
+                            <i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-xs-12">
+                        <tip-grid-angular 
+                            [gridContainer]="dmCategoryApprovalGridContainer"
+                            [gridConfig]="dmCategoryApprovalGridConfig"
+                            [results]="dmCategoryApprovalGridData"
+                            [stateGenericName]="dmCategoryApprovalGridGenericName"
+                            [gridHelper]="dmCategoryApprovalGridHelper"
+                            [templates]="[
+                                {templateName: 'approvalGroupViewTemplate', template: approvalGroupViewTemplate},
+                                {templateName: 'approvalGroupEditTemplate', template: approvalGroupEditTemplate},
+                            ]"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
     </div>
-</div>
+</tip-code-maintenance-form-view>
+
+<ng-template #approvalGroupViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openApprovalGroupFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #approvalGroupEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalGroupValueChanged($event)" >
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openApprovalGroupFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-reassignee-find-form [lang]="vari[0]" fromModuleScreen="DM_CATEGORY_APPROVALS_NOTIFICATION" [parentScope]="this"></tip-reassignee-find-form>

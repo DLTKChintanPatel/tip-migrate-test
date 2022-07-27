@@ -1,0 +1,515 @@
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { DmCategoryDomain } from '../dmCategory.domain';
+import { DmCategoryFormViewService } from './dmCategoryFormView.service';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { DMCatToApprovalsUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dMCatToApprovalsUpdateRequestDTO.model';
+import { DMCategoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dMCategoryUpdateRequestDTO.model';
+import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmCatToAprovals.model';
+import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
+import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
+
+@Component({
+    selector: 'program-to-plan-approval-relation-form-view',
+    templateUrl: './dmCategoryFormView.html'
+})
+export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
+    dmCategoryFormViewService: DmCategoryFormViewService;
+    dataService: DataService;
+    domain: DmCategoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    relationDataEdited: boolean;
+    dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
+    dmCategoryApprovalGridHelper: GridHelper;
+    selectedRelation: DmCatToAprovals;
+    selectedRelationCopy: DmCatToAprovals;
+    dmCategoryApprovalGridData: DmCatToAprovals[];
+    relationNewRecord: boolean;
+    selectedRelationIndex: number;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dmCategoryApprovalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmCategoryApprovalGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    record: DmCategory;
+    readOnly: boolean;
+
+    constructor(dmCategoryFormViewService: DmCategoryFormViewService, dataService: DataService,
+        dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("dmCategoryFormView", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+
+        this.dmCategoryFormViewService = dmCategoryFormViewService;
+        this.domain = dmCategoryDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.relationDataEdited = false;
+        this.dmCategoryApprovalGridData = [];
+        
+        this.dmCategoryApprovalGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_APPROVAL_GRID_CONTAINER;
+        this.dmCategoryApprovalGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_APPROVAL_GRID_GENERIC_NAME;        
+        this.relationNewRecord = false;
+        this.selectedRelation = null;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord)
+                .then(() => {
+                    this.refreshDmCategoryGrid();
+                });
+        });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.dmCategoryApprovalGridData = [];
+            this.selectedRelation = null;
+            this.selectedRelationIndex = -1;
+        });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.refreshDmCategoryGrid();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() {
+        this.dmCategoryApprovalGridHelper = new GridHelper(this.dataService, this.dmCategoryApprovalGridContainer, 
+                this.dmCategoryApprovalGridGenericName, this.dataGrid.getGridInstance());
+        this.loadGridConfigAndData();
+    }
+
+    loadGridConfigAndData () {
+        this.dmCategoryApprovalGridConfig = this.getListGridConfigs();
+        this.loadDmCategoryData();
+    }
+
+    getListGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.dmCategoryApprovalGridContainer);
+        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.vari[0], this.readOnly);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.onContentReady = (e) => {
+            var keys = e.component.getSelectedRowKeys();
+            let lastSelectedRow = this.selectedRelation;
+            if (!this.dmCategoryApprovalGridData || this.dmCategoryApprovalGridData.length == 0) {
+                this.selectedRelation = null;
+                this.selectedRelationIndex = -1;
+            } else if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
+                this.setRelationRecord(0);
+                e.component.selectRows([this.selectedRelation], false);
+            } else if (lastSelectedRow) {
+                e.component.selectRows([this.selectedRelation], false);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.selectedRelation = e.data;
+                    this.selectedRelationIndex = e.rowIndex;
+                }
+                e.component.selectRows([this.selectedRelation], false);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            if (!this.relationDataEdited) {
+                this.selectedRelation = e.data;
+                this.selectedRelationIndex = e.rowIndex;
+                this.selectedRelationCopy = lodash.cloneDeep(e.data);
+                e.component.selectRows([this.selectedRelation], false);
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (this.relationDataEdited && e.data != this.selectedRelation) {
+                e.cancel = true;
+            } else {
+                this.selectedRelation = e.data;
+                e.component.selectRows([this.selectedRelation], false);
+            }
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if (e.parentType == 'dataRow') {
+                e.editorOptions.onValueChanged = (args => {
+                    if (e.dataField == "asmntOrder") {
+                        e.row.data.asmntOrder = args.value;
+                    }
+                    if (e.dataField == "approvals") {
+                        e.row.data.approvals = args.value ? 'T' : 'F';
+                    }
+                    if (e.dataField == "notification") {
+                        e.row.data.notification = args.value ? 'T' : 'F';
+                    }
+                    this.setRelationRecord(e.row.rowIndex);
+                    e.component.selectRowsByIndexes([e.row.rowIndex]);
+                    this.relationDataEdited = true;
+                });
+            }
+        };
+        return gridConfig;
+    }
+
+    addRelation() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+        let params: DmCatToAprovals = {
+            "dmCategory":        this.record.dmCategory,
+            "businessUnit":      this.userData.businessUnit,
+            "dmCatToAprovalsPk": 0,
+            "approvalGroup":     null,
+            "asmntOrder":        null,
+            "approvals":         'T',
+            "notification":      'T'
+        };
+        this.dmCategoryApprovalGridData.push(params);
+        this.selectedRelation = params;
+        this.selectedRelationIndex = this.dmCategoryApprovalGridData.length - 1;
+        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        this.dataGrid.getGridInstance().refresh();
+    }
+
+    deleteRelationConfirm() {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => {
+                if (res == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
+    }
+
+    deleteRelation() {
+        let params: DmCatToApprovalsRequestDTO = {
+            ...this.selectedRelation,
+        };
+        this.dmCategoryFormViewService.deleteDMCatToApprovalRecord(params).subscribe(data => {
+            if (data.message && data.messageType != 'INFO') {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromRelationGrid();
+            }
+        });
+    }
+
+    removeFromRelationGrid() {
+        if (this.dmCategoryApprovalGridData && this.dmCategoryApprovalGridData.length > 0) {
+            let index = this.dmCategoryApprovalGridData.indexOf(this.selectedRelation);
+            if (index != -1) {
+                this.dmCategoryApprovalGridData.splice(index, 1);
+                if (this.dmCategoryApprovalGridData.length > 0) {
+                    this.setRelationRecord(0);
+                } else {
+                    this.selectedRelation = {};
+                }
+            }
+            this.domain.dmCatToAprovalsList = lodash.cloneDeep(this.dmCategoryApprovalGridData);
+            this.dataGrid.getGridInstance().refresh();
+        }
+    }
+
+    saveRelation() {
+        let param: DmCatToAprovals = {
+            ...this.selectedRelation
+        };
+        this.saveDmCategory(param);
+    }
+
+    isApprovalGroupAlreadyExists(approvalGroup: string) {
+        let exists = false;
+        for (let j = 0; j < this.dmCategoryApprovalGridData.length; j++) {
+            if (j == this.selectedRelationIndex) {
+                continue;
+            }
+            exists = this.dmCategoryApprovalGridData[j].approvalGroup == approvalGroup;
+            if (exists) {
+                break;
+            }
+        }
+        return exists;
+    }
+
+    prepareSaveRequestParams(recordToSave: DmCatToAprovals) {
+        let params: DMCatToApprovalsUpdateRequestDTO = {
+            dmCatToAprovals: null,
+            isNew: this.relationNewRecord,
+        }
+        let exists = false;
+        if (recordToSave.approvalGroup) {
+            exists = this.isApprovalGroupAlreadyExists(recordToSave.approvalGroup);
+            if (!exists) {
+                params.dmCatToAprovals = recordToSave;
+            } else {
+                let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                if (this.relationNewRecord) {
+                    this.setParamOnError();
+                }
+            }
+        } else {
+            exists = true;
+            let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP);
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.setParamOnError();
+        }
+        return {
+            exists: exists,
+            params: params,
+        }
+    }
+
+    saveDmCategory(recordToSave: DmCatToAprovals) {
+        let requestParams = this.prepareSaveRequestParams(recordToSave);
+        let params: DMCatToApprovalsUpdateRequestDTO = requestParams.params;
+        let exists = requestParams.exists;
+        if (!exists) {
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.queryLbu = this.domain.queryData.usingChildren;
+            this.dmCategoryFormViewService.updateDMCatToApproval(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
+                    this.setParamOnError();
+                } else {
+                    this.relationDataEdited = false;
+                    this.relationNewRecord = false;
+                    this.loadDmCategoryData();
+                }
+            });
+        }
+    }
+
+    fetchDmCategoryDataFromDb(approvalGroupData: DmCategory): Promise<boolean> {
+        if (objectIsEmpty(approvalGroupData)) {
+            this.domain.dmCatToAprovalsList = [];
+            return Promise.resolve(false);
+        } else {
+            let params: DMCategoryRequestDTO = {
+                "dmCategory":   approvalGroupData.dmCategory,
+                "businessUnit": this.userData.businessUnit,
+            };
+            return firstValueFrom(this.dmCategoryFormViewService.getDMCatToApprovalList(params))
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            return false;
+                        });
+                    } else {                        
+                        this.domain.dmCatToAprovalsList = lodash.get(data, 'dmCatToAprovalsList', []);
+                        return true;
+                    }
+                });
+        }
+    }
+
+    rowCancelChanges() {
+        this.selectedRelationIndex = this.dmCategoryApprovalGridData.indexOf(this.selectedRelation);
+        if (this.relationNewRecord) {
+            this.dmCategoryApprovalGridData.splice(this.selectedRelationIndex, 1);
+            if (this.dmCategoryApprovalGridData.length > 0) {
+                if (this.selectedRelationIndex == 0) {
+                    this.setRelationRecord(this.selectedRelationIndex);
+                } else {
+                    this.selectedRelationIndex--;
+                    this.setRelationRecord(this.selectedRelationIndex);
+                }
+                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+            }
+        } else {
+            this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
+            this.dmCategoryApprovalGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+        }
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+    }
+
+    setParamOnError() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+
+    disabledCreateRelation() {
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited()
+            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+    }
+
+    disabledDeleteRelation() {
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() || this.domain.isRecordEdited()
+            || !this.dmCategoryApprovalGridData || this.dmCategoryApprovalGridData.length == 0 || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
+    }
+
+    disableSaveRelation() {
+        return !this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited();
+    }
+
+    prevRecord() {
+        this.selectedRelationIndex--;
+        this.setRelationRecord(this.selectedRelationIndex);
+        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+    }
+
+    nextRecord() {
+        this.selectedRelationIndex++;
+        this.setRelationRecord(this.selectedRelationIndex);
+        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+    }
+
+    firstRecord() {
+        this.selectedRelationIndex = 0;
+        this.setRelationRecord(this.selectedRelationIndex);
+        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+    }
+
+    lastRecord() {
+        this.selectedRelationIndex = this.dmCategoryApprovalGridData.length - 1;
+        this.setRelationRecord(this.selectedRelationIndex);
+        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+    }
+
+    allowPrev() {
+        return !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() && !this.relationDataEdited &&
+            this.dmCategoryApprovalGridData && this.selectedRelationIndex > 0;
+    }
+
+    allowNext() {
+        return !this.relationDataEdited && !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() &&
+            this.dmCategoryApprovalGridData && this.selectedRelationIndex < this.dmCategoryApprovalGridData.length - 1;
+    }
+
+    setRelationRecord(recordIndex: number) {
+        if (recordIndex >= 0 && recordIndex < this.dmCategoryApprovalGridData.length && this.dmCategoryApprovalGridData[recordIndex]) {
+            this.selectedRelationIndex = recordIndex;
+            this.selectedRelation = this.dmCategoryApprovalGridData[this.selectedRelationIndex];
+        } else {
+            this.selectedRelationIndex = -1;
+            this.selectedRelation = {};
+        }
+    }
+
+    onApprovalGroupValueChanged(e: ValueChangedEvent) {
+		this.selectedRelation.approvalGroup = e.value;
+        this.relationDataEdited = true;
+	}
+
+    openApprovalGroupFindForm(index?: number) {
+        let formViewGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
+        if (formViewGridkey != this.selectedRelation) {
+            return;
+        }
+        this.reassigneeFindFormComponent.openReassignModal(false);
+    }
+
+    reassignPersonGroup(data: string) {
+        if (data) {
+            this.selectedRelation.approvalGroup = data;
+            this.relationDataEdited = true;
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        }
+    }
+
+    loadDmCategoryData() {
+        this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord).then(success => {
+            if (success) {
+                this.dmCategoryApprovalGridData = this.domain.dmCatToAprovalsList;
+                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+            }
+        });
+    }
+
+    refreshDmCategoryGrid() {
+        this.dmCategoryApprovalGridData = this.domain.dmCatToAprovalsList;
+        if (this.dmCategoryApprovalGridData && this.dmCategoryApprovalGridData.length > 0) {
+            this.setRelationRecord(0);
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        }
+        this.relationDataEdited = false;
+    }
+
+    validationCheck() {
+        if (!this.record.dmCategory || !this.record.dmCategory.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('dmCategory');
+            });
+            return true;
+        }
+        return false;
+    }
+
+    saveData() {
+        if (!this.validationCheck()) {
+            let params: DMCategoryUpdateRequestDTO = {
+                "dmCategory":       this.record,
+                "rStatus":          this.record.RStatus,
+                "businessUnit":     this.userData.businessUnit,
+                "isNew":            this.domain.newRecord,
+            };
+            this.dmCategoryFormViewService.saveDmCategoryData(params)
+                .subscribe(data => {
+                    $log.info('saveUpdateDmCategory: ', data);
+                    if (data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.dmCategory, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(data.dmCategory);
+                        this.domain.clearFlags();
+                    }
+                });
+        }
+    }
+    
+    filterBy(record: DmCategory, item: DmCategory) {
+        return item.dmCategory == record.dmCategory;
+    }
+    
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: DmCategory) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
+            (!objectIsEmpty(record) && record.businessUnit != this.userData.businessUnit);
+    }
+}

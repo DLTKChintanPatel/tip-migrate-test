@@ -1,0 +1,75 @@
+'use strict';
+import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { DmCategoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../baseComponent.controller";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import { DmCategoryDomain } from "./dmCategory.domain";
+import { DmCategoryService } from "./dmCategory.service";
+
+@Component({
+	selector: 'program-to-plan-approval-relation',
+    templateUrl: './dmCategory.html'
+  })
+export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
+    dataService: DataService;
+    vari: any[];
+    domain: DmCategoryDomain;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(dataService: DataService, dmCategoryDomain: DmCategoryDomain, uiRouter : UIRouter,
+        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService) {
+        super("dmCategory", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+
+        this.domain = dmCategoryDomain;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+    
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        let params: DmCategoryDeleteOrReactivateRequestDTO = {
+            "dmCategory":     this.domain.currentSelectedRecord,
+            "isReactivating": isReactivating,
+            "rStatus":        this.domain.currentSelectedRecord.rstatus,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.dmCategoryService.deleteOrReactivateDmCategory(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.headerButtonRowComponent.removeFromGrid();
+                }
+            });
+    }
+}

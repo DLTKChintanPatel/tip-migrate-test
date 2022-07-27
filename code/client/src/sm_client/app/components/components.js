@@ -1,4 +1,4 @@
-// LINT_TAG 17134168F131999FBD95A2800A0948DB4CBEA4E2658F684E8F168BCCBF18B08D
+// LINT_TAG 56B9980E85D117ABFEDB09B02542630390A21C9FB14549FCC5E4BD1D605E563
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -66,7 +66,6 @@ import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
-import './codeMaintenance/dmCategory/dmCategory';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
@@ -131,7 +130,6 @@ import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
-import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -251,7 +249,6 @@ export default angular.module('app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
-    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',

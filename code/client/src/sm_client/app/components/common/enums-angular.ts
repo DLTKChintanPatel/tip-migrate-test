@@ -525,6 +525,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Program to Plan Approval Relation
   PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
   PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
+
+  // DM Category grid
+  DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer",
+  DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName",
+  DM_CATEGORY_APPROVAL_GRID_CONTAINER = "dmCategoryApprovalGridContainer",
+  DM_CATEGORY_APPROVAL_GRID_GENERIC_NAME = "dmCategoryApprovalGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
