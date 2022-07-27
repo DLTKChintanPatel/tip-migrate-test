@@ -1,13 +1,25 @@
-// LINT_TAG 7834CEFD45BB1790278D5FBCC1C9C20137EF30FE279CA20245BE8924EF1A0EA7
-'use strict';
-
-class ApqTaskPlanService {
-    constructor(dataService) {
-        this.dataService = dataService;
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
+import { ApqTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanListRequestDTO.model";
+import { ApqTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanSaveRequestDTO.model";
+import { ApqTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model";
+import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
+import { GTaskPLanTemplateListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+@Injectable({
+    providedIn: "root"
+})
+export class ApqTaskPlanService {
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getApqTaskCodeGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
@@ -28,7 +40,7 @@ class ApqTaskPlanService {
     }
 
     getTaskPlanGridTemplateUpperColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'gtaskPlanTemplateUpper.templateName',
@@ -49,7 +61,7 @@ class ApqTaskPlanService {
     }
 
     getTaskPlanGridTemplateLowerColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
@@ -85,38 +97,15 @@ class ApqTaskPlanService {
         return columns;
     }
 
-    getApqTaskPlanGridColumns ( lang, self, $scope, $compile ) {
-        let columns = [
+    getApqTaskPlanGridColumns ( lang, apqType: ApqTypeHist ) {
+        let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
                 "dataField":    'taskCode',
                 "caption":      lang.TASK_CODE,
                 "allowEditing": true,
-                "cellTemplate": (container, options) => {
-                    if (options.data.taskCode) {
-                        container.append(`${options.data.taskCode} `);
-                    }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.taskCode,
-                            "onValueChanged": (e) => {
-                                self.validateAndSetTaskCode(e.value, options.rowIndex, cellElement, self);
-                            }
-                        });
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
+                "cellTemplate": "taskCodeViewTemplate",
+                "editCellTemplate": "taskCodeEditTemplate"
             },
             {
                 "alignment":    'center',
@@ -153,49 +142,15 @@ class ApqTaskPlanService {
                 "dataField":        'taskSequence',
                 "caption":          lang.TASK_SEQUENCE,
                 "allowEditing":     true,
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.taskSequence,
-                            "onValueChanged": (e) => {
-                                if (self.validateTaskSequence(e.value, options.rowIndex, cellElement, self)) {
-                                    options.setValue(e.value);
-                                }
-                            }
-                        });
-                }
+                "editCellTemplate": "taskSequenceEditTemplate"
             },
             {
                 "alignment":    'center',
                 "dataField":    'riskAssessmentLevel',
                 "caption":      lang.RISK_ASSESSMENT_LEVEL,
                 "allowEditing": false,
-                "cellTemplate": (container, options) => {
-                    if (options.data.riskAssessmentLevel) {
-                        container.append(`${options.data.riskAssessmentLevel} `);
-                    }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.riskAssessmentLevel,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
-                            }
-                        });
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
+                "cellTemplate": "riskLevelViewTemplate",
+                "editCellTemplate": "riskLevelEditTemplate"
             },
             {
                 "alignment":          'center',
@@ -213,33 +168,8 @@ class ApqTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang.ASSIGNED_TO,
-                "cellTemplate": (container, options) => {
-                    if (options.data.assignTo) {
-                        container.append(`${options.data.assignTo} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                    }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.assignTo,
-                            "maxLength":      8,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
-                            }
-                        });
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
+                "cellTemplate": "assignToViewTemplate",
+                "editCellTemplate": "assignToEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -335,10 +265,11 @@ class ApqTaskPlanService {
                 "alignment":    "center",
                 "dataField":    'scheduleStatus',
                 "caption":      lang.SCHEDULE_STATUS,
-                "allowEditing": self.domain.apqData.apqType.scheduleAutomation == "M",
-                "cellTemplate": function ( container, options ) {
+                "allowEditing": apqType && apqType.scheduleAutomation == "M",
+                "cellTemplate": function ( cellElement, options ) {
+                    const container = $(cellElement);
                     container[0].innerText = options.data.scheduleStatus;
-                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
+                    if (isNullOrEmpty(options.data.dateCompleted)) {
                         if (options.data.scheduleStatus == 'Pending') {
                             container.addClass('tip-yellow-background');
                         } else if (options.data.scheduleStatus == 'Late') {
@@ -364,12 +295,7 @@ class ApqTaskPlanService {
                 "dataField":    'approvedBy',
                 "dataType":     'string',
                 "caption":      lang.APPROVED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.approvedBy) {
-                        container.append(`${options.data.approvedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign pull-right" ng-click="vm.drillDownInfo(${options.rowIndex}, 'approvedBy')"></i>`)($scope));
-                    }
-                },
+                "cellTemplate": "approvedByViewTemplate",
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -385,39 +311,31 @@ class ApqTaskPlanService {
         return columns;
     }
 
-    validateAssignToData ( request ) {
-        return this.dataService.validateAssignToData( request ).then( result => result.data );
+    validateAssignToData ( request: NcBaseDTO ) {
+        return this.angularDataService.validateAssignToData( request );
     }
 
-    getApqTaskCodeList(request) {
-        return this.dataService.getDmTaskCodeList(request).then(result => result.data);
+    getApqTaskCodeList(request: GTaskCodeRequestDTO) {
+        return this.angularDataService.getDmTaskCodeList(request).pipe( map(result => result.body));
     }
 
-    getApqTaskPlanTemplateList(request) {
-        return this.dataService.getGTaskPlanTemplates(request).then(result => result.data);
+    getApqTaskPlanTemplateList(request: GTaskPLanTemplateListRequestDTO) {
+        return this.angularDataService.getGTaskPlanTemplates(request);
     }
 
-    getMemoText(request) {
-        return this.dataService.getMemo(request).then(result => result.data);
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemo(request).pipe( map(result => result.body));
     }
 
-    saveApqTaskPlans(request) {
-        return this.dataService.saveApqTaskPlans(request).then(result => result.data);
+    saveApqTaskPlans(request: ApqTaskPlanSaveRequestDTO) {
+        return this.angularDataService.saveApqTaskPlans(request).pipe( map(result => result.body));
     }
 
-    getApqTaskPlanList ( request ) {
-        return this.dataService.getApqTaskPlanList( request ).then( result => result.data );
+    getApqTaskPlanList ( request: ApqTaskPlanListRequestDTO ) {
+        return this.angularDataService.getApqTaskPlanList( request ).pipe( map( result => result.body ));
     }
 
-    getApqTypeTaskPlanTempRelList(request) {
-        return this.dataService.getApqTypeTaskPlanTempRelList(request).then(result => result.data);
-    }
-
-    static factory(dataService) {
-        return new ApqTaskPlanService(dataService);
+    getApqTypeTaskPlanTempRelList(request: ApqTypeRequestDTO) {
+        return this.angularDataService.getApqTypeTaskPlanTempRelList(request).pipe( map(result => result.body));
     }
 }
-
-ApqTaskPlanService.factory.$inject = [ 'dataService' ];
-
-export default ApqTaskPlanService;

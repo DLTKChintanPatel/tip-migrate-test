@@ -16,7 +16,6 @@ import { apqProcessingState } from "./apqProcessing.state";
 @NgModule({
     imports: [
         CommonModule,
-        GridModule,
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,
         DataSegmentFindFormModule,

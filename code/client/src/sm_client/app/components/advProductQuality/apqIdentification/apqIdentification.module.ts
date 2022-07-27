@@ -26,7 +26,6 @@ import { apqIdentificationState } from "./apqIdentification.state";
 @NgModule({
     imports: [
         CommonModule,
-        GridModule,
         SupplierFindFormModule,
         PartNumberFindFormModule,
         PoNumberFindFormModule,
