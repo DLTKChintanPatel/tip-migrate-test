@@ -65,7 +65,7 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/fin
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: Map<string, string>;
-    @Input() qbContext: QueryBuilderConfig = {};
+    @Input() queryBuilderConfig: QueryBuilderConfig = {};
     @Input() quickFindQuery: QueryBuilderQueryType;
 
     @Output() clearQuery = new EventEmitter();
@@ -221,7 +221,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	}
 
     ngAfterViewInit(): void {
-        if (this.qbContext.disableQuickFind) {
+        if (this.queryBuilderConfig.disableQuickFind) {
             this.moveToQueryBuilder();
         } else {
             this.moveToQuickFind();
@@ -229,7 +229,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	}
 
     ngOnChanges(changes: SimpleChanges): void {
-        if (changes['qbContext'] && this.qbContext.queryType) {
+        if (changes['queryBuilderConfig'] && this.queryBuilderConfig.queryType) {
             this.getSetup();
         }
     }
@@ -350,14 +350,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.onColumnChange("column-1", -3);
 
         this.selectQueryId = 0;
-        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol["gtTypeStockroom"] && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
+        if (this.queryBuilderConfig && this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["gtTypeStockroom"] && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
             // clear type/stockroom fields or reset to initial choice
             let shouldClear: boolean = this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T';
-            this.qbContext.addCol["gtTypeStockroom"].gtType = shouldClear ? "" : this.userData.gtData.gtype;
-            this.qbContext.addCol["gtTypeStockroom"].stockroom = shouldClear ? "" : this.userData.gtData.stockRoom;
+            this.queryBuilderConfig.addCol["gtTypeStockroom"].gtType = shouldClear ? "" : this.userData.gtData.gtype;
+            this.queryBuilderConfig.addCol["gtTypeStockroom"].stockroom = shouldClear ? "" : this.userData.gtData.stockRoom;
         }
-        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol["active"]) {
-            this.qbContext.addCol["active"].val = true;
+        if (this.queryBuilderConfig && this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"]) {
+            this.queryBuilderConfig.addCol["active"].val = true;
         }
         if (this.clearQuery) {
             $log.info("clear called");
@@ -488,14 +488,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     showLineClick(): void {
-        if ( this.qbContext.addCol["showTrace"] && !this.qbContext.addCol["showLine"].val ) {
-            this.qbContext.addCol["showTrace"].val = false;
+        if ( this.queryBuilderConfig.addCol["showTrace"] && !this.queryBuilderConfig.addCol["showLine"].val ) {
+            this.queryBuilderConfig.addCol["showTrace"].val = false;
         }
     }
 
     updateShowActive(): void {
         let modulesWithActiveStatus: string[] = ["AM", "SM"];
-        this.showActive = modulesWithActiveStatus.includes(this.qbContext.queryType);
+        this.showActive = modulesWithActiveStatus.includes(this.queryBuilderConfig.queryType);
     }
 
     setQuickFindQuery(): void {
@@ -604,9 +604,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSetup(): void {
-        $log.info("getSetup: " + this.qbContext.queryType);
+        $log.info("getSetup: " + this.queryBuilderConfig.queryType);
 
-        let params: QuerySetupRequestDTO = { "queryType": this.qbContext.queryType };
+        let params: QuerySetupRequestDTO = { "queryType": this.queryBuilderConfig.queryType };
         this.updateShowActive();
 
         this.columns = [];
@@ -628,7 +628,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
                 this.getSavedQueries().then((data) => {
                     if (data) {
-                        if ( this.qbContext.autoLoad ) {
+                        if ( this.queryBuilderConfig.autoLoad ) {
                             if (this.defaultQuery) {
                                 this.runQuery(this.defaultQuery, 'QB');
                             }
@@ -638,7 +638,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.origSrc = lodash.cloneDeep(this.valueSrc);
             }
             setTimeout(() => {
-                if (this.qbContext.disableQuickFind) {
+                if (this.queryBuilderConfig.disableQuickFind) {
                     this.moveToQueryBuilder();
                 } else {
                     this.moveToQuickFind();
@@ -767,7 +767,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.currentQuery = this.defaultQuery;
         this.currentQueryId = query.id;
         this.isDefault = 'T';
-        if (this.qbContext.autoLoad) {
+        if (this.queryBuilderConfig.autoLoad) {
             this.selectQueryId = query.id;
             this.updateCheckBoxValues(query.details);
         }
@@ -821,8 +821,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getUserSavedQueries(eId?: number): Promise<boolean> {
-        $log.info("getUserSavedQueries:queryType: " + this.qbContext.queryType);
-        let params: QueryUserSavedRequestDTO = { "queryType": this.qbContext.queryType };
+        $log.info("getUserSavedQueries:queryType: " + this.queryBuilderConfig.queryType);
+        let params: QueryUserSavedRequestDTO = { "queryType": this.queryBuilderConfig.queryType };
 
         return new Promise<boolean>((resolve) => {
             this.angularDataService.getUserSavedQueries(params).subscribe(data => {
@@ -842,10 +842,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     prepareQueryParamsForApply(): QueryBuilderQueryType {
-        let params: QueryBuilderQueryType = { "queryType": this.qbContext.queryType };
+        let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
         let crit: QueryDetailsType = this.captureConditions();
-        if ( this.qbContext.addCol && this.qbContext.addCol["active"] && this.qbContext.addCol["active"].display ) {
-            params.rStatus = this.qbContext.addCol["active"].val ? 'A' : 'I';
+        if ( this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
+            params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
         }
         params.previewQuery = true;
         params.conditions = JSON.stringify(crit);
@@ -862,7 +862,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     prepareQueryParamsForRun(query: QueryRecord): QueryBuilderQueryType {
-        let params: QueryBuilderQueryType = { "queryType": this.qbContext.queryType };
+        let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
 
         let conditions: QueryDetailsType = lodash.cloneDeep(query.details);
         if (conditions.checkBoxes) {
@@ -879,23 +879,23 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     updateParamsWithAdditionalColumnValues(params: QueryBuilderQueryType): void {
-        if (this.qbContext.addCol) {
+        if (this.queryBuilderConfig.addCol) {
             let someAdditionalColumns: string[] = ["showLine", "showTrace", "limitToLevelOne"];
             someAdditionalColumns.forEach(column => {
-                if ( this.qbContext.addCol[column] ) {
-                    params[column] = this.qbContext.addCol[column].val;
+                if ( this.queryBuilderConfig.addCol[column] ) {
+                    params[column] = this.queryBuilderConfig.addCol[column].val;
                 }
             });
 
-            if ( this.qbContext.addCol["radio"] && this.qbContext.addCol["radio"].model ) {
-                params.radioChoice = this.qbContext.addCol["radio"].model;
+            if ( this.queryBuilderConfig.addCol["radio"] && this.queryBuilderConfig.addCol["radio"].model ) {
+                params.radioChoice = this.queryBuilderConfig.addCol["radio"].model;
             }
-            if ( this.qbContext.addCol["gtTypeStockroom"] && this.qbContext.addCol["gtTypeStockroom"].display ) {
-                params.toolType = this.qbContext.addCol["gtTypeStockroom"].gtType ? this.qbContext.addCol["gtTypeStockroom"].gtType : null;
-                params.stockRoom = this.qbContext.addCol["gtTypeStockroom"].stockroom ? this.qbContext.addCol["gtTypeStockroom"].stockroom : null;
+            if ( this.queryBuilderConfig.addCol["gtTypeStockroom"] && this.queryBuilderConfig.addCol["gtTypeStockroom"].display ) {
+                params.toolType = this.queryBuilderConfig.addCol["gtTypeStockroom"].gtType ? this.queryBuilderConfig.addCol["gtTypeStockroom"].gtType : null;
+                params.stockRoom = this.queryBuilderConfig.addCol["gtTypeStockroom"].stockroom ? this.queryBuilderConfig.addCol["gtTypeStockroom"].stockroom : null;
             }
-            if ( this.qbContext.addCol["active"] && this.qbContext.addCol["active"].display ) {
-                params.rStatus = this.qbContext.addCol["active"].val ? 'A' : 'I';
+            if ( this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
+                params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
             }
         }
     }
@@ -964,7 +964,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap[this.qbContext.accessName].accessType == "V") {
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap[this.queryBuilderConfig.accessName].accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -1484,12 +1484,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         let crit: QueryDetailsType = this.captureConditions();
 
-        this.newQuery.qDefault = this.qbContext.useDefault ? this.newQuery.qDefault : 'F';
+        this.newQuery.qDefault = this.queryBuilderConfig.useDefault ? this.newQuery.qDefault : 'F';
         this.newQuery.details = crit;
         
-        if (this.qbContext.addCol && this.qbContext.addCol['showTaskPlanningDetail'] && this.qbContext.addCol['showTaskPlanningDetail'].display) {
+        if (this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol['showTaskPlanningDetail'] && this.queryBuilderConfig.addCol['showTaskPlanningDetail'].display) {
             this.newQuery.details.checkBoxes = new Map<string, TipBooleanType>();
-            this.newQuery.details.checkBoxes['showTaskPlanningDetail'] = this.qbContext.addCol['showTaskPlanningDetail'].val;
+            this.newQuery.details.checkBoxes['showTaskPlanningDetail'] = this.queryBuilderConfig.addCol['showTaskPlanningDetail'].val;
         }
 
         this.saveQueryData(this.newQuery);
@@ -1499,7 +1499,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         var params: QuerySaveRequestDTO = {
             "id":             query.id,
             "name":           query.name,
-            "queryType":      this.qbContext.queryType,
+            "queryType":      this.queryBuilderConfig.queryType,
             "qDefault":       query.qDefault,
             "conditions":     JSON.stringify(query.details),
             "savePublic":     query.savePublic,
@@ -1526,7 +1526,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     deleteQuery() {
         var params: QueryDeleteRequestDTO = {
             "id":        this.newQuery.id,
-            "queryType": this.qbContext.queryType
+            "queryType": this.queryBuilderConfig.queryType
         };
         this.angularDataService.deleteUserQuery(params).subscribe(data => {
             if (data.message) {
@@ -1664,7 +1664,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     setModuleType(): string {
-        switch (this.qbContext.queryType) {
+        switch (this.queryBuilderConfig.queryType) {
             case "SN_TC":
                 return "SN";
                 break;
@@ -1683,7 +1683,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 return "RI";
                 break;
             default:
-                return ["AM", "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.qbContext.queryType);
+                return ["AM", "CA", "CH", "DM", "IP", "RI", "NC", "FME"].find(type => type === this.queryBuilderConfig.queryType);
                 break;
         }
     }
@@ -1780,7 +1780,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["causeCode"] = true;
         setTimeout( () => {
-            let modType = ["CA", "CH", "NC"].find(type => type === this.qbContext.queryType);
+            let modType = ["CA", "CH", "NC"].find(type => type === this.queryBuilderConfig.queryType);
             this.causeCodeFindFormComponent.showFindForm(modType, this.findElementMulti);
         });
     }
@@ -1809,7 +1809,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["defectCode"] = true;
         let modType = {
-            "moduleType": ["IP", "CH", "NC", "SN"].find(type => type === this.qbContext.queryType)
+            "moduleType": ["IP", "CH", "NC", "SN"].find(type => type === this.queryBuilderConfig.queryType)
         };
         setTimeout( () => {
             this.defectCodeFindFormComponent.showFindForm(this.findElementMulti, modType);
@@ -1824,7 +1824,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     defectLocationFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
         this.findElementMulti = element.multi;
-        this.findFormModuleType = this.qbContext.queryType.startsWith("SFE") ? "SFE" : ["IP", "CA", "NC", "RI"].find(type => type === this.qbContext.queryType);
+        this.findFormModuleType = this.queryBuilderConfig.queryType.startsWith("SFE") ? "SFE" : ["IP", "CA", "NC", "RI"].find(type => type === this.queryBuilderConfig.queryType);
         this.findFormLoad["defectLocation"] = true;
         setTimeout( () => {
             this.defectLocationFindFormComponent.showFindForm(this.findElementMulti);
@@ -1853,7 +1853,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     factoryFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
         this.findElementMulti = element.multi;
-        let modType = ["AM", "CA", "DM", "IP", "RI", "NC"].find(type => type === this.qbContext.queryType);
+        let modType = ["AM", "CA", "DM", "IP", "RI", "NC"].find(type => type === this.queryBuilderConfig.queryType);
         this.findFormLoad["factory"] = true;
         setTimeout( () => {
             this.factoryFindFormComponent.showFindForm(modType, this.findElementMulti);
@@ -2162,7 +2162,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     updateCheckBoxValues(queryDetails: QueryDetailsType): void {
         if (queryDetails.checkBoxes) {
             for (let checkBox in queryDetails.checkBoxes) {
-                this.qbContext.addCol[checkBox].val = queryDetails.checkBoxes[checkBox];
+                this.queryBuilderConfig.addCol[checkBox].val = queryDetails.checkBoxes[checkBox];
             }
         }
     }
@@ -2190,8 +2190,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     refreshQueryBuilder(): void {
-        this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes = "T";
-        if (this.qbContext.queryType) {
+        // this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes = "T";
+        if (this.queryBuilderConfig.queryType) {
             this.getSetup();
         }
     }

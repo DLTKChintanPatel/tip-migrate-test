@@ -80,9 +80,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "queryType":    'APQ',
             "accessName":   '',
             "useDefault":   true,
-            // "loadFunction": this.loadApqList,
             "autoLoad":     this.autoload,
-            // "ctx":          this,
             "addCol":       this.addCol
         };
 
@@ -113,12 +111,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         } else {
             this.refreshData();
         }
-
-        // TODO:
-        // $scope.$on( 'SEND_QB_PREP', function () {
-        //     $log.info( "Broadcast for prep_querybuilder" );
-        //     $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
-        // } );
 
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
             this.setCurrentRecord( this.domain.selectedApqListRow );
@@ -260,7 +252,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         } );
     }
 
-    loadApqList (params) {
+    loadApqList (params: ApqProcessQueryParams) {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
         params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
@@ -297,7 +289,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         if ( this.domain.query ) {
             this.queryArg.autoLoad = false;
             let params = this.domain.query;
-            this.loadApqList(params);
+            this.loadApqList( params );
         }
     }
 

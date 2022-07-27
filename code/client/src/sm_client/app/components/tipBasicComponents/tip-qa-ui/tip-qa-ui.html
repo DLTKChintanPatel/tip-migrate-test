@@ -1607,7 +1607,7 @@
 				[(value)]="element.dataSource[element.bindValue]"
 				className="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
-				[readonly]="element.isReadOnly"
+				[readOnly]="element.isReadOnly"
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
 				showMessageInModal="true">
 			</tip-date-field>
@@ -1625,7 +1625,7 @@
 				[(value)]="element.dataSource[element.bindValue]"
 				className="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
-				[readonly]="element.isReadOnly"
+				[readOnly]="element.isReadOnly"
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
 				showMessageInModal="true">
 			</tip-date-field>
@@ -1637,7 +1637,7 @@
 				[(value)]="element.dataSource[element.bindValue2]"
 				className="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
-				[readonly]="element.isReadOnly"
+				[readOnly]="element.isReadOnly"
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent()"
 				showMessageInModal="true">
 			</tip-date-field>

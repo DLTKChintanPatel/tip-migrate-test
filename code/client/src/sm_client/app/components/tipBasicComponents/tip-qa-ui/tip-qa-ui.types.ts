@@ -136,8 +136,8 @@ export type TipQaUiElement = {
     whoModified?: string;
     dateModified?: Date;
     businessUnit?: string;
-    defaultValue?: string|Date|number|string[]|number[];
-    defaultValue2?: string|Date|number;
+    defaultValue?: any;
+    defaultValue2?: any;
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   

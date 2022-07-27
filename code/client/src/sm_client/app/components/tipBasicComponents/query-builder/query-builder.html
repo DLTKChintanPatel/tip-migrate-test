@@ -12,21 +12,21 @@
         </div>
     </div>
     
-    <div class="panel panel-default panel-border" id="panel1">
+    <div class="panel panel-default panel-border">
         <ul class="nav nav-tabs" role="tablist">
-            <li #quickFindTabMenuItem role="presentation" class="querytablinks active" (click)="moveToQuickFind()" [hidden]="qbContext?.disableQuickFind">
-                <a id="queryFindTab" [attr.title]="vari[0].FIND" class="inner_tab wrap-lablel">
+            <li #quickFindTabMenuItem role="presentation" class="querytablinks active" (click)="moveToQuickFind()" [hidden]="queryBuilderConfig?.disableQuickFind">
+                <a [attr.title]="vari[0].FIND" class="inner_tab wrap-lablel">
                     {{vari[0].FIND}}
                 </a>
             </li>
             <li #queryBuilderTabMenuItem role="presentation" class="querytablinks" (click)="moveToQueryBuilder()">
-                <a id="queryBuildTab" [attr.title]="vari[0].QUERY_BUILDER" class="inner_tab wrap-lablel">
+                <a [attr.title]="vari[0].QUERY_BUILDER" class="inner_tab wrap-lablel">
                     {{vari[0].QUERY_BUILDER}}
                 </a>
             </li>
         </ul>
         <!-- Find Panel-->
-        <div #quickFindTab class="querytabcontent white-bk" style="display: block;" *ngIf="!qbContext?.disableQuickFind">
+        <div #quickFindTab class="querytabcontent white-bk" style="display: block;" *ngIf="!queryBuilderConfig?.disableQuickFind">
             <div class="row">
                 <div *ngFor="let element of quickFindView; let i = index">
                     <div class="form-group {{element.width}}" [ngClass]="{'col-xs-3': element.width == null}">
@@ -34,40 +34,40 @@
                     </div>
                 </div>
                 <div class="col-xs-2" style="padding: 0px 0px;">
-                    <div style="display:inline-block" *ngIf="qbContext?.addCol?.showLine?.display">
-                        <input id="cb1" type="checkbox" [(ngModel)]="qbContext.addCol.showLine.val" (ngModelChange)="showLineClick()" />
-                        <label for="cb1">{{lang[qbContext.addCol.showLine.display]}}</label>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showLine?.display">
+                        <input id="cb1" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showLine.val" (ngModelChange)="showLineClick()" />
+                        <label for="cb1">{{lang[queryBuilderConfig.addCol.showLine.display]}}</label>
                     </div>
-                    <div style="display:inline-block" *ngIf="qbContext?.addCol?.showTrace?.display">
-                        <input id="cb2" type="checkbox" [(ngModel)]="qbContext.addCol.showTrace.val" 
-                            [disabled]="qbContext?.addCol?.showLine && !qbContext.addCol.showLine.val" />
-                        <label for="cb2">{{lang[qbContext.addCol.showTrace.display]}}</label>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showTrace?.display">
+                        <input id="cb2" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTrace.val" 
+                            [disabled]="queryBuilderConfig?.addCol?.showLine && !queryBuilderConfig.addCol.showLine.val" />
+                        <label for="cb2">{{lang[queryBuilderConfig.addCol.showTrace.display]}}</label>
                     </div>
-                    <div style="display:inline-block" *ngIf="qbContext?.addCol?.limitToLevelOne?.display">
-                        <input id="cb3" type="checkbox" [(ngModel)]="qbContext.addCol.limitToLevelOne.val"/>
-                        <label for="cb3">{{lang[qbContext.addCol.limitToLevelOne.display]}}</label>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.limitToLevelOne?.display">
+                        <input id="cb3" type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.limitToLevelOne.val"/>
+                        <label for="cb3">{{lang[queryBuilderConfig.addCol.limitToLevelOne.display]}}</label>
                     </div>
-                    <div style="display:inline-block" *ngIf="qbContext?.addCol?.showTaskPlanningDetail?.display">
-                        <input type="checkbox" [(ngModel)]="qbContext.addCol.showTaskPlanningDetail.val"/>
-                        <label style="font-size: 13px;">{{lang[qbContext.addCol.showTaskPlanningDetail.label]}}</label>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showTaskPlanningDetail?.display">
+                        <input type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"/>
+                        <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showTaskPlanningDetail.label]}}</label>
                     </div>
-                    <div style="display:inline-block" *ngIf="qbContext?.addCol?.showDetail?.display">
-                        <input type="checkbox" [(ngModel)]="qbContext.addCol.showDetail.val"/>
-                        <label style="font-size: 13px;">{{lang[qbContext.addCol.showDetail.label]}}</label>
+                    <div style="display:inline-block" *ngIf="queryBuilderConfig?.addCol?.showDetail?.display">
+                        <input type="checkbox" [(ngModel)]="queryBuilderConfig.addCol.showDetail.val"/>
+                        <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showDetail.label]}}</label>
                     </div>
                 </div>
-                <div class="col-xs-4" *ngIf="!qbContext?.addCol?.activeOnly && (qbContext?.addCol?.gtTypeStockroom?.display || qbContext?.addCol?.active?.display)">
+                <div class="col-xs-4" *ngIf="!queryBuilderConfig?.addCol?.activeOnly && (queryBuilderConfig?.addCol?.gtTypeStockroom?.display || queryBuilderConfig?.addCol?.active?.display)">
                     <div class="row">
-                        <div class="col-xs-5" *ngIf="qbContext?.addCol?.gtTypeStockroom?.display">
+                        <div class="col-xs-5" *ngIf="queryBuilderConfig?.addCol?.gtTypeStockroom?.display">
                             <div class="row">
                                 <div class="col-xs-7">
-                                    <label for="gtTypeSelect" class="pull-right">{{lang[qbContext.addCol.gtTypeStockroom.gtTypeLabel]}}</label>
+                                    <label for="gtTypeSelect" class="pull-right">{{lang[queryBuilderConfig.addCol.gtTypeStockroom.gtTypeLabel]}}</label>
                                 </div>
                                 <div class="col-xs-5">
                                     <select id="gtTypeSelect" class="form-control" style="width: 85px; display: inline-block !important;" 
                                         [disabled]="userData.consolidatedSecurityGroup.allowCombAccessToTooltypes != 'T'" 
-                                        [(ngModel)]="qbContext.addCol.gtTypeStockroom.gtType">
-                                        <option *ngFor="let x of qbContext.addCol.gtTypeStockroom.gtTypeList" [value]="x">
+                                        [(ngModel)]="queryBuilderConfig.addCol.gtTypeStockroom.gtType">
+                                        <option *ngFor="let x of queryBuilderConfig.addCol.gtTypeStockroom.gtTypeList" [value]="x">
                                             {{x}}
                                         </option>
                                     </select>
@@ -75,13 +75,13 @@
                             </div>
                             <div class="row">
                                 <div class="col-xs-7">
-                                    <label for="stockroomSelect" class="pull-right">{{lang[qbContext.addCol.gtTypeStockroom.stockroomLabel]}}</label>
+                                    <label for="stockroomSelect" class="pull-right">{{lang[queryBuilderConfig.addCol.gtTypeStockroom.stockroomLabel]}}</label>
                                 </div>
                                 <div class="col-xs-5">
                                     <select id="stockroomSelect" class="form-control" style="width: 85px; display: inline-block !important;" 
                                         [disabled]="userData.consolidatedSecurityGroup.allowCombAccessToTooltypes != 'T'" 
-                                        [(ngModel)]="qbContext.addCol.gtTypeStockroom.stockroom">
-                                        <option *ngFor="let x of qbContext.addCol.gtTypeStockroom.stockroomList" [value]="x">
+                                        [(ngModel)]="queryBuilderConfig.addCol.gtTypeStockroom.stockroom">
+                                        <option *ngFor="let x of queryBuilderConfig.addCol.gtTypeStockroom.stockroomList" [value]="x">
                                             {{x}}
                                         </option>
                                     </select>
@@ -96,21 +96,21 @@
                                 {{lang.CLEAR}}
                             </button>
                         </div>
-                        <div class="col-xs-3" *ngIf="qbContext?.addCol?.active?.display">
-                            <dx-check-box [(value)]="qbContext.addCol.active.val"></dx-check-box>
-                            <label>{{lang[qbContext.addCol.active.display]}}</label>    
+                        <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.active?.display">
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.active.display]}}</label>    
                         </div>
-                        <div class="col-xs-3" *ngIf="qbContext?.addCol?.scheduledAssetsOnly?.display">
-                            <dx-check-box [(value)]="qbContext.addCol.scheduledAssetsOnly.val"></dx-check-box>
-                            <label>{{lang[qbContext.addCol.scheduledAssetsOnly.label]}}</label>    
+                        <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.scheduledAssetsOnly?.display">
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.scheduledAssetsOnly.val"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.scheduledAssetsOnly.label]}}</label>    
                         </div>
                     </div>
                 </div>
-                <div class="col-xs-4" *ngIf="qbContext?.addCol?.activeOnly">
+                <div class="col-xs-4" *ngIf="queryBuilderConfig?.addCol?.activeOnly">
                     <div class="row">
                         <div class="col-xs-3">
-                            <dx-check-box [(value)]="qbContext.addCol.active.val"></dx-check-box>
-                            <label>{{lang[qbContext.addCol.active.display]}}</label>   
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.active.display]}}</label>   
                         </div>
                         <div class="col-xs-6">
                             <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" (click)="quickFind()" [disabled]="isQueryViewOnly">
@@ -120,7 +120,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-xs-2" *ngIf="!qbContext?.addCol?.gtTypeStockroom?.display && !qbContext?.addCol?.active?.display">
+                <div class="col-xs-2" *ngIf="!queryBuilderConfig?.addCol?.gtTypeStockroom?.display && !queryBuilderConfig?.addCol?.active?.display">
                     <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" (click)="quickFind()" [disabled]="isQueryViewOnly">{{lang.FIND}}</button>
                     <button class="btn btn-md btn-primary" type="button" (click)="clearQuickFind()" [disabled]="isQueryViewOnly">{{lang.CLEAR}}</button>
                 </div>
@@ -154,17 +154,17 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-2" *ngIf="qbContext?.addCol?.active?.display">
-                        <dx-check-box [(value)]="qbContext.addCol.active.val"></dx-check-box>
-                        <label>{{lang[qbContext.addCol.active.display]}}</label>    
+                    <div class="col-sm-2" *ngIf="queryBuilderConfig?.addCol?.active?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.active.display]}}</label>    
                     </div>
-                    <div class="col-sm-3" *ngIf="qbContext?.addCol?.scheduledAssetsOnly?.display">
-                        <dx-check-box [(value)]="qbContext.addCol.scheduledAssetsOnly.val"></dx-check-box>
-                        <label>{{lang[qbContext.addCol.scheduledAssetsOnly.label]}}</label>    
+                    <div class="col-sm-3" *ngIf="queryBuilderConfig?.addCol?.scheduledAssetsOnly?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.scheduledAssetsOnly.val"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.scheduledAssetsOnly.label]}}</label>    
                     </div>
-                    <div class="col-sm-3" *ngIf="qbContext?.addCol?.showTaskPlanningDetail?.display">
-                        <dx-check-box [(value)]="qbContext.addCol.showTaskPlanningDetail.val"></dx-check-box>
-                        <label>{{lang[qbContext.addCol.showTaskPlanningDetail.label]}}</label>    
+                    <div class="col-sm-3" *ngIf="queryBuilderConfig?.addCol?.showTaskPlanningDetail?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.showTaskPlanningDetail.label]}}</label>    
                     </div>
                 </div>
             </div>
@@ -173,7 +173,7 @@
                 <div class="form-group" class='col-xs-12 col-sm-12 col-md-8' *ngFor="let query of savedQueries">
                     <div class="row" style="padding-top: 5px; padding-bottom: 5px;">
                         <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
-                        <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" *ngIf="qbContext?.useDefault"> 
+                        <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" *ngIf="queryBuilderConfig?.useDefault"> 
                             <input type="checkbox" [(ngModel)]="query.qDefault" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 (ngModelChange)="setDefaultQuery(query)" class="sqm-checkbox">
                             <span style="margin-left:5px;">{{lang.DEFAULT}}</span>
@@ -231,25 +231,25 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div style="display:inline-block; margin-left: 5px; margin-top:-10px;" *ngIf="qbContext?.addCol?.radio?.model">
+                <div style="display:inline-block; margin-left: 5px; margin-top:-10px;" *ngIf="queryBuilderConfig?.addCol?.radio?.model">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" [attr.title]="vari[0].QUERY_FILTER">{{vari[0].QUERY_FILTER}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <label>
-                                    <input type="radio" [(ngModel)]="qbContext.addCol.radio.model" value={{qbContext.addCol.radio.radio1.val}} 
-                                        [checked]="qbContext.addCol.radio.radio1.check" name="radioModel"/>
-                                    {{lang[qbContext.addCol.radio.radio1.display]}}
+                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio1.val}} 
+                                        [checked]="queryBuilderConfig.addCol.radio.radio1.check" name="radioModel"/>
+                                    {{lang[queryBuilderConfig.addCol.radio.radio1.display]}}
                                 </label>
                                 <label>
-                                    <input type="radio" [(ngModel)]="qbContext.addCol.radio.model" value={{qbContext.addCol.radio.radio2.val}} 
-                                        [checked]="qbContext.addCol.radio.radio2.check" name="radioModel"/>
-                                        {{lang[qbContext.addCol.radio.radio2.display]}}
+                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio2.val}} 
+                                        [checked]="queryBuilderConfig.addCol.radio.radio2.check" name="radioModel"/>
+                                        {{lang[queryBuilderConfig.addCol.radio.radio2.display]}}
                                 </label>
-                                <label *ngIf="qbContext?.addCol?.radio?.radio3">
-                                    <input type="radio" [(ngModel)]="qbContext.addCol.radio.model" value={{qbContext.addCol.radio.radio3.val}} 
-                                        [checked]="qbContext.addCol.radio.radio3.check" name="radioModel"/>
-                                        {{lang[qbContext.addCol.radio.radio3.display]}}
+                                <label *ngIf="queryBuilderConfig?.addCol?.radio?.radio3">
+                                    <input type="radio" [(ngModel)]="queryBuilderConfig.addCol.radio.model" value={{queryBuilderConfig.addCol.radio.radio3.val}} 
+                                        [checked]="queryBuilderConfig.addCol.radio.radio3.check" name="radioModel"/>
+                                        {{lang[queryBuilderConfig.addCol.radio.radio3.display]}}
                                 </label>
                             </div>
                         </div>
