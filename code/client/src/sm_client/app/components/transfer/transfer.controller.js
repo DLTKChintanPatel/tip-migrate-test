@@ -224,7 +224,7 @@ class TransferController extends ComponentController {
 
                     this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
                         if (data.data.message) {
-                            this.warningMessage = data.data.message;
+                            this.warningMessage = this.getVariMessage(data.data.message);
                             angular.element('#generalWarnOk').modal('show');
                         } else {
                             console.log("Supervisor Authentication successfull..");
@@ -255,7 +255,7 @@ class TransferController extends ComponentController {
                         this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
                             console.log ("Data" + data);
                             if ( data.data.message) {
-                                this.warningMessage =  data.data.message;
+                                this.warningMessage = this.getVariMessage(data.data.message);
                                 console.log(data.data.message);
                                 angular.element( '#generalWarnOk' ).modal( 'show' );
                             } else {
@@ -280,7 +280,7 @@ class TransferController extends ComponentController {
                     this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
                         console.log("Data" + data);
                         if (data.data.message) {
-                            this.warningMessage = data.data.message;
+                            this.warningMessage = this.getVariMessage(data.data.message);
                             console.log(data.data.message);
                             angular.element('#generalWarnOk').modal('show');
                         } else {
@@ -301,7 +301,7 @@ class TransferController extends ComponentController {
                         this.dataService.supervisorAuthenticateForSamlUsers(params).then(data => {
                             console.log ("Data" + data);
                             if ( data.data.message) {
-                                this.warningMessage =  data.data.message;
+                                this.warningMessage =  this.getVariMessage(data.data.message);
                                 console.log(data.data.message);
                                 angular.element( '#generalWarnOk' ).modal( 'show' );
                             } else {
@@ -553,6 +553,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('inventoryOverrideTransactionOutItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             angular.element("#supervisorOverride").modal("hide");
             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            angular.element('#generalWarnOk').modal('show');
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
@@ -567,6 +568,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('inventoryOverrideTransactionInItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             angular.element("#supervisorOverride").modal("hide");
             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            angular.element('#generalWarnOk').modal('show');
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
@@ -581,6 +583,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             angular.element("#supervisorOverride").modal("hide");
             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            angular.element('#generalWarnOk').modal('show');
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
@@ -595,6 +598,7 @@ class TransferController extends ComponentController {
             window.localStorage.setItem('whoApproved', this.userData.loginId);
             angular.element("#supervisorOverride").modal("hide");
             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            angular.element('#generalWarnOk').modal('show');
             this.$timeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
