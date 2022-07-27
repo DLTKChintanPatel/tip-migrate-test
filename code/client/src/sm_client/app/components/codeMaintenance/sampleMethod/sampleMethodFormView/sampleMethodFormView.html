@@ -1,84 +1,74 @@
-<div class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
-                <input id="planCode" type="text" class="form-control" capitalize="true" ng-model="vm.record.planCode"
-                    ng-disabled="!vm.domain.newRecord" ng-change="vm.valueChanged()" maxlength='20'  name="planCode" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:0')" />
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].SAMPLE_METHOD}}</label>
+                    <input id="planCode" type="text" class="form-control" capitalize="true" [(ngModel)]="record.planCode"
+                        [disabled]="!domain.newRecord" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='20'  name="planCode" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:0')" />
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.planName" ng-disabled="vm.isFieldReadOnly()"
-                    ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:1')" />
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.planName" [disabled]="readOnly"
+                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='60'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:1')" />
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.record.planOrder" ng-disabled="vm.isFieldReadOnly()"
-                    ng-change="vm.valueChanged()" maxlength='10' ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:2')"/>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DISPLAY_ORDER}}</label>
+                    <input type="text" validate-number class="form-control" [(ngModel)]="record.planOrder" [disabled]="readOnly"
+                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='10' (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:2')"/>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].APPLIES_TO_RI}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.samplForRiTrace" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_RECEIVING_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')" ></div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"},value: null, text: vm.vari[0].APPLIES_TO_IP}'
-                ng-change="vm.valueChanged()" ng-model="vm.record.samplForIpTrace" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')" ></div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:5')" />
+        <div class="row">
+            <div class="col-md-12">
+                <dx-check-box (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()" [(value)]="record.samplForRiTrace" text={{vari[0].APPLIES_TO_RECEIVING_INSPECTION}}
+                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')"></dx-check-box>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true' name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:6')" />
+        <div class="row">
+            <div class="col-md-12">
+                <dx-check-box (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()" [(value)]="record.samplForIpTrace" text={{vari[0].APPLIES_TO_INPROCESS_INSPECTION}}
+                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')"></dx-check-box>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true' name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:7')" />
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:5')" />
+                </div>
             </div>
         </div>
-    </div>
-
-</div>
-
-<div class="modal" id="warningSampleMethodForm" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningModalClickOK()">{{vm.vari[0].OK}}</button>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.revisedBy" [disabled]='true' name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:6')" />
+                </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.dateRevised" [disabled]='true' name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:7')" />
+                </div>
+            </div>
+        </div>
+    
     </div>
-</div>
+</tip-code-maintenance-form-view>

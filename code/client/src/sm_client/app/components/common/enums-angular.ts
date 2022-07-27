@@ -534,6 +534,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // AM  > Part Group to Common Criteria Relation grid
   PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_CONTAINER='amPartGroupToCommCritGridContainer',
   PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_GENERIC_NAME='amPartGroupToCommCritGenericName',
+
+  // MD > Sample method
+  SAMPLE_METHOD_GRID_CONTAINER='sampleMethodCodeMaintenanceGridContainer',
+  SAMPLE_METHOD_GRID_GENERIC_NAME='sampleMethodCodeMaintenanceGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
