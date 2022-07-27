@@ -30,8 +30,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    usingChildren: any;
-    amPartGroupListGridData: any;
+    usingChildren: boolean;
 
     constructor () {
         super();

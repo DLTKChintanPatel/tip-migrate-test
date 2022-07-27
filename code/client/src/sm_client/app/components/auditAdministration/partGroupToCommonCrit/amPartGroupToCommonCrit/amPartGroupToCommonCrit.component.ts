@@ -13,19 +13,17 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { PartGroupToCommonCritDomain } from '../amPartGroupToCommonRelation.domain';
 import { PartGroupToCommonCritFormViewService } from './amPartGroupToCommonCrit.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import GridController from '../../../grid/grid.controller';
 import lodash from 'lodash';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GetAmPartGroupToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAmPartGroupToCommonCritListRequestDTO.model';
-import { frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmPgrpToCrit } from 'src/sm_client/app/common/dataservice/domain/amPgrpToCrit.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { TipDxListHelper } from '../../../tipBasicComponents/abstracts/tip-dx-list-helper';
-import { ShownEvent } from 'devextreme/ui/popup';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 
 
 @Component({
@@ -81,7 +79,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         this.relatedCriteriaCodeList = [];
         this.relationDataEdited = false;
         this.gridcanupdate = !this.domain.isViewOnly();
-        this.loadCommonCritList();
         this.partGuoupToCommCritRelationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_CONTAINER;
         this.partGuoupToCommCritRelationGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_GENERIC_NAME;
     }
@@ -130,11 +127,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     recordChanged(record: any) {
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
-        this.loadCommonCritList();
-    }
-
-
-    getActiveInactiveCriterias() {
         this.loadCommonCritList();
     }
 
@@ -226,68 +218,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             showDragIcons: false
         };
 
-        // gridConfig['onRowPrepared'] = (e) => {
-        //     $log.info('rowPrepared', e);
-        //     if (e.rowType != 'data')
-        //         return;
-        //     e.rowElement.addClass('myRow').data('keyValue', e.key);
-        // };
-
-        //let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'critCode') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.critCode) {
-        //                     container.append(`${options.data.critCode} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.domain.isViewOnly()) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.critCode,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         // "onValueChanged": (e) => {
-        //                         //     options.setValue(e.value);
-        //                         //     this.relationDataEdited = true;
-        //                         // },
-        //                         "onFocusOut": (e) => {
-        //                             let value = e.component.option('value').toUpperCase();
-        //                             if (this.domain.currentSelectedRecord.critCode != value) {
-        //                                 const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
-        //                                 if (currentCritCodes.includes(value)) {
-        //                                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-        //                                     angular.element('#partGroupCritWarningModal').modal('show');
-        //                                 } else {
-        //                                     options.data.critCode = value;
-        //                                     this.relationDataEdited = true;
-        //                                 }
-        //                             }
-        //                         }
-        //                     });
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.domain.isViewOnly()) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //     });
-        // };
         gridConfig.onEditingStart = (row) => {
             if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
                 row.cancel = true;
@@ -361,54 +291,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         dataGrid.selectRows([this.currentSelectedRecord], false);
     }
 
-    // initDragging($gridElement,self) {
-    //     $gridElement.find('.myRow').draggable({
-    //         "cursor": "move",
-    //         "helper": 'clone',
-    //         "start":  function(event, ui) {
-    //             var $originalRow = $(self),
-    //                 $clonedRow = ui.helper;
-    //             var $originalRowCells = $originalRow.children(),
-    //                 $clonedRowCells = $clonedRow.children();
-    //             for (var i = 0; i < $originalRowCells.length; i++)
-    //                 $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-    //             $clonedRow
-    //                 .width($originalRow.width())
-    //                 .addClass('drag-helper');
-    //         }
-    //     });
-    //     $gridElement.find('.myRow').droppable({
-    //         "drop": function(event, ui) {
-    //             let draggingRowKey = ui.draggable.data("keyValue");
-    //             let targetRowKey = $(event.target).data("keyValue");
-    //             let draggingIndex = null;
-    //             let targetIndex = null;
-    //             draggingIndex = this.amPartGroupToCommonCritListGridData.indexOf(draggingRowKey);
-    //             targetIndex = this.amPartGroupToCommonCritListGridData.indexOf(targetRowKey);
-    //             let draggingSequence = null;
-    //             let targetSequence = null;
-    //             draggingSequence = draggingRowKey.critCodeOrder;
-    //             targetSequence = targetRowKey.critCodeOrder;
-    //             var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-    //             var moveTo = lodash.cloneDeep(this.amPartGroupToCommonCritListGridData[targetIndex]);
-    //             const changedCriterias = [];
-    //             for (var dataIndex = 0; dataIndex < this.amPartGroupToCommonCritListGridData.length; dataIndex++) {
-    //                 if ((this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
-    //                     this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
-    //                     changedCriterias.push(this.amPartGroupToCommonCritListGridData[dataIndex]);
-    //                 }
-    //             }
-    //             this.amPartGroupToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
-    //             this.amPartGroupToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
-    //             changedCriterias.push(this.amPartGroupToCommonCritListGridData[targetIndex]);
-    //             changedCriterias.push(this.amPartGroupToCommonCritListGridData[draggingIndex]);
-    //             $gridElement.dxDataGrid("instance").refresh();
-    //             $gridElement.dxDataGrid("instance").repaint();
-    //             this.saveAMPartGroupToCommonCritList(changedCriterias);
-    //         }
-    //     });
-    // }
-
     openCommonCritQueryModal() {
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.amPartGroupToCommonCritListGridData);
         this.multiSelectCommonCritFindForm = true;
@@ -479,7 +361,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     saveAMPartGroupToCommonCritData() {
         this.currentSelectedRecord.whoModified = this.userData.loginId;
         this.currentSelectedRecord.dateModified = null;
-        this.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.currentSelectedRecord.dateModified, true);
+        this.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.currentSelectedRecord.dateModified, true);
         this.saveAMPartGroupToCommonCritList([ this.currentSelectedRecord ]);
     }
 
@@ -524,7 +406,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 };
                 criteriasToBeActivated.push(criteriaObj);
             }
-            let params = {
+            let params : AmPartGroupToCritSaveOrUpdateRequestDTO = {
                 "auditPgrpToCommonCritList": criteriasToBeActivated,
                 "partGroup":                 this.domain.currentSelectedRecord.partGroup,
                 "businessUnit":              this.userData.businessUnit,

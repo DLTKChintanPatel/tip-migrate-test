@@ -1,6 +1,8 @@
-import { BaseDTO } from '../dto/baseDTO.model';
+
 import { AmPgrpToCrit } from '../domain/amPgrpToCrit.model';
-export interface AmPartGroupToCritSaveOrUpdateRequestDTO extends BaseDTO {
+import { BaseInterface } from '../domain/baseInterface.model';
+
+export interface AmPartGroupToCritSaveOrUpdateRequestDTO extends BaseInterface{
     auditPgrpToCommonCritList?: AmPgrpToCrit[];
     partGroup?: string;
     loginId?: string;
