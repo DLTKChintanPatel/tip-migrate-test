@@ -7,7 +7,6 @@ import './nonconformance/nonconformance';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
@@ -211,7 +210,6 @@ export default angular.module('app.components', [
     //'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
     // 'app.processtodefectrelation',
-    'app.programtoprojectrelation',
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',

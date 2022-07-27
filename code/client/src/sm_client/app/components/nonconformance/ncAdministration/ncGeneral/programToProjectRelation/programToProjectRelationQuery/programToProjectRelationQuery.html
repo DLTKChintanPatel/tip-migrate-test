@@ -1,41 +1,28 @@
-<div class="white-bk">
-    <div class="row">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryProgram()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <!-- Add your query fields here -->    
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].PROGRAM}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programCode" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM, 'Program', 'bfa11e867704d815e582ac611718da85ccc4299aa63b506b65a766042b0a0893:0')" >
-                            <span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].PROGRAM}}</label>
+                            <input type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].PROGRAM, 'Program', 'bfa11e867704d815e582ac611718da85ccc4299aa63b506b65a766042b0a0893:0')" >
+                            <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearProgram()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryProgram()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
     </div>
-</div>
+    
+</tip-code-maintenance-query>
 
-<!-- General contract Warning -->
-<div class="modal" id="generalProgramWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
 
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
