@@ -774,6 +774,15 @@ import { InspectionLevelListRequestDTO } from './domain/inspectionLevelListReque
 import { InspectionLevelListResponseDTO } from './domain/inspectionLevelListResponseDTO.model';
 import { InspectionLevelUpdateRequestDTO } from './domain/inspectionLevelUpdateRequestDTO.model';
 import { InspectionLevelUpdateResponseDTO } from './domain/inspectionLevelUpdateResponseDTO.model';
+import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
+import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
+import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
+import { QueryUserSavedResponseDTO } from './dto/queryUserSavedResponseDTO.model';
+import { QuerySaveRequestDTO } from './dto/querySaveRequestDTO.model';
+import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
+import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
+import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
+import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3216,6 +3225,26 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteGdProgramToLogin(params: DeleteGdProgramToLoginRequestDTO) {
         return this.doPut<BaseDTO>('gd/deleteGdProgramToLogin', params);
+    }
+
+    getQuerySetup(params: QuerySetupRequestDTO) {
+        return this.doPut<QuerySetupResponseDTO>('query/getQuerySetup', params).pipe(map(response => response.body));
+    }
+
+    getUserSavedQueries(params: QueryUserSavedRequestDTO) {
+        return this.doPut<QueryUserSavedResponseDTO>('query/getUserSavedQueries', params).pipe(map(response => response.body));
+    }
+
+    saveUserQuery(params: QuerySaveRequestDTO) {
+        return this.doPut<QuerySaveResponseDTO>('query/saveUserQuery', params).pipe(map(response => response.body));
+    }
+
+    deleteUserQuery(params: QueryDeleteRequestDTO) {
+        return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params).pipe(map(response => response.body));
+    }
+
+    getDefaultVNumbers() {
+        return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
     }
 }
 

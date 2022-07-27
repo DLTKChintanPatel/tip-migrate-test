@@ -1,3 +1,4 @@
+import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
 import LocalizationService from "src/sm_client/app/common/localizationService/localizationService";
 import { TipGridConfig } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
@@ -98,6 +99,7 @@ export type TipQaUiElement = {
     hasValidInput?: boolean;
     isFlowOverIconVisible?: boolean;
     isSummaryElement?: boolean;
+    multi?: boolean;
     groupNo?: number;
     /**
      * dropdownselection can be a list of type TipQaDropDownSelectOptions
@@ -134,6 +136,9 @@ export type TipQaUiElement = {
     whoModified?: string;
     dateModified?: Date;
     businessUnit?: string;
+    defaultValue?: any;
+    defaultValue2?: any;
+    selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 
