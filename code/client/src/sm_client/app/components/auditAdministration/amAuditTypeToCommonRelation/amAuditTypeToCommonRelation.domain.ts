@@ -8,6 +8,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
+import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
 
 export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
 
@@ -21,7 +22,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     currentSelectedRecord: AmType;
     originalGridData: (AmType) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -29,17 +30,12 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    auditTypeCritList: AmAuditToCrit[];
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'AMfrmAmAuditToCrit389';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = this.getDefaultTabInfoList("app.amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
@@ -64,6 +60,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.auditTypeCritList = [];
     }
 
     getOriginalGridData() {
@@ -180,7 +177,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
                 "url":      baseUrl + ".amaudittypelist",
-                "title":    "LIST"
+                "title":    "AUDIT_TYPE"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,

@@ -8,7 +8,6 @@ import { AmAuditTypeToCommonRelationDomain } from '../amAuditTypeToCommonRelatio
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -33,7 +32,6 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    record: any;
     vari: any[];
     readOnly: boolean;
 
@@ -50,10 +48,9 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
     multiSelectCommonCritFindForm: boolean = false;
-    mapSource: any;
+    mapSource;
     commonCritGridKey: AmAuditToCrit;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
 
@@ -66,7 +63,6 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         this.domain = amAuditTypeToCommonRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
     }
 
     ngOnInit(): void {
@@ -97,10 +93,6 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             "store":    this.amAuditTypeToCommonCritListGridData.slice(),
             "paginate": false
         });
-    }
-
-    getActiveInactiveCriterias() { //TODO:
-        this.loadCommonCritList();
     }
 
     loadCommonCritList() {
@@ -141,14 +133,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard',
-            "showScrollbar": 'always',
-            "useNative": false,
-            "scrollByContent": true,
-            "scrollByThumb": true
+            "allowUpdating": !this.domain.isViewOnly(),
         };
 
         gridConfig.rowDragging = {
@@ -174,12 +159,12 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            // this.domain.auditTypeCritList = this.mapSource.store()._array;
+            this.domain.auditTypeCritList = this.mapSource.store()._array;
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .done((items) => {
                         $log.info('My filtered datasource', items);
-                        // self_.domain.auditTypeCritList = items;
+                        this.domain.auditTypeCritList = items;
                     });
             }
         };

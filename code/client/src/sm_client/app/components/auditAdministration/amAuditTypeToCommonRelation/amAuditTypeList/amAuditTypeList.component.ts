@@ -10,7 +10,6 @@ import {UIRouter} from '@uirouter/angular';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -25,7 +24,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
     domain: AmAuditTypeToCommonRelationDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<AmType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amAuditTypeListService: AmAuditTypeListService, dataService: DataService,
@@ -34,17 +33,10 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
         super("amAuditTypeList", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.amAuditTypeListService = amAuditTypeListService;
-
-        // Add your grid container and generic name.
-        // this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_CONTAINER;
-        // this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_RELATION_GRID_GENERIC_NAME;
-        
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME;
-
         this.domain = amAuditTypeToCommonRelationDomain;
         this.dataService = dataService;
-
         this.vari = this.dataService.languageObject;
     }
     

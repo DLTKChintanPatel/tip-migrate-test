@@ -2,7 +2,6 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { amAuditTypeQueryState } from './amAuditTypeQuery.state';
 import { AmAuditTypeQuery } from './amAuditTypeQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
@@ -12,7 +11,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMainten
   imports: [
     CommonModule,
     FormsModule,
-    TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({

@@ -6,7 +6,7 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <div class="white-bk" (keyup)="onKeyup($event)">
+        <div class="white-bk" (keyup)="$event.keyCode == 13 && queryAuditTypeList()">
             <div class="row margin-btn-rows">
                 <div class="col-md-2">
                     <label>{{vari[0].AUDIT_TYPE}}</label>    

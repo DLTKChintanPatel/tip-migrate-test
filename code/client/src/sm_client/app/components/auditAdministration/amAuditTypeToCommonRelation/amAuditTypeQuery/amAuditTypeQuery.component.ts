@@ -67,10 +67,4 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
                 }
             });
     }
-
-    onKeyup(event) {
-        if (event.key == "Enter") {
-            this.queryAuditTypeList();
-        }
-    }
 }

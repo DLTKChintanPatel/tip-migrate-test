@@ -13,6 +13,4 @@ export class AmAuditTypeToCommonRelationService {
   constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
   }
-
-
 }

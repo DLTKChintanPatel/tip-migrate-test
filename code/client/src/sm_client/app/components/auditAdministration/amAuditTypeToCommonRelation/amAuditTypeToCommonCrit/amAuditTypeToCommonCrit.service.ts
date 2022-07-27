@@ -30,42 +30,42 @@ export class AmAuditTypeToCommonCritService {
         );
     }
     
-    getAuditTypeToCommonCritListGridColumns(lang) {
+    getAuditTypeToCommonCritListGridColumns(lang: Map<string, string>) {
         let columns:TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption": lang.COMMON_CRITERIA_CODE,
+                "caption": lang["COMMON_CRITERIA_CODE"],
                 "cellTemplate": "critCodeViewTemplate",
                 "editCellTemplate": "critCodeEditTemplate"
             }, 
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption": lang.DESCRIPTION,
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
             }, 
             {
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption": lang.DISPLAY_ORDER,
+                "caption": lang["DISPLAY_ORDER"],
             }, 
             {
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
-                "caption": lang.ORIGINATING_BUSINESS_UNIT,
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT,
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption": lang.DATE_REVISED,
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
                 "dataType": 'date',
                 "format": 'M/d/yyyy'
@@ -73,7 +73,7 @@ export class AmAuditTypeToCommonCritService {
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption": lang.REVISED_BY,
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
             }
         ];
