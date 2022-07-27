@@ -598,7 +598,10 @@ class AppController extends ComponentController {
         this.newBUSubmit = (toBusinessUnit, navigateToState, navigateWithStateParams) => {
             this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
-                let buObj = { "businessUnit": this.newBU };
+                let buObj = { 
+                    "businessUnit": this.newBU, 
+                    "samlUser":     this.userData.samlUser 
+                };
                 this.dataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
                     console.log("NEW User Data", result.data);
