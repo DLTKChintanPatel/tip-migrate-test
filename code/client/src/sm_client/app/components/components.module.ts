@@ -32,6 +32,7 @@ import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministratio
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 
 
@@ -68,6 +69,7 @@ import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    PartGroupToCommonCritModule,
     ApqTypeModule,
   ],
   entryComponents: []

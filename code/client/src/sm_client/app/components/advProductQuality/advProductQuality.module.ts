@@ -14,6 +14,7 @@ import { ApqIdentificationModule } from "./apqIdentification/apqIdentification.m
 import { ApqListModule } from "./apqList/apqList.module";
 import { ApqProcessingModule } from "./apqProcessing/apqProcessing.module";
 import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module";
+import { ApqTaskPlanModule } from "./apqTaskPlan/apqTaskPlan.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -28,6 +29,7 @@ import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module"
     ApqListModule,
     ApqIdentificationModule,
     ApqProcessingModule,
+    ApqTaskPlanModule,
     UIRouterModule.forChild({
       states: [
         advProductQualityState

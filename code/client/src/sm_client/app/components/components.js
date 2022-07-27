@@ -1,4 +1,4 @@
-// LINT_TAG 17134168F131999FBD95A2800A0948DB4CBEA4E2658F684E8F168BCCBF18B08D
+// LINT_TAG D3968D01B2D0C8187C3F3F80FD77FE5990EBAE02DC858D4E3DCE7174B02B4010
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -70,7 +70,6 @@ import './codeMaintenance/dmCategory/dmCategory';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
-import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
@@ -265,7 +264,6 @@ export default angular.module('app.components', [
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
-    'app.ampartgrouptocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
