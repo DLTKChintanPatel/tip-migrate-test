@@ -67,7 +67,7 @@ import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocRe
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
-import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
+// import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
@@ -258,7 +258,7 @@ export default angular.module('app.components', [
     'acworkday',
     'app.receivinginspection',
     'app.riskmanagement',
-    'app.amaudittypetocommonrelation',
+    // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',

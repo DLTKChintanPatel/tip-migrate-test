@@ -36,6 +36,7 @@ import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCo
 import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
 import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
 import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
+import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
 
 @NgModule({
   imports: [
@@ -74,6 +75,7 @@ import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess
     ApqProcessReportTypeModule,
     AmProcessToCommonRelationModule,
     RiMaintainLocByInspectionModule,
+    AmAuditTypeToCommonRelationModule,
   ],
   entryComponents: []
 })
