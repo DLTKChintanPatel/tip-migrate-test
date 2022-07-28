@@ -5,6 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
 import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 
 export type ApqTypeDomainEventTypes = 
     'APQ_TYPE_RECORD_CHANGED' |
@@ -44,6 +45,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;
+    apqTypeGridDataSource: TipGridDataSource<any>;
 
     constructor () {
         super();
@@ -104,6 +106,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
         this.comments = "";
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
+        this.currentSelectedRecordOriginalData = {};
         this.apqTypeGridOriginalData = [];
         this.apqTypeGridData = [];
         this.apqTypeGridResults = [];
@@ -127,14 +130,11 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     }
 
     createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.apqTypeGridData.slice(),
-            "paginate": false
-        });
+        this.apqTypeGridDataSource.refreshMapSource();
     }
 
     getOriginalGridData() {
-        return this.apqTypeGridOriginalData;
+        return this.apqTypeGridData;
     }
 
     getCurrentApqTypeGridResults() {
@@ -142,7 +142,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecordOriginalData;
     }
 
     getCurrentRecordIndex() {
@@ -154,7 +154,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     }
 
     setOriginalGridData(originalGridData: any[]) {
-        this.apqTypeGridOriginalData = originalGridData;
+        this.apqTypeGridData = originalGridData;
     }
 
     setCurrentApqTypeGridResults(currentApqTypeGridResults: any[]) {
@@ -162,7 +162,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: any) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecordOriginalData = currentSelectedRecord;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {

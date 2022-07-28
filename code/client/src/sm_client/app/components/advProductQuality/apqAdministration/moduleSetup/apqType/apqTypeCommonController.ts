@@ -1,7 +1,6 @@
 // LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
 'use strict';
-
-// import ApqTypeController from './apqType.component';
+import $log from 'hlog';
 import lodash from 'lodash';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -11,6 +10,8 @@ import { ApqTypeDomain } from './apqType.domain';
 import { ApqTypeService } from './apqType.service';
 import { dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { saveAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class ApqTypeCommonController extends BaseComponentController {
     apqTypeService: ApqTypeService;
@@ -18,6 +19,8 @@ class ApqTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     templateList: any[];
+    stateInfoService: StateInfoService;
+    hasSavedAttachmentBars: boolean;
 
     constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -26,17 +29,13 @@ class ApqTypeCommonController extends BaseComponentController {
         this.domain = apqTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.stateInfoService = tipSharedService.stateInfoService;
         // this.activate();
     }
 
     prepareDataForUi(record) {
         record.dateModified = dateToFrmtDateDetailed(record.dateModified);
-        this.convertDataForUi(record);
         record.nextRunDate = frmtDateToDate(record.nextRunDate);
-    }
-
-    convertDataForUi(item) {
-        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
     }
 
     setRecord(record) {
@@ -107,6 +106,65 @@ class ApqTypeCommonController extends BaseComponentController {
                 }, 0);
             });
         }
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
+                    return false; 
+                } else if (this.stateInfoService.getCurrentState().includes('apqtypecomments')) {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = transitionInfo.goingToState;
+                        let goingToStateParams = transitionInfo.goingToStateParams;
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                        });
+                    }
+                    return false; 
+                }
+                if (!transitionInfo.goingToState.includes("app.apqtype")) {
+                    this.domain.apqTypeGridData = [];
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    checkShouldPreventStateChange(transitionInfo) {
+        let shouldPreventStateChange = false;
+        let goingToState = transitionInfo.goingToState;
+        let relationTabList = [ 'apqTypeRelApprovalGroup', 'apqTypeRelProcessReport', 'apqTypeRelTaskPlanTemplate' ];
+        let apqTypeTabListWithoutListAndUiConfigTab = [ 'apqTypeActivation', 'apqTypeComments', 'apqEscalation', 'apqTypeVoidRevisionReassignment', 'apqTypeNotifications' ];
+        let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypenotifications.apqnotification' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (apqTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.apqtype.apqtypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
+        }
+        return shouldPreventStateChange;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
     }
 
     // activate() {

@@ -52,10 +52,10 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || enablePrevRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || enablePrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || enableNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || enableNextRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="isPrevRecordEnabled()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="isPrevRecordEnabled()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="isNextRecordEnabled()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="isNextRecordEnabled()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || userData.menuAccessMap.APQfrmApqType1080.accessType != 'E'  || domain.showHistory" (click)="createNewApqType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory || domain.apqTypeGridResults.length == 0 || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

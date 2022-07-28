@@ -60,16 +60,16 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.domain, "APQ_SHOW_HISTORY_CHANGED", () => {
-            // this.domain.createMapSource();
-            // getGridInstance(this.apqTypeListGridContainer).refresh();
+            this.domain.createMapSource();
             this.domain.dataGrid.getGridInstance().refresh();
+            this.changeSelectedRow();
         });
     }
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.apqTypeGridHelper = new GridHelper(this.dataService, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.dataGrid.getGridInstance());
-        this.apqTypeGridDataSource = new TipGridDataSource(
+        this.domain.apqTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentApqTypeGridResults.bind(this.domain),
             this.domain.getCurrentSelectedRecord.bind(this.domain),
@@ -94,24 +94,32 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data?.apqTypeList) {
+                    if (data.apqTypeList && data.apqTypeList.length > 0) {
                         let dateModifiedData = data.apqTypeList.map(row => {
                             this.prepareDataForUi(row);
                             return row;
                         });
-                        this.domain.apqTypeGridOriginalData = lodash.cloneDeep(dateModifiedData);
+                        this.domain.apqTypeGridOriginalData = dateModifiedData;
                         this.domain.apqTypeGridData = lodash.cloneDeep(dateModifiedData);
+                        this.domain.apqTypeGridResults = lodash.cloneDeep(this.domain.apqTypeGridData);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecordOriginalData = this.domain.apqTypeGridResults[0];
+                        this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                         this.domain.createMapSource();
                     } else {
                         this.domain.apqTypeGridData = [];
+                        this.domain.currentRecordIndex = -1;
+                        this.domain.currentSelectedRecordOriginalData = {};
+                        this.domain.currentSelectedRecord = {};
+                        
                     }
                 }
             });
         }
-        this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig(this);
+        this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig();
     }
 
-    getApqTypeListCurrentGridConfig(self) {
+    getApqTypeListCurrentGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTypeListGridContainer);
         gridConfig.columns = this.apqTypeListService.getApqTypeListCurrentGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -131,15 +139,15 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
             if (superOnContentReady) {
                 superOnContentReady(e);
             }
-            this.apqTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
+            this.domain.apqTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
-            this.apqTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
+            this.domain.apqTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             e.component.endUpdate();
-            this.apqTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.apqTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
         };
         gridConfig.stateStoring = this.apqTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.apqTypeGridHelper.getToolBarConfig(gridConfig.columns);
@@ -151,7 +159,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);
-                    this.changeSelectedRow();
+                    // this.changeSelectedRow();
                 }
             }
         };
