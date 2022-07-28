@@ -1,4 +1,4 @@
-// LINT_TAG AD6A68A13877EB63B10719C76C2993947D12CC4001C45315F4F5D557237FE2F1
+// LINT_TAG 589BA1533A7C05000AAC1D32E51F2A49EA2C1797A8B5642B8CB01835258D7FB3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4199,8 +4199,9 @@ public class TraceableConfigurationListService {
             if (request.isGenerateNC() && isTraceabilityAvailable) {
                 List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                 for (Nonconform nc : ncList) {
-                    String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
-                    filePath = reportService.removeSpecialCharacters(filePath);
+                    String fileName = nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
+                    fileName = reportService.removeSpecialCharacters(fileName);
+                    String filePath = printableItem.getRight() + File.separator + fileName;
                     NcKeyDataDTO ncReq = new NcKeyDataDTO();
                     ncReq.setNcsn(nc.getNcsn());
                     ncReq.setNcType(nc.getNcType());
@@ -4313,9 +4314,9 @@ public class TraceableConfigurationListService {
         travelerReportRequest.setIncludeBatchData(includeBatchData);
         travelerReportRequest.setIncludeInstructions(includeInstructions);
         travelerReportRequest.setIncludeTimeCharges(includeTimeCharges);
-        
-        String filePath = printableItem.getRight()  + File.separator + workOrder + "_" + "Traveler report";
-        filePath = reportService.removeSpecialCharacters(filePath);
+        String fileName = workOrder + "_" + "Traveler report";
+        fileName = reportService.removeSpecialCharacters(fileName);
+        String filePath = printableItem.getRight()  + File.separator + fileName;
         if(travelerReportMap.containsKey(workOrder)){
             writePdf(filePath + ".pdf", travelerReportMap.get(workOrder).getAttachment());
         }else if(!isNullorEmpty(workOrder)){
