@@ -2,18 +2,6 @@
     <div class="col-md-12 col-sm-12">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-2">
-                <label style="float:right"> {{vm.vari[0].AGENT_SERVER }} </label>
-            </div>
-            <div class="col-md-2 col-sm-2">
-                <span>
-                    <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer" ng-change = "vm.valueChanged()" ng-disabled="vm.screenIsViewOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:0')">
-                        <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
-                    </select>
-                </span>
-            </div>
-            <div class="col-md-4 col-sm-4"></div>
-            <div class="col-md-2 col-sm-2">
                 <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}"
                     ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                     {{vm.vari[0].CANCEL}}
@@ -70,6 +58,16 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SMTP_INFORMATION}}">
                         {{vm.vari[0].SMTP_INFORMATION}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-5 col-xs-3">
+                            <label style="float:right">{{vm.vari[0].SMTP_SERVER}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6">
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
+                                ng-model="vm.TEmailOptions.SMTPServer" ng-change="vm.valueChanged()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SMTP_SERVER, 'SMTP_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:4')"/>
+                        </div>
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-5 col-xs-3">
                             <label style="float:right">{{vm.vari[0].SMTP_PRT}}</label>
