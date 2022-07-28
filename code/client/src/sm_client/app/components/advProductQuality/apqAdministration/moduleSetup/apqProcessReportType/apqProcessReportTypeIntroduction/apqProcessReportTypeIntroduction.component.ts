@@ -1,0 +1,140 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { ApqProcessReportTypeIntroductionService } from './apqProcessReportTypeIntroduction.service';
+import {ApqProcessReportTypeDomain} from '../apqProcessReportType.domain';
+import DataService from "../../../../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
+import {DxHtmlEditorComponent} from "devextreme-angular";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {
+    TipZoomMemoFormComponent,
+    ZoomElementDataType
+} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
+
+@Component({
+	selector: 'apq-process-report-type-introduction',
+	templateUrl: './apqProcessReportTypeIntroduction.html'
+  })
+export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService;
+    dataService: DataService;
+    vari: any[];
+    domain: ApqProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
+    @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
+    constructor(apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService, dataService: DataService,
+                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqProcessReportTypeIntroduction", dataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        
+        this.apqProcessReportTypeIntroductionService = apqProcessReportTypeIntroductionService;
+        this.dataService = dataService;
+        this.domain = apqProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.loadApqProcessReportIntroductionMemoText();
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.loadApqProcessReportIntroductionMemoText();
+        });
+
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngAfterViewInit(): void {
+        this.setEditorConfigForIntro();
+        this.setEditorConfigForHeader();
+
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    loadApqProcessReportIntroductionMemoText() {
+        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageHeaderTextUpdated) {
+            this.loadApqProcessReportTypeMemoText('headerText', this.domain.currentSelectedRecord.pageHeaderMtsn);
+        }
+        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.introTextUpdated) {
+            this.loadApqProcessReportTypeMemoText('introText', this.domain.currentSelectedRecord.introMtsn);
+        }
+    }
+
+    setEditorConfigForIntro() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.introTextEdit();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
+    }
+
+    setEditorConfigForHeader() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.pageHeaderTextEdit();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
+    }
+
+    openZoomMemoPageHeader( ) {
+        let pageHeaderElement : ZoomElementDataType = {
+            "id":            "pageHeader",
+            "isReadOnly":    this.isFieldReadOnly(),
+            "dataSource":    this.domain.record,
+            "bindValue":     'pageHeaderText',
+            "ngChangeEvent": this.pageHeaderTextEdit.bind(this),
+        };
+        this.headerZoomMemoFormComponent.openZoomMemoForm( pageHeaderElement );
+    }
+
+    openZoomMemoIntroduction( ) {
+        let pageIntroElement : ZoomElementDataType = {
+            "id":            "pageIntro",
+            "isReadOnly":    this.isFieldReadOnly(),
+            "dataSource":    this.domain.record,
+            "bindValue":     'introText',
+            "ngChangeEvent": this.introTextEdit.bind(this),
+        };
+        this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
+    }
+
+    introTextEdit() {
+        this.domain.record.introTextUpdated = true;
+        this.domain.recordIsEdited();
+    }
+
+    pageHeaderTextEdit() {
+        this.domain.record.pageHeaderTextUpdated = true;
+        this.domain.recordIsEdited();
+    }
+}

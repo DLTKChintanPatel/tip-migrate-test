@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="AUDIT_TYPE_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain">
+    
+    <div class="row" headerFields>
+        <div class="col-md-2">
+            <label>{{vari[0].AUDIT_TYPE}}</label>
+        </div>
+        <div class="col-md-3">
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.auditTypeCode" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Process_Code', 'cdb9bdbdedbcfcdc8ad45b8e99d909f15a2b2eb2776a4b542abcce1be88521cc:0')" >
+        </div>
+        <div class="col-md-2">
+            <label>{{vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-md-5">
+            <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.typeDesc" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cdb9bdbdedbcfcdc8ad45b8e99d909f15a2b2eb2776a4b542abcce1be88521cc:1')" >
+        </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

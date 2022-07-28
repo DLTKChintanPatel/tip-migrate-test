@@ -1,42 +1,9 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].MAINTAIN_LOCATION_BY_INSPECTION}}</h4>
-        </div>
-        <div class="col-md-4 col-sm-6">
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="caList" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.rimaintainlocbyinspection.rimaintainlocbyinspectionquery" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li id="caList" role="presentation" ui-sref-active="active" style="max-width:10em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.rimaintainlocbyinspection.rimaintainlocbyinspectionlist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li id="caList" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].SEGMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.rimaintainlocbyinspection.rimaintainlocbyinspectiondetail" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].BY_INSPECTION}}
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
-    </div>
-</div>
+<tip-code-maintenance titleLabel="MAINTAIN_LOCATION_BY_INSPECTION" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [showNewButton]="false" [showDeleteButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

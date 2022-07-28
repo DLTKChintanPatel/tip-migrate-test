@@ -76,12 +76,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData = data.sampleMethodList.map((row: any) => {
-                        row.samplForRiTrace = row.samplForRiTrace == 'T' ? true : false;
-                        row.samplForIpTrace = row.samplForIpTrace == 'T' ? true : false;
-                        return row;
-                    });
-                    this.domain.originalGridData = modifiedData;
+                    this.domain.originalGridData = data.sampleMethodList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.loadData = false;

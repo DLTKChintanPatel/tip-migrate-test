@@ -54,15 +54,15 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     @ViewChild(GridComponent) dataGrid: GridComponent;
     relationNewRecord: boolean;
     multiSelectCommonCritFindForm: boolean;
-    queryInactiveCriterias: any;
+    queryInactiveCriterias: boolean = false;
     currentSelectedRecord: AmPgrpToCrit;
     oldData: AmPgrpToCrit;
     gridDataCopyBeforeInserting: AmPgrpToCrit[];
     commonCritDescription: string;
     commonCritCode: string;
-    locationGridKey: any;
+    locationGridKey: AmPgrpToCrit;
     oldRecord: AmPgrpToCrit;
-    mapSource: DataSource<any, any>;
+    mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, dataService: DataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
