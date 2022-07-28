@@ -468,7 +468,7 @@ public class DatabaseConnection {
 
     public static boolean isFileAlreadyExecuted( String fileName , ConnectionSettings connectionSettings) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT COUNT(*) FROM SQL_UPDATE WHERE UPDATE_FILENAME = :fileName");
+        sql.append("SELECT COUNT(*) FROM SQL_UPDATE WHERE UPDATE_FILENAME = :fileName and COMPLETED  is not null");
         SessionFactory sessionFactory = getSessionFactoryForDatabaseConnection(connectionSettings);
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
