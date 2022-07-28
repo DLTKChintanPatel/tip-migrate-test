@@ -1,13 +1,10 @@
-import { BaseRequestDTO } from "./baseRequestDTO.model";
+import {BaseRequestDTO} from "./baseRequestDTO.model";
 
-
-
-export interface GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO {
-     commonCritCode?: string;
-     description?: string;
-     businessUnit?: string;
-     parentBusinessUnit?: string;
-     allowQueryLbuCodeMaint?: string;
-     usingChildren?: boolean;
-
+export interface GetAuditCommonCriteriaListRequestDTO extends BaseRequestDTO{
+    commonCritCode?: string;
+    description?: string;
+    businessUnit?: string;
+    parentBusinessUnit?: string;
+    allowQueryLbuCodeMaint?: string;
+    usingChildren?: boolean;
 }

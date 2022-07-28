@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
 
+  // MD > Inspection Level
+  INSPECTION_LEVEL_GRID_CONTAINER = "inspectionLevelGridContainer",
+  INSPECTION_LEVEL_GRID_GENERIC_NAME = "inspectinLevelGridGenericName",
+
  // MD > Bin Location
   BIN_LOCATION_LIST_GRID_CONTAINER = "binLocationGridContainer",
   BIN_LOCATION_LIST_GRID_GENERIC_NAME = "binLocationListGenericName",
@@ -503,6 +507,52 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName",
   MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
   MD_PROCESS_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "mdProcessToDefectCdoeRelGridGenericName",
+  // Program to Project Relation
+  PROGRAM_TO_PROJECT_RELATION_GRID_CONTAINER = "programToProjectRelListGridContainer",
+  PROGRAM_TO_PROJECT_RELATION_GRID_GENERIC_NAME = "programToProjectRelListGridGenericName",
+
+  // Program to Project Relation Project code relation grid
+  PROGRAM_TO_PROJECT_RELATION_PROJECT_CODE_GRID_CONTAINER='programToProjectRelationProjectCodeGridContainer',
+  PROGRAM_TO_PROJECT_RELATION_GRID_PROJECT_CODE_GENERIC_NAME='programToProjectRelationProjectCodeGenericName',
+  //MD> Project To Plan Approval Relation Grid
+  PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_CONTAINER = 'projectToPlanApprovalGridContainer',
+  PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_GENERIC_NAME = 'projectToPlanApprovalGridGenericName',
+
+  //MD> Project To Plan Approval loginId Relation Grid
+  LOGIN_ID_APPROVAL_GRID_CONTAINER = "loginIdApprovalRelationGridContainer",
+  LOGIN_ID_APPROVAL_GENERIC_NAME = "loginIdApprovalRelationGridGenericName",
+
+  //Program to Plan Approval Relation
+  PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
+  PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
+
+
+  // AM  > Part Group to Common Criteria
+  PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'amPartGroupListGridContainer',
+  PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amPartGroupListGridGenericName',
+
+    // AM  > Part Group to Common Criteria Relation grid
+  PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_CONTAINER='amPartGroupToCommCritGridContainer',
+  PART_GROUP_TO_COMMON_CRIT_RELATION_GRID_GENERIC_NAME='amPartGroupToCommCritGenericName',
+
+  // MD > Sample method
+  SAMPLE_METHOD_GRID_CONTAINER='sampleMethodCodeMaintenanceGridContainer',
+  SAMPLE_METHOD_GRID_GENERIC_NAME='sampleMethodCodeMaintenanceGridGenericName',
+
+  // RI Maintain Location by Inspection
+  RI_MAINTAIN_LOC_BY_INSPECTION_GRID_CONTAINER = "riLocationByInspectionGridContainer",
+  RI_MAINTAIN_LOC_BY_INSPECTION_GRID_GENERIC_NAME = "riLocationByInspectionGenericName",
+
+  //APQ Process Report Type
+  APQ_PROCESS_REPORT_TYPE_GRID_CONTAINER = "apqProcessReportTypeListGridContainer",
+  APQ_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName",
+
+  // AM > Process to Common Relation
+  PROCESS_TO_COMMON_RELATION_GRID_CONTAINER = "amProcessCodeListGridContainer",
+  PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME = "amProcessCodeListGridGenericName",
+  AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_CONTAINER = "amProcessToCommonCritListGridContainer",
+  AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME = "amProcessToCommonCritListGridGenericName",
+
 
   // AM > Common Criteria
   AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
@@ -514,6 +564,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer",
   LOCATION_CODE_BIN_LOCATION_GRID_GENERIC_NAME = "locationCodeBinLocationGenericName",
+
 
 }
 

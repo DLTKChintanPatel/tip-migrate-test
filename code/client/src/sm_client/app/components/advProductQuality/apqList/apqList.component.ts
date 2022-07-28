@@ -17,6 +17,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
+import { QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -79,9 +80,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "queryType":    'APQ',
             "accessName":   '',
             "useDefault":   true,
-            "loadFunction": this.loadApqList,
             "autoLoad":     this.autoload,
-            "ctx":          this,
             "addCol":       this.addCol
         };
 
@@ -113,20 +112,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.refreshData();
         }
 
-        // TODO:
-        // $scope.$on( 'SEND_QB_PREP', function () {
-        //     $log.info( "Broadcast for prep_querybuilder" );
-        //     $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
-        // } );
-
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
             this.setCurrentRecord( this.domain.selectedApqListRow );
         }
-    }
-
-    dummyQuery() {
-        const params = { "queryType": "APQ", "conditions": "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":909,\"operationValue\":\"3\",\"criteriaValue\":[\"\"]}]}", "showTaskPlanningDetail": false, "supplierSiteCodeMap": {} };
-        this.loadApqList(params);
     }
 
     ngOnDestroy(): void {
@@ -267,7 +255,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     loadApqList (params: ApqProcessQueryParams) {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
-        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
+        params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
         this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.tipSharedService.angularDataService.queryApqList( params )
@@ -389,5 +377,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         dataGrid.state(state);
 
         dataGrid.refresh();
+    }
+
+    queryData(queryParams: QueryParamsType) {
+        this.loadApqList(queryParams.params);
     }
 }

@@ -757,6 +757,51 @@ import { ProcessListResponseDTO } from './dto/processListResponseDTO.model';
 import { FactoryOperationDataResponseDTO } from './dto/factoryOperationDataResponseDTO.model';
 import { FactoryOperationRelDeleteRequest } from './dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from './dto/factoryOperationRelSaveRequestDTO.model';
+import { ProgramListRequestDTO } from './dto/programListRequestDTO.model';
+import { ProgramListResponseDTO } from './dto/programListResponseDTO.model';
+import { ProgramProjectDataResponseDTO } from './dto/programProjectDataResponseDTO.model';
+import { ProgramProjectRelDeleteRequestDTO } from './dto/programProjectRelDeleteRequestDTO.model';
+import { ProgramProjectRelSaveRequestDTO } from './dto/programProjectRelSaveRequestDTO.model';
+import { GdProjectToLoginListRequestDTO } from './dto/gdProjectToLoginListRequestDTO.model';
+import { GdProjectToLoginListResponseDTO } from './dto/gdProjectToLoginListResponseDTO.model';
+import { DeleteGdProjectToLoginRequestDTO } from './dto/deleteGdProjectToLoginRequestDTO.model';
+import { SaveUpdateGdProjectToLoginRequestDTO } from './dto/saveUpdateGdProjectToLoginRequestDTO.model';
+import { DeleteGdProgramToLoginRequestDTO } from './dto/deleteGdProgramToLoginRequestDTO.model';
+import { GdProgramToLoginListRequestDTO } from './dto/gdProgramToLoginListRequestDTO.model';
+import { GdProgramToLoginListResponseDTO } from './dto/gdProgramToLoginListResponseDTO.model';
+import { SaveUpdateGdProgramToLoginRequestDTO } from './dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { InspectionLevelListRequestDTO } from './domain/inspectionLevelListRequestDTO.model';
+import { InspectionLevelListResponseDTO } from './domain/inspectionLevelListResponseDTO.model';
+import { InspectionLevelUpdateRequestDTO } from './domain/inspectionLevelUpdateRequestDTO.model';
+import { InspectionLevelUpdateResponseDTO } from './domain/inspectionLevelUpdateResponseDTO.model';
+import { QuerySetupRequestDTO } from './dto/querySetupRequestDTO.model';
+import { QuerySetupResponseDTO } from './dto/querySetupResponseDTO.model';
+import { QueryUserSavedRequestDTO } from './dto/queryUserSavedRequestDTO.model';
+import { QueryUserSavedResponseDTO } from './dto/queryUserSavedResponseDTO.model';
+import { QuerySaveRequestDTO } from './dto/querySaveRequestDTO.model';
+import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
+import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
+import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
+import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
+import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
+import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
+import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.model';
+import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
+import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
+import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
+import { RiMaintainLocByInspListResponseDTO } from "./dto/riMaintainLocByInspListResponseDTO.model";
+import { RiMaintainLocByInspListRequestDTO } from "./dto/riMaintainLocByInspListRequestDTO.model";
+import { RiRecordLocationUpdateResponseDTO } from "./dto/riRecordLocationUpdateResponseDTO.model";
+import { RiRecordLocationUpdateRequestDTO } from "./dto/riRecordLocationUpdateRequestDTO.model";
+import { ApqProcessReportUpdateSaveRequestDTO } from "./dto/apqProcessReportUpdateSaveRequestDTO.model";
+import { ApqProcessReportUpdateSaveResponseDTO } from "./dto/apqProcessReportUpdateSaveResponseDTO.model";
+import { ApqProcessReportDeleteRequestDTO } from "./dto/apqProcessReportDeleteRequestDTO.model";
+import { GetAmProccessCodeListResponseDTO } from "./dto/getAmProccessCodeListResponseDTO.model";
+import { GetAmProcessCodesToCommonCritListResponseDTO } from "./dto/getAmProcessCodesToCommonCritListResponseDTO.model";
+import { GetAmProcessCodesToCommonCritListRequestDTO } from "./dto/getAmProcessCodesToCommonCritListRequestDTO.model";
+import { AmProcessToCritSaveOrUpdateRequestDTO } from "./dto/amProcessToCritSaveOrUpdateRequestDTO.model";
+import { GetAmProccessCodeListRequestDTO } from "./dto/getAmProccessCodeListRequestDTO.model";
 import { AuditCommonCriteriaUpdateRequestDTO } from './dto/auditCommonCriteriaUpdateRequestDTO.model';
 import { AuditCommonCriteriaUpdateResponseDTO } from './dto/auditCommonCriteriaUpdateResponseDTO.model';
 import { GetAuditCommonCriteriaListRequestDTO } from './dto/getAuditCommonCriteriaListRequestDTO.model';
@@ -770,6 +815,9 @@ import { SaveLocationCodeResponseDTO } from './dto/saveLocationCodeResponseDTO.m
 import { LocCodeBinRelListRequestDTO } from './dto/locCodeBinRelListRequestDTO.model';
 import { LocCodeBinRelResponseDTO } from './dto/locCodeBinRelResponseDTO.model';
 import { LocCodeBinRelSaveRequestDTO } from './dto/locCodeBinRelSaveRequestDTO.model';
+
+
+
 @Injectable({
     providedIn: 'root',
 })
@@ -2416,6 +2464,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/saveOrUpdateProcedureCode", params);
     }
 
+    getInspectionLevelListForCodeMaintenance(params: InspectionLevelListRequestDTO) {
+        return this.doPut<InspectionLevelListResponseDTO>('cm/getInspectionLevelList', params);
+    }
+
+    saveOrUpdateInspectionLevel(params: InspectionLevelUpdateRequestDTO) {
+        return this.doPut<InspectionLevelUpdateResponseDTO>('cm/updateSaveInspectionLevel', params);
+    }
+
     deleteProcedureCode(params: GtCommCodeRequestDTO) {
         return this.doPut<GtCommCodeReponseDTO>("cm/deleteProcedureCode", params);
     }
@@ -3162,6 +3218,114 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
     }
+  getNCProgramList(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
+    }
+
+    getProgramProjectData(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/getProgramProjectData', params);
+    }
+
+    saveProgramToProjectCode(params: ProgramProjectRelSaveRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/saveProgramToProjectCode', params);
+    }
+
+    deleteProgramToProjectCode(params: ProgramProjectRelDeleteRequestDTO) {
+        return this.doPut<ProgramProjectDataResponseDTO>('ncGeneral/deleteProgramToProjectCode', params);
+    }
+    getContractProjectList(params: GetContractRequestDTO) {
+        return this.doPut<GetContractListRequestDTO>('gd/getContractProjectList', params);
+    }
+
+    getGdProjectToLoginList(params: GdProjectToLoginListRequestDTO) {
+        return this.doPut<GdProjectToLoginListResponseDTO>('gd/getGdProjectToLoginList', params);
+    }
+
+    deleteGdProjectToLogin(params: DeleteGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProjectToLogin', params);
+    }
+
+    saveUpdateGdProjectToLogin(params: SaveUpdateGdProjectToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProjectToLogin', params);
+    }
+
+    getGdProgramToLoginList(params: GdProgramToLoginListRequestDTO) {
+        return this.doPut<GdProgramToLoginListResponseDTO>('gd/getGdProgramToLoginList', params);
+    }
+
+    saveUpdateGdProgramToLogin(params: SaveUpdateGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/saveUpdateGdProgramToLogin', params);
+    }
+
+    deleteGdProgramToLogin(params: DeleteGdProgramToLoginRequestDTO) {
+        return this.doPut<BaseDTO>('gd/deleteGdProgramToLogin', params);
+    }
+
+    getQuerySetup(params: QuerySetupRequestDTO) {
+        return this.doPut<QuerySetupResponseDTO>('query/getQuerySetup', params).pipe(map(response => response.body));
+    }
+
+    getUserSavedQueries(params: QueryUserSavedRequestDTO) {
+        return this.doPut<QueryUserSavedResponseDTO>('query/getUserSavedQueries', params).pipe(map(response => response.body));
+    }
+
+    saveUserQuery(params: QuerySaveRequestDTO) {
+        return this.doPut<QuerySaveResponseDTO>('query/saveUserQuery', params).pipe(map(response => response.body));
+    }
+
+    deleteUserQuery(params: QueryDeleteRequestDTO) {
+        return this.doPut<QueryDeleteResponseDTO>('query/deleteUserQuery', params).pipe(map(response => response.body));
+    }
+
+    getDefaultVNumbers() {
+        return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
+    }
+    getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
+        return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params: GetAmPartGroupToCommonCritListRequestDTO) {
+        return this.doPut<GetAmPartGroupToCommonCritListResponseDTO>('audit/getAmPartGroupToCommonCritRelList', params);
+    }
+
+    saveAMPartGroupToCommonCritData(params: AmPartGroupToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<AmPartGroupToCritSaveOrUpdateRequestDTO>('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+    getSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
+        return this.doPut<SampleMethodListResponseDTO>('cm/getSampleMethodList', params);
+    }
+    saveOrUpdateSampleMethod(params: SampleMethodUpdateRequestDTO) {
+        return this.doPut<SampleMethodUpdateResponseDTO>('cm/updateSaveSampleMethod', params);
+    }
+
+    getRiMaintainLocByInspList(params : RiMaintainLocByInspListRequestDTO) {
+        return this.doPut<RiMaintainLocByInspListResponseDTO>('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params : RiRecordLocationUpdateRequestDTO) {
+        return this.doPut<RiRecordLocationUpdateResponseDTO>('ri/updateRiRecordLocation', params);
+    }
+
+    updateSaveApqProcessReportRecord(params : ApqProcessReportUpdateSaveRequestDTO) {
+        return this.doPut<ApqProcessReportUpdateSaveResponseDTO>('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params : ApqProcessReportDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqProcessReportRecord', params);
+    }
+
+    getProcessListForProcessToCommonRel(params : GetAmProccessCodeListRequestDTO ) {
+        return this.doPut<GetAmProccessCodeListResponseDTO>('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
+    }
+
+    saveProcessToCommonCritData(params : AmProcessToCritSaveOrUpdateRequestDTO ) {
+        return this.doPut<AmProcessToCritSaveOrUpdateRequestDTO>('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
+    getAmProcessToCommonCriteriaList(params : GetAmProcessCodesToCommonCritListRequestDTO ) {
+        return this.doPut<GetAmProcessCodesToCommonCritListResponseDTO>('audit/getAmProcessToCommonCritRelList', params);
+    }
+
 
     updateAmCommonCriteria(params: AuditCommonCriteriaUpdateRequestDTO) {
         return this.doPut<AuditCommonCriteriaUpdateResponseDTO>('audit/updateAmCommonCriteria', params);
@@ -3196,7 +3360,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateLocationCodeBinLocation(params: LocCodeBinRelSaveRequestDTO) {
         return this.doPut<LocCodeBinRelResponseDTO>('cm/locCodeBinRelUpdate', params);
     }
-
 }
 
  

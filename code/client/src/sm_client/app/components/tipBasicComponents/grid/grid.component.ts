@@ -10,6 +10,7 @@ import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
+import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 
 export type TipGridDxTemplates = {
     templateName: string,
@@ -246,6 +247,9 @@ export class GridComponent implements OnInit{
       setTimeout(() => {
           this.getGridInstance().editCell(indexOfTheRow, cellName);
       }, 0);
+  }
+  static getCellElement(e: ColumnEditCellTemplateData) {
+    return (e as any).cellTemplate as HTMLElement;
   }
   
 }

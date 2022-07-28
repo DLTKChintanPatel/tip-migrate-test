@@ -30,7 +30,14 @@ import { DefectToFactoryRelationModule } from "./nonconformance/ncAdministration
 import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.module";
 import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
+import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
+import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
+import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
+import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
+
 
 @NgModule({
   imports: [
@@ -64,7 +71,12 @@ import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCom
     FactoryToDefectRelationModule,
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
-  AmCommonCriteriaModule,
+    ProgramToProjectRelationModule,
+    PartGroupToCommonCritModule,
+    ApqProcessReportTypeModule,
+    AmProcessToCommonRelationModule,
+    RiMaintainLocByInspectionModule,
+ AmCommonCriteriaModule,
   ],
   entryComponents: []
 })

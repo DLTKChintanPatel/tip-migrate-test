@@ -1,4 +1,4 @@
-// LINT_TAG 6773CDAC5E4B1AA1AABFAF3A902379C7AA9A4042DCD6942173D8CEC25A985DA9
+// LINT_TAG 90C94C0DC75FFEA753AC491F799B6F957544AA96F786E6AF5AED77217A353E58
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -7,7 +7,6 @@ import './nonconformance/nonconformance';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
-import './nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
@@ -70,8 +69,6 @@ import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
-import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
@@ -97,7 +94,6 @@ import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
-import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
@@ -174,7 +170,6 @@ import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
-import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
@@ -211,7 +206,6 @@ export default angular.module('app.components', [
     //'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
     // 'app.processtodefectrelation',
-    'app.programtoprojectrelation',
     //'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
@@ -266,8 +260,6 @@ export default angular.module('app.components', [
     'app.riskmanagement',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
-    'app.amprocesstocommonrelation',
-    'app.ampartgrouptocommonrelation',
     //'app.assetstatus',
     // 'app.amcommoncriteria',
     'app.amspecificcriteria',
@@ -279,7 +271,6 @@ export default angular.module('app.components', [
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
-    'app.rimaintainlocbyinspection',
     // 'app.riprioritybyinspection',
     'app.riwarning',
     //riPriorityByPartNumber.name,
@@ -377,7 +368,6 @@ export default angular.module('app.components', [
     apqNotificationTemplate.name,
     apqType.name,
     aqpReports.name,
-    apqProcessReportType.name,
     // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',

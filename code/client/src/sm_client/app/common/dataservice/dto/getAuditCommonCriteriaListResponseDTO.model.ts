@@ -1,7 +1,5 @@
-import { AmCommCrit } from "../domain/amCommCrit.model";
-import { BaseDTO } from "./baseDTO.model";
-
-
+import {BaseDTO} from "./baseDTO.model";
+import {AmCommCrit} from "../domain/amCommCrit.model";
 
 export interface GetAuditCommonCriteriaListResponseDTO extends BaseDTO {
     auditCommonCriteriaList?: AmCommCrit[];

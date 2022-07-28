@@ -37,6 +37,17 @@ export function showTabContent(element: any) {
     ($(element) as any).css("display", "block");
 }
 
+export function hideTab(tabElement: any, menuItemElement: any) {
+    hideTabContent(tabElement);
+    removeClassFromElement(menuItemElement, 'active');
+}
+
+export function showTab(tabElement: any, menuItemElement: any) {
+    showTabContent(tabElement);
+    addClassToElement(menuItemElement, 'active');
+}
+
+
 export function hideTabContent(element: any) {
     removeClassFromElement(element, "active");
     ($(element) as any).css("display", "none");

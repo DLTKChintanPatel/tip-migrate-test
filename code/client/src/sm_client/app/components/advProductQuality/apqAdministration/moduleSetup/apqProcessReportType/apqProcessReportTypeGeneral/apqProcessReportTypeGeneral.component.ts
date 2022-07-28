@@ -1,0 +1,47 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { UIRouter } from '@uirouter/angular';
+import { ApqProcessReportTypeGeneralService } from './apqProcessReportTypeGeneral.service';
+import { ApqProcessReportTypeDomain } from '../apqProcessReportType.domain';
+import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import DataService from "../../../../../../common/dataservice/dataService";
+import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
+
+@Component({
+    selector: 'apq-process-report-type-general',
+    templateUrl: './apqProcessReportTypeGeneral.html'
+})
+export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy {
+    apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService;
+    domain: ApqProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newApqProcessReportTypeRecord: any;
+    record: any;
+    vari: any[];
+
+    constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, dataService: DataService,
+                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("apqProcessReportTypeGeneral", dataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+
+        this.apqProcessReportTypeGeneralService = apqProcessReportTypeGeneralService;
+        this.domain = apqProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}
