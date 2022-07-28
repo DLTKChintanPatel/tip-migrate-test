@@ -1200,7 +1200,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     clearInventoryNumberLocalStorage() {
-        // window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
+        window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
         window.localStorage.removeItem('whoApproved');
     }
 
