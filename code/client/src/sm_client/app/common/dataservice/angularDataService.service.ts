@@ -790,6 +790,18 @@ import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.mod
 import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
 import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
 import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
+import { RiMaintainLocByInspListResponseDTO } from "./dto/riMaintainLocByInspListResponseDTO.model";
+import { RiMaintainLocByInspListRequestDTO } from "./dto/riMaintainLocByInspListRequestDTO.model";
+import { RiRecordLocationUpdateResponseDTO } from "./dto/riRecordLocationUpdateResponseDTO.model";
+import { RiRecordLocationUpdateRequestDTO } from "./dto/riRecordLocationUpdateRequestDTO.model";
+import { ApqProcessReportUpdateSaveRequestDTO } from "./dto/apqProcessReportUpdateSaveRequestDTO.model";
+import { ApqProcessReportUpdateSaveResponseDTO } from "./dto/apqProcessReportUpdateSaveResponseDTO.model";
+import { ApqProcessReportDeleteRequestDTO } from "./dto/apqProcessReportDeleteRequestDTO.model";
+import { GetAmProccessCodeListResponseDTO } from "./dto/getAmProccessCodeListResponseDTO.model";
+import { GetAmProcessCodesToCommonCritListResponseDTO } from "./dto/getAmProcessCodesToCommonCritListResponseDTO.model";
+import { GetAmProcessCodesToCommonCritListRequestDTO } from "./dto/getAmProcessCodesToCommonCritListRequestDTO.model";
+import { AmProcessToCritSaveOrUpdateRequestDTO } from "./dto/amProcessToCritSaveOrUpdateRequestDTO.model";
+import { GetAmProccessCodeListRequestDTO } from "./dto/getAmProccessCodeListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -3269,6 +3281,34 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     }
     saveOrUpdateSampleMethod(params: SampleMethodUpdateRequestDTO) {
         return this.doPut<SampleMethodUpdateResponseDTO>('cm/updateSaveSampleMethod', params);
+    }
+
+    getRiMaintainLocByInspList(params : RiMaintainLocByInspListRequestDTO) {
+        return this.doPut<RiMaintainLocByInspListResponseDTO>('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params : RiRecordLocationUpdateRequestDTO) {
+        return this.doPut<RiRecordLocationUpdateResponseDTO>('ri/updateRiRecordLocation', params);
+    }
+
+    updateSaveApqProcessReportRecord(params : ApqProcessReportUpdateSaveRequestDTO) {
+        return this.doPut<ApqProcessReportUpdateSaveResponseDTO>('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params : ApqProcessReportDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqProcessReportRecord', params);
+    }
+
+    getProcessListForProcessToCommonRel(params : GetAmProccessCodeListRequestDTO ) {
+        return this.doPut<GetAmProccessCodeListResponseDTO>('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
+    }
+
+    saveProcessToCommonCritData(params : AmProcessToCritSaveOrUpdateRequestDTO ) {
+        return this.doPut<AmProcessToCritSaveOrUpdateRequestDTO>('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
+    getAmProcessToCommonCriteriaList(params : GetAmProcessCodesToCommonCritListRequestDTO ) {
+        return this.doPut<GetAmProcessCodesToCommonCritListResponseDTO>('audit/getAmProcessToCommonCritRelList', params);
     }
 }
 

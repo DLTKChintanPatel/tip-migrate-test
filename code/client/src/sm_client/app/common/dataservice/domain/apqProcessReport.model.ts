@@ -33,4 +33,10 @@ export interface ApqProcessReport extends DomainBase {
     closeText?: string;
     pageHeaderText?: string;
     pageFooterText?: string;
+
+    /// Non DB field
+    introTextUpdated?: boolean;
+    pageHeaderTextUpdated?: boolean;
+    closeTextUpdated?: boolean;
+    pageFooterTextUpdated?: boolean;
 }
