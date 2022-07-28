@@ -8558,9 +8558,9 @@ class ShopFloorExecutionController extends ComponentController {
         let override = false;
         let overrideComments = null;
         let inventoryItemNumberFromOverride;
-        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0) {
+        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData) {
             for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
-                if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData[0].inventoryItemNumber) {
+                if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData.inventoryItemNumber) {
                     override = true;
                     console.log("override:  " + override);
                     overrideComments = storedOverrideInventoryNumber[i].overrideComments;

@@ -655,11 +655,14 @@ class TransferController extends ComponentController {
             let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')) : [];
             let record = {};
             record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTcmMatAlloc");
+            console.log("inventoryOverrideItemNumbers" +  record.inventoryItemNumber);
             record.overrideComments = this.overrideComments;
             record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp
             inventoryOverrideItemNumbers.push(record);
+            console.log("inventoryOverrideItemNumbers length" +  inventoryOverrideItemNumbers.length);
             window.localStorage.setItem('inventoryOverrideTcmMatAllocItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             window.localStorage.setItem('whoApproved', this.userData.loginId);
+            console.log("Localsotage data transfer" + JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')));
             angular.element("#supervisorOverride").modal("hide");
             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
             angular.element('#generalWarnOk').modal('show');

@@ -810,7 +810,8 @@ class TcmTransactionOutController extends ComponentController {
         let overrideComments = null;
         let inventoruItemNumberFromOverride;
 
-        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0) {
+        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData && 
+            this.tempInventoryGridData.length > 0) {
             for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
                 if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData[0].inventoryItemNumber) {
                     override = true;
@@ -823,8 +824,9 @@ class TcmTransactionOutController extends ComponentController {
             }
         }
 
-        if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData.length > 0
-            && this.tempInventoryGridData[0].inventoryItemNumber == inventoruItemNumberFromOverride && overrideComments) {
+        if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData &&
+            this.tempInventoryGridData.length > 0 && this.tempInventoryGridData[0].inventoryItemNumber == inventoruItemNumberFromOverride &&
+            overrideComments) {
             saveAttachmentBars([this.resultsAttachSettings]).then(() => {
                 let params = {
                     "modLinkFrom": "TCM_INVENTORY",
