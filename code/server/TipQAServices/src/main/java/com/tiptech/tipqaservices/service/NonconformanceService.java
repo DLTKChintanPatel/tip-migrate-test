@@ -7871,6 +7871,7 @@ public class NonconformanceService {
         }
         if(ncsnList.size() > 0){
             response.setNcList(nonconformanceDAO.getNonconformList(ncsnList, req.getBusinessUnit()));
+            response.setSerialMasterList(serialMasterList);
         }
         
         return response;
