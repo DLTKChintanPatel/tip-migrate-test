@@ -32,6 +32,10 @@ import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministratio
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
+import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
+import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
 import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
 
 @NgModule({
@@ -67,6 +71,10 @@ import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAudit
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    PartGroupToCommonCritModule,
+    ApqProcessReportTypeModule,
+    AmProcessToCommonRelationModule,
+    RiMaintainLocByInspectionModule,
     AmAuditTypeToCommonRelationModule,
   ],
   entryComponents: []

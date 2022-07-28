@@ -1,60 +1,36 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-4">
-            <h4>{{vm.vari[0].PROCESS_TO_COMMON_RELATION}}</h4>
-        </div>
-        <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        </div>
-    </div>
-    <div class="row margin-btn-rows">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="PROCESS_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain">
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <div class="row margin-btn-rows" headerFields>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label>{{ vm.vari[0].PROCESS}}</label>
-                </div>    
+                    <label>{{ vari[0].PROCESS}}</label>
+                </div>
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.getCurrentProcessCodeData().processCode" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS, 'Process_Code', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:0')" >
+                    <input type="text"  class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].PROCESS, 'Process_Code', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:0')" >
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label >{{ vm.vari[0].DESCRIPTION}}</label>
-                </div>    
-                <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.getCurrentProcessCodeData().processDesc" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:1')" >
+                    <label >{{ vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:1')" >
                 </div >
             </div>
         </div>
     </div>
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="processToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.amprocesstocommonrelation.amprocessquery"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li id="processList" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.amprocesstocommonrelation.amprocesscodelist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].PROCESS_CODE}}
-                </a>
-            </li>
-            <li id="commonCriteriaRelation" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.amprocesstocommonrelation.amprocesstocommoncrit"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].COMMON_CRITERIA_RELATION}}
-                </a>
-            </li>
-        </ul>
-    </div>
-</div>
-<ui-view></ui-view>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>
