@@ -9,6 +9,7 @@ import { ApqTypeListModule } from './apqTypeList/apqTypeList.module';
 import { ApqTypeActivationModule } from './apqTypeActivation/apqTypeActivation.module';
 import { ApqTypeVoidRevisionReassignmentModule } from './apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment.module';
 import { ApqTypeNotificationsModule } from './apqTypeNotifications/apqTypeNotifications.module';
+import { ApqTypeCommentsModule } from './apqTypeComments/apqTypeComments.module';
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { ApqTypeNotificationsModule } from './apqTypeNotifications/apqTypeNotifi
     ApqTypeActivationModule,
     ApqTypeVoidRevisionReassignmentModule,
     ApqTypeNotificationsModule,
+    ApqTypeCommentsModule,
   ],
   declarations: [ ApqType ],
   entryComponents: []
