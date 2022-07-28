@@ -6,7 +6,6 @@ import {amProcessToCommonCritComponent} from './amProcessToCommonCrit.component'
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {CommonCriteriaFindFormModule} from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {GenericCodeMaintenanceFormViewModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import {DxTextBoxModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
 
@@ -15,7 +14,6 @@ import {CommonModule} from "@angular/common";
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
         UIRouterModule.forChild({
             states: [
                 amProcessToCommonCritState
