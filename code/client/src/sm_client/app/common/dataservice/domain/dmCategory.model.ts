@@ -8,7 +8,7 @@ export interface DmCategory extends BaseInterface {
     dmCategoryPk?: number;
     dmCategory?: string;
     dmCategoryDesc?: string;
-    RStatus?: string;
+    rstatus?: string;
     businessUnit?: string;
     appliesToDmViewer?: string;
     dmCatToAprovalsList?: (DmCatToAprovals)[];

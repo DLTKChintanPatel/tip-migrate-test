@@ -526,7 +526,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
   PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
 
-
   // AM  > Part Group to Common Criteria
   PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'amPartGroupListGridContainer',
   PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amPartGroupListGridGenericName',
@@ -558,6 +557,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME = 'amAuditTypeListGridGenericName',
   AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER = 'amAuditTypeToCommonCriTGridContainer',
   AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amAuditTypeToCommonCritGridGenericName', 
+
+  // DM Category grid
+  DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer",
+  DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName",
+  DM_CATEGORY_APPROVAL_GRID_CONTAINER = "dmCategoryApprovalGridContainer",
+  DM_CATEGORY_APPROVAL_GRID_GENERIC_NAME = "dmCategoryApprovalGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

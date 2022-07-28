@@ -807,6 +807,14 @@ import { AuditTypeCommCritSaveRequestDTO } from './dto/auditTypeCommCritSaveRequ
 import { AuditTypeCommonCritRequestDTO } from './dto/auditTypeCommonCritRequestDTO.model';
 import { AuditTypeCommonCritResponseDTO } from './dto/auditTypeCommonCritResponseDTO.model';
 import { ViewableAuditTypeListRequestDTO } from './dto/viewableAuditTypeListRequestDTO.model';
+import { DmCategoryDeleteOrReactivateRequestDTO } from './dto/dmCategoryDeleteOrReactivateRequestDTO.model';
+import { DMCategoryUpdateRequestDTO } from './dto/dMCategoryUpdateRequestDTO.model';
+import { DmCategoryUpdateResponseDTO } from './dto/dmCategoryUpdateResponseDTO.model';
+import { DMCatToApprovalsListResponseDTO } from './dto/dMCatToApprovalsListResponseDTO.model';
+import { DmCatToApprovalsRequestDTO } from './dto/dmCatToApprovalsRequestDTO.model';
+import { DMCatToApprovalsUpdateRequestDTO } from './dto/dMCatToApprovalsUpdateRequestDTO.model';
+import { DMCatToApprovalsUpdateResponseDTO } from './dto/dMCatToApprovalsUpdateResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -3325,6 +3333,26 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveAuditTypeToCommonCritData(params: AuditTypeCommCritSaveRequestDTO) {
         return this.doPut<AuditTypeCommonCritResponseDTO>('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
+    }
+
+    deleteOrReactivateDmCategory(params: DmCategoryDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('dm/deleteOrReactivateDmCategory', params);
+    }
+
+    getDMCatToApprovalList(params: DMCategoryRequestDTO) {
+        return this.doPut<DMCatToApprovalsListResponseDTO>('dm/getDMCatToApprovalList', params);
+    }
+
+    updateDMCatToApproval(params: DMCatToApprovalsUpdateRequestDTO) {
+        return this.doPut<DMCatToApprovalsUpdateResponseDTO>('dm/updateDMCatToApproval', params);
+    }
+
+    deleteDMCatToApprovalRecord(params: DmCatToApprovalsRequestDTO) {
+        return this.doPut<ResultDTO>("dm/deleteDMCatToApprovalRecord", params);
+    }
+
+    saveDmCategoryData(params: DMCategoryUpdateRequestDTO) {
+        return this.doPut<DmCategoryUpdateResponseDTO>('dm/updateDMCategory', params);
     }
 }
 
