@@ -111,8 +111,8 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecordOriginalData = {};
                         this.domain.currentSelectedRecord = {};
-                        
                     }
+                    this.setScreenReadOnly();
                 }
             });
         }
