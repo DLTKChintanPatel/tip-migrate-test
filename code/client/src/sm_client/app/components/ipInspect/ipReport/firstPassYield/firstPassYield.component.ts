@@ -44,7 +44,8 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   commodityCodeMRUValues: string[];
   params: ParamsType;
   operationFindFormParams: any = {
-        appliesTo: "IP"
+        unsetAll:  true,
+        appliesTo: "APPLIES_TO_IP"
   };
 
   @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
