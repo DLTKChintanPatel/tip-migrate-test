@@ -1,4 +1,4 @@
-// LINT_TAG D8AFACF4F0B25B6EF23B5114B3B50A0F0AE3C00E1F3F6D2A7981578D6A2CCB36
+// LINT_TAG 6198B71E1F417DB1607DC483E2D29877AAAFB0411CD5B367C3E2C666E2EB64DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2033,7 +2033,7 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws IOException, SQLException {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {

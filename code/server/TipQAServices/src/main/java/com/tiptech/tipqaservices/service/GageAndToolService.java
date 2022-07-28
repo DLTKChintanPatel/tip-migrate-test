@@ -4327,7 +4327,7 @@ public class GageAndToolService {
         for(GtCommToCrit rel : comCritList) {
             logger.info("saveUpdateGtProcess: CritCode: "+rel.getCritCode());
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
-            if(comm != null && (("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
+            if(comm != null && ((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle())))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( comm, gtCriteriaDTO );
                 gtCriteriaDTO.setCritType("C");

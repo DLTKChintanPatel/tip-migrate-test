@@ -5127,7 +5127,10 @@ public class CommonCodeMaintService {
             GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(toCrit.getCritCode(), businessUnits);
             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
-            gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            gtCommToCritResponseDTO.setGtCommToCritPk(toCrit.getGtCommToCritPk());
+            if (comCrit != null)  {
+                gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
+            }
             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
 
@@ -5166,11 +5169,11 @@ public class CommonCodeMaintService {
                     gtCommCritDAO.deleteObject(gtCommToCrit);
                 } else {
                     // PropertyHelper.copyProperties(gtCommToCritRequest, gtCommToCrit);
-                    gtCommToCrit.setCommRefNum(commRefNum);
-                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
-                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
-                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
-
+//                    gtCommToCrit.setCommRefNum(commRefNum);
+//                    gtCommToCrit.setCritCode(gtCommToCritRequest.getCritCode());
+//                    gtCommToCrit.setCritCodeOrder(gtCommToCritRequest.getCritCodeOrder());
+//                    gtCommToCrit.setBusinessUnit(gtCommToCritRequest.getBusinessUnit());
+                    gtCommToCrit = new GtCommToCrit(gtCommToCritRequest.getGtCommToCritPk(), commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
                 }
                 copyProperties(req, response);
