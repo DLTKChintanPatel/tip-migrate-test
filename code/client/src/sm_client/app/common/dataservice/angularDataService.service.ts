@@ -783,6 +783,7 @@ import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
 import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
 import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
 import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3245,6 +3246,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getDefaultVNumbers() {
         return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
+    }
+ 
+    getFirstPassYieldReport(params: IpFirstPassYieldReportRequestDTO) {
+        return this.doPutBlob("ip/getFirstPassYieldReport", params);
     }
 }
 

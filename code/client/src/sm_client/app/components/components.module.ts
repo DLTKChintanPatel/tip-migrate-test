@@ -32,6 +32,7 @@ import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministratio
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 
 
 @NgModule({
@@ -67,6 +68,7 @@ import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projec
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    FirstPassYieldModule,
   ],
   entryComponents: []
 })
