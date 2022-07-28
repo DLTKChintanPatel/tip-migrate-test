@@ -70,10 +70,9 @@
                 </div>
                 <div class="row">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.useLocToBinLocRel" (focus)="helpModalListener(vari[0].USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"></div>&nbsp;
-                        <dx-check-box [(value)]="domain.queryData.useLocToBinLocRel" class="dx-check-box-font-fix"></dx-check-box>
-                        <label
-                        attr.title="{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}">{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}</label>
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.useLocToBinLocRel" class="dx-check-box-font-fix"
+                        (focus)="helpModalListener(vari[0].USE_LOCATION_TO_BIN_LOCATION, 'Use_Location_To_Bin_Location')"></dx-check-box>
+                        <label attr.title="{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}" >{{vari[0].USE_LOCATION_TO_BIN_LOCATION}}</label>
                     </div>
                 </div>
             </div>
@@ -85,85 +84,60 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="row">
-                                        <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToAm"
-                                        (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:6')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToAm" class="dx-check-box-font-fix"></dx-check-box>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAm" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:6')"></dx-check-box>
                                         <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label>&nbsp;
                                     </div>
-                                    <div class="row">
-                                        <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToCa"
-                                        (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:7')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToCa" class="dx-check-box-font-fix"></dx-check-box>
-
+                                    <div class="row">        
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCa" class="dx-check-box-font-fix"  (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:7')"></dx-check-box>
                                         <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToCh"
-                                        (focus)="helpModalListener(vari[0].CH_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:8')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToCh" class="dx-check-box-font-fix"></dx-check-box>
-                                        <label
-                                        attr.title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCh" class="dx-check-box-font-fix"  (focus)="helpModalListener(vari[0].CH_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:8')"></dx-check-box>
+                                        <label attr.title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToDm"
-                                        (focus)="helpModalListener(vari[0].DM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:9')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToDm" class="dx-check-box-font-fix"></dx-check-box>
-
-                                        <label
-                                        attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToDm" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].DM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:9')"></dx-check-box>
+                                        <label attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToGt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToGt"
-                                        (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:10')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToGt" class="dx-check-box-font-fix"></dx-check-box>
-
-                                        <label
-                                        attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToGt" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:10')"></dx-check-box>
+                                        <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToTcm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToTcm"
-                                        (focus)="helpModalListener(vari[0].TCM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:11')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToTcm" class="dx-check-box-font-fix"></dx-check-box>
-                                        <label
-                                        attr.title="{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}">{{vari[0].TCM_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToTcm" class="dx-check-box-font-fix" 
+                                        (focus)="helpModalListener(vari[0].TCM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:11')"></dx-check-box>
+                                        <label attr.title="{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}">{{vari[0].TCM_MODULE}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="row">
-                                        <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToIp"
-                                        (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:12')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToIp" class="dx-check-box-font-fix"></dx-check-box>
-                                        <label
-                                        attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToIp" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:12')"></dx-check-box>
+                                        <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToNc"
-                                        (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:13')" ></div>&nbsp;
-                                        
-                                        <dx-check-box [(value)]="domain.queryData.appliesToNc" class="dx-check-box-font-fix"></dx-check-box>
-                                        <label
-                                        attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToNc" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:13')"></dx-check-box>
+                                        <label attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToRi"
-                                        (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:14')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToRi" class="dx-check-box-font-fix"></dx-check-box>
-                                        <label
-                                        attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToRi" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:14')"></dx-check-box>
+                                        <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToSn"
-                                        (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:15')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToSn" class="dx-check-box-font-fix"></dx-check-box>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToSn" class="dx-check-box-font-fix"
+                                        (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:15')"></dx-check-box>
                                         <label
                                         attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
                                     </div>
                                     <div class="row">
-                                        <div id="appliesToTm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToTm"
-                                        (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:16')" ></div>&nbsp;
-                                        <dx-check-box [(value)]="domain.queryData.appliesToTm" class="dx-check-box-font-fix"></dx-check-box>
-                                        <label
-                                        attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
+                                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToTm" class="dx-check-box-font-fix" 
+                                        (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', 'c3efcf2b114199eab2887875ead4eb144917ca29c35a7c56a0c53714533dd14a:16')"></dx-check-box>
+                                        <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
                                     </div>
                                 </div>
                             </div>

@@ -12,8 +12,9 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 
 @Component({
@@ -53,7 +54,7 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 
-    convertToTF(flag) {
+    convertToTF(flag: boolean) {
         return flag === true ? 'T' : (flag === false ? 'F' : null);
     }
 
@@ -67,18 +68,18 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
             "alternateLocationContact": this.domain.queryData.alternateLocationContact,
             "rStatus":                  this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
-            "useLocToBinLocRel":        this.convertToTF(this.domain.queryData.useLocToBinLocRel),
-            "appliesToAm":              this.convertToTF(this.domain.queryData.appliesToAm),
-            "appliesToCa":              this.convertToTF(this.domain.queryData.appliesToCa),
-            "appliesToCh":              this.convertToTF(this.domain.queryData.appliesToCh),
-            "appliesToDm":              this.convertToTF(this.domain.queryData.appliesToDm),
-            "appliesToGt":              this.convertToTF(this.domain.queryData.appliesToGt),
-            "appliesToTcm":             this.convertToTF(this.domain.queryData.appliesToTcm),
-            "appliesToIp":              this.convertToTF(this.domain.queryData.appliesToIp),
-            "appliesToNc":              this.convertToTF(this.domain.queryData.appliesToNc),
-            "appliesToRi":              this.convertToTF(this.domain.queryData.appliesToRi),
-            "appliesToSn":              this.convertToTF(this.domain.queryData.appliesToSn),
-            "appliesToTm":              this.convertToTF(this.domain.queryData.appliesToTm),
+            "useLocToBinLocRel":        this.domain.queryData.useLocToBinLocRel,
+            "appliesToAm":              this.domain.queryData.appliesToAm,
+            "appliesToCa":              this.domain.queryData.appliesToCa,
+            "appliesToCh":              this.domain.queryData.appliesToCh,
+            "appliesToDm":              this.domain.queryData.appliesToDm,
+            "appliesToGt":              this.domain.queryData.appliesToGt,
+            "appliesToTcm":             this.domain.queryData.appliesToTcm,
+            "appliesToIp":              this.domain.queryData.appliesToIp,
+            "appliesToNc":              this.domain.queryData.appliesToNc,
+            "appliesToRi":              this.domain.queryData.appliesToRi,
+            "appliesToSn":              this.domain.queryData.appliesToSn,
+            "appliesToTm":              this.domain.queryData.appliesToTm,
             "queryLbu":                 this.domain.queryData.usingChildren
         };
 
@@ -103,7 +104,7 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
         this.loginIdFindFormComponent.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(selectedRow) {
+    loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {
         if (selectedRow && selectedRow[0].loginId) {
             if (this.contactLoginFind == "primary") {
                 this.domain.queryData.primaryLocationContact = selectedRow[0].loginId;
@@ -115,6 +116,10 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
                 this.domain.queryData.alternateLocationContact = selectedRow[0].loginId;
             }
         }
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 
 }
