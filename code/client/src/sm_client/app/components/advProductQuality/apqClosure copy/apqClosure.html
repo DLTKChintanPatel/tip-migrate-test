@@ -1,0 +1,28 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="APQClosureParentId" class="white-bk">
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="pull-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfig || !vm.userData.isWebAdmin || !vm.apqTypeDomain || vm.apqTypeDomain.isScreenReadOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+            </div>
+        </div>
+
+        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" 
+            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true">
+        </tipadminuidrawer>
+
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" 
+            ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" 
+                ng-if="element.isVisible" ng-repeat="element in vm.generalView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig"></div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
