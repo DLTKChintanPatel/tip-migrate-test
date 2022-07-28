@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	UPDATE Q_JOIN SET JOIN_TEXT = 'LEFT JOIN CA_ASSOCIATED_PARTS ON (CORRECT.CASN = CA_ASSOCIATED_PARTS.CASN && CORRECT.BUSINESS_UNIT = CA_ASSOCIATED_PARTS.BUSINESS_UNIT)' WHERE JOIN_TABLE = 'CORRECT' AND Q_TYPE = 'CA' AND JOIN_TEXT = 'LEFT JOIN CA_ASSOCIATED_PARTS ON (CORRECT.CASN = CA_ASSOCIATED_PARTS.CASN)';
+	UPDATE Q_JOIN SET JOIN_TEXT = 'LEFT JOIN CA_ASSOCIATED_PARTS ON (CORRECT.CASN = CA_ASSOCIATED_PARTS.CASN AND CORRECT.BUSINESS_UNIT = CA_ASSOCIATED_PARTS.BUSINESS_UNIT)' WHERE JOIN_TABLE = 'CORRECT' AND Q_TYPE = 'CA' AND JOIN_TEXT = 'LEFT JOIN CA_ASSOCIATED_PARTS ON (CORRECT.CASN = CA_ASSOCIATED_PARTS.CASN)';
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
