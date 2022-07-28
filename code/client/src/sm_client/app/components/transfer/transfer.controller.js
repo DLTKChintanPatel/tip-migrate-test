@@ -242,10 +242,10 @@ class TransferController extends ComponentController {
                     return;
                 }  else if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "SFE_SUPERVISOR_OVERRIDE") {
                     console.log ("SFE_SUPERVISOR_OVERRIDE Module");
-                        this.overConsumptionAuthorizationFromTransactionModal =  window.localStorage.getItem("overConsumptionAuthorizationFromTransactionModal");
-                        this.overConsumptionWarningDetail = window.localStorage.getItem("overConsumptionWarningDetail");
-                        console.log ("overConsumptionAuthorizationFromTransactionModal" + this.overConsumptionAuthorizationFromTransactionModal);
-                        console.log ("overConsumptionWarningDetail" + this.overConsumptionWarningDetail);
+                        // this.overConsumptionAuthorizationFromTransactionModal =  window.localStorage.getItem("overConsumptionAuthorizationFromTransactionModal");
+                        // this.overConsumptionWarningDetail = window.localStorage.getItem("overConsumptionWarningDetail");
+                        this.overConsumptionAuthorizationFromTransactionModal = false;
+                        this.expirationWarningFromMaterialAllocationLoad = false;
                         let params = {
                             "loginId": this.userData.loginId,
                             "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),

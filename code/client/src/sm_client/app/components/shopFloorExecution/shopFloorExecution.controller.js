@@ -8419,7 +8419,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     if (this.userData.samlUser != true) {
-                                        this.$timeout(() => {
+                                        this.timeout(() => {
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
                                         }, 0);
                                     } else {
@@ -8430,7 +8430,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     if (this.userData.samlUser != true) {
-                                        this.$timeout(() => {
+                                        this.timeout(() => {
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
                                         }, 0);
                                     } else {
@@ -8443,7 +8443,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     warningMessage = warningMessage.replace("%2%", '(' + data.materialAllocationList[i].roomTemperatureExpirationDate + ')');
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     if (this.userData.samlUser != true) {
-                                        this.$timeout(() => {
+                                        this.timeout(() => {
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
                                         }, 0);
                                     } else {
@@ -8521,7 +8521,7 @@ class ShopFloorExecutionController extends ComponentController {
                             if (flag) {
                                 this.tempInventoryGridData = row;
                                 if (this.userData.samlUser != true) {
-                                    this.$timeout(() => {
+                                    this.timeout(() => {
                                 openMaterialExpirationWarningMessages(this, warningMessage, [ row ]);
                                     }, 0);
                             } else {
@@ -8615,7 +8615,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             this.clearLocalStorage();
-            this.$timeout(() => {
+            this.timeout(() => {
                 openMaterialExpirationWarningMessages(this, expireWarning, inventory);
             }, 0);
         }
@@ -13116,23 +13116,23 @@ class ShopFloorExecutionController extends ComponentController {
                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                 this.expirationWarningFromMaterialAllocationLoad = true;
                 if (this.userData.samlUser != true) {
-                    this.$timeout(() => {
-                openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
+                    this.timeout(() => {
+                        openMaterialExpirationWarningMessages(this, warningMessage, [inventoryItem]);
                     }, 0);
                 } else {
-                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage,  [ inventoryItem ]);
+                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [inventoryItem]);
                 }
             } else if (!this.isNullOrEmpty(inventoryItem.shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeWipExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                 this.expirationWarningFromMaterialAllocationLoad = true;
                 if (this.userData.samlUser != true) {
-                    this.$timeout(() => {
+                    this.timeout(() => {
                 openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
                     }, 0);
-            } else {
-                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage,  [ inventoryItem ]);
-                }
+                } else {
+                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage,  [ inventoryItem ]);
+                    }
             } else {
                 this.tempInventoryGridData = inventoryItem;
                 let params = {
