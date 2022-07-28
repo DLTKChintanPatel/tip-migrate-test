@@ -790,6 +790,8 @@ import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.mod
 import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
 import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
 import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
+import { GTransactLogRequestDTO } from './dto/gTransactLogRequestDTO.model';
+import { GTransactLogResponseListDTO } from './dto/gTransactLogResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2417,6 +2419,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveOrUpdateFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseDTO>("cm/saveOrUpdateFederalSupplyCode", params);
+    }
+
+    getGTransactLog(params: GTransactLogRequestDTO) {
+        return this.doPut<GTransactLogResponseListDTO>('cm/getGTransactLog', params);
     }
 
     listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {

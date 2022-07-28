@@ -14,6 +14,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer",
   MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName",
 
+  // AC > Transaction Log
+  TRANSACTION_LOG_GRID_CONTAINER = "transactionLogGridContainer",
+  TRANSACTION_LOG_GRID_GENERIC_NAME = "transactionLogGridGenericName",
+
   // MD > Action
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",

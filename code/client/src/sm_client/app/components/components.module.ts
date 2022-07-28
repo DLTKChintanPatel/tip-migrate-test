@@ -33,6 +33,7 @@ import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
 import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { AccessControlModule } from "./accessControl/accessControl.module";
 
 
 @NgModule({
@@ -41,6 +42,7 @@ import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCo
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
+    AccessControlModule,
     NonconformanceModule,
     AuditAdministrationModule,
     GtConsumablesModule,
