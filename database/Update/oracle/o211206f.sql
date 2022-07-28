@@ -16,7 +16,6 @@ DECLARE
   BusinessUnit varchar2(3 char);
   AgentPk NUMBER(9,0);
   AgentOptionPk NUMBER(10,0);
-  AgentServersPk NUMBER(10,0);
   InterfaceOptionsPk NUMBER(10,0);
   ServiceTye VARCHAR2(25 CHAR) := 'DELTEK';
   InterfaceType VARCHAR2(25 CHAR) := 'QATODELTEK';
@@ -64,11 +63,7 @@ filename := 'o211206f';
 			  SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType; 
 			
 			  SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
-				
-			  --AGENT SERVER	
-			  SELECT MAX(AGENT_SERVERS_PK) INTO AgentServersPk FROM G_AGENT_SERVERS;
-			  
-			  
+			
 			  --INTERFACE OPTION
 			  SELECT MAX(INTERFACE_OPTIONS_PK) INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ServiceTye AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = InterfaceType;
 			  
@@ -78,7 +73,7 @@ filename := 'o211206f';
 			  END IF;
 			  
 				
-			  INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentServersPk, AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
+			  INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
 
 			END IF;
 			END;
