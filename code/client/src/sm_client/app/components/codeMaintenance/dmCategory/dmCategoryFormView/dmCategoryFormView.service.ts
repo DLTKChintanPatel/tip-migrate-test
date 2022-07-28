@@ -67,7 +67,7 @@ export class DmCategoryFormViewService {
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
                 "caption":      lang['PERSON_APPROVAL_GROUP'],
-                "allowEditing": !readOnly || !this.domain.isRecordEdited(),
+                "allowEditing": !readOnly && !this.domain.isRecordEdited(),
                 "cellTemplate": "approvalGroupViewTemplate",
                 "editCellTemplate": "approvalGroupEditTemplate"
             },
@@ -76,20 +76,20 @@ export class DmCategoryFormViewService {
                 "dataType":     'number',
                 "dataField":    'asmntOrder',
                 "caption":      lang['ASSIGNMENT_ORDER'],
-                "allowEditing": !readOnly || !this.domain.isRecordEdited()
+                "allowEditing": !readOnly && !this.domain.isRecordEdited()
             },
             {
                 "alignment":          'center',
                 "dataField":          'approvals',
                 "caption":            lang['APPROVAL'],
-                "allowEditing":       !readOnly || !this.domain.isRecordEdited(),
+                "allowEditing":       !readOnly && !this.domain.isRecordEdited(),
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
+                    let newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
@@ -97,14 +97,14 @@ export class DmCategoryFormViewService {
                 "alignment":          'center',
                 "dataField":          'notification',
                 "caption":            lang['NOTIFICATION'],
-                "allowEditing":       !readOnly || !this.domain.isRecordEdited(),
+                "allowEditing":       !readOnly && !this.domain.isRecordEdited(),
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
+                    let newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },

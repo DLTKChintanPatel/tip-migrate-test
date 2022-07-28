@@ -9,13 +9,11 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
 
 @Component({
-	selector: 'program-to-plan-approval-relation-query',
+	selector: 'dm-category-query',
 	templateUrl: './dmCategoryQuery.html'
   })
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -26,8 +24,6 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
     constructor(dmCategoryQueryService: DmCategoryQueryService, dataService: DataService, 
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService, 

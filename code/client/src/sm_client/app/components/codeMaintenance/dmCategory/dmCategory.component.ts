@@ -11,7 +11,7 @@ import { DmCategoryDomain } from "./dmCategory.domain";
 import { DmCategoryService } from "./dmCategory.service";
 
 @Component({
-	selector: 'program-to-plan-approval-relation',
+	selector: 'dm-category',
     templateUrl: './dmCategory.html'
   })
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
@@ -41,7 +41,7 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

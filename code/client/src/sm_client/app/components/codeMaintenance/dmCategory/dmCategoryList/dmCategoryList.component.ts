@@ -14,7 +14,7 @@ import { DmCategoryDomain, DmCategoryDomainEventTypes } from '../dmCategory.doma
 import { DmCategoryListService } from './dmCategoryList.service';
 
 @Component({
-	selector: 'program-to-plan-approval-relation-list',
+	selector: 'dm-category-list',
 	templateUrl: './dmCategoryList.html'
   })
 export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -6,7 +6,6 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 @Injectable({
   providedIn: 'root',
 })
-
 export class DmCategoryQueryService {
   angularDataService: AngularDataService;
 

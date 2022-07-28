@@ -1,18 +1,4 @@
 <!-- --ignore-html-conversion -->
-<style>
-    .approval-notification-grid-container {
-        padding: 16px;
-    }
-
-    .approval-notification-grid-container legend {
-        font-size: 18px !important;
-    }
-
-    .approval-notification-nav-bar {
-        padding-right: 24px !important;
-        padding-bottom: 24px !important;
-    }
-</style>
 <tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div id="reporting" class=" white-bk" style="padding:20px">
         <div class="row">
@@ -42,7 +28,7 @@
         <div class="row">
             <div class="col-md-12 col-sm-12">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <input type="checkbox" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToDmViewer"
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.appliesToDmViewer"
                     (focus)="helpModalListener(vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Category_Code_to_be_available', '373daa2d9b0ea79ad9f1005fdea57bfb30842e0d2ffb46289bea95ad864be75c:3')" />
                     <label>
                         {{vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
@@ -66,11 +52,11 @@
                 </div>
             </div>
         </div>
-        <div class="row approval-notification-grid-container">
+        <div class="row" style="padding: 16px;">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].APPROVALS_NOTIFICATION}}</legend>
+                <legend class="scheduler-border" style="font-size: 18px !important;">{{vari[0].APPROVALS_NOTIFICATION}}</legend>
                 <div class="row">
-                    <div class="text-right approval-notification-nav-bar">
+                    <div class="text-right" style="padding-right: 24px !important; padding-bottom: 24px !important;">
                         <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
@@ -113,7 +99,7 @@
 <ng-template #approvalGroupViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openApprovalGroupFindForm(options.rowIndex)">
         </i>
@@ -124,7 +110,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalGroupValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openApprovalGroupFindForm(options.rowIndex)">
         </i>

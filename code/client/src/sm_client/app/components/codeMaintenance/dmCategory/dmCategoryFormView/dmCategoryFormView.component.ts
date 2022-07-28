@@ -23,9 +23,10 @@ import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmC
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
-    selector: 'program-to-plan-approval-relation-form-view',
+    selector: 'dm-category-form-view',
     templateUrl: './dmCategoryFormView.html'
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -40,6 +41,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     dmCategoryApprovalGridHelper: GridHelper;
     selectedRelation: DmCatToAprovals;
     selectedRelationCopy: DmCatToAprovals;
+    currentDmCategoryApprovalGridData: DmCatToAprovals[];
     dmCategoryApprovalGridData: DmCatToAprovals[];
     relationNewRecord: boolean;
     selectedRelationIndex: number;
@@ -50,6 +52,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     record: DmCategory;
     readOnly: boolean;
+    gridDataSource: TipGridDataSource<DmCatToAprovals>;
 
     constructor(dmCategoryFormViewService: DmCategoryFormViewService, dataService: DataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -61,6 +64,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
+        this.currentDmCategoryApprovalGridData = [];
         this.dmCategoryApprovalGridData = [];
         
         this.dmCategoryApprovalGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_APPROVAL_GRID_CONTAINER;
@@ -75,10 +79,12 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord)
                 .then(() => {
+                    this.setGridDataSource();
                     this.refreshDmCategoryGrid();
                 });
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.currentDmCategoryApprovalGridData = [];
             this.dmCategoryApprovalGridData = [];
             this.selectedRelation = null;
             this.selectedRelationIndex = -1;
@@ -95,7 +101,42 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     ngAfterViewInit() {
         this.dmCategoryApprovalGridHelper = new GridHelper(this.dataService, this.dmCategoryApprovalGridContainer, 
                 this.dmCategoryApprovalGridGenericName, this.dataGrid.getGridInstance());
+        this.setGridDataSource();
         this.loadGridConfigAndData();
+    }
+
+    setGridDataSource() {
+        this.gridDataSource  = new TipGridDataSource(
+            this.getOriginalGridData.bind(this),
+            this.getCurrentGridResults.bind(this),
+            this.getCurrentSelectedRecord.bind(this),
+            this.getCurrentRecordIndex.bind(this),
+            this.setCurrentGridResults.bind(this),
+            this.setCurrentSelectedRecord.bind(this),
+            this.setCurrentRecordIndex.bind(this)
+        );
+    }
+
+    getOriginalGridData(): DmCatToAprovals[] {
+        return this.dmCategoryApprovalGridData;
+    }
+    getCurrentGridResults(): DmCatToAprovals[] {
+        return this.currentDmCategoryApprovalGridData;
+    }
+    getCurrentSelectedRecord(): DmCatToAprovals {
+        return this.selectedRelation;
+    }
+    getCurrentRecordIndex(): number {
+        return this.selectedRelationIndex;
+    }
+    setCurrentGridResults(gridData: DmCatToAprovals[]) {
+        this.currentDmCategoryApprovalGridData = gridData;
+    }
+    setCurrentSelectedRecord(record: DmCatToAprovals) {
+        this.selectedRelation = record;
+    }
+    setCurrentRecordIndex(index: number) {
+        this.selectedRelationIndex = index;
     }
 
     loadGridConfigAndData () {
@@ -110,45 +151,49 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.readOnly,
         };
         gridConfig.onContentReady = (e) => {
-            var keys = e.component.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
-            if (!this.dmCategoryApprovalGridData || this.dmCategoryApprovalGridData.length == 0) {
+            if (!this.currentDmCategoryApprovalGridData || this.currentDmCategoryApprovalGridData.length == 0) {
                 this.selectedRelation = null;
                 this.selectedRelationIndex = -1;
             } else if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                this.setRelationRecord(0);
+                this.setRelationRecord(this.currentDmCategoryApprovalGridData[0]);
                 e.component.selectRows([this.selectedRelation], false);
             } else if (lastSelectedRow) {
+                this.setRelationRecord(lastSelectedRow);
                 e.component.selectRows([this.selectedRelation], false);
             }
+            this.gridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.setRelationRecord
+            });
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (this.relationDataEdited) {
+                return;
+            }
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
-                    this.selectedRelation = e.data;
-                    this.selectedRelationIndex = e.rowIndex;
+                    this.setRelationRecord(e.data);
                 }
                 e.component.selectRows([this.selectedRelation], false);
             }
         };
         gridConfig.onCellClick = (e) => {
             if (!this.relationDataEdited) {
-                this.selectedRelation = e.data;
-                this.selectedRelationIndex = e.rowIndex;
+                this.setRelationRecord(e.data);
                 this.selectedRelationCopy = lodash.cloneDeep(e.data);
                 e.component.selectRows([this.selectedRelation], false);
             }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (this.relationDataEdited && e.data != this.selectedRelation) {
-                e.cancel = true;
+            if (this.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
+                return;
             } else {
-                this.selectedRelation = e.data;
                 e.component.selectRows([this.selectedRelation], false);
             }
         };
@@ -156,18 +201,25 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             $log.info( 'onEditorPreparing', e );
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = (args => {
-                    if (e.dataField == "asmntOrder") {
-                        e.row.data.asmntOrder = args.value;
+                    if (lodash.isEqual(e.row.data, this.selectedRelation)) {
+                        if (!this.relationDataEdited) {
+                            this.selectedRelationCopy = lodash.cloneDeep(e.row.data);
+                        }
+                        if (e.dataField == "asmntOrder") {
+                            e.row.data.asmntOrder = args.value;
+                        }
+                        if (e.dataField == "approvals") {
+                            e.row.data.approvals = args.value ? 'T' : 'F';
+                        }
+                        if (e.dataField == "notification") {
+                            e.row.data.notification = args.value ? 'T' : 'F';
+                        }
+                        this.setRelationRecord(e.row.data);
+                        e.component.selectRowsByIndexes([e.row.rowIndex]);
+                        this.relationDataEdited = true;
+                    } else {
+                        e.cancel = true;
                     }
-                    if (e.dataField == "approvals") {
-                        e.row.data.approvals = args.value ? 'T' : 'F';
-                    }
-                    if (e.dataField == "notification") {
-                        e.row.data.notification = args.value ? 'T' : 'F';
-                    }
-                    this.setRelationRecord(e.row.rowIndex);
-                    e.component.selectRowsByIndexes([e.row.rowIndex]);
-                    this.relationDataEdited = true;
                 });
             }
         };
@@ -186,9 +238,10 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             "approvals":         'T',
             "notification":      'T'
         };
+        this.currentDmCategoryApprovalGridData.push(params);
         this.dmCategoryApprovalGridData.push(params);
         this.selectedRelation = params;
-        this.selectedRelationIndex = this.dmCategoryApprovalGridData.length - 1;
+        this.selectedRelationIndex = this.currentDmCategoryApprovalGridData.length - 1;
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         this.dataGrid.getGridInstance().refresh();
     }
@@ -217,12 +270,14 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     removeFromRelationGrid() {
-        if (this.dmCategoryApprovalGridData && this.dmCategoryApprovalGridData.length > 0) {
-            let index = this.dmCategoryApprovalGridData.indexOf(this.selectedRelation);
+        if (this.currentDmCategoryApprovalGridData && this.currentDmCategoryApprovalGridData.length > 0) {
+            let index = this.currentDmCategoryApprovalGridData.findIndex(item => item.dmCatToAprovalsPk == this.selectedRelation.dmCatToAprovalsPk);
             if (index != -1) {
+                this.currentDmCategoryApprovalGridData.splice(index, 1);
+                index = this.dmCategoryApprovalGridData.findIndex(item => item.dmCatToAprovalsPk == this.selectedRelation.dmCatToAprovalsPk);
                 this.dmCategoryApprovalGridData.splice(index, 1);
-                if (this.dmCategoryApprovalGridData.length > 0) {
-                    this.setRelationRecord(0);
+                if (this.currentDmCategoryApprovalGridData.length > 0) {
+                    this.setRelationRecord(this.currentDmCategoryApprovalGridData[0]);
                 } else {
                     this.selectedRelation = {};
                 }
@@ -320,6 +375,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                         });
                     } else {                        
                         this.domain.dmCatToAprovalsList = lodash.get(data, 'dmCatToAprovalsList', []);
+                        this.currentDmCategoryApprovalGridData = lodash.cloneDeep(this.domain.dmCatToAprovalsList);
+                        this.dmCategoryApprovalGridData = lodash.cloneDeep(this.domain.dmCatToAprovalsList);
                         return true;
                     }
                 });
@@ -327,21 +384,23 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     rowCancelChanges() {
-        this.selectedRelationIndex = this.dmCategoryApprovalGridData.indexOf(this.selectedRelation);
+        this.selectedRelationIndex = this.dmCategoryApprovalGridData.findIndex(item => item.dmCatToAprovalsPk == this.selectedRelation.dmCatToAprovalsPk);
         if (this.relationNewRecord) {
+            this.currentDmCategoryApprovalGridData.splice(this.currentDmCategoryApprovalGridData.length-1, 1);
             this.dmCategoryApprovalGridData.splice(this.selectedRelationIndex, 1);
-            if (this.dmCategoryApprovalGridData.length > 0) {
+            if (this.currentDmCategoryApprovalGridData.length > 0) {
                 if (this.selectedRelationIndex == 0) {
-                    this.setRelationRecord(this.selectedRelationIndex);
+                    this.setRelationRecord(this.currentDmCategoryApprovalGridData[this.selectedRelationIndex]);
                 } else {
-                    this.selectedRelationIndex--;
-                    this.setRelationRecord(this.selectedRelationIndex);
+                    this.selectedRelationIndex = this.currentDmCategoryApprovalGridData.length-1;
+                    this.setRelationRecord(this.currentDmCategoryApprovalGridData[this.selectedRelationIndex]);
                 }
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
         } else {
             this.selectedRelation = lodash.cloneDeep(this.selectedRelationCopy);
-            this.dmCategoryApprovalGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+            this.dmCategoryApprovalGridData[this.selectedRelationIndex] = lodash.cloneDeep(this.selectedRelation);
+            this.setRelationRecord(this.selectedRelation);
         }
         this.relationDataEdited = false;
         this.relationNewRecord = false;
@@ -353,60 +412,57 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly
             || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() || this.domain.isRecordEdited()
-            || !this.dmCategoryApprovalGridData || this.dmCategoryApprovalGridData.length == 0 || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly
+            || !this.currentDmCategoryApprovalGridData || this.currentDmCategoryApprovalGridData.length == 0 || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
     }
 
     disableSaveRelation() {
-        return !this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited();
+        return !this.relationDataEdited || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly;
     }
 
     prevRecord() {
         this.selectedRelationIndex--;
-        this.setRelationRecord(this.selectedRelationIndex);
+        this.setRelationRecord(this.currentDmCategoryApprovalGridData[this.selectedRelationIndex]);
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
     }
 
     nextRecord() {
         this.selectedRelationIndex++;
-        this.setRelationRecord(this.selectedRelationIndex);
+        this.setRelationRecord(this.currentDmCategoryApprovalGridData[this.selectedRelationIndex]);
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
     }
 
     firstRecord() {
         this.selectedRelationIndex = 0;
-        this.setRelationRecord(this.selectedRelationIndex);
+        this.setRelationRecord(this.currentDmCategoryApprovalGridData[this.selectedRelationIndex]);
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
     }
 
     lastRecord() {
-        this.selectedRelationIndex = this.dmCategoryApprovalGridData.length - 1;
-        this.setRelationRecord(this.selectedRelationIndex);
+        this.selectedRelationIndex = this.currentDmCategoryApprovalGridData.length - 1;
+        this.setRelationRecord(this.currentDmCategoryApprovalGridData[this.selectedRelationIndex]);
         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
     }
 
     allowPrev() {
         return !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() && !this.relationDataEdited &&
-            this.dmCategoryApprovalGridData && this.selectedRelationIndex > 0;
+            this.currentDmCategoryApprovalGridData && this.selectedRelationIndex > 0;
     }
 
     allowNext() {
         return !this.relationDataEdited && !this.domain.isRecordEdited() && this.domain.getCurrentSelectedRecord() &&
-            this.dmCategoryApprovalGridData && this.selectedRelationIndex < this.dmCategoryApprovalGridData.length - 1;
+            this.currentDmCategoryApprovalGridData && this.selectedRelationIndex < this.currentDmCategoryApprovalGridData.length - 1;
     }
 
-    setRelationRecord(recordIndex: number) {
-        if (recordIndex >= 0 && recordIndex < this.dmCategoryApprovalGridData.length && this.dmCategoryApprovalGridData[recordIndex]) {
-            this.selectedRelationIndex = recordIndex;
-            this.selectedRelation = this.dmCategoryApprovalGridData[this.selectedRelationIndex];
-        } else {
-            this.selectedRelationIndex = -1;
-            this.selectedRelation = {};
+    setRelationRecord(record: DmCatToAprovals) {
+        if (record) {
+            this.selectedRelation = record;
+            this.selectedRelationIndex = this.currentDmCategoryApprovalGridData ? this.currentDmCategoryApprovalGridData.findIndex(item => item.dmCatToAprovalsPk == record.dmCatToAprovalsPk) : -1;
         }
     }
 
@@ -417,7 +473,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     openApprovalGroupFindForm(index?: number) {
         let formViewGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
-        if (formViewGridkey != this.selectedRelation) {
+        if (!lodash.isEqual(formViewGridkey, this.selectedRelation)) {
             return;
         }
         this.reassigneeFindFormComponent.openReassignModal(false);
@@ -434,16 +490,16 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     loadDmCategoryData() {
         this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord).then(success => {
             if (success) {
-                this.dmCategoryApprovalGridData = this.domain.dmCatToAprovalsList;
                 this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
             }
         });
     }
 
     refreshDmCategoryGrid() {
-        this.dmCategoryApprovalGridData = this.domain.dmCatToAprovalsList;
-        if (this.dmCategoryApprovalGridData && this.dmCategoryApprovalGridData.length > 0) {
-            this.setRelationRecord(0);
+        this.dmCategoryApprovalGridData = lodash.cloneDeep(this.domain.dmCatToAprovalsList);
+        this.currentDmCategoryApprovalGridData = lodash.cloneDeep(this.dmCategoryApprovalGridData);
+        if (this.currentDmCategoryApprovalGridData && this.currentDmCategoryApprovalGridData.length > 0) {
+            this.setRelationRecord(this.currentDmCategoryApprovalGridData[0]);
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
         this.relationDataEdited = false;
@@ -463,7 +519,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         if (!this.validationCheck()) {
             let params: DMCategoryUpdateRequestDTO = {
                 "dmCategory":       this.record,
-                "rStatus":          this.record.RStatus,
+                "rStatus":          this.record.rstatus,
                 "businessUnit":     this.userData.businessUnit,
                 "isNew":            this.domain.newRecord,
             };
@@ -493,7 +549,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -510,6 +566,6 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     recordChanged(record: DmCategory) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
-            (!objectIsEmpty(record) && record.businessUnit != this.userData.businessUnit);
+            (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit|| record.rstatus == 'I'));
     }
 }
