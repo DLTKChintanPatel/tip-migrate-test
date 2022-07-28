@@ -1,0 +1,74 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AmProcessToCommonRelationQueryService } from './amProcessToCommonRelationQuery.service';
+import {AmProcessToCommonRelationDomain} from '../amProcessToCommonRelation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
+import {GetAmProccessCodeListRequestDTO} from "../../../../common/dataservice/dto/getAmProccessCodeListRequestDTO.model";
+import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import BaseComponentController from "../../../baseComponent.controller";
+
+@Component({
+	selector: 'process-to-common-relation-query',
+	templateUrl: './amProcessToCommonRelationQuery.html'
+  })
+export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: AmProcessToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(processToCommonRelationQueryService: AmProcessToCommonRelationQueryService, dataService: DataService,
+                processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("processToCommonRelationQuery", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        
+        this.processToCommonRelationQueryService = processToCommonRelationQueryService;
+        this.dataService = dataService;
+        this.domain = processToCommonRelationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : GetAmProccessCodeListRequestDTO = {
+            "description":            this.domain.queryData.description,
+            "processCode":            this.domain.queryData.processCode,
+            "businessUnit":           this.userData.businessUnit,
+            "parentBusinessUnit":     this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "usingChildren":          this.domain.queryData.usingChildren
+        };
+
+        this.processToCommonRelationQueryService.getProcessListForCommToCommonRel(params)
+            .subscribe(data =>{
+            if ( data.message ) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.processCodeList;
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+
+}

@@ -16,12 +16,12 @@ export type QueryBuilderConfig = {
     useDefault?: boolean;
     autoLoad?: boolean;
     /**
-     * additional checkboxes that needs to be in the query builder for the screen
-     * Each checkbox will have a QueryBuilderField type object and saved against a key
+     * additional fields(checkboxes/dropdowns) that needs to be in the query builder for the screen
+     * Each field will have a QueryBuilderField type object and saved against a key
+     * Example: Show Task Plan checkbox in APQ
      */
     addCol?: Map<string, QueryBuilderField>;
     disableQuickFind?: boolean;
-    qfQuery?: QueryBuilderQueryType;
 }
 
 export type QueryBuilderField = {
