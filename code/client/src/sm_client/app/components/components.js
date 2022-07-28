@@ -1,4 +1,4 @@
-// LINT_TAG D3968D01B2D0C8187C3F3F80FD77FE5990EBAE02DC858D4E3DCE7174B02B4010
+// LINT_TAG 90C94C0DC75FFEA753AC491F799B6F957544AA96F786E6AF5AED77217A353E58
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -69,7 +69,6 @@ import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
@@ -95,7 +94,6 @@ import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
-import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
@@ -172,7 +170,6 @@ import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
-import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
@@ -263,7 +260,6 @@ export default angular.module('app.components', [
     'app.riskmanagement',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
-    'app.amprocesstocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
@@ -275,7 +271,6 @@ export default angular.module('app.components', [
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
-    'app.rimaintainlocbyinspection',
     // 'app.riprioritybyinspection',
     'app.riwarning',
     //riPriorityByPartNumber.name,
@@ -373,7 +368,6 @@ export default angular.module('app.components', [
     apqNotificationTemplate.name,
     apqType.name,
     aqpReports.name,
-    apqProcessReportType.name,
     // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',

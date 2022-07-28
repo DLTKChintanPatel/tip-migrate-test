@@ -1,0 +1,48 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {AmProcessToCommonRelationService} from './amProcessToCommonRelation.service';
+import {AmProcessToCommonRelationDomain} from './amProcessToCommonRelation.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import BaseComponentController from "../../baseComponent.controller";
+
+@Component({
+	selector: 'process-to-common-relation',
+    templateUrl: './amProcessToCommonRelation.html'
+  })
+export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
+    processToCommonRelationService: AmProcessToCommonRelationService;
+    dataService: DataService;
+    vari: any[];
+    domain: AmProcessToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(processToCommonRelationService: AmProcessToCommonRelationService, dataService: DataService,
+                processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
+                uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("processToCommonRelation", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+
+        this.domain = processToCommonRelationDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.processToCommonRelationService = processToCommonRelationService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

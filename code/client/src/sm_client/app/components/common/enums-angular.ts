@@ -538,6 +538,20 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Sample method
   SAMPLE_METHOD_GRID_CONTAINER='sampleMethodCodeMaintenanceGridContainer',
   SAMPLE_METHOD_GRID_GENERIC_NAME='sampleMethodCodeMaintenanceGridGenericName',
+
+  // RI Maintain Location by Inspection
+  RI_MAINTAIN_LOC_BY_INSPECTION_GRID_CONTAINER = "riLocationByInspectionGridContainer",
+  RI_MAINTAIN_LOC_BY_INSPECTION_GRID_GENERIC_NAME = "riLocationByInspectionGenericName",
+
+  //APQ Process Report Type
+  APQ_PROCESS_REPORT_TYPE_GRID_CONTAINER = "apqProcessReportTypeListGridContainer",
+  APQ_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName",
+
+  // AM > Process to Common Relation
+  PROCESS_TO_COMMON_RELATION_GRID_CONTAINER = "amProcessCodeListGridContainer",
+  PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME = "amProcessCodeListGridGenericName",
+  AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_CONTAINER = "amProcessToCommonCritListGridContainer",
+  AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME = "amProcessToCommonCritListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {
