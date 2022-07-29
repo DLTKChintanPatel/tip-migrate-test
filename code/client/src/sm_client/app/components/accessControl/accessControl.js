@@ -13,7 +13,7 @@ import loginId from './loginId/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
 import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
 import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
-import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
+// import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
 import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import loggedInUsers from './acAdministration/acGeneral/loggedInUsers/loggedInUsers';
@@ -28,7 +28,7 @@ let accessControl = angular.module('app.accessControl', [
     businessUnitSetup.name,
     acSecurityGroup.name,
     globalProductParameters.name,
-    transactionLog.name,
+    // transactionLog.name,
     cloneData.name,
     loggedInUsers.name,
     importExportBuSettings.name

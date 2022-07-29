@@ -790,6 +790,32 @@ import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.mod
 import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
 import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
 import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
+import { GTransactLogRequestDTO } from './dto/gTransactLogRequestDTO.model';
+import { GTransactLogResponseListDTO } from './dto/gTransactLogResponseListDTO.model';
+import { RiMaintainLocByInspListResponseDTO } from "./dto/riMaintainLocByInspListResponseDTO.model";
+import { RiMaintainLocByInspListRequestDTO } from "./dto/riMaintainLocByInspListRequestDTO.model";
+import { RiRecordLocationUpdateResponseDTO } from "./dto/riRecordLocationUpdateResponseDTO.model";
+import { RiRecordLocationUpdateRequestDTO } from "./dto/riRecordLocationUpdateRequestDTO.model";
+import { ApqProcessReportUpdateSaveRequestDTO } from "./dto/apqProcessReportUpdateSaveRequestDTO.model";
+import { ApqProcessReportUpdateSaveResponseDTO } from "./dto/apqProcessReportUpdateSaveResponseDTO.model";
+import { ApqProcessReportDeleteRequestDTO } from "./dto/apqProcessReportDeleteRequestDTO.model";
+import { GetAmProccessCodeListResponseDTO } from "./dto/getAmProccessCodeListResponseDTO.model";
+import { GetAmProcessCodesToCommonCritListResponseDTO } from "./dto/getAmProcessCodesToCommonCritListResponseDTO.model";
+import { GetAmProcessCodesToCommonCritListRequestDTO } from "./dto/getAmProcessCodesToCommonCritListRequestDTO.model";
+import { AmProcessToCritSaveOrUpdateRequestDTO } from "./dto/amProcessToCritSaveOrUpdateRequestDTO.model";
+import { GetAmProccessCodeListRequestDTO } from "./dto/getAmProccessCodeListRequestDTO.model";
+import { AmTypeListResponseDTO } from './dto/amTypeListResponseDTO.model';
+import { AuditTypeCommCritSaveRequestDTO } from './dto/auditTypeCommCritSaveRequestDTO.model';
+import { AuditTypeCommonCritRequestDTO } from './dto/auditTypeCommonCritRequestDTO.model';
+import { AuditTypeCommonCritResponseDTO } from './dto/auditTypeCommonCritResponseDTO.model';
+import { ViewableAuditTypeListRequestDTO } from './dto/viewableAuditTypeListRequestDTO.model';
+import { DmCategoryDeleteOrReactivateRequestDTO } from './dto/dmCategoryDeleteOrReactivateRequestDTO.model';
+import { DMCategoryUpdateRequestDTO } from './dto/dMCategoryUpdateRequestDTO.model';
+import { DmCategoryUpdateResponseDTO } from './dto/dmCategoryUpdateResponseDTO.model';
+import { DMCatToApprovalsListResponseDTO } from './dto/dMCatToApprovalsListResponseDTO.model';
+import { DmCatToApprovalsRequestDTO } from './dto/dmCatToApprovalsRequestDTO.model';
+import { DMCatToApprovalsUpdateRequestDTO } from './dto/dMCatToApprovalsUpdateRequestDTO.model';
+import { DMCatToApprovalsUpdateResponseDTO } from './dto/dMCatToApprovalsUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2419,6 +2445,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseDTO>("cm/saveOrUpdateFederalSupplyCode", params);
     }
 
+    getGTransactLog(params: GTransactLogRequestDTO) {
+        return this.doPut<GTransactLogResponseListDTO>('cm/getGTransactLog', params);
+    }
+
     listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseListDTO>("cm/getFederalSupplyCode", params);
     }
@@ -3269,6 +3299,66 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     }
     saveOrUpdateSampleMethod(params: SampleMethodUpdateRequestDTO) {
         return this.doPut<SampleMethodUpdateResponseDTO>('cm/updateSaveSampleMethod', params);
+    }
+
+    getRiMaintainLocByInspList(params : RiMaintainLocByInspListRequestDTO) {
+        return this.doPut<RiMaintainLocByInspListResponseDTO>('ri/getRiMaintainLocByInspList', params);
+    }
+
+    updateRiRecordLocation(params : RiRecordLocationUpdateRequestDTO) {
+        return this.doPut<RiRecordLocationUpdateResponseDTO>('ri/updateRiRecordLocation', params);
+    }
+
+    updateSaveApqProcessReportRecord(params : ApqProcessReportUpdateSaveRequestDTO) {
+        return this.doPut<ApqProcessReportUpdateSaveResponseDTO>('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params : ApqProcessReportDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqProcessReportRecord', params);
+    }
+
+    getProcessListForProcessToCommonRel(params : GetAmProccessCodeListRequestDTO ) {
+        return this.doPut<GetAmProccessCodeListResponseDTO>('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
+    }
+
+    saveProcessToCommonCritData(params : AmProcessToCritSaveOrUpdateRequestDTO ) {
+        return this.doPut<AmProcessToCritSaveOrUpdateRequestDTO>('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
+    getAmProcessToCommonCriteriaList(params : GetAmProcessCodesToCommonCritListRequestDTO ) {
+        return this.doPut<GetAmProcessCodesToCommonCritListResponseDTO>('audit/getAmProcessToCommonCritRelList', params);
+    }
+
+    getAuditTypeViewList(params: ViewableAuditTypeListRequestDTO) {
+        return this.doPut<AmTypeListResponseDTO>('audit/getViewableAuditTypeList', params);
+    }
+
+    getAuditTypeToCommonCriteriaList(params: AuditTypeCommonCritRequestDTO) {
+        return this.doPut<AuditTypeCommonCritResponseDTO>('audit/getAuditTypeToCommonCriteriaRelList', params);
+    }
+
+    saveAuditTypeToCommonCritData(params: AuditTypeCommCritSaveRequestDTO) {
+        return this.doPut<AuditTypeCommonCritResponseDTO>('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
+    }
+
+    deleteOrReactivateDmCategory(params: DmCategoryDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('dm/deleteOrReactivateDmCategory', params);
+    }
+
+    getDMCatToApprovalList(params: DMCategoryRequestDTO) {
+        return this.doPut<DMCatToApprovalsListResponseDTO>('dm/getDMCatToApprovalList', params);
+    }
+
+    updateDMCatToApproval(params: DMCatToApprovalsUpdateRequestDTO) {
+        return this.doPut<DMCatToApprovalsUpdateResponseDTO>('dm/updateDMCatToApproval', params);
+    }
+
+    deleteDMCatToApprovalRecord(params: DmCatToApprovalsRequestDTO) {
+        return this.doPut<ResultDTO>("dm/deleteDMCatToApprovalRecord", params);
+    }
+
+    saveDmCategoryData(params: DMCategoryUpdateRequestDTO) {
+        return this.doPut<DmCategoryUpdateResponseDTO>('dm/updateDMCategory', params);
     }
 }
 
