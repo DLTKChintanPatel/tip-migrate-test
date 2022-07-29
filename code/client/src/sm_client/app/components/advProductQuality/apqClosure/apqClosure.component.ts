@@ -73,7 +73,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqIdentification', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqClosure', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
         this.findFormLoaded = {};
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;

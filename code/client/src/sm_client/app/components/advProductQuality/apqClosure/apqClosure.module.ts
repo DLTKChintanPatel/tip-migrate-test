@@ -8,8 +8,8 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { ApqClosureComponent } from './apqClosure.component';
-import { apqIdentificationState } from '../apqIdentification/apqIdentification.state';
 import { TipValidationTypeInfoModule } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module';
+import { apqClosureState } from './apqClosure.state';
 
 
 
@@ -25,7 +25,7 @@ import { TipValidationTypeInfoModule } from '../../tipBasicComponents/tip-valida
     TipValidationTypeInfoModule,
     UIRouterModule.forChild({
       states: [
-        apqIdentificationState
+        apqClosureState
       ]
     }),
   ],
