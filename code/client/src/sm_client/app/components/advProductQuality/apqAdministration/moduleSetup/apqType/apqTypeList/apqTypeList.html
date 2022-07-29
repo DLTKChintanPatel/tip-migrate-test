@@ -1,18 +1,14 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row eqaul-margin">
         <div class='col-sm-12'>
-            <tipgrid 
-                gridcontainer="vm.apqTypeListGridContainer"
-                gridconfig="vm.apqTypeListCurrentGridConfig"
-                results="vm.domain.apqTypeGridData"
-                stategenericname="vm.apqTypeListGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.apqTypeListGridContainer]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                lang="vm.vari[0]"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular 
+                [gridContainer]="apqTypeListGridContainer"
+                [gridConfig]="apqTypeListCurrentGridConfig"
+                [results]="domain.apqTypeGridData"
+                [stateGenericName]="apqTypeListGenericName"
+                [lang]="vari[0]">
+            </tip-grid-angular>  
         </div>
     </div>
 </div>
