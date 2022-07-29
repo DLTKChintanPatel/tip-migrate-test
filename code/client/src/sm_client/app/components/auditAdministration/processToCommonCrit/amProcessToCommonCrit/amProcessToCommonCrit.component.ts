@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -58,25 +58,12 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     constructor(amProcessToCommonCritService: AmProcessToCommonCritService, dataService: DataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationFormView", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelationCommonCrit", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.amProcessToCommonCritService = amProcessToCommonCritService;
         this.domain = processToCommonRelationDomain;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        this.multiSelectCommonCritFindForm = false;
-        this.relationDataEdited = false;
-        this.amProcessToCommonCritListGridData = [];
-        this.originalAmProcessToCommonCritListGridData = [];
-        this.oldRecord = {};
-
-        this.amProcessToCommonCritListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_CONTAINER;
-        this.amProcessToCommonCritListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME;
-        this.relationNewRecord = false;
-        this.disableDeleteButton = false;
-        this.selectedRelation = null;
-        this.commonCritGridkey = null;
     }
 
     ngOnInit(): void {
@@ -84,6 +71,20 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadGridConfigAndData();
         });
+
+        this.selectedRelation = null;
+        this.commonCritGridkey = null;
+        this.relationNewRecord = false;
+        this.relationDataEdited = false;
+        this.disableDeleteButton = false;
+        this.multiSelectCommonCritFindForm = false;
+
+        this.amProcessToCommonCritListGridData = [];
+        this.originalAmProcessToCommonCritListGridData = [];
+        this.oldRecord = {};
+
+        this.amProcessToCommonCritListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_CONTAINER;
+        this.amProcessToCommonCritListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME;
     }
 
     ngAfterViewInit() {
@@ -318,10 +319,6 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.loadProcessToCommonCritData();
-                // this.contractToLocationRelationGridData = lodash.get(data, 'contractLocationData', []);
-                // this.domain.contractLocationData = lodash.get(data, 'contractLocationData', []);
-                // this.selectedRelation = this.contractToLocationRelationGridData[0] ? this.contractToLocationRelationGridData[0] : {};
-                // this.dataGrid.getGridInstance().refresh();
             }
         });
     }

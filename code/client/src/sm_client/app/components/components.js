@@ -1,4 +1,4 @@
-// LINT_TAG 90C94C0DC75FFEA753AC491F799B6F957544AA96F786E6AF5AED77217A353E58
+// LINT_TAG 56B9980E85D117ABFEDB09B02542630390A21C9FB14549FCC5E4BD1D605E563
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -66,7 +66,6 @@ import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
-import './codeMaintenance/dmCategory/dmCategory';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
@@ -128,7 +127,6 @@ import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
-import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -168,7 +166,7 @@ import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
-import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+// import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
@@ -247,7 +245,6 @@ export default angular.module('app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
-    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
@@ -366,7 +363,7 @@ export default angular.module('app.components', [
     testInspection.name,
     // 'app.advproductquality',
     apqNotificationTemplate.name,
-    apqType.name,
+    // apqType.name,
     aqpReports.name,
     // apqEscalation.name,
     ipSkipLot.name,

@@ -790,6 +790,8 @@ import { SampleMethodListRequestDTO } from './dto/sampleMethodListRequestDTO.mod
 import { SampleMethodListResponseDTO } from './dto/sampleMethodListResponseDTO.model';
 import { SampleMethodUpdateResponseDTO } from './dto/sampleMethodUpdateResponseDTO.model';
 import { SampleMethodUpdateRequestDTO } from './dto/sampleMethodUpdateRequestDTO.model';
+import { GTransactLogRequestDTO } from './dto/gTransactLogRequestDTO.model';
+import { GTransactLogResponseListDTO } from './dto/gTransactLogResponseListDTO.model';
 import { RiMaintainLocByInspListResponseDTO } from "./dto/riMaintainLocByInspListResponseDTO.model";
 import { RiMaintainLocByInspListRequestDTO } from "./dto/riMaintainLocByInspListRequestDTO.model";
 import { RiRecordLocationUpdateResponseDTO } from "./dto/riRecordLocationUpdateResponseDTO.model";
@@ -807,6 +809,16 @@ import { AuditTypeCommCritSaveRequestDTO } from './dto/auditTypeCommCritSaveRequ
 import { AuditTypeCommonCritRequestDTO } from './dto/auditTypeCommonCritRequestDTO.model';
 import { AuditTypeCommonCritResponseDTO } from './dto/auditTypeCommonCritResponseDTO.model';
 import { ViewableAuditTypeListRequestDTO } from './dto/viewableAuditTypeListRequestDTO.model';
+import { DmCategoryDeleteOrReactivateRequestDTO } from './dto/dmCategoryDeleteOrReactivateRequestDTO.model';
+import { DMCategoryUpdateRequestDTO } from './dto/dMCategoryUpdateRequestDTO.model';
+import { DmCategoryUpdateResponseDTO } from './dto/dmCategoryUpdateResponseDTO.model';
+import { DMCatToApprovalsListResponseDTO } from './dto/dMCatToApprovalsListResponseDTO.model';
+import { DmCatToApprovalsRequestDTO } from './dto/dmCatToApprovalsRequestDTO.model';
+import { DMCatToApprovalsUpdateRequestDTO } from './dto/dMCatToApprovalsUpdateRequestDTO.model';
+import { DMCatToApprovalsUpdateResponseDTO } from './dto/dMCatToApprovalsUpdateResponseDTO.model';
+import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestDTO.model';
+import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
+import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
 
 @Injectable({
@@ -2437,6 +2449,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseDTO>("cm/saveOrUpdateFederalSupplyCode", params);
     }
 
+    getGTransactLog(params: GTransactLogRequestDTO) {
+        return this.doPut<GTransactLogResponseListDTO>('cm/getGTransactLog', params);
+    }
+
     listFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
         return this.doPut<GtFedSupplyCodeResponseListDTO>("cm/getFederalSupplyCode", params);
     }
@@ -3113,12 +3129,12 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GtMasterResponseListDTO>("gt/getGtListForEsc", params);
     }
 
-    getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
-        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
-    }
-
     saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
         return this.doPut<GtEscalationResponseDTO>("gt/saveGtEscalationData", params);
+    }
+
+    getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
     }
 
     getNcDefectLocationList(params: MdDefectLocationListRequestDTO) {
@@ -3327,6 +3343,42 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveAuditTypeToCommonCritData(params: AuditTypeCommCritSaveRequestDTO) {
         return this.doPut<AuditTypeCommonCritResponseDTO>('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
+    }
+
+    deleteOrReactivateDmCategory(params: DmCategoryDeleteOrReactivateRequestDTO) {
+        return this.doPut<BaseDTO>('dm/deleteOrReactivateDmCategory', params);
+    }
+
+    getDMCatToApprovalList(params: DMCategoryRequestDTO) {
+        return this.doPut<DMCatToApprovalsListResponseDTO>('dm/getDMCatToApprovalList', params);
+    }
+
+    updateDMCatToApproval(params: DMCatToApprovalsUpdateRequestDTO) {
+        return this.doPut<DMCatToApprovalsUpdateResponseDTO>('dm/updateDMCatToApproval', params);
+    }
+
+    deleteDMCatToApprovalRecord(params: DmCatToApprovalsRequestDTO) {
+        return this.doPut<ResultDTO>("dm/deleteDMCatToApprovalRecord", params);
+    }
+
+    saveDmCategoryData(params: DMCategoryUpdateRequestDTO) {
+        return this.doPut<DmCategoryUpdateResponseDTO>('dm/updateDMCategory', params);
+    }
+
+    saveOrUpdateApqType(params: ApqTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<ApqTypeSaveOrUpdateResponseDTO>('apq/saveOrUpdateApqType', params);
+    }
+
+    getApqTypeHistList(params: ApqTypeRequestDTO) {
+        return this.doPut<ApqTypeHistListResponseDTO>('apq/getApqTypeHistList', params);
+    }
+
+    deleteApqType(params: ApqTypeRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqType', params);
+    }
+
+    getApqTypeList(params: BaseRequestDTO) {
+        return this.doPut<ApqTypeResponseDTO>('apq/getApqTypeList', params);
     }
  
     getFirstPassYieldReport(params: IpFirstPassYieldReportRequestDTO) {

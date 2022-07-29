@@ -33,10 +33,13 @@ import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
 import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { AccessControlModule } from "./accessControl/accessControl.module";
 import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
 import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
 import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
 import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
+import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
+import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 
 
@@ -46,6 +49,7 @@ import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstP
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
+    AccessControlModule,
     NonconformanceModule,
     AuditAdministrationModule,
     GtConsumablesModule,
@@ -78,6 +82,9 @@ import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstP
     AmProcessToCommonRelationModule,
     RiMaintainLocByInspectionModule,
     AmAuditTypeToCommonRelationModule,
+    ProjectToPlanApprovalRelationModule,
+    DmCategoryModule,
+    ApqTypeModule,
     FirstPassYieldModule,
   ],
   entryComponents: []
