@@ -351,7 +351,7 @@ public class DatabaseConnection {
         return  stmt.executeQuery(sql);
     }
 
-    public static SessionFactory getSessionFactoryForConfiguration(ConnectionSettings connectionSettings) throws Exception {
+    public static SessionFactory getSessionFactoryConfigurationForDBCreate(ConnectionSettings connectionSettings) throws Exception {
         if(connectionSettings == null) {
 			throw new Exception("no connection");
 		}
@@ -406,11 +406,6 @@ public class DatabaseConnection {
         SessionFactory sessionFactoryHost = config.buildSessionFactory();
 
         return sessionFactoryHost;
-    }
-
-    public static SessionFactory getSessionFactory()throws Exception {
-        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-        return DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
     }
 
     private static void calculateTotalTimeConsumption(long startTime, long endTime){
