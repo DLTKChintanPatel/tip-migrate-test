@@ -1,24 +1,28 @@
+<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id="notifiTempltReassigned" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.domain.validateNotificationTemplate('notifiTempltReassigned')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
-                    <span ng-click="vm.openNotificationTemplateFindForm()"
-                        ng-hide="vm.domain.isScreenReadOnly"
+                    <input id="notifiTempltReassigned" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltReassigned"
+                        (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltReassigned')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                    <span (click)="openNotificationTemplateFindForm()"
+                        *ngIf="!domain.isScreenReadOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.useEmailForApq" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
-                        {{vm.vari[0].SEND_EMAILS_WITH_APQ_REASSIGNMENTS}}
+                    <input type="checkbox" [disabled]="domain.isScreenReadOnly" 
+                    tipTrueFalseValue trueValue="T" falseValue="F" 
+                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useEmailForApq" 
+                    (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />        
+                    <label attr.title="{{vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
+                        {{vari[0].SEND_EMAILS_WITH_APQ_REASSIGNMENTS}}
                     </label>
                 </div>
             </div>
@@ -26,4 +30,4 @@
     </div>
 </div>
 
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>

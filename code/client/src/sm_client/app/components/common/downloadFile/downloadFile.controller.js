@@ -259,7 +259,11 @@ class DownloadFileController {
         });
     }
 }
-
+/**
+ * @deprecated
+ * 
+ * Use tip-download-file component
+ */
 export function downloadFileFromServer (method, name, fields, overrideFilename = null, preserveOnLogout = false) {
     return controller.downloadFileFromServer(method, name, fields, overrideFilename, preserveOnLogout);
 }
