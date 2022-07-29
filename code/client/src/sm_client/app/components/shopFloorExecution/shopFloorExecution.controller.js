@@ -12528,6 +12528,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearTransactionPromptField();
+        this.clearLocalStorageTransactMaterial();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -20740,6 +20741,11 @@ class ShopFloorExecutionController extends ComponentController {
         // let opRecord = this.domain.opGridResults[this.domain.opResIndex];
         // return opRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text)
         return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
+    }
+
+    clearLocalStorageTransactMaterial() {
+        window.localStorage.removeItem('sfeMatAllocationItemNumbers');
+        window.localStorage.removeItem('whoApproved');
     }
 
     clearLocalStorage () {
