@@ -9,12 +9,9 @@ import {AngularDataService} from "../../../../../common/dataservice/angularDataS
 })
 
 export class CaReportsActionPendingService {
-  angularDataService: AngularDataService;
-  dataService: DataService;
 
-  constructor(angularDataService: AngularDataService, dataService: DataService) {
-    this.angularDataService = angularDataService;
-    this.dataService = dataService;
+  constructor(private dataService: DataService) {
+    
   }
 
   getMRUList(mapName: string) {

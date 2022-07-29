@@ -11,6 +11,7 @@ import DataService from "../../../../common/dataservice/dataService";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable() 
 export class CaReportsCommonController extends BaseComponentController {
@@ -29,7 +30,7 @@ export class CaReportsCommonController extends BaseComponentController {
     getCaTypes() {
         this.domain.activeCaTypes  = [];
         this.domain.allCaTypes = [];
-        let params = {
+        let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.caReportsService.getCaTypesForReport(params)).then(data => {
