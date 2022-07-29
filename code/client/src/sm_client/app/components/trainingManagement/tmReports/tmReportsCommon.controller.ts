@@ -1,0 +1,46 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import { TmReportsDomain} from './tmReports.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+
+
+
+
+export class TmReportsCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    tmReportsService: any;
+    domain: TmReportsDomain;
+    moduleType: string;
+
+    constructor(name: string,tmReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, tmReportsDomain, tipSharedService);
+        this.domain = tmReportsDomain;
+        this.tmReportsService = tmReportsService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.moduleType = "TM";
+    }
+
+    getTmPwadmin() {
+        return new Promise<string>((resolve) => {
+            let params : any = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.tmReportsService.getTmPwadmin(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.uiRouter.stateService.go('error', { "data": data.message });
+                    } else {
+                        this.domain.tmPwadmin = data.tmPwadmin;
+                    }
+                    resolve('');
+                });
+        });
+    }
+}

@@ -819,6 +819,7 @@ import { DMCatToApprovalsUpdateResponseDTO } from './dto/dMCatToApprovalsUpdateR
 import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestDTO.model';
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
+import { TmPwAdminResponseDTO } from './dto/tmPwAdminResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3378,6 +3379,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getApqTypeList(params: BaseRequestDTO) {
         return this.doPut<ApqTypeResponseDTO>('apq/getApqTypeList', params);
+    }
+    getTmPwadmin(params: BaseRequestDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('tm/tmPwadmin', params);
     }
 }
 

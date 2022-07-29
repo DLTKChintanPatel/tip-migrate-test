@@ -40,6 +40,7 @@ import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess
 import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
 import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
+import { TmReportsModule } from "./trainingManagement/tmReports/tmReports.module";
 
 
 @NgModule({
@@ -84,6 +85,7 @@ import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup
     ProjectToPlanApprovalRelationModule,
     DmCategoryModule,
     ApqTypeModule,
+TmReportsModule,
   ],
   entryComponents: []
 })

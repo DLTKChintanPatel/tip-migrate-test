@@ -13,7 +13,7 @@ import tmSetup from './tmAdministration/tmSetup/tmSetup';
 // import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
 import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
-import tmReports from './tmReports/tmReports';
+
 
 let trainingManagementComponent = function () {
     return {
@@ -33,7 +33,6 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     tmCourseTemplate.name,
     tmJobToSkill.name,
     // tmEscalation.name,
-    tmReports.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

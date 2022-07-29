@@ -1,80 +1,99 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].SKILLS_EXPIRATION}}</h4>
+            <h4>{{ vari[0].SKILLS_EXPIRATION}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-disabled="vm.screenIsViewOnly || !vm.record.dateSkillExpiresFrom || !vm.record.dateSkillExpiresTo" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" [disabled]="screenIsViewOnly || !record.dateSkillExpiresFrom || !record.dateSkillExpiresTo" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.triggerReport()">
+    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
         <div class="col-md-6 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_SKILL_EXPIRES}}">{{vm.vari[0].DATE_SKILL_EXPIRES}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_SKILL_EXPIRES}}">{{vari[0].DATE_SKILL_EXPIRES}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateSkillExpiresFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:0')" />
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field
+                        class-name="form-control"
+                        class="margin-btn-rows"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        [showMessageInModal]="true"
+                        [readOnly]="screenIsViewOnly"
+                        [(value)]="record.dateSkillExpiresFrom"
+                        [elementTitle]="vari[0].FROM">
+                    </tip-date-field>
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateSkillExpiresTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:1')" />
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field
+                        class-name="form-control"
+                        class="margin-btn-rows"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        [showMessageInModal]="true"
+                        [readOnly]="screenIsViewOnly"
+                        [(value)]="record.dateSkillExpiresTo"
+                        [elementTitle]="vari[0].TO">
+                    </tip-date-field>
                     </div>
                 </div>
             </fieldset>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 0" class="form-control" name="none" autocomplete="off" ng-model="vm.record.loginId" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:2')" />
-                    <span ng-if="vm.domain.tmPwadmin.personnelAccess != 0" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].LOGIN_ID}}">{{vari[0].LOGIN_ID}}</label>
+                    <input type="text" [disabled] = "screenIsViewOnly || domain.tmPwadmin?.personnelAccess == 0" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.loginId" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:2')" />
+                    <span *ngIf="domain.tmPwadmin?.personnelAccess != 0" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}">{{vm.vari[0].PERSONNEL_ID}}</label>
-                    <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" name="none" autocomplete="off" ng-model="vm.record.personnelId" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:3')" /> 
-                    <span ng-click="vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_ID}}">{{vari[0].PERSONNEL_ID}}</label>
+                    <input type="text" [disabled] = "screenIsViewOnly" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.personnelId" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:3')" /> 
+                    <span (click)="openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control"  ng-model="vm.record.firstName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:4')" />
+                    <label class="wrap-lablel" attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
+                    <input type="text"  [disabled] = "screenIsViewOnly" class="form-control"  [(ngModel)]="record.firstName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:4')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control"  ng-model="vm.record.lastName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:5')" />
+                    <label class="wrap-lablel" attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
+                    <input type="text"  [disabled] = "screenIsViewOnly" class="form-control"  [(ngModel)]="record.lastName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:5')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 1"
-                           ng-model="vm.record.departmentNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:6')" />
+                    <label class="wrap-lablel" attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
+                    <input type="text" class="form-control" [disabled] = "screenIsViewOnly || domain.tmPwadmin?.personnelAccess == 1"
+                           [(ngModel)]="record.departmentNumber" autocomplete="off" (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:6')" />
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR}}">{{vm.vari[0].SUPERVISOR}}</label>
-                    <input type="text" class="form-control"  ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.supervisor" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:7')" />
-                    <span ng-click="vm.openSupervisorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SUPERVISOR}}">{{vari[0].SUPERVISOR}}</label>
+                    <input type="text" class="form-control"  [disabled] = "screenIsViewOnly" [(ngModel)]="record.supervisor" autocomplete="off" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:7')" />
+                    <span (click)="openSupervisorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.skillLevel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:8')" />
-                    <span ng-click="vm.openSkillFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SKILL_LEVEL}}">{{vari[0].SKILL_LEVEL}}</label>
+                    <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.skillLevel" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:8')" />
+                    <span (click)="openSkillFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -82,54 +101,72 @@
         </div>
         <div class="col-md-6 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_EXTENDED}}">{{vm.vari[0].DATE_EXTENDED}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_EXTENDED}}">{{vari[0].DATE_EXTENDED}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateExtendedFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:9')" />
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field
+                        class-name="form-control"
+                        class="margin-btn-rows"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        [showMessageInModal]="true"
+                        [readOnly]="screenIsViewOnly"
+                        [(value)]="record.dateExtendedFrom"
+                        [elementTitle]="vari[0].FROM">
+                    </tip-date-field>
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.dateExtendedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:10')" />
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field
+                        class-name="form-control"
+                        class="margin-btn-rows"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        [showMessageInModal]="true"
+                        [readOnly]="screenIsViewOnly"
+                        [(value)]="record.dateExtendedTo"
+                        [elementTitle]="vari[0].TO">
+                    </tip-date-field>
                     </div>
                 </div>
             </fieldset>
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="loginId" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:11')" />
-                                        <label>{{vm.vari[0].LOGIN_ID }}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="loginId" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:11')" />
+                                        <label>{{vari[0].LOGIN_ID }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="supervisor" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:12')" />
-                                        <label>{{vm.vari[0].SUPERVISOR }}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="supervisor" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:12')" />
+                                        <label>{{vari[0].SUPERVISOR }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="department" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:13')" />
-                                        <label>{{vm.vari[0].DEPARTMENT }}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="department" (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:13')" />
+                                        <label>{{vari[0].DEPARTMENT }}</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="skillLevel" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:14')" />
-                                        <label>{{vm.vari[0].SKILL_LEVEL }}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="skillLevel" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:14')" />
+                                        <label>{{vari[0].SKILL_LEVEL }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="personnelId" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:15')" />
-                                        <label>{{vm.vari[0].PERSONNEL_ID }}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="personnelId" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:15')" />
+                                        <label>{{vari[0].PERSONNEL_ID }}</label>
                                     </div>
                                 </div>
                             </div>
@@ -137,37 +174,23 @@
                     </fieldset>
                 </div>
             </div>
-<!--            <div class="row" style="margin-top: 10px;">-->
-<!--                <div class="col-md-12">-->
-<!--                    <div class="row">-->
-<!--                        <div class="col-md-12">-->
-<!--                            <input type="checkbox" ng-disabled = "vm.screenIsViewOnly || vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" ng-model="vm.record.showSqlQuery"-->
-<!--                                   ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_REPORT, 'Show_SQL_Query', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:23')"/>-->
-<!--                            <label>{{vm.vari[0].SHOW_SQL_QUERY_REPORT}}</label>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
         </div>
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal" id="warningSkillsExpirationReport" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-download-file [vari]="vari"></tip-download-file>
 
 <!-- Find Form -->
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelidfindform>
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tip-skill-level-find-form 
+    [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="skillLevelFindFormGridClickOK($event)"> 
+</tip-skill-level-find-form>
+
+<tip-personnel-id-find-form 
+    [lang]="vari[0]" (onOkClicked)="personnelIdFindFormGridClickOK($event)"> 
+</tip-personnel-id-find-form>
+
+<tip-login-id-find-form 
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"> 
+</tip-login-id-find-form>
+
 
