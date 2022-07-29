@@ -46,6 +46,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
 
     setElement ( element, header ) {
         this.zoomElement = element;
+        this.setEditorConfig();
         this.header = header;
         this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
@@ -67,6 +68,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 }
             });
         }
+        editorConfig.disabled = this.zoomElement?.isReadOnly;
         setHtmlConfigToComponent(this.zoomMemoHtmlEditorComponent, editorConfig);
     }
 
@@ -94,7 +96,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 }
 
-interface ZoomElementDataType extends TipQaUiElement {
+export interface ZoomElementDataType extends TipQaUiElement {
     textValue?: string;
 }
 // {
