@@ -41,6 +41,7 @@ import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAudit
 import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
+import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 
 
 @NgModule({
@@ -86,6 +87,7 @@ import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstP
     DmCategoryModule,
     ApqTypeModule,
     FirstPassYieldModule,
+    IpFaiModule,
   ],
   entryComponents: []
 })
