@@ -62,12 +62,12 @@ export interface ApqType extends DomainBase, BaseInterface {
     programValidate?: string;
     ownerValidate?: string;
     businessUnit?: string;
-    dateModified?: string;
+    dateModified?: string | Date;
     whoModified?: string;
     typeOrder?: number;
     autoAssignAuthorWa?: string;
     autoAssignAuthorWcl?: string;
     useEmailForApq?: string;
     scheduleAutomation?: string;
-    nextRunDate?: string;
+    nextRunDate?: string | Date;
 }
