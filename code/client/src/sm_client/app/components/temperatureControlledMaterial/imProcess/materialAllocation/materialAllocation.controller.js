@@ -585,20 +585,11 @@ class MaterialAllocationController extends ComponentController {
 
     openMaterialExpirationWarningMessageForSAMLUser(warningMessage, materialAllocation) {
         let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers'));
-        console.log("overriddenFor " + window.localStorage.getItem('overriddenFor'));
-        console.log("Localsotage data " + JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')));
         let override = false;
         let overrideComments = null;
         let inventoruItemNumberFromOverride;
-        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0) {
-            console.log("length > 0 " );
-        }
-        console.log("tempInventoryGridData inventoryItemNumber " + this.tempInventoryGridData.inventoryItemNumber);
         if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData) {
             for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
-                console.log("Inside for loop " );
-                console.log("for loop tempInventoryGridData inventoryItemNumber " + this.tempInventoryGridData.inventoryItemNumber);
-                console.log("tempInventoryGridData inventoryItemNumber " + storedOverrideInventoryNumber[i].inventoryItemNumber);
                 if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData.inventoryItemNumber) {
                     override = true;
                     console.log("override:  " + override);
@@ -609,7 +600,6 @@ class MaterialAllocationController extends ComponentController {
                 }
             }
         }
-        console.log("overrideComments " + overrideComments);
         if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData
          && this.tempInventoryGridData.inventoryItemNumber == inventoruItemNumberFromOverride && overrideComments) {
             saveAttachmentBars([this.resultsAttachSettings]).then(() => {
