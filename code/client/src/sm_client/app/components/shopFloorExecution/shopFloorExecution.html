@@ -789,7 +789,7 @@
                                             <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
                                         </div>
                                 </div>
-                                <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
+                                <div class="row margin-btn-rows" ng-if="element.elementType === 'customDataCalculation'" ng-show="element.elementType === 'customDataCalculation'" >
                                         <div class='col-xs-12 margin-btn-rows' style="height: 400px">
                                                 <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
                                                 gridconfig="vm.customDataCalcGridConfig"
@@ -811,7 +811,7 @@
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
                                         </div>
                                     </div>
-                                    <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
+                                    <div class="row margin-btn-rows" ng-if="element.elementType === 'timeControlled'" ng-show="element.elementType === 'timeControlled'">
                                         <label style="padding-left: 15px;">{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                         <div class='col-xs-12 text-right'>
                                             <div class="col-md-5 text-left" style="padding-left: 0px">
