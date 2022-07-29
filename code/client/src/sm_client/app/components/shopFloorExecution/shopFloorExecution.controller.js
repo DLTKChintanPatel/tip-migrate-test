@@ -2291,7 +2291,7 @@ class ShopFloorExecutionController extends ComponentController {
             // clear localstorage
             window.localStorage.removeItem('sfeMatAllocationItemNumbers');
             window.localStorage.removeItem('whoApproved');
-    }
+        }
     }
 
     performOverride() {
@@ -12518,6 +12518,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearTransactionPromptField();
+        this.clearLocalStorageTransactMaterial();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -20720,6 +20721,11 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.updateActionItemLockStatus(0, false);
         }
+    }
+
+    clearLocalStorageTransactMaterial() {
+        window.localStorage.removeItem('sfeMatAllocationItemNumbers');
+        window.localStorage.removeItem('whoApproved');
     }
 
     clearLocalStorage () {
