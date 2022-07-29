@@ -1,4 +1,4 @@
-// LINT_TAG 17134168F131999FBD95A2800A0948DB4CBEA4E2658F684E8F168BCCBF18B08D
+// LINT_TAG 56B9980E85D117ABFEDB09B02542630390A21C9FB14549FCC5E4BD1D605E563
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -66,11 +66,8 @@ import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
-import './codeMaintenance/dmCategory/dmCategory';
-import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
+// import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
-import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
@@ -96,7 +93,6 @@ import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
 import './codeMaintenance/commonCalibration/commonCalibration';
-import './receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 import './ipInspectAdministration/ipGlobalParams/ipGlobalParams';
@@ -131,7 +127,6 @@ import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
-import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -171,9 +166,8 @@ import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
-import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+// import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
-import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
@@ -251,7 +245,6 @@ export default angular.module('app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
-    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
@@ -262,10 +255,8 @@ export default angular.module('app.components', [
     'acworkday',
     'app.receivinginspection',
     'app.riskmanagement',
-    'app.amaudittypetocommonrelation',
+    // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
-    'app.amprocesstocommonrelation',
-    'app.ampartgrouptocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
@@ -277,7 +268,6 @@ export default angular.module('app.components', [
     'app.ricommoncriteria',
     'app.ridefaultcriteria',
     'app.rispecificcriteria',
-    'app.rimaintainlocbyinspection',
     // 'app.riprioritybyinspection',
     'app.riwarning',
     //riPriorityByPartNumber.name,
@@ -373,9 +363,8 @@ export default angular.module('app.components', [
     testInspection.name,
     // 'app.advproductquality',
     apqNotificationTemplate.name,
-    apqType.name,
+    // apqType.name,
     aqpReports.name,
-    apqProcessReportType.name,
     // apqEscalation.name,
     ipSkipLot.name,
     'app.riskmanagement',

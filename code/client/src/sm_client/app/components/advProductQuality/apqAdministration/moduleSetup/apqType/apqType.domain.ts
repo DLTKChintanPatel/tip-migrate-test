@@ -5,6 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
 import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 
 export type ApqTypeDomainEventTypes = 
     'APQ_TYPE_RECORD_CHANGED' |
@@ -16,7 +17,7 @@ export type ApqTypeDomainEventTypes =
   })
 export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, any> implements DomainInterface {
     dataToConvert: string[];
-    localizationService: any;
+    localizationService: any;   // To Do with Ui Config
     saveDataWarningModalActive: boolean;
     recordEdited: boolean;
     newRecord: boolean;
@@ -27,13 +28,13 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     isCommentsUpdated: boolean;
     comments: string
     currentRecordIndex: number;
-    currentSelectedRecord: ApqType;
-    currentSelectedRecordOriginalData: ApqType;
+    currentSelectedRecord: ApqType | ApqTypeHist;
+    currentSelectedRecordOriginalData: ApqType | ApqTypeHist;
     apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
     apqTypeGridData: ApqType[] | ApqTypeHist[];
     apqTypeGridResults: ApqType[] | ApqTypeHist[];
     savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: ApqType;
+    savedCurrentSelectedRecord: ApqType | ApqTypeHist;
     savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
     savedApqTypeGridData: ApqType[] | ApqTypeHist[];
     savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
@@ -42,6 +43,9 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     timeOfDayWarn: boolean;
     allAttachmentBarSettings: any[];
     businessUnit: string;
+    gridSettings: any;
+    dataGrid: any;
+    apqTypeGridDataSource: TipGridDataSource<any>;
 
     constructor () {
         super();
@@ -102,6 +106,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
         this.comments = "";
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
+        this.currentSelectedRecordOriginalData = {};
         this.apqTypeGridOriginalData = [];
         this.apqTypeGridData = [];
         this.apqTypeGridResults = [];
@@ -125,9 +130,46 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     }
 
     createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.apqTypeGridData.slice(),
-            "paginate": false
-        });
+        this.apqTypeGridDataSource.refreshMapSource();
+    }
+
+    getOriginalGridData() {
+        return this.apqTypeGridData;
+    }
+
+    getCurrentApqTypeGridResults() {
+        return this.apqTypeGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecordOriginalData;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRecordIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: any[]) {
+        this.apqTypeGridData = originalGridData;
+    }
+
+    setCurrentApqTypeGridResults(currentApqTypeGridResults: any[]) {
+        this.apqTypeGridResults = currentApqTypeGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: any) {
+        this.currentSelectedRecordOriginalData = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRecordIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
 }

@@ -70,5 +70,5 @@ export interface ApqTypeHist extends DomainBase, BaseInterface {
     useEmailForApq?: string;
     apqTypeHistPk?: number;
     scheduleAutomation?: string;
-    nextRunDate?: string;
+    nextRunDate?: string | Date;
 }

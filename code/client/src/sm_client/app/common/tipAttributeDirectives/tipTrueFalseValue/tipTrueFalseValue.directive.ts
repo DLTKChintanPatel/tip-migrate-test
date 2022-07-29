@@ -48,5 +48,7 @@ import {
   
     registerOnTouched(fn: any): void {}
   
-    setDisabledState?(isDisabled: boolean): void {}
+    setDisabledState?(isDisabled: boolean): void {
+      this.renderer.setProperty(this.elementRef.nativeElement, 'disabled', isDisabled);
+    }
   }

@@ -31,8 +31,18 @@ import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
+import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { AccessControlModule } from "./accessControl/accessControl.module";
+import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
+import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
+import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
+import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
+import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
+import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
+
 
 
 @NgModule({
@@ -41,6 +51,7 @@ import { CaReportsActionPendingModule } from "./correctiveAction/caAdministratio
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
+    AccessControlModule,
     NonconformanceModule,
     AuditAdministrationModule,
     GtConsumablesModule,
@@ -68,8 +79,17 @@ import { CaReportsActionPendingModule } from "./correctiveAction/caAdministratio
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    PartGroupToCommonCritModule,
+    ApqProcessReportTypeModule,
+    AmProcessToCommonRelationModule,
+    RiMaintainLocByInspectionModule,
+    AmAuditTypeToCommonRelationModule,
+    ProjectToPlanApprovalRelationModule,
+    DmCategoryModule,
+    ApqTypeModule,
     CorrectiveActionModule,
     CaReportsActionPendingModule,
+
   ],
   entryComponents: []
 })

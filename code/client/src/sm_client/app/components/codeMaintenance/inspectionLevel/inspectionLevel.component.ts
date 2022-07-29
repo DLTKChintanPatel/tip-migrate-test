@@ -1,0 +1,94 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+
+import {UIRouter} from '@uirouter/angular';
+import {InspectionLevelService} from './inspectionLevel.service';
+import {InspectionLevelDomain} from './inspectionLevel.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelUpdateRequestDTO.model';
+
+@Component({
+	selector: 'inspection-level',
+    templateUrl: './inspectionLevel.html'
+  })
+export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
+    inspectionLevelService: InspectionLevelService;
+    dataService: DataService;
+    vari: any[];
+    domain: InspectionLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(inspectionLevelService: InspectionLevelService, dataService: DataService,
+        inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("inspectionLevel", dataService, uiRouter, inspectionLevelDomain, tipSharedService);
+
+        this.domain = inspectionLevelDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.inspectionLevelService = inspectionLevelService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].INSPECTION_LEVEL);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateSelectedRecord(false);
+    }
+            
+
+    // Defaulting to use as a delete as this component does not have active/inactive records.
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+        if (this.domain.currentSelectedRecord.tipDefault == 'T') {
+            this.warningMessage = this.getVariMessage('CANNOT_DELETE_A_TIP_DEFAULT_INSPECTION_LEVEL');
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let params : InspectionLevelUpdateRequestDTO = {
+            inspectionLevel: {
+                ...this.domain.currentSelectedRecord,
+            },
+            businessUnit: this.userData.businessUnit,
+            isNew:        false,
+            isDeleting:   true
+        };
+
+        this.inspectionLevelService.saveOrUpdateRecord(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.headerButtonRowComponent.removeFromGrid();
+                this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+}

@@ -1,50 +1,76 @@
-<div role="tabpanel" class="tab-pane active" id="tab_audit_list">
-    <div id="" class="white-bk">
-        <div class="row ">
-            <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly || vm.relationDataEdited" ng-click="vm.openCommonCritQueryModal() || (vm.userData.businessUnit != vm.domain.currentPartGroupData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
-            </div>
-            <div class="col-md-4">
-                <div class="pull-right">
-                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.getCurrentPartGroupData() || vm.relationDataEdited || vm.isScreenReadOnly) || (vm.userData.businessUnit != vm.domain.currentPartGroupData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
-                        ng-click="vm.addPartGroupCommonCrit()">
-                        <i class="glyphicon glyphicon-plus noMargin"></i>
-                    </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.getCurrentPartGroupData() || vm.relationDataEdited  || vm.isScreenReadOnly) || (vm.userData.businessUnit != vm.currentSelectedRecord.businessUnit)"
-                        ng-click="vm.openDeleteConfirmationModal()">
-                        <i class="glyphicon glyphicon-minus noMargin"></i>
-                    </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"
-                        ng-click="vm.saveAMPartGroupToCommonCritData()">
-                        <i class="glyphicon glyphicon-ok noMargin"></i>
-                    </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"
-                        ng-click="vm.rowCancelChanges()">
-                        <i class="glyphicon glyphicon-remove noMargin"></i>
-                    </button>
+<!-- --ignore-html-conversion -->
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.currentSelectedRecord" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active" id="tab_audit_list">
+        <div id="" class="white-bk">
+            <div class="row ">
+                <div class="col-md-8 col-xs-12">
+                    <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="!domain.currentSelectedRecord || domain.isViewOnly() || relationDataEdited || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                </div>
+                <div class="col-md-4">
+                    <div class="pull-right">
+                        <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
+                            (click)="addPartGroupCommonCrit()">
+                            <i class="glyphicon glyphicon-plus noMargin"></i>
+                        </button>
+                        <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != domain.currentSelectedRecord.businessUnit)"
+                            (click)="openDeleteConfirmationModal()">
+                            <i class="glyphicon glyphicon-minus noMargin"></i>
+                        </button>
+                        <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                            (click)="saveAMPartGroupToCommonCritData()">
+                            <i class="glyphicon glyphicon-ok noMargin"></i>
+                        </button>
+                        <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                            (click)="rowCancelChanges()">
+                            <i class="glyphicon glyphicon-remove noMargin"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="row margin-btn-rows">
-            <div class="col-sm-12">
-                <tipgrid gridcontainer="vm.amPartGroupToCommonCritListGridContainer" gridconfig="vm.amPartGroupToCommonCritListGridConfig" results="vm.amPartGroupToCommonCritListGridData"></tipgrid>
+    </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="partGuoupToCommCritRelationGridContainer"
+                    [gridConfig]="partGuoupToCommCritRelationGridConfig"
+                    [results]="amPartGroupToCommonCritListGridData"
+                    [stateGenericName]="partGuoupToCommCritRelationGridGenericName"
+                    [gridHelper]="partGuoupToCommCritRelationGridHelper"
+                    [templates]="[
+                        {templateName: 'commCritViewTemplate', template: commCritViewTemplate},
+                        {templateName: 'commCritEditTemplate', template: commCritEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
-    </div>
-</div>
 
-<!-- General warning model -->
-<div class="modal" id="partGroupCritWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
-            </div>
+    
+    <ng-template #commCritViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openCommonCritGridFindForm(options.rowIndex)">
+            </i>
         </div>
-    </div>
-</div>
+    </ng-template>
+    
+    <ng-template #commCritEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.critCode" [maxLength]="60" (onValueChanged)="onCommCritValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openCommonCritGridFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+</tip-code-maintenance-form-view>
 
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
+

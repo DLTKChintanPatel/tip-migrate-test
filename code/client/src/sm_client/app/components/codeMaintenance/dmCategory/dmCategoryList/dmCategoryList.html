@@ -1,13 +1,3 @@
-<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    <tipgrid 
-        gridcontainer="vm.gridParameters.containerName" 
-        gridconfig="vm.gridParameters.gridConfig" 
-        stategenericname="vm.gridParameters.stateGenericName"
-        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridParameters.containerName]"
-        lang="vm.gridParameters.lang"
-        securitygroups="vm.gridParameters.securityGroups" 
-        savestate="vm.gridParameters.savestate" 
-        deletestate="vm.gridParameters.deletestate"
-        pagescope="vm", 
-        results="vm.domain.gridData">
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

@@ -101,12 +101,15 @@ import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
 import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
 import { AmEscalationModule } from "./amEscalation/amEscalation.module";
+import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module";
+import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
 
 
 @NgModule({
   imports: [
     BrowserModule,
     MachineCodeModule,
+    InspectionLevelModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
     ActionModule,
@@ -205,6 +208,7 @@ import { AmEscalationModule } from "./amEscalation/amEscalation.module";
     InventoryStatusModule,
     SampleAdjustModule,
     DmVoidDocumentModule,
+    SampleMethodModule,
   ],
   entryComponents: []
 })
