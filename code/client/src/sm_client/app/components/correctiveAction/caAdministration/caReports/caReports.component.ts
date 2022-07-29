@@ -51,14 +51,6 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         this.domain.reportTypeSelectionModal = this.downloadCommentsModel;
     }
 
-    getDownloadOptions() {
-        let options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
-        ];
-        return options;
-    }
-
     closeDownloadWarningModal() {
         ($(this.downloadCommentsModel.nativeElement) as any).modal('hide');
     }
