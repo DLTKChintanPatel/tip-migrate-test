@@ -31,7 +31,8 @@ import { FactoryToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.module";
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
-import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
+import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
+import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 
 
 @NgModule({
@@ -67,6 +68,8 @@ import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projec
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
+    CorrectiveActionModule,
+    CaReportsActionPendingModule,
   ],
   entryComponents: []
 })

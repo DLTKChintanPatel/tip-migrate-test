@@ -1,46 +1,31 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <ui-view></ui-view>
 </div>
-
-<!-- Download model -->
-<div class="modal" id="downloadCommentsModel" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
+<div #downloadCommentsModel id="downloadCommentsModel" class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="container" role="document" style="margin-top: 160px;">
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vm.vari[0].Export_Report}}</div>
+                    <div class="modal-title text-center">{{vari[0].Export_Report}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="col-sm-6">
-                            <select ng-model="vm.domain.reportType" style="height:inherit" style="height:200px" class="form-control" ng-options="obj.text for obj in vm.getDownloadOptions() track by obj.value"></select>
+                            <select [(ngModel)]="domain.reportType" style="height:inherit" class="form-control">
+                                <option value="PDF" selected>PDF File</option>
+                                <option value="EXCEL">Excel File</option>
+                            </select>
                         </div>
                     </div>
                     <div style="margin-top:10px; float:right" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-default" data-dismiss="modal"
-                                ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
-                            <a   class="btn btn-primary" ng-click="vm.downloadReport()"
-                                ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                            <a   class="btn btn-default" (click)="closeDownloadWarningModal()">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-primary" (click)="downloadReport()">{{vari[0].OK}}</a>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="warningModalCaReports" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
