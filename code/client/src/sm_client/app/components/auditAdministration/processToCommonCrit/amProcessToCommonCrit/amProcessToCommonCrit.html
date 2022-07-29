@@ -1,26 +1,26 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_commodity_list">
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly || vm.relationDataEdited || (vm.userData.businessUnit != vm.domain.currentProcessCodeData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()" (click)="openCommonCritFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.getCurrentProcessCodeData() || vm.relationDataEdited || vm.isScreenReadOnly) || (vm.userData.businessUnit != vm.domain.currentProcessCodeData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)"
-                        ng-click="vm.addProcessToCommonCrit()">
+                    <button class="btn" [disabled]="disabledCreateRelation()" (click)="addProcessToCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}"
-                        ng-disabled="(!vm.domain.getCurrentProcessCodeData() || vm.relationDataEdited || vm.isScreenReadOnly || vm.amProcessToCommonCritListGridData.length == 0) || (vm.userData.businessUnit != vm.currentSelectedRecord.businessUnit)"
-                        ng-click="vm.openDeleteConfirmationModal()">
+                    <button class="btn"
+                            [disabled]="disabledDeleteRelation()"
+                            (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"
-                        ng-click="vm.saveProcessToCommonCritData()">
+                    <button class="btn" [disabled]="disableSaveCancelRelation()"
+                            (click)="saveProcessToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"
-                        ng-click="vm.rowCancelChanges()">
+                    <button class="btn" [disabled]="disableSaveCancelRelation()"
+                            (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
                 </div>
@@ -28,24 +28,44 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-12">
-                <tipgrid gridcontainer="vm.amProcessToCommonCritListGridContainer" gridconfig="vm.amProcessToCommonCritListGridConfig" results="vm.amProcessToCommonCritListGridData"></tipgrid>
-            </div>
-        </div>
-    </div>
-</div>
-    
-<!-- General warning model -->
-<div class="modal" id="processCodeCritWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+                <tip-grid-angular
+                        [gridContainer]="amProcessToCommonCritListGridContainer"
+                        [gridConfig]="amProcessToCommonCritGridConfig"
+                        [results]="amProcessToCommonCritListGridData"
+                        [stateGenericName]="amProcessToCommonCritListGridGenericName"
+                        [gridHelper]="amProcessToCommonCritGridHelper"
+                        [templates]="[
+                            {templateName: 'commonCriteriaViewTemplate', template: commonCriteriaViewTemplate},
+                            {templateName: 'commonCriteriaEditTemplate', template: commonCriteriaEditTemplate},
+                        ]"
+                        [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
     </div>
 </div>
 
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
+<ng-template #commonCriteriaViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)"
+           class="fa fa-ellipsis-v absolute-icon-middle-right"
+           (click)="openCommonCritGridFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #commonCriteriaEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.critCode" [maxLength]="60" (onValueChanged)="onCritCodeValueChanged($event)"
+                     [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)"
+           class="fa fa-ellipsis-v absolute-icon-middle-right"
+           (click)="openCommonCritGridFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<!--Find Forms-->
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOk($event)"></tip-common-criteria-find-form>

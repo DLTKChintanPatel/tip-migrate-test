@@ -33,6 +33,13 @@ import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
 import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { AccessControlModule } from "./accessControl/accessControl.module";
+import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
+import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
+import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
+import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
+import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
+import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 
 
 @NgModule({
@@ -41,6 +48,7 @@ import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCo
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
+    AccessControlModule,
     NonconformanceModule,
     AuditAdministrationModule,
     GtConsumablesModule,
@@ -69,6 +77,13 @@ import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCo
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
     PartGroupToCommonCritModule,
+    ApqProcessReportTypeModule,
+    AmProcessToCommonRelationModule,
+    RiMaintainLocByInspectionModule,
+    AmAuditTypeToCommonRelationModule,
+    ProjectToPlanApprovalRelationModule,
+    DmCategoryModule,
+    ApqTypeModule,
   ],
   entryComponents: []
 })

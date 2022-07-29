@@ -14,6 +14,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MACHINE_CODE_GRID_CONTAINER = "machineCodeGridContainer",
   MACHINE_CODE_GRID_GENERIC_NAME = "machineCodeGridGenericName",
 
+  // AC > Transaction Log
+  TRANSACTION_LOG_GRID_CONTAINER = "transactionLogGridContainer",
+  TRANSACTION_LOG_GRID_GENERIC_NAME = "transactionLogGridGenericName",
+
   // MD > Action
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
@@ -526,7 +530,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER = "programToPlanApprovalGridContainer",
   PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "programToPlanApprovalGridGenericName",
 
-
   // AM  > Part Group to Common Criteria
   PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'amPartGroupListGridContainer',
   PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amPartGroupListGridGenericName',
@@ -538,6 +541,32 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // MD > Sample method
   SAMPLE_METHOD_GRID_CONTAINER='sampleMethodCodeMaintenanceGridContainer',
   SAMPLE_METHOD_GRID_GENERIC_NAME='sampleMethodCodeMaintenanceGridGenericName',
+
+  // RI Maintain Location by Inspection
+  RI_MAINTAIN_LOC_BY_INSPECTION_GRID_CONTAINER = "riLocationByInspectionGridContainer",
+  RI_MAINTAIN_LOC_BY_INSPECTION_GRID_GENERIC_NAME = "riLocationByInspectionGenericName",
+
+  //APQ Process Report Type
+  APQ_PROCESS_REPORT_TYPE_GRID_CONTAINER = "apqProcessReportTypeListGridContainer",
+  APQ_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName",
+
+  // AM > Process to Common Relation
+  PROCESS_TO_COMMON_RELATION_GRID_CONTAINER = "amProcessCodeListGridContainer",
+  PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME = "amProcessCodeListGridGenericName",
+  AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_CONTAINER = "amProcessToCommonCritListGridContainer",
+  AM_PROCESS_TO_COMMON_CRIT_LIST_GRID_GENERIC_NAME = "amProcessToCommonCritListGridGenericName",
+
+  // AM > Audit Type To Common Relation Grid
+  AM_AUDIT_TYPE_LIST_GRID_CONTAINER = 'amAuditTypeListGridContainer',
+  AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME = 'amAuditTypeListGridGenericName',
+  AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER = 'amAuditTypeToCommonCriTGridContainer',
+  AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amAuditTypeToCommonCritGridGenericName', 
+
+  // DM Category grid
+  DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer",
+  DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName",
+  DM_CATEGORY_APPROVAL_GRID_CONTAINER = "dmCategoryApprovalGridContainer",
+  DM_CATEGORY_APPROVAL_GRID_GENERIC_NAME = "dmCategoryApprovalGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

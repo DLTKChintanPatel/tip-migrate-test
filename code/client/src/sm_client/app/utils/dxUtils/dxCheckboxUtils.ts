@@ -1,5 +1,6 @@
 import $log from 'hlog';
 import { isNullOrUndefined } from '../objectUtils';
+import lodash from "lodash";
 
 /**
          * Based on DevExtreme example to handle Tristate Checkbox from
@@ -31,7 +32,8 @@ import { isNullOrUndefined } from '../objectUtils';
  * null if undefined
  */
 export function prepareCheckboxParams(dataSource: any, fieldName: string): string | null {
-  return !isNullOrUndefined(dataSource[fieldName]) 
-  ? (dataSource[fieldName] == true ? "T" : "F") 
+  return !isNullOrUndefined(dataSource[fieldName])
+  ? (lodash.isString(dataSource[fieldName])
+          ? dataSource[fieldName] : (dataSource[fieldName] == true ? "T" : "F") )
   : null
 }

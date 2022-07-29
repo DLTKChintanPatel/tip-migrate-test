@@ -33,14 +33,14 @@
         <div class="row">
             <div class="col-md-12">
                 <label> {{vari[0].APPLIES_TO_RECEIVING_INSPECTION}} </label>
-                <input type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()"  [(ngModel)]="record.samplForRiTrace"
+                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"  [(ngModel)]="record.samplForRiTrace"
                 (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')">
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
                 <label> {{vari[0].APPLIES_TO_INPROCESS_INSPECTION}} </label>
-                <input type="checkbox" (change)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.samplForIpTrace"
+                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.samplForIpTrace"
                 (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')">
             </div>
         </div>
