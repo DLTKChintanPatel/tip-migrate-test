@@ -121,7 +121,6 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('modLinkFrom');
                                 window.localStorage.removeItem('modLinkPk');
                                 window.localStorage.removeItem('supervisorLoginId');
-                                window.localStorage.removeItem('overriddenFor');
                                 window.localStorage.removeItem('validateSuperviseOverride');
                                 window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                                 window.localStorage.removeItem('overConsumptionWarningDetail');
@@ -132,7 +131,6 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
                                 window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
                                 window.localStorage.removeItem('inventoryItemNumberTransactionOut');
-                                window.localStorage.removeItem('sfeMatAllocationItemNumbers');
                                 window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                             }
                             let myuser = userService.validateUser( data.data );

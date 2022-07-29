@@ -673,7 +673,6 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('modLinkFrom');
                             window.localStorage.removeItem('modLinkPk');
                             window.localStorage.removeItem('supervisorLoginId');
-                            window.localStorage.removeItem('overriddenFor');
                             window.localStorage.removeItem('validateSuperviseOverride');
                             window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                             window.localStorage.removeItem('overConsumptionWarningDetail');
@@ -684,7 +683,6 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
                             window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
                             window.localStorage.removeItem('inventoryItemNumberTransactionOut');
-                            window.localStorage.removeItem('sfeMatAllocationItemNumbers');
                             window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
@@ -1440,7 +1438,6 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('modLinkFrom');
                     window.localStorage.removeItem('modLinkPk');
                     window.localStorage.removeItem('supervisorLoginId');
-                    window.localStorage.removeItem('overriddenFor');
                     window.localStorage.removeItem('validateSuperviseOverride');
                     window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                     window.localStorage.removeItem('overConsumptionWarningDetail');
@@ -1451,7 +1448,6 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
                     window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
                     window.localStorage.removeItem('inventoryItemNumberTransactionOut');
-                    window.localStorage.removeItem('sfeMatAllocationItemNumbers');
                     window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;

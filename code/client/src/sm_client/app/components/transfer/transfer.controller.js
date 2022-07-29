@@ -1362,7 +1362,7 @@ class TransferController extends ComponentController {
         window.localStorage.removeItem('modLinkFrom');
         window.localStorage.removeItem('modLinkPk');
         window.localStorage.removeItem('supervisorLoginId');
-        window.localStorage.removeItem('overriddenFor');
+        // window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('businessUnit');
         window.localStorage.removeItem('validateSuperviseOverride');
         window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
