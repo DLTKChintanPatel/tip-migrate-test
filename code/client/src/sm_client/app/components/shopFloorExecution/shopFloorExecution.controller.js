@@ -2289,12 +2289,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.overrideInv = false;
             this.expirationWarningFromMaterialAllocationLoad = false;
         }
-        if (this.userData.samlUser === true) {
-            // clear localstorage
-            window.localStorage.removeItem('sfeMatAllocationItemNumbers');
-            window.localStorage.removeItem('whoApproved');
         }
-    }
 
     performOverride() {
         let self = this;
@@ -8563,10 +8558,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     openMaterialExpirationWarningMessageForSAMLUser(expireWarning, inventory) {
         let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('sfeMatAllocationItemNumbers'));
+        console.log ("overriddenFor" + window.localStorage.getItem('overriddenFor'));
         let override = false;
         let overrideComments = null;
         let inventoryItemNumberFromOverride;
         if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData) {
+            console.log ("storedOverrideInventoryNumber found");
             for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
                 if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData.inventoryItemNumber) {
                     override = true;
@@ -12528,7 +12525,6 @@ class ShopFloorExecutionController extends ComponentController {
             this.cancelRecordTraceability();
         }
         this.clearTransactionPromptField();
-        this.clearLocalStorageTransactMaterial();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -13914,12 +13910,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
         this.customeElementDataUpdated();
         this.currentElement.disableStartTime = false;
-        if (this.userData.samlUser === true) {
-            console.log("Reset localstorage");
-            window.localStorage.removeItem('sfeMatAllocationItemNumbers');
-            window.localStorage.removeItem('whoApproved');
         }
-    }
 
     openSelectSerialModal(groupManagementInfo) {
         this.domain.serialNumbers = [];
@@ -20743,14 +20734,8 @@ class ShopFloorExecutionController extends ComponentController {
         return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
     }
 
-    clearLocalStorageTransactMaterial() {
-        window.localStorage.removeItem('sfeMatAllocationItemNumbers');
-        window.localStorage.removeItem('whoApproved');
-    }
-
     clearLocalStorage () {
         window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
-        window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('whoApproved');
     }
 }
