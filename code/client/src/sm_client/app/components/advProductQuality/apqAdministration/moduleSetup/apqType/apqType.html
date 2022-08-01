@@ -1,64 +1,65 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
             <div class="col-md-8 col-sm-8">
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].APQ_TYPE}}</label>
+                        <label>{{vari[0].APQ_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APQ_TYPE, 'APQ_Type')" />
+                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APQ_TYPE, 'APQ_Type')" />
+                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APQ_TYPE, 'APQ_Type')" />
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label>{{vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" />
+                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit')" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].REVISION}}</label>
+                        <label>{{vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision')" />
+                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISION, 'Revision')" />
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                        <label>{{vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By')" />
+                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By')" />
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                        <label>{{vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
+                        <input type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-default" ng-hide="vm.domain.showHistory" ng-disabled="vm.domain.relationDataEdited || vm.domain.recordEdited" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
-                        <button class="btn btn-primary" ng-hide="!vm.domain.showHistory || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].CURRENT}}" ng-click="vm.toggleHistory()">{{vm.vari[0].CURRENT}}</button>
+                        <button class="btn btn-default" *ngIf="!domain.showHistory" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                        <button class="btn btn-primary" *ngIf="!(!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.relationDataEdited || vm.userData.menuAccessMap.APQfrmApqType1080.accessType != 'E'  || vm.domain.showHistory" ng-click="vm.createNewApqType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || vm.domain.apqTypeGridResults.length == 0 || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>        
+                <button class="btn" title="Beginning" [disabled]="isPrevRecordEnabled()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="isPrevRecordEnabled()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="isNextRecordEnabled()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="isNextRecordEnabled()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || userData.menuAccessMap.APQfrmApqType1080.accessType != 'E'  || domain.showHistory" (click)="createNewApqType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory || domain.apqTypeGridResults.length == 0 || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" *ngIf="!(domain.currentSelectedRecord.rstatus == 'I')" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>        
             </div>
         </div>
     </div>
@@ -66,42 +67,42 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_apq_type_list" ng-attr-title="{{vm.domain.showHistory ? vm.vari[0].HISTORY : vm.vari[0].APQ_TYPE_LIST}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypelist" aria-controls="tab_disposition" role="tab">
-                    {{vm.domain.showHistory ? vm.vari[0].HISTORY : vm.vari[0].APQ_TYPE_LIST}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_apq_type_list" attr.title="{{(domain.showHistory ? vari[0].HISTORY : vari[0].APQ_TYPE_LIST)}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypelist" aria-controls="tab_disposition" role="tab">
+                    {{domain.showHistory ? vari[0].HISTORY : vari[0].APQ_TYPE_LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypeactivation" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].ACTIVATION}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypeactivation" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_void_revision_reassignment" ng-attr-title="{{vm.vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="{'active': 'app.apqtype.apqtyperelations.**'}">
-                <a id="nav_tab_apq_type_relations" ng-attr-title="{{vm.vari[0].APQ_TYPE_RELATIONS}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtyperelations.apqtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].APQ_TYPE_RELATIONS}}
+            <!-- <li role="presentation" uiSrefActive="{'active': 'app.apqtype.apqtyperelations.**'}">
+                <a id="nav_tab_apq_type_relations" attr.title="{{vari[0].APQ_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtyperelations.apqtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].APQ_TYPE_RELATIONS}}
+                </a>
+            </li> -->
+            <li role="presentation" uiSrefActive="{'active': 'app.apqtype.apqtypenotifications.**'}">
+                <a id="nav_tab_apq_notifications" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypenotifications.apqnotification" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="{'active': 'app.apqtype.apqtypenotifications.**'}">
-                <a id="nav_tab_apq_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypenotifications.apqnotification" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].NOTIFICATIONS}}
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_apq_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypecomments" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_apq_type_comments" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypecomments" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].COMMENTS}}
+            <!-- <li role="presentation" uiSrefActive="{'active': 'app.apqtype.apqtypeuiconfig.**'}">
+                <a id="nav_tab_apq_type_uiConfiguration" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
+                    uiSref="app.apqtype.apqtypeuiconfig.apqidentification" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].UI_CONFIG}}
                 </a>
-            </li>
-            <li role="presentation" ui-sref-active="{'active': 'app.apqtype.apqtypeuiconfig.**'}">
-                <a id="nav_tab_apq_type_uiConfiguration" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
-                    ui-sref="app.apqtype.apqtypeuiconfig.apqidentification" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].UI_CONFIG}}
-                </a>
-            </li>
+            </li> -->
         </ul>
         <ui-view></ui-view>
     </div>

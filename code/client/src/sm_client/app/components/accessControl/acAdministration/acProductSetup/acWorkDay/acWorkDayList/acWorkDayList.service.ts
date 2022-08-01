@@ -1,0 +1,48 @@
+// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
+'use strict';
+import { map } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
+import { DateRangeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateRangeRequestDTO.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+
+export class AcWorkDayListService {
+  angularDataService: AngularDataService;
+    constructor(angularDataService: AngularDataService) {
+      this.angularDataService = angularDataService;
+    }
+
+    getListGridColumns(lang: Map<string, string>) {
+        // Add grid columns here
+        let columns : Array<TipGridColumn> = [
+          {
+              alignment: 'center',
+              dataField: 'calendarDate',
+              dataType: 'date',
+              caption:   lang['DATE_CALENDAR']
+          },
+          {
+              alignment: 'center',
+              dataField: 'workDay',
+              caption:   lang['WORK_DAY']
+          },
+          {
+              alignment: 'center',
+              dataField: 'businessUnit',
+              caption:   lang['BUSINESS_UNIT']
+          }
+      ];
+        return columns;
+    }
+
+    getAcWorkDays(params: DateRangeRequestDTO) {
+      return this.angularDataService.getAcWorkDays(params).pipe(
+        map(response => response.body)
+      );
+    }
+}
+

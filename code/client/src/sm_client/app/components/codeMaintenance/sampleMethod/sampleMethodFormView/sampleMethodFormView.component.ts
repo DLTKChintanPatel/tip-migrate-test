@@ -71,8 +71,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
         let params : SampleMethodUpdateRequestDTO = {
             sampleMethod: {
                 ...this.record,
-                samplForRiTrace: this.record.samplForRiTrace ? 'T' : 'F',
-                samplForIpTrace: this.record.samplForIpTrace ? 'T' : 'F',
+                samplForRiTrace: this.record.samplForRiTrace == null ? 'F' : this.record.samplForRiTrace,
+                samplForIpTrace: this.record.samplForIpTrace == null ? 'F' : this.record.samplForIpTrace,
                 businessUnit: this.userData.businessUnit,
             },
             isNew: this.domain.newRecord,
@@ -87,8 +87,6 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                 });
             } else if (data.sampleMethod) {
                 data.sampleMethodRecord = data.sampleMethod;
-                data.sampleMethodRecord.samplForRiTrace = data.sampleMethodRecord.samplForRiTrace == 'T' ? true : false;
-                data.sampleMethodRecord.samplForIpTrace = data.sampleMethodRecord.samplForIpTrace == 'T' ? true : false;
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.sampleMethodRecord, this.filterBy.bind(this));
                 this.codeMaintenanceFormViewComponent.changeRecordTo(data.sampleMethodRecord);
                 this.domain.clearFlags();

@@ -60,7 +60,8 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
                 this.domain.originalGridData = data.inspectionLevelList;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-            }
+            }   
+            this.prepareGridInfo();
         });
     }
     
@@ -69,16 +70,19 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSampleLevelsDTO, InspectionLevelDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.inspectionLevelListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-
         if (this.domain.loadData) {
             this.domain.loadData = false;
             this.loadData();
+        } else {
+            this.prepareGridInfo();
         }
+    }
+
+    prepareGridInfo() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSampleLevelsDTO, InspectionLevelDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.inspectionLevelListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent)); 
     }
 
     ngOnDestroy(): void {

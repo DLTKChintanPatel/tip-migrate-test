@@ -1,4 +1,4 @@
-// LINT_TAG 9DA7FCEEDFB7FD8C13AC75F94F96761E501CF03375D182575E1249B9A30621F8
+// LINT_TAG 7C47C8A8CA917FA1BE21B93BCB3EC0AF08BA49C2ABB062A080D87E60C0B0E451
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,7 +22,7 @@ import caActionHistory from './caActionHistory/caActionHistory';
 import correctiveActionDomain from './correctiveAction.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import caType from './caAdministration/caModuleSetup/caType/caType';
-import caReports from './caAdministration/caReports/caReports';
+//import caReports from './caAdministration/caReports/caReports';
 import caLetter from './caAdministration/caModuleSetup/caLetter/caLetter';
 import caProcessReportType from './caAdministration/caModuleSetup/caProcessReportType/caProcessReportType';
 import 'angular-ui-sortable';
@@ -44,7 +44,7 @@ let correctiveAction = angular.module('app.correctiveaction', [
     caActionHistory.name,
     'infodrilldownform',
     caType.name,
-    caReports.name,
+    //caReports.name,
     caLetter.name,
     caProcessReportType.name,
     messageDialogBox.name,

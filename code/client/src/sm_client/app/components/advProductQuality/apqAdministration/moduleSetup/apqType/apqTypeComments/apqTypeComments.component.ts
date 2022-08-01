@@ -1,0 +1,131 @@
+// LINT_TAG B13AE0B4564C1CEF524A5257E770AC1327EAB89695D905F143BDDDF17231B454
+'use strict';
+
+import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../../common/dataservice/dataService';
+import { ApqTypeCommentsService } from './apqTypeComments.service';
+import { ApqTypeService } from '../apqType.service';
+import { ApqTypeDomain } from '../apqType.domain';
+import { UIRouter } from '@uirouter/angular';
+import ApqTypeCommonController from '../apqTypeCommonController';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+
+
+@Component({
+	selector: 'apq-type-comments',
+	templateUrl: './apqTypeComments.html'
+  })
+export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
+    apqTypeCommentsService: ApqTypeCommentsService;
+    apqTypeService: ApqTypeService;
+    domain: ApqTypeDomain;
+    dataService: DataService;
+    @ViewChild("apqTypeCommentsEditor") apqTypeCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("apqTypeCommentsAttachments") apqTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
+    apqTypeAttachmentSettings: TipAttachmentSettings;
+    loading: boolean;
+
+    constructor(apqTypeCommentsService: ApqTypeCommentsService, 
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("apqTypeComments", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        this.apqTypeCommentsService = apqTypeCommentsService;
+        this.dataService = tipSharedService.dataService;
+        this.domain = apqTypeDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.loading = false;
+        this.loadApqTypeComments();
+        
+        this.subscribeToEventQueueService(this.domain, "APQ_TYPE_RECORD_CHANGED", () => {
+            this.initializeAttachmentBar();
+            this.loadApqTypeComments();
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "APQ_SHOW_HISTORY_CHANGED", () => {
+            this.initializeAttachmentBar();
+            this.loadApqTypeComments();
+        });
+    }
+    
+    ngAfterViewInit(): void {
+        this.setEditorConfig();
+        this.initializeAttachmentBar();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    initializeAttachmentBar() {
+        this.apqTypeAttachmentSettings = {
+            "isViewOnly":          this.domain.isScreenReadOnly,
+            "moduleType":          "APQ",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.apqTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachmentSettings ];
+    }
+
+    saveApqTypeAttachment(attachmentGrp) {
+        this.dataModified();
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+    }
+
+    loadApqTypeComments() {
+        if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
+            let params = {
+                "moduleType":   "APQ",
+                "rStatus":      "A",
+                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            if (params.mtsn != null && params.mtsn != 0) {
+                this.apqTypeCommentsService.getMemoText(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.loading = true;
+                        this.domain.isCommentsUpdated = false;
+                        this.domain.comments = data.memoHtml;
+                        setTimeout(() => {
+                            this.loading = false;
+                        }, 300);
+                    }
+                });
+            } else {
+                this.domain.isCommentsUpdated = false;
+                this.domain.comments = "";
+            }
+        }
+    }
+
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.domain.isCommentsUpdated = true;
+                    this.dataModified();
+                }
+            });
+        }
+        editorConfig.readOnly = this.domain.isScreenReadOnly;
+        setHtmlConfigToComponent(this.apqTypeCommentsEditorComponent, editorConfig);
+    }
+}

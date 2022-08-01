@@ -1,4 +1,4 @@
-// LINT_TAG A6FBAB7B466E83CDF40859C21079434724204549A789F244EB24C5D769933ECF
+// LINT_TAG 20AFAF9338D6A8E1F7E427AB6438D560F05403BA8E7F992FF7B3D845BCC325C8
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -62,12 +62,10 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
-import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
-import './codeMaintenance/dmCategory/dmCategory';
-import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
+// import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
@@ -127,7 +125,6 @@ import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 import './documentManagement/documentManagement';
-import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
@@ -167,7 +164,7 @@ import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
-import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+// import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
@@ -246,7 +243,6 @@ export default angular.module('app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
-    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
@@ -254,10 +250,9 @@ export default angular.module('app.components', [
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'acworkday',
     'app.receivinginspection',
     'app.riskmanagement',
-    'app.amaudittypetocommonrelation',
+    // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     // 'app.amcommoncriteria',
@@ -365,7 +360,7 @@ export default angular.module('app.components', [
     testInspection.name,
     // 'app.advproductquality',
     apqNotificationTemplate.name,
-    apqType.name,
+    // apqType.name,
     aqpReports.name,
     // apqEscalation.name,
     ipSkipLot.name,

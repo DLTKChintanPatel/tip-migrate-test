@@ -33,10 +33,18 @@ import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
 import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
+import { AccessControlModule } from "./accessControl/accessControl.module";
 import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
 import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
 import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
+import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
+import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
+import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
+import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
+import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
+
+
 
 
 @NgModule({
@@ -45,6 +53,7 @@ import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCom
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
+    AccessControlModule,
     NonconformanceModule,
     AuditAdministrationModule,
     GtConsumablesModule,
@@ -76,7 +85,14 @@ import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCom
     ApqProcessReportTypeModule,
     AmProcessToCommonRelationModule,
     RiMaintainLocByInspectionModule,
+    AmAuditTypeToCommonRelationModule,
+    ProjectToPlanApprovalRelationModule,
+    DmCategoryModule,
+    ApqTypeModule,
+    CorrectiveActionModule,
+    CaReportsActionPendingModule,
  AmCommonCriteriaModule,
+
   ],
   entryComponents: []
 })

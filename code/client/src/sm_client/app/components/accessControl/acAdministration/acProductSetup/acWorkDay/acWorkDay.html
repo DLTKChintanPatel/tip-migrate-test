@@ -1,105 +1,85 @@
-<div class="white-bk">
-    <div class="row ">
-        <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].WORK_DAY}}</h4>
-        </div>
-        <div class="col-md-4">
-            <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-click="vm.triggerNew()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.recordEdited || vm.domain.viewOnly" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="Header-drawable-wrapper">
-    <div class="row">
-        <div class="col-md-12">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.acworkday.acworkdaylist"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-                </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.acworkday.acworkdayform"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].FORM}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <ui-view></ui-view>
-</div>
+<tip-code-maintenance titleLabel="WORK_DAY" [lang]="vari[0]" [domain]="domain">
+    
+    <!-- <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row> -->
 
-<!-- Modal Add range-->
-<div class="modal" id="addRange" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div headerButtonRow class="pull-right">
+        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button class="btn" title="New" [disabled]="isNewDisable()" *ngIf="!isStatusInactive() && showNewButton" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button class="btn" title="Delete" [disabled]="isDeleteDisable()" *ngIf="!isStatusInactive() && showDeleteButton" (click)="deleteClicked()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" title="Save" [disabled]="isSaveDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+    </div>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>
+
+<div rangeModal class="modal" id="addRange" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:50%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ADD_WD_RANGE}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].ADD_WD_RANGE}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <fieldset class="scheduler-border"> 
-                    <legend class="scheduler-border">{{ vm.vari[0].ADD_RANGE_DATES}}</legend>
+                    <legend class="scheduler-border">{{ vari[0].ADD_RANGE_DATES}}</legend>
                     <div class="row">
                         <div class="col-md-4">
-                            <label for="sdate" ng-attr-title="{{vm.vari[0].DATE_FROM}}">{{vm.vari[0].DATE_FROM}}</label>
+                            <label for="sdate" [attr.title]="vari[0].DATE_FROM">{{vari[0].DATE_FROM}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="sdate" class="form-control input-sm" ng-model="vm.newStart" max="9999-01-01"/>
+                            <input type="date" id="sdate" class="form-control input-sm" [(ngModel)]="newStart" max="9999-01-01"/>
                         </div>
                         <div class="col-md-4">
-                            <label for="edate" ng-attr-title="{{vm.vari[0].DATE_TO}}">{{vm.vari[0].DATE_TO}}</label>
+                            <label for="edate" [attr.title]="vari[0].DATE_TO">{{vari[0].DATE_TO}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="edate" class="form-control input-sm" ng-model="vm.newEnd" max="9999-01-01"/>
+                            <input type="date" id="edate" class="form-control input-sm" [(ngModel)]="newEnd" max="9999-01-01"/>
                         </div>
                     </div>
                     <fieldset class="scheduler-border"> 
-                        <legend class="scheduler-border">{{ vm.vari[0].CHECK_DAYS_AS_WD}}</legend>
+                        <legend class="scheduler-border">{{ vari[0].CHECK_DAYS_AS_WD}}</legend>
                         <div class="row">
-                            <input type="checkbox" id="sun" name="sun" ng-model="vm.sun">
-                            <label for="sun">{{vm.vari[0].SUNDAY}}</label>
+                            <input type="checkbox" id="sun" name="sun" [(ngModel)]="sun">
+                            <label for="sun">{{vari[0].SUNDAY}}</label>
                         </div>
                         <div class="row">
-                            <input type="checkbox" id="mon" name="mon" ng-model="vm.mon">
-                            <label for="mon">{{vm.vari[0].MONDAY}}</label>
+                            <input type="checkbox" id="mon" name="mon" [(ngModel)]="mon">
+                            <label for="mon">{{vari[0].MONDAY}}</label>
                         </div>
                         <div class="row">
-                            <input type="checkbox" id="tue" name="tue" ng-model="vm.tue">
-                            <label for="tue">{{vm.vari[0].TUESDAY}}</label>
+                            <input type="checkbox" id="tue" name="tue" [(ngModel)]="tue">
+                            <label for="tue">{{vari[0].TUESDAY}}</label>
                         </div>
                         <div class="row">
-                            <input type="checkbox" id="wed" name="wed" ng-model="vm.wed">
-                            <label for="wed">{{vm.vari[0].WEDNESDAY}}</label>
+                            <input type="checkbox" id="wed" name="wed" [(ngModel)]="wed">
+                            <label for="wed">{{vari[0].WEDNESDAY}}</label>
                         </div>
                         <div class="row">
-                            <input type="checkbox" id="thu" name="thu" ng-model="vm.thu">
-                            <label for="thu">{{vm.vari[0].THURSDAY}}</label>
+                            <input type="checkbox" id="thu" name="thu" [(ngModel)]="thu">
+                            <label for="thu">{{vari[0].THURSDAY}}</label>
                         </div>
                         <div class="row">
-                            <input type="checkbox" id="fri" name="fri" ng-model="vm.fri">
-                            <label for="fri">{{vm.vari[0].FRIDAY}}</label>
+                            <input type="checkbox" id="fri" name="fri" [(ngModel)]="fri">
+                            <label for="fri">{{vari[0].FRIDAY}}</label>
                         </div>
                         <div class="row">
-                            <input type="checkbox" id="sat" name="sat" ng-model="vm.sat">
-                            <label for="sat">{{vm.vari[0].SATURDAY}}</label>
+                            <input type="checkbox" id="sat" name="sat" [(ngModel)]="sat">
+                            <label for="sat">{{vari[0].SATURDAY}}</label>
                         </div>
                         
                     </fieldset>
                 </fieldset>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-default" ng-click="vm.addRangeClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" (click)="addRangeClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
