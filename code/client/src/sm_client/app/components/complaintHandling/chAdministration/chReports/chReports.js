@@ -1,4 +1,4 @@
-// LINT_TAG 4D56DF4866774684B7FABA0421F064C86DDEF7086BC599B0E921A04D0B15B554
+// LINT_TAG 4D9E05B04E9C1487F69818A55E0D4E4F48821268841736BD75AEC3EF0E249D28
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,18 +18,18 @@ import 'angular-ui-sortable';
 let chReports = angular.module( 'app.chreports', [
     'ui.router',
     'ui.bootstrap',
-    // chListing.name,
-    // chPareto.name,
-    // chToCaRelation.name,
-    // chToNcRelation.name
+    chListing.name,
+    chPareto.name,
+    chToCaRelation.name,
+    chToNcRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.chreports', {
+            .state( 'app.chreports1', {
                 "abstract": true,
-                "url":      '/chreports',
+                "url":      '/chreports1',
                 "template": '<chreports></chreports>'
             } );
     } )
