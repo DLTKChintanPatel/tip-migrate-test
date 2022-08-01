@@ -1,4 +1,4 @@
-// LINT_TAG 9D2358D190A62E14A3ABBE41D55CF873227F984AB60039788398B2E59FD31A1
+// LINT_TAG A6FBAB7B466E83CDF40859C21079434724204549A789F244EB24C5D769933ECF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -78,7 +78,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
-import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';

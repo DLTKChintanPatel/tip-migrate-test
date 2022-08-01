@@ -1,4 +1,4 @@
-// LINT_TAG C42B645902917AA7FEDECA573623F7D4A9025112FFD7800358AC019D90229766
+// LINT_TAG 7FBBEDA23C25671AABF40A7DB6C4955D225B152CFC99CC5ABA603D99600BD2F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5126,8 +5126,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CHfrmChStandardLetterRpt504'),
                                         "name":       lang.CH_LETTER,
-                                        "url":        "app.chreports.chletter1",
-                                        "parentName": "app.chreports.chletter1",
+                                        "url":        "app.chreports.chletter",
+                                        "parentName": "app.chreports.chletter",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetterRpt504 ? this.userData.menuAccessMap.CHfrmChStandardLetterRpt504.accessType : "N")
                                     },
                                     {
