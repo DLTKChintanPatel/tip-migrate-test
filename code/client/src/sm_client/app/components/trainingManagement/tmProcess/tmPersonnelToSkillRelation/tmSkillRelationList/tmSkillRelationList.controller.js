@@ -191,7 +191,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
-            self.domain.tmSkillRelationList = self.mapSource.store()._array;
+            self.domain.tmSkillRelationListData = self.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = self;
             if (filter || sortOptions) {
@@ -199,7 +199,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
 
-                        self_.domain.tmSkillRelationList = items;
+                        self_.domain.tmSkillRelationListData = items;
                     });
             }
         };
@@ -343,7 +343,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                     }
                 }
 
-                self.newRecIndex = self.tmSkillRelationListGridData.indexOf(e.data);
+                self.newRecIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(e.data) : self.tmSkillRelationListGridData.indexOf(e.data);
                 self.selectedSkillRowData = e.data;
                 e.component.selectRows(e.data, false);
             } else {
@@ -373,11 +373,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 //     this.timeout(() => {
                 let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
-                    self.selectedRelationIndex = self.tmSkillRelationListGridData.indexOf(data);
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.indexOf(data) : self.tmSkillRelationListGridData.indexOf(data);
                 } else {
-                    self.selectedRelationIndex = self.tmSkillRelationListGridData.length - 1;
+                    self.selectedRelationIndex = self.domain.tmSkillRelationListData ? self.domain.tmSkillRelationListData.length - 1 : self.tmSkillRelationListGridData.length - 1;
                 }
-
+                this.newRecIndex = this.selectedRelationIndex;
                 this.selectedSkillRowData = data;
                 this.loadSkillRelatedData();
                 //     }, 0);
