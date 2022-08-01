@@ -35,15 +35,15 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmLocation953';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.locationcode", "LOCATION_CODE");
-        this.tabInfoList.push(this.getadditionalTabInfo());
+        this.tabInfoList.push(this.getAdditionalTabInfo());
         this.clear();
     }
 
-    getadditionalTabInfo() {
+    getAdditionalTabInfo() {
          return {
             "name":   "LocationToBinLocation",
-            "url":      "app.codemaintenance.locationcode.locationcodebinlocation",
-            "title":    "LOCATION_TO_BIN_LOCATION"
+            "url":    "app.codemaintenance.locationcode.locationcodebinlocation",
+            "title":  "LOCATION_TO_BIN_LOCATION"
         }
     }
 

@@ -17,6 +17,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
     GenericCodeMaintenanceQueryButtonRowModule,
     UIRouterModule.forChild({
       states: [
+
         amCommonCriteriaQueryState
       ]
     }),

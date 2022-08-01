@@ -1,3 +1,4 @@
+
 import {Ng2StateDeclaration} from "@uirouter/angular";
 import {FmeEscalation} from './fmeEscalation.component';
 

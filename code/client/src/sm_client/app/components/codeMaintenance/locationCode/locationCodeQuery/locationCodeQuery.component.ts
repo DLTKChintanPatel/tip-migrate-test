@@ -54,10 +54,6 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 
-    convertToTF(flag: boolean) {
-        return flag === true ? 'T' : (flag === false ? 'F' : null);
-    }
-
     queryData(){
         
         let params: LocationCodeListRequestDTO = {
