@@ -192,12 +192,6 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getApqRecordToRead(), this.domain.getApqType()));
     }
 
-    isClsAssignedToUser(apqRecord: ExtendedApqRecord, apqType: ApqTypeHist) {
-        return (apqType && apqType.restrictCls && apqType.restrictCls == "T" &&
-            apqRecord && apqRecord.apqWhoResp &&
-            !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, apqRecord.apqWhoResp, this.enums.MODULE_NAME.APQ));
-    }
-
     saveOrCancelEnabled() {
         return this.isEditingRecord();
     }

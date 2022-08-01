@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
@@ -35,6 +35,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
@@ -47,7 +48,7 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
     templateUrl: "./apqIdentification.html",
     selector: 'apq-identification'
 })
-export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy {
+export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {
         dataSegment?: any;
         infoDrillDown?: any;
@@ -74,6 +75,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     // Find forms
     poNumberFindForm: PoNumberFindFormComponent;
     isOwnerValid: boolean;
@@ -235,11 +237,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.setLanguageFromUiConfiguration();
         });
 
-        this.initializeApqIdentificationFields();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.initializeApqIdentificationFields();
     }
 
     setLanguageFromUiConfiguration() {
@@ -271,6 +276,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
                 : false);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 

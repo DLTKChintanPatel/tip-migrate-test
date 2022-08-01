@@ -1,4 +1,7 @@
+import { QueryList } from '@angular/core';
 import lodash from 'lodash'
+import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 class UiLayoutUtils {
@@ -227,6 +230,32 @@ class UiLayoutUtils {
                 }
             }
         }
+    }
+
+    getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent>): TipAttachmentBarComponent[] {
+        let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
+        elementComponentList.forEach(component => {
+            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                attachmentBarComponentList.push(component.getAttachmentBarComponent());
+            }
+        });
+        return attachmentBarComponentList;
+    }
+
+    getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent>, elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
+        let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
+        elementIdList.forEach(elementId => {
+            let attachmentBarComponent = this.getAttachmentBarComponentByElementId(elementComponentList, elementId);
+            if (attachmentBarComponent) {
+                attachmentBarComponentList.push(attachmentBarComponent);
+            }
+        });
+        return attachmentBarComponentList;
+    }
+
+    getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent>, elementId: (string|number)): TipAttachmentBarComponent {
+        let elementComponent = elementComponentList.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
+        return elementComponent ? elementComponent.getAttachmentBarComponent() : null;
     }
 }
 
