@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import { UIRouter } from "@uirouter/core";
 import lodash from 'lodash';
 import $log from 'hlog';
@@ -24,6 +24,8 @@ import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfo
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
@@ -34,7 +36,7 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
 	selector: 'apq-closure',
 	templateUrl: './apqClosure.html'
   })
-export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy {
+export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {
         dataSegment?: any;
         infoDrillDown?: any;
@@ -46,6 +48,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     closureAttachSettings: TipAttachmentSettings;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
+
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     
     dataSegmentFindForm: DataSegmentFindFormComponent;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
@@ -119,12 +125,15 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             this.setLanguageFromUiConfiguration();
         });
 
-        this.initializeApqClosureFields();
         this.domain.currentTab = this.name;
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.initializeApqClosureFields();
     }
 
     initAttachmentBars(): void {
@@ -168,7 +177,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     initializeUILayout(): void {
         this.loadUILayout().then(() => {
-            this.initAttachmentBars();
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
@@ -184,6 +192,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 this.setScreenViewOnly();
             }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 
@@ -275,6 +284,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
 
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
+        this.initAttachmentBars();
         this.defaultUiFields();
         if (!this.objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
             return this.loadCustomElements().then(() => {
