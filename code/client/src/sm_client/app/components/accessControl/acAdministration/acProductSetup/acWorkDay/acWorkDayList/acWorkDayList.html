@@ -1,21 +1,12 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
-    <div id="" class="white-bk" ng-keyup="$event.keyCode == 13 && vm.runQuery()">
-        <div id="QueryParentId" class="white-bk">
-            <label for="start">{{vm.vari[0].DATE_FROM}}</label>
-            <input type="date" id="start" max="9999-01-01" ng-model="vm.dateStart">
-            <label for="end">{{vm.vari[0].DATE_TO}}</label>
-            <input type="date" id="end" max="9999-01-01" ng-model="vm.dateEnd">
-            <button class="btn btn-primary btn-md" type="button" name="query" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
-        </div>
-    </div>  
-    <div id="" class="white-bk">
-        <tipgrid 
-            gridcontainer= "vm.acwdGridContainer" 
-            gridconfig= "vm.acwdGridConfig" 
-            results= "vm.acwdGridData" 
-            gridcanedit= "vm.acwdGridCanEdit"
-            lang= "vm.vari[0]"
-            pagescope= "vm">
-        </tipgrid>
+<!-- --ignore-html-conversion -->
+<div id="" class="white-bk" (keyup)="$event.keyCode == 13 && runQuery()">
+    <div id="QueryParentId" class="white-bk">
+        <label for="start">{{vari[0].DATE_FROM}}</label>
+        <input type="date" id="start" max="9999-01-01" [(ngModel)]="dateStart">
+        <label for="end">{{vari[0].DATE_TO}}</label>
+        <input type="date" id="end" max="9999-01-01" [(ngModel)]="dateEnd">
+        <button class="btn btn-primary btn-md" type="button" name="query" (click)="runQuery()">{{vari[0].QUERY}}</button>
     </div>
-</div>
+</div>  
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

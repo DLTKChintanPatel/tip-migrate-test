@@ -22,7 +22,7 @@ import caActionHistory from './caActionHistory/caActionHistory';
 import correctiveActionDomain from './correctiveAction.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import caType from './caAdministration/caModuleSetup/caType/caType';
-import caReports from './caAdministration/caReports/caReports';
+//import caReports from './caAdministration/caReports/caReports';
 import caLetter from './caAdministration/caModuleSetup/caLetter/caLetter';
 import caProcessReportType from './caAdministration/caModuleSetup/caProcessReportType/caProcessReportType';
 import 'angular-ui-sortable';
@@ -44,7 +44,7 @@ let correctiveAction = angular.module('app.correctiveaction', [
     caActionHistory.name,
     'infodrilldownform',
     caType.name,
-    caReports.name,
+    //caReports.name,
     caLetter.name,
     caProcessReportType.name,
     messageDialogBox.name,
