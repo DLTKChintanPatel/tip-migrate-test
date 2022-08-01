@@ -820,6 +820,9 @@ import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestD
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import { TmPwAdminResponseDTO } from './dto/tmPwAdminResponseDTO.model';
+import { GetJobCodeToSkillRelRequestDTO } from './dto/getJobCodeToSkillRelRequestDTO.model';
+import { GetJobCodeToSkillRelResponseDTO } from './dto/getJobCodeToSkillRelResponseDTO.model';
+import { SaveJobCodeToSkillRelRequestDTO } from './dto/saveJobCodeToSkillRelRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3382,6 +3385,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     }
     getTmPwadmin(params: BaseRequestDTO) {
         return this.doPut<TmPwAdminResponseDTO>('tm/tmPwadmin', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params: GetJobCodeToSkillRelRequestDTO) {
+        return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params: SaveJobCodeToSkillRelRequestDTO) {
+        return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/updateSaveTmJobCodeToSkillRelation', params);
     }
 }
 

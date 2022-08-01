@@ -567,6 +567,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName",
   DM_CATEGORY_APPROVAL_GRID_CONTAINER = "dmCategoryApprovalGridContainer",
   DM_CATEGORY_APPROVAL_GRID_GENERIC_NAME = "dmCategoryApprovalGridGenericName",
+
+  // Tm Job Code List
+  TM_JOB_TO_SKILL_LIST_GRID_CONTAINER = 'tmJobCodeListGridContainer',
+  TM_JOB_TO_SKILL_LIST_GENERIC_NAME = 'tmJobCodeListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
