@@ -1,4 +1,4 @@
-// LINT_TAG E396CB5B43F78625CD7071200529BF69E064B0C76825952E5A5A306A7F760D4F
+// LINT_TAG 2C2AAF2946229F3A40221199E7EF062FD38CAF821E347C089A2C8DCDC3FD4ABB
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -45,6 +45,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.testResultArray = [ "P", "F", "N" ];
         this.selectedSkillRowData = null;
         this.targetRow = null;
+        this.refreshMapSource();
 
         var self = this;
 
@@ -85,6 +86,13 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
         this.initAttachmentBars();
         this.loadListData();
+    }
+
+    refreshMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.tmSkillRelationListGridData.slice(),
+            "paginate": false
+        });
     }
 
     initAttachmentBars () {
@@ -135,6 +143,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                     angular.element("#tmSkillRelationWarningModal").modal("show");
                 } else {
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
+                    this.refreshMapSource();
                 }
             });
         }
@@ -176,6 +185,22 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 e.component.selectRowsByIndexes( 0 );
             } else {
                 e.component.selectRowsByIndexes(this.newRecIndex);
+            }
+
+            let filter =  dataGrid.getCombinedFilter();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            self.mapSource.filter(filter ? filter : null);
+            self.mapSource.sort(sortOptions ? sortOptions : null);
+            self.domain.tmSkillRelationList = self.mapSource.store()._array;
+            // dataGrid.filter(filter);
+            let self_ = self;
+            if (filter || sortOptions) {
+                self.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+
+                        self_.domain.tmSkillRelationList = items;
+                    });
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -423,6 +448,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 this.newRecIndex = this.selectedRelationIndex;
                 let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+                this.refreshMapSource();
                 this.dataChanged();
             }, 0);
         });
@@ -442,6 +468,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                         self.tmSkillRelationListGridData.splice(rIndex, 1 );
                     } );
                     this.commentAttachmentSetting.attachmentGrp = 0;
+                    this.refreshMapSource();
                     self.dataChanged();
                 }
             }, 0);
@@ -613,12 +640,15 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     }
 
     testResultModalClickOk() {
-        let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
-        let selectedRow = datagrid.getKeyByRowIndex(this.selectedRelationIndex);
-        selectedRow.testScore = this.testModalRecord.newTestScore;
-        selectedRow.testResult =  this.testModalRecord.newTestResult;
-        selectedRow.dateTested = this.testModalRecord.newDateTested;
+        let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
+        // let selectedRow = dataGrid.getKeyByRowIndex(this.selectedRelationIndex);
+        let selRowData = dataGrid.getSelectedRowsData();
+        if (selRowData && selRowData.length > 0) {
+            selRowData[0].testScore = this.testModalRecord.newTestScore;
+            selRowData[0].testResult =  this.testModalRecord.newTestResult;
+            selRowData[0].dateTested = this.testModalRecord.newDateTested;
         this.dataChanged();
+    }
     }
 
     //validation
