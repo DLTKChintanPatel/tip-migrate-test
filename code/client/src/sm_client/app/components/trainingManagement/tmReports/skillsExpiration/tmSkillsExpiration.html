@@ -6,11 +6,11 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled]="screenIsViewOnly || !record.dateSkillExpiresFrom || !record.dateSkillExpiresTo" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" [disabled]="downloadDisable()" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
-    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
+    <div class="row" (keyup)="$event.keyCode == 13 && !downloadDisable() && triggerReport()">
         <div class="col-md-6 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].DATE_SKILL_EXPIRES}}">{{vari[0].DATE_SKILL_EXPIRES}}</legend>
@@ -25,7 +25,8 @@
                         [showMessageInModal]="true"
                         [readOnly]="screenIsViewOnly"
                         [(value)]="record.dateSkillExpiresFrom"
-                        [elementTitle]="vari[0].FROM">
+                        [elementTitle]="vari[0].FROM"
+                        (onFocusIn)="helpModalListener(vari[0].FROM, 'From', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:0')">
                     </tip-date-field>
                     </div>
                     <div class="col-md-6">
@@ -38,7 +39,8 @@
                         [showMessageInModal]="true"
                         [readOnly]="screenIsViewOnly"
                         [(value)]="record.dateSkillExpiresTo"
-                        [elementTitle]="vari[0].TO">
+                        [elementTitle]="vari[0].TO"
+                        (onFocusIn)="helpModalListener(vari[0].TO, 'To', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:1')">
                     </tip-date-field>
                     </div>
                 </div>
@@ -113,7 +115,8 @@
                         [showMessageInModal]="true"
                         [readOnly]="screenIsViewOnly"
                         [(value)]="record.dateExtendedFrom"
-                        [elementTitle]="vari[0].FROM">
+                        [elementTitle]="vari[0].FROM"
+                        (onFocusIn)="helpModalListener(vari[0].FROM, 'From', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:9')">
                     </tip-date-field>
                     </div>
                     <div class="col-md-6">
@@ -126,7 +129,8 @@
                         [showMessageInModal]="true"
                         [readOnly]="screenIsViewOnly"
                         [(value)]="record.dateExtendedTo"
-                        [elementTitle]="vari[0].TO">
+                        [elementTitle]="vari[0].TO"
+                        (onFocusIn)="helpModalListener(vari[0].TO, 'To', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:10')">
                     </tip-date-field>
                     </div>
                 </div>
@@ -139,19 +143,19 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="loginId" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:11')" />
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="loginId" name="loginId" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:11')" />
                                         <label>{{vari[0].LOGIN_ID }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="supervisor" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:12')" />
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="supervisor" name="supervisor" (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:12')" />
                                         <label>{{vari[0].SUPERVISOR }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="department" (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:13')" />
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="department" name="department" (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:13')" />
                                         <label>{{vari[0].DEPARTMENT }}</label>
                                     </div>
                                 </div>
@@ -159,13 +163,13 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="skillLevel" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:14')" />
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="skillLevel" name="skillLevel" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:14')" />
                                         <label>{{vari[0].SKILL_LEVEL }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" [(ngModel)]="record.groupBy" value="personnelId" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:15')" />
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="personnelId" name="personnelId" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_Id', 'a1ddff66d2667179d0e5da5a469ad988fe5e7b897c4197bf58ad13ffba9daadd:15')" />
                                         <label>{{vari[0].PERSONNEL_ID }}</label>
                                     </div>
                                 </div>

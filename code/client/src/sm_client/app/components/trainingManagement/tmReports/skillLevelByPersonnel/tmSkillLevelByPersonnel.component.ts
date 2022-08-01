@@ -8,11 +8,12 @@ import {UIRouter} from '@uirouter/angular';
 import { TmSkillLevelByPersonnelService } from './tmSkillLevelByPersonnel.service';
 import {TmReportsDomain} from '../tmReports.domain';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { PersonnelIdFindFormComponent } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
+import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 
 
 @Component({
@@ -33,7 +34,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    record: any;
+    record: TmSkillsReportRequestDTO;
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService, dataService: DataService, 
@@ -81,7 +82,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
         this.loginIdFindFormComponent.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(selectedRows) {
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.record.loginId = selectedRows[0].loginId;
         }
@@ -92,7 +93,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
         this.personnelIdFindFormComponent.showFindForm(false,this.isSupervisorFindForm);
     }
 
-    personnelIdFindFormGridClickOK(selectedRowData) {
+    personnelIdFindFormGridClickOK(selectedRowData: PersonnelIdFindFormEvent) {
         if (selectedRowData) {
             if (this.isSupervisorFindForm) {
                 this.record.supervisor  = selectedRowData[0].personnelId;
@@ -112,12 +113,12 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
         this.skillLevelFindFormComponent.showFindForm();
     }
 
-    skillLevelFindFormGridClickOK(row) {
+    skillLevelFindFormGridClickOK(row: SkillLevelFindFormEvent) {
         this.record.skillLevel = row[0].skillLevel;
     }
 
     triggerReport() {
-        let params = {
+        let params : TmSkillsReportRequestDTO = {
             ...this.record,
             'businessUnit': this.userData.businessUnit
         };

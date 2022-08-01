@@ -9,12 +9,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { PersonnelIdFindFormComponent } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import moment from 'moment';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
+import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 
 @Component({
     selector: 'tm-skills-expiration',
@@ -26,8 +27,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     domain: TmReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newTmReportsRecord: any;
-    record: any;
+    record: TmSkillsReportRequestDTO;
     vari: any[];
     readOnly: boolean;
 
@@ -72,34 +72,6 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         super.onDestroy();
     }
 
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
-
-    recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.screenIsViewOnly || (objectIsEmpty(record) && !this.domain.isNewRecord());
-    }
-
-
-
     initObject() {
         let dateSkillExpiresFrom = new Date();
         let dateSkillExpiresTo = new Date();
@@ -120,7 +92,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         this.loginIdFindFormComponent.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(selectedRows) {
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.record.loginId = selectedRows[0].loginId;
         }
@@ -131,7 +103,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         this.personnelIdFindFormComponent.showFindForm(false,this.isSupervisorFindForm);
     }
 
-    personnelIdFindFormGridClickOK(selectedRowData) {
+    personnelIdFindFormGridClickOK(selectedRowData: PersonnelIdFindFormEvent) {
         if (selectedRowData) {
             if (this.isSupervisorFindForm) {
                 this.record.supervisor  = selectedRowData[0].personnelId;
@@ -150,12 +122,12 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         this.skillLevelFindFormComponent.showFindForm();
     }
 
-    skillLevelFindFormGridClickOK(row) {
+    skillLevelFindFormGridClickOK(row: SkillLevelFindFormEvent) {
         this.record.skillLevel = row[0].skillLevel;
     }
 
     isValid(record) {
-        if (moment(record.dateSkillExpiresFrom).isAfter(record.dateSkillExpiresTo)) {
+        if (this.validateDateRange(record.dateSkillExpiresFrom,record.dateSkillExpiresTo) < 0) {
             return false;
         }
         return true;
@@ -167,11 +139,15 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return ;
         }
-        let params = {
+        let params : TmSkillsReportRequestDTO = {
             ...this.record,
             'businessUnit': this.userData.businessUnit
         };
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'tm/skillsExpiration', fields: params});
+    }
+
+    downloadDisable() {
+        return this.screenIsViewOnly || !this.record.dateSkillExpiresFrom || !this.record.dateSkillExpiresTo;
     }
 }

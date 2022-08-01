@@ -8,6 +8,7 @@ import {UIRouter} from '@uirouter/angular';
 import { TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 
 
@@ -35,7 +36,7 @@ export class TmReportsCommonController extends BaseComponentController {
             return this.tmReportsService.getTmPwadmin(params)
                 .subscribe(data => {
                     if (data.message) {
-                        this.uiRouter.stateService.go('error', { "data": data.message });
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.tmPwadmin = data.tmPwadmin;
                     }
