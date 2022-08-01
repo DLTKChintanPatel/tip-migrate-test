@@ -30,6 +30,8 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.model";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+import { ApqRecord } from "../../common/dataservice/domain/apqRecord.model";
+import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
 
 type ApqValidationError = {
     [key: string]: string
@@ -1030,6 +1032,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    isClsAssignedToUser(apqRecord: ExtendedApqRecord, apqType: ApqTypeHist) {
+        return (apqType && apqType.restrictCls && apqType.restrictCls == "T" &&
+            apqRecord && apqRecord.apqWhoResp &&
+            !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, apqRecord.apqWhoResp, this.enums.MODULE_NAME.APQ));
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
