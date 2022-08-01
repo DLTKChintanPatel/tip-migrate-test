@@ -1,4 +1,4 @@
-// LINT_TAG 9B6966AA6F58258C9CE90C8C1938B538A9F4A390D1C925BDE84F4326A1F9DA85
+// LINT_TAG 68B3526F00994279459070D834887A45835303829291CBCF8EA683473A837DF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,7 +25,7 @@ import programCode from './programCode/programCode';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
-import commodityCode from './commodityCode/commodityCode';
+import commodityCode from './commodityCode1/commodityCode';
 import locationCode from './locationCode1/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
@@ -67,7 +67,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // recordLock.name,
     warehouse.name,
     // factoryCode.name,
-    commodityCode.name,
+    // commodityCode.name,
     // locationCode.name,
     partGroup.name,
     exportLicense.name,

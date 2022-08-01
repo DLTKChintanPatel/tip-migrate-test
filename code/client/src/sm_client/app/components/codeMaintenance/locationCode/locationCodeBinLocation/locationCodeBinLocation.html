@@ -4,8 +4,8 @@
             <div class="pull-right">
                 <button class="btn" title="New" [disabled]="isNewButtonDisable()" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" [disabled]="isDeleteButtonDisable()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="isSaveButtonDisable()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="isCancelButtonDisable()" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="isSaveDeleteButtonDisable()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="isSaveDeleteButtonDisable()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -29,8 +29,8 @@
 
 <ng-template #binLocationViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        {{options.data.binLocationCode}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && !screenIsViewOnly" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openBinLocationFindForm(options.rowIndex)">
         </i>
@@ -39,10 +39,10 @@
 
 <ng-template #binLocationEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.binLocationCode" [maxLength]="8" (onValueChanged)="onBinLocationValueChanged($event, options)" 
+        <dx-text-box [value]="options.data.binLocationCode" [maxLength]="8" (onValueChanged)="onBinLocationValueChanged($event, options)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
-        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)  && !screenIsViewOnly" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openBinLocationFindForm(options.rowIndex)">
         </i>

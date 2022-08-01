@@ -40,6 +40,10 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
         this.locationCodeService = locationCodeService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
+
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {

@@ -7,7 +7,6 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import { TipAuditTrailModule } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module';
 import { CommonModule } from '@angular/common';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
@@ -20,7 +19,6 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
     GenericCodeMaintenanceFormViewModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
-    TipAuditTrailModule,
     GridModule,
     UIRouterModule.forChild({
       states: [

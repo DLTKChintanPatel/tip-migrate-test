@@ -2,8 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
-import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class CommodityCodeListController extends CommodityCodeController {
     constructor(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice, messageDialogBoxService) {

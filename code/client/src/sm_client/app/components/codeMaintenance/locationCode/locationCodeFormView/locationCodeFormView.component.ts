@@ -13,7 +13,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
     selector: 'location-code-form-view',
@@ -120,7 +120,7 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
         return true;
     }
 
-    dateToFrmtDateDetailedWithoutAmPm(date) {
+    dateToFrmtDateDetailedWithoutAmPm(date: Date) {
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
@@ -129,7 +129,7 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
         this.loginIdFindFormComponent.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(selectedRow) {
+    loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {
         if (selectedRow && selectedRow[0].loginId) {
             this.codeMaintenanceFormViewComponent.valueChanged();
             if (this.contactLoginFind == "primary") {

@@ -1,0 +1,143 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { CommodityCodeFormViewService } from './commodityCodeFormView.service';
+import { CommodityCodeDomain } from '../commodityCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeUpdateRequestDTO.model';
+
+@Component({
+    selector: 'commodity-code-form-view',
+    templateUrl: './commodityCodeFormView.html'
+})
+export class CommodityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+    commodityCodeFormViewService: CommodityCodeFormViewService;
+    dataService: DataService;
+    domain: CommodityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: GCommCode;
+    vari: any[];
+    readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(commodityCodeFormViewService: CommodityCodeFormViewService, dataService: DataService,
+        commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("commodityCodeFormView", dataService, uiRouter, commodityCodeDomain, tipSharedService);
+
+        this.commodityCodeFormViewService = commodityCodeFormViewService;
+        this.domain = commodityCodeDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck() {
+        if (this.record.opportunityCount !== undefined && this.record.opportunityCount !== null) {
+            if (this.record.commRefNum && this.record.commRefNum != "") {
+                return false;
+            } else {
+                let warningMessage = this.vari[0].ENTER_COMMODITY_CODE;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#commRefNum').focus();
+                })
+                return true;
+            }
+        } else {
+            let warningMessage = this.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#opportunityCount').focus();
+            })
+        }
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        
+        let params : CommCodeUpdateRequestDTO = {
+            "isNew":          this.domain.newRecord,
+            "commRecord":     this.record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
+        };
+
+        this.domain.setCurrentSelectedRecord(this.record);
+
+        this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdateCommodityCode: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.record = data.commRecord;
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                    this.domain.clearFlags();
+                }
+            } );
+    }
+
+    filterBy(record: GCommCode, item: GCommCode) {
+        return item.commRefNum == record.commRefNum;
+    }
+
+    opportunityCountIsBlurred () {
+        if (this.record.opportunityCount === null) {
+            this.record.opportunityCount = 1;
+        }
+    }
+
+    dateToFrmtDateDetailedWithoutAmPm(date) {
+        return dateToFrmtDateDetailedWithoutAmPm(date);
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: GCommCode) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I';
+    }
+}

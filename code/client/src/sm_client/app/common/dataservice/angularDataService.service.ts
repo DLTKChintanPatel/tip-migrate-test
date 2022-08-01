@@ -815,6 +815,18 @@ import { SaveLocationCodeResponseDTO } from './dto/saveLocationCodeResponseDTO.m
 import { LocCodeBinRelListRequestDTO } from './dto/locCodeBinRelListRequestDTO.model';
 import { LocCodeBinRelResponseDTO } from './dto/locCodeBinRelResponseDTO.model';
 import { LocCodeBinRelSaveRequestDTO } from './dto/locCodeBinRelSaveRequestDTO.model';
+import { CommCodeUpdateRequestDTO } from './dto/commCodeUpdateRequestDTO.model';
+import { CommCodeUpdateResponseDTO } from './dto/commCodeUpdateResponseDTO.model';
+import { ListCommCodeRequestDTO } from './dto/listCommCodeRequestDTO.model';
+import { CommCodeListResponseDTO } from './dto/commCodeListResponseDTO.model';
+import { CommCodeLoginIdRelationUpdateResponseDTO } from './dto/commCodeLoginIdRelationUpdateResponseDTO.model';
+import { CommCodeLoginIdRelationUpdateRequestDTO } from './dto/commCodeLoginIdRelationUpdateRequestDTO.model';
+import { CommCodeLoginIdRelationListRequestDTO } from './dto/commCodeLoginIdRelationListRequestDTO.model';
+import { CommCodeLoginIdRelationListResponseDTO } from './dto/commCodeLoginIdRelationListResponseDTO.model';
+import { CommCodeClauseCodeRelationUpdateRequestDTO } from './dto/commCodeClauseCodeRelationUpdateRequestDTO.model';
+import { CommCodeClauseCodeRelationUpdateResponseDTO } from './dto/commCodeClauseCodeRelationUpdateResponseDTO.model';
+import { CommCodeClauseCodeRelationListRequestDTO } from './dto/commCodeClauseCodeRelationListRequestDTO.model';
+import { CommCodeClauseCodeRelationListResponseDTO } from './dto/commCodeClauseCodeRelationListResponseDTO.model';
 
 
 
@@ -3360,6 +3372,31 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateLocationCodeBinLocation(params: LocCodeBinRelSaveRequestDTO) {
         return this.doPut<LocCodeBinRelResponseDTO>('cm/locCodeBinRelUpdate', params);
     }
+
+    saveUpdateCommodityCode(params: CommCodeUpdateRequestDTO) {
+        return this.doPut<CommCodeUpdateResponseDTO>('cm/updateSaveCommodityCode', params);
+    }
+
+    listCommodityCodes(params: ListCommCodeRequestDTO) {
+        return this.doPut<CommCodeListResponseDTO>("cm/listCommodityCodes", params);
+    }
+
+    saveUpdateCommodityCodeLoginIdRelation(params: CommCodeLoginIdRelationUpdateRequestDTO) {
+        return this.doPut<CommCodeLoginIdRelationUpdateResponseDTO>('cm/updateSaveCommodityCodeLoginIdRelation', params);
+    }
+
+    listCommodityCodeLoginIdRelations(params: CommCodeLoginIdRelationListRequestDTO) {
+        return this.doPut<CommCodeLoginIdRelationListResponseDTO>('cm/listCommodityCodeLoginIdRelations', params);
+    }
+
+    saveUpdateCommodityCodeClauseCodeRelation(params: CommCodeClauseCodeRelationUpdateRequestDTO) {
+        return this.doPut<CommCodeClauseCodeRelationUpdateResponseDTO>('cm/updateSaveCommodityCodeClauseCodeRelation', params);
+    }
+
+    listCommodityCodeClauseCodeRelations(params: CommCodeClauseCodeRelationListRequestDTO) {
+        return this.doPut<CommCodeClauseCodeRelationListResponseDTO>('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
 }
 
  

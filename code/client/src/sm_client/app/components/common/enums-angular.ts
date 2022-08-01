@@ -561,10 +561,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  // MD > Location Code
   MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer",
   MD_LOCATION_CODE_GRID_GENERIC_NAME = "mdLocationCodeGridGenericName",
-
   LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer",
   LOCATION_CODE_BIN_LOCATION_GRID_GENERIC_NAME = "locationCodeBinLocationGenericName",
 
+  //MD > Commodity Code
+  COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer",
+  COMMODITY_CODE_LIST_GRID_GENERIC_NAME = "commodityCodeListGenericName",
+  COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "commodityCodeLoginIdRelationListGridContainer",
+  COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "commodityCodeLoginIdRelationListGenericName",
+  COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "commodityCodeClauseCodeRelationListGridContainer",
+  COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName",
 
 }
 

@@ -206,10 +206,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     }
 
     openBinLocationFindForm(rowIndex: number) {
-
-        if(this.screenIsViewOnly) {
-            return;
-        }
         let binKey = this.dataGrid.getGridInstance().getKeyByRowIndex(rowIndex);
         if (!this.domain.recordEdited || binKey == this.selectedRelation) {
             this.binKey = binKey;
@@ -252,13 +248,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                 "locToBinLocRel": [this.selectedRelation],
                 "businessUnit":   this.userData.businessUnit
             };
-            let repeatCount = 0;
-            for (let i = 0; i < this.locationCodeBinLocationListData.length; i++) {
-                if (this.locationCodeBinLocationListData[i].binLocationCode.trim().toUpperCase() == this.selectedRelation.binLocationCode.trim().toUpperCase()) {
-                    repeatCount++;
-                }
-            }
-            if (repeatCount <= 1) {
+            if (this.checkDuplicateRecord()<= 1) {
                 this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -267,7 +257,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                     } else {
                         this.locationCodeBinLocationListData = data.locToBinLocRel;
                         this.originalBinRelationData = lodash.cloneDeep(this.locationCodeBinLocationListData);
-                        this.setRelationDataEdit(false);
                         this.selectedRelation = {};
                         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
                     }
@@ -277,6 +266,16 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
              }
         }
+    }
+
+    checkDuplicateRecord(): number {
+        let repeatCount = 0;
+        for (let i = 0; i < this.locationCodeBinLocationListData.length; i++) {
+            if (lodash.toUpper(this.locationCodeBinLocationListData[i].binLocationCode.trim()) == lodash.toUpper(this.selectedRelation.binLocationCode.trim())) {
+                repeatCount++;
+            }
+        }
+        return repeatCount;
     }
 
     triggerDelete() {
@@ -305,7 +304,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                 } else {
                     this.locationCodeBinLocationListData = data.locToBinLocRel;
                     this.originalBinRelationData = lodash.cloneDeep(this.locationCodeBinLocationListData);
-                    this.domain.setRecordEdited(true);
                     this.selectedRelation = {};
                     this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
                 }
@@ -313,15 +311,16 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         }
     }
 
-    cancelData() {
-        this.cancelRelationData();
-    }
+    // isDisabledBinLocationFileld() {
+    // (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || (this.currentSelectedRecord && this.currentSelectedRecord.businessUnit !== this.userData.businessUnit) || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex)))
 
-    cancelRelationData () {
+    // }
+
+    cancelData() {
         this.locationCodeBinLocationListData = lodash.cloneDeep(this.originalBinRelationData);
         this.selectedRelation = {};
-        this.setRelationDataEdit(false);
         this.dataGrid.getGridInstance().refresh();
+        this.setRelationDataEdit(false);
     }
 
     setRelationDataEdit(flag: boolean) {
@@ -337,11 +336,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         return isObjectNullOrEmpty(this.selectedRelation) || this.relationDataEdited || this.screenIsViewOnly;
     }
 
-    isSaveButtonDisable() {
-        return !this.relationDataEdited || !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.locateCode || this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I';
-    }
-
-    isCancelButtonDisable() {
+    isSaveDeleteButtonDisable() {
         return !this.relationDataEdited || !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.locateCode || this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I';
     }
 
