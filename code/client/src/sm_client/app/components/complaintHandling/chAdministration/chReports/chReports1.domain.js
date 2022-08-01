@@ -22,4 +22,6 @@ class chReportsDomain {
     }
 }
 
-export default chReportsDomain;
+
+export default  chReportsDomain;
+

@@ -1,0 +1,53 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].CH_LETTER_REPORT}}</h4>
+        </div>
+    </div>
+    <div class="row pull-right">
+        <button class="btn" title="{{vm.vari[0].CLEAR}}" ng-click="vm.setupReport()">{{vm.vari[0].CLEAR}}</button>
+        <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-6 col-xs-12">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CH_NUMBER}}">{{vm.vari[0].CH_NUMBER}}</label><span class="required">*</span>
+            <input id="chNumber" type="text" class="form-control" ng-class="{'required-field': vm.showChNumberRed}" capitalize="true" list="chNumberMRUValues" ng-model="vm.chNumber" capitalize="true" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number')">
+            <datalist id="chNumberMRUValues">
+                <option ng-repeat="mruData in vm.chNumberMRUValues" value="{{mruData}}"></option>
+            </datalist>
+        </div>
+        <div class="col-md-4 col-sm-6 col-xs-12">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CH_LETTER_TYPE}}">{{vm.vari[0].CH_LETTER_TYPE}}</label>
+            <select ng-model="vm.letterType" class="form-control" ng-options="temp as temp.chLetterType for temp in vm.letterTypes" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"  ng-focus="vm.helpModalListener(vm.vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')"></select>
+        </div>
+        <div class="col-md-4 col-sm-6 col-xs-12">
+            <input type="checkbox" ng-model="vm.includeGraphic" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header')">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REQUESTED_BY}}">{{vm.vari[0].REQUESTED_BY}}</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESTED_BY_NAME}}">{{vm.vari[0].REQUESTED_BY_NAME}}</label><span>&nbsp;&nbsp;</span>
+                    </div>
+                    <div class="col-md-12">
+                        <input type="text" class="form-control" ng-model="vm.requestedBy" autocomplete="off" name="none" maxlength="8" ng-disabled="!vm.showName" ng-focus="vm.helpModalListener(vm.vari[0].REQUESTED_BY_GB, 'Requested_By_Name')">
+                            <span ng-click="vm.findLogin()" ng-if="vm.showName" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="checkbox" ng-model="vm.showName" ng-change="vm.clickShowName()"  ng-focus="vm.helpModalListener(vm.vari[0].SHOW_NAME, 'Show_Name')">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHOW_NAME}}">{{vm.vari[0].SHOW_NAME}}</label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

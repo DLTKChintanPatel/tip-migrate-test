@@ -827,6 +827,9 @@ import { CommCodeClauseCodeRelationUpdateRequestDTO } from './dto/commCodeClause
 import { CommCodeClauseCodeRelationUpdateResponseDTO } from './dto/commCodeClauseCodeRelationUpdateResponseDTO.model';
 import { CommCodeClauseCodeRelationListRequestDTO } from './dto/commCodeClauseCodeRelationListRequestDTO.model';
 import { CommCodeClauseCodeRelationListResponseDTO } from './dto/commCodeClauseCodeRelationListResponseDTO.model';
+import { GetChLetterTypeListResponseDTO } from './dto/getChLetterTypeListResponseDTO.model';
+import { CaTypesForReportResponseDTO } from './dto/caTypesForReportResponseDTO.model';
+import { ChRecordGetRequestDTO } from './dto/chRecordGetRequestDTO.model';
 
 
 
@@ -3395,6 +3398,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     listCommodityCodeClauseCodeRelations(params: CommCodeClauseCodeRelationListRequestDTO) {
         return this.doPut<CommCodeClauseCodeRelationListResponseDTO>('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
+    getChLetterTypeList(params: BaseRequestDTO) {
+        return this.doPut<GetChLetterTypeListResponseDTO>('ch/getChLetterTypeList', params);
+    }
+
+    getCaTypesForReport(params: BaseRequestDTO) {
+        return this.doPut<CaTypesForReportResponseDTO>("ca/getCaTypesForReport", params);
+    }
+
+    checkChIdentification(params: ChRecordGetRequestDTO) {
+        return this.doPut<SuccessDTO>('ch/checkIdentification', params);
     }
 
 }
