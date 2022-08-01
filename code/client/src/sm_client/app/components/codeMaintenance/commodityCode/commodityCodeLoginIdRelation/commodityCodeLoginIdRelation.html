@@ -4,13 +4,13 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" [disabled]="isSaveDeleteButtonDisable()" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="isSaveDeleteButtonDisable() || !selectedRelationKey" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="this.relationDataEdit || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="this.relationDataEdit || screenIsViewOnly || !selectedRelationKey" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" 
-                [disabled]="!relationDataEdit || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)"
+                [disabled]="!relationDataEdit || screenIsViewOnly"
                 (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" 
-                [disabled]="!relationDataEdit || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)"
+                [disabled]="!relationDataEdit || screenIsViewOnly"
                 (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
@@ -36,7 +36,7 @@
 <ng-template #loginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.loginId}}
-        <i *ngIf="isLoginFieldEditable(options)"
+        <i *ngIf="!screenIsViewONly"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openLoginIdFindForm(options.rowIndex)">
         </i>
@@ -48,7 +48,7 @@
         <dx-text-box [value]="options.data.loginId" [maxLength]="8" (onValueChanged)="onLoginIdValueChanged($event, options)" 
             >
         </dx-text-box>
-        <i *ngIf="isLoginFieldEditable(options)"
+        <i *ngIf="!screenIsViewOnly"
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openLoginIdFindForm(options.rowIndex)">
         </i>

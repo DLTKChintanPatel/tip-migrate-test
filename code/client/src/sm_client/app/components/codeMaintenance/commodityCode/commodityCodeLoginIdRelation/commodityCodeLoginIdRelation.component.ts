@@ -19,6 +19,7 @@ import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { CommCodeLoginIdRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
 
 @Component({
     selector: 'commodity-code-login-id-relation',
@@ -32,7 +33,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     uiRouter: UIRouter;
     record: CommCodeLoginIdRelationDTO;
     vari: any[];
-    readOnly: boolean;
     screenIsViewOnly: boolean;
     commodityCodeLoginIdRelationListData: CommCodeLoginIdRelationDTO[];
     originalLoginIdRelationData: CommCodeLoginIdRelationDTO[];
@@ -94,10 +94,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     }
 
     setScreenViewOnly() {
-        this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.MDfrmCommodity953.accessType == "V" ) {
-            this.screenIsViewOnly = true;
-        }      
+       this.screenIsViewOnly = this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.MDfrmCommodity953.accessType == "V"   
     }
 
     isSaveDeleteButtonDisable() {
@@ -224,11 +221,10 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                                     this.saveData();
                                 } else if (count > 1) {
                                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_RELATION;
-                                    let clickOkAction = () => {
+                                    this.showOkWarning(warningMessage).then(() => {
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "loginId");
-                                    };
-                                    this.showOkWarning(warningMessage);
+                                    });
                                 }
                                 found = true;
                                 break;
@@ -236,11 +232,10 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                         }
                         if (!found) {
                             this.warningMessage = this.vari[0].INVALID_LOGINID;
-                            let clickOkAction = () => {
+                            this.showOkWarning(this.warningMessage).then(() => {
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "loginId");
-                            };
-                            this.showOkWarning(this.warningMessage);
+                            });
                         }
                     }
                 });
@@ -253,7 +248,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         if ( this.relationDataEdit ) {
             let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let params = {
+                let params: CommCodeLoginIdRelationUpdateRequestDTO = {
                     "isNew":                 this.newRelation,
                     "isUpdate":              !this.newRelation,
                     "isDelete":              false,

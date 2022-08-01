@@ -58,14 +58,14 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             } else {
                 let warningMessage = this.vari[0].ENTER_COMMODITY_CODE;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    $('#commRefNum').focus();
+                    this.doFocus("commRefNum")
                 })
                 return true;
             }
         } else {
             let warningMessage = this.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#opportunityCount').focus();
+                this.doFocus("opportunityCount")
             })
         }
         return false;
@@ -83,7 +83,6 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             "isReactivating": false
         };
 
-        this.domain.setCurrentSelectedRecord(this.record);
 
         this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
             .subscribe( data => {
@@ -111,7 +110,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         }
     }
 
-    dateToFrmtDateDetailedWithoutAmPm(date) {
+    dateToFrmtDateDetailedWithoutAmPm(date: string) {
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 

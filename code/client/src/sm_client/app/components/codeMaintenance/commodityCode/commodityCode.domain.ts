@@ -47,7 +47,7 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
         return [{
            "name":   "CommodityCodeLoginIdRelation",
            "url":    "app.codemaintenance.commoditycode.commoditycodeloginidrelation",
-           "title":  "LOCATION_TO_BIN_LOCATION"
+           "title":  "LOGIN_ID_RELATION"
        },
        {
         "name":   "CommodityCodeClauseCodeRelation",

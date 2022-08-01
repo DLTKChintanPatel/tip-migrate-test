@@ -44,12 +44,11 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.commodityCodeMRUValues = this.commodityCodeQueryService.getMRUList("commodityCodeMRU");
     }
 
     ngOnDestroy(): void {
@@ -59,13 +58,13 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
     queryData(){
         $log.info( 'queryData' );
         if (this.domain.queryData.commRefNum) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commRefNum);
+            this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commRefNum);
         }
         let params : ListCommCodeRequestDTO = {
-            "commRefNum":       this.domain.queryData.commRefNum ? this.domain.queryData.commRefNum : null,
-            "commDesc":         this.domain.queryData.commDesc ? this.domain.queryData.commDesc : null,
-            "loginId":          this.domain.queryData.loginId ? this.domain.queryData.loginId : null,
-            "clauseCode":       this.domain.queryData.clauseCode ? this.domain.queryData.clauseCode : null,
+            "commRefNum":       this.domain.queryData.commRefNum,
+            "commDesc":         this.domain.queryData.commDesc,
+            "loginId":          this.domain.queryData.loginId,
+            "clauseCode":       this.domain.queryData.clauseCode,
             "opportunityCount": this.domain.queryData.opportunityCount,
             "RStatus":          this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
@@ -82,7 +81,8 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
                     this.domain.currentGridResults = data.commCodeList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);                }
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);              
+                  }
             } )
     }
 

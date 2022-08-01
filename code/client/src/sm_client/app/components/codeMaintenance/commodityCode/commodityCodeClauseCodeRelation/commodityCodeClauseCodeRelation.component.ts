@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
@@ -38,7 +38,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     vari: any[];
     readOnly: boolean;
     clauseList: GClauseCode[];
-    clauseListMap: ClauseType[];
+    clauseListMap: Map<string, GClauseCode> = new Map<string, GClauseCode>();
     screenIsViewOnly: boolean;
     commodityCodeClauseCodeRelationListData: CommCodeClauseCodeRelationDTO[];
     originalClauseCodeRelationData: CommCodeClauseCodeRelationDTO[];
@@ -133,7 +133,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "rStatus":      'A'
         };
-        return this.commodityCodeClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
+        this.commodityCodeClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
             let message = data.message;
             
             if (message) {
@@ -144,10 +144,10 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
 
             } else {
                 this.clauseList = data.clauseCodeList;
-                this.clauseListMap = [];
+                this.clauseListMap.clear();
                 if (this.clauseList) {
                     this.clauseList.forEach(clause => {
-                        this.clauseListMap[clause.clauseCode] = clause;
+                        this.clauseListMap.set(clause.clauseCode, clause);
                     });
                 }
                 this.gridListConfig = this.commodityCodeClauseCodeRelationSetGridConfig();
@@ -156,10 +156,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     }
 
     setScreenIsViewOnly() {
-        this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.MDfrmCommodity953.accessType == "V" ) {
-            this.screenIsViewOnly = true;
-        }
+      this.screenIsViewOnly = this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.MDfrmCommodity953.accessType == "V";
     }
 
     loadCommodityCodeClauseCodeRelationList () {
@@ -233,7 +230,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                 this.setRelationDataEdit(true);
             }
             e.newData.clauseCode = e.newData.clauseCode ? e.newData.clauseCode.toUpperCase() : null;
-            let clause = lodash.get(this.clauseListMap, `[${e.newData.clauseCode}]`, {});
+            let clause = this.clauseListMap.get(`[${e.newData.clauseCode}]`)
             e.newData.origBusinessUnit = clause.businessUnit;
             e.newData.clauseMtsn = clause.clauseMtsn;
             e.newData.attachmentGrp = clause.attachmentGrp;
@@ -272,13 +269,12 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                 }
                 this.memoText = "";
                 this.clauseCodeAttachmentSettings.attachmentGrp = 0;
-                this.setupAttachBars(this.clauseCodeAttachmentSettings);
+                // this.setupAttachBars(this.clauseCodeAttachmentSettings);
             }
         };
      
         return gridConfig;
     }
-
 
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
@@ -316,7 +312,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         }
         this.clauseCodeAttachmentSettings.attachmentGrp = attachmentGrp;
         this.clauseCodeAttachmentSettings.businessUnit = businessUnit;
-        this.setupAttachBars(this.clauseCodeAttachmentSettings);
+        // this.setupAttachBars(this.clauseCodeAttachmentSettings);
     }
 
     setCommentsElement(memoHtml: string) {
@@ -501,10 +497,6 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         }
         return true;
     }
-
 }
 
 
-type ClauseType = {
-    [key: string]: GClauseCode;
-}
