@@ -755,7 +755,7 @@
                             <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
                             <div>
                                 <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button>
-                                <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+                                <div class="row" style="margin-bottom: 10px;" ng-if="element.elementType === 'customDataCalculation'" >
                                         <div class='col-sm-3 text-left'>
                                                 <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
                                         </div>
