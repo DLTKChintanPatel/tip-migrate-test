@@ -1,4 +1,4 @@
-// LINT_TAG 90C94C0DC75FFEA753AC491F799B6F957544AA96F786E6AF5AED77217A353E58
+// LINT_TAG 9D2358D190A62E14A3ABBE41D55CF873227F984AB60039788398B2E59FD31A1
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -141,7 +141,7 @@ import './codeMaintenance/assetTransaction/assetTransaction';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import './complaintHandling/chAdministration/chReports/chReports';
+// import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
@@ -323,7 +323,7 @@ export default angular.module('app.components', [
     'app.ipmasterrelation',
     'app.rimaintenance',
     'app.chlettertype',
-    'app.chreports',
+    // 'app.chreports',
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
