@@ -1,0 +1,148 @@
+'use strict';
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import { AmSpecificCriteriaQueryService } from './amSpecificCriteriaQuery.service';
+import {AmSpecificCriteriaDomain} from '../amSpecificCriteria.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { AuditTypeFindFormComponent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
+import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
+
+@Component({
+	selector: 'am-specific-criteria-query',
+	templateUrl: './amSpecificCriteriaQuery.html'
+  })
+export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
+    dataService: DataService;
+    vari: any[];
+    domain: AmSpecificCriteriaDomain;
+    uiRouter: UIRouter;
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
+	@ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
+	@ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
+	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+
+    constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, dataService: DataService, 
+        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("amSpecificCriteriaQuery", dataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        
+        this.dataService = dataService;
+        this.domain = amSpecificCriteriaDomain;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.domain.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info( 'query' );
+        if (this.domain.queryData.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        }
+        if (this.domain.queryData.supplierNumber) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplierNumber);
+        }
+        if ( this.domain.queryData.siteCode ) {
+            this.dataService.addMRUEntry( "siteCodeMRU", this.domain.queryData.siteCode );
+        }
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "critCode":     this.domain.queryData.critCode,
+            "partNumber":   this.domain.queryData.partNumber,
+            "supplier":     this.domain.queryData.supplierNumber,
+            "siteCode":     this.domain.queryData.siteCode,
+            "location":     this.domain.queryData.locationCode,
+            "auditType":    this.domain.queryData.auditType,
+            "orderBy":      this.domain.queryData.orderBy,
+            "rStatus":      this.domain.queryData.active ? 'A' : 'I',
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.amSpecificCriteriaQueryService.queryAmSpecificCriteria(params)
+            .subscribe( data => {
+                $log.info( 'amSpecificCriteriaList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.amCriteriaList;
+                    this.domain.originalGridData.forEach(item => {
+                        item.critDate = dateToFrmtDateYyyyMmDd(frmtDateToDate(item.critDate));
+                    });
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+                }
+            } );
+    }
+
+    updatedSupplier() {
+        this.domain.queryData.siteCode = "";
+        this.validateSupplierAndGetSiteCodes();
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.domain.queryData.supplierNumber
+        };
+        this.amSpecificCriteriaQueryService.getSupplierName(params)
+            .subscribe(data => {
+                let siteCodeList: string[] = data.siteCodeList ? data.siteCodeList : [];
+                if (siteCodeList && siteCodeList.length == 1) {
+                    this.domain.queryData.siteCode = siteCodeList[0];
+                }
+            });
+    }
+
+    openAuditTypeFindForm() {
+        this.auditTypeFindFormComponent.showFindForm();
+    }
+     
+    auditTypeFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        this.domain.queryData.auditType = rows[0].auditTypeCode;
+    }
+
+    openLocationFindForm() {
+        this.locationFindFormComponent.showFindForm({moduleType: 'AM'});
+    }
+     
+    locationFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        this.domain.queryData.locationCode = rows[0].locateCode;
+    }
+
+    openSupplierFindForm() {
+        this.supplierFindFormComponent.showFindForm();
+    }
+     
+    supplierFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        this.domain.queryData.supplierNumber = rows[0].supplierNumber;
+    }
+
+    openPartNumberFindForm() {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+     
+    partNumberFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        this.domain.queryData.partNumber = rows[0].partNumber;
+    }
+}

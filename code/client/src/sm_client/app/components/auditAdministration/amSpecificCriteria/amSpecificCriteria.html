@@ -1,202 +1,80 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div class="white-bk">
-        <div class="row margin-btn-rows">
-            <div class="col-md-4 col-sm-4">
-                <h4>{{vm.vari[0].SPECIFIC_CRITERIA}}</h4>
-            </div>
-            <div id="buttonbar" class="col-md-8 col-sm-8">
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-                <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.isCreateDeleteDisable()" ng-hide="!vm.domain.query.active">
-                    <i class="glyphicon glyphicon-plus noMargin"></i>
-                </button>
-                <button class="btn" id="deleteRecordButton" title="Delete" ng-click="vm.deleteRecord()" ng-disabled="vm.isCreateDeleteDisable() || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.query.active">
-                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                </button>
-                <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
-                    <i class="glyphicon glyphicon-ok noMargin"></i>
-                </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-mousedown="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable" ng-hide="!vm.domain.query.active">
-                    <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}"
-                    ng-show="!vm.domain.query.active"
-                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'A'"
-                    ng-click="vm.reactivateRecord()"
-                >
-                    {{vm.vari[0].REACTIVATE}}
-                </button>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <!-- <div class="col-sm-9">
-                <div class="row">
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true" name="commonCriteriaCode" autocomplete="off"/>
-                    </div>
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true"  name="none" autocomplete="off"/>
-                    </div>
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true"  name="none" autocomplete="off"/>
-                    </div>
-                </div>
-            </div> -->
-            <div class="col-sm-9">
-                <div class="row">
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].AUDIT_TYPE}}</label>
-                        <input id="auditType" type="text" class="form-control input" ng-model="vm.domain.headerData.auditType" ng-readonly="!vm.domain.recordCreationInProcess"
-                        capitalize="true" name="auditType" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:0')" />
-                        <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                    </div>
-                    <div class="col-sm-8 form-group has-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
-                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.location" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:1')" />
-                        <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control input" list="supplierMRUList" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
-                        ng-onblur="vm.validateSupplier();" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:2')" />
-                        <datalist id="supplierMRUList">
-                            <option ng-repeat="mruData in vm.domain.supplierMRUValues" value="{{mruData}}"></option>
-                        </datalist>
-                        <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                    </div>
-                    <div class="col-sm-4 form-group has-feedback">
-                        <label>{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:3')" />
-                        <select ng-model="vm.domain.headerData.siteCode" class="form-control" ng-options="x for x in vm.domain.siteCodeList" style="width:auto;"
-                        ng-if="vm.domain.recordCreationInProcess" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:4')"></select>
-                    </div>
-                    <div class="col-sm-2 form-group has-feedback">
-                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:5')" />
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 form-group has-feedback">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control input" list="partNumberMRUList" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:6')" />
-                        <datalist id="partNumberMRUList">
-                            <option ng-repeat="mruData in vm.domain.partNumberMRUValues" value="{{mruData}}"></option>
-                        </datalist>
-                        <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <span 
-                            ng-click="vm.showInfoDrilldownFrom(vm.domain.headerData.partNumber, vm.vari[0].PART_NUMBER, vm.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)" 
-                            ng-disabled="!vm.domain.recordCreationInProcess" 
-                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
-                            class="form-control-feedback"
-                        >
-                            <i class="glyphicon glyphicon-info-sign" />
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div>
-<div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="ipTypes" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="iptype" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.amspecificcriteria.amspecificcriteriaquery"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].QUERY}}
-                    </a>
-            </li>
-            <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.amspecificcriteria.amspecificcriterialist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LIST}}
-                    </a>
-            </li>
-            <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="ipIdent" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.amspecificcriteria.amspecificcriteriadetail"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].SPECIFIC_CRITERIA}}
-                    </a>
-            </li>
-        </ul>
-    </div>
-</div>
-<ui-view></ui-view>
-</div>
+<tip-code-maintenance titleLabel="SPECIFIC_CRITERIA" [lang]="vari[0]" [domain]="domain">
 
-<div class="modal" id="amSpecificCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+    <div class="row" headerFields>
+        <div class="row">
+            <div class="col-sm-4 form-group has-feedback">
+                <label>{{vari[0].AUDIT_TYPE}}</label>
+                <input id="auditType" type="text" class="form-control input" [(ngModel)]="domain.record.auditType" [disabled]="!domain.isNewRecord()"
+                capitalize="true" name="auditType" autocomplete="off" (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:0')" />
+                <span (click)="openAuditTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" *ngIf="domain.isNewRecord()">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            <div class="col-sm-8 form-group has-feedback">
+                <label>{{vari[0].LOCATION_CODE}}</label>
+                <input type="text" class="form-control input" [(ngModel)]="domain.record.location" [disabled]="!domain.isNewRecord()" capitalize="true"
+                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:1')" />
+                <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" *ngIf="domain.isNewRecord()">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 form-group has-feedback">
+                <label>{{vari[0].SUPPLIER}}</label>
+                <input type="text" class="form-control input" list="supplierMRUList" [(ngModel)]="domain.record.supplier" [disabled]="!domain.isNewRecord()" capitalize="true"
+                (blur)="validateSupplier()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:2')" />
+                <datalist id="supplierMRUList">
+                    <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
+                </datalist>
+                <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" *ngIf="domain.isNewRecord()">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-4 form-group has-feedback">
+                <label>{{vari[0].SITE_CODE}}</label>
+                <input type="text" class="form-control input" [(ngModel)]="domain.record.siteCode" readonly capitalize="true" *ngIf="!domain.isNewRecord()"
+                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:3')" />
+                <select [(ngModel)]="domain.record.siteCode" class="form-control" *ngIf="domain.isNewRecord()" style="width:auto;"
+                    (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:4')"                             >
+                    <option *ngFor="let siteCode of domain.siteCodeList" [value]="siteCode">{{ siteCode }}</option>
+                </select>
+            </div>
+            <div class="col-sm-2 form-group has-feedback">
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control input" [ngModel]="domain.record.businessUnit" readonly capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:5')" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 form-group has-feedback">
+                <label>{{vari[0].PART_NUMBER}}</label>
+                <input type="text" class="form-control input" list="partNumberMRUList" [(ngModel)]="domain.record.partNumber" [disabled]="!domain.isNewRecord()" capitalize="true"
+                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:6')" />
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                </datalist>
+                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" *ngIf="domain.isNewRecord()">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+                <span (click)="drilldownPartNumber(domain.record.partNumber)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="glyphicon glyphicon-info-sign"></i>
+                </span>
             </div>
         </div>
     </div>
-</div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
 
-<!-- Warning Modal -->
-<div class="modal" id="amSpecificCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
 
-<!-- Yes/No Modal -->
-<div class="modal2" id="duplicateCritWarningYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.reactivateCrit()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+</tip-code-maintenance>
 
-<!-- Find Form -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipaudittypefindform lang="vm.vari[0]" pagescope="vm"></tipaudittypefindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-audit-type-find-form [lang]="vari[0]" (onOkClicked)="auditTypeFindFormGridClickOK($event)"></tip-audit-type-find-form>
+<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
