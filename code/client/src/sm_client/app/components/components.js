@@ -62,7 +62,6 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
-import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
@@ -252,7 +251,6 @@ export default angular.module('app.components', [
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'acworkday',
     'app.receivinginspection',
     'app.riskmanagement',
     // 'app.amaudittypetocommonrelation',

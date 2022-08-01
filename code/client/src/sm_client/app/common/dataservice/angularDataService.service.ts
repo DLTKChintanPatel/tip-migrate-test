@@ -816,6 +816,10 @@ import { DMCatToApprovalsListResponseDTO } from './dto/dMCatToApprovalsListRespo
 import { DmCatToApprovalsRequestDTO } from './dto/dmCatToApprovalsRequestDTO.model';
 import { DMCatToApprovalsUpdateRequestDTO } from './dto/dMCatToApprovalsUpdateRequestDTO.model';
 import { DMCatToApprovalsUpdateResponseDTO } from './dto/dMCatToApprovalsUpdateResponseDTO.model';
+import { DateRangeRequestDTO } from './dto/dateRangeRequestDTO.model';
+import { WorkDaysResponseDTO } from './dto/workDaysResponseDTO.model';
+import { WorkDaysNewRequestDTO } from './dto/workDaysNewRequestDTO.model';
+import { WorkDayRequestDTO } from './dto/workDayRequestDTO.model';
 import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestDTO.model';
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
@@ -2417,13 +2421,28 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
 
+    deleteWorkDay(params: WorkDayRequestDTO) {
+        return this.doPut<SuccessDTO>('workday/deleteWorkDay', params);
+    }
+    
+    saveWorkDay(params: WorkDayRequestDTO) {
+        return this.doPut<SuccessDTO>('workday/saveWorkDay', params);
+    }
 
     listAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
     }
 
+    newWorkDays(params: WorkDaysNewRequestDTO) {
+        return this.doPut<WorkDaysResponseDTO>('workday/newWorkDays', params);
+    }
+
     saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseDTO>('cm/saveOrUpdateAssetCategory', params);
+    }
+
+    getAcWorkDays(params: DateRangeRequestDTO) {
+        return this.doPut<WorkDaysResponseDTO>('workday/getWorkDays', params);
     }
 
     deleteAssetClassification(params: GtToolClassRequestDTO) {

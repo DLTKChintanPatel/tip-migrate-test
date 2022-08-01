@@ -8,7 +8,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
-// import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -145,7 +145,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	selectedSecurityGroups: QueryBuilderSecurityGroupType[] = [];
     isSingleSecGrp: boolean = false;
     showSavePublicQueryOption: boolean = false;
-	// dropdownSettings: IDropdownSettings;
+	dropdownSettings: IDropdownSettings;
 	newQuery: QueryRecord;
     angularDataService: AngularDataService;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
@@ -208,16 +208,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.buildRelations();
         });
 
-        // this.dropdownSettings = {
-        //     "idField": "acIdSecGrpPk",
-        //     "textField": "label",
-        //     "defaultOpen": false,
-        //     "singleSelection": false,
-        //     "enableCheckAll": false,
-        //     "allowSearchFilter": false,
-        //     "limitSelection": -1,
-        //     "maxHeight": 150
-        // };
+        this.dropdownSettings = {
+            "idField": "acIdSecGrpPk",
+            "textField": "label",
+            "defaultOpen": false,
+            "singleSelection": false,
+            "enableCheckAll": false,
+            "allowSearchFilter": false,
+            "limitSelection": -1,
+            "maxHeight": 150
+        };
 	}
 
     ngAfterViewInit(): void {
