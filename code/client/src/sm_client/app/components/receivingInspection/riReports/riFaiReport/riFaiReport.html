@@ -132,15 +132,15 @@
     </div>
 </div>
 
-<tip-supplier-find-form *ngIf="findFormLoaded.supplier"
+<tip-supplier-find-form *ngIf="findFormLoaded['supplier']"
     [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"> 
 </tip-supplier-find-form>
 
-<tip-manufacturer-find-form *ngIf="findFormLoaded.manufacturer"
+<tip-manufacturer-find-form *ngIf="findFormLoaded['manufacturer']"
     [lang]="vari[0]" (onOkClicked)="manufacturerFindFormGridClickOK($event)"> 
 </tip-manufacturer-find-form>
 
-<tip-part-number-find-form *ngIf="findFormLoaded.partNumber"
+<tip-part-number-find-form *ngIf="findFormLoaded['partNumber']"
     [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"> 
 </tip-part-number-find-form>
 
