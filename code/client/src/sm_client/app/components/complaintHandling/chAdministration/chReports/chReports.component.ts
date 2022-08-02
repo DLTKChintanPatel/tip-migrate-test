@@ -7,6 +7,7 @@ import { ChReportsService } from "./chReports.service";
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { ChReportsCommonController } from "./chReportsCommon.controller";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Component({
 	selector: 'ch-reports',
@@ -43,7 +44,7 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
     getCaTypes() {
         this.domain.activeCaTypes  = [];
         this.domain.allCaTypes = [];
-        let params = {
+        let params : BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         return new Promise<boolean>((resolve) => {
