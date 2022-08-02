@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model';
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 
 @Component({
   selector: 'tip-commodity-find-form',
@@ -17,7 +18,7 @@ import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/
 
 export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent[]>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: CommodityFindFormDataType;
@@ -133,3 +134,5 @@ type CommodityFindFormDataType = {
     commodity?: string;
     description?: string;
 }
+
+export type CommodityFindFormEvent = (GCommCode) [];
