@@ -1934,11 +1934,11 @@ class ShopFloorExecutionController extends ComponentController {
                             console.log("Check skill level");
                             this.skillLevelOverrideListData = [];
                             let params = {
-                                "modLinkFrom": "SN",
-                                "modLinkPk": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                                "modLinkFrom":   "SN",
+                                "modLinkPk":     this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                                 "overriddenFor": this.userData.loginId,
-                                "businessUnit": this.userData.businessUnit,
-                            }
+                                "businessUnit":  this.userData.businessUnit,
+                            };
                             this.dataService.checkSkillOverride(params).then(skillData => {
                                 if (skillData.data.message) {
                                     self.warningMessage = this.vari[0][skillData.data.message] ? this.vari[0][skillData.data.message] : skillData.data.message;
@@ -1950,9 +1950,9 @@ class ShopFloorExecutionController extends ComponentController {
                                         let overrideComments;
                                         if (this.skillLevelOverrideListData[0].overrideMtsn) {
                                             let params1 = {
-                                                "moduleType": "G",
-                                                "rStatus": "A",
-                                                "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
+                                                "moduleType":   "G",
+                                                "rStatus":      "A",
+                                                "mtsn":         this.skillLevelOverrideListData[0].overrideMtsn,
                                                 "businessUnit": this.skillLevelOverrideListData[0].businessUnit
                                             };
                                             this.dataService.getMemoText(params1).then(data => {
@@ -1973,7 +1973,6 @@ class ShopFloorExecutionController extends ComponentController {
                                         self.openSkillLevelModal(data, self, 'USER', fromSfeList);
                                     }
                                 }
-
                             });
                         }
                     }
@@ -2289,7 +2288,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.overrideInv = false;
             this.expirationWarningFromMaterialAllocationLoad = false;
         }
-        }
+    }
 
     performOverride() {
         let self = this;
@@ -13124,10 +13123,10 @@ class ShopFloorExecutionController extends ComponentController {
                 this.expirationWarningFromMaterialAllocationLoad = true;
                 if (this.userData.samlUser != true) {
                     this.timeout(() => {
-                        openMaterialExpirationWarningMessages(this, warningMessage, [inventoryItem]);
+                        openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
                     }, 0);
                 } else {
-                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [inventoryItem]);
+                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ inventoryItem ]);
                 }
             } else if (!this.isNullOrEmpty(inventoryItem.shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeWipExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
@@ -13524,11 +13523,11 @@ class ShopFloorExecutionController extends ComponentController {
                                         // check already override or not
                                         this.skillLevelOverrideListData = [];
                                         let params = {
-                                            "modLinkFrom": "SN",
-                                            "modLinkPk": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                                            "modLinkFrom":   "SN",
+                                            "modLinkPk":     this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                                             "overriddenFor": this.userData.loginId,
-                                            "businessUnit": this.userData.businessUnit,
-                                        }
+                                            "businessUnit":  this.userData.businessUnit,
+                                        };
                                         this.dataService.checkSkillOverride(params).then(skillData => {
                                             if (skillData.data.message) {
                                                 self.warningMessage = this.vari[0][skillData.data.message] ? this.vari[0][skillData.data.message] : skillData.data.message;
@@ -13661,11 +13660,11 @@ class ShopFloorExecutionController extends ComponentController {
                                     // check already override or not
                                     this.skillLevelOverrideListData = [];
                                     let params = {
-                                        "modLinkFrom": "SN",
-                                        "modLinkPk": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                                        "modLinkFrom":   "SN",
+                                        "modLinkPk":     this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                                         "overriddenFor": this.userData.loginId,
-                                        "businessUnit": this.userData.businessUnit,
-                                    }
+                                        "businessUnit":  this.userData.businessUnit,
+                                    };
                                     this.dataService.checkSkillOverride(params).then(skillData => {
                                         if (skillData.data.message) {
                                             self.warningMessage = this.vari[0][skillData.data.message] ? this.vari[0][skillData.data.message] : skillData.data.message;
@@ -13910,7 +13909,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
         this.customeElementDataUpdated();
         this.currentElement.disableStartTime = false;
-        }
+    }
 
     openSelectSerialModal(groupManagementInfo) {
         this.domain.serialNumbers = [];
@@ -14478,15 +14477,17 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setStatusTimeLapseBatchSelectList(timeLapseOperationDataList, timeLapseBatchSelectList) {
-        timeLapseBatchSelectList.forEach(row => {
-            row.startDateTime = this.frmtDateToDate(row.startDateTime);
-            let index = timeLapseOperationDataList.findIndex(x => x.opCollectionBatchNumber === row.batchNumber);
-            if (row.status === "C" && index > -1) {
-                row.status = "Complete";
-            } else {
-                row.status = "Open";
-            }
-        });
+        if (timeLapseBatchSelectList) {
+            timeLapseBatchSelectList.forEach(row => {
+                row.startDateTime = this.frmtDateToDate(row.startDateTime);
+                let index = timeLapseOperationDataList.findIndex(x => x.opCollectionBatchNumber === row.batchNumber);
+                if (row.status === "C" && index > -1) {
+                    row.status = "Complete";
+                } else {
+                    row.status = "Open";
+                }
+            });
+        }
     }
 
     setStatusTimeLapseWarningBatchSelectList(timeLapseOperationDataList, timeLapseBatchSelectList) {
