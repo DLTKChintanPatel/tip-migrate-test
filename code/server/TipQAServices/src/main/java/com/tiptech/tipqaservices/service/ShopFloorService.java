@@ -1,4 +1,4 @@
-// LINT_TAG F27ABA222469E5D4D1C0A3AEAE67B8AC5286822B01860C0E3489B9FD89D9D909
+// LINT_TAG 250C5AB776FF6A47DA999AFFDC7607B4449A096EFCB5AE111B2E06280A1AA05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -376,6 +376,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -1478,9 +1479,8 @@ public class ShopFloorService {
                         return response;
                     }
                 }
-                
                 List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto,
-                        businessUnits, false, snSetup);
+                        Arrays.asList(sfeInstDataRequestDto.getBusinessUnit()), false, snSetup);
                 if(existingInstructions.size() > 0) {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
