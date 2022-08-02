@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model';
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 
 @Component({
   selector: 'tip-commodity-find-form',
@@ -17,7 +18,7 @@ import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/
 
 export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: CommodityFindFormDataType;
@@ -25,7 +26,7 @@ export class CommodityFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GCommCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -47,9 +48,10 @@ export class CommodityFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'commodityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'commodityFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCommodityOkFunction.bind(this)),
             "gridData":         []
         }
@@ -133,3 +135,5 @@ type CommodityFindFormDataType = {
     commodity?: string;
     description?: string;
 }
+
+export type CommodityFindFormEvent = GCommCode[];

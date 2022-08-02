@@ -2,27 +2,40 @@
     <div id="APQClosureParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfig || !vm.userData.isWebAdmin || !vm.apqTypeDomain || vm.apqTypeDomain.isScreenReadOnly"
-                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        [hidden]="!isFromUIConfig || !userData.isWebAdmin || !apqTypeDomain || apqTypeDomain.isScreenReadOnly"
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                </button>
             </div>
         </div>
 
-        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" 
-            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true">
-        </tipadminuidrawer>
-
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" 
-            ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" 
-                ng-if="element.isVisible" ng-repeat="element in vm.generalView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-            </div>
-            <div style="clear: both;"></div>
+        <tip-admin-ui-drawer 
+            connectWith="#APQClosureParentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsAdminDrawer">
+        </tip-admin-ui-drawer>
+        <div>
+            <tip-ui-sortable
+                connectWith="#APQClosureParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="generalView"
+                [options]="sortableOptionsGeneralView"
+                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                <div *ngFor="let element of generalView"
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig"></div>
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="findFormLoaded.dataSegment" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>

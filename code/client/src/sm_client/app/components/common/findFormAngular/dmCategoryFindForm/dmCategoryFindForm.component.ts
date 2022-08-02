@@ -42,9 +42,10 @@ export class DmCategoryFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'dmCategoryFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'dmCategoryFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickDMCategoryOkFunction.bind(this)),
             "gridData":         []
         }

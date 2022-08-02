@@ -41,19 +41,19 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    caNumberMRUValues: any;
-    partNumberMRUValues: any;
-    commodityCodeMRUValues: any;
-    locationMRUValues: any;
-    supplierMRUValues: any;
-    customerNumberMRUValues: any;
-    poNumberMRUValues: any;
-    contractMRUValues: any;
-    factoryCodeMRUValues: any;
-    assignedToMRUValues: any;
-    projectMRUValues: any;
-    workCenterMRUValues: any;
-    programCodeMRUValues: any;
+    caNumberMRUValues: string [];
+    partNumberMRUValues: string [];
+    commodityCodeMRUValues: string [];
+    locationMRUValues: string [];
+    supplierMRUValues: string [];
+    customerNumberMRUValues: string [];
+    poNumberMRUValues: string [];
+    contractMRUValues: string [];
+    factoryCodeMRUValues: string [];
+    assignedToMRUValues: string [];
+    projectMRUValues: string [];
+    workCenterMRUValues: string [];
+    programCodeMRUValues: string [];
     caTypes: string[];
     record: QueryValues = {};
 
@@ -233,7 +233,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
             "includeInactive":     this.record.includeInactive,
             "businessUnit":        this.userData.businessUnit,
             "isReportTypePDF":     this.domain.reportType == "EXCEL" ? false : true,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap as Map<string, number>,
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

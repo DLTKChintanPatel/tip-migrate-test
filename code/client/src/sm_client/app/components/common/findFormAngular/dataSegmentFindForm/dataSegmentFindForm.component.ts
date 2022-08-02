@@ -54,10 +54,11 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "dataSegmentListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "dataSegmentListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getDataSegmentListGridColumns(), 
                 this.multiSelect,
                 this.dataSegmentGridClickOK.bind(this)

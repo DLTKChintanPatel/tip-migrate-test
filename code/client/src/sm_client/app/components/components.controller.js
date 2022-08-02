@@ -60,17 +60,6 @@ class ComponentController {
             }
         }
         var self = this;
-        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            console.log("STATECHANGE", fromState.name, toState.name);
-            $log.info("CAPTURED StateChange.");
-            self.leavingState = fromState.name;
-            self.goingToState = toState.name;
-            self.goingToStateParams = toParams;
-            self.buChanged = true;
-            var api = fromState.name !== "" ? "" : "login";
-            this.dataService.updateLoggedInUsers(api);
-            this.cleanup("stateChange", event);
-        });
 
         //sets warning message
         $scope.$on('SET_WARNING_MESS', function (event, data) {

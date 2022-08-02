@@ -36,10 +36,11 @@ export class PartFamilyFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "partFamilyFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "partFamilyFindFormGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getPartFamilyListGridColumns(), 
                 this.multiSelect, 
                 this.partFamilyGridClickOK.bind(this)

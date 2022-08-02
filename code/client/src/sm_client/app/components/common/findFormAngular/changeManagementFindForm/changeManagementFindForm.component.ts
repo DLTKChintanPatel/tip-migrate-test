@@ -41,9 +41,10 @@ export class ChangeManagementFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'changeManagementFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'changeManagementFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.changeManagementGridClickOK.bind(this)),
             "gridData":         []
         }

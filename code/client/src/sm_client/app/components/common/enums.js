@@ -2196,6 +2196,8 @@ class Enums {
         // MD Risk Assessment Level grid
         this.RISK_ASSESSMENT_GRID_CONTAINER = "riskAssessmentGridContainer";
         this.RISK_ASSESSMENT_GRID_GENERIC_NAME = "riskAssessmentGridGenericName";
+
+        this.APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER = 'APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER'
     }
 }
 
