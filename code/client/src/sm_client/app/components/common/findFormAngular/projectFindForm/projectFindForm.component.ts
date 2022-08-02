@@ -45,9 +45,10 @@ export class ProjectFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'projectFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'projectFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

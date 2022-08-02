@@ -68,9 +68,10 @@ export class AuditFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'auditFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'auditFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickAuditOkFunction.bind(this)),
             "gridData":         []
         }

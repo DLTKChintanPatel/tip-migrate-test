@@ -47,9 +47,10 @@ export class ApprovalIdsComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'approvalIdsGridContainer';
         this.gridInfo = {
-            "gridContainer":    'approvalIdsGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.approvalIdsOkClick.bind(this)),
             "gridData":         []
         }

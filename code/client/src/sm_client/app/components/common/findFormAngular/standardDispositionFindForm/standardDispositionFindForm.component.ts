@@ -54,9 +54,10 @@ export class StandardDispositionFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'standardDispositionFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'standardDispositionFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
             "gridData":         []
         }

@@ -42,9 +42,10 @@ export class CriteriaClassCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'criteriaClassCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'criteriaClassCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCriteriaClassOkFunction.bind(this)),
             "gridData":         []
         }

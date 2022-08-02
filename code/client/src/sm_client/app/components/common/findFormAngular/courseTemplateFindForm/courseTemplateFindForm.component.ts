@@ -41,9 +41,10 @@ export class CourseTemplateFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'courseTemplateFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'courseTemplateFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.courseTemplateGridClickOK.bind(this)),
             "gridData":         []
         }

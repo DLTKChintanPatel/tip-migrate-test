@@ -46,9 +46,10 @@ export class CauseCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'causeCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'causeCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.causeCodeGridClickOK.bind(this)),
             "gridData":         []
         }
