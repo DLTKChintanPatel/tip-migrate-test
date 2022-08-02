@@ -55,6 +55,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     amSpecificCriteriaHistoryList: AmCriteria[];
     expanded: boolean;
     amSpecificCriteriaHistoryListGridHelper: GridHelper;
+    dxTextBoxHeight: number;
 
     constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, dataService: DataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
@@ -71,8 +72,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.auditMemoText = "";
         this.skillLevelDesc = "";
         this.expanded = false;
-
-        this.setMemoAndAttachment();
+        this.dxTextBoxHeight = 250;
     }
 
     ngOnInit(): void {
@@ -104,6 +104,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                     this.setMemoAndAttachment();
                 });
         });
+
+        this.getAttachmentSettings();
+        this.loadDescriptionListsData();
+        this.setMemoAndAttachment();
     }
 
     ngOnDestroy(): void {
@@ -117,9 +121,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         }
         this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.dataService, this.gridHistoryContainer, 
             this.gridHistoryGenericName, this.dataGrid.getGridInstance());
-        this.loadDescriptionListsData();
         this.setEditorConfig();
-        this.setMemoAndAttachment();
     }
 
     loadDescriptionListsData(): Promise<boolean> {
@@ -152,13 +154,15 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     setMemoAndAttachment() : void {
+        this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
+        this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
+        this.auditTextHistAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
         this.getMemo();
-        this.getAttachmentSettings();
     }
 
     getAttachmentSettings() {
         this.instructionAttachSettings = {
-            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
+            isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
             moduleType:          "AM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
@@ -169,7 +173,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             viewingDoc:          false
         };
         this.dmTemplateAttachSettings = {
-            isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
+            isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
             moduleType:          "AM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
@@ -198,6 +202,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     createNewComment() : void {
         this.domain.memoText = "";
         this.domain.memoTextEdited = false;
+    }
+
+    objectIsNullOrEmptyCaller(record: AmCriteria): boolean {
+        return this.objectIsNullOrEmpty(this.domain.currentSelectedRecord);
     }
 
     setEditorConfig() {
@@ -279,7 +287,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     filterBy(record: AmCriteria, item: AmCriteria) {
-        return item.auditType == record.auditType;
+        return item.critCode == record.critCode && record.critRev == record.critRev;
     }
 
     getMemo() {
@@ -311,7 +319,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.domain.memoText = memoHtml;
         setTimeout(() => {
             this.memoLoading = false;
-        }, 300);
+        }, 100);
     }
 
     openAmSpecificCriteriaHistory () {
@@ -396,9 +404,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     changeExpand() {
         this.expanded = this.expanded ? false : true;
         if (this.expanded) {
-            this.instructionHtmlEditorComponent.instance.option('height', '1000px');
+            this.dxTextBoxHeight = 1000;
         } else {
-            this.instructionHtmlEditorComponent.instance.option('height', '250px');
+            this.dxTextBoxHeight = 250;
         }
     }
 

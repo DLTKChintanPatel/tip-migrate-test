@@ -6,6 +6,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
+import lodash from 'lodash';
 
 export type AmSpecificCriteriaDomainEventTypes = DomainEventTypes;
 
@@ -92,6 +93,7 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
 
     setCurrentSelectedRecord(currentSelectedRecord: AmCriteria) {
         this.currentSelectedRecord = currentSelectedRecord;
+        this.record = lodash.cloneDeep(this.currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {

@@ -31,6 +31,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
 	@ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
 	@ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    siteCodeList: string[];
 
     constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, dataService: DataService, 
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -40,6 +41,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         this.domain = amSpecificCriteriaDomain;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
+        this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.domain.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
@@ -89,8 +91,8 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
                     });
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
+                    this.domain.record = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
                 }
             } );
     }
@@ -107,9 +109,9 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         };
         this.amSpecificCriteriaQueryService.getSupplierName(params)
             .subscribe(data => {
-                let siteCodeList: string[] = data.siteCodeList ? data.siteCodeList : [];
-                if (siteCodeList && siteCodeList.length == 1) {
-                    this.domain.queryData.siteCode = siteCodeList[0];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                if (this.siteCodeList && this.siteCodeList.length == 1) {
+                    this.domain.queryData.siteCode = this.siteCodeList[0];
                 }
             });
     }
@@ -136,6 +138,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
      
     supplierFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         this.domain.queryData.supplierNumber = rows[0].supplierNumber;
+        this.updatedSupplier();
     }
 
     openPartNumberFindForm() {

@@ -49,9 +49,6 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        });
     }
 
     ngOnDestroy(): void {
@@ -110,7 +107,6 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
             .subscribe(data => {
                 this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.domain.siteCodeList && this.domain.currentSelectedRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentSelectedRecord.siteCode) < 0) {
-                    this.domain.currentSelectedRecord.siteCode = "";
                     this.domain.record.siteCode = "";
                 }
             });
@@ -138,6 +134,7 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
      
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         this.domain.record.supplier = rows[0].supplierNumber;
+        this.validateSupplier();
     }
 
     openPartNumberFindForm() {

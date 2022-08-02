@@ -51,7 +51,7 @@
                         <label style="width:170px;">{{vari[0].SITE_CODE}}</label>
                         <select [(ngModel)]="domain.queryData.siteCode" class="form-control"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:4')"                             >
-                            <option *ngFor="let siteCode of domain.siteCodeList" [value]="siteCode">{{ siteCode }}</option>
+                            <option *ngFor="let siteCode of siteCodeList" [value]="siteCode">{{ siteCode }}</option>
                         </select>
                     </div>
                 </div> 

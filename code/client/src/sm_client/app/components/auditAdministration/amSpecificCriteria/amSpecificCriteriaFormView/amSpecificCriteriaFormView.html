@@ -73,21 +73,21 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED }}</label>
-                <input type="date" [ngModel]="domain.record.critDate" [disabled]="readOnly" class="form-control" tabindex="32001" readonly
+                <input type="date" [ngModel]="domain.record.critDate" class="form-control" tabindex="32001" readonly
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:8')" />                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].REVISED_BY }}</label>
-                <input type="text" [ngModel]="domain.record.whoModified" [disabled]="readOnly" class="form-control" tabindex="32002" readonly name="none" autocomplete="off"
+                <input type="text" [ngModel]="domain.record.whoModified" class="form-control" tabindex="32002" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:9')" />                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].REVISION }}</label>
-                <input type="text" [ngModel]="domain.record.critRev" [disabled]="readOnly"  class="form-control" tabindex="32003"
+                <input type="text" [ngModel]="domain.record.critRev" class="form-control" tabindex="32003"
                 readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:10')" />                
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-primary" style="margin-top:19px" (click)="openAmSpecificCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].VIEW_HISTORY }}</button>
+                <button class="btn btn-primary" style="margin-top:19px" [disabled]="objectIsNullOrEmptyCaller(this.domain.currentSelectedRecord)" (click)="openAmSpecificCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].VIEW_HISTORY }}</button>
             </div>
         </div>
         
@@ -126,7 +126,7 @@
                         </button>
                     </span>
                     <dx-html-editor #instructionHtmlEditor [(value)]="domain.memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.rstatus == 'I') || domain.record.businessUnit != userData.businessUnit"
-                        (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
+                    [height]="dxTextBoxHeight" (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                 </div>
             </div>
             <div class="row">
@@ -167,8 +167,8 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #instructionHtmlEditor [(value)]="auditMemoText" [readOnly]="true"
-                        (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
+                        <dx-html-editor #instructionHtmlEditor [value]="auditMemoText" [readOnly]="true"
+                        (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                     </div>
                     <div class="col-sm-12">
                         <tip-attachment-bar 
