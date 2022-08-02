@@ -183,8 +183,6 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             if ( keys.length == 0 && !this.newRecIndex) {
                 self.selectedRelationIndex = 0;
                 e.component.selectRowsByIndexes( 0 );
-            } else {
-                e.component.selectRowsByIndexes(this.newRecIndex);
             }
 
             let filter =  dataGrid.getCombinedFilter();
@@ -198,8 +196,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 self.mapSource.load()
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
-
                         self_.domain.tmSkillRelationListData = items;
+                        if (self_.newRecIndex == -1 && self_.domain.tmSkillRelationListData && self_.domain.tmSkillRelationListData.length > 0) {
+                            self_.newRecIndex = 0;
+                            e.component.selectRowsByIndexes(self_.newRecIndex);
+                        }
                     });
             }
         };
