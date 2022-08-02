@@ -46,10 +46,11 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo(): void {
+		let gridContainer = "taskCodeListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "taskCodeListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getDmTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.dmTaskCodeGridClickOK.bind(this),

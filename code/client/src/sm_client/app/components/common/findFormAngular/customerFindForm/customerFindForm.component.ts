@@ -51,9 +51,10 @@ export class CustomerFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'customerFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'customerFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCustomerOkFunction.bind(this)),
             "gridData":         []
         }

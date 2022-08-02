@@ -48,9 +48,10 @@ export class CommodityFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'commodityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'commodityFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCommodityOkFunction.bind(this)),
             "gridData":         []
         }

@@ -53,9 +53,10 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'commonCriteriaFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'commonCriteriaFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

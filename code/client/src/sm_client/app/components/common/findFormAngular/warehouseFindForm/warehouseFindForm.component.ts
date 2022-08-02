@@ -42,9 +42,10 @@ export class WarehouseFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'warehouseFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'warehouseFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.warehouseGridClickOK.bind(this)),
             "gridData":         []
         }

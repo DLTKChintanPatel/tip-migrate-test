@@ -40,9 +40,10 @@ export class JobCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'jobCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'jobCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickJobCodeOkFunction.bind(this)),
             "gridData":         []
         }

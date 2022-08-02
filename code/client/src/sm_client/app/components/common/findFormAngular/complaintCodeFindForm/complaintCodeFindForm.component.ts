@@ -40,9 +40,10 @@ export class ComplaintCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'complaintCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'complaintCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.complaintGridClickOK.bind(this)),
             "gridData":         []
         }

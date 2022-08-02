@@ -42,9 +42,10 @@ export class PartCriticalityFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'partCriticalityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'partCriticalityFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.partCriticalityGridClickOK.bind(this)),
             "gridData":         []
         }

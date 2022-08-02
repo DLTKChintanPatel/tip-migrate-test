@@ -45,9 +45,10 @@ export class DefectLocationFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'defectLocationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'defectLocationFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.defectLocationGridClickOK.bind(this)),
             "gridData":         []
         }
