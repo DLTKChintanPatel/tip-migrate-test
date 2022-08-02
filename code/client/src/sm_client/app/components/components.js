@@ -1,4 +1,4 @@
-// LINT_TAG 56B9980E85D117ABFEDB09B02542630390A21C9FB14549FCC5E4BD1D605E563
+// LINT_TAG DAC636CA2ED4AD5433C75897B5CF619255B4DBA8CCADB0D0816659A1528489B2
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -86,7 +86,6 @@ import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
-import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
@@ -257,7 +256,6 @@ export default angular.module('app.components', [
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',
-    'app.amspecificcriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',

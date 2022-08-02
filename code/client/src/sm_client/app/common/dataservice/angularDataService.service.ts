@@ -829,6 +829,13 @@ import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateRespons
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import {CaTypesForReportResponseDTO} from "./dto/caTypesForReportResponseDTO.model";
 import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
+import { AmSpecificCriteriaHistRequestDTO } from './dto/amSpecificCriteriaHistRequestDTO.model';
+import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
+import { AuditSpecificCriteriaUpdateRequestDTO } from './dto/auditSpecificCriteriaUpdateRequestDTO.model';
+import { AuditSpecificCriteriaUpdateResponseDTO } from './dto/auditSpecificCriteriaUpdateResponseDTO.model';
+import { GetAmSpecificCriteriaListRequestDTO } from './dto/getAmSpecificCriteriaListRequestDTO.model';
+import { GetAmSpecificCriteriaListResponseDTO } from './dto/getAmSpecificCriteriaListResponseDTO.model';
+import { GetAuditSpecificCriteriaListResponseDTO } from './dto/getAuditSpecificCriteriaListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3421,6 +3428,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getFirstPassYieldReport(params: IpFirstPassYieldReportRequestDTO) {
         return this.doPutBlob("ip/getFirstPassYieldReport", params);
+    }
+
+    queryAmSpecificCriteria(params: GetAmSpecificCriteriaListRequestDTO) {
+        return this.doPut<GetAmSpecificCriteriaListResponseDTO>('audit/getAmSpecificCriteriaList', params);
+    }
+
+    updateAmSpecificCriteria(params: AuditSpecificCriteriaUpdateRequestDTO) {
+        return this.doPut<AuditSpecificCriteriaUpdateResponseDTO>('audit/updateAmSpecificCriteria', params);
+    }
+
+    getAmSpecificCriteriaHistory(params: AmSpecificCriteriaHistRequestDTO) {
+        return this.doPut<GetAuditSpecificCriteriaListResponseDTO>('audit/getAmSpecificCriteriaHist', params);
+    }
+
+    getAmCriteriaDropDownInfo(params?: null) {
+        return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
     }
 }
 

@@ -18,7 +18,7 @@ import { AmType } from '../../../../common/dataservice/domain/amType.model';
 
 export class AuditTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<AuditTypeFindFormEvent[]>();
     multiSelect: boolean = false;
     findFormData: AuditTypeFindFormDataType;
     dataService: DataService;
@@ -141,3 +141,5 @@ type AuditTypeFindFormDataType = {
     auditType?: string;
     description?: string;
 }
+
+export type AuditTypeFindFormEvent = AmType[];
