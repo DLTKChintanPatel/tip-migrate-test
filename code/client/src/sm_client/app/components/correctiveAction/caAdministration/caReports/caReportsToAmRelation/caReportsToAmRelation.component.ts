@@ -19,7 +19,6 @@ import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
     templateUrl: './caReportsToAmRelation.html'
   })
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{
-    caReportsToAmRelationService: CaReportsToAmRelationService;
     domain: CaReportsDomain;
     record: QueryValues;
     partNumberMRUValues: string[];
@@ -28,13 +27,12 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
     
-    constructor(caReportsToAmRelationService: CaReportsToAmRelationService, dataService: DataService,
+    constructor(private caReportsToAmRelationService: CaReportsToAmRelationService, dataService: DataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSevice: CaReportsService) {
         super("caReportsToAmRelation", caReportsSevice, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
-        this.caReportsToAmRelationService = caReportsToAmRelationService;
     }
 
     ngOnInit(): void {
@@ -63,9 +61,9 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
         this.domain.reportType =  "PDF";
     }
     resetFields() {
-        this.record.caNumber = null;
-        this.record.caLocation = null;
-        this.record.caPartNumber = null;
+        this.record.caNumber = "";
+        this.record.caLocation = "";
+        this.record.caPartNumber = "";
         this.record.showSqlQuery = false;
         this.domain.reportType = "PDF";
     }
@@ -84,11 +82,11 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
         }
         let params: CAToAMRelationRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;
-        params.caNumber = this.record.caNumber ? this.record.caNumber : "";
-        params.caLocation = this.record.caLocation ? this.record.caLocation : "";
-        params.caPartNumber = this.record.caPartNumber ? this.record.caPartNumber : "";
+        params.caNumber = this.record.caNumber;
+        params.caLocation = this.record.caLocation;
+        params.caPartNumber = this.record.caPartNumber;
         params.showSqlQuery = this.record.showSqlQuery;
-        params.isReportTypePDF = this.domain.reportType == "PDF" ? true : false;
+        params.isReportTypePDF = this.domain.reportType == "PDF";
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap as Map<String, Set<string>>;
         return params;
     }

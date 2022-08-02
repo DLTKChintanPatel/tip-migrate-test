@@ -8,9 +8,7 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 })
 
 export class CaReportsToAmRelationService {
-  constructor(private dataService: DataService) {
-    
-  }
+  constructor(private dataService: DataService) {}
 
   getMRUList(mapName: string) {
     return this.dataService.getMRUList(mapName);
@@ -19,5 +17,5 @@ export class CaReportsToAmRelationService {
   addMRUEntry(mapName: string, entry: string) {
     return this.dataService.addMRUEntry(mapName, entry);
   }
-  
+
 }

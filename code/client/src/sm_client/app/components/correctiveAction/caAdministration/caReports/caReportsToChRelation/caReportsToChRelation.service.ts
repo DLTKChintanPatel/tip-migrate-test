@@ -9,12 +9,6 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 
 export class CaReportsToChRelationService {
   
-  constructor(private dataService: DataService) {
-
-  }
-
-  getMRUList(mapName: string) {
-    return this.dataService.getMRUList(mapName);
-  }
+  constructor(private dataService: DataService) {}
 
 }

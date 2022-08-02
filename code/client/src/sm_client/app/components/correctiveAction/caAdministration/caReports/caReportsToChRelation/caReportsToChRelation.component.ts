@@ -18,12 +18,6 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
     templateUrl: './caReportsToChRelation.html'
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{
-    dataService: DataService;
-    vari: any[];
-    domain: CaReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    caReportsToChRelationService: CaReportsToChRelationService;
     partNumberMRUValues: string[];
     record: QueryValues;
 
@@ -32,13 +26,12 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     
     
 	
-    constructor(caReportsToChRelationService: CaReportsToChRelationService, dataService: DataService,
+    constructor(private caReportsToChRelationService: CaReportsToChRelationService, dataService: DataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService, caReportsService: CaReportsService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("caReportsToChRelation", caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
-        this.caReportsToChRelationService = caReportsToChRelationService;
     }
 
     ngOnInit(): void {
@@ -52,7 +45,6 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     }
 
     activate() {
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.clearReport();
     }
 
