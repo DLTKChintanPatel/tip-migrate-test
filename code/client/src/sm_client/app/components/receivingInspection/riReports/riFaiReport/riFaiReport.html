@@ -1,9 +1,11 @@
+
+
 <div class="container-fluid white-bk" >
     <div class="white-bk">
         <div class="row">
             <div class="col-xs-12">
-                <button class="btn btn-default pull-right" ng-attr-title="{{vm.vari[0].DOWNLOAD}}" ng-click="vm.runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <button type="button" class="btn btn-default pull-right" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                <button class="btn btn-default pull-right" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button type="button" class="btn btn-default pull-right" attr.title="{{vari[0].CLEAR}}" (click)="clearFields()" >{{vari[0].CLEAR }}</button>
             </div>
         </div>
         <div class="row">
@@ -11,80 +13,82 @@
                 &nbsp;
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="checkbox" step="1" min="1" ng-attr-title="{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}" ng-model="vm.params.printAttach">&nbsp;<label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                <input type="checkbox" step="1" min="1" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}" [(ngModel)]="params.printAttach">&nbsp;<label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                <label class="pull-right">{{vari[0].SEQUENCE_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" step="1" min="1" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-model="vm.params.risn" ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number')" >
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-            </div>
-            <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}" ng-model="vm.params.receiverNum" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number')" >
+                <input type="text" class="form-control" step="1" min="1" attr.title="{{vari[0].SEQUENCE_NUMBER}}" [(ngModel)]="params.risn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number')" >
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].PART_NUMBER}}</label>
+                <label class="pull-right">{{vari[0].RECEIVER_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" list="partNumberMRUList" ng-model="vm.params.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" >
+                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].RECEIVER_NUMBER}}" [(ngModel)]="params.receiverNum" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-xs-6">
+                <label class="pull-right">{{vari[0].PART_NUMBER}}</label>
+            </div>
+            <div class="col-md-4 col-xs-6">
+                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].PART_NUMBER}}" list="partNumberMRUList" [(ngModel)]="params.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" >
                 <datalist id="partNumberMRUList">
-                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                 </datalist>
-                <span ng-click="vm.partNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span (click)="partNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].PART_REVISION}}</label>
+                <label class="pull-right">{{vari[0].PART_REVISION}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-model="vm.params.partRevision" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision')" >
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].MANUFACTURER}}</label>
-            </div>
-            <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-model="vm.params.manufacturer" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer')" >
-                <span ng-click="vm.manufacturerFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].PART_REVISION}}" [(ngModel)]="params.partRevision" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')" >
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].SUPPLIER}}</label>
+                <label class="pull-right">{{vari[0].MANUFACTURER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control" capitalize="true" ng-attr-title="{{vm.vari[0].SUPPLIER}}" list="supplierMRUList" ng-model="vm.params.vNumber" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" >
+                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].MANUFACTURER}}" [(ngModel)]="params.manufacturer" (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer')" >
+                <span (click)="manufacturerFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-xs-6">
+                <label class="pull-right">{{vari[0].SUPPLIER}}</label>
+            </div>
+            <div class="col-md-4 col-xs-6">
+                <input type="text" class="form-control" capitalize="true" attr.title="{{vari[0].SUPPLIER}}" list="supplierMRUList" [(ngModel)]="params.vNumber" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier')" >
                 <datalist id="supplierMRUList">
-                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}">{{supplierMRUData}}</option>
                 </datalist>
-                <span ng-click="vm.supplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span (click)="supplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].SITE_CODE}}</label>
+                <label class="pull-right">{{vari[0].SITE_CODE}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <select  class="form-control"  ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-model="vm.params.siteCode" ng-options="x.siteCode for x in vm.siteCodeList"/>  
+                <select  class="form-control"  attr.title="{{vari[0].SITE_CODE}}" [(ngModel)]="params.siteCode">
+                    <option *ngFor="let siteCodeData of siteCodeList" value="{{siteCodeData.siteCode}}">{{siteCodeData.siteCode}}</option>
+                </select>  
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].DATE_FAI}}</label>
+                <label class="pull-right">{{vari[0].DATE_FAI}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <label>{{vm.vari[0].FROM}}</label>
+                <label>{{vari[0].FROM}}</label>
                 <tip-date-field 
                     input-id="firstDateFrom" 
                     class-name="form-control" 
@@ -92,11 +96,11 @@
                     type="date" 
                     min="1900-01-01"
                     max="9999-12-31"
-                    show-message-in-modal="true"
-                    ng-attr-title="{{vm.vari[0].DATE_FAI}}" 
-                    ng-model="vm.firstDateFrom" ></tip-date-field>
+                    [showMessageInModal]="true"
+                    [elementTitle]="vari[0].DATE_FAI" 
+                    [(value)]="firstDateFrom" ></tip-date-field>
                 
-                <label class="margin-btn-rows">{{vm.vari[0].TO}}</label>
+                <label class="margin-btn-rows">{{vari[0].TO}}</label>
                 <tip-date-field 
                     input-id="firstDateTo" 
                     class-name="form-control" 
@@ -104,30 +108,41 @@
                     type="date" 
                     min="1900-01-01"
                     max="9999-12-31"
-                    show-message-in-modal="true"
-                    ng-attr-title="{{vm.vari[0].DATE_FAI}}" 
-                    ng-model="vm.firstDateTo" ></tip-date-field>
+                    [showMessageInModal]="true"
+                    [elementTitle]="vari[0].DATE_FAI" 
+                    [(value)]="firstDateTo" ></tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                <label class="pull-right">{{vari[0].SERIAL_NUMBER}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input class="form-control"  type="text" capitalize="true" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-model="vm.params.serialNum" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number')" >
+                <input class="form-control"  type="text" capitalize="true" attr.title="{{vari[0].SERIAL_NUMBER}}" [(ngModel)]="params.serialNum" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number')" >
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-xs-6">
-                <label class="pull-right">{{vm.vari[0].REVIEWED_BY}}</label>
+                <label class="pull-right">{{vari[0].REVIEWED_BY}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input type="text" class="form-control"   ng-attr-title="{{vm.vari[0].REVIEWED_BY}}" ng-model="vm.params.reviewedBy" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY_OR_REVIEWED_BY, 'Reviewed_By')" >
+                <input type="text" class="form-control"   attr.title="{{vari[0].REVIEWED_BY}}" [(ngModel)]="params.reviewedBy" (focus)="helpModalListener(vari[0].REVISED_BY_OR_REVIEWED_BY, 'Reviewed_By')" >
             </div>
         </div>
     </div>
 </div>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
-<tipmanufacturerfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.manufacturer"></tipmanufacturerfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform>
+<tip-supplier-find-form *ngIf="findFormLoaded.supplier"
+    [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"> 
+</tip-supplier-find-form>
+
+<tip-manufacturer-find-form *ngIf="findFormLoaded.manufacturer"
+    [lang]="vari[0]" (onOkClicked)="manufacturerFindFormGridClickOK($event)"> 
+</tip-manufacturer-find-form>
+
+<tip-part-number-find-form *ngIf="findFormLoaded.partNumber"
+    [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"> 
+</tip-part-number-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>
+
