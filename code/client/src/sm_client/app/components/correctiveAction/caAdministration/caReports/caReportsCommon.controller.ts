@@ -1,0 +1,63 @@
+'use strict';
+import {ElementRef, Injectable, ViewChild} from "@angular/core";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import lodash from 'lodash';
+import $log from 'hlog';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import {CaReportsService} from "./caReports.service";
+import {CaReportsDomain} from "./caReports.domain";
+import DataService from "../../../../common/dataservice/dataService";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import BaseComponentController from "../../../baseComponent.controller";
+import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+
+@Injectable() 
+export class CaReportsCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    caReportsService: CaReportsService;
+    domain: CaReportsDomain;
+
+    constructor(name: string, caReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService,
+                uiRouter : UIRouter, caReportsDomain: CaReportsDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, caReportsDomain, tipSharedService);
+        this.domain = caReportsDomain;
+        this.caReportsService = caReportsService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    getCaTypes() {
+        this.domain.activeCaTypes  = [];
+        this.domain.allCaTypes = [];
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return firstValueFrom(this.caReportsService.getCaTypesForReport(params)).then(data => {
+            $log.info( 'Received: ', data );
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                return Promise.resolve(false);
+            } else {
+                this.domain.activeCaTypes = lodash.get(data, 'activeCaTypes', []);
+                this.domain.allCaTypes = lodash.get(data, 'allCaTypes', []);
+                return Promise.resolve(true);
+            }
+        });
+    }
+
+    validateDates(dateFrom, dateTo, focusId) {
+        if (this.validateDateRange(dateFrom, dateTo) < 0) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $(focusId).trigger('focus');
+            });
+            return false;
+        }
+        return true;
+    }
+
+    openDownLoadWarningModal() {
+        ($(this.domain.reportTypeSelectionModal.nativeElement) as any).modal('show');
+    }
+}

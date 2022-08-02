@@ -43,9 +43,10 @@ export class DmNumberFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'dmNumberFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'dmNumberFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.dmNumberGridClickOK.bind(this)),
             "gridData":         []
         }

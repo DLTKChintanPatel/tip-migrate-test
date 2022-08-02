@@ -47,9 +47,10 @@ export class CategoryCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'categoryCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'categoryCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.categoryCodeGridClickOK.bind(this)),
             "gridData":         []
         }

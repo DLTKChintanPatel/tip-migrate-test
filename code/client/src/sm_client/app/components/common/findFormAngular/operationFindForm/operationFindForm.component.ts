@@ -62,9 +62,10 @@ export class OperationFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'operationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'operationFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

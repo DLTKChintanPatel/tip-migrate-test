@@ -30,6 +30,8 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.model";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+import { ApqRecord } from "../../common/dataservice/domain/apqRecord.model";
+import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
 
 type ApqValidationError = {
     [key: string]: string
@@ -89,15 +91,16 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         if (changeSelectedRow) {
             changeSelectedRow(false);
         }
-        return this.getApqData(record)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (data.apqRecord) {
-                    this.setApqDataInScreen(data);
-                    this.domain.dispatchEvent("APQ_RECORD_CHANGED");
-                }
-            });
+        if (record.apqsn) {
+            return this.getApqData(record)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (data.apqRecord) {
+                        this.setApqDataInScreen(data);
+                    }
+                });
+        }
     }
 
     navigateToIdentification(stateParams = {}, alternateBroadcastMessage: APQDomainEvents = null) {
@@ -764,7 +767,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     shouldCheckRecordLockInThisScreen() {
-        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0;
+        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0 && !this.domain.subscribedRecords.includes(this.getCurrentRecordSn());
     }
 
     shouldSubscribeToRecordLockForCurrentRecord() {
@@ -906,7 +909,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         return "APQ" + apqsn + this.userData.businessUnit;
     }
 
-    getCurrentRecordSn() {
+    getCurrentRecordSn(): number {
         return lodash.get(this, "domain.selectedApqListRow.apqsn", 0);
     }
 
@@ -915,6 +918,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.domain.subscribedRecords.forEach(apqsn => {
                 this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(apqsn), this);
             });
+            this.domain.subscribedRecords = [];
         }
     }
 
@@ -1030,6 +1034,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    isClsAssignedToUser(apqRecord: ExtendedApqRecord, apqType: ApqTypeHist) {
+        return (apqType && apqType.restrictCls && apqType.restrictCls == "T" &&
+            apqRecord && apqRecord.apqWhoResp &&
+            !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, apqRecord.apqWhoResp, this.enums.MODULE_NAME.APQ));
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

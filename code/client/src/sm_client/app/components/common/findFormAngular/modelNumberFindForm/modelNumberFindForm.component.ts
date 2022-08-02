@@ -37,10 +37,11 @@ export class ModelNumberFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "modelNumberListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "modelNumberListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getModelNumberListGridColumns(), 
                 this.multiSelect, 
                 this.modelNumberGridClickOK.bind(this)

@@ -4,7 +4,7 @@
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton" 
-                        (click)="openTaskPlanning()" [disabled]="apqRecord.apqStatus != 'WP' && domain.apqTaskPlanGridData.length == 0" [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
+                        (click)="openTaskPlanning()" [disabled]="!apqRecord || (apqRecord.apqStatus != 'WP' && domain.apqTaskPlanGridData.length == 0)" [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !apqTypeDomain || apqTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>

@@ -41,9 +41,10 @@ export class SurveyApprovalFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'surveyApprovalFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'surveyApprovalFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

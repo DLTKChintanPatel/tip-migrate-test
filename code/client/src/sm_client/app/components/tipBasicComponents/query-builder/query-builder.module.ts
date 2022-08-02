@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { QueryBuilderComponent } from "./query-builder.component";
-// import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
+import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 import { TipQaUiModule } from "../tip-qa-ui/tip-qa-ui.module";
 import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -43,7 +43,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
     imports: [
         FormsModule,
         CommonModule,
-        // NgMultiSelectDropDownModule,
+        NgMultiSelectDropDownModule,
         TipQaUiModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,

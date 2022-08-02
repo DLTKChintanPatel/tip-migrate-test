@@ -35,10 +35,11 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "workOrderOperationStepsListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "workOrderOperationStepsListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getWorkOrderOperationStepsListGridColumns(), 
                 this.multiSelect, 
                 this.workOrderOperationStepsGridClickOK.bind(this)

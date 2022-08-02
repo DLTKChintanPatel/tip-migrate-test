@@ -35,10 +35,11 @@ export class AssetLimitationFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "assetLimitationFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "assetLimitationFindFormGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getCaLimitationListGridColumns(), 
                 this.multiSelect, 
                 this.assetLimitationGridClickOK.bind(this)

@@ -41,20 +41,22 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "caTaskPlanTemplateUpperListGridContainer";
         this.caTaskPlanTemplateUpperGridInfo = {
-            "gridContainer":    "caTaskPlanTemplateUpperListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.caTaskPlanTemplateUpperGridInfo.gridContainer, 
+                gridContainer, 
                 this.getCaTaskPlanTemplateUpperListGridColumns(), 
                 this.multiSelect, 
                 this.caTaskPlanTemplateGridClickOK.bind(this)
                 ),
             "gridData":         []
         }
+		gridContainer = "caTaskPlanTemplateLowerListGridContainer";
         this.caTaskPlanTemplateLowerGridInfo = {
-            "gridContainer":    "caTaskPlanTemplateLowerListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.caTaskPlanTemplateLowerGridInfo.gridContainer, 
+                gridContainer, 
                 this.getCaTaskPlanTemplateLowerListGridColumns(), 
                 this.multiSelect,
                 ),

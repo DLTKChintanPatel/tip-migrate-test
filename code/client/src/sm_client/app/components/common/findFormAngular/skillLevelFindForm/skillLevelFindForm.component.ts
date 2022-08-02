@@ -42,9 +42,10 @@ export class SkillLevelFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'skillLevelFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'skillLevelFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }
