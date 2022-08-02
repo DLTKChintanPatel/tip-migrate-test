@@ -3,9 +3,9 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
@@ -15,12 +15,12 @@ export type TmJobToSkillDomainEventTypes = DomainEventTypes;
 @Injectable({
   providedIn: 'root',
 })
-export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, TmJobToSkillDomainEventTypes> {
+export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmJobCode, TmJobToSkillDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (TmJobCode) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: TmJobCode;
+    originalGridData: (TmJobCode) [];
     newRecord: boolean;
     queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -31,6 +31,10 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     originalRelationData: any[];
+    usingChildren: any;
+    currentSelectedRelation: any;
+    screenReadOnly: any;
+    currentTmJobToSkillRelationGridResults: any[];
 
     constructor () {
         super();
@@ -42,7 +46,7 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tmjobtoskill", "SKILL_RELATION",'tmjobtoskillrelation');
+        this.tabInfoList = this.getDefaultTabInfoList("app.trainingmanagement.tmjobtoskill", "SKILL_RELATION",'relation');
         this.clear();
     }
 
@@ -54,6 +58,28 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
+    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        formViewUrl = formViewUrl ? formViewUrl : "formview";
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + formViewUrl,
+                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+            }
+        ]
+    }
     clear () {
         this.clearQueryData();
         this.recordEdited = false;
@@ -61,6 +87,8 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.currentSelectedRelation = {};
+        this.currentTmJobToSkillRelationGridResults = [];
     }
 
     getOriginalGridData() {
@@ -83,15 +111,15 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: TmJobCode[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: TmJobCode[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: TmJobCode) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

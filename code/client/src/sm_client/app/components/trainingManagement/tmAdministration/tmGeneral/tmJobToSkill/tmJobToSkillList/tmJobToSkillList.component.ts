@@ -6,13 +6,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TmJobToSkillListService } from './tmJobToSkillList.service';
 import {TmJobToSkillDomain, TmJobToSkillDomainEventTypes} from '../tmJobToSkill.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 
 @Component({
 	selector: 'tm-job-to-skill-list',
@@ -23,7 +23,7 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
     domain: TmJobToSkillDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<TmJobCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmJobToSkillListService: TmJobToSkillListService, dataService: DataService,
@@ -49,7 +49,7 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, TmJobToSkillDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmJobCode, TmJobToSkillDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmJobToSkillListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

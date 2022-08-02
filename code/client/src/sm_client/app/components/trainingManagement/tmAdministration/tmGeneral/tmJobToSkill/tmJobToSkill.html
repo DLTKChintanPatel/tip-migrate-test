@@ -1,7 +1,11 @@
 <tip-code-maintenance titleLabel="TM_JOB_TO_SKILL_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
-    
+    <div headerFields class="col-md-8 form-inline">
+        <label >{{ vari[0].JOB_CODE}}</label>
+        <input type="text" class="form-control" [disabled]="true" [value]="domain.currentSelectedRecord?.jobCode"  name="jobCode" autocomplete="off" (focus)="helpModalListener(vari[0].JOB_CODE, 'Job_Code', '0e8384cfbc8d2f8ab7a81da68da057c00c1f5041adc51ce2a578f3a598f64578:0')"/>
+        <input type="text" class="form-control" [disabled]="true" [value]="domain.currentSelectedRecord?.jobCodeDesc"  name="jobCodeDesc" autocomplete="off" (focus)="helpModalListener(vari[0].JOB_CODE, 'Job_Code', '0e8384cfbc8d2f8ab7a81da68da057c00c1f5041adc51ce2a578f3a598f64578:1')"/>
+    </div>
     <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">

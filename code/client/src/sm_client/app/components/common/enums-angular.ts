@@ -571,6 +571,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Tm Job Code List
   TM_JOB_TO_SKILL_LIST_GRID_CONTAINER = 'tmJobCodeListGridContainer',
   TM_JOB_TO_SKILL_LIST_GENERIC_NAME = 'tmJobCodeListGridGenericName',
+
+  // Tm Job Code Relation List
+  TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer',
+  TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
