@@ -5,12 +5,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { CaReports }  from './caReports.component';
 import { caReportsState } from './caReports.state';
 import { CaReportsActionPendingModule } from "./caReportsActionPending/caReportsActionPending.module";
+import { CaReportsAgingModule } from "./caReportsAging/caReportsAging.module";
 
 @NgModule({
   imports: [
     CommonModule,
     CaReportsActionPendingModule,
     FormsModule,
+    CaReportsAgingModule,
     UIRouterModule.forChild({
       states: [
         caReportsState
