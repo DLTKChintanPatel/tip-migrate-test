@@ -1,32 +1,23 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
+import lodash from 'lodash';
 import moment from 'moment';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { IpFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model';
-import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { IpFaiDomain } from './ipFai.domain';
-import { IpFaiService } from './ipFai.service'; 
+import { IpFaiService } from './ipFai.service';
 
 @Component({
-  selector: 'first-pass-yield',
+  selector: 'ip-fai',
   templateUrl: './ipFai.html'
 })
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
-  ipFaiService: IpFaiService;
-  dataService: DataService;
-  vari: any[];
-  domain: IpFaiDomain;
-  messageDialogBoxService: MessageDialogBoxService;
-  uiRouter: UIRouter;
-
   workOrderMRUValues: string[];
   partNumberMRUValues: string[];
   params: IpFaiReportRequestDTO;
@@ -35,22 +26,12 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
   @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
-  constructor(ipFaiService: IpFaiService, dataService: DataService, ipFaiDomain: IpFaiDomain, 
-    messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("ipfai", dataService, uiRouter, ipFaiDomain, tipSharedService);
-
-    this.domain = ipFaiDomain;
-    this.dataService = dataService;
-    this.messageDialogBoxService = messageDialogBoxService;
-    this.userData = this.dataService.getUser().getUserData();
-    this.ipFaiService = ipFaiService;
-    this.vari = this.dataService.returnLanguage();
-    this.uiRouter = uiRouter;
+  constructor(private ipFaiService: IpFaiService, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    super("ipfai", dataService, uiRouter, null, tipSharedService);
   }
 
   ngOnInit(): void {
     super.onInit();
-    this.domain.onBusinessUnitUpdated(this.userData);
     this.clearFields();
     this.loadMRUValues();
   }
@@ -74,27 +55,29 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   runReport() {
       fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
       if (!this.isValid(this.params)) {
-          this.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
+          this.tipSharedService.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
           return ;
       }
       if ( this.params.ipsn || this.params.partNumber || this.params.partRevision || this.params.firstDateFrom || this.params.firstDateTo ||
               this.params.serialNum || this.params.reviewedBy || this.params.mfgProcessRef || this.params.workOrder ) {
-          this.params.firstDateFrom = dateToFrmtDate(this.params.firstDateFrom);
-          this.params.firstDateTo = dateToFrmtDate(this.params.firstDateTo);
           this.addMruEntries();
           this.getFaiReport();
       } else {
-          this.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);
+          this.tipSharedService.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);
       }
   }
 
   getFaiReport() {
-      this.tipDowloadFileComponent.downloadFileFromServer( 
-        {
-          method: "PUT", 
-          name: 'ip/getFaiReport', 
-          fields: this.params
-        });
+    let params = lodash.cloneDeep(this.params);
+    params.firstDateFrom = dateToFrmtDate(params.firstDateFrom);
+    params.firstDateTo = dateToFrmtDate(params.firstDateTo);
+    
+    this.tipDowloadFileComponent.downloadFileFromServer( 
+      {
+        method: "PUT", 
+        name: 'ip/getFaiReport', 
+        fields: params
+      });
   }
 
   clearFields() {
@@ -125,6 +108,6 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   }
 
   workOrderFindFormClickOK(row: WorkOrderFindFormEvent) {
-      this.params.workOrder = (row[0] as SfeWorkOrderDTO).workOrder;
+      this.params.workOrder = row[0].workOrder;
   }
 }
