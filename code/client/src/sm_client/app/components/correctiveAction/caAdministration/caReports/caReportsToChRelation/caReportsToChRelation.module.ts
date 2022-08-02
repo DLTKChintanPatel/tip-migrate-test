@@ -12,7 +12,6 @@ import { caReportsToChRelationState } from './caReportsToChRelation.state';
 @NgModule({
   imports: [
     CommonModule,
-    CommonModule,
     FormsModule,
     BrowserModule,
     TipDownloadFileModule,

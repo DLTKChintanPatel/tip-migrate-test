@@ -24,11 +24,12 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     caReportsToChRelationService: CaReportsToChRelationService;
+    partNumberMRUValues: string[];
+    record: QueryValues;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    partNumberMRUValues: any;
-    record: QueryValues;
+    
     
 	
     constructor(caReportsToChRelationService: CaReportsToChRelationService, dataService: DataService,
@@ -80,7 +81,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
         params.caLocation = this.record.caLocation ? this.record.caLocation : "";
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType == "PDF" ? true : false;
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap as Map<String, Set<string>>;
         return params;
     }
 
@@ -97,7 +98,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
 }
 
 interface QueryValues{
-    caNumber: any;
-    caLocation: any;
-    showSqlQuery: boolean;
+    caNumber?: string;
+    caLocation?: string;
+    showSqlQuery?: boolean;
 }
