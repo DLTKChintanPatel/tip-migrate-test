@@ -769,7 +769,8 @@
                                             <label >{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                                             <div class="row">
                                                 <div class="col-sm-12">
-                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')"/>
+                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')" 
+                                                    id="{{'shopData_' + element.id}}" ng-init="vm.customDataLoadStatus['shopData_' + element.id] = false"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -796,7 +797,7 @@
                                         </div>
                                 </div>
                                 <div class="row margin-btn-rows" ng-if="element.elementType === 'customDataCalculation'" >
-                                        <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                                        <div ng-if="vm.customDataLoadStatus['shopData_' + element.id]" class='col-xs-12 margin-btn-rows' style="height: 400px">
                                                 <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
                                                 gridconfig="vm.customDataCalcGridConfig"
                                                 results="vm.customDataCalcGridData[element.id]"
