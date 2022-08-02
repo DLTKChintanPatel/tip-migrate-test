@@ -7,6 +7,7 @@ import { caReportsState } from './caReports.state';
 import { CaReportsActionPendingModule } from "./caReportsActionPending/caReportsActionPending.module";
 import { CaReportsAgingModule } from "./caReportsAging/caReportsAging.module";
 import { CaReportsLateLetterModule } from "./caReportsLateLetter/caReportsLateLetter.module";
+import { CaReportsToChRelationModule } from "./caReportsToChRelation/caReportsToChRelation.module";
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { CaReportsLateLetterModule } from "./caReportsLateLetter/caReportsLateLe
     FormsModule,
     CaReportsAgingModule,
     CaReportsLateLetterModule,
+    CaReportsToChRelationModule,
     UIRouterModule.forChild({
       states: [
         caReportsState
