@@ -1,4 +1,4 @@
-// LINT_TAG 7558172F04EA0B73E1D3A33DF20BCD413510144CF1001362A73201CBAFFA8464
+// LINT_TAG FB310AB22A83200212374E25E03021243985BE5D01ABCF514C0AB18CA25C5134
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         this.formLoaded = {};
+        this.customDataLoadStatus = [];
         this.domain.serialNumbers = null;
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
         this.sfeEntryStateParams = $stateParams.data;
@@ -300,6 +301,11 @@ class ShopFloorExecutionController extends ComponentController {
                     self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'witnessAuthenticate');
                 }
             });
+            $('#shopDataModal').scroll(function() {
+                if ("shopfloorexecution" === self.name) {
+                    self.shopDataModalOnScroll(self);
+                }
+            });
         });
 
         // rjw: need to reload the WO & operations when something changes in NC, IP or TI
@@ -423,6 +429,23 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfHeaderText = '';
         this.routeCode = '';
         this.routeNumber = null;
+    }
+
+    shopDataModalOnScroll(self = this) {
+        if (self && self.customDataLoadStatus) {
+            for (var key in self.customDataLoadStatus) {
+                if (key && !self.customDataLoadStatus[key]) {
+                    let element = $('#' + key)[0];
+                    if (element && element.getBoundingClientRect().top < (window.innerHeight + 2000)) {
+                        self.customDataLoadStatus[key] = true;
+                        let phase = self.scope.$root.$$phase;
+                        if (phase != '$apply' && phase != '$digest') {
+                            self.scope.$apply();
+                        }
+                    }
+                }
+            }
+        }
     }
 
     disableTraceabilityModalDragging() {
@@ -12151,6 +12174,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (pieceLevelDataGridInstance) {
                 pieceLevelDataGridInstance.refresh();
             }
+            this.shopDataModalOnScroll(this);
         }
     }
 
