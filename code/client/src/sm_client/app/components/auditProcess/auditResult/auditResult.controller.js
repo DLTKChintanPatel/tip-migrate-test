@@ -1,4 +1,4 @@
-// LINT_TAG 36DD0B6C8DAAA8998F811C3A2AF706D9BDB3EAE925ACE9BE4C8E7E0B66FB6E1D
+// LINT_TAG 6C6E2B5B60E4823A1029144BED3486076DC9760CA24DB79F6C1057D8FA7D2097
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1306,6 +1306,9 @@ class AuditResultController extends AuditProcessController {
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
+                    if (!this.objectIsEmpty(data.amType)) {
+                        this.domain.setAmType(data.amType);
+                    }
                     this.isAuditApprReq = this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
