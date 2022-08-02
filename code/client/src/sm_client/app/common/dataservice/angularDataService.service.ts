@@ -783,6 +783,7 @@ import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
 import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
 import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
 import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { GanttChartExportRequestDTO } from './dto/ganttChartExportRequestDTO.model';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
 import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
@@ -3317,6 +3318,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getDefaultVNumbers() {
         return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
+    }
+    exportGanttChart(params: GanttChartExportRequestDTO) {
+        return this.doPutBlob('exportGanttChart', params);
     }
     getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
         return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
