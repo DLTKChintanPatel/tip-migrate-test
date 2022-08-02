@@ -46,16 +46,18 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'upperTaskPlanTemplateFindFormGridContainer';
         this.upperGridInfo = {
-            "gridContainer":    'upperTaskPlanTemplateFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.upperGridInfo.gridContainer, this.getUpperGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getUpperGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }
 
+        gridContainer = 'lowerTaskPlanTemplateFindFormGridContainer';
         this.lowerGridInfo = {
-            "gridContainer":    'lowerTaskPlanTemplateFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.lowerGridInfo.gridContainer, this.getLowerGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getLowerGridColumns(), 
                                             this.multiSelect),
             "gridData":         []
         }

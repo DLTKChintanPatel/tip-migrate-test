@@ -53,9 +53,10 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     prepareGridInfo() {
+		let gridContainer = 'loginIdFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'loginIdFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

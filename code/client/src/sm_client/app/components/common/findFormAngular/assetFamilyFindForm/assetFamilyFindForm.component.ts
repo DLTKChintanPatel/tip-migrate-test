@@ -41,9 +41,10 @@ export class AssetFamilyFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'assetFamilyListGridContainer';
         this.gridInfo = {
-            "gridContainer":    'assetFamilyListGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickAssetFamilyOkFunction.bind(this)),
             "gridData":         []
         }

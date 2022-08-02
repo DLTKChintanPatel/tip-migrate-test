@@ -62,9 +62,10 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'receiverFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'receiverFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.receiverGridClickOK.bind(this)),
             "gridData":         []
         }

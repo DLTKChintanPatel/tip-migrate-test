@@ -42,9 +42,10 @@ export class WorkShiftFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'workShiftFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'workShiftFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.workShiftGridClickOK.bind(this)),
             "gridData":         []
         }

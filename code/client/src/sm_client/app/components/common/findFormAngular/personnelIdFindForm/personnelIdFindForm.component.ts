@@ -53,9 +53,10 @@ export class PersonnelIdFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'personnelIdFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'personnelIdFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.personnelIdGridClickOK.bind(this)),
             "gridData":         []
         }

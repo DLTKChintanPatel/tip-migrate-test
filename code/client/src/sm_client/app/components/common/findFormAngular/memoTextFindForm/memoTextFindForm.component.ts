@@ -66,9 +66,10 @@ export class MemoTextFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'memoTextFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'memoTextFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.memoTextGridClickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
             "gridData":         []
         }

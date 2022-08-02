@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRANSACTION_LOG_GRID_CONTAINER = "transactionLogGridContainer",
   TRANSACTION_LOG_GRID_GENERIC_NAME = "transactionLogGridGenericName",
 
+  // AC > Work Day
+  AC_WORK_DAY_GRID_CONTAINER = "acWorkDayGridContainer",
+  AC_WORK_DAY_GRID_GENERIC_NAME = "acWorkDayGridGenericName",
+
   // MD > Action
   ACTION_LIST_GRID_CONTAINER = "actionGridContainer",
   ACTION_LIST_GRID_GENERIC_NAME = "actionListGridGenericName",
@@ -567,6 +571,20 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_CATEGORY_GRID_GENERIC_NAME = "dmCategoryGridGenericName",
   DM_CATEGORY_APPROVAL_GRID_CONTAINER = "dmCategoryApprovalGridContainer",
   DM_CATEGORY_APPROVAL_GRID_GENERIC_NAME = "dmCategoryApprovalGridGenericName",
+
+  // Tm Job Code List
+  TM_JOB_TO_SKILL_LIST_GRID_CONTAINER = 'tmJobCodeListGridContainer',
+  TM_JOB_TO_SKILL_LIST_GENERIC_NAME = 'tmJobCodeListGridGenericName',
+
+  // Tm Job Code Relation List
+  TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer',
+  TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName',
+
+  // AM Specific Criteria
+  AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer",
+  AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList",
+  AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer",
+  AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryListGenericname",
 }
 
 export enum MESSAGE_DIALOG_BOX {

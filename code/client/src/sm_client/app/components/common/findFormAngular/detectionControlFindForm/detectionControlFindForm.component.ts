@@ -37,10 +37,11 @@ export class DetectionControlFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "detectionControlFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "detectionControlFindFormGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getDetectionControlListGridColumns(), 
                 this.multiSelect, 
                 this.detectionControlGridClickOK.bind(this)

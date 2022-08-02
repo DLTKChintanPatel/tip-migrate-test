@@ -112,9 +112,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.refreshData();
         }
 
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
-            this.setCurrentRecord( this.domain.selectedApqListRow );
-        }
+        // if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
+        //     this.setCurrentRecord( this.domain.selectedApqListRow );
+        // }
     }
 
     ngOnDestroy(): void {

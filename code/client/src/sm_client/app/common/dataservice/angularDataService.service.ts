@@ -783,6 +783,7 @@ import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
 import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
 import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
 import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { GanttChartExportRequestDTO } from './dto/ganttChartExportRequestDTO.model';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
 import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
@@ -816,11 +817,26 @@ import { DMCatToApprovalsListResponseDTO } from './dto/dMCatToApprovalsListRespo
 import { DmCatToApprovalsRequestDTO } from './dto/dmCatToApprovalsRequestDTO.model';
 import { DMCatToApprovalsUpdateRequestDTO } from './dto/dMCatToApprovalsUpdateRequestDTO.model';
 import { DMCatToApprovalsUpdateResponseDTO } from './dto/dMCatToApprovalsUpdateResponseDTO.model';
+import { DateRangeRequestDTO } from './dto/dateRangeRequestDTO.model';
+import { WorkDaysResponseDTO } from './dto/workDaysResponseDTO.model';
+import { WorkDaysNewRequestDTO } from './dto/workDaysNewRequestDTO.model';
+import { WorkDayRequestDTO } from './dto/workDayRequestDTO.model';
+import { TmPwAdminResponseDTO } from './dto/tmPwAdminResponseDTO.model';
+import { GetJobCodeToSkillRelRequestDTO } from './dto/getJobCodeToSkillRelRequestDTO.model';
+import { GetJobCodeToSkillRelResponseDTO } from './dto/getJobCodeToSkillRelResponseDTO.model';
+import { SaveJobCodeToSkillRelRequestDTO } from './dto/saveJobCodeToSkillRelRequestDTO.model';
 import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestDTO.model';
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import {CaTypesForReportResponseDTO} from "./dto/caTypesForReportResponseDTO.model";
-
+import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
+import { AmSpecificCriteriaHistRequestDTO } from './dto/amSpecificCriteriaHistRequestDTO.model';
+import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
+import { AuditSpecificCriteriaUpdateRequestDTO } from './dto/auditSpecificCriteriaUpdateRequestDTO.model';
+import { AuditSpecificCriteriaUpdateResponseDTO } from './dto/auditSpecificCriteriaUpdateResponseDTO.model';
+import { GetAmSpecificCriteriaListRequestDTO } from './dto/getAmSpecificCriteriaListRequestDTO.model';
+import { GetAmSpecificCriteriaListResponseDTO } from './dto/getAmSpecificCriteriaListResponseDTO.model';
+import { GetAuditSpecificCriteriaListResponseDTO } from './dto/getAuditSpecificCriteriaListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2417,13 +2433,28 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
 
+    deleteWorkDay(params: WorkDayRequestDTO) {
+        return this.doPut<SuccessDTO>('workday/deleteWorkDay', params);
+    }
+    
+    saveWorkDay(params: WorkDayRequestDTO) {
+        return this.doPut<SuccessDTO>('workday/saveWorkDay', params);
+    }
 
     listAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseListDTO>("cm/assetCategory", params);
     }
 
+    newWorkDays(params: WorkDaysNewRequestDTO) {
+        return this.doPut<WorkDaysResponseDTO>('workday/newWorkDays', params);
+    }
+
     saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
         return this.doPut<GtCategoryResponseDTO>('cm/saveOrUpdateAssetCategory', params);
+    }
+
+    getAcWorkDays(params: DateRangeRequestDTO) {
+        return this.doPut<WorkDaysResponseDTO>('workday/getWorkDays', params);
     }
 
     deleteAssetClassification(params: GtToolClassRequestDTO) {
@@ -3288,6 +3319,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getDefaultVNumbers() {
         return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
     }
+    exportGanttChart(params: GanttChartExportRequestDTO) {
+        return this.doPutBlob('exportGanttChart', params);
+    }
     getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
         return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
     }
@@ -3384,7 +3418,37 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getCaTypesForReport(params: BaseRequestDTO) {
         return this.doPut<CaTypesForReportResponseDTO>("ca/getCaTypesForReport", params);
     }
+    getTmPwadmin(params: BaseRequestDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('tm/tmPwadmin', params);
+    }
 
+    getTmJobCodeToSkillRelationList(params: GetJobCodeToSkillRelRequestDTO) {
+        return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params: SaveJobCodeToSkillRelRequestDTO) {
+        return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/updateSaveTmJobCodeToSkillRelation', params);
+    }
+
+    getFirstPassYieldReport(params: IpFirstPassYieldReportRequestDTO) {
+        return this.doPutBlob("ip/getFirstPassYieldReport", params);
+    }
+
+    queryAmSpecificCriteria(params: GetAmSpecificCriteriaListRequestDTO) {
+        return this.doPut<GetAmSpecificCriteriaListResponseDTO>('audit/getAmSpecificCriteriaList', params);
+    }
+
+    updateAmSpecificCriteria(params: AuditSpecificCriteriaUpdateRequestDTO) {
+        return this.doPut<AuditSpecificCriteriaUpdateResponseDTO>('audit/updateAmSpecificCriteria', params);
+    }
+
+    getAmSpecificCriteriaHistory(params: AmSpecificCriteriaHistRequestDTO) {
+        return this.doPut<GetAuditSpecificCriteriaListResponseDTO>('audit/getAmSpecificCriteriaHist', params);
+    }
+
+    getAmCriteriaDropDownInfo(params?: null) {
+        return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
+    }
 }
 
  

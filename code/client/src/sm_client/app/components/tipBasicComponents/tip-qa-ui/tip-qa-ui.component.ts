@@ -1,11 +1,13 @@
-import { Component, Input, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import DataService from '../../../common/dataservice/dataService';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
-import { DxDataGridComponent, DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxDataGridComponent } from 'devextreme-angular';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
+import { EventInfo } from 'devextreme/events';
 
 @Component({
   selector: 'tip-qa-ui',
@@ -64,5 +66,19 @@ export class TipQaUiComponent {
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
         return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection as string] : this.element.dropdownselection;
+    }
+
+    getElementTypesWithTextArea(): string[] {
+        return ["attachmentbarWithTextarea", "textarea", "attachmentbarWithTextareaAndButton"];
+    }
+
+    htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
+        let instance = e.component;
+        let quillInstane = instance.getQuillInstance();
+        quillInstane.on('text-change', (delta, oldDelta, source) => {
+            if (source == 'user') {
+                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
+            }
+        });
     }
 }

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
@@ -22,6 +22,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
@@ -42,7 +43,7 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
     templateUrl: './apqProcessing.html',
     selector: 'apq-processing'
 })
-export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy {
+export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {
         dataSegment?: boolean;
         infoDrillDown?: boolean;
@@ -59,6 +60,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsRiskAssessmentView: TipUiSortableOptions;
     thisContext: any;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
             element.handleAdminUIPaneOpenClose('APQProcessingParentId', false);
@@ -142,12 +144,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
         });
-
-        this.initializeApqProcessingFields();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.initializeApqProcessingFields();
     }
 
     setLanguageFromUiConfiguration() {
@@ -179,6 +183,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                     this.setScreenViewOnly();
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }

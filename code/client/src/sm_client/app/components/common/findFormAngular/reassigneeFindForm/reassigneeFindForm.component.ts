@@ -102,9 +102,10 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'reassigneeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'reassigneeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.assigneeGridClickOK.bind(this)),
             "gridData":         []
         }

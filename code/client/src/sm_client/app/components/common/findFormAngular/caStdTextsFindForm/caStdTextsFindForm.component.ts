@@ -52,9 +52,10 @@ export class CaStdTextsFindFormComponent implements OnInit{
     }
 
     prepareGridInfo() {
+		let gridContainer = "caStdTextsFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "caStdTextsFindFormGridContainer",
-            "gridConfig":        new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(),
+            "gridContainer":    gridContainer,
+            "gridConfig":        new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(),
                                                     this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
             "gridData":         []
         }

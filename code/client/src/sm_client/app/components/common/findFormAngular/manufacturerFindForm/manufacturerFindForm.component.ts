@@ -35,10 +35,11 @@ export class ManufacturerFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "manufacturerListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "manufacturerListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getManufacturerListGridColumns(), 
                 this.multiSelect, 
                 this.manufacturerGridClickOK.bind(this)

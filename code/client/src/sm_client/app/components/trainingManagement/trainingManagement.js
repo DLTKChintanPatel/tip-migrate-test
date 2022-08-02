@@ -1,4 +1,4 @@
-// LINT_TAG 21174FB0D9FE5C58DA1A0E9D884D203E0D7DB32801A3BD526AE4E48B42CE5301
+// LINT_TAG E539F6AD725F71FA357E1C2D03D25A3E33FB906032E4ECB9900E39F915259363
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,6 @@ import tmSetup from './tmAdministration/tmSetup/tmSetup';
 // import tmEscalation from './tmAdministration/tmGeneral/tmEscalation/tmEscalation';
 import tmJobToSkill from './tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill';
 import tmCourseTemplate from './tmCourseTemplate/tmCourseTemplate';
-import tmReports from './tmReports/tmReports';
 
 let trainingManagementComponent = function () {
     return {
@@ -31,9 +30,7 @@ let trainingManagement = angular.module( 'app.trainingmanagement', [
     'ui.bootstrap',
     tmSetup.name,
     tmCourseTemplate.name,
-    tmJobToSkill.name,
     // tmEscalation.name,
-    tmReports.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

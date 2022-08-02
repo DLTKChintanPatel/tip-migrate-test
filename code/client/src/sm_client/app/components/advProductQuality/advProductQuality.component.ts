@@ -36,6 +36,7 @@ import { ApqReportRequestDTO } from "../../common/dataservice/dto/apqReportReque
 import { map } from "rxjs/operators";
 import { ApqDeleteRequestDTO } from "../../common/dataservice/dto/apqDeleteRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
+import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -83,6 +84,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(DxHtmlEditorComponent) documentReversalCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild(ApqStatusPresentationModalComponent) apqStatusPresentationModal: ApqStatusPresentationModalComponent;
     @ViewChild(ApqSubscriptionComponent) apqSubscriptionComponent: ApqSubscriptionComponent;
     @ViewChild(ReassigneeFindFormComponent) reassignFindForm: ReassigneeFindFormComponent;
     reassignFindFormSettings: {
@@ -190,12 +192,6 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     canProcessApqRecordOnClosureTab() {
         return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getApqRecordToRead(), this.domain.getApqType()));
-    }
-
-    isClsAssignedToUser(apqRecord: ExtendedApqRecord, apqType: ApqTypeHist) {
-        return (apqType && apqType.restrictCls && apqType.restrictCls == "T" &&
-            apqRecord && apqRecord.apqWhoResp &&
-            !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, apqRecord.apqWhoResp, this.enums.MODULE_NAME.APQ));
     }
 
     saveOrCancelEnabled() {
@@ -823,7 +819,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     openPresentationModal() {
         // TODO:
-        // openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+        this.apqStatusPresentationModal.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
     }
 
     async getApqReportTypeByBU() {

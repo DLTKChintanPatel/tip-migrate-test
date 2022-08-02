@@ -45,9 +45,10 @@ export class CaCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'caCodefindFormDataGridContainer';
         this.gridInfo = {
-            "gridContainer":    'caCodefindFormDataGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.caCodeClickOK.bind(this)),
             "gridData":         []
         }

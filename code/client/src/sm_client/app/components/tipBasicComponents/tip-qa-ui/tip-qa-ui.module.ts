@@ -6,7 +6,7 @@ import { TipQaUiComponent } from "./tip-qa-ui.component";
 import { TipQaUiLabelModule } from "./tip-qa-ui-label/tip-qa-ui-label.module";
 import { ValidationSetupModule } from "./validation-setup/validation-setup.module";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { DxCheckBoxModule } from 'devextreme-angular';
+import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from "../tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "../grid/grid.module";
 import { TipDateFieldModule } from "../tip-date-field/tip-date-field.module";
@@ -26,6 +26,7 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
         GridModule,
         TipDateFieldModule,
         TipQaUiDropDownModule,
+        DxHtmlEditorModule,
         TipQaUiCheckBoxModule
     ],
     declarations: [TipQaUiComponent],

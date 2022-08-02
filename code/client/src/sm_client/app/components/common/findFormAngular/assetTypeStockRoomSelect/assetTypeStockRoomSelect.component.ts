@@ -57,9 +57,10 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'assetTypeStockRoomListGridContainer';
         this.gridInfo = {
-            "gridContainer": 'assetTypeStockRoomListGridContainer',
-            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(),
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(),
                 this.multiSelect, this.assetTypeStockRoomSelectGridClickOK.bind(this), this.changeSelectedRow.bind(this)),
             "gridData": []
         }

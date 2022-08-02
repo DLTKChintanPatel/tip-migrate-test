@@ -43,9 +43,10 @@ export class ProcessFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'processFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'processFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

@@ -92,9 +92,10 @@ export class NonconformanceFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'nonconformanceFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'nonconformanceFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.nonconformanceGridClickOK.bind(this)),
             "gridData":         []
         }
