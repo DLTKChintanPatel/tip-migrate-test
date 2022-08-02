@@ -79,7 +79,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
-    subscribedRecords: any[];
+    subscribedRecords: number[];
     showTaskPlanningDetail: boolean;
     apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];
