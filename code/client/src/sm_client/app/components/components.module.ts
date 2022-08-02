@@ -42,6 +42,7 @@ import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
+import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 
@@ -90,6 +91,7 @@ import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
     ApqTypeModule,
     CorrectiveActionModule,
     CaReportsActionPendingModule,
+    TrainingManagementModule,
     FirstPassYieldModule,
     IpFaiModule,
   ],
