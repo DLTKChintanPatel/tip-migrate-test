@@ -1,0 +1,546 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import { UIRouter } from "@uirouter/core";
+import lodash from 'lodash';
+import $log from 'hlog';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
+import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { AdvProductQualityDomain, ExtendedApqRecord } from '../advProductQuality.domain';
+import { AdvProductQualityService } from '../advProductQuality.svc';
+import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
+import { ApqTypeDomain } from '../apqAdministration/moduleSetup/apqType/apqType.domain';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+
+
+interface ApqClosureApqRecord extends ExtendedApqRecord {
+    closureComment?: string,
+}
+
+@Component({
+	selector: 'apq-closure',
+	templateUrl: './apqClosure.html'
+  })
+export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
+    findFormLoaded: {
+        dataSegment?: any;
+        infoDrillDown?: any;
+    } = {};
+    apqRecord: ApqClosureApqRecord;
+    generalView: TipQaUiElement[] = [];
+    receiving: boolean;
+    updating: boolean;
+    closureAttachSettings: TipAttachmentSettings;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    
+    dataSegmentFindForm: DataSegmentFindFormComponent;
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        if(element && this.findFormLoaded.dataSegment) {
+            this.dataSegmentFindForm = element;
+            this.addDataSegment();
+        }
+    }
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('APQClosureParentId', false);
+        }
+    }
+    infoDrillDownComponent: TipInfoDrilldownComponent;
+    infoDrillDownOpenFn: Function;
+    @ViewChild(TipInfoDrilldownComponent) set inforDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        if(element && this.findFormLoaded.infoDrillDown) {
+            this.infoDrillDownComponent = element;
+            if(this.infoDrillDownOpenFn) {
+                this.infoDrillDownOpenFn();
+            }
+        }
+    }
+    constructor(public dataService: DataService, public uiRouter: UIRouter,
+        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService,
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
+        super( 'apqClosure', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        this.findFormLoaded = {};
+        this.isFromUIConfig = false;
+        this.domain.currentTab = this.name;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.apqRecord = {};
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
+        }
+        this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_APQ", () => {
+            this.saveData(false);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
+            this.subscribeForRecordLockNotification();
+            this.initializeApqClosureFields();
+        });
+
+        this.subscribeToEventQueueService(this.apqTypeDomain, "APQ_TYPE_RECORD_CHANGED", (recordSaved) => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            if (recordSaved.payload) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.apqTypeDomain, "CANCEL_APQ_TYPE_CHANGES", () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.apqTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
+        this.domain.currentTab = this.name;
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.initializeApqClosureFields();
+    }
+
+    initAttachmentBars(): void {
+        this.closureAttachSettings = {
+            "isViewOnly":          this.isClosureViewOnly(),
+            "moduleType":          "APQ",
+            "canInsertAttachment": !this.isClosureViewOnly(),
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.closureAttachSettings );
+    }
+
+    saveClosureAttachments (attachmentGrp: number): void {
+        this.apqRecord.closureAttachmentGrp = attachmentGrp;
+        this.apqRecord.isClosureAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    updateClosureComment () {
+        this.apqRecord.isClosureTextRevised = 'T';
+        this.dataModified();
+    }
+
+
+
+
+
+    setLanguageFromUiConfiguration(): void {
+        const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+    }
+    
+
+    initializeUILayout(): void {
+        this.loadUILayout().then(() => {
+            this.initUISortingOptions();
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            if (this.isFromUIConfig) {
+                this.apqRecord = {};
+            } else {
+                this.loadCustomElementsData(this.apqRecord);
+                this.loadMemoTextOfClosureTab();
+                this.getAllAttachments();
+            }
+            if (this.isClosureViewOnly()) {
+                this.setScreenViewOnly();
+            }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        });
+    }
+
+    loadMemoTextOfClosureTab(): void {
+        this.apqRecord.closureComment = null;
+        this.getMemoTextByMtsn(this.apqRecord.closureMtsn).then(data => {
+            this.apqRecord.closureComment = data.text;
+        });
+    }
+
+    getAllAttachments(): void {
+        this.closureAttachSettings.attachmentGrp = this.apqRecord.closureAttachmentGrp;
+    }
+
+    getAllAttachmentBarSettings(): TipAttachmentSettings[] {
+        let attachmentSettingsArray: TipAttachmentSettings[] = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    
+
+    initUISortingOptions(): void {
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+            this.disableSortableOptions();
+        }
+    }
+
+    getSortableOptionsProperties(viewName: string): TipUiSortableOptions {
+        return {
+            // 'ui-floating': true,
+            // "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map((i)=> {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateApqType();
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    disableSortableOptions(): void {
+        this.sortableOptionsAdminDrawer = {
+            "disabled": true
+        };
+        this.sortableOptionsGeneralView = {
+            "disabled": true
+        };
+    }
+
+    updateApqType(): void {
+        this.updateCustomElementsValidations();
+        this.removeFieldsFromAdminDrawerView();
+        this.apqTypeDomain.recordEdited = true;
+        this.apqTypeDomain.saveDataDisable = false;
+    }
+
+    removeFieldsFromAdminDrawerView() {
+        let removableFields = this.getRemovableFieldsFromAdminDrawer();
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removableFields).includes(item.id));
+        let index = this.adminDrawerView.indexOf(removeElement);
+        if (!isNullOrEmpty(removeElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this[removableFields[removeElement.id]].push(removeElement);
+        }
+    }
+
+    getRemovableFieldsFromAdminDrawer() {
+        return {
+            'apqDocumentCompleted': 'generalView'
+        };
+    }
+
+
+    loadUILayout(): Promise<LoadLayoutResponseDTO> {
+        this.initAttachmentBars();
+        this.defaultUiFields();
+        if (!this.objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
+            return this.loadCustomElements().then(() => {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.domain.getApqType().type,
+                    "typeRev":      this.domain.getApqType().typeRev,
+                    "businessUnit": this.userData.businessUnit
+                };
+                return super.loadUILayout(params).then(result => {
+                    if (result && lodash.isString(result.layoutObject)) {
+                        let uiLayoutObj = JSON.parse(result.layoutObject);
+                        if (uiLayoutObj) {
+                            $log.info("Loading custom layout from server");
+                            this.processUILayoutString(uiLayoutObj);
+                        }
+                    } else {
+                        if (result && result.message) {
+                            $log.warn("Error from server on uiLoad: ", result.message);
+                        }
+                    }
+                    return result;
+                });
+            });
+        }
+        return Promise.resolve({} as LoadLayoutResponseDTO);
+    }
+
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let viewList = [ 'adminDrawerView', 'generalView' ];
+        viewList.forEach(item => {
+            this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
+        });
+    }
+
+    mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {
+        if (uiLayoutObj[viewName]) {
+            this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+        }
+    }
+
+    setScreenViewOnly(): void {
+        uiLayoutUtils.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+    }
+    
+    getCombinedArrayOfAllSection(): TipQaUiElement[][] {
+        return [ this.adminDrawerView, this.generalView ];
+    }
+
+    initializeApqClosureFields(): void {
+        this.getApqRecordForClosure();
+        this.initializeUILayout();
+    }
+
+    saveConfiguration(): void {
+        this.updateRecordsToElementsRelation();
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
+        let uiLayoutString = JSON.stringify(uiLayout);
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.domain.getApqType().type,
+            "typeRev":      this.domain.getApqType().typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    addDataSegment(): void {
+        if(this.findFormLoaded.dataSegment) {
+            super.addDataSegment(this.dataSegmentFindForm);
+        } else {
+            this.findFormLoaded.dataSegment = true;
+        }
+    }
+    
+    drilldownRevisedBy() {
+        this.infoDrillDownOpenFn = this.drilldownRevisedBy.bind(this);
+        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            if(this.findFormLoaded.infoDrillDown) {
+                let params: InfoDrilldownRequestDTO = {
+                    "drilldownValue":  fieldData,
+                    "drilldownValue2": fieldData2,
+                    "businessUnit":    this.userData.businessUnit,
+                    "drilldownType":   type
+                };
+                this.infoDrillDownComponent.showInfoDrilldown(caption, params);
+            } else {
+                this.findFormLoaded.infoDrillDown = true;
+            }
+        }
+    }
+
+    getApqRecordForClosure(): void {
+        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
+    }
+
+    validateRequiredCustomFields(): boolean {
+        let viewList = [ 'generalView' ];
+        return super.validateRequiredCustomFields(viewList);
+    }
+
+    getReadOnlyApqRecordOnThisScreen(): ExtendedApqRecord {
+        return lodash.cloneDeep(this.apqRecord);
+    }
+
+    saveData(userAcceptedAllWarnings: boolean): void {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
+            "apqRecord":               this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
+            "isCreating":              this.domain.isApqCreating,
+            "isUpdating":              this.domain.isApqUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit,
+            "conditions":              this.getListQueryConditions(),
+            "closureCommentText":      this.apqRecord.closureComment
+        };
+        this.formatDatesToString(apqRecordParams.apqRecord);
+
+        this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.showWarningMessage(message);
+                }
+            } else {
+                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                this.subscribeForRecordLockNotification();
+                this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                this.saveCustomElementsData(this.domain.getApqRecord())
+                    .then( () => this.initializeApqClosureFields() );
+            }
+        });
+    }
+
+    isClosureViewOnly() {
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL() 
+            || this.isClsAssignedToUser(this.domain.getApqRecord(), this.domain.getApqType());
+    }
+
+    isApqStatusWCL() {
+        return (this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'WCL');
+    }
+
+
+    defaultUiFields () {
+        this.adminDrawerView = [];
+        this.generalView = [
+            {
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSource":              this.apqRecord,
+                "bindValue":               "whoModified",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown":             true,
+                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+            },
+            {
+                "id":                      "dateModified",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSource":              this.apqRecord,
+                "bindValue":               "dateModified",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id":                      "apqDocumentCompleted",
+                "elementType":             "checkbox",
+                "displayLabelID":          "APQP_DOCUMENT_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSource":              this.apqRecord,
+                "bindValue":               "apqDocumentCompleted",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "APQP_DOCUMENT_COMPLETE"
+            },
+            {
+                "id":                      "closureComment",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CLOSURE_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              this.isClosureViewOnly(),
+                "attachmentSettings":      this.closureAttachSettings,
+                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
+                "dataSource":              this.apqRecord,
+                "bindValue":               "closureComment",
+                "width":                   "col-md-12",
+                "ngChangeEvent":           this.updateClosureComment.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
+                "disableResize":           this.isClosureViewOnly(),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "CLOSURE_COMMENTS"
+            }
+        ];
+        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.generalView);
+        }
+        if (this.isFromUIConfig && this.apqTypeDomain) {
+            [ ...this.generalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationService = this.apqTypeDomain.localizationService;
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
+    }
+}

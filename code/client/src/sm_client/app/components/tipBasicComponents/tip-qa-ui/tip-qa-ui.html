@@ -496,13 +496,13 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<div id="{{element.id}}" name="{{element.id}}" [contentEditable]="!element.isReadOnly" [innerHtml]="element.dataSource[element.bindValue]" 
-				(input)="element.dataSource[element.bindValue]=$event.target.innerHTML" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" style="height:83px;overflow-y: auto" 
-				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			</div>			 
+			<dx-html-editor name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)"
+				[readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" height="83px" valueType="html"
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+				(onContentReady)="htmlEditorOnContentReady($event)"
+			></dx-html-editor>			 
 		</div>
 	</div>
 </div>
@@ -893,14 +893,14 @@
 					class="form-control-feedback glyphicon glyphicon-fullscreen">
 				</span>
 			</div>
-			<div id="{{element.id}}" name="{{element.bindValue}}" [contentEditable]="!element.isReadOnly"
-				[innerHtml]="element.dataSource[element.bindValue]" (input)="element.dataSource[element.bindValue]=$event.target.innerHTML"
-				class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" style="height:83px; overflow: auto" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
-				[readonly]="element.isReadOnly" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			</div>
+			<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+				(onContentReady)="htmlEditorOnContentReady($event)"
+				name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
+			></dx-html-editor>
 		</div>
 	</div>
 	<div class="row">
@@ -933,12 +933,14 @@
 					style="pointer-events: auto;cursor:pointer;margin-right: 10px">
 				</span>
 			</span>
-			<div id="{{element.id}}" name="{{element.bindValue}}" [contentEditable]="!element.isReadOnly" [innerHtml]="element.dataSource[element.bindValue]" 
-				(input)="element.dataSource[element.bindValue]=$event.target.innerHTML" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" style="height:83px; overflow: auto" 
-				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"></div>
+			<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
+				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+				(onContentReady)="htmlEditorOnContentReady($event)"
+				name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
+			></dx-html-editor>
 		</div>
 	</div>
 	<div class="row">
@@ -2192,13 +2194,13 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<span id="{{element.id}}" name="{{element.bindValue}}" [(ngModel)]="element.dataSource[element.bindValue]"  
-			[contentEditable]="!element.isViewOnlyUser && !element.isReadOnly" [innerHtml]="element.dataSource[element.bindValue]" 
-			(input)="element.dataSource[element.bindValue]=$event.target.innerHTML" class="form-control" ngDefaultControl
-			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" style="height:83px; overflow: auto" 
-			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-		</span>			 
+		<dx-html-editor name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+			(onContentReady)="htmlEditorOnContentReady($event)"
+			[readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
+		></dx-html-editor>		 
 	</span>
 </span>
 
@@ -2222,13 +2224,14 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<span id="{{element.id}}" name="{{element.bindValue}}" [contentEditable]="!element.isViewOnlyUser && !element.isReadOnly" 
-		[innerHtml]="element.dataSource[element.bindValue]" (input)="element.dataSource[element.bindValue]=$event.target.innerHTML" class="form-control"  
-		[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-		[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" style="height:83px;  overflow: auto" 
-		(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-		(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-	</span>
+		<dx-html-editor class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
+			[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
+			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
+			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
+			(onContentReady)="htmlEditorOnContentReady($event)"
+			name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
+		></dx-html-editor>
 	</span>
 	<span style="height:24px;">
 		<tip-attachment-bar class="dropdown" [vari]="vari" [(settings)]="element.attachmentSettings" [isViewOnly]="element.isReadOnly"

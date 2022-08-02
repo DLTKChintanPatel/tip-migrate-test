@@ -40,7 +40,10 @@ import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess
 import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
 import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
+import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
+import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
+
 
 
 @NgModule({
@@ -85,7 +88,10 @@ import { TrainingManagementModule } from "./trainingManagement/trainingManagemen
     ProjectToPlanApprovalRelationModule,
     DmCategoryModule,
     ApqTypeModule,
-    TrainingManagementModule,
+    CorrectiveActionModule,
+    CaReportsActionPendingModule,
+TrainingManagementModule,
+
   ],
   entryComponents: []
 })
