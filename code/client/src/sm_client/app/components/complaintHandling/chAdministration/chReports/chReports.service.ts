@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { ChRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
@@ -21,5 +22,10 @@ export class ChReportsService {
         );
     }
 
+    checkChIdentification(params: ChRecordGetRequestDTO) {
+        return this.angularDataService.checkChIdentification(params).pipe(
+            map(response => response.body)
+        )
+    }
 }
 

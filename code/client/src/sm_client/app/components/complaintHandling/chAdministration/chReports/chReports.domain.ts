@@ -15,12 +15,15 @@ export class ChReportsDomain  extends EventQueueService<ChReportsDomainEventType
     activeCaTypes: any[];
     allCaTypes: any[];
     reportType: string;
+    chNumber: string;
 
     constructor() {
         super();
         this.clear();
     }
+
     clear() {
+        this.chNumber = "";
     }
 
     onBusinessUnitUpdated(userData: any) {

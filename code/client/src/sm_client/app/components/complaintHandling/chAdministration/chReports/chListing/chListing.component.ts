@@ -1,0 +1,318 @@
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ChReportsDomain } from "../chReports.domain";
+import { ChListingService } from "./chListing.service";
+import $log from 'hlog';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { ChReportsCommonController } from "../chReportsCommon.controller";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import lodash from "lodash";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+
+@Component({
+	selector: 'ch-listing',
+	templateUrl: './chListing.html'
+})
+export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
+
+    chListingService: ChListingService;
+    messageDialogBoxService: MessageDialogBoxService;
+    statusList: statusType[];
+    openStati: string[];
+    chTypeListAll: ChType[];
+    chTypeListActive: ChType[];
+    chType: string[];
+    chTypes: ChType[];
+    status: string[];
+    chNumberMRUValues: string[];
+    partNumberMRUValues: string[];
+    customerMRUValues: string[];
+    includeInactive: boolean;
+    toDate: Date;
+    fromDate: Date;
+    groupBy: string;
+    partNumber: string;
+    customer: string;
+    assignedTo: string;
+    department: string;
+    showSql: boolean;
+    showChNumberRead: boolean;
+
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
+    @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
+
+    constructor(chListingService: ChListingService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super('chListing', dataService, chListingService, uiRouter, chReportsDomain, messageDialogBoxService, tipSharedService);
+
+        this.chListingService = chListingService;
+        this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.statusList = this.getStatusList();
+        this.openStati = [ "NEW", "WE", "WCA", "WA", "WCL" ];
+        this.chTypeListAll = [];
+        this.chTypeListActive = [];
+        this.chType = [];
+        this.chTypes = [];
+
+        this.setup();
+    }
+
+    ngAfterViewInit() {
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getStatusList() {
+       return [{
+            "id":      "NEW",
+            "display": "NEW New,Add Detail"
+        },
+        {
+            "id":      "WE",
+            "display": "WE  Waiting Evaluation"
+        },
+        {
+            "id":      "WCA",
+            "display": "WCA Waiting Corrective Acton"
+        },
+        {
+            "id":      "WA",
+            "display": "WA  Waiting Approval"
+        },
+        {
+            "id":      "WCL",
+            "display": "WCL Waiting Close"
+        },
+        {
+            "id":      "CLS",
+            "display": "CLS Closed"
+        },
+        {
+            "id":      "VD",
+            "display": "VD  Void"
+        }]
+    }
+
+    selectOpenStati() {
+        this.status = lodash.cloneDeep(this.openStati);
+    }
+
+    clearStati() {
+        this.status = [];
+    }
+
+    setup() {
+        this.getChTypes();
+
+        this.chNumberMRUValues = this.chListingService.getMRUList('chNumberMRU');
+        this.partNumberMRUValues = this.chListingService.getMRUList('partNumberMRU');
+        this.customerMRUValues = this.chListingService.getMRUList('customerNumberMRU');
+    }
+
+    getChTypes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+        };
+      
+        this.chListingService.getAllChTypes(params).subscribe( data => {
+            $log.info("getChTypes result: ", data);
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.chTypeListAll = data.chTypeList;
+                this.chTypeListActive = [];
+                this.chTypeListAll.forEach( item => {
+                    if (item.rstatus == 'A') {
+                        this.chTypeListActive.push(item);
+                    }
+                });
+                this.inactiveChange();
+                this.setupReport();
+            }
+        });
+    }
+
+    inactiveChange() {
+        if (this.includeInactive) {
+            this.chTypes = lodash.cloneDeep(this.chTypeListAll);
+        } else {
+            this.chTypes = lodash.cloneDeep(this.chTypeListActive);
+        }
+        for (let i = (this.chType.length - 1); i >= 0; i--) {
+            let idx = this.chTypes.findIndex( item => {
+                return item.chType == this.chType[i];
+            } );
+            if (idx < 0) {
+                this.chType.splice(idx, 1);
+            }
+        }
+    }
+
+    setupReport() {
+        this.toDate = new Date();
+        let millis = this.toDate.getTime() - 15768000000;
+        this.fromDate = new Date(millis);
+        this.includeInactive = false;
+        this.inactiveChange();
+        this.chType = [];
+        this.chTypes.forEach(item =>{
+            this.chType.push(item.chType);
+        });
+        this.groupBy = "partNumber";
+        this.domain.chNumber = "";
+        this.partNumber = "";
+        this.customer = "";
+        this.assignedTo = "";
+        this.department = "";
+        this.showSql = false;
+        this.status = [];
+    }
+
+    triggerReport() {
+        let res = this.validate();
+        if (res.success) {
+            this.validateChNumber()
+                .then(pass => {
+                    if (pass) {
+                        this.showChNumberRead = false;
+                        this.updateMRUs();
+                        this.doReportDownload();
+                    }
+                });
+        } else {
+            let warningMessage = res.messages.join("\n");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    validate() {
+        let result = {
+            success: true,
+            messages: []
+        };
+        if (!this.chType || this.chType.length < 1) {
+            result.success = false;
+            let warn = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_REP;
+            let rep = this.vari[0].CH_TYPE;
+            warn = warn.replace("%1%", rep);
+            result.messages.push(warn);
+        }
+        if (!this.domain.chNumber && !this.status.length) {
+            result.success = false;
+            let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
+            result.messages.push(warn);
+        }
+        if (this.fromDate && this.toDate && this.fromDate > this.toDate) {
+            result.success = false;
+            let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            result.messages.push(warn);
+        }
+
+        return result;
+    }
+
+    doReportDownload() {
+        this.populateDateFromAndTo();
+        let params = {
+            "chTypeList": this.chType,
+            "groupBy": this.groupBy,
+            "chnumber": this.domain.chNumber,
+            "partNumber": this.partNumber,
+            "customer": this.customer,
+            "assignedTo": this.assignedTo,
+            "department": this.department,
+            "dateFrom":  this.fromDate ? dateToFrmtDate(this.fromDate) : null,
+            "dateTo": this.toDate ? dateToFrmtDate(this.toDate) : null ,
+            "businessUnit": this.userData.businessUnit,
+            "statusList": this.status,
+            "showSql": this.showSql,
+
+        };
+     
+        this.downloadFile.downloadFileFromServer({name: 'ch/getListingReport', method: 'PUT', fields: params});
+    }
+
+    populateDateFromAndTo() {
+        this.fromDate = this.fromDate ? this.fromDate : this.toDate;
+        this.toDate = this.toDate ? this.toDate : this.fromDate;
+    }
+
+    updateMRUs () {
+        if (this.domain.chNumber) {
+            this.chListingService.addMRUEntry('chNumberMRU', this.domain.chNumber);
+        }
+        if (this.partNumber) {
+            this.chListingService.addMRUEntry('partNumberMRU', this.partNumber);
+        }
+        if (this.customer) {
+            this.chListingService.addMRUEntry('customerNumberMRU', this.customer);
+        }
+    }
+
+    findPart() {
+        this.partNumberFindFormComponent.showFindForm(true);
+    }
+
+    partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
+        this.partNumber = rows[0].partNumber;
+    }
+
+    findCustomer() {
+        this.customerFindFormComponent.showFindForm();
+    }
+
+    customerFindFormGridClickOK(rows: CustomerFindFormEvent) {
+        this.customer = rows[0].customer;
+    }
+
+    findLogin() {
+        this.loginIdFindFormComponent.showFindForm();
+    }
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+        if (rows && rows.length) {
+            this.assignedTo = rows[0].loginId;
+        }
+    }
+
+    findDept() {
+        this.departmentFindFormComponent.showFindForm();
+    }
+
+    departmentFindFormGridClickOK(rows: DepartmentFindFormEvent) {
+        this.department = rows[0].deptNumber;
+    }
+
+    validatePartNumber() {
+
+    }
+
+    validateCustomer() {
+
+    }
+
+}
+
+
+type statusType = {
+    id: string,
+    display: string
+}
+
+

@@ -9,6 +9,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormDepartmentListRequestDTO } from "../../../../common/dataservice/dto/findFormDepartmentListRequestDTO.model";
+import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 
 @Component({
   selector: 'tip-department-find-form',
@@ -128,3 +129,5 @@ type FindFormDataType = {
     departmentName?: string;
     departmentNumber?: string;
 }
+
+export type DepartmentFindFormEvent = GDepartments[];

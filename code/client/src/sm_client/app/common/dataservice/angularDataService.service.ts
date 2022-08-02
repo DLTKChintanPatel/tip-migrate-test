@@ -3494,6 +3494,11 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     checkChIdentification(params: ChRecordGetRequestDTO) {
         return this.doPut<SuccessDTO>('ch/checkIdentification', params);
     }
+
+    getAllChTypeList(params: ChTypeListRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getAllChTypeList', params);
+    }
+
 }
 
  

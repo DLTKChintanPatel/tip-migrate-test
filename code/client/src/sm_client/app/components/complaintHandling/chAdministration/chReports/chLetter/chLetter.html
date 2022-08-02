@@ -12,7 +12,7 @@
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12">
             <label class="wrap-lablel" attr.title={{vari[0].CH_NUMBER}}>{{vari[0].CH_NUMBER}}</label><span class="required">*</span>
-            <input id="chNumber" type="text" class="form-control" [ngClass]="{'required-field': showChNumberRed}" capitalize="true" list="chNumberMRUValues" [(ngModel)]="chNumber" capitalize="true" name="none" autocomplete="off"
+            <input id="chNumber" type="text" class="form-control" [ngClass]="{'required-field': showChNumberRed}" capitalize="true" list="chNumberMRUValues" [(ngModel)]="domain.chNumber" capitalize="true" name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].CH_NUMBER, 'CH_Number')">
             <datalist id="chNumberMRUValues">
                 <option *ngFor="lef mruData of chNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -21,7 +21,7 @@
         <div class="col-md-4 col-sm-6 col-xs-12">
             <label class="wrap-lablel" attr.title={{vari[0].CH_LETTER_TYPE}}>{{vari[0].CH_LETTER_TYPE}}</label>
             <select [(ngModel)]="letterType" class="form-control"  (focus)="helpModalListener(vari[0].CH_LETTER_TYPE, 'CH_Letter_Type')">
-                <option *ngFor="let temp of letterTypes" [ngValue]="temp.chLetterType">{{temp.chLetterType}}</option>
+                <option *ngFor="let temp of letterTypes" [ngValue]="temp">{{temp.chLetterType}}</option>
             </select>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12">
@@ -54,3 +54,4 @@
 </div>
 
 <tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>

@@ -5,10 +5,11 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChLetterService } from "./chLetter.service";
-import $log from 'hlog';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
 
 
 @Component({
@@ -19,11 +20,9 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
     chNumberMRUValues: string[];
     chLetterService: ChLetterService;
-    letterTypes: any[];
+    letterTypes: ChStandardLetter[];
     requestedBy: string;
-    chLetterType: any;
-    letterType: any;
-    chNumber: string;
+    letterType: ChStandardLetter;
     includeGraphic: boolean;
     showName: boolean;
     showChNumberRed: boolean;
@@ -34,13 +33,17 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
 
     constructor(chLetterService: ChLetterService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super('chLetter', dataService, uiRouter, chReportsDomain, tipSharedService);
+        super('chLetter', dataService, chLetterService, uiRouter, chReportsDomain, messageDialogBoxService, tipSharedService);
 
-        chLetterService = chLetterService;
+        this.chLetterService = chLetterService;
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
+    }
+
+    ngAfterViewInit() {
         this.activate();
     }
 
@@ -50,9 +53,9 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
 
     activate() {
-        this.chNumberMRUValues = this.dataService.getMRUList('chNumberMRU');
+        this.chNumberMRUValues = this.chLetterService.getMRUList('chNumberMRU');
 
-        let params = {
+        let params : BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit,
         };
     
@@ -79,9 +82,8 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     }
 
     setupReport() {
-        this.chLetterType = null;
         this.letterType = this.letterTypes ? this.letterTypes[0] : null;
-        this.chNumber = null;
+        this.domain.chNumber = null;
         this.includeGraphic = true;
         this.showName = false;
         this.showChNumberRed = false;
@@ -94,6 +96,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
             this.validateChNumber()
                 .then(pass => {
                     if (pass) {
+                        this.showChNumberRead = false;
                         this.updateMRUs();
                         this.doReportDownload();
                     }
@@ -105,14 +108,15 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     }
 
     validate() {
-        let result: res = {};
-        result.success = true;
-        result.messages = [];
-        if (!this.chNumber) {
+        let result = {
+            success: true,
+            messages: []
+        }
+        if (!this.domain.chNumber) {
             result.success = false;
             this.showChNumberRed = true;
             let warn = this.vari[0].CH_NUMBER_NOT_VALID;
-            warn = warn.replace("%1%", this.chNumber);
+            warn = warn.replace("%1%", this.domain.chNumber);
             result.messages.push(warn);
         }
         if (this.showName && !this.requestedBy) {
@@ -125,38 +129,10 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         return result;
     }
 
-    validateChNumber() {
-        let params = {
-            "chnumber": this.chNumber,
-            "businessUnit": this.userData.businessUnit
-        };
-     
-        return new Promise<boolean>((resolve) => {
-            this.chLetterService.checkChIdentification(params).subscribe( data => {
-                $log.info("validateChNumber data: ", data);
-                if (data.message) {
-                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    resolve(false);
-                } else {
-                    if (!data.success) {
-                        this.showChNumberRed = true;
-                        let warn = this.vari[0].CH_NUMBER_NOT_VALID;
-                        warn = warn.replace("%1%", this.chNumber);
-                        this.messageDialogBoxService.show(warn, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        this.chNumber = null;
-                        resolve(false);
-                    } else {
-                        this.showChNumberRead = false;
-                        resolve(true);
-                    }
-                }
-            });
-        })
-    }
-
+   
     doReportDownload() {
         let params = {
-            "chnumber": this.chNumber,
+            "chnumber": this.domain.chNumber,
             "businessUnit": this.userData.businessUnit,
             "letterType": this.letterType.chLetterType,
             "letterBusinessUnit": this.letterType.businessUnit,
@@ -166,22 +142,16 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
         };
 
-        let downloadParams : DownloadAttachmentHttpParams = {
-            "name": "ch/getLetterReport",
-            "method": "PUT",
-            "fields": params
-        }
-        this.downloadFile.downloadFileFromServer(downloadParams);
+        this.downloadFile.downloadFileFromServer({name:"ch/getLetterReport", method: "PUT", fields: params });
     }
 
     updateMRUs () {
-        if (this.chNumber) {
-            this.dataService.addMRUEntry('chNumberMRU', this.chNumber);
+        if (this.domain.chNumber) {
+            this.chLetterService.addMRUEntry('chNumberMRU', this.domain.chNumber);
         }
     }
 
     findLogin() {
-        // openLoginIdFindForm(this, false, null);
         this.loginIdFindFormComponent.showFindForm();
     }
 
@@ -191,17 +161,3 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         }
     }
 }
-
-interface res {
-    success?: boolean;
-    messages?: string[];
-}
-
-type SUPPORTED_METHOD = "POST" | "PUT";
-
-type DownloadAttachmentHttpParams = {
-    name: string,
-    method: SUPPORTED_METHOD,
-    fields: any
-  }
-  

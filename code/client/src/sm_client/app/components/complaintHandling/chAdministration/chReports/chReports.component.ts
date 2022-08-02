@@ -8,7 +8,6 @@ import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { ChReportsCommonController } from "./chReportsCommon.controller";
 
-
 @Component({
 	selector: 'ch-reports',
 	templateUrl: './chReports.html'
@@ -22,7 +21,7 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
 
 
     constructor(chReportsService: ChReportsService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain,messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("chReports", dataService, uiRouter, chReportsDomain, tipSharedService);
+        super("chReports", dataService, chReportsService, uiRouter, chReportsDomain, messageDialogBoxService, tipSharedService);
 
         this.domain = chReportsDomain;
         this.chReportsService = chReportsService;
@@ -40,7 +39,6 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     getCaTypes() {
         this.domain.activeCaTypes  = [];
@@ -62,6 +60,5 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
             });
         })
     }
-
    
 }
