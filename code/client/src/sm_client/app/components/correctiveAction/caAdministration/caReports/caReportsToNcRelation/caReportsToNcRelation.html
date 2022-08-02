@@ -1,13 +1,14 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].CA_TO_NC_RELATION}}</h4>
+            <h4>{{ vari[0].CA_TO_NC_RELATION}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="{{ vm.vari[0].CLEAR }}"
-                    ng-click="vm.clearReport()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i
+                <button class="btn" attr.title="{{vari[0].CLEAR }}"
+                    (click)="clearReport()">{{vari[0].CLEAR}}</button>
+                <button class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -18,25 +19,25 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.record.caNumber" capitalize="true"
-                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:0')" >
+                            attr.title="{{vari[0].CA_NUMBER}}">{{vari[0].CA_NUMBER}}</label>
+                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.caNumber" capitalize="true"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:0')" >
                     </div>
                     <div class="col-md-6" style="padding-top: 10px;">
                         <br>
-                        <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        <input type="checkbox" ng-model="vm.record.showSqlQuery"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:1')" 
-                        ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                        <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        <input type="checkbox" [(ngModel)]="record.showSqlQuery"
+                        (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:1')" 
+                        [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" maxlength="60" class="form-control" ng-model="vm.record.caLocation" capitalize="true"
-                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:2')" >
-                            <span ng-click="vm.openLocationFindForm()"
+                            attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="record.caLocation" capitalize="true"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:2')" >
+                            <span (click)="openLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -44,14 +45,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" maxlength="50" class="form-control" list="partNumberMRUList" ng-model="vm.record.caPartNumber"
-                            capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:3')" >
-                            <span ng-click="vm.openPartNumberFindForm()"
+                            attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                        <input type="text" maxlength="50" class="form-control" list="partNumberMRUList" [(ngModel)]="record.caPartNumber"
+                            capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '368b79602834c1e8dd6dcff6ef210cf159e0173390c94f2c9b98d4493fb703af:3')" >
+                            <span (click)="openPartNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="partNumberMRUList">
-                            <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                            <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
                         </datalist>
                     </div>
                 </div>
@@ -60,6 +61,6 @@
     </div>
 </div>
 
-<!-- Find Form -->
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormOkClicked($event)"></tip-location-find-form>
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partFindFormOkClicked($event)"></tip-part-number-find-form>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

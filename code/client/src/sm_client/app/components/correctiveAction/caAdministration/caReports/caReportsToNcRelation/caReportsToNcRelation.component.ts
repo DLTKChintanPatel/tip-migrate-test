@@ -1,0 +1,116 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import {CaReportsToNcRelationService} from './caReportsToNcRelation.service';
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import DataService from "../../../../../common/dataservice/dataService";
+import {CaReportsCommonController} from "../caReportsCommon.controller";
+import {CaReportsService} from "../caReports.service";
+import {CaReportsDomain} from "../caReports.domain";
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToNCRelationRequestDTO.model';
+
+@Component({
+	selector: 'ca-reports-to-nc-relation',
+    templateUrl: './caReportsToNcRelation.html'
+  })
+export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{
+    domain: CaReportsDomain;
+    partNumberMRUValues: string[];
+    record: QueryValues = {};
+
+    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
+
+
+    constructor(private caReportsToNcRelationService: CaReportsToNcRelationService, dataService: DataService,
+        caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
+        super("caReportsToNcRelation", caReportsSrvice, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+
+        this.domain = caReportsDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.partNumberMRUValues = this.caReportsToNcRelationService.getMRUList('partNumberMRU');
+        this.clearReport();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearReport() {
+        this.record = {
+            "caNumber":     "",
+            "caLocation":   "",
+            "caPartNumber": "",
+            "showSqlQuery": false,
+        };
+        this.domain.reportType = 'PDF';
+    }
+
+    prepParamsForReport() {
+        let params: CAToNCRelationRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "caNumber": this.record.caNumber,
+            "caLocation": this.record.caLocation,
+            "caPartNumber": this.record.caPartNumber,
+            "showSqlQuery": this.record.showSqlQuery,
+            "isReportTypePDF": this.domain.reportType == "PDF",
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+        };
+        return params;
+    }
+
+    updateMRUs() {
+        if (this.record.caPartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.caPartNumber);
+        }
+    }
+
+    triggerReport () {
+        this.domain.downloadReportScope = this;
+        this.updateMRUs();
+        this.openDownLoadWarningModal();
+    }
+
+    downloadReport () {
+        this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'ca/CAtoNCRelation', fields: this.prepParamsForReport()});
+    }
+
+    openLocationFindForm() {
+        let findFormParams = {'moduleType': "CA"};
+        this.locationFindFormComponent.showFindForm(findFormParams);
+    }
+
+    locationFindFormOkClicked(selectedRows: LocationFindFormEvent) {
+        if (selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
+            this.record.caLocation = selectedRows[0].locateCode;
+        }
+    }
+
+    openPartNumberFindForm() {
+        this.partNumberFindFormComponent.showFindForm();
+    }
+
+    partFindFormOkClicked( rowData: PartNumberFindFormEvent) {
+        if (rowData && rowData[0] && rowData[0].partNumber) {
+            this.record.caPartNumber = rowData[0].partNumber;
+        }
+    }
+}
+
+interface QueryValues {
+    caNumber?: string;
+    caLocation?: string;
+    caPartNumber?: string,
+    showSqlQuery?: boolean;
+}
