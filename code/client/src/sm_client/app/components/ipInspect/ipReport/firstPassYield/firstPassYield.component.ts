@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
+import lodash from 'lodash';
 import moment from 'moment';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
-import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -17,11 +17,9 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { FirstPassYieldDomain } from './firstPassYield.domain';
 import { FirstPassYieldService } from './firstPassYield.service';
 
-interface ParamsType extends IpFirstPassYieldReportRequestDTO {
+interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     fromDate?: Date,
     toDate?: Date,
 };  
@@ -31,18 +29,11 @@ interface ParamsType extends IpFirstPassYieldReportRequestDTO {
   templateUrl: './firstPassYield.html'
 })
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
-  firstPassYieldService: FirstPassYieldService;
-  dataService: DataService;
-  vari: any[];
-  domain: FirstPassYieldDomain;
-  messageDialogBoxService: MessageDialogBoxService;
-  uiRouter: UIRouter;
-
   workOrderMRUValues: string[];
   partNumberMRUValues: string[];
   workCenterMRUValues: string[];
   commodityCodeMRUValues: string[];
-  params: ParamsType;
+  params: QueryParamsType;
   operationFindFormParams: any = {
         unsetAll:  true,
         appliesTo: "APPLIES_TO_IP"
@@ -59,22 +50,13 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   @ViewChild(ProjectFindFormComponent) projectFindFormComponent : ProjectFindFormComponent;
   @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
 
-  constructor(firstPassYieldService: FirstPassYieldService, dataService: DataService, firstPassYieldDomain: FirstPassYieldDomain, 
-    messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("firstpassyield", dataService, uiRouter, firstPassYieldDomain, tipSharedService);
-
-    this.domain = firstPassYieldDomain;
-    this.dataService = dataService;
-    this.messageDialogBoxService = messageDialogBoxService;
-    this.userData = this.dataService.getUser().getUserData();
-    this.firstPassYieldService = firstPassYieldService;
-    this.vari = this.dataService.returnLanguage();
-    this.uiRouter = uiRouter;
+  constructor(private firstPassYieldService: FirstPassYieldService, dataService: DataService, 
+    uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    super("firstpassyield", dataService, uiRouter, null, tipSharedService);
   }
 
   ngOnInit(): void {
     super.onInit();
-    this.domain.onBusinessUnitUpdated(this.userData);
     this.clearFields();
     this.loadMRUValues();
   }
@@ -90,7 +72,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
     this.commodityCodeMRUValues = this.firstPassYieldService.getMRUList("commodityCodeMRU");
   }
 
-  isValid(record: ParamsType) {
+  isValid(record: QueryParamsType) {
     if (moment(record.fromDate).isAfter(record.toDate)) {
         return false;
     }
@@ -100,27 +82,28 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   runReport() {
     if ( this.params && this.params.fromDate && this.params.toDate ) {
         if (!this.isValid(this.params)) {
-            this.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
-        }
-        if (this.params.fromDate) {
-            this.params.dateFrom = dateToFrmtDate(this.params.fromDate);
-        }
-        if (this.params.toDate) {
-            this.params.dateTo = dateToFrmtDate(this.params.toDate);
         }
         this.addMruEntries();
         this.getReport();
     } else {
-        this.messageDialogBoxService.show("RPT_GEN_DATE_REQ", this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show("RPT_GEN_DATE_REQ", this.enums.MESSAGE_DIALOG_BOX.OK);
     }
   }
 
   getReport() {
-    this.firstPassYieldService.getFirstPassYieldReport(this.params).subscribe( result => {
+    let params = lodash.cloneDeep(this.params);
+    if (params.fromDate) {
+        params.dateFrom = dateToFrmtDate(params.fromDate);
+    }
+    if (params.toDate) {
+        params.dateTo = dateToFrmtDate(params.toDate);
+    }
+    this.firstPassYieldService.getFirstPassYieldReport(params).subscribe( result => {
         let message = result.headers.get('Warning');
         if (message) {
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let contentDispositionHeader = result.headers.get('Content-Disposition');
             let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
@@ -173,7 +156,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   }
 
   workOrderFindFormClickOK(row: WorkOrderFindFormEvent) {
-      this.params.workOrder = (row[0] as SfeWorkOrderDTO).workOrder;
+      this.params.workOrder = row[0].workOrder;
   }
 
   openOperationFindForm() {

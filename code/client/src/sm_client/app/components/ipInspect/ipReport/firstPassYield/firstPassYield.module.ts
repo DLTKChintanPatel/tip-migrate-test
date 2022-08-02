@@ -16,8 +16,6 @@ import { WorkOrderFindFormModule } from '../../../common/findFormAngular/workOrd
 import { FormsModule } from '@angular/forms';
 import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
-
-
 @NgModule({
   imports: [
     CommonModule,
