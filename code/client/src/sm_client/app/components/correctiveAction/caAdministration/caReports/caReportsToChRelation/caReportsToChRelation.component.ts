@@ -2,7 +2,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import angular from 'angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CAToCHRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToCHRelationRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -38,12 +37,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
         super("caReportsToChRelation", caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.caReportsToChRelationService = caReportsToChRelationService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
@@ -77,7 +71,6 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
 
     downloadReport() {
         this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ca/caToChRelation', fields: this.prepParamsForReport()});
-        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {

@@ -42,20 +42,20 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     uiRouter: UIRouter;
     record: QueryValues;
     caTypes: string[];
-    caStatusList: string [];
-    caNumberMRUValues: any;
-    partNumberMRUValues: any;
-    commodityCodeMRUValues: any;
-    poNumberMRUValues: any;
-    locationMRUValues: any;
-    supplierMRUValues: any;
-    customerNumberMRUValues: any;
-    contractMRUValues: any;
-    factoryCodeMRUValues: any;
-    assignedToMRUValues: any;
-    projectMRUValues: any;
-    programCodeMRUValues: any;
-    workCenterMRUValues: any;
+    caStatusList: (CaStatus) [];
+    caNumberMRUValues: string [];
+    partNumberMRUValues: string [];
+    commodityCodeMRUValues: string [];
+    poNumberMRUValues: string [];
+    locationMRUValues: string [];
+    supplierMRUValues: string [];
+    customerNumberMRUValues: string [];
+    contractMRUValues: string [];
+    factoryCodeMRUValues: string [];
+    assignedToMRUValues: string [];
+    projectMRUValues: string [];
+    programCodeMRUValues: string [];
+    workCenterMRUValues: string [];
 
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
@@ -78,12 +78,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         super("caReportsAging", caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
         this.caReportsAgingService = caReportsAgingService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
@@ -97,19 +92,19 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     }
 
     activate() {
-        this.caNumberMRUValues = this.dataService.getMRUList('caNumberMRU');
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
-        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
-        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
-        this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
-        this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
-        this.contractMRUValues = this.dataService.getMRUList('contractMRU');
-        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodeMRU');
-        this.assignedToMRUValues = this.dataService.getMRUList('assignedToMRU');
-        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
-        this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
-        this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
+        this.caNumberMRUValues = this.caReportsAgingService.getMRUList('caNumberMRU');
+        this.partNumberMRUValues = this.caReportsAgingService.getMRUList('partNumberMRU');
+        this.commodityCodeMRUValues = this.caReportsAgingService.getMRUList('commodityCodeMRU');
+        this.poNumberMRUValues = this.caReportsAgingService.getMRUList('poNumberMRU');
+        this.locationMRUValues = this.caReportsAgingService.getMRUList('locationMRU');
+        this.supplierMRUValues = this.caReportsAgingService.getMRUList('supplierMRU');
+        this.customerNumberMRUValues = this.caReportsAgingService.getMRUList('customerNumberMRU');
+        this.contractMRUValues = this.caReportsAgingService.getMRUList('contractMRU');
+        this.factoryCodeMRUValues = this.caReportsAgingService.getMRUList('factoryCodeMRU');
+        this.assignedToMRUValues = this.caReportsAgingService.getMRUList('assignedToMRU');
+        this.projectMRUValues = this.caReportsAgingService.getMRUList('projectMRU');
+        this.programCodeMRUValues = this.caReportsAgingService.getMRUList('programCodeMRU');
+        this.workCenterMRUValues = this.caReportsAgingService.getMRUList('workCenterMRU');
         this.setupReport();
         this.caTypes = [];
         this.getCaTypes().then((success) => {
@@ -140,7 +135,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             this.openDownLoadWarningModal();
         } else {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUDRAWINGING;
-            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -156,52 +151,47 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
 
     updateMRUs () {
         if (this.record.caPn) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.caPn);
+            this.caReportsAgingService.addMRUEntry('partNumberMRU', this.record.caPn);
         }
         if (this.record.caSupplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.caSupplier);
+            this.caReportsAgingService.addMRUEntry('supplierMRU', this.record.caSupplier);
         }
         if (this.record.caContract) {
-            this.dataService.addMRUEntry('contractMRU', this.record.caContract);
+            this.caReportsAgingService.addMRUEntry('contractMRU', this.record.caContract);
         }
         if (this.record.caWhoResp) {
-            this.dataService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
+            this.caReportsAgingService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
         }
         if (this.record.caProject) {
-            this.dataService.addMRUEntry('projectMRU', this.record.caProject);
+            this.caReportsAgingService.addMRUEntry('projectMRU', this.record.caProject);
         }
         if (this.record.caProgramcode) {
-            this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
+            this.caReportsAgingService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
         }
         if (this.record.caNumber) {
-            this.dataService.addMRUEntry('caNumberMRU', this.record.caNumber);
+            this.caReportsAgingService.addMRUEntry('caNumberMRU', this.record.caNumber);
         }
         if (this.record.caCommodity) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
+            this.caReportsAgingService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
         }
         if (this.record.caPo) {
-            this.dataService.addMRUEntry('poNumberMRU', this.record.caPo);
+            this.caReportsAgingService.addMRUEntry('poNumberMRU', this.record.caPo);
         }
         if (this.record.caLocation) {
-            this.dataService.addMRUEntry('locationMRU', this.record.caLocation);
+            this.caReportsAgingService.addMRUEntry('locationMRU', this.record.caLocation);
         }
         if (this.record.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
+            this.caReportsAgingService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
         }
         if (this.record.caFactoryCode) {
-            this.dataService.addMRUEntry('factoryCodeMRU', this.record.caFactoryCode);
+            this.caReportsAgingService.addMRUEntry('factoryCodeMRU', this.record.caFactoryCode);
         }
         if (this.record.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+            this.caReportsAgingService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
     }
 
     prepParamsForReport () {
-        let status = [];
-        for (let i = 0; i < this.record.caStatus.length; i++) {
-            status.push(this.record.caStatus[i].value);
-        }
-
         if (this.objectIsEmpty(this.record.caType) || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             return;
@@ -223,7 +213,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
             "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
             "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatuses":           status,
+            "caStatuses":           this.record.caStatus,
             "groupBy":              this.record.groupBy,
             "showInactiveCaTypes":      this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
@@ -263,7 +253,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
-        this.record.caStatus = [
+        this.caStatusList = [
             { "value": 'NEW', "text": this.vari[0].NEW_CA_MULTI_SELECT },
             { "value": 'WCA', "text": this.vari[0].WCA_MULTI_SELECT },
             { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
@@ -272,17 +262,18 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT },
             { "value": 'VD', "text": this.vari[0].VD_MULTI_SELECT }
         ];
-        this.caStatusList = [];
-        this.record.caStatus.forEach((item) =>{
-            this.caStatusList.push(item.text);
+        this.record.caStatus = [];
+        this.caStatusList.forEach((item) =>{
+            this.record.caStatus.push(item.value);
         });
         this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {
-        this.record.caStatus.forEach((item) =>{
+        this.record.caStatus = [];
+        this.caStatusList.forEach((item) =>{
             if(item.value != 'VD' && item.value != 'CLS') {
-                this.caStatusList.push(item.text);
+                this.record.caStatus.push(item.value);
             }
         });
     }
@@ -424,7 +415,7 @@ interface QueryValues{
     caType?: string[];
     dateOfActionFrom?: any;
     dateOfActionTo?: any;
-    caStatus?: CaStatus [];
+    caStatus?: string [];
     caPn?: string;
     caSupplier?: string;
     caContract?: string;

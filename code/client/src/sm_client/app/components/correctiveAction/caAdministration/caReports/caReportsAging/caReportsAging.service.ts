@@ -15,7 +15,7 @@ export class CaReportsAgingService {
     return this.dataService.getMRUList(mapName);
   }
 
-  addMRUEntry(mapName: string, entry: any) {
+  addMRUEntry(mapName: string, entry: string) {
     return this.dataService.addMRUEntry(mapName, entry);
   }
 
