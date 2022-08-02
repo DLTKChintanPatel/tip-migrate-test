@@ -820,6 +820,10 @@ import { DateRangeRequestDTO } from './dto/dateRangeRequestDTO.model';
 import { WorkDaysResponseDTO } from './dto/workDaysResponseDTO.model';
 import { WorkDaysNewRequestDTO } from './dto/workDaysNewRequestDTO.model';
 import { WorkDayRequestDTO } from './dto/workDayRequestDTO.model';
+import { TmPwAdminResponseDTO } from './dto/tmPwAdminResponseDTO.model';
+import { GetJobCodeToSkillRelRequestDTO } from './dto/getJobCodeToSkillRelRequestDTO.model';
+import { GetJobCodeToSkillRelResponseDTO } from './dto/getJobCodeToSkillRelResponseDTO.model';
+import { SaveJobCodeToSkillRelRequestDTO } from './dto/saveJobCodeToSkillRelRequestDTO.model';
 import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestDTO.model';
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
@@ -3402,6 +3406,17 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     }
     getCaTypesForReport(params: BaseRequestDTO) {
         return this.doPut<CaTypesForReportResponseDTO>("ca/getCaTypesForReport", params);
+    }
+    getTmPwadmin(params: BaseRequestDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('tm/tmPwadmin', params);
+    }
+
+    getTmJobCodeToSkillRelationList(params: GetJobCodeToSkillRelRequestDTO) {
+        return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/getTmJobCodeToSkillRelationList', params);
+    }
+
+    updateSaveTmJobCodeToSkillRelation(params: SaveJobCodeToSkillRelRequestDTO) {
+        return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/updateSaveTmJobCodeToSkillRelation', params);
     }
 
 }

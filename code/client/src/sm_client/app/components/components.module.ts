@@ -42,6 +42,7 @@ import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
+import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 
 
 
@@ -89,6 +90,7 @@ import { CaReportsActionPendingModule } from "./correctiveAction/caAdministratio
     ApqTypeModule,
     CorrectiveActionModule,
     CaReportsActionPendingModule,
+TrainingManagementModule,
 
   ],
   entryComponents: []
