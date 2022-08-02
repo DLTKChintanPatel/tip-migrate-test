@@ -18,9 +18,9 @@ export class ChReportsDomain  extends EventQueueService<ChReportsDomainEventType
 
     constructor() {
         super();
+        this.clear();
     }
     clear() {
-        throw new Error('Method not implemented.');
     }
 
     onBusinessUnitUpdated(userData: any) {

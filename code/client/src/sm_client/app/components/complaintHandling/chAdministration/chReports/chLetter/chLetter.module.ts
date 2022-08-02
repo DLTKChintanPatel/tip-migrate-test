@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
 import { UIRouterModule } from "@uirouter/angular";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
@@ -11,6 +12,7 @@ import { chLetterState } from "./chLetter.state";
   imports: [
     CommonModule,
     FormsModule,
+    BrowserModule,
     LoginIdFindFormModule,
     TipDownloadFileModule,
     UIRouterModule.forChild({
