@@ -149,8 +149,8 @@ import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
-import './ipInspect/ipReport/ipFai/ipFai';
-import './ipInspect/ipReport/firstPassYield/firstPassYield';
+// import './ipInspect/ipReport/ipFai/ipFai';
+// import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
@@ -353,8 +353,8 @@ export default angular.module('app.components', [
     caNotificationTemplate.name,
     amNotificationTemplate.name,
     "app.motd",
-    "app.ipfai",
-    "app.firstpassyield",
+    // "app.ipfai",
+    // "app.firstpassyield",
     "app.rifai",
     // "rifaireport",
     "app.rifaireport",

@@ -43,7 +43,8 @@ import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
-
+import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
+import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 
 
 @NgModule({
@@ -90,8 +91,9 @@ import { TrainingManagementModule } from "./trainingManagement/trainingManagemen
     ApqTypeModule,
     CorrectiveActionModule,
     CaReportsActionPendingModule,
-TrainingManagementModule,
-
+    TrainingManagementModule,
+    FirstPassYieldModule,
+    IpFaiModule,
   ],
   entryComponents: []
 })

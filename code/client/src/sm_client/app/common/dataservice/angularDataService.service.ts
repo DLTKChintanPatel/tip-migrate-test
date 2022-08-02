@@ -828,7 +828,7 @@ import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestD
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import {CaTypesForReportResponseDTO} from "./dto/caTypesForReportResponseDTO.model";
-
+import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3419,6 +3419,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GetJobCodeToSkillRelResponseDTO>('tm/updateSaveTmJobCodeToSkillRelation', params);
     }
 
+    getFirstPassYieldReport(params: IpFirstPassYieldReportRequestDTO) {
+        return this.doPutBlob("ip/getFirstPassYieldReport", params);
+    }
 }
 
  
