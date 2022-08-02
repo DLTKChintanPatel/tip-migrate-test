@@ -62,7 +62,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
-import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
+// import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -328,7 +328,7 @@ export default angular.module('app.components', [
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',
-    'app.massdocreassignment',
+    // 'app.massdocreassignment',
     'app.configurationInterface',
     tcSessionVariables.name,
     'app.viewdpmresults',

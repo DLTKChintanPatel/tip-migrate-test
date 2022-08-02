@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRANSACTION_LOG_GRID_CONTAINER = "transactionLogGridContainer",
   TRANSACTION_LOG_GRID_GENERIC_NAME = "transactionLogGridGenericName",
 
+  // AC > Mass Doc Reassignment
+  MASS_DOC_REASSIGNMENT_GRID_CONTAINER = "massDocReassignmentGridContainer",
+  MASS_DOC_REASSIGNMENT_GRID_GENERIC_NAME = "massDocReassignmentGridGenericName",
+
   // AC > Work Day
   AC_WORK_DAY_GRID_CONTAINER = "acWorkDayGridContainer",
   AC_WORK_DAY_GRID_GENERIC_NAME = "acWorkDayGridGenericName",
