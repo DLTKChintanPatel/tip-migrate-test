@@ -91,7 +91,7 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     }
 
     findLocation() {
-        if(this.findFormLoaded) {
+        if(this.findFormLoaded.location) {
             this.locationFindFormComponent.showFindForm();
         }
         else {
