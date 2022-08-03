@@ -4,12 +4,13 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { CAResponsePendingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAResponsePendingRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -17,7 +18,7 @@ import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { ReceiverFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -114,11 +115,11 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
 
     includeInactiveChanged() {
         if (this.record.includeInactive) {
-            this.caTypes = this.domain.allCaTypes;
-            this.record.caType = this.domain.allCaTypes;
+            this.caTypes = lodash.cloneDeep(this.domain.allCaTypes);
+            this.record.caType = lodash.cloneDeep(this.domain.allCaTypes);
         } else {
-            this.caTypes = this.domain.activeCaTypes;
-            this.record.caType = this.domain.activeCaTypes;
+            this.caTypes = lodash.cloneDeep(this.domain.activeCaTypes);
+            this.record.caType = lodash.cloneDeep(this.domain.activeCaTypes);
         }
     }
 
@@ -139,7 +140,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
             this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'ca/caResponsePending', fields: this.prepParamsForReport()});
+        this.tipDownLoadFileComponent.downloadFileFromServer({method: "PUT", name: 'ca/caResponsePending', fields: params });
     }
 
     updateMRUs() {
@@ -185,10 +186,6 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     }
 
     prepParamsForReport() {
-        let status = [];
-        for (let i = 0; i < this.record.caStatus.length; i++) {
-            status.push(this.record.caStatus[i].value);
-        }
         let params: CAResponsePendingRequestDTO = {};
         if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
             params.dateCreatedFrom = dateToFrmtDate(this.record.dateCreatedFrom);
@@ -197,7 +194,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
             params.dateCreatedTo = dateToFrmtDate(this.record.dateCreatedTo);
         }
         params.caType = this.record.caType;
-        params.caStatus = status ? status : [ 'WCA' ];
+        params.caStatus = this.record.caStatus;
         params.isIsReportTypePDF = this.domain.reportType == "PDF";
         params.showSqlQuery = this.record.showSqlQuery;
         params.reportOptionResponse = this.record.reportOptionResponse == "T";
@@ -215,7 +212,6 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
             "caSupplier":     this.record.caSupplier != undefined ? this.record.caSupplier : "",
             "caFactoryCode":  this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
             "customerNumber": this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "minPareto":      this.record.minPareto,
             "caContract":     this.record.caContract != undefined ? this.record.caContract : "",
             "caProject":      this.record.caProject != undefined ? this.record.caProject : "",
             "caPriority":     this.record.caPriority != undefined ? this.record.caPriority : "",
@@ -240,31 +236,12 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
         this.record.reportOptionResponse = "Y";
-        this.record.minPareto = 0;
         this.domain.reportType = "PDF";
         this.record.reportOptionResponse = "T";
         this.record.includeInactive = false;
 
-        this.record.caStatus = [
-            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' }
-        ];
+        this.record.caStatus = ["WCA"];
         this.includeInactiveChanged();
-    }
-
-    allOpenCaStatus() {
-        this.record.caStatus = [
-            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' }
-        ];
-    }
-
-    clearCaStatus() {
-        this.record.caStatus = [];
-    }
-
-    minQuantity() {
-        if (!this.record.minPareto) {
-            this.record.minPareto = 0;
-        }
     }
 
     openLocationFindForm() {
@@ -334,7 +311,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         this.commodityFindFormComponent.showFindForm();
     }
 
-    commodityFindFormOkClicked (selectedRows) {
+    commodityFindFormOkClicked (selectedRows: CommodityFindFormEvent) {
         if (selectedRows && selectedRows[0] && selectedRows[0].commRefNum) {
             this.record.caCommodity = selectedRows[0].commRefNum;
         }
@@ -344,7 +321,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         this.receiverFindFormComponent.showFindForm();
     }
 
-    receiverFindFormOkClicked(selectedRows) {
+    receiverFindFormOkClicked(selectedRows: ReceiverFindFormEvent) {
         if (selectedRows && selectedRows[0] && selectedRows[0].receiverNum) {
             this.record.caRecNum = selectedRows[0].receiverNum;
         }
@@ -354,7 +331,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         this.departmentFindFormComponent.showFindForm();
     }
 
-    departmentFindFormOkClicked(selectedRow) {
+    departmentFindFormOkClicked(selectedRow: DepartmentFindFormEvent) {
         if (selectedRow && selectedRow[0] && selectedRow[0].deptNumber) {
             this.record.caDeptResp = selectedRow[0].deptNumber;
         }
@@ -404,7 +381,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         this.reassigneeFindFormComponent.showPersonApprovalFindForm();
     }
 
-    approvalGroupFindFormGridClickOK(selectedRows) {
+    approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO) {
         if (selectedRows && selectedRows[0]) {
             if (selectedRows[0].apprGrp || selectedRows[0].description) {
                 this.record.caWhoResp = selectedRows[0].apprGrp;
@@ -419,28 +396,28 @@ interface QueryValues{
     dateCreatedTo?: any;
     dateCreatedFrom?: any;
     caType?: string[];
-    includeInactive?: any;
-    caPn?: any;
-    caSupplier?: any;
-    caContract?: any;
-    caWhoResp?: any;
-    caProject?: any;
-    caProgramcode?: any;
-    caNumber?: any;
-    caCommodity?: any;
-    caPo?: any;
-    caLocation?: any;
-    customerNumber?: any;
-    caFactoryCode?: any;
-    workCenter?: any;
-    caStatus?: any;
-    showSqlQuery?: any;
+    includeInactive?: boolean;
+    caPn?: string;
+    caSupplier?: string;
+    caContract?: string;
+    caWhoResp?: string;
+    caProject?: string;
+    caProgramcode?: string;
+    caNumber?: string;
+    caCommodity?: string;
+    caPo?: string;
+    caLocation?: string;
+    customerNumber?: string;
+    caFactoryCode?: string;
+    workCenter?: string;
+    caStatus?: string[];
+    showSqlQuery?: boolean;
     reportOptionResponse?: string;
-    caDeptResp?: any;
-    caRecNum?: any;
+    caDeptResp?: string;
+    caRecNum?: string;
     caLn?: number;
-    minPareto?: any;
-    caPriority?: any;
-    supplierPartNumber?: any;
+    minPareto?: string;
+    caPriority?: string;
+    supplierPartNumber?: string;
     partStandardCost?: number; 
 }
