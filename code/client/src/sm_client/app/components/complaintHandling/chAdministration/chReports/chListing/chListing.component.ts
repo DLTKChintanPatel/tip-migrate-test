@@ -121,9 +121,9 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     setup() {
         this.getChTypes();
 
-        this.chNumberMRUValues = this.chListingService.getMRUList('chNumberMRU');
-        this.partNumberMRUValues = this.chListingService.getMRUList('partNumberMRU');
-        this.customerMRUValues = this.chListingService.getMRUList('customerNumberMRU');
+        this.chNumberMRUValues = this.getMRUList('chNumberMRU');
+        this.partNumberMRUValues = this.getMRUList('partNumberMRU');
+        this.customerMRUValues = this.getMRUList('customerNumberMRU');
     }
 
     getChTypes() {
@@ -257,13 +257,13 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     updateMRUs () {
         if (this.domain.chNumber) {
-            this.chListingService.addMRUEntry('chNumberMRU', this.domain.chNumber);
+            this.addMRUEntry('chNumberMRU', this.domain.chNumber);
         }
         if (this.partNumber) {
-            this.chListingService.addMRUEntry('partNumberMRU', this.partNumber);
+            this.addMRUEntry('partNumberMRU', this.partNumber);
         }
         if (this.customer) {
-            this.chListingService.addMRUEntry('customerNumberMRU', this.customer);
+            this.addMRUEntry('customerNumberMRU', this.customer);
         }
     }
 

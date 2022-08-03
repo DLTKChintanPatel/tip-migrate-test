@@ -43,7 +43,7 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
     }
 
     activate() {
-        this.chNumberMRUValues = this.dataService.getMRUList('chNumberMRU');
+        this.chNumberMRUValues = this.getMRUList('chNumberMRU');
         this.setupReport();
     }
 
@@ -77,7 +77,7 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
 
     updateMRUs () {
         if (this.domain.chNumber) {
-            this.chToCaRelationService.addMRUEntry('chNumberMRU', this.domain.chNumber);
+            this.addMRUEntry('chNumberMRU', this.domain.chNumber);
         }
     }
 

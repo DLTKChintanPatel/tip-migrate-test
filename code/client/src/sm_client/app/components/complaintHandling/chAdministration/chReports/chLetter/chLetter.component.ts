@@ -52,7 +52,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
 
     activate() {
-        this.chNumberMRUValues = this.chLetterService.getMRUList('chNumberMRU');
+        this.chNumberMRUValues = this.getMRUList('chNumberMRU');
 
         let params : BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -145,7 +145,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
     updateMRUs () {
         if (this.domain.chNumber) {
-            this.chLetterService.addMRUEntry('chNumberMRU', this.domain.chNumber);
+            this.addMRUEntry('chNumberMRU', this.domain.chNumber);
         }
     }
 

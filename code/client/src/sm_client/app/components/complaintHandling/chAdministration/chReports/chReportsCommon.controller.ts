@@ -42,4 +42,14 @@ export class ChReportsCommonController extends BaseComponentController {
                 }
             });
     }
+
+    getMRUList(params: string) {
+        return this.chReportsService.getMRUList(params);
+    }
+
+    addMRUEntry(params: string, value: string) {
+        return this.chReportsService.addMRUEntry(params,value)
+    }
+
+
 }

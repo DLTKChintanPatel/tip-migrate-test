@@ -3,8 +3,6 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { ChRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model';
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
 
 @Injectable({
@@ -12,20 +10,12 @@ import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/c
 })  
 export class ChParetoService {
 
-    constructor(private dataService: DataService,private angularDataService: AngularDataService) {}
+    constructor(private angularDataService: AngularDataService) {}
 
     getAllChTypes(params: ChTypeListRequestDTO) {
         return this.angularDataService.getAllChTypeList(params).pipe(
             map(response => response.body)
         );
-    }
-
-    getMRUList(params: string) {
-        return this.dataService.getMRUList(params);
-    }
-    
-    addMRUEntry(params: string, value: string) {
-        return this.dataService.addMRUEntry(params,value)
     }
 
 }

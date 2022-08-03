@@ -121,9 +121,9 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     setup() {
         this.getChTypes();
 
-        this.chNumberMRUValues = this.chParetoService.getMRUList('chNumberMRU');
-        this.partNumberMRUValues = this.chParetoService.getMRUList('partNumberMRU');
-        this.customerMRUValues = this.chParetoService.getMRUList('customerNumberMRU');
+        this.chNumberMRUValues = this.getMRUList('chNumberMRU');
+        this.partNumberMRUValues = this.getMRUList('partNumberMRU');
+        this.customerMRUValues = this.getMRUList('customerNumberMRU');
     }
 
     getChTypes() {
@@ -259,13 +259,13 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
 
     updateMRUs () {
         if (this.domain.chNumber) {
-            this.chParetoService.addMRUEntry('chNumberMRU', this.domain.chNumber);
+            this.addMRUEntry('chNumberMRU', this.domain.chNumber);
         }
         if (this.partNumber) {
-            this.chParetoService.addMRUEntry('partNumberMRU', this.partNumber);
+            this.addMRUEntry('partNumberMRU', this.partNumber);
         }
         if (this.customer) {
-            this.chParetoService.addMRUEntry('customerNumberMRU', this.customer);
+            this.addMRUEntry('customerNumberMRU', this.customer);
         }
     }
 

@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ChRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -10,11 +11,8 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
     providedIn: 'root',
 })  
 export class ChReportsService {
-    angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-    }
+    constructor(private dataService: DataService, private angularDataService: AngularDataService) {}
 
     getCaTypesForReport(params: BaseRequestDTO) {
         return this.angularDataService.getCaTypesForReport(params).pipe(
@@ -26,6 +24,14 @@ export class ChReportsService {
         return this.angularDataService.checkChIdentification(params).pipe(
             map(response => response.body)
         )
+    }
+
+    getMRUList(params: string) {
+        return this.dataService.getMRUList(params);
+    }
+    
+    addMRUEntry(params: string, value: string) {
+        return this.dataService.addMRUEntry(params,value)
     }
 }
 

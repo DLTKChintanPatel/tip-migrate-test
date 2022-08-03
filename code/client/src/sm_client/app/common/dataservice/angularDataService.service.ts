@@ -847,7 +847,6 @@ import { AuditCommonCriteriaUpdateRequestDTO } from './dto/auditCommonCriteriaUp
 import { AuditCommonCriteriaUpdateResponseDTO } from './dto/auditCommonCriteriaUpdateResponseDTO.model';
 import { GetAuditCommonCriteriaListRequestDTO } from './dto/getAuditCommonCriteriaListRequestDTO.model';
 import { GetAuditCommonCriteriaListResponseDTO } from './dto/getAuditCommonCriteriaListResponseDTO.model';
-import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
 import { AmCommonCriteriaHistRequestDTO } from './dto/amCommonCriteriaHistRequestDTO.model';
 import { LocationCodeListRequestDTO } from './dto/locationCodeListRequestDTO.model';
 import { LocationCodeListResponseDTO } from './dto/locationCodeListResponseDTO.model';
@@ -3509,9 +3508,6 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaList', params);
     }
 
-    getAmCriteriaDropDownInfo(params?: any) {
-        return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
-    }
 
     getAmCommonCriteriaHistory(params: AmCommonCriteriaHistRequestDTO) {
         return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaHist', params).pipe(
