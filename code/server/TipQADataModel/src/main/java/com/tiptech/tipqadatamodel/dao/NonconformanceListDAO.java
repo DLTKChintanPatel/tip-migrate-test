@@ -1,4 +1,4 @@
-// LINT_TAG 1B8B3F2193AA5D02DBED9F9ADDFB6EE56CEB49DFB82B79B219AC5627B220942
+// LINT_TAG F7FD4500219557982F52D73829D8F6CAECC9D8BFE6424BA8E01A97C2BF8FA6DA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -954,11 +953,8 @@ private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeF
         sql.append("    WHERE \n");
         sql.append(getInClause("NCSN", ncsnList));
         sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("    AND " + fieldName + " IS NOT NULL \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("    AND " + fieldName + " <> '' \n");
-        }
-
+        String nullOrEmptyCheckSql = utilDAO.getFieldNameNullOrEmptyCheckSql(fieldName);
+        sql.append(" AND " + nullOrEmptyCheckSql);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
