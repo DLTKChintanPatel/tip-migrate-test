@@ -1,4 +1,4 @@
-// LINT_TAG C0EB51560D301374D6BE1430B9016505F2949687615FF6BD2EB7CFA5220EEB3A
+// LINT_TAG 65362546C0373D75C1A60BB3E555E01BF3DB3373AD80A49B4C51A29294F2E088
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -148,7 +148,14 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             },
             "isNew":        this.domain.newRecord,
             "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
+
+        if (!params.taskTemplate.templateName) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_TASK_PLAN_TEMP;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
 
         this.dmTaskPlanTemplateService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
