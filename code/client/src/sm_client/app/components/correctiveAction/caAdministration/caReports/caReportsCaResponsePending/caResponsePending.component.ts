@@ -18,7 +18,6 @@ import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -62,7 +61,6 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
     @ViewChild(CommodityFindFormComponent) commodityFindFormComponent: CommodityFindFormComponent;
     @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
-    @ViewChild(ReceiverFindFormComponent) receiverFindFormComponent: ReceiverFindFormComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
@@ -314,16 +312,6 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     commodityFindFormOkClicked (selectedRows: CommodityFindFormEvent) {
         if (selectedRows && selectedRows[0] && selectedRows[0].commRefNum) {
             this.record.caCommodity = selectedRows[0].commRefNum;
-        }
-    }
-
-    openReceiverFindForm() {
-        this.receiverFindFormComponent.showFindForm();
-    }
-
-    receiverFindFormOkClicked(selectedRows: ReceiverFindFormEvent) {
-        if (selectedRows && selectedRows[0] && selectedRows[0].receiverNum) {
-            this.record.caRecNum = selectedRows[0].receiverNum;
         }
     }
 
