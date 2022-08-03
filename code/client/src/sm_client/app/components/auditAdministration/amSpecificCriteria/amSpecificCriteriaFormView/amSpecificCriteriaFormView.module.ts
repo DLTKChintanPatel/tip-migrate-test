@@ -1,0 +1,33 @@
+import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { amSpecificCriteriaFormViewState } from './amSpecificCriteriaFormView.state';
+import { AmSpecificCriteriaFormView } from './amSpecificCriteriaFormView.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+
+@NgModule({
+  imports: [
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewModule,
+    DxCheckBoxModule,
+    CommonModule,
+    TipAttachmentBarModule,
+    DxHtmlEditorModule,
+    GridModule,
+    UIRouterModule.forChild({
+      states: [
+        amSpecificCriteriaFormViewState
+      ]
+    }),
+  ],
+  declarations: [AmSpecificCriteriaFormView]
+})
+class AmSpecificCriteriaFormViewModule { }
+
+export { AmSpecificCriteriaFormViewModule };

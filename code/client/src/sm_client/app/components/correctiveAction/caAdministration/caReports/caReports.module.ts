@@ -5,6 +5,10 @@ import { UIRouterModule } from "@uirouter/angular";
 import { CaReports }  from './caReports.component';
 import { caReportsState } from './caReports.state';
 import { CaReportsActionPendingModule } from "./caReportsActionPending/caReportsActionPending.module";
+import { CaReportsAgingModule } from "./caReportsAging/caReportsAging.module";
+import { CaReportsLateLetterModule } from "./caReportsLateLetter/caReportsLateLetter.module";
+import { CaReportsToAmRelationModule } from "./caReportsToAmRelation/caReportsToAmRelation.module";
+import { CaReportsToChRelationModule } from "./caReportsToChRelation/caReportsToChRelation.module";
 import { CaReportsHistoryModule } from "./caReportsHistory/caReportsHistory.module";
 import { CaReportsToNcRelationModule } from "./caReportsToNcRelation/caReportsToNcRelation.module";
 
@@ -16,6 +20,10 @@ import { CaReportsToNcRelationModule } from "./caReportsToNcRelation/caReportsTo
     CaReportsHistoryModule,
     CaReportsToNcRelationModule,
     FormsModule,
+    CaReportsAgingModule,
+    CaReportsLateLetterModule,
+    CaReportsToChRelationModule,
+    CaReportsToAmRelationModule,
     UIRouterModule.forChild({
       states: [
         caReportsState

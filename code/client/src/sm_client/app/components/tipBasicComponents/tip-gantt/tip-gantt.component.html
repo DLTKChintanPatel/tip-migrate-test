@@ -1,0 +1,20 @@
+<dx-gantt
+    [id]="ganttContainer"
+    [taskTitlePosition]="ganttConfig.taskTitlePosition"
+    [showRowLines]="ganttConfig.showRowLines"
+    [height]="ganttConfig.height"
+    [columns]="ganttConfig.columns"
+    (onContentReady)="ganttConfig.onContentReady && ganttConfig.onContentReady($event)"
+    (onContextMenuPreparing)="ganttConfig.onContextMenuPreparing && ganttConfig.onContextMenuPreparing($event)"
+    class="dx-viewport tip-gantt-chart-restrict-tooltip"
+    [ngClass]="{'tip-gantt-black-blue-theme': theme == 'tip-black-blue', 'tip-gantt-chart-read-only': readOnly}"
+    [stripLines]="ganttConfig.stripLines">
+    <dxo-tasks *ngIf="ganttConfig.tasks" [dataSource]="ganttConfig.tasks.dataSource"></dxo-tasks>
+    <dxo-dependencies *ngIf="ganttConfig.dependencies" [dataSource]="ganttConfig.dependencies.dataSource"></dxo-dependencies>
+    <dxo-resources *ngIf="ganttConfig.resources" [dataSource]="ganttConfig.resources.dataSource"></dxo-resources>
+    <dxo-resource-assignments *ngIf="ganttConfig.resourceAssignments" [dataSource]="ganttConfig.resourceAssignments.dataSource"></dxo-resource-assignments>
+  
+    <dxo-toolbar *ngIf="ganttConfig.toolbar" [items]="ganttConfig.toolbar.items"></dxo-toolbar>
+    <dxo-editing *ngIf="ganttConfig.editing" [enabled]="ganttConfig.editing.enabled"></dxo-editing>
+    <dxo-validation [autoUpdateParentTasks]="true"></dxo-validation>
+</dx-gantt>

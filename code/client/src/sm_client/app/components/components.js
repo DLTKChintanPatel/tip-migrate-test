@@ -1,4 +1,4 @@
-// LINT_TAG 56B9980E85D117ABFEDB09B02542630390A21C9FB14549FCC5E4BD1D605E563
+// LINT_TAG B555C47D8C672296B441073CCAD32653D6E14CFA9C716B478D80B336BF4864A0
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -62,7 +62,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
-import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
+// import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -86,7 +86,6 @@ import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
-import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
@@ -151,7 +150,6 @@ import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/is
 import './accessControl/acAdministration/acGeneral/motd/motd';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
-import './receivingInspection/riReports/riFaiReport/riFaiReport';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -257,7 +255,6 @@ export default angular.module('app.components', [
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     'app.amcommoncriteria',
-    'app.amspecificcriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
@@ -328,7 +325,7 @@ export default angular.module('app.components', [
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',
-    'app.massdocreassignment',
+    // 'app.massdocreassignment',
     'app.configurationInterface',
     tcSessionVariables.name,
     'app.viewdpmresults',
@@ -356,8 +353,6 @@ export default angular.module('app.components', [
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
-    // "rifaireport",
-    "app.rifaireport",
     testInspection.name,
     // 'app.advproductquality',
     apqNotificationTemplate.name,

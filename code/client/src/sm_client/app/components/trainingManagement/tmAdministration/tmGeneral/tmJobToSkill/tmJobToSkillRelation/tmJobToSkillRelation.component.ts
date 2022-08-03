@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -67,16 +67,16 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
         this.tmJobToSkillRelationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER;
         this.tmJobToSkillRelationGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME;
-        if (!this.objectIsEmpty(this.domain.currentSelectedRecord) && this.objectIsEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
-            this.loadData();
-        } else {
-            this.loadGridData();
-        }
         this.oldData = {};
     }
 
     ngOnInit(): void {
         super.onInit();
+        if (!this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) && this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
+            this.loadData();
+        } else {
+            this.loadGridData();
+        }
     }
 
     ngOnDestroy(): void {
@@ -87,7 +87,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.tmJobToSkillRelationGridConfig = this.getTmJobToSkillRelGridConfig();
         this.tmJobToSkillRelationGridHelper = new GridHelper(this.dataService, this.tmJobToSkillRelationGridContainer, 
                 this.tmJobToSkillRelationGenericName, this.dataGrid.getGridInstance());
-        this.loadData();
     }
 
     validationCheck() {
@@ -114,7 +113,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 return;
             }
             this.domain.currentSelectedRelation.skillLevel = this.domain.currentSelectedRelation.skillLevel.toUpperCase();
-            let params = {
+            let params : SaveJobCodeToSkillRelRequestDTO = {
                 "jobCodeToSkillRelationList": [ this.domain.currentSelectedRelation ],
                 "jobCode":                    this.domain.currentSelectedRecord.jobCode,
                 "isDeleting":                 false,
@@ -160,8 +159,8 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                         this.editorPrepared = false;
                         this.domain.recordEdited = false;
                         this.changeSelectedRow();
-                        let dataGrid = this.dataGrid.getGridInstance();
-                        dataGrid.selectRowsByIndexes([0]);
+                        // let dataGrid = this.dataGrid.getGridInstance();
+                        // dataGrid.selectRowsByIndexes([0]);
                     }
                 }
             });
@@ -190,7 +189,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     }
 
     recordChanged(record: any) {
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.readOnly = this.domain.isViewOnly() || (this.objectIsNullOrEmpty(record) && !this.domain.isNewRecord());
         this.loadData();
     }
 
@@ -216,7 +215,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     loadGridData() {
         this.editorPrepared = false;
         this.tmJobToSkillRelationListData = [];
-        if (!this.objectIsEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
+        if (!this.objectIsNullOrEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode])) {
             this.tmJobToSkillRelationListData = lodash.cloneDeep(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode]);
         }
         this.mapSource = new DataSource({
@@ -231,7 +230,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRelation, false);
+        dataGrid.selectRows([this.domain.currentSelectedRelation], false);
     }
 
     getTmJobToSkillRelGridConfig() {
@@ -339,7 +338,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     }
 
     canInsert() {
-        return !this.domain.screenReadOnly && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord) && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+        return !this.domain.screenReadOnly && !this.domain.recordEdited && !this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     canDelete() {
@@ -358,7 +357,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     skillLevelFindFormGridClickOK(data: SkillLevelFindFormEvent) {
         if (this.multipleRecordsInsert) {
             this.multipleRecordsInsert = false;
-            this.skillLevelFindFormGridMutipleClickOK(data);
+            this.skillLevelFindFormGridMultipleClickOK(data);
             return;
         }
         this.recordUpdated = true;
@@ -368,7 +367,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.domain.recordEdited = true;
     }
 
-    openSkillLevelFindForm(rowIndex) {
+    openSkillLevelFindForm(rowIndex: number) {
         this.multipleRecordsInsert = false;
         if (!this.domain.recordEdited || this.domain.currentSelectedRelation == this.domain.currentTmJobToSkillRelationGridResults[rowIndex]) {
             this.skillLevelFindFormComponent.showFindForm(false);
@@ -382,7 +381,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         }
     }
 
-    skillLevelFindFormGridMutipleClickOK(skillLevelList: SkillLevelFindFormEvent) {
+    skillLevelFindFormGridMultipleClickOK(skillLevelList: SkillLevelFindFormEvent) {
         skillLevelList = skillLevelList.map(row => {
             row.businessUnit = this.userData.businessUnit;
             return row;
@@ -417,7 +416,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 this.changeSelectedRow();
                 this.domain.recordEdited = false;
                 this.dataGrid.getGridInstance().refresh();
-                this.dataGrid.getGridInstance().selectRows(this.domain.currentSelectedRelation, false);
+                // this.dataGrid.getGridInstance().selectRows(this.domain.currentSelectedRelation, false);
             }
         });
     }
@@ -475,7 +474,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     isFieldReadOnly() {
         return this.domain.screenReadOnly ||
             (
-                (this.objectIsEmpty(this.domain.currentSelectedRelation) ||
+                (this.objectIsNullOrEmpty(this.domain.currentSelectedRelation) ||
                     this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit
                 )
             );

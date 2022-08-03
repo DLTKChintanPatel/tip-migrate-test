@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRANSACTION_LOG_GRID_CONTAINER = "transactionLogGridContainer",
   TRANSACTION_LOG_GRID_GENERIC_NAME = "transactionLogGridGenericName",
 
+  // AC > Mass Doc Reassignment
+  MASS_DOC_REASSIGNMENT_GRID_CONTAINER = "massDocReassignmentGridContainer",
+  MASS_DOC_REASSIGNMENT_GRID_GENERIC_NAME = "massDocReassignmentGridGenericName",
+
   // AC > Work Day
   AC_WORK_DAY_GRID_CONTAINER = "acWorkDayGridContainer",
   AC_WORK_DAY_GRID_GENERIC_NAME = "acWorkDayGridGenericName",
@@ -579,6 +583,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Tm Job Code Relation List
   TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer',
   TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName',
+
+  // AM Specific Criteria
+  AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer",
+  AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList",
+  AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer",
+  AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryListGenericname",
 }
 
 export enum MESSAGE_DIALOG_BOX {

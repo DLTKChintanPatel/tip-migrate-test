@@ -783,6 +783,7 @@ import { QuerySaveResponseDTO } from './dto/querySaveResponseDTO.model';
 import { QueryDeleteRequestDTO } from './dto/queryDeleteRequestDTO.model';
 import { QueryDeleteResponseDTO } from './dto/queryDeleteResponseDTO.model';
 import { SupplierDefaultResponseDTO } from './dto/supplierDefaultResponseDTO.model';
+import { GanttChartExportRequestDTO } from './dto/ganttChartExportRequestDTO.model';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from './dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 import { GetAmPartGroupToCommonCritListRequestDTO } from './dto/getAmPartGroupToCommonCritListRequestDTO.model';
 import { GetAmPartGroupToCommonCritListResponseDTO } from './dto/getAmPartGroupToCommonCritListResponseDTO.model';
@@ -828,7 +829,17 @@ import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestD
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import {CaTypesForReportResponseDTO} from "./dto/caTypesForReportResponseDTO.model";
+import { MassDocReassignQueryRequestDTO } from './dto/massDocReassignQueryRequestDTO.model';
+import { MassDocReassignQueryResponseDTO } from './dto/massDocReassignQueryResponseDTO.model';
+import { MassDocumentReassignmentUpdateRequestDTO } from './dto/massDocumentReassignmentUpdateRequestDTO.model';
 import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
+import { AmSpecificCriteriaHistRequestDTO } from './dto/amSpecificCriteriaHistRequestDTO.model';
+import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
+import { AuditSpecificCriteriaUpdateRequestDTO } from './dto/auditSpecificCriteriaUpdateRequestDTO.model';
+import { AuditSpecificCriteriaUpdateResponseDTO } from './dto/auditSpecificCriteriaUpdateResponseDTO.model';
+import { GetAmSpecificCriteriaListRequestDTO } from './dto/getAmSpecificCriteriaListRequestDTO.model';
+import { GetAmSpecificCriteriaListResponseDTO } from './dto/getAmSpecificCriteriaListResponseDTO.model';
+import { GetAuditSpecificCriteriaListResponseDTO } from './dto/getAuditSpecificCriteriaListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2425,6 +2436,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
     }
 
+    getMassDocReassignmentQueryList(params: MassDocReassignQueryRequestDTO) {
+        return this.doPut<MassDocReassignQueryResponseDTO>('getMassDocsReassignmentQueryResult', params);
+    }
+
+    updateMassRecReassignment(params: MassDocumentReassignmentUpdateRequestDTO) {
+        return this.doPut<MassDocumentReassignmentUpdateRequestDTO>('updateMassDocReassignment', params);
+    }
+
     deleteWorkDay(params: WorkDayRequestDTO) {
         return this.doPut<SuccessDTO>('workday/deleteWorkDay', params);
     }
@@ -3311,6 +3330,9 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getDefaultVNumbers() {
         return this.doPut<SupplierDefaultResponseDTO>('supplierMaster/getDefaultVNumbers', {}).pipe(map(response => response.body));
     }
+    exportGanttChart(params: GanttChartExportRequestDTO) {
+        return this.doPutBlob('exportGanttChart', params);
+    }
     getPartGroupListForPartGroupToCommonRel(params: GetPartGroupForAMRequestDTO) {
         return this.doPut<GetPartGroupResponseDTO>('audit/getPartGroupListForPartGroupToCommonCritRel', params);
     }
@@ -3421,6 +3443,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getFirstPassYieldReport(params: IpFirstPassYieldReportRequestDTO) {
         return this.doPutBlob("ip/getFirstPassYieldReport", params);
+    }
+
+    queryAmSpecificCriteria(params: GetAmSpecificCriteriaListRequestDTO) {
+        return this.doPut<GetAmSpecificCriteriaListResponseDTO>('audit/getAmSpecificCriteriaList', params);
+    }
+
+    updateAmSpecificCriteria(params: AuditSpecificCriteriaUpdateRequestDTO) {
+        return this.doPut<AuditSpecificCriteriaUpdateResponseDTO>('audit/updateAmSpecificCriteria', params);
+    }
+
+    getAmSpecificCriteriaHistory(params: AmSpecificCriteriaHistRequestDTO) {
+        return this.doPut<GetAuditSpecificCriteriaListResponseDTO>('audit/getAmSpecificCriteriaHist', params);
+    }
+
+    getAmCriteriaDropDownInfo(params?: null) {
+        return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
     }
 }
 

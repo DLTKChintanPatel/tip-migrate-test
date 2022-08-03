@@ -1,32 +1,16 @@
-<div id="list" class=" white-bk" style="padding:20px">
-    <div class="row margin-btn-rows">   
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <tipgrid 
-                gridcontainer= "vm.massDocReassignmentListGridContainer" 
-                gridconfig= "vm.massDocReassignmentListGridConfig" 
-                results= "vm.domain.currentGridResults"
-                gridcanedit= "vm.gridCanEdit"
-                stategenericname= "vm.massDocReassignmentListGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.massDocReassignmentListGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
-        </div>
-    </div>
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>
 
 <!-- Warning Modal -->
 <div class="modal2" id="massDocReassignmentListWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.listWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="listWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -37,11 +21,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessageYesNo}}
+                {{warningMessageYesNo}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.listWarningMessageClickCancel()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.listWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL" (click)="listWarningMessageClickCancel()"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="listWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
