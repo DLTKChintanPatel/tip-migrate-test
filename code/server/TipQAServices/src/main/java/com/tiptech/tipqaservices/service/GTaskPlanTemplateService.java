@@ -1,4 +1,4 @@
-// LINT_TAG BFBA4E336B47F961D34509F95F16538E47D8AA48B9CAE3766430CDFF4E2AEFC8
+// LINT_TAG 17DAD7F2178B929AAE03E30959F7FE6A071E144E578B7C06E7F34A83212E424D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -21,6 +21,7 @@ import com.tiptech.tipqaservices.dto.GTaskPlanTemplatesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -69,6 +70,9 @@ public class GTaskPlanTemplateService {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public GTaskPlanTemplatesResponseDTO getTaskPlanTemplate(GTaskPLanTemplateListRequestDTO request) {
         GTaskPlanTemplatesResponseDTO response = new GTaskPlanTemplatesResponseDTO();
@@ -172,28 +176,36 @@ public class GTaskPlanTemplateService {
     
     public GTaskPlanTemplateUpperResponseDTO saveOrUpdateGTaskPlanTemplateUpper(GTaskPlanTemplateUpperResponseDTO req) throws Throwable {
         GTaskPlanTemplateUpperResponseDTO response = new GTaskPlanTemplateUpperResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = new GTaskPlanTemplateUpper();
-        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getTaskPlanTemplate(req.getTaskTemplate().getTemplateName(),
-                null, null, null, null, req.getTaskTemplate().getRStatus(), buList);
 
-        if (!gTaskPlanTemplateUpperList.isEmpty() && (req.getTaskTemplate().getTemplateULSN() == 0 || req.isIsNew() == true)) {
-            response.setMessage("DUPLICATE_TEMPLATE_NAME");
-        } else {
-            gTaskPlanTemplateUpper = req.getTaskTemplate();
-            gTaskPlanTemplateUpper.setDateModified(dateUtils.getCurrentUTCDate());
-            gTaskPlanTemplateUpper.setWhoModified(userInfo.getLoginId());
-            if(req.isIsNew()) {
-                ZNextId gTaskPlanTemplateUpperNext = null;
-                gTaskPlanTemplateUpperNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_UPPER", gTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
-                gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
-                gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
-            } else {  
-                gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
+        if(req.isIsNew() || req.isIsReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(
+                    GTaskPlanTemplateUpper.class,
+                    "templateName",
+                    req.getTaskTemplate().getTemplateName(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isIsReactivating());
+
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-            gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(Arrays.asList(req.getBusinessUnit()), req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
-            response.setTaskTemplate(gTaskPlanTemplateUpper);
         }
+
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = req.getTaskTemplate();
+        gTaskPlanTemplateUpper.setDateModified(dateUtils.getCurrentUTCDate());
+        gTaskPlanTemplateUpper.setWhoModified(userInfo.getLoginId());
+        if(req.isIsNew()) {
+            ZNextId gTaskPlanTemplateUpperNext = null;
+            gTaskPlanTemplateUpperNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_UPPER", gTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
+            gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
+            gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
+        } else {
+            gTaskPlanTemplateDAO.saveOrUpdate(gTaskPlanTemplateUpper);
+        }
+        gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(Arrays.asList(req.getBusinessUnit()), req.getTaskTemplate().getTemplateName(), req.getTaskTemplate().getTemplateULSN(), req.getTaskTemplate().getRStatus());
+        response.setTaskTemplate(gTaskPlanTemplateUpper);
         return response;
     }
     
