@@ -4,5 +4,6 @@ import {ApqTypeNotifications} from './apqTypeNotifications.component';
 export const apqTypeNotificationsState: Ng2StateDeclaration = { 
   name: "app.apqtype.apqtypenotifications",
   url: "/apqtypenotifications",
-  component: ApqTypeNotifications
+  component: ApqTypeNotifications,
+  abstract: true
 };

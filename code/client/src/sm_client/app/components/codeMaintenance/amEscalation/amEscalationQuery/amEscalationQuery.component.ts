@@ -11,8 +11,9 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AuditTypeFindFormComponent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
+import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 import $log from 'hlog';
+import { AmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationListRequestDTO.model';
 
 
 @Component({
@@ -27,7 +28,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
-    @ViewChild(AuditTypeFindFormComponent) AuditTypeFindFormComponent: AuditTypeFindFormComponent;
+    @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
 
 
     constructor(amEscalationQueryService: AmEscalationQueryService, dataService: DataService, 
@@ -60,7 +61,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        let params = {
+        let params: AmEscalationListRequestDTO = {
             businessUnit: this.userData.businessUnit,
             auditType: this.domain.queryData.auditTypeQuery,
             amsn: this.domain.queryData.sequenceQuery,
@@ -94,10 +95,10 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
     }
 
     openAuditTypeFind() {
-        this.AuditTypeFindFormComponent.showFindForm();
+        this.auditTypeFindFormComponent.showFindForm();
     }
 
-    auditTypeFindFormGridClickOK(rows) {
+    auditTypeFindFormGridClickOK(rows: AuditTypeFindFormEvent) {
         this.domain.queryData.auditTypeQuery = rows[0].auditTypeCode;
 
     }
