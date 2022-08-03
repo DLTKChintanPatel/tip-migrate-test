@@ -10,6 +10,8 @@ import { ChReportsCommonController } from "../chReportsCommon.controller";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
+import { ChReportsService } from "../chReports.service";
+import { ChLetterReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterReportRequestDTO.model";
 
 
 @Component({
@@ -27,23 +29,20 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     showName: boolean;
     showChNumberRed: boolean;
     showChNumberRead: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: ChReportsDomain;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
 
-    constructor(chLetterService: ChLetterService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super('chLetter', dataService, chLetterService, uiRouter, chReportsDomain, messageDialogBoxService, tipSharedService);
+    constructor(chLetterService: ChLetterService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
+        super('chLetter', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chLetterService = chLetterService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.domain = chReportsDomain;
     }
 
     ngOnInit(): void {
         super.onInit();
-    }
-
-    ngAfterViewInit() {
         this.activate();
     }
 
@@ -61,7 +60,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     
         this.chLetterService.getChLetterTypeList(params).subscribe( data => {
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.chLetterTypeList && data.chLetterTypeList.length > 0) {
                     this.letterTypes = data.chLetterTypeList;
@@ -103,7 +102,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
                 });
         } else {
             let warningMessage = res.messages.join("\n");
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -129,9 +128,8 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         return result;
     }
 
-   
     doReportDownload() {
-        let params = {
+        let params : ChLetterReportRequestDTO = {
             "chnumber": this.domain.chNumber,
             "businessUnit": this.userData.businessUnit,
             "letterType": this.letterType.chLetterType,
@@ -156,8 +154,6 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        if (rows && rows.length) {
             this.requestedBy = rows[0].loginId;
-        }
     }
 }

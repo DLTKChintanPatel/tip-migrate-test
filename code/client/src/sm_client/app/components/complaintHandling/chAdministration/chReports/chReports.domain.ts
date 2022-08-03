@@ -16,6 +16,7 @@ export class ChReportsDomain  extends EventQueueService<ChReportsDomainEventType
     allCaTypes: any[];
     reportType: string;
     chNumber: string;
+    downloadReportScope: any;
 
     constructor() {
         super();

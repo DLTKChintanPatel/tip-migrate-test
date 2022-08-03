@@ -15,6 +15,8 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_cli
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+import { ChReportsService } from "../chReports.service";
+import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
 
 @Component({
 	selector: 'ch-listing',
@@ -23,7 +25,6 @@ import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 
     chListingService: ChListingService;
-    messageDialogBoxService: MessageDialogBoxService;
     statusList: statusType[];
     openStati: string[];
     chTypeListAll: ChType[];
@@ -44,6 +45,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     department: string;
     showSql: boolean;
     showChNumberRead: boolean;
+    domain: ChReportsDomain;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
@@ -51,11 +53,11 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
 
-    constructor(chListingService: ChListingService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super('chListing', dataService, chListingService, uiRouter, chReportsDomain, messageDialogBoxService, tipSharedService);
+    constructor(chListingService: ChListingService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
+        super('chListing', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chListingService = chListingService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.domain = chReportsDomain;
     }
 
     ngOnInit(): void {
@@ -133,7 +135,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         this.chListingService.getAllChTypes(params).subscribe( data => {
             $log.info("getChTypes result: ", data);
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.chTypeListAll = data.chTypeList;
                 this.chTypeListActive = [];
@@ -197,7 +199,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
                 });
         } else {
             let warningMessage = res.messages.join("\n");
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -229,7 +231,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     doReportDownload() {
         this.populateDateFromAndTo();
-        let params = {
+        let params : ChListingReportRequestDTO = {
             "chTypeList": this.chType,
             "groupBy": this.groupBy,
             "chnumber": this.domain.chNumber,
@@ -266,7 +268,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     }
 
     findPart() {
-        this.partNumberFindFormComponent.showFindForm(true);
+        this.partNumberFindFormComponent.showFindForm();
     }
 
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
@@ -286,9 +288,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        if (rows && rows.length) {
-            this.assignedTo = rows[0].loginId;
-        }
+        this.assignedTo = rows[0].loginId;
     }
 
     findDept() {
@@ -297,14 +297,6 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     departmentFindFormGridClickOK(rows: DepartmentFindFormEvent) {
         this.department = rows[0].deptNumber;
-    }
-
-    validatePartNumber() {
-
-    }
-
-    validateCustomer() {
-
     }
 
 }

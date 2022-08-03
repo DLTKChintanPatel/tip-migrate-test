@@ -19,6 +19,7 @@ import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLoc
 
 export class LocationFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<LocationFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -245,7 +246,7 @@ export class LocationFindFormComponent implements OnInit {
         let params : FindFormLocationCodeRequestDTO = {
             "locationCode":          this.findFormData.locationCode,
             "description":           this.findFormData.description,
-            "moduleType":            this.findFormParams.moduleType,
+            "moduleType":            this.moduleType,
             "businessUnit":          this.userData.businessUnit,
             "primaryContact":        this.findFormData.primaryContact,
             "alternateContact":      this.findFormData.alternateContact,

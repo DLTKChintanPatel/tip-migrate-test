@@ -33,7 +33,7 @@
                     min="1900-01-01"
                     max="9999-12-31"
                     showMessageInModal="true"
-                    [cssClassMap]="{'form-Control': true}"
+                    className="form-Control"
                 ></tip-date-field>
             </div>
             <div class="col-md-6">
@@ -43,7 +43,7 @@
                     min="1900-01-01"
                     max="9999-12-31"
                     showMessageInModal="true"
-                    [cssClassMap]="{'form-Control': true}"
+                    className="form-Control"
                 ></tip-date-field>
             </div>
         </div>
@@ -86,7 +86,7 @@
                     <label class="wrap-lablel" attr.title={{vari[0].PART_NUMBER}}>{{vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input id="partNumber" type="text" class="form-control" capitalize="true" list="partNumberMRUValues" [(ngModel)]="partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" (blur)="validatePartNumber()" capitalize="true" name="none" autocomplete="off">
+                    <input id="partNumber" type="text" class="form-control" capitalize="true" list="partNumberMRUValues" [(ngModel)]="partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" capitalize="true" name="none" autocomplete="off">
                     <span (click)="findPart()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <datalist id="partNumberMRUValues">
                         <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
@@ -100,7 +100,7 @@
                     <label class="wrap-lablel" attr.title={{vari[0].CUSTOMER}}>{{vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input id="customer" type="text" class="form-control" list="customerMRUValues" [(ngModel)]="customer" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" (blur)="validateCustomer()" capitalize="true" name="none" autocomplete="off">
+                    <input id="customer" type="text" class="form-control" list="customerMRUValues" [(ngModel)]="customer" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" capitalize="true" name="none" autocomplete="off">
                     <span (click)="findCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <datalist id="customerMRUValues">
                         <option *ngFor="let mruData of customerMRUValues" value="{{mruData}}">{{mruData}}</option>

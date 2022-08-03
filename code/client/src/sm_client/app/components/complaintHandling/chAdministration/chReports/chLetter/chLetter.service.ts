@@ -11,22 +11,11 @@ import { ChRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
     providedIn: 'root',
 })  
 export class ChLetterService {
-    angularDataService: AngularDataService;
-    dataService: DataService;
-
-    constructor(dataService: DataService, angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-        this.dataService = dataService;
-    }
+  
+    constructor(private dataService: DataService,private angularDataService: AngularDataService) {}
 
     getChLetterTypeList(params: BaseRequestDTO) {
         return this.angularDataService.getChLetterTypeList(params).pipe( 
-            map(response => response.body)
-         );
-    }
-
-    checkChIdentification(params: ChRecordGetRequestDTO) {
-        return this.angularDataService.checkChIdentification(params).pipe( 
             map(response => response.body)
          );
     }

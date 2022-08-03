@@ -12,19 +12,8 @@ import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/c
     providedIn: 'root',
 })  
 export class ChListingService {
-    angularDataService: AngularDataService;
-    dataService: DataService;
 
-    constructor(dataService: DataService, angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-        this.dataService = dataService;
-    }
-
-    checkChIdentification(params: ChRecordGetRequestDTO) {
-        return this.angularDataService.checkChIdentification(params).pipe(
-            map(response => response.body)
-        )
-    }
+    constructor(private dataService: DataService, private angularDataService: AngularDataService) {}
 
     getAllChTypes(params: ChTypeListRequestDTO) {
         return this.angularDataService.getAllChTypeList(params).pipe(
