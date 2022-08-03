@@ -21,22 +21,19 @@ export class AmEscalation extends BaseComponentController implements OnInit, OnD
     dataService: DataService;
     vari: any[];
     domain: AmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amEscalationService: AmEscalationService, dataService: DataService,
-        amEscalationDomain: AmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
+        amEscalationDomain: AmEscalationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("amEscalation", dataService, uiRouter, amEscalationDomain, tipSharedService);
 
         this.domain = amEscalationDomain;
         this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.amEscalationService = amEscalationService;
         this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
 
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();

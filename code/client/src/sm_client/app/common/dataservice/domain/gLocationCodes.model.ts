@@ -16,6 +16,7 @@ export class GLocationCodes implements BaseInterface {
     appliesToTm?: string;
     appliesToDm?: string;
     appliesToSn?: string;
+    appliesToIm?: string;
     fromHost?: string;
     hostMrpType?: string;
     hostOrganization?: string;

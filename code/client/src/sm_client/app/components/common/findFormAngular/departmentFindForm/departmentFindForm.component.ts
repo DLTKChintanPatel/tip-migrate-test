@@ -131,4 +131,4 @@ type FindFormDataType = {
     departmentNumber?: string;
 }
 
-export type DepartmentFindFormEvent = GDepartments [];
+export type DepartmentFindFormEvent = GDepartments[];

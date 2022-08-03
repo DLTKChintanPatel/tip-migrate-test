@@ -1,4 +1,4 @@
-// LINT_TAG 7CFA4E76E80AA90D5A65C5CCA9660134D2D4E6898692F4F3BB7DE73C8B0E25B4
+// LINT_TAG 14DB21F7AC3830578D986DBBDA86268AA3035F09E77AA5D88B723F26A6DE6036
 'use strict';
 import $log from 'hlog';
 var controller = {};
@@ -15,9 +15,9 @@ class DownloadFileController {
         this.vari = this.dataService.returnLanguage();
         this.activateSecuredFileSystemAccess = (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
         $scope.$on( 'UPDATE_LANG', (event, arg) => {
-             this.vari = this.dataService.returnLanguage();
-             this.activateSecuredFileSystemAccess = (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
-         });
+            this.vari = this.dataService.returnLanguage();
+            this.activateSecuredFileSystemAccess = (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
+        });
         this.enums = new Enums();
         controller = this;
     }
@@ -261,7 +261,7 @@ class DownloadFileController {
 }
 /**
  * @deprecated
- * 
+ *
  * Use tip-download-file component
  */
 export function downloadFileFromServer (method, name, fields, overrideFilename = null, preserveOnLogout = false) {

@@ -10,11 +10,16 @@ import { CaResponsePendingModule } from "./caReportsCaResponsePending/caResponse
 import { CaReportsLateLetterModule } from "./caReportsLateLetter/caReportsLateLetter.module";
 import { CaReportsToAmRelationModule } from "./caReportsToAmRelation/caReportsToAmRelation.module";
 import { CaReportsToChRelationModule } from "./caReportsToChRelation/caReportsToChRelation.module";
+import { CaReportsHistoryModule } from "./caReportsHistory/caReportsHistory.module";
+import { CaReportsToNcRelationModule } from "./caReportsToNcRelation/caReportsToNcRelation.module";
+
 
 @NgModule({
   imports: [
     CommonModule,
     CaReportsActionPendingModule,
+    CaReportsHistoryModule,
+    CaReportsToNcRelationModule,
     FormsModule,
     CaReportsAgingModule,
     CaReportsLateLetterModule,

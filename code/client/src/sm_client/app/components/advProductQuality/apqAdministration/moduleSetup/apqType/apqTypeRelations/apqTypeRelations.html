@@ -1,23 +1,26 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
-                    <a id="nav_sub_tab_approval_group" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" ui-sref="app.apqtype.apqtyperelations.apqtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].APPROVAL_GROUP}}
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:10em">
+                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].APPROVAL_GROUP}}"
+                        class="inner_tab wrap-lablel" uiSref="app.apqtype.apqtyperelations.apqtyperelapprovalgroup"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].APPROVAL_GROUP}}
                     </a>
                 </li>
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:15em">
-                    <a id="nav_sub_tab_task_plan_template" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" ui-sref="app.apqtype.apqtyperelations.apqtypereltaskplantemplate" aria-controls="tab_disposition"
+                <!-- <li id="query" role="presentation" uiSrefActive="active" style="max-width:15em">
+                    <a id="nav_sub_tab_task_plan_template" attr.title="{{vari[0].TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" uiSref="app.apqtype.apqtyperelations.apqtypereltaskplantemplate" aria-controls="tab_disposition"
                         role="tab">
-                        {{vm.vari[0].TASK_PLAN_TEMPLATE}}
+                        {{vari[0].TASK_PLAN_TEMPLATE}}
                     </a>
                 </li>
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:10em">
-                    <a id="nav_sub_tab_process_report" ng-attr-title="{{vm.vari[0].PROCESS_REPORT}}" class="inner_tab wrap-lablel" ui-sref="app.apqtype.apqtyperelations.apqtyperelprocessreport" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].PROCESS_REPORT}}
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:10em">
+                    <a id="nav_sub_tab_process_report" attr.title="{{vari[0].PROCESS_REPORT}}" class="inner_tab wrap-lablel" uiSref="app.apqtype.apqtyperelations.apqtyperelprocessreport" aria-controls="tab_disposition" role="tab">
+                        {{vari[0].PROCESS_REPORT}}
                     </a>
-                </li>
+                </li> -->
             </ul>
             <ui-view></ui-view>
         </div>

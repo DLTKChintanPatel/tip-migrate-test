@@ -1,85 +1,84 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
-    <div class="row">
-        <div class="col-sm-9">
-            <div class="row equal-margin">
-                <div class="col-sm-3 text-right">
-                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+    <fieldset [disabled]="isFieldReadOnly()">
+        <div class="row">
+            <div class="col-sm-9">
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.record.chRptType" [disabled]="!domain.newRecord"
+                               (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:0')" >
+                    </div>
                 </div>
-                <div class="col-sm-8">
-                    <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.chRptType" ng-disabled="!vm.domain.newRecord"
-                    ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:0')" >
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].REPORT_SETUP_ORDER}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input id="chRptTypeOrder" type="text" validateNumber class="form-control" [(ngModel)]="domain.record.chRptTypeOrder"
+                               (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                               (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:1')" >
+                    </div>
                 </div>
             </div>
-            <div class="row equal-margin">
-                <div class="col-sm-3 text-right">
-                    <label>{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
-                </div>
-                <div class="col-sm-8">
-                    <input id="chRptTypeOrder" type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
-                    ng-model="vm.domain.currentSelectedRecord.chRptTypeOrder" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:1')" >
-                </div>
+            <div class="col-sm-3">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>
+                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.chRptIntExt" value="I"
+                                       id="I" (focus)="helpModalListener(vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:2')" />
+                                {{vari[0].INTERNAL}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>
+                                <input type="radio" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.chRptIntExt" value="N"
+                                       id="N" (focus)="helpModalListener(vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:3')" />
+                                {{vari[0].EXTERNAL}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
-        <div class="col-sm-3">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chRptIntExt" value="I"
-                            id="I" ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:2')" />
-                            {{vm.vari[0].INTERNAL}}
-                        </label>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].BLANK_LINES}}</legend>
+                    <div class="row">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].IN_HEADER}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.record.dfltLinesHeader"
+                                   (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                                   (focus)="helpModalListener(vari[0].IN_HEADER, 'In_Header', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:5')" >
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].IN_BODY}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.dfltLinesBody"
+                                   (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                                   (focus)="helpModalListener(vari[0].IN_BODY, 'In_Body', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:6')" >
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].IN_FOOTER}}</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.dfltLinesFooter"
+                                   (ngModelChange)="domain.recordIsEdited()" max="9999999999"
+                                   (focus)="helpModalListener(vari[0].IN_FOOTER, 'In_Footer', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:7')" >
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label>
-                            <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chRptIntExt" value="N"
-                            id="N" ng-focus="vm.helpModalListener(vm.vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:3')" />
-                            {{vm.vari[0].EXTERNAL}}
-                        </label>
-                    </div>
-                </div>
-            </fieldset>
+                </fieldset>
+            </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].BLANK_LINES}}</legend>
-                <div class="row">
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_HEADER}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" validate-number id="dfltLinesHeader" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
-                        ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" max="9999999999" min="0"
-                        onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:4')" >
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_BODY}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" validate-number id="dfltLinesBody" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
-                        ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" max="9999999999" min="0"
-                        onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:5')" >
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label >{{vm.vari[0].IN_FOOTER}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input type="text" validate-number id="dfltLinesFooter" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
-                        ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" max="9999999999" min="0"
-                        onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', 'a868d3c123e16437a513a241ecf11c58c9f1837aae4d445fb945482bad126e89:6')">
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-    </div>
+    </fieldset>
 </div>

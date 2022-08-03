@@ -4,56 +4,51 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit) || !vm.clauseCode" ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit) || !vm.clauseCode" ng-click="vm.triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)" ng-mousedown="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="relationDataEdit || !domain.currentSelectedRecord || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="relationDataEdit || screenIsViewOnly || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
-            <tipgrid 
-            gridcontainer="vm.commodityCodeClauseCodeRelationListGridContainer" 
-            gridconfig="vm.commodityCodeClauseCodeRelationListGridConfig" 
-            results="vm.commodityCodeClauseCodeRelationListData" 
-            gridcanedit="vm.gridcanedit"
-            stategenericname="vm.commodityCodeClauseCodeRelationListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.commodityCodeClauseCodeRelationListGridContainer]"
-            lang="vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm">
-        </tipgrid> 
+            <tip-grid-angular 
+            [gridContainer]="gridListContainer"
+            [gridConfig]="gridListConfig"
+            [results]="commodityCodeClauseCodeRelationListData"
+            [stateGenericName]="gridListGenericName"
+            [gridHelper]="gridListHelper"
+            [lang]="vari[0]"
+            >
+        </tip-grid-angular>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID_NOTES}}">{{vm.vari[0].CLAUSE_ID_NOTES}}</label>
+                <label class="wrap-lablel" attr.title={{vari[0].CLAUSE_ID_NOTES}}>{{vari[0].CLAUSE_ID_NOTES}}</label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <div id="clauseCodeNotes" dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)"
-            ng-disabled="!vm.domain.currentSelectedRecord" ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '15c8935676bff9aae5dc6cb7f1a644f8904d8bce1fe811f8452be509dc20cec8:0')" ></attachmentbar>
+            <dx-html-editor #clauseCodeHtmlEditor
+            [(value)]="memoText"
+            [readOnly]="true"
+            (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+        ></dx-html-editor>
+
+        <tip-attachment-bar #clauseCodeAttachment
+        [vari]="vari"
+        [(settings)]="clauseCodeAttachmentSettings"
+    ></tip-attachment-bar>
         </div>
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal" id="commodityCodeClauseCodeRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningModalOkClick()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+
+
+
+
+

@@ -55,7 +55,15 @@ export class ApqSubscriptionComponent implements OnInit, AfterViewInit {
     parentInfo: ApqSubscriptionParentInfo;
     subscriptionIdentifiers: GSubscriptionIdent[];
     @ViewChild(GridComponent, {static: false}) apqSubscriptionGrid: GridComponent;
-    @ViewChild(LoginIdFindFormComponent) loginFindForm: LoginIdFindFormComponent;
+    findFormClickedRowIndex: number;
+    loginIdFindFormLoaded: boolean = false;
+    loginFindForm: LoginIdFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(element: LoginIdFindFormComponent) {
+        if(element && this.loginIdFindFormLoaded) {
+            this.loginFindForm = element;
+            this.openLoginIdFindForm(this.findFormClickedRowIndex);
+        }
+    }
     loginIdRowIndex: any;
     loginIdRecords: any[];
     constructor(private apqSubscriptionService: ApqSubscriptionService,
@@ -320,11 +328,16 @@ export class ApqSubscriptionComponent implements OnInit, AfterViewInit {
         });
     }
 
-    openLoginIdFindForm (rowIndex) {
+    openLoginIdFindForm (rowIndex: number) {
         if (!this.apqSubscriptionModified || this.currentGridResults[rowIndex].apqSubscriptionRelationPk == this.apqSubscriptionModifiedRow.apqSubscriptionRelationPk) {
-            this.loginIdRowIndex = rowIndex;
-            let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-            this.loginFindForm.showFindForm(supplierRestObj, false)
+           if(this.loginIdFindFormLoaded) {
+                this.loginIdRowIndex = rowIndex;
+                let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
+                this.loginFindForm.showFindForm(supplierRestObj, false)
+            } else {
+                this.findFormClickedRowIndex = rowIndex;
+                this.loginIdFindFormLoaded = true;
+            }
         }
     }
 

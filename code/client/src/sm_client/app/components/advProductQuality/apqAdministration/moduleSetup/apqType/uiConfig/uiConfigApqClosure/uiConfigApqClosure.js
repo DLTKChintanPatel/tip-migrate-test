@@ -1,4 +1,4 @@
-// LINT_TAG 1D51C73054BF318A5828126A1A4EC41272808A21A518071ADC447303FFBFDFE9
+// LINT_TAG 34628FF3F6E9C4CB5A1C8BF2F06B1B233F91B83FF93E19C398CA9418816CDDC3
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -34,7 +34,7 @@ let apqTypeUiConfigApqClosure = angular.module('apqTypeUiConfigApqClosure', [
                 "template": '<apqclosure></apqclosure>'
             });
     })
-    .directive('apqtypeuiconfigapqclosure', apqTypeUiConfigApqClosureComponent)
+    .directive('apqtypeuiconfigapqclosure', apqTypeUiConfigApqClosureComponent);
     // .factory('apqClosureService', apqClosureService.factory);
 
 export default apqTypeUiConfigApqClosure;
