@@ -1,6 +1,7 @@
 // LINT_TAG F058662AC0ADD9543018BB032BEDB0DB13C891A79C607FC39EF0AD5B887D3298
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -23,6 +24,7 @@ public class CAResponsePendingRequestDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreatedTo;
     private boolean showSqlQuery;
+    @JsonProperty("isIsReportTypePDF")
     private boolean isIsReportTypePDF;
     private  boolean reportOptionResponse;
     private Map<String, Set<String>> supplierSiteCodeMap;
