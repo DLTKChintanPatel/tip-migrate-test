@@ -42,15 +42,81 @@ export class DmDocumentFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    @ViewChild(PartNumberFindFormComponent) partNumberFindForm : PartNumberFindFormComponent;
-    @ViewChild(LocationFindFormComponent) locationFindForm : LocationFindFormComponent;
-    @ViewChild(DepartmentFindFormComponent) departmentFindForm : DepartmentFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
-    @ViewChild(CustomerFindFormComponent) customerFindForm : CustomerFindFormComponent;
-    @ViewChild(ProjectFindFormComponent) projectFindForm : ProjectFindFormComponent;
-    @ViewChild(FactoryFindFormComponent) factoryFindForm : FactoryFindFormComponent;
-    @ViewChild(ProgramFindFormComponent) programFindForm : ProgramFindFormComponent;
-    @ViewChild(ContractFindFormComponent) contractFindForm : ContractFindFormComponent;
+    findFormLoaded: {
+        location?: boolean;
+        department?: boolean;
+        loginId?: boolean;
+        customer?: boolean;
+        program?: boolean;
+        project?: boolean;
+        contract?: boolean;
+        partNumber?: boolean;
+        factory?: boolean;
+    } = {};
+    partNumberFindForm: PartNumberFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        if(element && this.findFormLoaded.partNumber) {
+            this.partNumberFindForm = element;
+            this.openPartNumberFindForm();
+        }
+    }
+    locationFindForm: LocationFindFormComponent;
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        if(element && this.findFormLoaded.location) {
+            this.locationFindForm = element;
+            this.openLocationFindForm();
+        }
+    }
+    departmentFindForm: DepartmentFindFormComponent;
+    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
+        if(element && this.findFormLoaded.department) {
+            this.departmentFindForm = element;
+            this.openDepartmentFindForm();
+        }
+    }
+    loginIdFindForm: LoginIdFindFormComponent;
+    loginIdFindFormOpenFn: Function;
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        if(element && this.findFormLoaded.loginId && this.loginIdFindFormOpenFn) {
+            this.loginIdFindForm = element;
+            this.loginIdFindFormOpenFn();
+        }
+    }
+    customerFindForm: CustomerFindFormComponent;
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        if(element && this.findFormLoaded.customer) {
+            this.customerFindForm = element;
+            this.openCustomerFindForm();
+        }
+    }
+    projectFindForm: ProjectFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        if(element && this.findFormLoaded.project) {
+            this.projectFindForm = element;
+            this.openProjectFindForm();
+        }
+    }
+    factoryFindForm: FactoryFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
+        if(element && this.findFormLoaded.factory) {
+            this.factoryFindForm = element;
+            this.openFactoryFindForm();
+        }
+    }
+    programFindForm: ProgramFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
+        if(element && this.findFormLoaded.program) {
+            this.programFindForm = element;
+            this.openProgramFindForm();
+        }
+    }
+    contractFindForm: ContractFindFormComponent;
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
+        if(element && this.findFormLoaded.contract) {
+            this.contractFindForm = element;
+            this.openContractFindForm();
+        }
+    }
     
     modalTitle: string;
     loginIdFind: string;
@@ -337,60 +403,108 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openDepartmentFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.departmentFindForm.showFindForm();
+        if(this.findFormLoaded.department) {
+            this.departmentFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.department = true;
+        }
     }
 
     openAssignedToFindForm() : void {
         this.loginIdFind = "assignedTo";
         this.findFormComponent.hideFindForm();
         this.loginIdFindForm.showFindForm(false);
+        if(this.findFormLoaded.loginId) {
+            this.loginIdFindForm.showFindForm(false);
+        } else {
+            this.findFormLoaded.loginId = true;
+            this.loginIdFindFormOpenFn = this.openAssignedToFindForm.bind(this);
+        }
     }
 
     openOwnerFindForm() : void {
         this.loginIdFind = "owner";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.showFindForm(false);
+        if(this.findFormLoaded.loginId) {
+            this.loginIdFindForm.showFindForm(false);
+        } else {
+            this.findFormLoaded.loginId = true;
+            this.loginIdFindFormOpenFn = this.openOwnerFindForm.bind(this);
+        }
     }
 
     openAuthorFindForm() : void {
         this.loginIdFind = "author";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.showFindForm(false);
+        if(this.findFormLoaded.loginId) {
+            this.loginIdFindForm.showFindForm(false);
+        } else {
+            this.findFormLoaded.loginId = true;
+            this.loginIdFindFormOpenFn = this.openAuthorFindForm.bind(this);
+        }
     }
 
     openContractFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.contractFindForm.showFindForm();
+        if(this.findFormLoaded.contract) {
+            this.contractFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.contract = true;
+        }
     }
 
     openProjectFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.projectFindForm.showFindForm();
+        if(this.findFormLoaded.project) {
+            this.projectFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.project = true;
+        }
     }
 
     openCustomerFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.customerFindForm.showFindForm();
+        if(this.findFormLoaded.customer) {
+            this.customerFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.customer = true;
+        }
     }
 
     openPartNumberFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.partNumberFindForm.showFindForm(false);
+        if(this.findFormLoaded.partNumber) {
+            this.partNumberFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.partNumber = true;
+        }
     }
 
     openFactoryFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.factoryFindForm.showFindForm();
+        if(this.findFormLoaded.factory) {
+            this.factoryFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.factory = true;
+        }
     }
 
     openLocationFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.locationFindForm.showFindForm({ moduleType: this.moduleType });
+        if(this.findFormLoaded.location) {
+            this.locationFindForm.showFindForm({ moduleType: this.moduleType });
+        } else {
+            this.findFormLoaded.location = true;
+        }
     }
 
     openProgramFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.programFindForm.showFindForm();
+        if(this.findFormLoaded.program) {
+            this.programFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.program = true;
+        }
     }
 
     departmentFindFormClickOk(data?: any) : void {

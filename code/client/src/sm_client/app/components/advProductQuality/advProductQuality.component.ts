@@ -87,6 +87,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     @ViewChild(ApqStatusPresentationModalComponent) apqStatusPresentationModal: ApqStatusPresentationModalComponent;
     @ViewChild(ApqSubscriptionComponent) apqSubscriptionComponent: ApqSubscriptionComponent;
     @ViewChild(ReassigneeFindFormComponent) reassignFindForm: ReassigneeFindFormComponent;
+    reassignFindFormLoaded: boolean = false;
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -580,6 +581,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         approvalOnly: false,
                         supplierRestObj
                     }
+                    this.reassignFindFormLoaded = true;
                     setTimeout(() => {
                         this.reassignFindForm.showPersonApprovalFindForm(false);
                     }, 100)
@@ -757,6 +759,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         parentType: apqType,
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }
+                    this.reassignFindFormLoaded = true;
                     setTimeout(() => {
                         this.reassignFindForm.openReassignModal(false);
                     }, 50);

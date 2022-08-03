@@ -60,6 +60,9 @@ class ComponentController {
             }
         }
         var self = this;
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            this.cleanup("stateChange", event);
+        });
 
         //sets warning message
         $scope.$on('SET_WARNING_MESS', function (event, data) {

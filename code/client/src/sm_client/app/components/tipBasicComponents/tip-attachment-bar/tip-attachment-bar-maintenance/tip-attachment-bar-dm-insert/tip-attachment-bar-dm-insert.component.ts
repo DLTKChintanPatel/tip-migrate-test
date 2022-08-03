@@ -20,8 +20,14 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
     @Input() settings: TipAttachmentSettings;
     @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
-
-    @ViewChild(DmDocumentFindFormComponent) dmDocumentFindForm: DmDocumentFindFormComponent;
+    dmDocumentFindFormLoaded: boolean = false;
+    dmDocumentFindForm: DmDocumentFindFormComponent;
+    @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
+        if(element && this.dmDocumentFindFormLoaded) {
+            this.dmDocumentFindForm = element;
+            this.open(this.linkingDmTemplate);
+        }
+    }
     @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
     pageNumber: number | null;
@@ -45,9 +51,13 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate = linkingDmTemplate;
-        this.pageNumber = null;
-        this.currentSelectedDm = null;
-        this.dmDocumentFindForm.showFindForm(this.linkingDmTemplate);
+        if (this.dmDocumentFindFormLoaded) {
+            this.pageNumber = null;
+            this.currentSelectedDm = null;
+            this.dmDocumentFindForm.showFindForm(this.linkingDmTemplate);
+        } else {
+            this.dmDocumentFindFormLoaded = true;
+        }
     }
 
     actuallySelectDmDocument() {
