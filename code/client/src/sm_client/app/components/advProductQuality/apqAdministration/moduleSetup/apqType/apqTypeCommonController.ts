@@ -116,7 +116,6 @@ class ApqTypeCommonController extends BaseComponentController {
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
-                    event.preventDefault();
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -125,15 +124,14 @@ class ApqTypeCommonController extends BaseComponentController {
                     return false; 
                 } else if (this.stateInfoService.getCurrentState().includes('apqtypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
-                        event.preventDefault();
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });
+                        return false; 
                     }
-                    return false; 
                 }
                 if (!transitionInfo.goingToState.includes("app.apqtype")) {
                     this.domain.apqTypeGridData = [];
