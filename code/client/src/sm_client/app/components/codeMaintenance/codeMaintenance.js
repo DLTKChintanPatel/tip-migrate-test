@@ -1,4 +1,4 @@
-// LINT_TAG 68B3526F00994279459070D834887A45835303829291CBCF8EA683473A837DF
+// LINT_TAG 1E92BFD831E0016B2B27866C525755737F5E966CCF2231C574D55E32248F027
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,7 +25,6 @@ import programCode from './programCode/programCode';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
-import commodityCode from './commodityCode1/commodityCode';
 import locationCode from './locationCode1/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
