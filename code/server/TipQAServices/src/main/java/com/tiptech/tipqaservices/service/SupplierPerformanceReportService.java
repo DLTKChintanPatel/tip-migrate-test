@@ -463,7 +463,7 @@ public class SupplierPerformanceReportService {
             }
         }
         if(!emailSent && doSend && !reportList.isEmpty()) {
-            response.setMessage("NO_EMAIL_ADDRESS_PRESENT");
+            response.setMessage("INVALID_EMAIL_ADDRESS");
         }
 
         if(reportList.isEmpty()){

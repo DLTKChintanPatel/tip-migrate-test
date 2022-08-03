@@ -10995,3 +10995,4 @@ PROJECT_NOT_ASSOCIATED_WTIH_CONTRACT = Project is not Associated with the existi
 PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING = Please enter a numeric value in the Routing Number field before continuing.
 DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER = Duplicate plan %planNumber% exists with Part Number\: %partNumber%, Part Revision %partRevision%, Alternate %alternate%, MRP Revision\: %mrpRouteRev% and Routing Number\: %routeNumber%
 PLEASE_ENTER_A_WORK_ORDER_AND_PART_NUMBER_BEFORE_CONTINUING= Please enter a valid Work Order and Part Number before continuing
+INVALID_EMAIL_ADDRESS = Invalid Email Address
