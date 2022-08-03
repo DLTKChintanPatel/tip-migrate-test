@@ -1,4 +1,4 @@
-// LINT_TAG 65362546C0373D75C1A60BB3E555E01BF3DB3373AD80A49B4C51A29294F2E088
+// LINT_TAG F0881E33161B4D5BDFAD31023CCB62FF68A0C7202E2607C5A712C74160F83A05
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -146,8 +146,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 "appliesToCM":  this.record.appliesToCM ? 'T' : 'F',
                 "rstatus":      this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
+            "isNew":          this.domain.newRecord,
+            "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
 

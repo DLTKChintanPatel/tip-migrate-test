@@ -1,4 +1,4 @@
-// LINT_TAG 93061757EB8C9AC06541D9F5692D5D2BABD80CFBE6F55D6E39A3E6CF322EF0B7
+// LINT_TAG 6726164C987E5682E78799B975619F075E7E0FD31355348E405E301B751FFC53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -173,8 +173,8 @@ class DMTaskPlanTemplateController extends ComponentController {
                 "appliesToCM":  this.domain.currentSelectedRecord.appliesToCM ? 'T' : 'F',
                 "rstatus":      reactivate ? 'A' : 'I',
             },
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
+            "isNew":          false,
+            "businessUnit":   this.userData.businessUnit,
             "isReactivating": reactivate
         };
 
