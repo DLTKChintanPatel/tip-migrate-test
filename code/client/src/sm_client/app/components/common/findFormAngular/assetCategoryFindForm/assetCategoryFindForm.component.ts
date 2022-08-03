@@ -43,9 +43,10 @@ export class AssetCategoryFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "asstCatFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "asstCatFindFormGridContainer",
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getCaCategoryListGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getCaCategoryListGridColumns(), 
                                             this.multiSelect, this.assetCategoryGridClickOK.bind(this)),
             "gridData":         []
         }

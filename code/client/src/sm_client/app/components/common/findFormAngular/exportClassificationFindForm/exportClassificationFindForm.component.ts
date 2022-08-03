@@ -43,9 +43,10 @@ export class ExportClassificationFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'exportClassificationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'exportClassificationFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.exportClassificationFindFormGridClickOK.bind(this)),
             "gridData":         []
         }

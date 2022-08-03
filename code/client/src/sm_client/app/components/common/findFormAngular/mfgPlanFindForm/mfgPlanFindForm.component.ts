@@ -42,9 +42,10 @@ export class MfgPlanFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'mfgPlanFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'mfgPlanFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

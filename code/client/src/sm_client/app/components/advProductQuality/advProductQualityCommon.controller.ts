@@ -91,15 +91,16 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         if (changeSelectedRow) {
             changeSelectedRow(false);
         }
-        return this.getApqData(record)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (data.apqRecord) {
-                    this.setApqDataInScreen(data);
-                    this.domain.dispatchEvent("APQ_RECORD_CHANGED");
-                }
-            });
+        if (record.apqsn) {
+            return this.getApqData(record)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (data.apqRecord) {
+                        this.setApqDataInScreen(data);
+                    }
+                });
+        }
     }
 
     navigateToIdentification(stateParams = {}, alternateBroadcastMessage: APQDomainEvents = null) {
@@ -766,7 +767,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     shouldCheckRecordLockInThisScreen() {
-        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0;
+        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0 && !this.domain.subscribedRecords.includes(this.getCurrentRecordSn());
     }
 
     shouldSubscribeToRecordLockForCurrentRecord() {
@@ -908,7 +909,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         return "APQ" + apqsn + this.userData.businessUnit;
     }
 
-    getCurrentRecordSn() {
+    getCurrentRecordSn(): number {
         return lodash.get(this, "domain.selectedApqListRow.apqsn", 0);
     }
 
@@ -917,6 +918,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.domain.subscribedRecords.forEach(apqsn => {
                 this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(apqsn), this);
             });
+            this.domain.subscribedRecords = [];
         }
     }
 

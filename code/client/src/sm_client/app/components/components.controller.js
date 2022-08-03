@@ -1,4 +1,4 @@
-// LINT_TAG E7B028BDAA148154F1275B1EE636067D935312728F48BDC7F88A78A150B5B10E
+// LINT_TAG AECA539AF8EEEBFBF089F1FA5E2BE2EE4DD715B683D2C8909AC7449E01060A04
 /**
  * Base controller class
  */
@@ -61,14 +61,6 @@ class ComponentController {
         }
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            console.log("STATECHANGE", fromState.name, toState.name);
-            $log.info("CAPTURED StateChange.");
-            self.leavingState = fromState.name;
-            self.goingToState = toState.name;
-            self.goingToStateParams = toParams;
-            self.buChanged = true;
-            var api = fromState.name !== "" ? "" : "login";
-            this.dataService.updateLoggedInUsers(api);
             this.cleanup("stateChange", event);
         });
 

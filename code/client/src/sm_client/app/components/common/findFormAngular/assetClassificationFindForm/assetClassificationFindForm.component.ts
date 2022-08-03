@@ -40,9 +40,10 @@ export class AssetClassificationFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'assetClassificationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'assetClassificationFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.assetClassificationGridClickOK.bind(this)),
             "gridData":         []
         }

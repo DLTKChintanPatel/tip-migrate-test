@@ -248,38 +248,38 @@
 
 </find-form>
 
-<tip-department-find-form 
+<tip-department-find-form *ngIf="findFormLoaded.department"
     [lang]="lang" (onOkClicked)="departmentFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-department-find-form>
 
-<tip-login-id-find-form 
+<tip-login-id-find-form *ngIf="findFormLoaded.loginId"
     [lang]="lang" (onOkClicked)="loginIdFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-login-id-find-form>
 
-<tip-contract-find-form 
+<tip-contract-find-form *ngIf="findFormLoaded.contract"
     [lang]="lang" (onOkClicked)="contractFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-contract-find-form>
 
-<tip-project-find-form 
+<tip-project-find-form *ngIf="findFormLoaded.project"
     [lang]="lang" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-project-find-form>
 
-<tip-customer-find-form 
+<tip-customer-find-form *ngIf="findFormLoaded.customer"
     [lang]="lang" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-customer-find-form>
 
-<tip-part-number-find-form 
+<tip-part-number-find-form *ngIf="findFormLoaded.partNumber"
     [lang]="lang" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-part-number-find-form>
 
-<tip-factory-find-form 
+<tip-factory-find-form *ngIf="findFormLoaded.factory"
     [lang]="lang" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-factory-find-form>
 
-<tip-location-find-form 
+<tip-location-find-form *ngIf="findFormLoaded.location"
     [lang]="lang" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-location-find-form>
 
-<tip-program-find-form 
+<tip-program-find-form *ngIf="findFormLoaded.program"
     [lang]="lang" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-program-find-form>

@@ -1,4 +1,4 @@
-// LINT_TAG 7FBBEDA23C25671AABF40A7DB6C4955D225B152CFC99CC5ABA603D99600BD2F7
+// LINT_TAG AC62CEACE0FD66A8AE3022F0C14E4B1786E8F83A1E63521916910706E441C33F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -347,6 +347,18 @@ class AppController extends ComponentController {
 
         $scope.$on('CHANGE_BUSINESS_UNIT_TO', function (event, data) {
             self.newBUSubmit(data.toBusinessUnit, data.navigateToState, data.navigateWithStateParams);
+        });
+
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            console.log("STATECHANGE", fromState.name, toState.name);
+            $log.info("CAPTURED StateChange.");
+            self.leavingState = fromState.name;
+            self.goingToState = toState.name;
+            self.goingToStateParams = toParams;
+            self.buChanged = true;
+            var api = fromState.name !== "" ? "" : "login";
+            this.dataService.updateLoggedInUsers(api);
+            this.cleanup("stateChange", event);
         });
 
         Layout.init();

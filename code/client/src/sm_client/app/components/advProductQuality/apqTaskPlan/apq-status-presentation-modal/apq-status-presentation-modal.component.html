@@ -1,0 +1,40 @@
+
+<!-- Insert Task Modal -->
+<div class="modal" id="apqStatusPresentationModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang.ADVANCE_PRODUCT_QUALITY_RISK_STATUS_PRESENTATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{lang.PLEASE_SELECT_ONE_OR_MORE_PHASES_TO_DISPLAY}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" *ngIf="gridVisible">
+                        <tip-grid-angular
+                            [gridContainer]="apqStatusPresentationContainer"
+                            [gridConfig]="apqStatusPresentationGridConfig"
+                            [results]="headerTaskList"
+                        >
+                        </tip-grid-angular>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <dx-check-box [(value)]="includeDetails" class="dx-check-box-font-fix" [text]="lang.INCLUDE_DETAIL_TASKS"></dx-check-box>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{lang.CANCEL}}</button>
+                <button type="button" class="btn btn-primary" (click)="presentationModalOkButtonClicked()">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<apq-risk-status-gantt-chart 
+    [lang]="lang"
+></apq-risk-status-gantt-chart>

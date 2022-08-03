@@ -14,7 +14,7 @@ import { ApqProcessQueryParams } from "./apqList/apqList.component";
 
 export type APQDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY";
 
-type HeaderInfo = {
+export type ApqProcessHeaderInfo = {
     apqnumber?: string,
     apqStatus?: string,
     apqWhoResp?: string,
@@ -31,7 +31,7 @@ type HeaderInfo = {
     dueDate?: string,
     apqExtension?: string,
     hasTaskPlan?: boolean,
-    taskPlanData?: any
+    taskPlanData?: ApqTaskPlan[]
 }
 
 export interface ApqData extends Omit<AdvProductQualityResponseDTO, "apqRecord"> {
@@ -67,7 +67,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     query: ApqProcessQueryParams;
     isApqCreating: boolean;
     isApqUpdating: boolean;
-    headerInfo: HeaderInfo;
+    headerInfo: ApqProcessHeaderInfo;
     originalCurrentSelectedRow: ApqListResultDTO;
     apqPwadmin: ApqPwadmin;
     lockedSnInCurrentSession: number;
@@ -79,7 +79,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
-    subscribedRecords: any[];
+    subscribedRecords: number[];
     showTaskPlanningDetail: boolean;
     apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];
@@ -194,7 +194,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
         return this.selectedApqListRow;
     }
 
-    setHeaderInfo(rowData: ExtendedApqRecord | HeaderInfo) {
+    setHeaderInfo(rowData: ExtendedApqRecord | ApqProcessHeaderInfo) {
         if ( rowData ) {
             this.headerInfo.apqnumber = rowData.apqnumber;
             this.headerInfo.apqStatus = rowData.apqStatus;

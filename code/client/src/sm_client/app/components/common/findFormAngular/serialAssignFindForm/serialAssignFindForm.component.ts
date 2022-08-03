@@ -66,9 +66,10 @@ export class SerialAssignFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'serialAssignFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'serialAssignFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

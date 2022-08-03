@@ -59,16 +59,18 @@ export class RouteCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'routeCodeListFindFormGridContainer';
         this.listGridInfo = {
-            "gridContainer":    'routeCodeListFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.listGridInfo.gridContainer, this.getGridListColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(), 
                                             this.multiSelect, this.routeCodeGridClickOK.bind(this)),
             "gridData":         []
         }
 
+        gridContainer = 'routeCodeRelationFindFormGridContainer';
         this.relationGridInfo = {
-            "gridContainer":    'routeCodeRelationFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.relationGridInfo.gridContainer, this.getGridRelationColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(), 
                                             this.multiSelect, undefined),
             "gridData":         []
         }

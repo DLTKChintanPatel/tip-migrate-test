@@ -35,10 +35,11 @@ export class PersonnelTypeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "personnelTypeFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "personnelTypeFindFormGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getPersonnelTypeListGridColumns(), 
                 this.multiSelect, 
                 this.personnelTypeGridClickOK.bind(this)

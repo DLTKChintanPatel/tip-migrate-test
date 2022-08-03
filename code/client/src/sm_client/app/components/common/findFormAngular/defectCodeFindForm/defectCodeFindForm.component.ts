@@ -50,9 +50,10 @@ export class DefectCodeFindFormComponent implements OnInit {
         this.appliesToChDisabled = false;
         this.appliesToIpDisabled = false;
         this.appliesToSnDisabled = false;
+		let gridContainer = 'defectCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'defectCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

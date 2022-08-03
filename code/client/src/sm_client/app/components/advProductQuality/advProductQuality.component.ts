@@ -36,6 +36,7 @@ import { ApqReportRequestDTO } from "../../common/dataservice/dto/apqReportReque
 import { map } from "rxjs/operators";
 import { ApqDeleteRequestDTO } from "../../common/dataservice/dto/apqDeleteRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
+import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -83,8 +84,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(DxHtmlEditorComponent) documentReversalCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild(ApqStatusPresentationModalComponent) apqStatusPresentationModal: ApqStatusPresentationModalComponent;
     @ViewChild(ApqSubscriptionComponent) apqSubscriptionComponent: ApqSubscriptionComponent;
     @ViewChild(ReassigneeFindFormComponent) reassignFindForm: ReassigneeFindFormComponent;
+    reassignFindFormLoaded: boolean = false;
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -578,6 +581,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         approvalOnly: false,
                         supplierRestObj
                     }
+                    this.reassignFindFormLoaded = true;
                     setTimeout(() => {
                         this.reassignFindForm.showPersonApprovalFindForm(false);
                     }, 100)
@@ -755,6 +759,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         parentType: apqType,
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }
+                    this.reassignFindFormLoaded = true;
                     setTimeout(() => {
                         this.reassignFindForm.openReassignModal(false);
                     }, 50);
@@ -817,7 +822,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     openPresentationModal() {
         // TODO:
-        // openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+        this.apqStatusPresentationModal.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
     }
 
     async getApqReportTypeByBU() {

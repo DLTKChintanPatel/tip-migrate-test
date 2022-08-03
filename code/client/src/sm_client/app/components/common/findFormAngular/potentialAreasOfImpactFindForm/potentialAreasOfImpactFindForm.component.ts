@@ -36,10 +36,11 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "potentialAreasOfImpactListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "potentialAreasOfImpactListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getPotentialAreasOfImpactListGridColumns(), 
                 this.multiSelect, 
                 this.potentialAreasOfImpactGridClickOK.bind(this)

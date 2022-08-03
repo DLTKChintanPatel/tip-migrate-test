@@ -1,4 +1,4 @@
-// LINT_TAG 20AFAF9338D6A8E1F7E427AB6438D560F05403BA8E7F992FF7B3D845BCC325C8
+// LINT_TAG 40B534CE1B1D403F7513FC89E11B79970E224B5A88F9E238A3E02A9820192EAD
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -62,7 +62,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
-import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
+// import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -85,7 +85,6 @@ import './trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster';
 import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
-import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
@@ -148,9 +147,8 @@ import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
-import './ipInspect/ipReport/ipFai/ipFai';
-import './ipInspect/ipReport/firstPassYield/firstPassYield';
-import './receivingInspection/riReports/riFaiReport/riFaiReport';
+// import './ipInspect/ipReport/ipFai/ipFai';
+// import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -255,8 +253,7 @@ export default angular.module('app.components', [
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
-    // 'app.amcommoncriteria',
-    'app.amspecificcriteria',
+    'app.amcommoncriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
@@ -327,7 +324,7 @@ export default angular.module('app.components', [
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',
-    'app.massdocreassignment',
+    // 'app.massdocreassignment',
     'app.configurationInterface',
     tcSessionVariables.name,
     'app.viewdpmresults',
@@ -352,11 +349,9 @@ export default angular.module('app.components', [
     caNotificationTemplate.name,
     amNotificationTemplate.name,
     "app.motd",
-    "app.ipfai",
-    "app.firstpassyield",
+    // "app.ipfai",
+    // "app.firstpassyield",
     "app.rifai",
-    // "rifaireport",
-    "app.rifaireport",
     testInspection.name,
     // 'app.advproductquality',
     apqNotificationTemplate.name,

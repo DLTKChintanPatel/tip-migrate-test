@@ -53,9 +53,10 @@ export class StandardTextFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'standardTextFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'standardTextFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
             "gridData":         []
         }

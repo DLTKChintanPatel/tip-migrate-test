@@ -1,0 +1,44 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FirstPassYield } from './firstPassYield.component';
+import { UIRouterModule } from '@uirouter/angular';
+import { firstPassYieldState } from './firstPassYield.state';
+import { CommodityFindFormModule } from '../../../common/findFormAngular/commodityFindForm/commodityFindForm.module';
+import { FactoryFindFormModule } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.module';
+import { LocationFindFormModule } from '../../../common/findFormAngular/locationFindForm/locationFindForm.module';
+import { OperationFindFormModule } from '../../../common/findFormAngular/operationFindForm/operationFindForm.module';
+import { PartGroupFindFormModule } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module';
+import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { ProgramFindFormModule } from '../../../common/findFormAngular/programFindForm/programFindForm.module';
+import { ProjectFindFormModule } from '../../../common/findFormAngular/projectFindForm/projectFindForm.module';
+import { WorkCenterFindFormModule } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module';
+import { WorkOrderFindFormModule } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    PartNumberFindFormModule,
+    WorkOrderFindFormModule,
+    OperationFindFormModule,
+    FactoryFindFormModule,
+    WorkCenterFindFormModule,
+    CommodityFindFormModule,
+    PartGroupFindFormModule,
+    LocationFindFormModule,
+    ProjectFindFormModule,
+    ProgramFindFormModule,
+    TipDateFieldModule,
+    UIRouterModule.forChild({
+      states: [
+        firstPassYieldState
+      ]
+    }),
+  ],
+  declarations: [FirstPassYield]
+
+})
+class FirstPassYieldModule { }
+export { FirstPassYieldModule }

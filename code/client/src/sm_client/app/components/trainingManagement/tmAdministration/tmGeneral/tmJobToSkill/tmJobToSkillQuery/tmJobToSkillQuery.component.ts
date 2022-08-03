@@ -1,0 +1,77 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+import $log from 'hlog';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
+import { TmJobToSkillQueryService } from './tmJobToSkillQuery.service';
+import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTmJobCodeListRequestDTO.model';
+
+@Component({
+	selector: 'tm-job-to-skill-query',
+	templateUrl: './tmJobToSkillQuery.html'
+  })
+export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
+    tmJobToSkillQueryService: TmJobToSkillQueryService;
+    dataService: DataService;
+    vari: any[];
+    domain: TmJobToSkillDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(tmJobToSkillQueryService: TmJobToSkillQueryService, dataService: DataService, 
+        tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("tmJobToSkillQuery", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        
+        this.tmJobToSkillQueryService = tmJobToSkillQueryService;
+        this.dataService = dataService;
+        this.domain = tmJobToSkillDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        $log.info('queryData');
+        let params : GetTmJobCodeListRequestDTO = {
+            "jobCode":      this.domain.queryData.jobCode,
+            "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.tmJobToSkillQueryService.getTmJobCodeList(params)
+            .subscribe(data => {
+                $log.info('tmJobToSkillList: ', data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalRelationData = [];
+                    this.domain.originalGridData = data.jobCodeList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+
+}

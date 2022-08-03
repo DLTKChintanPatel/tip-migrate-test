@@ -42,9 +42,10 @@ export class SecurityGroupFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'securityGroupFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'securityGroupFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }
