@@ -1,4 +1,4 @@
-// LINT_TAG 40B534CE1B1D403F7513FC89E11B79970E224B5A88F9E238A3E02A9820192EAD
+// LINT_TAG 3090FD76B1907DBC2A2A5E41926C93E003EB010E3E85827576409BD5ED3E1F64
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -253,7 +253,7 @@ export default angular.module('app.components', [
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
-    'app.amcommoncriteria',
+    // 'app.amcommoncriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
