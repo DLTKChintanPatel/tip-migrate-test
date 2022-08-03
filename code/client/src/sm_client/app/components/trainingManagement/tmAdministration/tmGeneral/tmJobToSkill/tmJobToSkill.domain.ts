@@ -4,6 +4,7 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { TmJobCodeToSkillLevelRelationDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/tmJobCodeToSkillLevelRelationDetailsDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -31,10 +32,10 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     originalRelationData: any[];
-    usingChildren: any;
+    usingChildren: boolean;
     currentSelectedRelation: any;
-    screenReadOnly: any;
-    currentTmJobToSkillRelationGridResults: any[];
+    screenReadOnly: boolean;
+    currentTmJobToSkillRelationGridResults: TmJobCodeToSkillLevelRelationDetailsDTO[];
 
     constructor () {
         super();

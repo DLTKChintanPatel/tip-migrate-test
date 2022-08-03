@@ -53,9 +53,10 @@ export class SupplierFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'supplierFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'supplierFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.supplierGridClickOK.bind(this)),
             "gridData":         []
         }

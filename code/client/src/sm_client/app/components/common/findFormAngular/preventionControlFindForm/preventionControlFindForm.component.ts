@@ -36,8 +36,9 @@ export class PreventionControlFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "preventionControlListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "preventionControlListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
                 this.gridInfo.gridContainer, 
                 this.getPreventionControlListGridColumns(), 

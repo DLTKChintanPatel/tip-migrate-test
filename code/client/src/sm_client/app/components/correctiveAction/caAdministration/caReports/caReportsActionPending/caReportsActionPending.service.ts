@@ -2,7 +2,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +17,7 @@ export class CaReportsActionPendingService {
     return this.dataService.getMRUList(mapName);
   }
 
-  addMRUEntry(mapName: string, entry: any) {
+  addMRUEntry(mapName: string, entry: string) {
     return this.dataService.addMRUEntry(mapName, entry);
   }
 

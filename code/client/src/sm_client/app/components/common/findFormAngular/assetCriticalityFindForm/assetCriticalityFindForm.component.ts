@@ -41,9 +41,10 @@ export class AssetCriticalityFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'assetCriticalityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'assetCriticalityFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickassetCriticalityOkFunction.bind(this)),
             "gridData":         []
         }

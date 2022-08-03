@@ -34,10 +34,11 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "subscriptionIdentifierFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    "subscriptionIdentifierFindFormGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getSubscriptionIdentifierListGridColumns(), 
                 this.multiSelect, 
                 this.subscriptionIdentifierGridClickOK.bind(this)

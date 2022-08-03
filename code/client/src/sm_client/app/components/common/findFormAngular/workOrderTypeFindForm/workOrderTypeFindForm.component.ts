@@ -43,9 +43,10 @@ export class WorkOrderTypeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'workOrderTypeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'workOrderTypeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

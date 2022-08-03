@@ -41,9 +41,10 @@ export class SourceCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'sourceCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'sourceCodeFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

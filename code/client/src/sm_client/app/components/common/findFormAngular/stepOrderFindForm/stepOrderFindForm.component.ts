@@ -43,9 +43,10 @@ export class StepOrderFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = 'stepOrderFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    'stepOrderFindFormGridContainer',
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
         }

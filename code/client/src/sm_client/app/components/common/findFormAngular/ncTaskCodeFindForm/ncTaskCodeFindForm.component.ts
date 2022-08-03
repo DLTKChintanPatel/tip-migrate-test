@@ -42,10 +42,11 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     }
 
     prepareGridInfo() {
+		let gridContainer = "taskCodeListGridContainer";
         this.gridInfo = {
-            "gridContainer":    "taskCodeListGridContainer",
+            "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                this.gridInfo.gridContainer, 
+                gridContainer, 
                 this.getNcTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.ncTaskCodeGridClickOK.bind(this),
