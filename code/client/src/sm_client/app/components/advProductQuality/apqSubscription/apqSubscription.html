@@ -63,4 +63,4 @@
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
-<tip-login-id-find-form *ngIf="vari" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form *ngIf="vari && loginIdFindFormLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

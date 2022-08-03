@@ -18,6 +18,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRANSACTION_LOG_GRID_CONTAINER = "transactionLogGridContainer",
   TRANSACTION_LOG_GRID_GENERIC_NAME = "transactionLogGridGenericName",
 
+  // AC > Mass Doc Reassignment
+  MASS_DOC_REASSIGNMENT_GRID_CONTAINER = "massDocReassignmentGridContainer",
+  MASS_DOC_REASSIGNMENT_GRID_GENERIC_NAME = "massDocReassignmentGridGenericName",
+
   // AC > Work Day
   AC_WORK_DAY_GRID_CONTAINER = "acWorkDayGridContainer",
   AC_WORK_DAY_GRID_GENERIC_NAME = "acWorkDayGridGenericName",
@@ -453,9 +457,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
 
     
-  //APQ Escalation Grid
-  APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
-  APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+   //APQ Escalation Grid
+    APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
+    APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
 
   //CA Escalation Grid
   CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
@@ -585,6 +589,23 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList",
   AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer",
   AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryListGenericname",
+  // AM > Common Criteria
+  AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
+  AM_COMMON_CRITERIA_GRID_GENERIC_NAME = "amCommonCriteriaList",
+  
+ // MD > Location Code
+  MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer",
+  MD_LOCATION_CODE_GRID_GENERIC_NAME = "mdLocationCodeGridGenericName",
+  LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer",
+  LOCATION_CODE_BIN_LOCATION_GRID_GENERIC_NAME = "locationCodeBinLocationGenericName",
+
+  //MD > Commodity Code
+  COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer",
+  COMMODITY_CODE_LIST_GRID_GENERIC_NAME = "commodityCodeListGenericName",
+  COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "commodityCodeLoginIdRelationListGridContainer",
+  COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "commodityCodeLoginIdRelationListGenericName",
+  COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "commodityCodeClauseCodeRelationListGridContainer",
+  COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

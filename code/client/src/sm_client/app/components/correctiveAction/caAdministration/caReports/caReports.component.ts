@@ -59,6 +59,7 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         this.closeDownloadWarningModal();
         if (this.domain.downloadReportScope) {
             this.domain.downloadReportScope.downloadReport();
+            this.domain.downloadReportScope = undefined;
         }
     }
 }

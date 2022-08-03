@@ -255,7 +255,7 @@ class BaseComponentController {
     }
 
     objectIsEmpty(obj) {
-        if(obj && typeof obj === 'object' && Object.keys(obj).length !== 0) {
+        if(typeof obj === 'object' && Object.keys(obj).length !== 0) {
             return false;
         } else {
             return true;

@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 import {UIRouter} from '@uirouter/angular';
 import {RiFaiReportService} from './riFaiReport.service';
-import {RiFaiReportDomain} from './riFaiReport.domain';
+
 
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
@@ -34,7 +34,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     riFaiReportService: RiFaiReportService;
     dataService: DataService;
     vari: any[];
-    domain: RiFaiReportDomain;
+
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -46,20 +46,20 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    findFormLoaded: any;
-    partNumberMRUValues: any;
-    supplierMRUValues: any;
+    findFormLoaded: Map<string,boolean>;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
     firstDateFrom: string;
     firstDateTo: string;
     params: RiFaiReportRequestDTO;
     siteCodeList: string[];
 
     constructor(riFaiReportService: RiFaiReportService, dataService: DataService,
-        riFaiReportDomain: RiFaiReportDomain, messageDialogBoxService: MessageDialogBoxService,
+        messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riFaiReport", dataService, uiRouter, riFaiReportDomain, tipSharedService);
+        super("riFaiReport", dataService, uiRouter, null, tipSharedService);
 
-        this.domain = riFaiReportDomain;
+
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -67,7 +67,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        this.findFormLoaded = {};
+        this.findFormLoaded = new Map();
         this.clearFields();
 
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -76,7 +76,6 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -133,7 +132,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     }
 
     partNumberFind() {
-        this.findFormLoaded.partNumber = true;
+        this.findFormLoaded['partNumber'] = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.partNumberFindFormComponent.showFindForm();
         }, 0);
@@ -145,7 +144,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     }
 
     manufacturerFind() {
-        this.findFormLoaded.manufacturer = true;
+        this.findFormLoaded['manufacturer'] = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.manufacturerFindFormComponent.showFindForm();
         }, 0);
@@ -156,7 +155,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     }
 
     supplierFind() {
-        this.findFormLoaded.supplier = true;
+        this.findFormLoaded['supplier'] = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.supplierFindFormComponent.showFindForm();
         }, 0);

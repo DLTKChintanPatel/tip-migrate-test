@@ -1,4 +1,4 @@
-// LINT_TAG B555C47D8C672296B441073CCAD32653D6E14CFA9C716B478D80B336BF4864A0
+// LINT_TAG 3090FD76B1907DBC2A2A5E41926C93E003EB010E3E85827576409BD5ED3E1F64
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -62,7 +62,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
-import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
+// import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -76,7 +76,6 @@ import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
 import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
-import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -137,7 +136,7 @@ import './codeMaintenance/assetTransaction/assetTransaction';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import './complaintHandling/chAdministration/chReports/chReports';
+// import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
@@ -254,7 +253,7 @@ export default angular.module('app.components', [
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
-    'app.amcommoncriteria',
+    // 'app.amcommoncriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
@@ -315,7 +314,7 @@ export default angular.module('app.components', [
     'app.ipmasterrelation',
     'app.rimaintenance',
     'app.chlettertype',
-    'app.chreports',
+    // 'app.chreports',
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
@@ -325,7 +324,7 @@ export default angular.module('app.components', [
     'app.dmheaderpage',
     'app.gtprocess',
     'workordertraveller',
-    'app.massdocreassignment',
+    // 'app.massdocreassignment',
     'app.configurationInterface',
     tcSessionVariables.name,
     'app.viewdpmresults',

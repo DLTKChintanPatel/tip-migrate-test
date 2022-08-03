@@ -1,62 +1,52 @@
-
 <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || (vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit && vm.userData.businessUnit == vm.userData.masterBusinessUnit)" ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.selectedRelationKey == null || vm.selectedRelationKey.businessUnit != vm.userData.businessUnit " ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="isNewButtonDisable()" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="isDeleteButtonDisable()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="isSaveDeleteButtonDisable()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="isSaveDeleteButtonDisable()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
-            <tipgrid 
-            gridcontainer="vm.locationCodeBinLocationListGridContainer" 
-            gridconfig="vm.locationCodeBinLocationListGridConfig" 
-            results="vm.locationCodeBinLocationListData" 
-            gridcanedit="vm.gridcanedit"
-            stategenericname="vm.locationCodeBinLocationListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.locationCodeBinLocationListGridContainer]"
-            lang="vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm">
-        </tipgrid> 
+            <tip-grid-angular 
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [results]="locationCodeBinLocationListData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [templates]="[
+                    {templateName: 'binLocationViewTemplate', template: binLocationViewTemplate},
+                    {templateName: 'binLocationEditTemplate', template: binLocationEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
 
-<!-- Find -->
-<tipbinlocationfindform lang='vm.vari[0]' pagescope='vm'></tipbinlocationfindform>
-
-<!-- Delete Warning -->
-<div class="modal" id="warningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteRelation()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
+<ng-template #binLocationViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.binLocationCode}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && !screenIsViewOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openBinLocationFindForm(options.rowIndex)">
+        </i>
     </div>
-</div>
+</ng-template>
 
-<!-- Warning Modal -->
-<div class="modal" id="locationCodeBinLocationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningModalOkClick()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
+<ng-template #binLocationEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.binLocationCode" [maxLength]="8" (onValueChanged)="onBinLocationValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)  && !screenIsViewOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openBinLocationFindForm(options.rowIndex)">
+        </i>
     </div>
-</div>
+</ng-template>
+
+<tip-bin-location-find-form [lang]="vari[0]" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>
