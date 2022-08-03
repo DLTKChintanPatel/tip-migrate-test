@@ -233,7 +233,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
             "includeInactive":     this.record.includeInactive,
             "businessUnit":        this.userData.businessUnit,
             "isReportTypePDF":     this.domain.reportType == "EXCEL" ? false : true,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap as Map<string, number>,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
