@@ -350,7 +350,7 @@ public class EmailService {
             if(response) {
                 emailRecord.setrStatus("D");
                 emailRecord.setBothMessageText("Successfully Sent");
-                emailRecord.setSentDate(dateUtils.getCurrentUTCDate());
+                emailRecord.setSentDate(dateUtils.getCurrentDBDate());
                 emailDAO.insertEmailMsg(session, emailRecord);
             }
         }
