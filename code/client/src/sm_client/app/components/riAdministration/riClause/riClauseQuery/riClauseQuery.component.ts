@@ -52,7 +52,7 @@ export class RiClauseQuery extends BaseComponentController implements OnInit, On
         let params : ClauseCodeListRequestDTO = {
             "clauseCode":   this.domain.queryData.clauseCode,
             "clauseDesc":   this.domain.queryData.clauseDesc,
-            "rstatus":      this.domain.queryData.active == true ? "A" : "I",
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.queryData.usingChildren
         };

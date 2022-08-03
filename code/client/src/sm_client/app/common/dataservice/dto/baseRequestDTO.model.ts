@@ -5,5 +5,5 @@ export interface BaseRequestDTO extends BaseDTO {
     rStatus?: string;
     allowQueryLbu?: string;
     queryLbu?: boolean;
-    supplierSiteCodeMap?: Map<string, number>;
+    supplierSiteCodeMap?: Map<string, Set<string>>;
 }

@@ -62,6 +62,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         partNumber?: boolean;
         alternatePart?: boolean;
         poNumber?: boolean,
+        owner?: boolean,
     } = {};
     apqsn: number;
     apqRecord: ApqIdentificationApqRecord;
@@ -142,7 +143,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.openCustomerFindForm();
         }
     }
-    @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
+    loginIdFindForm: LoginIdFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        if(element && this.findFormLoaded.owner) {
+            this.loginIdFindForm = element;
+            this.openLoginIdFindForm();
+        }
+    }
     supplierFindForm: SupplierFindFormComponent;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         if(element && this.findFormLoaded.supplier) {
@@ -914,7 +921,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindForm.showFindForm();
+        if(this.findFormLoaded.owner) {
+            this.loginIdFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.owner = true;
+        }
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {

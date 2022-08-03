@@ -56,7 +56,7 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
             this.apqEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
 
-     this.gridInfo.gridConfig.onRowClick = (e) => {
+        this.gridInfo.gridConfig.onRowClick = (e) => {
                 if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                     if (gridDoubleClick(e)) {
                         this.domain.clearFlags();

@@ -457,9 +457,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
 
     
-  //APQ Escalation Grid
-  APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
-  APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
+   //APQ Escalation Grid
+    APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
+    APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
 
   //CA Escalation Grid
   CA_ESCALATION_GRID_CONTAINER =  "caEscalationListGridContainer",
@@ -589,6 +589,43 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList",
   AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer",
   AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryListGenericname",
+  // AM > Common Criteria
+  AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
+  AM_COMMON_CRITERIA_GRID_GENERIC_NAME = "amCommonCriteriaList",
+  
+ // MD > Location Code
+  MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer",
+  MD_LOCATION_CODE_GRID_GENERIC_NAME = "mdLocationCodeGridGenericName",
+  LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer",
+  LOCATION_CODE_BIN_LOCATION_GRID_GENERIC_NAME = "locationCodeBinLocationGenericName",
+
+  //MD > Commodity Code
+  COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer",
+  COMMODITY_CODE_LIST_GRID_GENERIC_NAME = "commodityCodeListGenericName",
+  COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "commodityCodeLoginIdRelationListGridContainer",
+  COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "commodityCodeLoginIdRelationListGenericName",
+  COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "commodityCodeClauseCodeRelationListGridContainer",
+  COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName",
+
+  //CM Process Report Type
+  CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer",
+  CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName",
+
+  //FME Process Report Type
+  FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer",
+  FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName",
+
+  //RSK Process Report Type
+  RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "rskProcessReportTypeListGridContainer",
+  RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "rskProcessReportTypeListGridGenericName",
+
+  // SN Process Report Type
+  SN_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer",
+  SN_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "snProcReportTypeListGenericName",
+
+  //CH Process Report Type
+  CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer",
+  CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

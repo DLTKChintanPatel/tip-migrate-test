@@ -12,7 +12,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AmEscalationDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationDTO.model';
 
 @Component({
@@ -93,8 +93,6 @@ export class AmEscalationFormView extends BaseComponentController implements OnI
       
     }
 
-
-   
     filterBy(record: AmEscalationDTO, item: AmEscalationDTO) {
          return item.amsn == record.amsn;
     }
@@ -103,7 +101,7 @@ export class AmEscalationFormView extends BaseComponentController implements OnI
       this.loginIdFindFormComponent.showFindForm();
     }
 
-    loginIdFindFormGridClickOK(rows) {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
 
         this.record.lastEscLoginid = rows[0].loginId;
         this.codeMaintenanceFormViewComponent.valueChanged();

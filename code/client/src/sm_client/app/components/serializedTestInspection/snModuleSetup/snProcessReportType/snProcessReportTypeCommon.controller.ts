@@ -1,0 +1,127 @@
+import BaseComponentController from "../../../baseComponent.controller";
+import DataService from "../../../../common/dataservice/dataService";
+import {SnProcessReportTypeDomain} from "./snProcessReportType.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {UIRouter} from "@uirouter/angular";
+import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
+import {map} from "rxjs/operators";
+import $log from "hlog";
+import lodash from "lodash";
+import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+
+export class SnProcessReportTypeCommonController extends BaseComponentController {
+    dataService: DataService;
+    vari: any[];
+    domain: SnProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    constructor(name, dataService: DataService, snProcessReportTypeDomain: SnProcessReportTypeDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, snProcessReportTypeDomain, tipSharedService);
+
+        this.domain = snProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+    }
+
+    setAccess() {
+        this.validateUnAuthorizedAccess("SNfrmSnDeviceHistRptSetup482", "NOT_AUTHORIZED");
+        this.domain.viewOnly = !(this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 && this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType == "E");
+    }
+
+    isFieldReadOnly() {
+        return this.domain.viewOnly || (!this.domain.newRecord && this.domain?.currentSelectedRecord?.businessUnit != this.userData.businessUnit);
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.record = lodash.cloneDeep(record);
+        if(isObjectNullOrEmpty(this.domain.record)) {
+            this.domain.record = this.domain.getNewRecord(this.userData.businessUnit);
+            this.domain.record.businessUnit = "";
+        }
+        this.domain.dispatchEvent('RECORD_CHANGED');
+    }
+
+    navToListTab() {
+        this.uiRouter.stateService.go('app.snprocreporttype.snprocreporttypelist');
+    }
+
+    navToGeneralTab() {
+        this.uiRouter.stateService.go('app.snprocreporttype.snprocreporttypegeneral');
+    }
+
+    navToBodyAndClosingTab() {
+        this.uiRouter.stateService.go('app.snprocreporttype.snprocreporttypebody');
+    }
+
+    loadSnProcessReportTypeMemoText(memoType, mtsn) {
+        let snProcessReportTypeIntroRequestDto = {
+            "moduleType":   "SN",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
+            "businessUnit": this.domain.record.businessUnit
+        };
+        if (snProcessReportTypeIntroRequestDto.mtsn != null && snProcessReportTypeIntroRequestDto.mtsn != 0) {
+            this.tipSharedService.angularDataService.getMemoText( snProcessReportTypeIntroRequestDto ).
+                pipe(map(response => response.body))
+                .subscribe( data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateMemo(memoType, data.memoHtml);
+                }
+            });
+        } else {
+            this.updateMemo(memoType, '');
+        }
+    }
+
+    updateMemo(memoType, memoText) {
+        switch (memoType) {
+            case "footerText":
+                this.domain.record.isTextRevised = "F";
+                this.domain.record.bodyText = memoText;
+                break;
+            default:
+                break;
+        }
+    }
+
+    showMessageBox(message, option) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
+                if (shouldPreventStateChange) {
+                    this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    checkShouldPreventStateChange(leavingState, goingToState) {
+        let shouldPreventStateChange = false;
+        let allowedState = [
+            'app.snprocreporttype.snprocreporttypegeneral',
+            'app.snprocreporttype.snprocreporttypebody'
+        ];
+        if (allowedState.indexOf(leavingState) != -1) {
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+}

@@ -47,7 +47,11 @@ import { TrainingManagementModule } from "./trainingManagement/trainingManagemen
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
-
+import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
+import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
+import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
+import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
+import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -97,6 +101,11 @@ import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriter
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
+    AmCommonCriteriaModule,
+    FmeProcessReportTypeModule,
+    RskProcessReportTypeModule,
+    SnProcessReportTypeModule,
+    ChProcessReportTypeModule,
   ],
   entryComponents: []
 })

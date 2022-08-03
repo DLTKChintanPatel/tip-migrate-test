@@ -275,7 +275,7 @@
 <tip-info-drill-down *ngIf="findFormLoaded.infoDrillDown" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-apq-subscription [vari]="vari"></tip-apq-subscription>
-<tip-reassignee-find-form [lang]="vari[0]"
+<tip-reassignee-find-form *ngIf="reassignFindFormLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
