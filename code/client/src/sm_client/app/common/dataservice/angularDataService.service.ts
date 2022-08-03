@@ -840,6 +840,9 @@ import { AuditSpecificCriteriaUpdateResponseDTO } from './dto/auditSpecificCrite
 import { GetAmSpecificCriteriaListRequestDTO } from './dto/getAmSpecificCriteriaListRequestDTO.model';
 import { GetAmSpecificCriteriaListResponseDTO } from './dto/getAmSpecificCriteriaListResponseDTO.model';
 import { GetAuditSpecificCriteriaListResponseDTO } from './dto/getAuditSpecificCriteriaListResponseDTO.model';
+import { ApqTypeApprGroupRelListResponseDTO } from './dto/apqTypeApprGroupRelListResponseDTO.model';
+import { ApqTypeApprGroupRelUpdateSaveRequestDTO } from './dto/apqTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { ApqTypeApprGroupRelUpdateSaveResponseDTO } from './dto/apqTypeApprGroupRelUpdateSaveResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3459,6 +3462,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getAmCriteriaDropDownInfo(params?: null) {
         return this.doPut<AuditCriteriaDropDownInfoResponseDTO>('audit/getAmCriteriaDropDownInfo', params);
+    }
+
+    getApqTypeApprGroupRelList(params: ApqTypeRequestDTO) {
+        return this.doPut<ApqTypeApprGroupRelListResponseDTO>('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    updateSaveApqApprGroupRelRecord(params: ApqTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<ApqTypeApprGroupRelUpdateSaveResponseDTO>('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params: ApqTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 }
 
