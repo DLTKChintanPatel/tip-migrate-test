@@ -1,98 +1,42 @@
-<div class="white-bk">
-    <div class="row margin-btn-rows">
-        <div class="col-md-9 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <button class="btn btn-default" ng-click="vm.reassignSelectedPrompt()" ng-disabled="vm.isMassDocViewOnly() || (!vm.domain.newAssignedTo && !vm.domain.newAuthor)">{{ vm.vari[0].REASSIGN_SELECTED }}</button>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <label>{{ vm.vari[0].NEW_ASSIGNMENT_TO}}</label>
-                </div>
-                <div class="col-md-3 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.newAssignedTo" ng-focus="vm.helpModalListener(vm.vari[0].NEW_ASSIGNMENT_TO, 'New_Assignment_To')" ng-disabled="vm.isMassDocViewOnly() || vm.domain.queryObject.queryBy == 'AUTHOR'" name="none" autocomplete="off"><span ng-click="!vm.isMassDocViewOnly() && vm.domain.queryObject.queryBy != 'AUTHOR' && vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <label>{{ vm.vari[0].NEW_AUTHOR}}</label>
-                </div>
-                <div class="col-md-3 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.newAuthor" ng-focus="vm.helpModalListener(vm.vari[0].NEW_AUTHOR, 'New_Author')" ng-disabled="vm.isMassDocViewOnly() || vm.domain.queryObject.queryBy == 'ASSIGNED'"  name="none" autocomplete="off"><span ng-click="!vm.isMassDocViewOnly() && vm.domain.queryObject.queryBy != 'ASSIGNED' && vm.openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-            </div>
+<tip-code-maintenance titleLabel="MASS_DOC_REASSIGNMENT_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+
+    <div headerFields>
+        <div class="col-md-2 col-sm-4">
+            <button class="btn btn-default" (click)="reassignSelectedPrompt()" [disabled]="isMassDocViewOnly() || (!domain.newAssignedTo && !domain.newAuthor)">{{ vari[0].REASSIGN_SELECTED }}</button>
         </div>
-        <div class="col-md-3 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                </div>
-            </div>
+        <div class="col-md-2 col-sm-4">
+            <label>{{ vari[0].NEW_ASSIGNMENT_TO}}</label>
+        </div>
+        <div class="col-md-3 col-sm-4 has-feedback">
+            <input type="text" class="form-control" [(ngModel)]="domain.newAssignedTo" (focus)="helpModalListener(vari[0].NEW_ASSIGNMENT_TO, 'New_Assignment_To')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy == 'AUTHOR'" name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'AUTHOR' && openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+        </div>
+        <div class="col-md-2 col-sm-4">
+            <label>{{ vari[0].NEW_AUTHOR}}</label>
+        </div>
+        <div class="col-md-3 col-sm-4 has-feedback">
+            <input type="text" class="form-control" [(ngModel)]="domain.newAuthor" (focus)="helpModalListener(vari[0].NEW_AUTHOR, 'New_Author')" [disabled]="isMassDocViewOnly() || domain.queryData.queryBy == 'ASSIGNED'"  name="none" autocomplete="off"><span (click)="!isMassDocViewOnly() && domain.queryData.queryBy != 'ASSIGNED' && openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
-</div>
-    
-<div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tablist">
-        <li id="riMasterQuery" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.massdocreassignment.massdocreassignmentquery" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].QUERY}}
-            </a>
-        </li>
-        <li id="riMasterList" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.massdocreassignment.massdocreassignmentlist" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].LIST}}
-            </a>
-        </li>
-    </ul>
-    <ui-view></ui-view>
-</div>
 
-    
-    
-<!-- Warning Modal -->
-<div class="modal2" id="massDocReassignmentParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" >{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
+    <div headerButtonRow>
+        <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!allowPrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" (click)="nextRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End"  (click)="lastRecord()" [disabled]="!allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
     </div>
-</div>
 
-<!-- Yes/No Modal -->
-<div class="modal2" id="massDocReassignmentYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+</tip-code-maintenance>
 
+<tip-reassignee-find-form
+    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)" 
+    fromModuleScreen="MASS_DOC_REASSIGNMENT" 
+    [parentScope]="this" 
+    viewApprovalGroupOnly="false">
+</tip-reassignee-find-form>
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+<tip-login-id-find-form
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>

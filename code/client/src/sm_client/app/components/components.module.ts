@@ -42,6 +42,7 @@ import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
+import { MassDocReassignmentModule } from "./accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.module";
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
@@ -50,6 +51,7 @@ import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriter
 @NgModule({
   imports: [
     BrowserModule,
+    MassDocReassignmentModule,
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,

@@ -829,6 +829,9 @@ import { ApqTypeSaveOrUpdateRequestDTO } from './dto/apqTypeSaveOrUpdateRequestD
 import { ApqTypeSaveOrUpdateResponseDTO } from './dto/apqTypeSaveOrUpdateResponseDTO.model';
 import { ApqTypeHistListResponseDTO } from './dto/apqTypeHistListResponseDTO.model';
 import {CaTypesForReportResponseDTO} from "./dto/caTypesForReportResponseDTO.model";
+import { MassDocReassignQueryRequestDTO } from './dto/massDocReassignQueryRequestDTO.model';
+import { MassDocReassignQueryResponseDTO } from './dto/massDocReassignQueryResponseDTO.model';
+import { MassDocumentReassignmentUpdateRequestDTO } from './dto/massDocumentReassignmentUpdateRequestDTO.model';
 import { IpFirstPassYieldReportRequestDTO } from './dto/ipFirstPassYieldReportRequestDTO.model';
 import { AmSpecificCriteriaHistRequestDTO } from './dto/amSpecificCriteriaHistRequestDTO.model';
 import { AuditCriteriaDropDownInfoResponseDTO } from './dto/auditCriteriaDropDownInfoResponseDTO.model';
@@ -2431,6 +2434,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getChangeDispositionList(params: ChangeDispositionListRequestDTO) {
         return this.doPut<ChangeDispositionListResponseDTO>('cm/getChangeDispositionList', params);
+    }
+
+    getMassDocReassignmentQueryList(params: MassDocReassignQueryRequestDTO) {
+        return this.doPut<MassDocReassignQueryResponseDTO>('getMassDocsReassignmentQueryResult', params);
+    }
+
+    updateMassRecReassignment(params: MassDocumentReassignmentUpdateRequestDTO) {
+        return this.doPut<MassDocumentReassignmentUpdateRequestDTO>('updateMassDocReassignment', params);
     }
 
     deleteWorkDay(params: WorkDayRequestDTO) {
