@@ -15,6 +15,8 @@ import $log from 'hlog';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
 import lodash from 'lodash';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
 
 @Component({
 	selector: 'apq-escalation-query',
@@ -55,14 +57,14 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
 
     getAPQTypeList() {
         let TYPE_DESCRIPTION_SEPARATOR = " - ";
-        let request = {
+        let request: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
             .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.apqTypeList = data.apqTypeList ? data.apqTypeList : [];
                     this.apqTypeList.forEach(apqType => {
@@ -81,7 +83,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     queryData(){
         if (this.domain.queryData.selectedStatus.length > 0) {
             this.domain.queriedData = this.domain.queryData;
-            let params = {
+            let params: ApqListEscalationRequestDTO = {
                 "selectedAPQType":     this.domain.queryData.apqType ? this.domain.queryData.apqType : null,
                 "apqNumber":           this.domain.queryData.apqNumber ? this.domain.queryData.apqNumber : null,
                 "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
@@ -94,7 +96,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
                     $log.info('APQList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.setOriginalGridData(data.apqList);
                         this.domain.setCurrentGridResults(data.apqList);
@@ -104,7 +106,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
                 });
         } else {
             let warningMessage = this.getVariMessage('SELECT_AT_LEAST_ONE_STATUS');
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
