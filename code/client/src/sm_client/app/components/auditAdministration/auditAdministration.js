@@ -12,7 +12,7 @@ import auditAdministrationComponent from './auditAdministration.component';
 import auditAdministrationDomain from './auditAdministration.domain';
 import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
-import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
+// import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
 // import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
@@ -25,7 +25,7 @@ let auditadministration = angular.module('app.auditadministration', [
     'ui.bootstrap',
     amToCaRelationReport.name,
     auditCompletionReport.name,
-    auditScheduleReport.name,
+    // auditScheduleReport.name,
     auditScheduleCalendarReport.name,
     amType.name,
     // auditObjectiveComments.name,

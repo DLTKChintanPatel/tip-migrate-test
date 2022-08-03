@@ -840,6 +840,8 @@ import { AuditSpecificCriteriaUpdateResponseDTO } from './dto/auditSpecificCrite
 import { GetAmSpecificCriteriaListRequestDTO } from './dto/getAmSpecificCriteriaListRequestDTO.model';
 import { GetAmSpecificCriteriaListResponseDTO } from './dto/getAmSpecificCriteriaListResponseDTO.model';
 import { GetAuditSpecificCriteriaListResponseDTO } from './dto/getAuditSpecificCriteriaListResponseDTO.model';
+import { AmTypeToCommCritAuditListRequestDTO } from './dto/amTypeToCommCritAuditListRequestDTO.model';
+import { AmTypeToCommCritAuditListResponseDTO } from './dto/amTypeToCommCritAuditListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2410,7 +2412,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
     }
- getAssetStatusList(params: GetAssetStatusListRequestDTO) {
+
+    getAssetStatusList(params: GetAssetStatusListRequestDTO) {
         return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
     }
 
@@ -2418,8 +2421,12 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<FindFormAssetNumberResponseDTO>('find/getAssetNumberList', params).pipe(map(response => response.body));
     }
 
-      getTmEscalationList(params: TmEscalationRequestDTO) {
+    getTmEscalationList(params: TmEscalationRequestDTO) {
         return this.doPut<TmEscalationResponseDTO>('tm/getTmEscalationList', params);
+    }
+
+    AmTypeToCommCritAuditList(params: AmTypeToCommCritAuditListRequestDTO) {
+        return this.doPut<AmTypeToCommCritAuditListResponseDTO>('audit/AmTypeToCommCritAuditList', params);
     }
 
     updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
