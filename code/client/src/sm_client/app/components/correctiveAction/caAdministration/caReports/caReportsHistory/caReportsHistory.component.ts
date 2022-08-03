@@ -112,24 +112,18 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
 
     includeInactiveChanged() {
         if (this.record.includeInactive) {
-            this.caTypes = this.domain.allCaTypes;
-            this.record.caType = this.domain.allCaTypes;
+            this.caTypes = lodash.cloneDeep(this.domain.allCaTypes);
+            this.record.caType = lodash.cloneDeep(this.domain.allCaTypes);
         } else {
-            this.caTypes = this.domain.activeCaTypes;
-            this.record.caType = this.domain.activeCaTypes;
+            this.caTypes = lodash.cloneDeep(this.domain.activeCaTypes);
+            this.record.caType = lodash.cloneDeep(this.domain.activeCaTypes);
         }
     }
 
     chooseDownloadReportType() {
         fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         this.domain.downloadReportScope = this;
-        if (!this.record.caType || this.record.caType.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            return;
-        } else if (!this.validateDate()) {
-            return;
-        } else {
+        if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.updateMRUs();
             this.openDownLoadWarningModal();
         }
@@ -263,16 +257,16 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
         this.record.caStatus = [];
     }
 
-    validateDate() {
-        if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => {
-                    $('#dateFrom').trigger('focus');
-                });
-            return false;
-        }
-        return true;
-    }
+    // validateDate() {
+    //     if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
+    //         this.tipSharedService.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
+    //             .then(() => {
+    //                 $('#dateFrom').trigger('focus');
+    //             });
+    //         return false;
+    //     }
+    //     return true;
+    // }
 
     openLocationFindForm() {
         let findFormParams = {'moduleType': "CA"};
@@ -391,7 +385,7 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
         this.reassigneeFindFormComponent.showPersonApprovalFindForm();
     }
 
-    approvalGroupFindFormGridClickOK(selectedRows) { //TODO:
+    approvalGroupFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0]) {
             if (selectedRows[0].apprGrp || selectedRows[0].description) {
                 this.record.caWhoResp = selectedRows[0].apprGrp;
