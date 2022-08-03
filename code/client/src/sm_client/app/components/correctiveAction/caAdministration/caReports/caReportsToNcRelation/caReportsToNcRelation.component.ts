@@ -22,9 +22,26 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
     domain: CaReportsDomain;
     partNumberMRUValues: string[];
     record: QueryValues = {};
+    findFormLoaded: {
+        partNumber?: boolean;
+        location?: boolean;
+    } = {};
 
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        if (element && this.findFormLoaded.location) {
+            this.locationFindFormComponent = element;
+            this.openLocationFindForm();
+        }
+    }
+
+    partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        if(element && this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent = element;
+            this.openPartNumberFindForm();
+        }
+    }
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
 
@@ -72,7 +89,7 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
 
     updateMRUs() {
         if (this.record.caPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.caPartNumber);
+            this.caReportsToNcRelationService.addMRUEntry('partNumberMRU', this.record.caPartNumber);
         }
     }
 
@@ -87,8 +104,12 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
     }
 
     openLocationFindForm() {
-        let findFormParams = {'moduleType': "CA"};
-        this.locationFindFormComponent.showFindForm(findFormParams);
+        if (this.findFormLoaded.location) {
+            let findFormParams = {'moduleType': "CA"};
+            this.locationFindFormComponent.showFindForm(findFormParams);
+        } else {
+            this.findFormLoaded.location = true;
+        }
     }
 
     locationFindFormOkClicked(selectedRows: LocationFindFormEvent) {
@@ -98,7 +119,11 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindFormComponent.showFindForm();
+        if(this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent.showFindForm();
+        } else {
+            this.findFormLoaded.partNumber = true;
+        }
     }
 
     partFindFormOkClicked( rowData: PartNumberFindFormEvent) {
