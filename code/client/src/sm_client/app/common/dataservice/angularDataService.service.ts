@@ -869,6 +869,10 @@ import { CommCodeClauseCodeRelationListRequestDTO } from './dto/commCodeClauseCo
 import { CommCodeClauseCodeRelationListResponseDTO } from './dto/commCodeClauseCodeRelationListResponseDTO.model';
 import { GetChLetterTypeListResponseDTO } from './dto/getChLetterTypeListResponseDTO.model';
 import { ChRecordGetRequestDTO } from './dto/chRecordGetRequestDTO.model';
+import { ChPersonListRequestDTO } from './dto/chPersonListRequestDTO.model';
+import { ChPersonListResp } from './dto/chPersonListResp.model';
+import { ChApprovalGroupListRequestDTO } from './dto/chApprovalGroupListRequestDTO.model';
+import { ChApprovalGroupListResp } from './dto/chApprovalGroupListResp.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3565,6 +3569,14 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getAllChTypeList(params: ChTypeListRequestDTO) {
         return this.doPut<ChTypeListResponseDTO>('ch/getAllChTypeList', params);
+    }
+
+    getChPersonList(params: ChPersonListRequestDTO) {
+        return this.doPut<ChPersonListResp>('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params: ChApprovalGroupListRequestDTO) {
+        return this.doPut<ChApprovalGroupListResp>('ch/getApprovalGroupList', params);
     }
 
 

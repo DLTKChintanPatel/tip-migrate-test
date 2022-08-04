@@ -48,6 +48,7 @@ import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstP
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
+import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
 
 @NgModule({
   imports: [
@@ -98,7 +99,8 @@ import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCom
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
- AmCommonCriteriaModule,
+    AmCommonCriteriaModule,
+    ComplaintHandlingModule,
   ],
   entryComponents: []
 })
