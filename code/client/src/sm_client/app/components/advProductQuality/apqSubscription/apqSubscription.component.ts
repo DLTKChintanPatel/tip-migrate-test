@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit, ViewChild } from "@angular/core";
+import { Component, Input, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import $log from 'hlog';
@@ -34,7 +34,7 @@ export type ApqSubscriptionParentInfo = {
     templateUrl: './apqSubscription.html',
     selector: "tip-apq-subscription"
 })
-export class ApqSubscriptionComponent implements OnInit, AfterViewInit {
+export class ApqSubscriptionComponent implements OnInit {
     enums = new Enums();
     apqSubscriptionGridContainer: string;
     apqSubscriptionGridGenericName: string;
@@ -54,7 +54,14 @@ export class ApqSubscriptionComponent implements OnInit, AfterViewInit {
     apqSubscriptionGridConfig: TipGridConfig<ApqSubscriptionInfoDTO>;
     parentInfo: ApqSubscriptionParentInfo;
     subscriptionIdentifiers: GSubscriptionIdent[];
-    @ViewChild(GridComponent, {static: false}) apqSubscriptionGrid: GridComponent;
+    apqSubscriptionGrid: GridComponent;
+    @ViewChild(GridComponent) set apqSubscriptionGridInit(element: GridComponent) {
+        if(element) {
+            this.apqSubscriptionGrid = element;
+            this.setGridHelper();
+            this.apqSubscriptionGridConfig = this.getApqSubscriptionGridConfig();
+        }
+    }
     findFormClickedRowIndex: number;
     loginIdFindFormLoaded: boolean = false;
     loginFindForm: LoginIdFindFormComponent;
@@ -79,10 +86,6 @@ export class ApqSubscriptionComponent implements OnInit, AfterViewInit {
         this.getSubscriptionIdentifiers();
     }
 
-    ngAfterViewInit(): void {
-        this.setGridHelper();
-    }
-
     setGridHelper() {
         if(this.apqSubscriptionGrid && !this.apqSubscriptionGridHelper) {
             this.apqSubscriptionGridHelper = new GridHelper(this.dataService,
@@ -102,8 +105,10 @@ export class ApqSubscriptionComponent implements OnInit, AfterViewInit {
         this.apqSubscriptionModifiedRow = null;
         this.apqSubscriptionSavedRow = null;
         this.firstLoad = true;
-        this.setGridHelper();
-        this.apqSubscriptionGridConfig = this.getApqSubscriptionGridConfig();
+        if (this.apqSubscriptionGrid) {
+            this.setGridHelper();
+            this.apqSubscriptionGridConfig = this.getApqSubscriptionGridConfig();
+        }
         this.loadApqSubscriptionList();
     }
 

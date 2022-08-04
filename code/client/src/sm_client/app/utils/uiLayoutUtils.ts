@@ -130,7 +130,8 @@ class UiLayoutUtils {
         3) Element is moved from other section in saved layout.
         4) Element is moved to other section in saved layout.
         **/
-        let mergedLayout = lodash.cloneDeep(defaultLayout);
+
+        let mergedLayout = lodash.clone(defaultLayout);
 
         //Case 1
         let savedLayoutIds = savedLayout.map(element => element.id);
@@ -148,7 +149,7 @@ class UiLayoutUtils {
         for (let i = 0; i < savedLayoutIds.length; i++) {
             if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]]) {
                 //It means element is moved from other section to current section
-                mergedLayout.push(lodash.cloneDeep(allDefaultElements[savedLayoutIds[i]]));
+                mergedLayout.push(lodash.clone(allDefaultElements[savedLayoutIds[i]]));
             }
         }
         //Case 4

@@ -11,8 +11,8 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import auditAdministrationComponent from './auditAdministration.component';
 import auditAdministrationDomain from './auditAdministration.domain';
 import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
-import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
-import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
+// import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
+// import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
 // import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
 import amType from './amType/amType';
@@ -24,8 +24,8 @@ let auditadministration = angular.module('app.auditadministration', [
     'ui.router',
     'ui.bootstrap',
     amToCaRelationReport.name,
-    auditCompletionReport.name,
-    auditScheduleReport.name,
+    // auditCompletionReport.name,
+    // auditScheduleReport.name,
     auditScheduleCalendarReport.name,
     amType.name,
     // auditObjectiveComments.name,
