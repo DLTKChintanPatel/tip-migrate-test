@@ -1,4 +1,4 @@
-// LINT_TAG EF8FC7CA69325A28F6309AA2E240061996D7A7D6E3CF2AAC503B384D20BF7B58
+// LINT_TAG 1ADB175A3675416B6256EEBF886B57D7BF1FBEBB6EAF292BD5C7889EBE38C48B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -305,5 +305,16 @@ public class UtilDAO extends BaseDAO {
 
         String serverOfTopBusinessUnit = (String)query.uniqueResult();
         return (serverName.equals(serverOfTopBusinessUnit));
+    }
+    
+    //Returns the sql condition to check whether specified field is null or empty
+    //the sql can be used as first condition after where clause ,
+    //otherwise the calling method needs to prepend "AND" clause to add the condition with other conditions
+    public String getFieldNameNullOrEmptyCheckSql(String fieldName) {
+        String nullOrEmptyCheckSql = "  " + fieldName + " IS NOT NULL \n";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            nullOrEmptyCheckSql += "    AND " + fieldName + " <> '' \n";
+        }
+        return nullOrEmptyCheckSql;
     }
 }

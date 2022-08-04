@@ -1,4 +1,4 @@
-// LINT_TAG 9057786FBDBEC4217B684C6A6D12A54715DD038A41D8BB5B310F605A7032DD5D
+// LINT_TAG 357827DC917430F115E735B588E6E51364AA3FF2F3FF10B766592F62BA9C3190
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -829,8 +829,11 @@ public class CorrectiveActionService extends BaseDAO {
                     caRecords.add(caRecord);
                 } else {
                     List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+                    List<CalineCaCo> caLineCaCoWithCauseCodePopulated = calineCaCo.stream().filter(record -> !isNullorEmpty(record.getCauseCode()))
+                                .collect(Collectors.toList());
                     boolean hasCauseCode = false;
-                    if((calineCaCo == null || calineCaCo.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+                    if((caLineCaCoWithCauseCodePopulated == null || caLineCaCoWithCauseCodePopulated.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) 
+                            && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
                         caRecords.add(caRecord);
                     } else {
                         for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {

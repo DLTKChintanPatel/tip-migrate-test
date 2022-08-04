@@ -1,4 +1,4 @@
-// LINT_TAG 76644CC18D00FB748CDE2265BF995CB104162D5711BB6B67A6D56CD03ED24BB2
+// LINT_TAG 95215864CB4ACF5890057970A8126E1BD6F9455A4F76A3948758D99FEF08CFDF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1043,21 +1043,14 @@ public class TemperatureControlledMaterialService {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         String dateOfInventory = "-";
         if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
-            Date inventoryDateObject = bondingMaterialInfo.getDateOfInventory();
-            if (!isNull(userInfo)) {
-                UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
-                if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
-                    inventoryDateObject = dateUtils.convertTimeZone(inventoryDateObject, "UTC", timeZoneInfo.getTimeZone());
-                }
-            }
-            dateOfInventory = df.format(inventoryDateObject);
+            dateOfInventory = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getDateOfInventory()));
         }
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         label.setRoomTemperatureExpirationDate("-");
         String roomTemperatureExpirationDate = "-";
         if (bondingMaterialInfo.getRoomTemperatureExpirationDate() != null) {
-            roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
+            roomTemperatureExpirationDate = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getRoomTemperatureExpirationDate()));
         }
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
@@ -1075,12 +1068,12 @@ public class TemperatureControlledMaterialService {
         label.setInspectedBy(isNullorEmpty(bondingMaterialInfo.getInspectedBy()) ? "-" : bondingMaterialInfo.getInspectedBy());
         String inTransactionDate = "-";
         if(bondingMaterialInfo.getInDate() != null){
-            inTransactionDate = df.format(bondingMaterialInfo.getInDate());
+            inTransactionDate = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getInDate()));
         }
         label.setInTransactionDate(inTransactionDate);
         String outTransactionDate = "-";
         if(bondingMaterialInfo.getOutDate() != null){
-            outTransactionDate = df.format(bondingMaterialInfo.getOutDate());
+            outTransactionDate = df.format(getTimeZoneConvertedDate(bondingMaterialInfo.getOutDate()));
         }
         label.setOutTransactionDate(outTransactionDate);
         df = new SimpleDateFormat("MM/dd/yyyy");
@@ -1098,7 +1091,7 @@ public class TemperatureControlledMaterialService {
         try{
         Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        label.setMinDate(df.format(minDate));
+        label.setMinDate(df.format(getTimeZoneConvertedDate(minDate)));
         } catch(Exception e) {
             label.setMinDate("-");
         }
@@ -1125,6 +1118,17 @@ public class TemperatureControlledMaterialService {
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         
         return new Pair<>(label.getInventoryItemNumber(), jasperPrint);
+    }
+
+    private Date getTimeZoneConvertedDate(Date utcDate) {
+        Date timeZoneConvertedDate = utcDate;
+        if (!isNull(userInfo)) {
+            UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
+            if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                timeZoneConvertedDate = dateUtils.convertTimeZone(timeZoneConvertedDate, "UTC", timeZoneInfo.getTimeZone());
+            }
+        }
+        return timeZoneConvertedDate;
     }
 
     public ValidateResponseDTO warningOverdueFreezerOrCoolerCalibrations(GtToolNumRequestDTO request) throws SQLException{
