@@ -23,7 +23,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService;
     vari: any[];
     domain: ChPersonOrApprovalGroupDomain;
-    uiRouter: UIRouter;
     loginIdFindForm: LoginIdFindFormComponent;
     departmentFindForm: DepartmentFindFormComponent;
     findFormLoaded: { loginId: boolean, department: boolean } = { loginId: false, department: false }
@@ -37,7 +36,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         }
     }
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        if(element && this.findFormLoaded.loginId) {
+        if(element && this.findFormLoaded.department) {
             this.departmentFindForm = element;
             this.openDepartmentFindForm();
         }
@@ -126,9 +125,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        if (rows && rows[0] && rows[0].loginId) {
-            this.domain.queryData.person.loginId = rows[0].loginId;
-        }
+        this.domain.queryData.person.loginId = rows[0].loginId;
     }
 
     openDepartmentFindForm() {
@@ -136,18 +133,10 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
             this.departmentFindForm.showFindForm();
         } else {
             this.findFormLoaded.department = true;
-        }
-       
+        } 
     }
 
     departmentFindFormGridClickOK(selectedRows: DepartmentFindFormEvent) {
-        if (selectedRows && selectedRows[0] && selectedRows[0].deptNumber) {
-            this.domain.queryData.person.deptNum = selectedRows[0].deptNumber;
-        }
+        this.domain.queryData.person.deptNum = selectedRows[0].deptNumber;
     }
-
-    dataChanged() {
-
-    }
-
 }

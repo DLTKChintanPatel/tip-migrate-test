@@ -12,14 +12,14 @@
                         <legend class="scheduler-border" [attr.title]="vari[0].SEARCH_ON">{{vari[0].SEARCH_ON}}</legend>
                         <div class="row">
                             <div class="col-md-4">
-                                <input type="radio"name="searchOn" [(ngModel)]="domain.queryScreen" value="P" (ngModelChange)="dataChanged()"
+                                <input type="radio"name="searchOn" [(ngModel)]="domain.queryScreen" value="P"
                                 (focus)="helpModalListener(vari[0].PERSON, 'Search_On_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:0')" />
                                 <label>{{vari[0].PERSON}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4">
-                                <input type="radio" name="searchOn" [(ngModel)]="domain.queryScreen" value="A" (ngModelChange)="dataChanged()"
+                                <input type="radio" name="searchOn" [(ngModel)]="domain.queryScreen" value="A"
                                 (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Search_On_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:1')" />
                                 <label>{{vari[0].APPROVAL_GROUP}}</label>
                             </div>
@@ -31,28 +31,28 @@
                         <legend class="scheduler-border" [attr.title]="vari[0].ORDER_BY">{{vari[0].ORDER_BY}}</legend>
                         <div class="row">
                             <div class="col-md-4">
-                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="department" (ngModelChange)="dataChanged()"
+                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="department" 
                                 (focus)="helpModalListener(vari[0].DEPARTMENT, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:2')" />
                                 <label>{{vari[0].DEPARTMENT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4">
-                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="loginId" (ngModelChange)="dataChanged()"
+                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="loginId" 
                                 (focus)="helpModalListener(vari[0].LOGIN_ID, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:3')" />
                                 <label>{{vari[0].LOGIN_ID}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4">
-                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="firstName" (ngModelChange)="dataChanged()"
+                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="firstName"
                                 (focus)="helpModalListener(vari[0].FIRST_NAME, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:4')" />
                                 <label>{{vari[0].FIRST_NAME}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4">
-                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="lastName" (ngModelChange)="dataChanged()"
+                                <input type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="lastName"
                                 (focus)="helpModalListener(vari[0].LAST_NAME, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:5')"/>
                                 <label>{{vari[0].LAST_NAME}}</label>
                             </div>
