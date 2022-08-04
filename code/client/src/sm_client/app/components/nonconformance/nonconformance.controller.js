@@ -1453,9 +1453,9 @@ class NonconformanceController extends ComponentController {
                         }
                     }
                     //Mod linked NC
-                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
-                        result = false;
-                    }
+                    //if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                    //    result = false;
+                    //}
                 } else {
                     result = false;
                 }
