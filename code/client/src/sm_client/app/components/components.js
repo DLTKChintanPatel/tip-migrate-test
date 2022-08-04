@@ -156,7 +156,7 @@ import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
-import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+// import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
@@ -293,7 +293,7 @@ export default angular.module('app.components', [
     'app.gtreprintreceipts',
     'app.gtpmhistory',
     'app.gtassetscurrentlyinuse',
-    'app.gtassethistory',
+    // 'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
