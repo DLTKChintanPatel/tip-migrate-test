@@ -62,7 +62,7 @@
                                 <input type="text" maxlength="10" class="form-control" list="caNumberMRUList" [(ngModel)]="record.caNumber" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:3')" >
                                 <datalist id="caNumberMRUList">
-                                    <option *ngFor="let mruData in caNumberMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of caNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -73,7 +73,7 @@
                                 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:4')" >
                                 <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="partNumberMRUList">
-                                    <option *ngFor="let mruData in partNumberMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                                 name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:5')" >
                                 <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="CaReportListingCommodityCodeMRUList">
-                                    <option *ngFor="let mruData in commodityCodeMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -102,7 +102,7 @@
                                 autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:7')" >
                                 <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="locationMRUList">
-                                    <option *ngFor="let mruData in locationMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of locationMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -113,7 +113,7 @@
                                 (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:8')" >
                                 <span (click)="openPersonApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="assignedToMRUList">
-                                    <option *ngFor="let mruData in assignedToMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of assignedToMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -124,7 +124,7 @@
                                 (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:9')" >
                                 <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="poNumberMRUList">
-                                    <option *ngFor="let mruData in poNumberMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -142,7 +142,7 @@
                                 autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:11')">
                                 <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="supplierMRUList">
-                                    <option *ngFor="let mruData in supplierMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -160,7 +160,7 @@
                                 autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:13')" >
                                 <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="factoryCodeMRUList">
-                                    <option *ngFor="let mruData in factoryCodeMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of factoryCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -173,7 +173,7 @@
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openCustomerFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="customerNumberMRUList">
-                                    <option *ngFor="let mruData in customerNumberMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of customerNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -195,7 +195,7 @@
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openContractFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="contractMRUList">
-                                    <option *ngFor="let mruData in contractMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of contractMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -209,7 +209,7 @@
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="projectMRUList">
-                                    <option *ngFor="let mruData in projectMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of projectMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -227,7 +227,7 @@
                                 autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:18')" >
                                 <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="programCodeMRUList">
-                                    <option *ngFor="let mruData in programCodeMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of programCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                                 autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:19')" >
                                 <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="workCenterMRUList">
-                                    <option *ngFor="let mruData in workCenterMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
@@ -291,16 +291,16 @@
 </div>
 
 
-<tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormOkClicked($event)"></tip-contract-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormOkClicked($event)"></tip-location-find-form>
-<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partFindFormOkClicked($event)"></tip-part-number-find-form>
-<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormOkClicked($event)"></tip-program-find-form>
-<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormOkClicked($event)"></tip-factory-find-form>
-<tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
-<tip-commodity-find-form [lang]="vari[0]" (onOkClicked)="commodityFindFormOkClicked($event)"></tip-commodity-find-form>
-<tip-po-number-find-form [lang]="vari[0]" (onOkClicked)="poNumberFindFormOkClicked($event)"></tip-po-number-find-form>
-<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormOkClicked($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormOkClicked($event)"></tip-customer-find-form>
-<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormOkClicked($event)"></tip-work-center-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"></tip-reassignee-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoaded.contract" (onOkClicked)="contractFindFormOkClicked($event)"></tip-contract-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="findFormLoaded.location" (onOkClicked)="locationFindFormOkClicked($event)"></tip-location-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partNumber" (onOkClicked)="partFindFormOkClicked($event)"></tip-part-number-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoaded.program" (onOkClicked)="programFindFormOkClicked($event)"></tip-program-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="findFormLoaded.factory" (onOkClicked)="factoryFindFormOkClicked($event)"></tip-factory-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoaded.project" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
+<tip-commodity-find-form [lang]="vari[0]" *ngIf="findFormLoaded.commodity" (onOkClicked)="commodityFindFormOkClicked($event)"></tip-commodity-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.poNumber" (onOkClicked)="poNumberFindFormOkClicked($event)"></tip-po-number-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="findFormLoaded.supplier" (onOkClicked)="supplierFindFormOkClicked($event)"></tip-supplier-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormOkClicked($event)"></tip-customer-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormOkClicked($event)"></tip-work-center-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.reassignee" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"></tip-reassignee-find-form>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
