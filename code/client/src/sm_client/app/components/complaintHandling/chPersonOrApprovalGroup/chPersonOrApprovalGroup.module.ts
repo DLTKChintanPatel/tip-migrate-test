@@ -7,7 +7,6 @@ import { ChPersonOrApprovalGroupListModule } from './chPersonOrApprovalGroupList
 import { ChPersonOrApprovalGroup }  from './chPersonOrApprovalGroup.component';
 import { chPersonOrApprovalGroupState } from './chPersonOrApprovalGroup.state';
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
@@ -21,7 +20,6 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     ChPersonOrApprovalGroupQueryModule,
     ChPersonOrApprovalGroupListModule,
     GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ ChPersonOrApprovalGroup ],

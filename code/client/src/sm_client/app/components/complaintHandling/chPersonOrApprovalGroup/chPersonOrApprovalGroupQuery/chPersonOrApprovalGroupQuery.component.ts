@@ -1,18 +1,19 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
 import {ChPersonOrApprovalGroupDomain} from '../chPersonOrApprovalGroup.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { ChPersonListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListRequestDTO.model';
+import { ChApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListRequestDTO.model';
 
 @Component({
 	selector: 'ch-person-or-approval-group-query',
@@ -20,10 +21,8 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/g
   })
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService;
-    dataService: DataService;
     vari: any[];
     domain: ChPersonOrApprovalGroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     loginIdFindForm: LoginIdFindFormComponent;
     departmentFindForm: DepartmentFindFormComponent;
@@ -44,18 +43,12 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         }
     }
 
-
-
-
     constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, dataService: DataService, 
-        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("chPersonOrApprovalGroupQuery", dataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
-        this.dataService = dataService;
         this.domain = chPersonOrApprovalGroupDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
     }
 
@@ -69,7 +62,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
 
 
     getChPersonList() {
-        const params = {
+        const params : ChPersonListRequestDTO = {
             "loginid":      this.domain.queryData.person.loginId,
             "deptNum":      this.domain.queryData.person.deptNum,
             "firstname":    this.domain.queryData.person.firstName,
@@ -81,8 +74,9 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         this.chPersonOrApprovalGroupQueryService.getChPersonList(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.domain.queriedScreen = this.domain.queryScreen;
                 this.domain.setOriginalGridData(data.chPersonList);
                 this.domain.setCurrentGridResults(data.chPersonList);
                 this.domain.currentSelectedRecord = {};
@@ -93,7 +87,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     getChApprovalGroupList() {
-        const params = {
+        const params : ChApprovalGroupListRequestDTO = {
             "approvalGroup": this.domain.queryData.approvalGroup.approvalGroup,
             "description":   this.domain.queryData.approvalGroup.description,
             "businessUnit":  this.userData.businessUnit,
@@ -102,8 +96,9 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.domain.queriedScreen = this.domain.queryScreen;
                 this.domain.setOriginalGridData(data.approvalGroupList);
                 this.domain.setCurrentGridResults(data.approvalGroupList);
                 this.domain.currentSelectedRecord = {};

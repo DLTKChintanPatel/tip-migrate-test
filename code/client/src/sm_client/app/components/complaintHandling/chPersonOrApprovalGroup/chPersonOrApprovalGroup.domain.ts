@@ -4,25 +4,26 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { ChPersonListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListResponseDTO.model';
+import { ChApprovalGroupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListResponseDTO.model';
 
 export type ChPersonOrApprovalGroupDomainEventTypes = DomainEventTypes;
-
+export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDTO;
 @Injectable({
   providedIn: 'root',
 })
-export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrApprovalGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ChPersonOrApprovalGroupDomainEventTypes> {
+export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrApprovalGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RecordType, ChPersonOrApprovalGroupDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (RecordType) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: QueryType; //Add properties, or create a separate type for queryData
+    currentSelectedRecord: RecordType;
+    originalGridData: (RecordType) [];
+    queryData: QueryType; 
     businessUnit: string;
+    newRecord: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
@@ -30,16 +31,17 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     queryScreen: string;
+    queriedScreen: string;
 
     constructor () {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmViewPersonOrApprGrp508';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chpersonorapprovalgroup", "PERSON_OR_APPROVAL_GROUP");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chpersonorapprovalgroup");
         this.tabInfoList.pop();
         this.clear();
     }
-
+   
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
@@ -57,8 +59,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
             "usingChildren": false
         };
         this.queryScreen = 'P';
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.queriedScreen = 'P';
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
@@ -84,15 +85,15 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: RecordType[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: RecordType[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: RecordType) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -116,9 +117,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
         return this.tabInfoList;
     }
 
-    clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
+    clearFlags(): void {
     }
 
     getNewRecord(userData: any) {
@@ -167,6 +166,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
             "approvalGroup": {},
             "usingChildren": false
         };
+        this.queryScreen = 'P';
     }
 
 }

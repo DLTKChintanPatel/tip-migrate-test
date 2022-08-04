@@ -8,11 +8,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 })
 
 export class ChPersonOrApprovalGroupService {
-  angularDataService: AngularDataService;
 
-  constructor(angularDataService: AngularDataService) {
-    this.angularDataService = angularDataService;
-  }
-
-
+  constructor() {}
+  
 }
