@@ -1,4 +1,4 @@
-// LINT_TAG B42E3C3C1E21E949349D81EF2AF0B7AAF98FC1D700A066CFE67E22AC7C5A1DD0
+// LINT_TAG 52FEF7210951BF8638DEE80FD893BCA60A6088D7366CDFBC83FD76F5800CAC14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1956,7 +1956,7 @@ public class TCMInventoryMasterService {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getExpiresAt() != null){
             Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-            String expirationDate = df.format(date);
+            String expirationDate = df.format(getTimeZoneConvertedDate(date));
             label.setExpirationDate(expirationDate);
         }
         else {
@@ -2060,7 +2060,7 @@ public class TCMInventoryMasterService {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getExpiresAt() != null){
             Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
-            String expirationDate = df.format(date);
+            String expirationDate = df.format(getTimeZoneConvertedDate(date));
             label.setExpirationDate(expirationDate);
         }
         else {
