@@ -1,4 +1,4 @@
-// LINT_TAG FF925F7E1C083B85D658D9A564646B970F445F21C8F0CC7938ADCF6CFB4D71D0
+// LINT_TAG F4C269EAEC04291E34D9C85981C24D25E349FC7D2B5FCAE70A1D49B23B9339E3
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -149,7 +149,7 @@ class DocumentViewerListController extends DocumentViewerController {
                 }
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
-                let dmType = data.dmType;
+                this.dmType = data.dmType;
                 let dmDocumentDownloadRequestDTO = {
                     "dmsn":         e.data.dmsn,
                     "docRev":       e.data.docRev,
@@ -158,26 +158,26 @@ class DocumentViewerListController extends DocumentViewerController {
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
                 let currDate = new Date();
-                if ((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")) {
+                if ((e.data.docSuperseded == "T") && (this.dmType.alwViewSupersededDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                } else if ((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")) {
+                } else if ((e.data.docSuperseded == "T") && (this.dmType.alwViewSupersededDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
-                } else if ((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")) {
+                } else if ((e.data.dmStatus == "OBS") && (this.dmType.alwViewObsDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                } else if ((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")) {
+                } else if ((e.data.dmStatus == "OBS") && (this.dmType.alwViewObsDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
-                } else if ((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")) {
+                } else if ((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (this.dmType.alwViewExpReviewDateDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                } else if ((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")) {
+                } else if ((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (this.dmType.alwViewExpReviewDateDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
                 } else if ((e.data.dmStatus == "REL")) {
-                    let rptHeader = dmType.rptHeader;
+                    let rptHeader = this.dmType.rptHeader;
                     this.showDocument(dmDocumentDownloadRequestDTO, rptHeader);
                 } else if ((e.data.docSuperseded == "T") || (e.data.dmStatus == "OBS")) {
                     this.modalContinue();
@@ -305,7 +305,8 @@ class DocumentViewerListController extends DocumentViewerController {
     }
 
     modalContinue() {
-        this.showDocument(this.dmDocumentDownloadRequestDTO);
+        let rptHeader = this.dmType.rptHeader;
+        this.showDocument(this.dmDocumentDownloadRequestDTO, rptHeader);
     }
 
     viewDocFamily() {
