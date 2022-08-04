@@ -895,7 +895,15 @@ import { ApqProcessReportTypeRelSaveUpdateRequestDTO } from "./dto/apqProcessRep
 import { ApqProcessReportTypeRelSaveUpdateResponseDTO } from "./dto/apqProcessReportTypeRelSaveUpdateResponseDTO.model";
 import { ApqTypeTaskPlanTempRelUpdateSaveRequestDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveRequestDTO.model";
 import { ApqTypeTaskPlanTempRelUpdateSaveResponseDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveResponseDTO.model";
-
+import { CorrectiveActionRequestDTO } from './dto/correctiveActionRequestDTO.model';
+import { CorrectiveActionResponseDTO } from './dto/correctiveActionResponseDTO.model';
+import { CaListResponseDTO } from './dto/caListResponseDTO.model';
+import { CaReverseRequestDTO } from './dto/caReverseRequestDTO.model';
+import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
+import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
+import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
+import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
+ 
 @Injectable({
     providedIn: 'root',
 })
@@ -3669,6 +3677,28 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     deleteApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('apq/deleteApqTypeTaskPlanTempRelRecord', params);
     }
+
+    //Corrective Action Process
+    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
+    }
+
+    queryCAList(params: QueryRequestDTO) {
+        return this.doPut<CaListResponseDTO>('ca/queryCAList', params);
+    }
+
+    reverseCa(params: CaReverseRequestDTO) {
+        return this.doPut<BaseDTO>('ca/reverse', params);
+    }
+
+    processCa(params: CaProcessRequestDTO) {
+        return this.doPut<CaProcessResponseDTO>('ca/processCa', params);
+    }
+
+    getCaPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
+    }
+
 }
 
  

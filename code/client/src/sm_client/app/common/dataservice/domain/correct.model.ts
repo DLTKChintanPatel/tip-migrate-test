@@ -124,8 +124,8 @@ export interface Correct extends BaseInterface {
     mslLevel?: number;
     partStdCost?: number;
     workOrderCost?: number;
-    workCenterDesc?: number;
+    workCenterDesc?: string;
     owner?: number;
-    dateEffectivenessDue?: number;
-    caProjectDesc?: number;
+    dateEffectivenessDue?: Date;
+    caProjectDesc?: string;
 }
