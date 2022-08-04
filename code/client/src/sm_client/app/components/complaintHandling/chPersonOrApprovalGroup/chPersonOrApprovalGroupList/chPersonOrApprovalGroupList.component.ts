@@ -55,8 +55,7 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
 
         this.gridInfo. gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                } else {
+                if (!gridDoubleClick(e)) {
                     this.domain.setCurrentSelectedRecord(e.data);
                     this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().indexOf(e.data));
                     this.codeMaintenanceListComponent.changeSelectedRow();
