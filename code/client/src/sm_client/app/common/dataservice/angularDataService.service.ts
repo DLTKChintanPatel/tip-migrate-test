@@ -889,6 +889,12 @@ import { ChProcessReportListResponseDTO } from "./dto/chProcessReportListRespons
 import { ChProcessReportUpdateSaveResponseDTO } from "./dto/chProcessReportUpdateSaveResponseDTO.model";
 import { ChProcessReportUpdateSaveRequestDTO } from "./dto/chProcessReportUpdateSaveRequestDTO.model";
 import { ChProcessReportListRequestDTO } from "./dto/chProcessReportListRequestDTO.model";
+import { ApqProcessReportTypeRelListRequestDTO } from "./dto/apqProcessReportTypeRelListRequestDTO.model";
+import { ApqProcessReportTypeRelListResponseDTO } from "./dto/apqProcessReportTypeRelListResponseDTO.model";
+import { ApqProcessReportTypeRelSaveUpdateRequestDTO } from "./dto/apqProcessReportTypeRelSaveUpdateRequestDTO.model";
+import { ApqProcessReportTypeRelSaveUpdateResponseDTO } from "./dto/apqProcessReportTypeRelSaveUpdateResponseDTO.model";
+import { ApqTypeTaskPlanTempRelUpdateSaveRequestDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveRequestDTO.model";
+import { ApqTypeTaskPlanTempRelUpdateSaveResponseDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -3642,6 +3648,26 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     updateSaveChProcessReport(params : ChProcessReportUpdateSaveRequestDTO ) {
         return this.doPut<ChProcessReportUpdateSaveResponseDTO>('ch/updateSaveChProcessReport', params);
+    }
+
+    getApqTypeReportTypeRelList(params: ApqProcessReportTypeRelListRequestDTO) {
+        return this.doPut<ApqProcessReportTypeRelListResponseDTO>('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params: ApqProcessReportTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<ApqProcessReportTypeRelSaveUpdateResponseDTO>('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params: ApqProcessReportTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<ApqTypeTaskPlanTempRelUpdateSaveResponseDTO>('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqTypeTaskPlanTempRelRecord', params);
     }
 }
 

@@ -8,6 +8,7 @@ tempFiles
 src/sm_client/app/app.css
 generator/javaClassToTsInterface/log.txt
 generator/javaClassToTsInterface/preview/
+generator/relationTabGenerator/preview/
 # other
 .tmp
 .idea
