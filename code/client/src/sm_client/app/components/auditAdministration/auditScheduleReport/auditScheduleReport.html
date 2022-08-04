@@ -1,20 +1,22 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].AUDIT_SCHEDULE}}</h4>
+            <h4>{{ vari[0].AUDIT_SCHEDULE}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <button class="btn" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" (click)="clearFields()">{{vari[0].CLEAR}}</button>
             </div>
         </div>
     </div>
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.triggerReport()">
+    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
         <div class="col-md-2 col-lg-2" style="height: -webkit-fill-available">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>
-            <select ng-model="vm.record.auditType" style="height:inherit" multiple class="form-control" ng-options="x.auditTypeCode for x in vm.auditTypes"
-            ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:0')" ></select>
+            <label class="wrap-lablel" [attr.title]="vari[0].AUDIT_TYPE">{{vari[0].AUDIT_TYPE}}</label>
+            <select [(ngModel)]="record.auditType" style="height:inherit" multiple class="form-control"
+                (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:0')" >
+                    <option *ngFor="let x of auditTypes" [value]="x">{{x.auditTypeCode}}</option>
+            </select>
         </div>
         <div class="col-md-10 col-lg-10">  
             <div class="row">
@@ -22,29 +24,31 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</legend>
+                                <legend class="scheduler-border" [attr.title]="vari[0].DATE_CREATED">{{vari[0].DATE_CREATED}}</legend>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].FROM">{{vari[0].FROM}}</label>
                                         <tip-date-field 
-                                        type="date"
-                                        max='2999-12-31'
-                                        min='1753-01-01'
-                                        ng-model="vm.record.dateCreatedFrom"
-                                        class-name="form-control" 
-                                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:1')"
-                                        show-message-in-modal="true"></tip-date-field>
+                                            type="date"
+                                            max='2999-12-31'
+                                            min='1753-01-01'
+                                            [(value)]="record.dateCreatedFrom"
+                                            [cssClassMap]="{'form-control': true}"
+                                            (focus)="helpModalListener(vari[0].FROM, 'Date_Created', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:1')"
+                                            show-message-in-modal="true">
+                                        </tip-date-field>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].TO">{{vari[0].TO}}</label>
                                         <tip-date-field 
-                                        type="date"
-                                        max='2999-12-31'
-                                        min='1753-01-01'
-                                        ng-model="vm.record.dateCreatedTo"
-                                        class-name="form-control" 
-                                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:2')"
-                                        show-message-in-modal="true"></tip-date-field>
+                                            type="date"
+                                            max='2999-12-31'
+                                            min='1753-01-01'
+                                            [(value)]="record.dateCreatedTo"
+                                            (focus)="helpModalListener(vari[0].TO, 'Date_Created', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:2')"
+                                            [cssClassMap]="{'form-control': true}"
+                                            show-message-in-modal="true">
+                                        </tip-date-field>
                                     </div>
                                 </div>
                             </fieldset>
@@ -55,95 +59,97 @@
                             <div class="tipitem margin-betn-divs">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                                        <input type="number" min="0" max="9999999999" class="form-control has-feedback" ng-model="vm.record.amsn" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:3')" >
+                                        <label class="wrap-lablel" [attr.title]="vari[0].SEQUENCE_NUMBER">{{vari[0].SEQUENCE_NUMBER}}</label>
+                                        <input type="number" min="0" max="9999999999" class="form-control has-feedback" [(ngModel)]="record.amsn" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}"
+                                        (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:3')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" ng-model="vm.record.supplier" name="none" autocomplete="off" ng-blur="vm.updateSiteCode()"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:4')" >
+                                        <label class="wrap-lablel" [attr.title]="vari[0].SUPPLIER">{{vari[0].SUPPLIER}}</label>
+                                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control uppercase" [(ngModel)]="record.supplier" name="none" autocomplete="off" (blur)="updateSiteCode()"
+                                        (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:4')" >
                                         <datalist id="supplierMRUList">
-                                            <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                            <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                                         </datalist>
-                                        <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                                        <select class="form-control uppercase" ng-model="vm.record.siteCode" ng-options="x for x in vm.siteCodeList"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:5')" > </select>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].SITE_CODE">{{vari[0].SITE_CODE}}</label>
+                                        <select class="form-control uppercase" [(ngModel)]="record.siteCode"
+                                                (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '7bef06e0012db2a4026825d404768992a0bf0a25e4f9025c600cafe9bf1d0dd2:5')" > 
+                                                <option *ngFor="let x of siteCodeList" [value]="x">{{x}}</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                        <input type="text" maxlength="60" class="form-control uppercase" ng-model="vm.record.location" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:6')" >
-                                        <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].LOCATION_CODE">{{vari[0].LOCATION_CODE}}</label>
+                                        <input type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="record.location" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:6')" >
+                                        <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.record.project"
-                                        name="none" autocomplete="off" ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:7')" >
-                                        <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].PROJECT">{{vari[0].PROJECT}}</label>
+                                        <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="record.project"
+                                        name="none" autocomplete="off" [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
+                                        (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:7')" >
+                                        <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                                        <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.record.factoryCode" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:8')" >
-                                        <span ng-click="vm.openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].FACTORY_CODE">{{vari[0].FACTORY_CODE}}</label>
+                                        <input type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="record.factoryCode" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:8')" >
+                                        <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
-                                        <input type="text" maxlength="8" class="form-control" ng-model="vm.record.assignedTo" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:9')" >
-                                        <span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO}}</label>
+                                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.assignedTo" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:9')" >
+                                        <span (click)="openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO_BE_AUDITED}}">{{vm.vari[0].TO_BE_AUDITED}}</label>
-                                        <input type="text" maxlength="8" class="form-control" ng-model="vm.record.toBeAudited" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].TO_BE_AUDITED, 'To_Be_Audited', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:10')" >
-                                        <span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].TO_BE_AUDITED">{{vari[0].TO_BE_AUDITED}}</label>
+                                        <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.toBeAudited" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].TO_BE_AUDITED, 'To_Be_Audited', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:10')" >
+                                        <span (click)="openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                        <input type="text" maxlength="50" class="form-control uppercase" id="partNumberInput" list="partNumberMRUList" ng-model="vm.record.partNumber" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:11')" >
+                                        <label class="wrap-lablel" [attr.title]="vari[0].PART_NUMBER">{{vari[0].PART_NUMBER}}</label>
+                                        <input type="text" maxlength="50" class="form-control uppercase" id="partNumberInput" list="partNumberMRUList" [(ngModel)]="record.partNumber" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:11')" >
                                         <datalist id="partNumberMRUList">
-                                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                         </datalist>
-                                        <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                                        <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.record.processCode" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:12')" >
-                                        <span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].PROCESS_CODE">{{vari[0].PROCESS_CODE}}</label>
+                                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.processCode" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:12')" >
+                                        <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                                        <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.record.programCode" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:13')" >
-                                        <span ng-click="vm.openProgramCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <label class="wrap-lablel" [attr.title]="vari[0].PROGRAM_CODE">{{vari[0].PROGRAM_CODE}}</label>
+                                        <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="record.programCode" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:13')" >
+                                        <span (click)="openProgramCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                             </div>
@@ -151,9 +157,9 @@
                     </div> 
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF}}">{{vm.vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF}}</label>
-                            <select class="form-control uppercase" ng-model="vm.record.excludeSupplier"
-                            ng-focus="vm.helpModalListener(vm.vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF, 'Supplier_Status', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:14')" >
+                            <label class="wrap-lablel" [attr.title]="vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF">{{vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF}}</label>
+                            <select class="form-control uppercase" [(ngModel)]="record.excludeSupplier"
+                            (focus)="helpModalListener(vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF, 'Supplier_Status', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:14')" >
                                 <option value=""></option>
                                 <option value="A">A</option>
                                 <option value="D">D</option>
@@ -166,26 +172,26 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
+                                <legend class="scheduler-border" [attr.title]="vari[0].REPORT_OPTION">{{vari[0].REPORT_OPTION}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="checkbox" ng-model="vm.record.waitingAudit"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].WAITING_AUDIT, 'Report_Option', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:15')" />
-                                        <label>{{vm.vari[0].WAITING_AUDIT}}</label>
+                                        <input type="checkbox" [(ngModel)]="record.waitingAudit"
+                                        (focus)="helpModalListener(vari[0].WAITING_AUDIT, 'Report_Option', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:15')" />
+                                        <label>{{vari[0].WAITING_AUDIT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="checkbox" ng-model="vm.record.startedAudit"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTED_AUDIT, 'Report_Option', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:16')" />
-                                        <label>{{vm.vari[0].STARTED_AUDIT}}</label>
+                                        <input type="checkbox" [(ngModel)]="record.startedAudit"
+                                        (focus)="helpModalListener(vari[0].STARTED_AUDIT, 'Report_Option', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:16')" />
+                                        <label>{{vari[0].STARTED_AUDIT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="checkbox" ng-model="vm.record.completedAudit"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_AUDIT, 'Report_Option', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:17')" />
-                                        <label>{{vm.vari[0].COMPLETED_AUDIT}}</label>
+                                        <input type="checkbox" [(ngModel)]="record.completedAudit"
+                                        (focus)="helpModalListener(vari[0].COMPLETED_AUDIT, 'Report_Option', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:17')" />
+                                        <label>{{vari[0].COMPLETED_AUDIT}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -194,26 +200,26 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                                <legend class="scheduler-border" [attr.title]="vari[0].GROUP_BY">{{vari[0].GROUP_BY}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="A"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Group_By', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:18')" />
-                                        <label>{{vm.vari[0].AUDIT_TYPE}}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="A"
+                                        (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Group_By', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:18')" />
+                                        <label>{{vari[0].AUDIT_TYPE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="D"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Group_By', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:19')"/>
-                                        <label>{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="D"
+                                        (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Group_By', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:19')"/>
+                                        <label>{{vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="T"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED_TO, 'Group_By', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:20')" />
-                                        <label>{{vm.vari[0].ASSIGNED_TO}}</label>
+                                        <input type="radio" [(ngModel)]="record.groupBy" value="T"
+                                        (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Group_By', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:20')" />
+                                        <label>{{vari[0].ASSIGNED_TO}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -223,8 +229,8 @@
             </div>
             <!-- <div class="row">
                 <div class="col-md-12">
-                    <input type="checkbox" ng-model="vm.record.showInactive"/>
-                    <label>{{vm.vari[0].SHOW_INACTIVE_TYPES}}</label>
+                    <input type="checkbox" [(ngModel)]="record.showInactive"/>
+                    <label>{{vari[0].SHOW_INACTIVE_TYPES}}</label>
                 </div>
             </div> -->
         </div>
@@ -232,11 +238,46 @@
 </div>
 
 <!-- Find Form -->
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<!-- <tiplocationfindform lang="vari[0]" pagescope="vm"></tiplocationfindform>
+<tippartnumberfindform lang="vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipprogramfindform lang="vari[0]" pagescope="vm"></tipprogramfindform>
+<tipfactoryfindform lang="vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipprojectfindform lang="vari[0]" pagescope="vm"></tipprojectfindform>
+<tipsupplierfindform lang="vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipprocesscodefindform lang="vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tipreassigneefindform lang="vari[0]" pagescope="vm"></tipreassigneefindform> -->
+
+<tip-location-find-form
+    [lang]="vari[0]" (onOkClicked)="locationClickedOk($event)">
+</tip-location-find-form>
+
+<tip-part-number-find-form
+    [lang]="vari[0]" (onOkClicked)="partNumberClickedOk($event)">
+</tip-part-number-find-form>
+
+<tip-program-find-form
+    [lang]="vari[0]" (onOkClicked)="programCodeClickedOk($event)">
+</tip-program-find-form>
+
+<tip-factory-find-form
+    [lang]="vari[0]" (onOkClicked)="factoryCodeClickedOk($event)">
+</tip-factory-find-form>
+
+<tip-project-find-form
+    [lang]="vari[0]" (onOkClicked)="projectClickedOk($event)">
+</tip-project-find-form>
+
+<tip-supplier-find-form
+    [lang]="vari[0]" (onOkClicked)="supplierClickedOk($event)">
+</tip-supplier-find-form>
+
+<tip-process-find-form
+    [lang]="vari[0]" (onOkClicked)="processCodeClickedOk($event)">
+</tip-process-find-form>
+
+<tip-reassignee-find-form
+    [lang]="vari[0]" 
+    (onOkClicked)="setValueFromAssigneeFindForm ($event)"
+    fromModuleScreen="AM_IDENTIFICATION"
+    [parentScope]="this">
+</tip-reassignee-find-form>

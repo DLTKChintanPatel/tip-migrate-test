@@ -1705,6 +1705,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setFindValue(res);
     }
 
+    approvalGroupFindFormGridClickCancel() {
+        this.reassigneeFindFormComponent.assigneeModelClickCancel();
+    }
+
     binLocationFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
         this.findElementMulti = element.multi;

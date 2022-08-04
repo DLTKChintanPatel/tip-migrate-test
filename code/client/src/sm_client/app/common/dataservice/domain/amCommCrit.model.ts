@@ -13,7 +13,7 @@ export class AmCommCrit {
     maxScore?: number;
     weight?: number;
     passFailRequired?: string;
-    RStatus?: string;
+    rstatus?: string;
     attachmentGrp?: number;
     businessUnit?: string;
     attachmentGrpTemplate?: number;

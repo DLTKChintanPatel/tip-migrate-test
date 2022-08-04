@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <input type="text" class="form-control input" [(ngModel)]="domain.queryData.critCode" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '5e413c252cda68a78120ab792b1061bf20feafc0f4e46121dbcb4b9c2210e6ae:0')" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input" [(ngModel)]="domain.queryData.critDesc" autocomplete="off"  name="none"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5e413c252cda68a78120ab792b1061bf20feafc0f4e46121dbcb4b9c2210e6ae:1')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
