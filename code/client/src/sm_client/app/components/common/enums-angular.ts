@@ -606,6 +606,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "commodityCodeLoginIdRelationListGenericName",
   COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "commodityCodeClauseCodeRelationListGridContainer",
   COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName",
+
+  //CM Process Report Type
+  CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "cmProcessReportTypeListGridContainer",
+  CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "cmProcessReportTypeListGridGenericName",
+
+  //FME Process Report Type
+  FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer",
+  FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName",
+
+  //RSK Process Report Type
+  RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "rskProcessReportTypeListGridContainer",
+  RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "rskProcessReportTypeListGridGenericName",
+
+  // SN Process Report Type
+  SN_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "snProcReportTypeListGridContainer",
+  SN_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "snProcReportTypeListGenericName",
+
+  //CH Process Report Type
+  CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer",
+  CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

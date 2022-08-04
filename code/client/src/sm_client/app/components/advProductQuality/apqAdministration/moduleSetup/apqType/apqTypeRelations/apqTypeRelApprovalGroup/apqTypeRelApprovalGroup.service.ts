@@ -75,7 +75,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption": lang.DATE_REVISED,
-                // "dataType ":    'date',
+                "dataType":    'date',
                 "allowEditing": false,
                 "cssClass": 'readonly'
             },

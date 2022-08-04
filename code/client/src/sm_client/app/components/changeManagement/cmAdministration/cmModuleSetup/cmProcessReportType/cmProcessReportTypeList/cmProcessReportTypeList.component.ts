@@ -1,0 +1,155 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
+'use strict';
+
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CmProcessReportTypeListService } from './cmProcessReportTypeList.service';
+import {CmProcessReportTypeDomain} from '../cmProcessReportType.domain';
+import {UIRouter} from '@uirouter/angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
+import DataService from "../../../../../../common/dataservice/dataService";
+import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
+import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
+import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.controller";
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import $log from "hlog";
+import {gridDoubleClick} from "../../../../../grid/grid.controller";
+import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
+import lodash from "lodash";
+
+@Component({
+	selector: 'cm-process-report-type-list',
+	templateUrl: './cmProcessReportTypeList.html'
+  })
+export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    cmProcessReportTypeListService: CmProcessReportTypeListService;
+    domain: CmProcessReportTypeDomain;
+    dataService: DataService;
+    uiRouter: UIRouter;
+    vari: any[]
+
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
+    gridListGenericName: string;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    cmProcessReportTypeGridHelper: GridHelper;
+    cmProcessReportTypeGridDataSource: TipGridDataSource<any>;
+
+    constructor(cmProcessReportTypeListService: CmProcessReportTypeListService, dataService: DataService,
+        cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("cmProcessReportTypeList", dataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+
+        this.cmProcessReportTypeListService = cmProcessReportTypeListService;
+        this.dataService = dataService;
+        this.domain = cmProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject;
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.updateGridRow();
+        });
+
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME;
+    }
+
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+        this.cmProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.getCmProcessReportTypeList();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getCmProcessReportTypeList() {
+        if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
+            let params : BaseRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.cmProcessReportTypeListService.getCmProcessReportList(params)
+                .subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.cmProcessReportList;
+                    this.activate();
+                }
+            });
+        } else {
+            this.activate();
+        }
+    }
+
+    activate() {
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        this.cmProcessReportTypeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
+        this.gridListConfig = this.getListGridConfigs(this);
+    }
+
+    updateGridRow() {
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+
+    }
+
+    getListGridConfigs (self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        gridConfig.columns = this.cmProcessReportTypeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            this.cmProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.updateGridRow.bind(this)
+            });
+            this.cmProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
+                changeRecordSelection: this.updateGridRow.bind(this)
+            });
+            e.component.endUpdate();
+            this.cmProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            this.setAccess();
+            this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToGeneralTab();
+                } else {
+                    self.domain.currentSelectedRecord = e.data;
+                    this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.setAccess();
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                    this.updateGridRow();
+                }
+            }
+        };
+        gridConfig.stateStoring = this.cmProcessReportTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.cmProcessReportTypeGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+}

@@ -32,9 +32,14 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #apqTypeRelApprovalGroupGrid [gridContainer]="gridContainer" [gridConfig]="gridConfig"
-                [results]="gridData" [stateGenericName]="gridContainerGenericName" [gridHelper]="gridHelper"
-                [lang]="vari[0]" [templates]="[
+            <tip-grid-angular #apqTypeRelApprovalGroupGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
                     {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
                     {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
                     {templateName: 'locateCodeViewTemplate', template: locateCodeViewTemplate},

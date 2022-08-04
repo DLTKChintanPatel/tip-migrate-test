@@ -18,7 +18,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
 
 export class DepartmentFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<DepartmentFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
