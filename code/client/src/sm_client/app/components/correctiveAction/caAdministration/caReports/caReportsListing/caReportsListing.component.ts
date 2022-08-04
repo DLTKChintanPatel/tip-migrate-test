@@ -221,43 +221,43 @@ export class CaReportsListing extends CaReportsCommonController implements OnIni
 
     updateMRUs () {
         if (this.record.caPn) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.caPn);
+            this.caReportsListingService.addMRUEntry('partNumberMRU', this.record.caPn);
         }
         if (this.record.caSupplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.caSupplier);
+            this.caReportsListingService.addMRUEntry('supplierMRU', this.record.caSupplier);
         }
         if (this.record.caContract) {
-            this.dataService.addMRUEntry('contractMRU', this.record.caContract);
+            this.caReportsListingService.addMRUEntry('contractMRU', this.record.caContract);
         }
         if (this.record.caWhoResp) {
-            this.dataService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
+            this.caReportsListingService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
         }
         if (this.record.caProject) {
-            this.dataService.addMRUEntry('projectMRU', this.record.caProject);
+            this.caReportsListingService.addMRUEntry('projectMRU', this.record.caProject);
         }
         if (this.record.caProgramcode) {
-            this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
+            this.caReportsListingService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
         }
         if (this.record.caNumber) {
-            this.dataService.addMRUEntry('caNumberMRU', this.record.caNumber);
+            this.caReportsListingService.addMRUEntry('caNumberMRU', this.record.caNumber);
         }
         if (this.record.caCommodity) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
+            this.caReportsListingService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
         }
         if (this.record.caPo) {
-            this.dataService.addMRUEntry('poNumberMRU', this.record.caPo);
+            this.caReportsListingService.addMRUEntry('poNumberMRU', this.record.caPo);
         }
         if (this.record.caLocation) {
-            this.dataService.addMRUEntry('locationMRU', this.record.caLocation);
+            this.caReportsListingService.addMRUEntry('locationMRU', this.record.caLocation);
         }
         if (this.record.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
+            this.caReportsListingService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
         }
         if (this.record.caFactoryCode) {
-            this.dataService.addMRUEntry('factoryCodeMRU', this.record.caFactoryCode);
+            this.caReportsListingService.addMRUEntry('factoryCodeMRU', this.record.caFactoryCode);
         }
         if (this.record.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+            this.caReportsListingService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
     }
 
