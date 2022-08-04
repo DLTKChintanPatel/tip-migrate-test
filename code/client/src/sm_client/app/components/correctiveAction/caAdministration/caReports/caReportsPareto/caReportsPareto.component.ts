@@ -26,13 +26,13 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { CaHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caHistoryReportRequestDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { CaParetoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caParetoRequestDTO.model';
 
 @Component({
-	selector: 'ca-reports-history',
+	selector: 'ca-reports-pareto',
     templateUrl: './caReportsPareto.html'
   })
 export class CaReportsPareto extends CaReportsCommonController implements OnInit, OnDestroy {
@@ -217,16 +217,6 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         });
     }
 
-    includeInactiveChanged() {
-        if (this.record.includeInactive) {
-            this.caTypes = lodash.cloneDeep(this.domain.allCaTypes);
-            this.record.caType = lodash.cloneDeep(this.domain.allCaTypes);
-        } else {
-            this.caTypes = lodash.cloneDeep(this.domain.activeCaTypes);
-            this.record.caType = lodash.cloneDeep(this.domain.activeCaTypes);
-        }
-    }
-
     triggerReport() {
         fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
@@ -286,7 +276,7 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_ATLEAST_ONE_CA_TYPE"), MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        let params = {
+        let params: CaParetoRequestDTO = {
             "caType":              this.record.caType,
             "caNumber":            this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                this.record.caPn != undefined ? this.record.caPn : "",
@@ -325,7 +315,6 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
         this.record.paretoOption = "N";
-        
         this.record.groupBy = "partNumber";
         this.record.minPareto = 0;
         this.record.showBlank = false;
@@ -346,7 +335,6 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
-        this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {

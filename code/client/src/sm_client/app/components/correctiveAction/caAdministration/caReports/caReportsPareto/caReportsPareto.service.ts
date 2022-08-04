@@ -2,14 +2,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 
 @Injectable({
   providedIn: 'root',
 })
 
 export class CaReportsParetoService {
-  constructor(private angularDataService: AngularDataService, private dataService: DataService) {}
+  constructor(private dataService: DataService) {}
 
   getMRUList(mapName: string) {
     return this.dataService.getMRUList(mapName);
