@@ -4,7 +4,6 @@ export interface RelationTabInterface<T, D, S> {
     domain: D;
     relationService: S;
     userData: any;
-    fromModule: string;
     selectedRelationIndex: number;
     selectedRelation: T;
     selectedRelationOriginalData: T;
