@@ -1,4 +1,4 @@
-// LINT_TAG 52FEF7210951BF8638DEE80FD893BCA60A6088D7366CDFBC83FD76F5800CAC14
+// LINT_TAG CE65EA1851F50D1AA97EE92EF81C1CCB7C8A5DA97F1AE297437A6C6ECBCC50AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2250,6 +2250,16 @@ public class TCMInventoryMasterService {
     }
     public TcmTransaction processTransactionOutForMaterialAllocations(TcmInventory inventory,ImMaterialAllocation materialAllocation, Date curDate) {
         TcmTransaction transactionRecord = new TcmTransaction();
+        //check if already out, no need to make multiple out records
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), businessUnitList);
+        if(isNull(transactionRecord)){
+            transactionRecord.setTcmTransactionPk(0L);
+        } else if (!"OUT".equals(transactionRecord.getStatusType())) {
+            transactionRecord = new TcmTransaction();
+            transactionRecord.setTcmTransactionPk(0L);
+        }
+
         BeanUtils.copyProperties(inventory, transactionRecord, "transactionSn");
         transactionRecord.setRevisedBy(userInfo.getLoginId());
         transactionRecord.setDateRevised(curDate);
@@ -2260,8 +2270,8 @@ public class TCMInventoryMasterService {
         }
         transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
         transactionRecord.setStatusType("OUT");
-        transactionRecord.setTcmTransactionPk(0L);
         transactionRecord.setAllocationStatus(materialAllocation.getAllocationStatus());
+        transactionRecord.setWorkOrder(materialAllocation.getWorkOrder());
         transactionRecord.setOutDate(curDate);
         transactionRecord.setRStatus("A");
         transactionRecord.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
