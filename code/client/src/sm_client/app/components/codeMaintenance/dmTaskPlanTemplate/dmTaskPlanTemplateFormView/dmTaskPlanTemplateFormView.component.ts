@@ -755,8 +755,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation.taskDesc = rows[0].taskDesc;
             this.selectedRelation.header = rows[0].header;
             this.selectedRelation.taskCompletion = rows[0].taskCompletion;
-            this.selectedRelation.whoModified = rows[0].whoModified;
-            this.selectedRelation.assignTo = rows[0].assignTo;
             this.selectedRelation.taskPlanMtsn = rows[0].taskPlanMtsn;
             this.selectedRelation.attachGrpTaskPlan = rows[0].attachGrpTaskPlan;
             this.selectedRelation.businessUnit = rows[0].businessUnit;
@@ -793,9 +791,17 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.reassigneeFindFormComponent.assigneeModelClickCancel();
     }
 
-    reassignCmntOkClick(data: ReassignFindFormReassignEvent) {
+    onReassignClick(data: ReassignFindFormReassignEvent) {
         if (data) {
             this.selectedRelation.assignTo = data.newWhoResp;
+            this.relationDataEdited = true;
+            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+        }
+    }
+
+    approvalGroupFindFormGridClickOK(newWhoResp: string) {
+        if(newWhoResp) {
+            this.selectedRelation.assignTo = newWhoResp;
             this.relationDataEdited = true;
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
@@ -821,9 +827,9 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let params: GTaskPlanTemplateUpperResponseDTO = {
                 "taskTemplate": {
                     ...this.record,
-                    "appliesToDM":  this.record.appliesToDM ? 'T' : 'F',
-                    "appliesToAPQ": this.record.appliesToAPQ ? 'T' : 'F',
-                    "appliesToCM":  this.record.appliesToCM ? 'T' : 'F',
+                    "appliesToDM":  this.record.appliesToDM,
+                    "appliesToAPQ": this.record.appliesToAPQ,
+                    "appliesToCM":  this.record.appliesToCM,
                     "rstatus":      this.domain.isNewRecord() ? 'A' : this.record.rstatus
                 },
                 "isNew":        this.domain.isNewRecord(),

@@ -169,7 +169,7 @@
 </ng-template>
 
 <tip-dm-task-code-find-form [lang]="vari[0]" (onOkClicked)="dmTaskCodeGridClickOK($event)"></tip-dm-task-code-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="domain.fromModule" [parentScope]="this" (onReassign)="reassignCmntOkClick($event)"></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="domain.fromModule" [parentScope]="this" (onReassign)="onReassignClick($event)"></tip-reassignee-find-form>
 
 <!-- CM Delete Warning -->
 <div class="modal" id="dmWarningMemo" tabindex="-1" role="dialog" data-backdrop="static">

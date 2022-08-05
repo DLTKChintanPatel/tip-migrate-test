@@ -33,19 +33,11 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     viewOnly: boolean;
     dmTaskPlanTemplateRelationList: GTaskPlanTemplateLowerDetailsDTO[];
     fromModule: string;
+    fromModuleChanged: boolean;
 
-    constructor (uiRouter : UIRouter) {
+    constructor (private uiRouter : UIRouter) {
         super();
         this.buIndependent = true;
-        this.fromModule = uiRouter.globals.params.module;
-        this.menuAccessKey = '';
-        if (lodash.isEqual(this.fromModule, 'DM')) {
-            this.menuAccessKey = 'DMfrmGTaskPlanTemplates657';
-        } else if (lodash.isEqual(this.fromModule, 'APQ')) {
-            this.menuAccessKey = 'APQfrmApqTaskPlanTemplates1079';
-        } else if (lodash.isEqual(this.fromModule, 'CM')) {
-            this.menuAccessKey = 'CMfrmCmTaskPlanTemplate1134';
-        }
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmtaskplantemplate", "TASK_PLAN_TEMPLATE");
         this.clear();
     }
@@ -55,10 +47,19 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit) || this.fromModuleChanged;
     }
 
     clear () {
+        this.fromModule = this.uiRouter.globals.params.module;
+        this.menuAccessKey = '';
+        if (lodash.isEqual(this.fromModule, 'DM')) {
+            this.menuAccessKey = 'DMfrmGTaskPlanTemplates657';
+        } else if (lodash.isEqual(this.fromModule, 'APQ')) {
+            this.menuAccessKey = 'APQfrmApqTaskPlanTemplates1079';
+        } else if (lodash.isEqual(this.fromModule, 'CM')) {
+            this.menuAccessKey = 'CMfrmCmTaskPlanTemplate1134';
+        }
         this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
@@ -66,6 +67,7 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.dmTaskPlanTemplateRelationList = [];
+        this.fromModuleChanged = false;
     }
 
     getOriginalGridData() {

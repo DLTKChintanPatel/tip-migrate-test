@@ -28,6 +28,7 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.fromModuleChanged = this.domain.fromModule != uiRouter.globals.params.module;
     }
 
     ngOnInit(): void {
@@ -58,9 +59,9 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
         let params: GTaskPlanTemplateUpperResponseDTO = {
             "taskTemplate": {
                 ...this.domain.currentSelectedRecord,
-                "appliesToDM":  this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
-                "appliesToAPQ": this.domain.currentSelectedRecord.appliesToAPQ ? 'T' : 'F',
-                "appliesToCM":  this.domain.currentSelectedRecord.appliesToCM ? 'T' : 'F',
+                "appliesToDM":  this.domain.currentSelectedRecord.appliesToDM,
+                "appliesToAPQ": this.domain.currentSelectedRecord.appliesToAPQ,
+                "appliesToCM":  this.domain.currentSelectedRecord.appliesToCM,
                 "rstatus":      isReactivating ? 'A' : 'I',
             },
             "isNew":        false,
