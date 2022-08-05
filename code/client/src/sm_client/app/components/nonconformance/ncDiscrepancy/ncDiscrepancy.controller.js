@@ -1,4 +1,4 @@
-// LINT_TAG C5540AB82F60497A35700A0F51903E33FD75A9FAC855E7AAC2EEBCFB70604421
+// LINT_TAG 66AB62F76A5BF94742BECE2C7BB324705C7135F401682291C64C8246A20016A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1164,6 +1164,38 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 this.ncLineItem.ncDefectLocations.sort();
             }
+
+            //inactive code will not be in the list
+            if (this.ncLineItem.causeCode) {
+                let clauseCodeList = this.ncLineItem.ncCauseCodes.filter(row => row.causeCode === this.ncLineItem.causeCode);
+                if (clauseCodeList.length == 0) {
+                    this.ncLineItem.ncCauseCodes.push({ "causeCode": this.ncLineItem.causeCode });
+                }
+            }
+            if (this.ncLineItem.disposition) {
+                let dispositionList = this.ncLineItem.ncPreDispCodes.filter(row => row.disCode === this.ncLineItem.disposition);
+                if (dispositionList.length == 0) {
+                    this.ncLineItem.ncPreDispCodes.push({ "disCode": this.ncLineItem.disposition });
+                }
+            }
+            if (this.ncLineItem.defectLocation) {
+                let defectLocList = this.ncLineItem.ncDefectLocations.filter(row => row.defectLocation === this.ncLineItem.defectLocation);
+                if (defectLocList.length == 0) {
+                    this.ncLineItem.ncDefectLocations.push(this.ncLineItem.defectLocation );
+                }
+            }
+            if (this.ncLineItem.defectCode) {
+                let defectList = this.ncLineItem.ncDefectCodes.filter(row => row.defectCode === this.ncLineItem.defectCode);
+                if (defectList.length == 0) {
+                    this.ncLineItem.ncDefectCodes.push({ "defectCode": this.ncLineItem.defectCode });
+                }
+            }
+            if (this.ncLineItem.processCode) {
+                let processList = this.ncLineItem.ncProcessCodes.filter(row => row.processCode === this.ncLineItem.processCode);
+                if (processList.length == 0) {
+                    this.ncLineItem.ncProcessCodes.push({ "processCode": this.ncLineItem.processCode });
+                }
+            }
         }
     }
 
@@ -1196,7 +1228,8 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
-                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))) {
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))
+                || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             let canEditCaNumber = (element === "canumber" && this.userCanEdit
@@ -1340,7 +1373,9 @@ class ncDiscrepancyController extends NonconformanceController {
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd ) {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.domain.setProcessEnabled(false);
+            } else if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd ) {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD' ) {
                 this.domain.setProcessEnabled( false );
@@ -1852,6 +1887,7 @@ class ncDiscrepancyController extends NonconformanceController {
             for ( let i = 0; i < this.ncData.nclines.length;i++ ) {
                 nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
             }
+            nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
             if ( nclinesQtyTotal < this.ncRecord.ncQtyNc ) {
                 this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject( "qty not valid" );
@@ -2575,7 +2611,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     canDeleteLetter () {
-        return this.canEditThisStatus && this.scope.currentNumber > -1;
+        return this.canEditThisStatus && this.scope.currentNumber > -1 && !this.readOnlyForSupplierRestrictedUser;
     }
 
     handleDefaultDiscrepanyDesc(discrepancyDesc) {
@@ -3046,7 +3082,8 @@ class ncDiscrepancyController extends NonconformanceController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+        let supplierRestrictionReadOnlyPromise = this.setReadOnlyFlagForSupplierRestrictedUser();
+        Promise.all( [ loadCustomElementPromise, supplierRestrictionReadOnlyPromise ] ).then( () => {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
@@ -3137,15 +3174,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    if ( !this.userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) ) {
+                    if ( !this.userCanEdit || !this.canEditThisStatus || (this.domain.isNCOnHold()) || this.readOnlyForSupplierRestrictedUser ) {
                         this.setScreenViewOnly(canEditThisStatus);
-                    } else if (this.userData.restrictSupplier) {
-                        this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                            this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
-                            if (!isValid) {
-                                this.setScreenViewOnly(canEditThisStatus);
-                            }
-                        });
                     }
 
                     this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked

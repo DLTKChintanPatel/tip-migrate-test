@@ -1,4 +1,4 @@
-// LINT_TAG CC529573F84089626C93D3B278B6012D6EF511DA45C0A4179EBD0B654C53C2D7
+// LINT_TAG 49282A2987A90D83246C586CE5E9F8909A24C3E8852AD0646A4C9799505136B4
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -34,6 +34,7 @@ class BusinessUnitSetupDomain {
         this.allAttachmentBarSettings = [];
         this.allTimeZoneList = [];
         this.sfeActionItemEmailTemplate = "";
+        this.agentServers = [];
     }
 
     setCurrentRecord(record) {
@@ -223,7 +224,8 @@ class BusinessUnitSetupDomain {
                 "hostMatConsumption":         'T',
                 "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate,
                 "activateAcByProgCode":       "F",
-                "enableExternalLink":         "T"
+                "enableExternalLink":         "T",
+                "agentServer":                null
             }
         };
         this.dataModified = true;

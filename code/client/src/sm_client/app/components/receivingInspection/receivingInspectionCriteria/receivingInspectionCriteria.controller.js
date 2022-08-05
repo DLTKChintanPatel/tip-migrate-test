@@ -1,4 +1,4 @@
-// LINT_TAG 421050C7F4F44D00A336C372D3147DD8DEF3340B44A42E57A4AE4C6003C7783F
+// LINT_TAG 63402B5C1B9B0A4B2DF7689AA100931E6B73B7667693E119308E6C55453A84DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -691,9 +691,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.validatedCriteria = false;
                 if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'W') {
                     let params = {
-                        "value":     this.domain.currentSelectedRICriteria.critCode,
-                        "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
-                        "valueType": "riCriteria"
+                        "value":       this.domain.currentSelectedRICriteria.critCode,
+                        "valueSn":     this.domain.currentSelectedRICriteria.riResultPk,
+                        "valueType":   "riCriteria",
+                        "modLinkFrom": "RI_RESULT",
+                        "module":      "RI"
                     };
                     this.validationData = this.domain.currentSelectedRICriteria;
                     self.checkSkillValidation(params);
@@ -742,9 +744,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 e1.component.open();
                                 if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
                                     let params = {
-                                        "value":     e.row.data.critCode,
-                                        "valueSn":   e.row.data.riResultPk,
-                                        "valueType": "riCriteria"
+                                        "value":       e.row.data.critCode,
+                                        "valueSn":     e.row.data.riResultPk,
+                                        "valueType":   "riCriteria",
+                                        "modLinkFrom": "RI_RESULT",
+                                        "module":      "RI"
                                     };
                                     self.validationData = e.row.data;
                                     self.checkSkillValidation(params);
@@ -895,9 +899,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             // e.component.cancelEditData();
                             if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
                                 let params = {
-                                    "value":     e.row.data.critCode,
-                                    "valueSn":   e.row.data.riResultPk,
-                                    "valueType": "riCriteria"
+                                    "value":       e.row.data.critCode,
+                                    "valueSn":     e.row.data.riResultPk,
+                                    "valueType":   "riCriteria",
+                                    "modLinkFrom": "RI_RESULT",
+                                    "module":      "RI"
                                 };
                                 self.validationData = e.row.data;
                                 self.checkSkillValidation(params);
@@ -947,9 +953,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (!this.hasTriedValidation(e.data.critCode, e.data.riResultPk)) {
                         if (self.getInspStatus() != 'W') {
                             let params = {
-                                "value":     e.data.critCode,
-                                "valueSn":   e.data.riResultPk,
-                                "valueType": "riCriteria"
+                                "value":       e.data.critCode,
+                                "valueSn":     e.data.riResultPk,
+                                "valueType":   "riCriteria",
+                                "modLinkFrom": "RI_RESULT",
+                                "module":      "RI"
                             };
                             this.validationData = e.data;
                             self.checkSkillValidation(params);
@@ -1081,9 +1089,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.validatedCriteria = false;
                 if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                     let params = {
-                        "value":     selectedRowsData[0].critCode,
-                        "valueSn":   selectedRowsData[0].riResultPk,
-                        "valueType": "riCriteria"
+                        "value":       selectedRowsData[0].critCode,
+                        "valueSn":     selectedRowsData[0].riResultPk,
+                        "valueType":   "riCriteria",
+                        "modLinkFrom": "RI_RESULT",
+                        "module":      "RI"
                     };
                     this.validationData = selectedRowsData[0];
                     this.checkSkillValidation(params);
@@ -1120,9 +1130,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 if (this.getInspStatus() != 'W' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                                     // Begin newly added code
                                     let params = {
-                                        "value":     selectedRowsData[0].critCode,
-                                        "valueSn":   selectedRowsData[0].riResultPk,
-                                        "valueType": "riCriteria"
+                                        "value":       selectedRowsData[0].critCode,
+                                        "valueSn":     selectedRowsData[0].riResultPk,
+                                        "valueType":   "riCriteria",
+                                        "modLinkFrom": "RI_RESULT",
+                                        "module":      "RI"
                                     };
                                     this.validationData = selectedRowsData[0];
                                     this.checkSkillValidation(params);
@@ -2965,7 +2977,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     openAssetNumberFindForm() {
-        if (!this.toolNumEntry.toolBeingValidated) {
+        if (!this.toolNumEntry.toolBeingValidated && !this.fieldReadOnly) {
             this.findFormLoaded.tipassetnumberfindform = true;
             this.timeout(() => {
                 angular.element('#assetNumberQuery').modal('show');

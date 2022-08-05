@@ -1,4 +1,4 @@
-// LINT_TAG 468FA85F62F27924C66FEA37B0FCD7AF5CB4453E568A51D9A8C6BC2D0B31BE8
+// LINT_TAG 5244D26B16A40E994F12BEF66E596BD0FB3D38ED370BD36F2584FDF0A4664A6E
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -228,9 +228,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.selectedRowIndex = 0;
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                         let params = {
-                            "value":     this.selectedCriteria.critCode,
-                            "valueSn":   this.selectedCriteria.gtCalResultPk,
-                            "valueType": "gtCriteria"
+                            "value":       this.selectedCriteria.critCode,
+                            "valueSn":     this.selectedCriteria.gtCalResultPk,
+                            "valueType":   "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module":      "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -255,9 +257,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             this.loadInspectionData();
                             if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                                 let params = {
-                                    "value":     this.selectedCriteria.critCode,
-                                    "valueSn":   this.selectedCriteria.gtCalResultPk,
-                                    "valueType": "gtCriteria"
+                                    "value":       this.selectedCriteria.critCode,
+                                    "valueSn":     this.selectedCriteria.gtCalResultPk,
+                                    "valueType":   "gtCriteria",
+                                    "modLinkFrom": "GT_CAL_RESULT",
+                                    "module":      "GT"
                                 };
                                 this.validationData = this.selectedCriteria;
                                 this.checkSkillValidation(params);
@@ -272,9 +276,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.loadInspectionData();
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                         let params = {
-                            "value":     this.selectedCriteria.critCode,
-                            "valueSn":   this.selectedCriteria.gtCalResultPk,
-                            "valueType": "gtCriteria"
+                            "value":       this.selectedCriteria.critCode,
+                            "valueSn":     this.selectedCriteria.gtCalResultPk,
+                            "valueType":   "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module":      "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -395,9 +401,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 }
                                 if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                     let params = {
-                                        "value":     e.row.data.critCode,
-                                        "valueSn":   e.row.data.gtCalResultPk,
-                                        "valueType": "gtCriteria"
+                                        "value":       e.row.data.critCode,
+                                        "valueSn":     e.row.data.gtCalResultPk,
+                                        "valueType":   "gtCriteria",
+                                        "modLinkFrom": "GT_CAL_RESULT",
+                                        "module":      "GT"
                                     };
                                     self.validationData = e.row.data;
                                     self.checkSkillValidation(params);
@@ -408,6 +416,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                                 let measureValue = args.event.target.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
                                 e.setValue(measureValue);
                                 e.component.saveEditData().done(() => {
                                     let index = e.component.getRowIndexByKey(e.row.key);
@@ -515,9 +525,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         } else {
                             if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                 let params = {
-                                    "value":     e.row.data.critCode,
-                                    "valueSn":   e.row.data.gtCalResultPk,
-                                    "valueType": "gtCriteria"
+                                    "value":       e.row.data.critCode,
+                                    "valueSn":     e.row.data.gtCalResultPk,
+                                    "valueType":   "gtCriteria",
+                                    "modLinkFrom": "GT_CAL_RESULT",
+                                    "module":      "GT"
                                 };
                                 self.validationData = e.row.data;
                                 self.checkSkillValidation(params);

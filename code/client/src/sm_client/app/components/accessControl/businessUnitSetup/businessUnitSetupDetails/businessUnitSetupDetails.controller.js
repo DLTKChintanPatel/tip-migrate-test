@@ -1,4 +1,4 @@
-// LINT_TAG 29EE55070C5E11A5A6172391CC1D0834BC39AC348480432E6633210DFF9ECF7D
+// LINT_TAG AB0E9287F995EADC14B3F137C7F57FB8568817E241C0AEF703DD7703344D324B
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -27,6 +27,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.agentServersToRemove = [];
         this.initAttachmentBars();
         this.loadAllTimeZoneList();
         this.loadData();
@@ -246,6 +247,36 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             timezoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
         }
         this.domain.currentBuRecord.timeZoneInfo = this.domain.allTimeZoneList.find(timezone => timezone.zoneId === timezoneId);
+    }
+
+    refreshServer() {
+        this.dataService.refreshAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.domain.agentServers = data.data.agentServers;
+                this.domain.agentServers.sort();
+            }
+        });
+    }
+
+    removeServers() {
+        let params = {
+            "agentServers": this.agentServersToRemove
+        };
+
+        this.dataService.removeAgentServers(params).then(data => {
+            if (data.data.agentServers) {
+                this.domain.agentServers = data.data.agentServers;
+                this.domain.agentServers.sort();
+            }
+        });
+    }
+
+    selectAllServers() {
+        this.agentServersToRemove = this.domain.agentServers;
+    }
+
+    clearSelectedServers() {
+        this.agentServersToRemove = [];
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7CF799517C5E8571F8550BB3C224BEB52B5D245D36B16EDB0C1650B21A72B3C2
+// LINT_TAG C93F7AE89FA0966D5A3B341A7D605BC0ED4BB504AEDA8D2536293F154702AD35
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -467,9 +467,11 @@ class IpInspectInspectController extends IpInspectController {
                             e1.component.open();
                             if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                                 let params = {
-                                    "value":     e.row.data.critCode,
-                                    "valueSn":   e.row.data.pk,
-                                    "valueType": "ipCriteria"
+                                    "value":       e.row.data.critCode,
+                                    "valueSn":     e.row.data.pk,
+                                    "valueType":   "ipCriteria",
+                                    "modLinkFrom": "IP_RESULT",
+                                    "module":      "IP"
                                 };
                                 this.validationData = e.row.data;
                                 self.checkSkillValidation(params);
@@ -686,9 +688,11 @@ class IpInspectInspectController extends IpInspectController {
                     } else {
                         if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                             let params = {
-                                "value":     e.row.data.critCode,
-                                "valueSn":   e.row.data.pk,
-                                "valueType": "ipCriteria"
+                                "value":       e.row.data.critCode,
+                                "valueSn":     e.row.data.pk,
+                                "valueType":   "ipCriteria",
+                                "modLinkFrom": "IP_RESULT",
+                                "module":      "IP"
                             };
                             self.validationData = e.row.data;
                             self.checkSkillValidation(params);
@@ -751,9 +755,11 @@ class IpInspectInspectController extends IpInspectController {
                     if (!self.hasTriedValidation(e.data.critCode, e.data.pk)) {
                         if (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                             let params = {
-                                "value":     e.data.critCode,
-                                "valueSn":   e.data.pk,
-                                "valueType": "ipCriteria"
+                                "value":       e.data.critCode,
+                                "valueSn":     e.data.pk,
+                                "valueType":   "ipCriteria",
+                                "modLinkFrom": "IP_RESULT",
+                                "module":      "IP"
                             };
                             this.validationData = e.data;
                             self.checkSkillValidation(params);
@@ -810,9 +816,11 @@ class IpInspectInspectController extends IpInspectController {
 
                 if (!this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].pk) && !this.isReload && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                     let params = {
-                        "value":     selectedRowsData[0].critCode,
-                        "valueSn":   selectedRowsData[0].pk,
-                        "valueType": "ipCriteria"
+                        "value":       selectedRowsData[0].critCode,
+                        "valueSn":     selectedRowsData[0].pk,
+                        "valueType":   "ipCriteria",
+                        "modLinkFrom": "IP_RESULT",
+                        "module":      "IP"
                     };
                     this.validationData = selectedRowsData[0];
                     this.checkSkillValidation(params);
@@ -845,9 +853,11 @@ class IpInspectInspectController extends IpInspectController {
                             if (!this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].pk) && !this.isReload && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                                 // Begin newly added code
                                 let params = {
-                                    "value":     selectedRowsData[0].critCode,
-                                    "valueSn":   selectedRowsData[0].pk,
-                                    "valueType": "ipCriteria"
+                                    "value":       selectedRowsData[0].critCode,
+                                    "valueSn":     selectedRowsData[0].pk,
+                                    "valueType":   "ipCriteria",
+                                    "modLinkFrom": "IP_RESULT",
+                                    "module":      "IP"
                                 };
                                 this.validationData = selectedRowsData[0];
                                 this.checkSkillValidation(params);
@@ -2096,7 +2106,7 @@ class IpInspectInspectController extends IpInspectController {
                 "ipCrit":              [],
                 "serialNumbers":       this.inspectionData.serialList,
                 "inspBy":              this.inspectionData.ipRec.inspBy,
-                "isUpdatingOperation": true,
+                "isUpdatingOperation": true
             };
             let findingPopulatedWithoutAction = false;
 

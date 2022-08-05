@@ -1,4 +1,4 @@
-// LINT_TAG 906C2F08D408B24C823BC55C12B47B6CFD7061A7AAA9D6F099E772BF09AF6485
+// LINT_TAG 855FA4117F0CCBA71D325FD308C215D16C95EF1D13C1BB061A43E4CDEC3FAE32
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2622,7 +2622,7 @@ class IpInspectController extends ComponentController {
                         }
                     }
                 });
-            } 
+            }
         }
         //$('#operationCode').focus();
     }
@@ -3209,7 +3209,7 @@ class IpInspectController extends ComponentController {
                 }
             } else {
                 if (qtySum > this.newRec.lotQty) {
-                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS').replace('%1%', qtySum).replace('%2%', this.newRec.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }

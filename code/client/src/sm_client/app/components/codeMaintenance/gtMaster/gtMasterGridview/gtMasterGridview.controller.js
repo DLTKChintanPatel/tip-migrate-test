@@ -1,4 +1,4 @@
-// LINT_TAG 25B311BED7156862CA44F3338DF6A55C6D5C5AE912D4906C4CA6D48251AB9484
+// LINT_TAG 7A9E3FE7379EAB63755F6C6E9AA1AC36C2F55916C74C2F088BC613AFA2B648B2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -70,7 +70,9 @@ class GTMasterGridViewController extends GTMasterController {
             "paginate": false
         });
 
-        if ($stateParams.refreshData) {
+        let shouldReloadData = this.domain.lastQuery && !this.$state.previousState.name.includes("app.gtmaster");
+
+        if ($stateParams.refreshData || shouldReloadData) {
             this.domain.queryArg.autoLoad = false;
             this.loadGTMasterData(this.domain.lastQuery);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG C5719B8C3488C455E630BCA98FAD4DE6EC2BB1D0612FCE6354D219713302DB1D
+// LINT_TAG 16184C4AE778DA539D3B0D45E955A1750F72A1FEDC6FCC4AF30DE029A7AF4C57
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,56 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     dataService.directoryHandle = dataService.directoryHandle || null;
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
+    $log.info("$timeout component", $timeout);
+    if (!$scope.vari && !thisScope.dataService.returnLanguage()) {
+        let hasLangObj = thisScope.dataService.getUser() ? thisScope.dataService.getUser().getUserData().hasLangObj : false;
+        if (!hasLangObj || (!thisScope.dataService.getUser() && !thisScope.hasLanguageLoadedForUnAuthenticated)) {
+            let loginId = thisScope.dataService.getUser() ? thisScope.dataService.getUser().getUserData().loginId : null;
+            let loginIdObj = { "loginId": loginId, "authenticated": !!thisScope.dataService.getUser() };
+            thisScope.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
+                let tempLData = null;
+                let availablelanguages = result.data.langList;
+                let selectedLanguage = null;
+                for (var i = 0; i < result.data.langList.length; i++) {
+                    if (result.data.langList[i].isEnabled == true) {
+                        selectedLanguage = result.data.langList[i].langLocale;
+                    }
+                }
+                if (!selectedLanguage) {
+                    selectedLanguage = 'en_US';
+                }
+                let langObj = {
+                    "language": selectedLanguage
+                };
+                thisScope.locale = selectedLanguage;
+                tempLData = { "workorder": [], "language": selectedLanguage };
+                thisScope.dataService.getLanguage(langObj).then(resultLang => {
+                    thisScope.language = resultLang.data;
+                    thisScope.dataService.setLanguage(thisScope.language); //alert("usersvc",this.language);
+                    if (thisScope.dataService.getUser()) {
+                        thisScope.dataService.getUser().getUserData().hasLangObj = true;
+                    } else {
+                        thisScope.hasLanguageLoadedForUnAuthenticated = true;
+                    }
+                    thisScope.vari = thisScope.dataService.returnLanguage();
+                    this.waitForLanguage($timeout, 1);
+                });
+                //this.dataService.setMRUToDataService(tempLData);
+            });
+        } else {
+            thisScope.vari = thisScope.dataService.returnLanguage();
+        }
+    }
+
+    this.waitForLanguage = function ($timeout, loop) {
+        $log.info("waitForLanguage", loop);
+        if (!thisScope.dataService.returnLanguage() && loop < 20) {
+            $timeout(() => {
+                this.waitForLanguage($timeout, ++loop);
+            }, 100);
+        }
+    };
+
     if (dataService.getUser()) {
         thisScope.userData =  dataService.getUser().getUserData();
         thisScope.businessUnitObj = thisScope.userData.businessUnitObj;

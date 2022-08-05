@@ -1,4 +1,4 @@
-// LINT_TAG 198A0292129686364DE46C324B686011452A66665E5F5FF0F52EE1B8C6E2AD7E
+// LINT_TAG F01089B3F85F24BB0957CB177ADFC5E5F341C8DC80D64F31FCD6CF2053D81F5B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -234,7 +234,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                 }
             }
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-                this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }

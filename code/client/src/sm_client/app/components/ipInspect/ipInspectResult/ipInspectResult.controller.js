@@ -1,4 +1,4 @@
-// LINT_TAG A745491144F5E89CA7D99D3E1CBF10DB949020FBB01414032F456F9FCC318A2A
+// LINT_TAG 8DA0811457C200943615015BCD519EE819E8ED9BE4A356948D066EEFA59570DD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1265,18 +1265,25 @@ class IpInspectResultController extends IpInspectController {
                 } else {
                     if ( data.ncList && data.ncList.length > 0 ) {
                         let ncsnList = [];
+                        let serialList = [];
                         for ( let i = 0 ; i < data.ncList.length ; i++ ) {
                             if (data.ncList[i].ncStatus != "CLS") {
                                 ncsnList.push( data.ncList[i].ncsn );
                                 //TODO message indicates serial numbers, but we don't have them in this result set
                             }
                         }
+                        for (let i = 0 ; i < data.serialMasterList.length ; i++ ) {
+                            serialList.push(data.serialMasterList[i].sn);
+                        }
+                        serialList = serialList.filter( function( item, index, inputArray ) {
+                            return inputArray.indexOf(item) == index;
+                        });
                         if (this.domain.locus == "SFE" && this.domain.externalDomain.currentOperationInfo.operation.allowProWOpennc == 'F' && ncsnList.length > 0) {
                             this.checkSerialsForNcHoldStatus(ncsnList);
                         } else {
                             if (ncsnList.length > 0) {
                                 if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
-                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
+                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList ).replace( "%2%", serialList );
                                     this.modalContinue = () => {
                                         this.modalContinue = () => null;
                                         this.modalNo = () => null;
@@ -1284,7 +1291,7 @@ class IpInspectResultController extends IpInspectController {
                                     };
                                     angular.element( '#warningMessageYesNo' ).modal( 'show' );
                                 } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
+                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList ).replace( "%2%", serialList );
                                     angular.element( '#ipWarningMessageResult' ).modal( 'show' );
                                 } else {
                                     this.inspectionCompletion();
