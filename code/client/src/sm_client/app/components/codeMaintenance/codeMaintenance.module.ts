@@ -104,6 +104,7 @@ import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
 import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
 import { GtAssetsCurrentlyInUseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
+import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertificationLetter.module";
 
 
 @NgModule({
@@ -213,6 +214,7 @@ import { GtAssetsCurrentlyInUseModule } from "./gtAssetsCurrentlyInUse/gtAssetsC
  LocationCodeModule,
  CommodityCodeModule,
     GtAssetsCurrentlyInUseModule,
+    GtCertificationLetterModule,
   ],
   entryComponents: []
 })

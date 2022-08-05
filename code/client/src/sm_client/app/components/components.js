@@ -105,7 +105,7 @@ import './codeMaintenance/programToNotificationRelation/programToNotificationRel
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtPMSchedule/gtPMSchedule';
-import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
+//import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 import './codeMaintenance/gtInactiveTools/gtInactiveTools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
@@ -285,7 +285,7 @@ export default angular.module('app.components', [
     'app.assetinventory',
     'app.assetrepair',
     'app.gtpmschedule',
-    'app.gtcertificationletter',
+    //'app.gtcertificationletter',
     'app.gtcalibrationschedule',
     'app.gtinactivetools',
     'app.gtoverdueassets',

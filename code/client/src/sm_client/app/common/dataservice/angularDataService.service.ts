@@ -897,6 +897,8 @@ import { ApqTypeTaskPlanTempRelUpdateSaveRequestDTO } from "./dto/apqTypeTaskPla
 import { ApqTypeTaskPlanTempRelUpdateSaveResponseDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveResponseDTO.model";
 import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.model';
 import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
+import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
+import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3674,6 +3676,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
         return this.doPut<SupplierSiteCodesResponseDTO>('testInspect/getSupplierSiteCodes', params, false);
+    }
+
+    getCalRecord(params: GetCalRecordRequestDTO) {
+        return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
     }
 }
 
