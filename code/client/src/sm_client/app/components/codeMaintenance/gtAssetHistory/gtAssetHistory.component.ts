@@ -22,6 +22,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { GtAssetHistoryDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetHistoryDTO.model';
+import lodash from 'lodash';
 
 @Component({
 	selector: 'gt-asset-history',
@@ -292,8 +293,8 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
             "location":        this.record.location || "",
             "workOrder":       this.record.workOrder || "",
             "project":         this.record.project || "",
-            "checkedInBy":     this.record.checkedInBy.toLowerCase() || "",
-            "checkedOutBy":    this.record.checkedOutBy.toLowerCase() || "",
+            "checkedInBy":     lodash.toUpper(this.record.checkedInBy) || "",
+            "checkedOutBy":    lodash.toUpper(this.record.checkedOutBy) || "",
             "shipperNumber":   this.record.shipperNumber || "",
             "dateShipperFrom": this.record.dateShipperFrom || "",
             "dateShipperTo":   this.record.dateShipperTo || "",
