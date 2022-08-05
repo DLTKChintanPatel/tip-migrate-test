@@ -915,6 +915,10 @@ import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestD
 import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
 import { ApqActionHistoryListResponseDTO } from './dto/apqActionHistoryListResponseDTO.model';
 import { ApqActionHistoryListRequestDTO } from './dto/apqActionHistoryListRequestDTO.model';
+import { GTaskPlanTemplateListResponseDTO } from './dto/gTaskPlanTemplateListResponseDTO.model';
+import { GTaskPlanTemplateLowerListResponseDTO } from './dto/gTaskPlanTemplateLowerListResponseDTO.model';
+import { GTaskPlanTemplateUpperRequestDTO } from './dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { GTaskPlanTemplateUpperResponseDTO } from './dto/gTaskPlanTemplateUpperResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3733,6 +3737,22 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getApqActionHistoryList(params: ApqActionHistoryListRequestDTO) {
         return this.doPut<ApqActionHistoryListResponseDTO>('apq/getApqActionHistoryList', params);
+    }
+
+    saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
+        return this.doPut<GTaskPlanTemplateUpperResponseDTO>('g/saveOrUpdateGTaskPlanTemplateUpper', params);
+    }
+
+    getGTaskPlanTemplateLowerList(params: GTaskPlanTemplateUpperRequestDTO) {
+        return this.doPut<GTaskPlanTemplateLowerListResponseDTO>('g/getGTaskPlanTemplateLowerList', params);
+    }
+
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params: GTaskPlanTemplateLowerListResponseDTO) {
+        return this.doPut<GTaskPlanTemplateLowerListResponseDTO>('g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList', params);
+    }
+
+    getGTaskPlanTemplateUpperList(params: GTaskPlanTemplateUpperRequestDTO) {
+        return this.doPut<GTaskPlanTemplateListResponseDTO>('g/getGTaskPlanTemplateUpperList', params);
     }
 }
 

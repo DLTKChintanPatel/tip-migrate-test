@@ -1,0 +1,194 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+        <div class="row">
+            <div class="col-sm-6 col-md-2 col-lg-2">
+                <label>{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+            </div>
+            <div class="col-sm-6 col-md-3 col-lg-3">
+                <input id="templateName" type="text" class="form-control" [(ngModel)]="record.templateName" [disabled]="!domain.isNewRecord() || relationDataEdited" capitalize="true" name="none" autocomplete="off"
+                maxlength="30" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:0')" />
+            </div>
+            <div class="col-sm-6 col-md-1 col-lg-1">
+                <label>{{vari[0].REVISED_BY}}</label>
+            </div>
+            <div class="col-sm-6 col-md-2 col-lg-2">
+                <input type="text" class="form-control" [ngModel]="record.whoModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:1')" >
+            </div>
+            <div class="col-sm-6 col-md-1 col-lg-1">
+                <label>{{vari[0].DATE_REVISED}}</label>
+            </div>
+            <div class="col-sm-6 col-md-2 col-lg-2">
+                <input type="text" class="form-control" [ngModel]="record.dateModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:2')" >
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3 col-md-2 col-lg-2">
+                <label>{{vari[0].DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9 col-md-6 col-lg-6">
+                <input type="text" class="form-control" [disabled]="readOnly || relationDataEdited" [(ngModel)]="record.templateDesc" name="none" autocomplete="off"
+                (ngModelChange)="descriptionChanged()" maxlength="80" 
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:3')" />
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-4">
+                <div *ngIf="domain.fromModule == 'DM'">
+                    <dx-check-box [disabled]="readOnly" (onValueChanged)="checkBoxToggled($event)" id="appliesToDmViewer" name="appliesToDmViewer" [text]="vari[0].APPLIES_TO_DM" tipTrueFalseValue trueValue="T" falseValue="F"
+                    class="dx-check-box-font-fix" [(value)]="record.appliesToDM" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:4')" ></dx-check-box>
+                </div>
+                <div *ngIf="domain.fromModule == 'APQ'">
+                    <dx-check-box [disabled]="readOnly" (onValueChanged)="checkBoxToggled($event)" id="appliesToAPQViewer" name="appliesToAPQViewer" [text]="vari[0].APPLIES_TO_APQ" tipTrueFalseValue trueValue="T" falseValue="F"
+                    class="dx-check-box-font-fix" [(value)]="record.appliesToAPQ" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:5')" ></dx-check-box>
+                </div>
+                <div *ngIf="domain.fromModule == 'CM'">
+                    <dx-check-box [disabled]="readOnly" (onValueChanged)="checkBoxToggled($event)" id="appliesToCmViewer" name="appliesToAPQViewer" [text]="vari[0].APPLIES_TO_CM" tipTrueFalseValue trueValue="T" falseValue="F"
+                    class="dx-check-box-font-fix" [(value)]="record.appliesToCM"></dx-check-box>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || relationDataEdited || domain.isRecordEdited()" (click)="openTaskCodeFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                        <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                        <i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                        <i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                        <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" [disabled]="disabledCreateRelation()" (click)="addRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="disabledDeleteRelation()" (click)="deleteRelationConfirm()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" [disabled]="disableSaveRelation()" (click)="saveRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="disableSaveRelation()" (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="dmTaskPlanTemplateLowerGridContainer"
+                    [gridConfig]="dmTaskPlanTemplateLowerGridConfig"
+                    [results]="dmTaskPlanTemplateRelationGridData"
+                    [stateGenericName]="dmTaskPlanTemplateLowerGridGenericName"
+                    [gridHelper]="dmTaskPlanTemplateLowerGridHelper"
+                    [templates]="[
+                        {templateName: 'taskCodeViewTemplate', template: taskCodeViewTemplate},
+                        {templateName: 'taskCodeEditTemplate', template: taskCodeEditTemplate},
+                        {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
+                        {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
+                        {templateName: 'taskCompletionTemplate', template: taskCompletionTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
+            </div>
+        </div>
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vari[0].TASK_INSTRUCTIONS}}</legend>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+                    <dx-html-editor #instructionHtmlEditor [(value)]="memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.rstatus == 'I') || record.businessUnit != userData.businessUnit || this.domain.isRecordEdited()"></dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <tip-attachment-bar 
+                        #instructionAttachment
+                        [vari]="vari"
+                        [(settings)]="instructionAttachmentSettings"
+                        (saveAttachmentGrp)="instructionAttachmentSaveEvent($event)"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+        </fieldset>
+        <div class="fixed-footer-button apq-task-plan-footer text-right">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isResequenceReadOnly()"
+                    (click)="clickResequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>
+
+<ng-template #taskCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openTaskCodeFindForm(options.rowIndex, $event)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #taskCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.taskCode" [maxLength]="8" (onValueChanged)="onTaskCodeValueChanged($event)" >
+        </dx-text-box>
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openTaskCodeFindForm(options.rowIndex, $event)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #assignToViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openAssignToFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #assignToEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.assignTo" [ngClass]="{'readOnly': selectedRelation.header != 'F' && domain.fromModule != 'CM'}" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event)" >
+        </dx-text-box>
+        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && (selectedRelation.header == 'F' || domain.fromModule == 'CM') && !this.domain.isRecordEdited()"
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openAssignToFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #taskCompletionTemplate let-options="options">
+    <div class="">
+        <dx-radio-group [items]="[vari[0]['PRE_APPROVAL'],  vari[0]['POST_APPROVAL']]" [value]="selectedRelation?.taskCompletion == 'T' ? vari[0]['POST_APPROVAL'] :  vari[0]['PRE_APPROVAL']" [disabled]="true" layout="horizontal"></dx-radio-group>
+    </div>
+</ng-template>
+
+<tip-dm-task-code-find-form [lang]="vari[0]" (onOkClicked)="dmTaskCodeGridClickOK($event)"></tip-dm-task-code-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="domain.fromModule" [parentScope]="this" (onReassign)="reassignCmntOkClick($event)"></tip-reassignee-find-form>
+
+<!-- CM Delete Warning -->
+<div class="modal" id="dmWarningMemo" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                {{vari[0].UPDATE_MEMO_TEXT}}
+            </div>
+            <div class="modal-body text-center">
+                <h3 class="text-center">
+                    {{vari[0].TASK_INSTRUCTIONS}}
+                </h3>
+                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_TASK_INSTRUCTION}}
+            </div>
+            <div class="modal-footer text-center">
+                <button type="button" class="btn btn-primary" (click)="replaceOrAppendText(false)">{{vari[0].REPLACE}}</button>
+                <button type="button" class="btn btn-primary" (click)="replaceOrAppendText(true)">{{vari[0].APPEND}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

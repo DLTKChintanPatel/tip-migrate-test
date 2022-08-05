@@ -52,6 +52,8 @@ import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministrati
 import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
+import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
+
 @NgModule({
   imports: [
     BrowserModule,
@@ -106,6 +108,7 @@ import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
+    DmTaskPlanTemplateModule,
   ],
   entryComponents: []
 })
