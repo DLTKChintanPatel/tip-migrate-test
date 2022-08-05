@@ -913,6 +913,8 @@ import { ApqApprovalsListResponseDTO } from './dto/apqApprovalsListResponseDTO.m
 import { ApqApprovalsListSaveRequestDTO } from './dto/apqApprovalsListSaveRequestDTO.model';
 import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestDTO.model';
 import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
+import { GtMasterRequestDTO } from './dto/gtMasterRequestDTO.model';
+import { GtMasterResponseDTO } from './dto/gtMasterResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3727,6 +3729,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     saveApprovalList(params: ApqApprovalsListSaveRequestDTO) {
         return this.doPut<ApqApprovalsListResponseDTO>('apq/saveApprovalList', params);
+    }
+
+    getGTMasterRecord(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>("gt/getGtMasterRecord", params);
     }
 
 }
