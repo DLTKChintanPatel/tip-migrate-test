@@ -21,6 +21,7 @@ import { ApqSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/datase
 import { ApqSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionListRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 export type ApqSubscriptionParentInfo = {
     siteCode?: any;
@@ -62,14 +63,15 @@ export class ApqSubscriptionComponent implements OnInit {
             this.apqSubscriptionGridConfig = this.getApqSubscriptionGridConfig();
         }
     }
-    findFormClickedRowIndex: number;
-    loginIdFindFormLoaded: boolean = false;
-    @ViewChild(LoginIdFindFormComponent) loginFindForm: LoginIdFindFormComponent;
+    loginFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
+        this.loginFindForm.componentSetter(e);
+    };
     loginIdRowIndex: any;
     loginIdRecords: any[];
     constructor(private apqSubscriptionService: ApqSubscriptionService,
         private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService,
-        private angularDataService: AngularDataService, private changeDetectorRef: ChangeDetectorRef) {
+        private angularDataService: AngularDataService) {
         this.apqSubscriptionGridContainer = this.enums.APQ_SUBSCRIPTION_GRID_CONTAINER;
         this.apqSubscriptionGridGenericName = this.enums.APQ_SUBSCRIPTION_GRID_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -329,12 +331,12 @@ export class ApqSubscriptionComponent implements OnInit {
 
     openLoginIdFindForm (rowIndex: number) {
         if (!this.apqSubscriptionModified || this.currentGridResults[rowIndex].apqSubscriptionRelationPk == this.apqSubscriptionModifiedRow.apqSubscriptionRelationPk) {
-            this.loginIdFindFormLoaded = true;
-            this.changeDetectorRef.detectChanges();
             this.loginIdRowIndex = rowIndex;
             let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-            this.loginFindForm.showFindForm(supplierRestObj, false)
-            
+            this.loginFindForm.loadComponent()
+                .then( component => {
+                    component.showFindForm(supplierRestObj, false)
+                })
         }
     }
 
