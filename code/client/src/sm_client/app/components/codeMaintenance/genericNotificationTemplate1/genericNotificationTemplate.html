@@ -19,7 +19,8 @@
                     style="padding-top:5px; padding-bottom:5px;line-height: 30px;"
                     class="form-group"
                     (click)="clickOnTemplate(template)"
-                    ng-repeat="template in templateList track by template.description">
+                    *ngFor="let template of templateList"                      
+                    >
                     <div class="row">
                             <div class="col-xs-12 col-md-12">
                                 {{template.description}}
@@ -55,6 +56,7 @@
                         <div class="col-md-5" style="padding-left: 0px">
                             <input type="text" maxlength="100" class="form-control"
                             [(ngModel)]="currentSelectedTemplate.description"
+                            [ngModelOptions]="{standalone: true}"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly || !newRecord"/>
                         </div>
                     </div>
@@ -63,11 +65,12 @@
                             <label>{{vari[0].FROM_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
-                            <input type="text" class="form-control"
+                            <input type="text" name="email" class="form-control"
                             [(ngModel)]="currentSelectedTemplate.fromEmail"
-                            (ngModelChange)="valueChanged()" [disabled]="readOnly" name="email" maxlength="100" pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
-                            <!-- <span style="color:Red" *ngIf="notificationTemplate.email.dirty&&notificationTemplate.email.error.pattern">Please Enter Valid Email</span>
-                            <span style="color:Red" *ngIf="notificationTemplate.email.error.required">Email Required</span> -->
+                            [ngModelOptions]="{standalone: true}"
+                            (ngModelChange)="valueChanged()" [disabled]="readOnly"  maxlength="100" pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
+                            <span style="color:Red" *ngIf="validateEmail()">Please Enter Valid Email</span>
+                            <!-- <span style="color:Red" *ngIf="notificationTemplate.email.error.required">Email Required</span> -->
                         </div>
                     </div>
                     <div class="row">
@@ -77,11 +80,11 @@
                         <div class="col-md-10" style="padding-left: 0px">
                             <input id="notificationTemplateSubject" maxlength="255" type="text" class="form-control" ng-focus="subjectFocused()"
                                 [(ngModel)]="currentSelectedTemplate.subject"
+                                [ngModelOptions]="{standalone: true}"
                                 (ngModelChange)="valueChanged()"
                                 [disabled]="readOnly" />
                         </div>
                     </div>
-                    <!-- <div id="templateEditorContainer" #templateEditorContainer class="margin-btn-rows" dx-html-editor="editorOptions"></div> -->
                     <dx-html-editor #templateEditorContainer
                     [(value)]="currentSelectedTemplate.content"
                     [readOnly]="readOnly"
@@ -92,7 +95,7 @@
                     <button type="button" class="btn btn-default pull-left" [disabled]="readOnly || newRecord"
                         (click)="copyTemplate()">{{vari[0].COPY}}</button>
                     <button type="button" class="btn btn-default pull-right" [disabled]="readOnly || !recordEdited" (click)="saveEditTemplate()" >{{vari[0].SAVE}}</button>
-                    <button type="button" class="btn btn-default pull-right" ng-mousedown="cancelEditTemplate()"
+                    <button type="button" class="btn btn-default pull-right" (mousedown)="cancelEditTemplate()"
                         >{{vari[0].CANCEL}}</button>
                 </div>
             </div>
@@ -109,8 +112,8 @@
             <div class="modal-body" >
                 <div class="row">
                     <div class="col-md-12">
-                        <select size="15" class="form-control" [(ngModel)]="selectedField"
-                            ng-options="field.displayKey as field.displayValue for field in insertFieldList">
+                        <select size="15" class="form-control" [(ngModel)]="selectedField">
+                            <option *ngFor="let field of insertFieldList" [ngValue]="field.displayKey">{{field.displayValue}}</option>
                         </select>
                     </div>
                 </div>

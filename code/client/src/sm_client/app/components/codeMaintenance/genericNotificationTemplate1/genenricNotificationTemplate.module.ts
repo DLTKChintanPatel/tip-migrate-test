@@ -1,6 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GenericNotificationTemplate } from "./genericNotificationTemplate.component";
@@ -14,6 +14,9 @@ import { GenericNotificationTemplate } from "./genericNotificationTemplate.compo
     DxHtmlEditorModule
   ],
   declarations: [ GenericNotificationTemplate ],
+  exports: [
+    GenericNotificationTemplate
+  ],
   entryComponents: []
 })
 class GenericNotificationTemplateModule { }

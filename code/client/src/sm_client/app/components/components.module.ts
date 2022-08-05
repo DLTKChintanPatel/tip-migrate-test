@@ -49,6 +49,7 @@ import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
+import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
 
 @NgModule({
   imports: [
@@ -101,6 +102,7 @@ import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingMo
     AmSpecificCriteriaModule,
     AmCommonCriteriaModule,
     ComplaintHandlingModule,
+    ChNotificationTemplateModule,
   ],
   entryComponents: []
 })

@@ -1,1 +1,3 @@
-<genericnotificationtemplate read-only="vm.viewOnly" module-type="vm.moduleType"></genericnotificationtemplate>
+<div *ngIf="isLoaded">
+    <generic-notification-template [readOnly]="viewOnly" [moduleType]="'CH'"></generic-notification-template>
+</div>

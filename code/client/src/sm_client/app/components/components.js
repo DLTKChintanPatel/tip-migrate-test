@@ -1,4 +1,4 @@
-// LINT_TAG 3090FD76B1907DBC2A2A5E41926C93E003EB010E3E85827576409BD5ED3E1F64
+// LINT_TAG 9C51A0A1BBE3AAD097C1CC6F19871CBF57F1885E29FA81D85B89A15637D6A205
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -155,7 +155,7 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
-import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
+// import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
@@ -344,7 +344,7 @@ export default angular.module('app.components', [
     // "app.fracas",
     ncNotificationTemplate.name,
     gtNotificationTemplate.name,
-    chNotificationTemplate.name,
+    // chNotificationTemplate.name,
     dmNotificationTemplate.name,
     caNotificationTemplate.name,
     amNotificationTemplate.name,

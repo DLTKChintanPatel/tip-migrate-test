@@ -1,7 +1,7 @@
-import { Component, ElementRef, Input, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
+import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash, { merge } from "lodash";
+import lodash from "lodash";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { GNotificationTemplate } from "src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model";
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
@@ -12,16 +12,16 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { GenericNotificationTemplateService } from "./genericNotificationTemplate.service";
+import { Properties } from "devextreme/ui/html_editor";
+import DxHtmlEditor from 'devextreme/ui/html_editor';
 
 const ELEMENT_TYPE = {
     "EDITOR":  'editor',
     "SUBJECT": 'subject',
 };
 
-
 interface ModGNotificationTemplate extends GNotificationTemplate {
     contentMtsn?: number;
-    email?: string;
 }
 
 @Component({
@@ -35,12 +35,12 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     currentSelectedTemplate: ModGNotificationTemplate;
     templateList: ModGNotificationTemplate[];
-    insertFieldList: any[];
+    insertFieldList: {displayKey: string , displayValue: string}[];
     recordEdited: boolean;
     newRecord: boolean;
     contentEdited: boolean;
-    editorOptions: any;
-    currentFocusElement: any;
+    editorOptions: Properties;
+    currentFocusElement: string;
     selectedField: string;
     template: ModGNotificationTemplate;
     notificationTemplate: ModGNotificationTemplate;
@@ -57,14 +57,18 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     ngOnInit(): void {
         super.onInit();
-        this.activate;
+        this.activate();
+    }
+
+    ngAfterViewInit() {
+        this.setEditorConfig();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    clickOnTemplate(template) {
+    clickOnTemplate(template: ModGNotificationTemplate) {
         this.repaint();
         this.currentSelectedTemplate = lodash.cloneDeep(template);
     }
@@ -73,12 +77,11 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.templateList = this.templateList ? this.templateList : [];
         this.insertFieldList = this.genericNotificationTemplateService.getInsertFieldList(this.moduleType);
         this.currentSelectedTemplate = {};
+        this.template = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.contentEdited = false;
-        this.getNotificationTemplates().then(() => {
-            this.editorOptions = this.setEditorConfig();
-        });
+        this.getNotificationTemplates();
     }
 
     createNewTemplate() {
@@ -111,17 +114,18 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.contentEdited = true;
     }
 
-    validateEmail(email: string) {
+    validateEmail(): boolean {
+        let email: string = lodash.get(this.currentSelectedTemplate, 'fromEmail', "");
         const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        return re.test(String(email).toLowerCase());
+        return email.trim().length > 0  && !re.test(String(email).toLowerCase());
     }
 
-    validateAllFields() {
+    validateAllFields(): boolean {
         let response = true;
         if (isNullOrEmpty(this.currentSelectedTemplate.description)) {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_NOTIFICATION_DESCRIPTION'));
             response = false;
-        } else if (isNullOrEmpty(this.currentSelectedTemplate.fromEmail)) {
+        } else if (isNullOrEmpty(this.currentSelectedTemplate.fromEmail) || this.validateEmail()) {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
             response = false;
         }
@@ -131,7 +135,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     saveEditTemplate() {
         if (this.validateAllFields()) {
             this.saveTemplateInDb(this.currentSelectedTemplate)
-                .then((updatedTemplate: any) => {
+                .then((updatedTemplate: ModGNotificationTemplate) => {
                     if (this.newRecord) {
                         setTimeout(()=> {
                             this.templateList.push(updatedTemplate);
@@ -184,7 +188,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     }
 
     repaint() {
-        const instance = this.templateEditor.instance;
+        const instance : DxHtmlEditor = this.templateEditor.instance;
         instance.repaint();
     }
 
@@ -202,46 +206,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.newRecord = false;
         this.contentEdited = false;
         ($(this.editTemplateModal.nativeElement) as any).modal('hide');
-
     }
-
-    // getEditorConfig() {
-
-    //     let editorConfig = getDefaultHtmlEditorConfig();
-    //     const items : any[] = this.genericNotificationTemplateService.getToolBarItems();
-    //     items.push({
-    //         "widget":  "dxButton",
-    //         "options": {
-    //             "text":        this.vari[0].INSERT_FIELD,
-    //             "stylingMode": "outlined",
-    //             "onClick":     () => {
-    //                 // angular.element('#insertFieldModal').modal('show');
-    //             }
-    //         }
-    //     });
-    //     editorConfig.toolbar.items = items;
-    //     editorConfig.height = 350;
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         let quillInstance = instance.getQuillInstance();
-    //         quillInstance.on('text-change', function (delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 this.contentEdited = true;
-    //                 this.valueChanged();
-    //             }
-    //         });
-    //         angular.element(`#templateEditorContainer .dx-quill-container`).on('focusin', function () {
-    //             this.currentFocusElement = ELEMENT_TYPE.EDITOR;
-    //         });
-    //     };
-    //     editorConfig.width = '100%';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.currentSelectedTemplate.content',
-    //         "readOnly": 'vm.readOnly',
-    //         "disabled": 'vm.readOnly'
-    //     };
-    //     return editorConfig;
-    // }
 
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -258,7 +223,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
                 }
             }
         });
-    
+        editorConfig.toolbar.items = items;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -276,6 +241,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
             this.currentFocusElement = ELEMENT_TYPE.EDITOR;
         }
 
+        this.editorOptions = editorConfig;
         setHtmlConfigToComponent(this.templateEditor, editorConfig);
     }
 
@@ -284,7 +250,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.currentFocusElement = ELEMENT_TYPE.SUBJECT;
     }
 
-    editTemplate(template) {
+    editTemplate(template: ModGNotificationTemplate) {
         this.currentSelectedTemplate = lodash.cloneDeep(template);
         this.selectedField = '';
         this.newRecord = false;
@@ -300,7 +266,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    triggerDeleteTemplate(template ) {
+    triggerDeleteTemplate(template: ModGNotificationTemplate) {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WISH_TO_DELETE_THIS_NOTIFICATION_TEMPLATE'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(pressedButton => {
             if (pressedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -322,7 +288,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         if (!template.gNotificationTemplatePk) {
             return Promise.resolve();
         } else {
-            let params = {
+            let params : SaveNotificationTemplateDTO = {
                 "template":     { ...template, "content": null },
                 "businessUnit": this.userData.businessUnit
             };

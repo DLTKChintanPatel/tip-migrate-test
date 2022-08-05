@@ -6,8 +6,6 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
 
 
-
-
 @Injectable({
     providedIn: 'root',
 })
