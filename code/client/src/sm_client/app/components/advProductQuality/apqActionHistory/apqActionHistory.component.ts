@@ -8,6 +8,7 @@ import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/datas
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -40,16 +41,10 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     findFormLoaded: {
         infoDrillDown?: boolean
     } = {};
-    infoDrillDown: TipInfoDrilldownComponent;
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     infoDrillDownAfterInit: Function;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        if(element && element != this.infoDrillDown) {
-            this.infoDrillDown = element;
-            if (this.infoDrillDownAfterInit) {
-                this.infoDrillDownAfterInit();
-                this.infoDrillDownAfterInit = null;
-            }
-        }
+        this.infoDrillDown.componentSetter(element);
     }
     constructor(public dataService: DataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
@@ -182,18 +177,15 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
         };
     }
 
-
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        if (this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDown.showInfoDrilldown(caption, {
-                drilldownType,
-                drilldownValue: drilldownValue,
-                businessUnit: this.userData.businessUnit
+        this.infoDrillDown.loadComponent()
+            .then(component => {
+                component.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
             });
-        } else {
-            this.findFormLoaded.infoDrillDown = true;
-            this.infoDrillDownAfterInit = () => this.viewInfoDrillDown(drilldownValue, caption, drilldownType);
-        }
     }
 
     setEditorConfig() {

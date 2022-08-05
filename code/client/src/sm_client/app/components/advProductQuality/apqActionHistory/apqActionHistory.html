@@ -30,7 +30,6 @@
         </div>
         <div class="row">
             <div class="col-sm-12" style="padding-bottom: 25px">
-                <!-- <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div> -->
                 <dx-html-editor
                     [value]="currentActionHistoryComments"
                     [readOnly]="true"
@@ -57,4 +56,4 @@
     </div>
 </ng-template>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
