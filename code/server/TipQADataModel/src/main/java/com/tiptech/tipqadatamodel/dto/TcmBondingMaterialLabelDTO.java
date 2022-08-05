@@ -1,4 +1,4 @@
-// LINT_TAG 35A213296E4DD65ED041962DC3B87012ECCA38C27BDADDA7E0A757E514C5FE5E
+// LINT_TAG 9DE91D8C0C1C73219C568B135D7095FEE5D9BEE3C1EC40F82AD6D15217D41632
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -48,6 +48,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private String concatenatedSupplierSiteCode;
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date expirationTime;
+    private String workOrder;
 
     public TcmBondingMaterialLabelDTO() {
     }
@@ -73,5 +74,6 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.preReleaseNumber = (String) element[i++];
         this.remainingRoomMinutes = (BigDecimal) element[i++];
+        this.workOrder = (String) element[i++];
     }
 }

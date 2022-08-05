@@ -1,4 +1,4 @@
-// LINT_TAG 84F561FE332AA1B7FEE569A91F32EDE45B3E7ADD074634C2572E410C216F51D3
+// LINT_TAG 8A7E1BAC7E8A32B3D931BE8718815AA083D03EA75E23014B8AB2C267BD011011
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             }
         }
         sql.append("    AND VS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
+        sql.append("    AND VS.R_STATUS = 'A' ");
         sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP VRS ");
         sql.append("    ON VRS.SUPPLIER = V.V_NUMBER ");
         if ("supplier".equals(request.getReportOption())) {
@@ -112,7 +113,9 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             sql.append("    AND VRS.SITE_CODE = VS.SITE_CODE ");
         }
         sql.append("    AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
+        sql.append("    AND VRS.R_STATUS = 'A' ");
         sql.append(" WHERE V.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append("    and V.R_STATUS = 'A' ");
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
             sql.append("    and V.V_NUMBER = :SUPPLIER ");
         }

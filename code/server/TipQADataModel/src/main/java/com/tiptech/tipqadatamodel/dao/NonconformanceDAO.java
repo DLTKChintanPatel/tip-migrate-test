@@ -1,4 +1,4 @@
-// LINT_TAG 183803D6AEFFF49F76A6FBAF9314030A20D709E4508540727CFEBFF01CDC9323
+// LINT_TAG D123E0F90C1AD6EBA9E8F0759FC0BAD8782D82C40E643C47A8CC0AD1FB00431B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2042,7 +2042,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP, ");
         sql.append(" HOLD_STATUS, DATE_MODIFIED)");
         sql.append(" VALUES (:MODULE_CODE, :QA_ORDER_NUMBER, :NCSN, :NC_SUMMARY, ");
-        if (outboundType != null) {
+        if ("N".equals(outboundType)) {
             sql.append("0,0,0,:QTY_MRB,0,");
         } else {
             sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
@@ -2067,7 +2067,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCSN", aNonconformance.getNcsn());
         query.setParameter("NC_SUMMARY", aNonconformance.getNcSummary());
-        if (outboundType != null) {
+        if ("N".equals(outboundType)) {
             query.setParameter("QTY_MRB", aNonconformance.getNcQtyNc());
         }
         Date currentDate = dateUtils.getCurrentUTCDate();
@@ -6390,6 +6390,47 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setSn((String) item[3]);
             dto.setNcDateCreat((Date) item[4]);
 
+            response.add(dto);
+        }
+        return response;
+    }
+
+    public List<NcSerialList> getNcSerialList(List<String> busUnitList, String partNumber, String serialNumber){
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT \n");
+        sql.append("NONCONFORM.NCSN, \n");
+        sql.append("NONCONFORM.NC_PN, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NC_SERIAL_MASTER.SN, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT IN :busUnitList \n");
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        }
+        sql.append("AND (NC_SERIAL_MASTER.SN = :serialNumber) \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("busUnitList", busUnitList);
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        query.setParameter("serialNumber", serialNumber);
+        List<Object[]> queryResponse = query.list();
+        List<NcSerialList> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            NcSerialList dto = new NcSerialList();
+            dto.setNcsn(((Number) item[0]).longValue());
+            dto.setNcPn((String) item[1]);
+            dto.setNcStatus((String) item[2]);
+            dto.setSn((String) item[3]);
+            dto.setNcDateCreat((Date) item[4]);
             response.add(dto);
         }
         return response;

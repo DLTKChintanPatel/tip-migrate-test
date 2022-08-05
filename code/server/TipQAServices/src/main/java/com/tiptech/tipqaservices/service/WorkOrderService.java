@@ -1,4 +1,4 @@
-// LINT_TAG 295E55822247D7E53A1B198081023DAB80B8FEA07C5DB6B3D00E59AF66609A53
+// LINT_TAG 6E32F6817226992B686AE5E9F5C4857CBF2FFA8DDFD1E5D05E74B39A1BF4088B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2765,6 +2765,11 @@ public class WorkOrderService {
                         minStepSn, businessUnit);
                 custElementDataGetRequest.setrStatus("A");
                 CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsDataAll(custElementDataGetRequest);
+                for (SnCustomData snCustomData : customElementDataList.getCustomElementsData()) {
+                    if (snCustomData.getDateValue() != null) {
+                        timeZoneConvertService.convertTimeZoneForSnCustomData(snCustomData);
+                    }
+                }
 
                 CustomElementDTO timeLapseElement = elementInCustomElementList(customElementList.getElements(), "timeLapseEvent");
 

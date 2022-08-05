@@ -1,4 +1,4 @@
-// LINT_TAG EDBA726B6C5A791E4F36022658DBDED0374A9F287E36039C294EB8D5F833C82D
+// LINT_TAG B543E446D2B6B409F5F90ACBC829500A908C6CC522AB689B9FF928C35B6C3CC9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -36,6 +36,7 @@ public class ImMaterialAllocation {
     private Date matHandlingExpLifeDate;
     private Long remHandlingLifeMinCure;
     private Long transactionSn;
+    private String partNumber;
 
 
     public String getSuppressMatAllocToHost() {
@@ -202,5 +203,41 @@ public class ImMaterialAllocation {
 
     public void setTransactionSn(Long transactionSn) {
         this.transactionSn = transactionSn;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "ImMaterialAllocation{" +
+                "imMaterialAllocationPk=" + imMaterialAllocationPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", inventoryItemNumber='" + inventoryItemNumber + '\'' +
+                ", allocationStatus='" + allocationStatus + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", elementId=" + elementId +
+                ", isCured='" + isCured + '\'' +
+                ", cureLoginId='" + cureLoginId + '\'' +
+                ", dateCured=" + dateCured +
+                ", ovenAutoclave='" + ovenAutoclave + '\'' +
+                ", coolerExpirationDate=" + coolerExpirationDate +
+                ", remainingCoolerMinutes=" + remainingCoolerMinutes +
+                ", suppressMatAllocToHost='" + suppressMatAllocToHost + '\'' +
+                ", lifeLimitExpDate=" + lifeLimitExpDate +
+                ", snLowerLevelPk=" + snLowerLevelPk +
+                ", matHandlingExpLifeDate=" + matHandlingExpLifeDate +
+                ", remHandlingLifeMinCure=" + remHandlingLifeMinCure +
+                ", transactionSn=" + transactionSn +
+                '}';
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D3EE1A3809B584569A35BB8FA33D93F56264BAE1843CE4A81721A41237C1808B
+// LINT_TAG E936786DAA1644BF5322949122CECA1BD17B20A4AEBE3A28FCF90ABD176C76FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class RiFaiRequestDTO extends BaseDTO{
     private String hardCopy;
      private String businessUnit;
      private boolean includeMbu;
+     private boolean filterWithFirstRcptKeyRel = false;
 
     public String getPartNumber() {
         return partNumber;
@@ -200,6 +201,12 @@ public class RiFaiRequestDTO extends BaseDTO{
     public void setIncludeMbu(boolean includeMbu) {
         this.includeMbu = includeMbu;
     }
-    
-    
+
+    public boolean isFilterWithFirstRcptKeyRel() {
+        return filterWithFirstRcptKeyRel;
+    }
+
+    public void setFilterWithFirstRcptKeyRel(boolean filterWithFirstRcptKeyRel) {
+        this.filterWithFirstRcptKeyRel = filterWithFirstRcptKeyRel;
+    }
 }

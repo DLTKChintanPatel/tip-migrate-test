@@ -1,4 +1,4 @@
-// LINT_TAG 2BFC5CC928DC471B91CBC2EEC66C6F04CF215B4EC56E08A2590345BF8317F356
+// LINT_TAG 4D3FD34E1217D220F8B1305EABFC1FEF3B487641CE6EFA072F68CFEA5F7DB09D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -33,6 +33,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import static java.util.Objects.isNull;
 
 // processAutoSampling is the main function of this class
 
@@ -432,11 +434,14 @@ public class AutoSamplingDAO extends BaseDAO {
         Execute1916Samp(setupParameters);
 
         Date currentDate = dateUtils.getCurrentUTCDate();
-        riSetup.setAutoSampRunDate(currentDate);
-        saveOrUpdate(riSetup);
-
-        ipSetup.setAutoSampRunDate(currentDate);
-        saveOrUpdate(ipSetup);
+        if(!isNull(riSetup)) {
+            riSetup.setAutoSampRunDate(currentDate);
+            saveOrUpdate(riSetup);
+        }
+        if(!isNull(ipSetup)) {
+            ipSetup.setAutoSampRunDate(currentDate);
+            saveOrUpdate(ipSetup);
+        }
     }
     
     public GBusinessUnit getGBusinessUnit(String businessUnit) {

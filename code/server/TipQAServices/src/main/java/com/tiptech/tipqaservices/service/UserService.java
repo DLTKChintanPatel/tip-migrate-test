@@ -1,4 +1,4 @@
-// LINT_TAG 38DE1A779C515B1438B66D2668B60D9E2AFB73E5C0D324A888EF989F841C5C9E
+// LINT_TAG A4013C36AB36A0349A5F1453A91703040ECA3298CA15B554A515825D957125DD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -489,6 +489,9 @@ public class UserService {
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
 
+        // set SAML user flag
+        userLoginResponseDTO.setSamlUser(userLoginRequestDTO.isSamlUser());
+
         //Set Skill Level list
         List<GSkillsToEmp> skillToEmpList = getGSkillsToEmpList(userLoginResponseDTO.getLoginId(), userLoginResponseDTO.getBusinessUnit());
         userLoginResponseDTO.setEmpSkillLevel(getListOfSkill(skillToEmpList));
@@ -644,6 +647,7 @@ public class UserService {
         userInfo.setSiteCodesBySupplierNum(userLoginResponseDTO.getSupplierSiteCodeMap());
         userInfo.setReportHeaderImage(userLoginResponseDTO.getBusinessUnitObj().getReportHeaderImage());
         userInfo.setPrimarySecurityGroup(userLoginResponseDTO.getPrimarySecurityGroup());
+        userInfo.setSamlUser(userLoginResponseDTO.isSamlUser());
     }
 
     //mob: Added logout to remove GAudit for a loginId

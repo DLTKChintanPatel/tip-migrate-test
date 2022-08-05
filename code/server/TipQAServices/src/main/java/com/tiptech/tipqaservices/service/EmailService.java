@@ -1,4 +1,4 @@
-// LINT_TAG 537757A52CC5BA22397434684319F23B63DC427D3152D6C6D26748E41B48B366
+// LINT_TAG 75C6EE0942684570A46F164E0A5C6724E54B0407F67FCECE22F03B05DFB9975C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -342,17 +342,9 @@ public class EmailService {
         emailRecord.setRecipientType(recType);
         emailRecord.setMessageType(msgType);
         if (!StringHelper.isNullorEmpty(msgText)) {
-            if (msgText.length() > 255) {
-                emailRecord.setMessageText(msgText.substring(0, 255));
-                if (msgText.length() <= 510) {
-                    emailRecord.setMessageText2(msgText.substring(255, msgText.length()));
-                } else {
-                    emailRecord.setMessageText2(msgText.substring(255, 490) + " [Message Too Large]");
-                }
-            } else {
-                emailRecord.setMessageText(msgText);
-            }
+            emailRecord.setContent(msgText);
         }
+
         emailRecord.setRecipntEmailAddr(recipntEmail);
         emailRecord.setPrimaryLogins(primaryLogins);
         emailRecord.setCcLogins(ccLogins);
@@ -377,6 +369,9 @@ public class EmailService {
             baseReportDTO.setMessageType(msgType);
             response = writeEmailRecordForSmLetterDistribution(reportResponse, baseReportDTO);
             if(response) {
+                emailRecord.setrStatus("D");
+                emailRecord.setBothMessageText("Successfully Sent");
+                emailRecord.setSentDate(dateUtils.getCurrentUTCDate());
                 emailDAO.insertEmailMsg(session, emailRecord);
             }
         }
@@ -813,7 +808,7 @@ public class EmailService {
                 }
                 return false;
             }
+            return false;
         }
-        return true;
     }
 }

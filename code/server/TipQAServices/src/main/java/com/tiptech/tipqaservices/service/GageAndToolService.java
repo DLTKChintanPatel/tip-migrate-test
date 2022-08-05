@@ -1,4 +1,4 @@
-// LINT_TAG 5BE7838144BAACA8320FC2B1348095C30EAF9D7FF631CA80BE2E66A2AD5A9997
+// LINT_TAG 56A78E609264A2155525719FA3CA1B32F9520A4E2DCD496982FF6110AEE0DAE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4110,12 +4110,14 @@ public class GageAndToolService {
         if(!isNullorEmpty(updateCalRecord.getCritCode())){
         gtProcessDAO.saveGtCalResult(updateCalRecord);
 
-        for(gtToolCriteriaSaveDTO crit : toolCriteria){
-            if (!isNull(crit) && crit.isHasBeenOverridden()) {
-                long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
-                GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
-                gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
-                break;
+        if (!userInfo.isSamlUser()) {
+            for (gtToolCriteriaSaveDTO crit : toolCriteria) {
+                if (!isNull(crit) && crit.isHasBeenOverridden()) {
+                    long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
+                    GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
+                    gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
+                    break;
+                }
             }
         }
 
@@ -4325,7 +4327,7 @@ public class GageAndToolService {
         for(GtCommToCrit rel : comCritList) {
             logger.info("saveUpdateGtProcess: CritCode: "+rel.getCritCode());
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
-            if(comm != null && (("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
+            if(comm != null && ((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle())))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( comm, gtCriteriaDTO );
                 gtCriteriaDTO.setCritType("C");

@@ -1,4 +1,4 @@
-// LINT_TAG 4DB5E3E698CB93F040F99215B4F2AFBA41E008A25C0AF6097FDE6B47AB670F4D
+// LINT_TAG 14F05AB73CCD0D9E768826F411AE0D1377B79D2300774FFA296A7FABBBF43188
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
@@ -259,6 +259,7 @@ public class EmailSendingService implements Callable<Boolean> {
                                           Date currentDate, TEmailOptions emailOptions, String bodyText,
                                           String subject, String fromEmail) throws Exception {
 
+        boolean emailSentSuccessfully = false;
         try {
             Multipart multipart = getMultipartBodyContent(bytearray, title, bodyText);
             fromEmail = !isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName;
@@ -282,12 +283,12 @@ public class EmailSendingService implements Callable<Boolean> {
             //msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(emailRecipients, false));
             //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
             Transport.send(msg);
+            emailSentSuccessfully = true;
         } catch (Exception ex) {
-            throw ex;
+            logger.error(ex.getMessage(), ex);
+            emailSentSuccessfully = false;
         }
-
-
-        return true;
+        return emailSentSuccessfully;
     }
     
     private Multipart getMultipartBodyContent(byte[] byteArray, String title, String bodyText) throws Exception {

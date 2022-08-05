@@ -1,4 +1,4 @@
-// LINT_TAG A34120FDAFAD48311B2ECDC0483D2E78D5428F8CEEB063BADC3ECE8E2469F339
+// LINT_TAG 52F8CD5D6574D9495DEDB9C7EFDEA1FC6194CE9B25AD1656F21D281B40B6CAD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -460,8 +460,6 @@ public class InterfaceDAO {
         
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select AGENT_STATUS_PK, ");
-        sql.append("AGENT_SERVERS_PK, ");
-        sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
         sql.append("SERVICE_TYPE, ");
@@ -507,8 +505,6 @@ public class InterfaceDAO {
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select AGENT_STATUS_PK, ");
-        sql.append("AGENT_SERVERS_PK, ");
-        sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
         sql.append("SERVICE_TYPE, ");
@@ -563,7 +559,8 @@ public class InterfaceDAO {
                     "\tWHEN AGENT_STATUS = :Running THEN :Active \n" +
                     "END\n" +
                     "WHERE AGENT_STATUS IN(:RunOnce, :Running) " +
-                    "AND AGENT_SERVER = :serverName ");
+                    "AND AGENT_STATUS_PK IN ( select DISTINCT  STATUS.AGENT_STATUS_PK from G_AGENT_STATUS_V STATUS join G_BUSINESS_UNIT_EXT EXT_BU ON STATUS.BUSINESS_UNIT  = EXT_BU.BUSINESS_UNIT  and EXT_BU.BUSINESS_UNIT_REV =(\n" +
+                    " select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT INNER_EX where INNER_EX.BUSINESS_UNIT = STATUS.BUSINESS_UNIT ) and EXT_BU.AGENT_SERVER = :agentServer) \t");
 
             Session session = sessionFactory.getCurrentSession();
 
@@ -574,7 +571,8 @@ public class InterfaceDAO {
             query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
             query.setParameter("Stopped", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
             query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            query.setParameter("serverName", agentServer);
+            query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+            query.setParameter("agentServer", agentServer);
             query.executeUpdate();
 
         } catch(Exception e) {
@@ -589,8 +587,6 @@ public class InterfaceDAO {
         StringBuilder sql = new StringBuilder(1024);
         if ( mrpType != null && (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue()) || EnumTypes.MRP_TYPE.REPORTS.getValue().equals(mrpType.getValue()) )) {
             sql.append("select V.AGENT_STATUS_PK, ");
-            sql.append("V.AGENT_SERVERS_PK, ");
-            sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
             sql.append("V.SERVICE_TYPE, ");
@@ -606,11 +602,12 @@ public class InterfaceDAO {
             sql.append("V.REVISED_BY, ");
             sql.append("V.DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
-            sql.append(" WHERE AGENT_SERVER = :agentServer ");
+            sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
+            sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
+            sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
+            sql.append(" WHERE 1=1 ");
         } else if ( mrpType == null){
             sql.append("select V.AGENT_STATUS_PK, ");
-            sql.append("V.AGENT_SERVERS_PK, ");
-            sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
             sql.append("V.SERVICE_TYPE, ");
@@ -628,17 +625,18 @@ public class InterfaceDAO {
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
             sql.append(" from G_AGENT_STATUS_V V");
+            sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
+            sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
+            sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
             sql.append(" LEFT JOIN G_INTERFACE_PROFILE P");
             sql.append(" ON V.SERVICE_TYPE = P.MRP_TYPE");
             sql.append(" LEFT JOIN G_INTERFACE_PROFILE_BU PB");
             sql.append(" ON P.PROFILE_NAME = PB.PROFILE_NAME");
             sql.append(" and V.BUSINESS_UNIT = PB.BUSINESS_UNIT");
-            sql.append(" where AGENT_SERVER = :agentServer");
+            sql.append(" where 1=1 ");
             sql.append(" ");
         } else {
             sql.append("select V.AGENT_STATUS_PK, ");
-            sql.append("V.AGENT_SERVERS_PK, ");
-            sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
             sql.append("V.SERVICE_TYPE, ");
@@ -655,9 +653,12 @@ public class InterfaceDAO {
             sql.append("V.DATE_REVISED, ");
             sql.append("P.MRP_VERSION, ");
             sql.append("P.DATE_REVISED MRP_DATE_REVISED ");
-            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-            sql.append("where AGENT_SERVER = :agentServer ");
-            sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append("from G_AGENT_STATUS_V V");
+            sql.append(" join G_BUSINESS_UNIT_EXT EX_BU ");
+            sql.append(" on V.BUSINESS_UNIT = EX_BU.BUSINESS_UNIT ");
+            sql.append(" AND EX_BU.BUSINESS_UNIT_REV = (select MAX(BUSINESS_UNIT_REV) from G_BUSINESS_UNIT_EXT WHERE BUSINESS_UNIT = V.BUSINESS_UNIT) ");
+            sql.append(", G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
             sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
             sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
         }
@@ -670,6 +671,8 @@ public class InterfaceDAO {
         if (agentStatusPk != null) {
             sql.append(" and AGENT_STATUS_PK = :agentStatusPk ");
         }
+        sql.append(" AND EX_BU.AGENT_SERVER = :agentServer ");
+
 
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 
@@ -677,7 +680,6 @@ public class InterfaceDAO {
         logger.log(Level.DEBUG, "The getAgentsInfoByServer query is : "+sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameter("agentServer", agentServer);
 
         if (mrpType != null) {
             query.setParameter("mrpType", mrpType.getValue());
@@ -686,6 +688,7 @@ public class InterfaceDAO {
         if (agentStatusPk != null) {
             query.setParameter("agentStatusPk", agentStatusPk);
         }
+        query.setParameter("agentServer", agentServer);
 
         List<Object[]> agentsInfo = query.list();
         if(agentsInfo != null && agentsInfo.size() > 0) {
@@ -713,8 +716,6 @@ public class InterfaceDAO {
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select AGENT_STATUS_PK, ");
-        sql.append("AGENT_SERVERS_PK, ");
-        sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
         sql.append("SERVICE_TYPE, ");
@@ -758,8 +759,6 @@ public class InterfaceDAO {
         if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
 
             sql.append("select V.AGENT_STATUS_PK, ");
-            sql.append("V.AGENT_SERVERS_PK, ");
-            sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
             sql.append("V.SERVICE_TYPE, ");
@@ -781,8 +780,6 @@ public class InterfaceDAO {
             sql.append("  and AGENT_TYPE = :agentType ");
         } else {
             sql.append("select V.AGENT_STATUS_PK, ");
-            sql.append("V.AGENT_SERVERS_PK, ");
-            sql.append("V.AGENT_SERVER, ");
             sql.append("V.AGENT_PK, ");
             sql.append("V.BUSINESS_UNIT, ");
             sql.append("V.SERVICE_TYPE, ");
@@ -945,23 +942,6 @@ public class InterfaceDAO {
         return true;
     }
 
-    public boolean updateAgentServerForAgent(long agentStatusPk, String agentServer) {
-        long agentServerPk = getAgentServerPkByAgentServer(agentServer);
-        if(agentServerPk == 0) {
-            return false;
-        }
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(" UPDATE G_AGENT_STATUS "
-                + " SET AGENT_SERVERS_PK = :agentServerPk ");
-        sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("agentStatusPk", agentStatusPk);
-        query.setParameter("agentServerPk", agentServerPk);
-        query.executeUpdate();
-        return true;
-    }
-
     public long getAgentServerPkByAgentServer(String agentServer) {
         long response = 0L;
         StringBuilder sql = new StringBuilder(200);
@@ -1055,8 +1035,6 @@ public class InterfaceDAO {
         //If Transaction Type (2) "Send Receiving DELIVER Transactions for Subinventory Locations" is selected, the force Business Unit parameter "Only Send Receiving..." to be checked
 
         sql.append("select AGENT_STATUS_PK, ");
-        sql.append("AGENT_SERVERS_PK, ");
-        sql.append("AGENT_SERVER, ");
         sql.append("AGENT_PK, ");
         sql.append("BUSINESS_UNIT, ");
         sql.append("SERVICE_TYPE, ");
@@ -1548,5 +1526,14 @@ public class InterfaceDAO {
         if (!StringHelper.isNullorEmpty(timeZoneId)) {
             dateUtils.convertToBuTimeZoneForObject(gHostTransDisp, fields, timeZoneId);
         }
+    }
+
+    public List<GAgentServers> getGAgentServers(List<String> agentServers) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GAgentServers> criteria = builder.createQuery(GAgentServers.class);
+        Root<GAgentServers> root = criteria.from(GAgentServers.class);
+        criteria.select(root).where(builder.in(root.get("agentServer")).value(agentServers));
+        return session.createQuery(criteria).getResultList();
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6B3CD527B6D3882EE804A1FB14B12775C6A05147692052683EAD9808C7CF3A93
+// LINT_TAG 3AB5FEE50D27EB3343878CAA67B684B162832D390C188F12813E69CB889F2A94
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1277,6 +1277,12 @@ public class InspectionService {
             inspectionResponseDTO.setOperation( ipRec.getOperationCode() );
             inspectionResponseDTO.setSubStepOrder( ipRec.getStepOrderSub() );
             inspectionResponseDTO.setSerialList(response.getSerialList());
+            if (inspectionResponseDTO.getOperationCode() != null) {
+                GOperation operation = null;
+                operation = operationDAO.getOperation(inspectionResponseDTO.getOperationCode(), buList);
+                inspectionResponseDTO.setFromHost(operation != null && !isNullorEmpty(operation.getHostMrpType()) ? "T" : "F" );
+            }
+
             if("T".equals(inspectionResponseDTO.getFromHost())) {
                 saveGHostTrans(inspectionResponseDTO, ipRec.getIpsn(), ipRec.getHostOrderNumber(), null);
             }
@@ -3745,7 +3751,7 @@ public class InspectionService {
                     }
                 }
 
-                if(inspectionSaveCritDTO.isHasBeenOverridden()) {
+                if(!userInfo.isSamlUser()  &&  inspectionSaveCritDTO.isHasBeenOverridden()) {
                     long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
                     GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), req.getWhoModified(), currentDBDate, ipResult.getBusinessUnit());
                     inspectionDAO.saveObject(skillOverride);

@@ -1,4 +1,4 @@
-// LINT_TAG 14836AF7A6581E340EABC3EB04945E0F1B617045BC139671E5E07AB231527920
+// LINT_TAG 5D4453386C072EDB6C258E626E9619B3945762D433A66475B0552DCDD9D9695A
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -25,6 +25,7 @@ public class BondingMaterialLabel {
     private String preReleaseNumber;
     private String certificateNumber;
     private String minDate;
+    private String workOrder;
 
     public BondingMaterialLabel() {
     }
@@ -235,5 +236,12 @@ public class BondingMaterialLabel {
     public void setMinDate(String minDate) {
         this.minDate = minDate;
     }
-    
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
 }

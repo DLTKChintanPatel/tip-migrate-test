@@ -1,4 +1,4 @@
-// LINT_TAG 73F902AD948BAE81376DF99513531FCE027AA4023CA3CD870AFC1C469556557
+// LINT_TAG C375FAB5BB575E6071DAAAE7164EB21B840CEE8D6DB951597F607C71BDB406A1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -72,7 +72,6 @@ public class AgentLogPurgeExecutor implements Runnable {
                         null
                 );
             }
-
         } catch (Exception e) {
             logger.error(String.format("%s: %s", AgentLogPurgeExecutor.class.getName(), e));
             return;

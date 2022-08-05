@@ -1,4 +1,4 @@
-// LINT_TAG A5E7F3938CDFFC032FE419E219DF24862917F3C0794A40B61D93AA41DB8317AC
+// LINT_TAG 75B3DD0BFD0AAFCD713F6D9A444C9BE6BE23741D2F12CC1AC1B13312F221BC85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -775,6 +775,34 @@ public class InterfaceController {
             logger.error(ex.getMessage(), ex);
             response = new ActiveDirectoryStgTableMapRespDTO();
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/refreshAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO refreshAgentServers() {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.refreshAgentServers();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/removeAgentServers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentServersResponseDTO removeAgentServers(@RequestBody AgentServersResponseDTO request) {
+        AgentServersResponseDTO response;
+        try {
+            response = interfaceService.removeAgentServers(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentServersResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

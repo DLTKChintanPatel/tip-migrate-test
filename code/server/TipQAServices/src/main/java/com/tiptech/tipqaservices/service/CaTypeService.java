@@ -1,4 +1,4 @@
-// LINT_TAG C76C9AD6186D2EE36B8C3627E60F4A822A84EF45DE49A8A3C8FCF0326CEAD999
+// LINT_TAG F3F8579F2CBAEB72AD64D5D160E5839071CCC8C7065A076A5EBC97B6AADCFC8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -627,7 +627,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
         GProcessCodes processCodeData = gProcessCodesDAO.getActiveProcessCode(request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.CA);
         if(isNull(processCodeData)){
-            response.setMessage("ENTER_VALID_FACTORY_CODE");
+            response.setMessage("ENTER_VALID_PROCESS_CODE");
             return response;
         }
         if(request.isIsNew()) {

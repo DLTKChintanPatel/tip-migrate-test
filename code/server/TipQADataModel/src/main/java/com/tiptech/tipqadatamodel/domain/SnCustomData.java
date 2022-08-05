@@ -1,4 +1,4 @@
-// LINT_TAG 664FB715A8A5942BEA1B9D52F283B9EEB789AD61463355870F7789AA571E507E
+// LINT_TAG 80A4C49090F0E4FF471C27DEBDFA8A6F2E71FC9DD71B15692808A51900FA639E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -224,5 +224,33 @@ public class SnCustomData extends DomainBase {
 
     public void setPieceSequence(Long pieceSequence) {
         this.pieceSequence = pieceSequence;
+    }
+
+    @Override
+    public String toString() {
+        return "SnCustomData{" +
+                "SnCustomDataPk=" + SnCustomDataPk +
+                ", textValue='" + textValue + '\'' +
+                ", numberValue=" + numberValue +
+                ", dateValue=" + dateValue +
+                ", textMtsn=" + textMtsn +
+                ", attachmentGrp=" + attachmentGrp +
+                ", startTime=" + startTime +
+                ", endTime=" + endTime +
+                ", elapsedTime=" + elapsedTime +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", revision=" + revision +
+                ", snsn=" + snsn +
+                ", GUiElementsFk=" + GUiElementsFk +
+                ", elementId=" + elementId +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", snTransHistSnsn=" + snTransHistSnsn +
+                ", serialNum='" + serialNum + '\'' +
+                ", screenName='" + screenName + '\'' +
+                ", batchNumber='" + batchNumber + '\'' +
+                ", rStatus='" + rStatus + '\'' +
+                ", pieceSequence=" + pieceSequence +
+                '}';
     }
 }

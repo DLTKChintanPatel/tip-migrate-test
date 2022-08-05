@@ -1,4 +1,4 @@
-// LINT_TAG 9722D2D5EFB776F748397CF8D0EA3229834288A128CDBAC619B1CDC3C1871D9C
+// LINT_TAG 4B5621A69F299E4A1B18893F45C1BF3056D1BF3F2F1728CB9D1B7842B079E3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -460,15 +460,16 @@ public class SupplierPerformanceReportService {
                     reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + "_Supplier_Performance_Report.pdf");
                     String messageText = "Attached is your monthly supplier performance report.";
                     String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
+                    String subject = !isNullorEmpty(reportDto.getSubjectLine()) ? reportDto.getSubjectLine() : "Attached is your Monthly performance report";
                     emailSent |= emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText,
                             vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0,
                             false, siteCode, vendorOrSite.getDestinationEmail() ,true,
-                            response.getAttachment(), response.getFilename(), "", true);
+                            response.getAttachment(), response.getFilename(), subject, true);
                 }
             }
         }
         if(!emailSent && doSend && !reportList.isEmpty()) {
-            response.setMessage("NO_EMAIL_ADDRESS_PRESENT");
+            response.setMessage("INVALID_EMAIL_ADDRESS");
         }
 
         if(reportList.isEmpty()){

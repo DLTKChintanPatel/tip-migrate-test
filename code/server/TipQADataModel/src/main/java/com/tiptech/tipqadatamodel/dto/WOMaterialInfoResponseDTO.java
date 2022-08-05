@@ -1,8 +1,10 @@
-// LINT_TAG 16756281AFFC5071EA21598611210447A2EAC67041E603393657BB2C503C59B5
+// LINT_TAG 549D00CD9A86C2FE58F61BA879163AA58778AC73FA69109A99E1BCF240B0ADF9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -60,6 +62,7 @@ class Child {
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date shelfExpiresAt;
     @JsonProperty
+    @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date roomExpiresAt;
     @JsonProperty
