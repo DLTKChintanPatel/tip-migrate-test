@@ -895,6 +895,8 @@ import { ApqProcessReportTypeRelSaveUpdateRequestDTO } from "./dto/apqProcessRep
 import { ApqProcessReportTypeRelSaveUpdateResponseDTO } from "./dto/apqProcessReportTypeRelSaveUpdateResponseDTO.model";
 import { ApqTypeTaskPlanTempRelUpdateSaveRequestDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveRequestDTO.model";
 import { ApqTypeTaskPlanTempRelUpdateSaveResponseDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveResponseDTO.model";
+import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.model';
+import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3668,6 +3670,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
+        return this.doPut<SupplierSiteCodesResponseDTO>('testInspect/getSupplierSiteCodes', params, false);
     }
 }
 

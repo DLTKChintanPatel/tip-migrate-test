@@ -103,6 +103,7 @@ import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module"
 import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
 import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
+import { GtAssetsCurrentlyInUseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
 
 
 @NgModule({
@@ -211,6 +212,7 @@ import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
     SampleMethodModule,
  LocationCodeModule,
  CommodityCodeModule,
+    GtAssetsCurrentlyInUseModule,
   ],
   entryComponents: []
 })
