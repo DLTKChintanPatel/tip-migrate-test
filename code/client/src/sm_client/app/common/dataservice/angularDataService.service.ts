@@ -903,7 +903,17 @@ import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
 import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
 import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
 import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
- 
+
+import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
+import { ApqApprovalCommentsAttachResponseDTO } from './dto/apqApprovalCommentsAttachResponseDTO.model';
+import { ApqApprovalsCreateOrUpdateRequestDTO } from './dto/apqApprovalsCreateOrUpdateRequestDTO.model';
+import { ApqApprovalsCreateOrUpdateResponseDTO } from './dto/apqApprovalsCreateOrUpdateResponseDTO.model';
+import { ApqApprovalsListRequestDTO } from './dto/apqApprovalsListRequestDTO.model';
+import { ApqApprovalsListResponseDTO } from './dto/apqApprovalsListResponseDTO.model';
+import { ApqApprovalsListSaveRequestDTO } from './dto/apqApprovalsListSaveRequestDTO.model';
+import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestDTO.model';
+import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
+
 @Injectable({
     providedIn: 'root',
 })
@@ -3697,6 +3707,26 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getCaPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
+    }
+
+    validateApprovedGrp(params: ValidateApprovedGrpRequestDTO) {
+        return this.doPut<ValidateApprovedGrpResponseDTO>('ca/validateApprovedGrp', params);
+    }
+
+    getApqApprovalsList(params: ApqApprovalsListRequestDTO) {
+        return this.doPut<ApqApprovalsListResponseDTO>('apq/getApqApprovalsList', params);
+    }
+
+    createOrUpdateApqApproval(params: ApqApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<ApqApprovalsCreateOrUpdateResponseDTO>('apq/createOrUpdateApqApproval', params);
+    }
+
+    updateApqApprovalCommentsAndAttach(params: ApqApprovalCommentsAttachRequestDTO) {
+        return this.doPut<ApqApprovalCommentsAttachResponseDTO>('apq/updateApqApprovalCommentsAndAttach', params);
+    }
+
+    saveApprovalList(params: ApqApprovalsListSaveRequestDTO) {
+        return this.doPut<ApqApprovalsListResponseDTO>('apq/saveApprovalList', params);
     }
 
 }

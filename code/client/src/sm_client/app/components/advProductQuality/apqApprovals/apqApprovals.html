@@ -2,68 +2,106 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.apqPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.apqPwadmin.apprOverride == 'F'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApproved()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addCommentsAndAttach()">{{vm.vari[0].COMMENTS}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || apqPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || apqPwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>
         <div>
-            <tipgrid
-                gridcontainer="vm.apqApprovalsGridContainer"
-                gridconfig="vm.apqApprovalsGridConfig"
-                results="vm.apqApprovalsGridData"
-                gridcanedit="vm.apqApprovalsGridCanEdit"
-                stategenericname="vm.apqApprovalsGridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.apqApprovalsGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
+            <tip-grid-angular
+                [gridContainer]="apqApprovalsGridContainer"
+                [gridConfig]="apqApprovalsGridConfig"
+                [stateGenericName]="apqApprovalsGridGenericName"
+                [results]="apqApprovalsGridData"
+                [gridHelper]="apqApprovalsGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                    {
+                        templateName: 'approvedByViewTemplate',
+                        template: approvedByViewTemplate
+                    },
+                    {
+                        templateName: 'prespViewTemplate',
+                        template: prespViewTemplate
+                    },
+                ]"
+            >
+            </tip-grid-angular>
+            <!-- <tipgrid
+                gridcontainer="apqApprovalsGridContainer"
+                gridconfig="apqApprovalsGridConfig"
+                results="apqApprovalsGridData"
+                gridcanedit="apqApprovalsGridCanEdit"
+                stategenericname="apqApprovalsGridGenericName"
+                selectedgridlayoutconfig="selectedGridLayoutConfig[apqApprovalsGridContainer]"
+                lang="vari[0]"
+                securitygroups="securityGroups"
+                savestate="saveGridConfigOkClick"
+                deletestate="onGridConfigDeleteClick"
                 pagescope="vm">
-            </tipgrid>
+            </tipgrid> -->
         </div>
         <br/>
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <div id="instructionsMemo" dx-html-editor="vm.getEditorConfigForComments(false)"></div>
+                    <!-- <div id="instructionsMemo" dx-html-editor="getEditorConfigForComments(false)"></div> -->
+                    <dx-html-editor
+                        #instructionsMemo
+                        [value]="apqData.descriptionText"
+                        [readOnly]="true"
+                    ></dx-html-editor>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
+                    <tip-attachment-bar [settings]="commentsAttachSettings" [vari]="vari"></tip-attachment-bar>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
+<ng-template #approvedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+    </div>
+</ng-template>
+<ng-template #prespViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].RESP_FOR_APPROVAL, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+    </div>
+</ng-template>
 <!-- ApprovalComments modal -->
 <div class="modal" id="approvalCommentsModal" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
-            <div class="modal-content" >
-                <div class="modal-header">
-                    <div class="modal-title text-center">{{vm.vari[0].APPROVAL_COMMENTS}}</div>
-                </div>
-                <div class="modal-body" >
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <div id="instructionsMemoForModal" dx-html-editor="vm.getEditorConfigForComments(true)"></div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar settings="vm.updateCommentsAttachSettings"></attachmentbar>
-                        </div>
+        <div class="modal-content" >
+            <div class="modal-header">
+                <div class="modal-title text-center">{{vari[0].APPROVAL_COMMENTS}}</div>
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-sm-12">
+                        <dx-html-editor
+                            #instructionsMemoForModal
+                            [(value)]="apqData.descriptionText"
+                        ></dx-html-editor>
+                        <!-- <div id="instructionsMemoForModal" dx-html-editor="getEditorConfigForComments(true)"></div> -->
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" ng-click="vm.saveCommentsAndAttach()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                    <button type="button" class="btn btn-default" ng-click="vm.clearCommentsAndAttach();" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-attachment-bar #updateCommentAttachment [(settings)]="updateCommentsAttachSettings" [vari]="vari" (saveAttachmentGrp)="saveAttachmentGrpForComment($event)"></tip-attachment-bar>
+                    </div>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="saveCommentsAndAttach()" data-dismiss="modal" title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-default" (click)="clearCommentsAndAttach();" data-dismiss="modal" title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
             </div>
         </div>
     </div>
@@ -75,29 +113,29 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vm.vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center">{{vari[0].CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
                     <div>
-                        <label>{{vm.vari[0].NOT_AUTHORIZED_TO_MARK_APPROVALS}}</label>
+                        <label>{{vari[0].NOT_AUTHORIZED_TO_MARK_APPROVALS}}</label>
                     </div>
                     <form  class="form-horizontal" role="form">
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
                             <div>
-                                <input type="text" class="form-control" ng-model="vm.ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.ApprUserName, vm.vari[0].USERNAME, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                <input type="text" class="form-control" ng-model="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(ApprUserName, vari[0].USERNAME, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                             </div>
                         </div>
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                            <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                            <input type="password" class="form-control" ng-model="ApprPassword" name="password" placeholder="password">
                         </div>
                         <div style="margin-top:10px" class="form-group">
                             <div class="col-sm-12 controls">
-                                <a   class="btn btn-success" ng-click="vm.changeApprovalOk()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
-                                <a   class="btn btn-primary" ng-click="vm.changeApprovalCancel();" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                                <a   class="btn btn-success" (click)="changeApprovalOk()" title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                                <a   class="btn btn-primary" (click)="changeApprovalCancel();" data-dismiss="modal" title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
                             </div>
                         </div>
                     </form>
@@ -107,5 +145,5 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform> 
+<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.reassign" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>

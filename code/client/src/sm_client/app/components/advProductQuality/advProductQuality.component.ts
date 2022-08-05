@@ -118,6 +118,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
             this.updateTaskPlanData();
         });
+        this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
+            this.processToNextStatus();
+        });
         this.getApqAuxiliaryData();
     }
 
@@ -568,7 +571,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     // #Record Lock
 
-    processToNextStatus(approvalOrLoginId: string) {
+    processToNextStatus(approvalOrLoginId?: string) {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let apqsn = this.domain.getApqRecord().apqsn;

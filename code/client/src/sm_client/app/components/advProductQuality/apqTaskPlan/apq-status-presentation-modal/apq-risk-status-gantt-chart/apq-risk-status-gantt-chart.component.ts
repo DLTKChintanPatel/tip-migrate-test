@@ -118,7 +118,6 @@ export class ApqRiskStatusGanttChartComponent {
             this.showGanttChartModal();
             if(this.ganttComponent) {
                 this.ganttComponent.getGanttInstance().refresh()
-                // this.addSpikeToHeaderTaskPlans()
             }
         });
     }
