@@ -7,5 +7,7 @@ export interface InfoDrilldownRequestDTO {
     drilldownValue2?: string;
     drilldownSn?: number;
     businessUnit?: string;
-    drilldownType?: Enums["INFO_DRILLDOWN_TYPE"] | INFO_DRILLDOWN_TYPE;
+    drilldownType?: InfoDrillDownType;
 }
+
+export type InfoDrillDownType = Enums["INFO_DRILLDOWN_TYPE"] | INFO_DRILLDOWN_TYPE

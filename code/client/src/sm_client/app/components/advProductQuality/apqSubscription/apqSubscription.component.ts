@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectorRef, Component, Input, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import $log from 'hlog';
@@ -56,7 +56,7 @@ export class ApqSubscriptionComponent implements OnInit {
     subscriptionIdentifiers: GSubscriptionIdent[];
     apqSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set apqSubscriptionGridInit(element: GridComponent) {
-        if(element) {
+        if(element && !this.apqSubscriptionGridConfig) {
             this.apqSubscriptionGrid = element;
             this.setGridHelper();
             this.apqSubscriptionGridConfig = this.getApqSubscriptionGridConfig();
@@ -64,18 +64,12 @@ export class ApqSubscriptionComponent implements OnInit {
     }
     findFormClickedRowIndex: number;
     loginIdFindFormLoaded: boolean = false;
-    loginFindForm: LoginIdFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(element: LoginIdFindFormComponent) {
-        if(element && this.loginIdFindFormLoaded) {
-            this.loginFindForm = element;
-            this.openLoginIdFindForm(this.findFormClickedRowIndex);
-        }
-    }
+    @ViewChild(LoginIdFindFormComponent) loginFindForm: LoginIdFindFormComponent;
     loginIdRowIndex: any;
     loginIdRecords: any[];
     constructor(private apqSubscriptionService: ApqSubscriptionService,
         private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService,
-        private angularDataService: AngularDataService) {
+        private angularDataService: AngularDataService, private changeDetectorRef: ChangeDetectorRef) {
         this.apqSubscriptionGridContainer = this.enums.APQ_SUBSCRIPTION_GRID_CONTAINER;
         this.apqSubscriptionGridGenericName = this.enums.APQ_SUBSCRIPTION_GRID_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -161,7 +155,7 @@ export class ApqSubscriptionComponent implements OnInit {
                 }
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (JSON.stringify(newFilter) !== JSON.stringify(this.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(this.sortOptions)) {
+                if (GridHelper.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions)) {
                     this.sortOptions = newSortOptions;
                     this.filter = newFilter;
                     if (this.apqSubMapSource) {
@@ -335,14 +329,12 @@ export class ApqSubscriptionComponent implements OnInit {
 
     openLoginIdFindForm (rowIndex: number) {
         if (!this.apqSubscriptionModified || this.currentGridResults[rowIndex].apqSubscriptionRelationPk == this.apqSubscriptionModifiedRow.apqSubscriptionRelationPk) {
-           if(this.loginIdFindFormLoaded) {
-                this.loginIdRowIndex = rowIndex;
-                let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-                this.loginFindForm.showFindForm(supplierRestObj, false)
-            } else {
-                this.findFormClickedRowIndex = rowIndex;
-                this.loginIdFindFormLoaded = true;
-            }
+            this.loginIdFindFormLoaded = true;
+            this.changeDetectorRef.detectChanges();
+            this.loginIdRowIndex = rowIndex;
+            let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
+            this.loginFindForm.showFindForm(supplierRestObj, false)
+            
         }
     }
 

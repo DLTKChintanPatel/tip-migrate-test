@@ -32,7 +32,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ApqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        super("apqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.domain = apqTypeDomain;
         this.dataService = tipSharedService.dataService;
         this.angularDataService = tipSharedService.angularDataService;
