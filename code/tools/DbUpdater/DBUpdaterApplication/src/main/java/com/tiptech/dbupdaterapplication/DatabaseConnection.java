@@ -1,4 +1,4 @@
-// LINT_TAG C975B3CEB378075D7B73D69990E4D07D1BBEB770F2E80DDE02F1B7DA6D12F7CC
+// LINT_TAG D9235DB65EDE260F47DBB3888EB2D2FF369546EE9A2AF187C5C785F646C47858
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -6,8 +6,10 @@ import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.query.NativeQuery;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -270,6 +272,14 @@ public class DatabaseConnection {
         Process proc;
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
+            String fileName = file.getName();
+            if(fileName.equals("m220722b.sql") || fileName.equals("o220722b.sql")) {
+                String getOmittedFileName = fileName.substring(0, fileName.length() - 4);
+                if(isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                    Log.appendLog(file.getName() + " : Skipped");
+                    return;
+                }
+            }
             if(isMsSQL) {
                 if (file.getName().equals("m210902b.sql")) {
                     sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
@@ -341,7 +351,7 @@ public class DatabaseConnection {
         return  stmt.executeQuery(sql);
     }
 
-    public static SessionFactory getSessionFactoryForConfiguration(ConnectionSettings connectionSettings) throws Exception {
+    public static SessionFactory getSessionFactoryConfigurationForDBCreate(ConnectionSettings connectionSettings) throws Exception {
         if(connectionSettings == null) {
 			throw new Exception("no connection");
 		}
@@ -398,11 +408,6 @@ public class DatabaseConnection {
         return sessionFactoryHost;
     }
 
-    public static SessionFactory getSessionFactory()throws Exception {
-        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-        return DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
-    }
-
     private static void calculateTotalTimeConsumption(long startTime, long endTime){
         long duration = (endTime - startTime) / 1000000000;
         long hh = duration / 3600;
@@ -455,4 +460,47 @@ public class DatabaseConnection {
         writer.flush();
         writer.close();
     }
+
+    public static boolean isFileAlreadyExecuted( String fileName , ConnectionSettings connectionSettings) throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT COUNT(*) FROM SQL_UPDATE WHERE UPDATE_FILENAME = :fileName and COMPLETED  is not null");
+        SessionFactory sessionFactory = getSessionFactoryForDatabaseConnection(connectionSettings);
+        Session session = sessionFactory.openSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("fileName", fileName);
+        long value = ((Number)query.uniqueResult()).longValue();
+        return (value > 0);
+    }
+
+    private static SessionFactory getSessionFactoryForDatabaseConnection(ConnectionSettings connectionSettings) {
+        Properties prop = new Properties();
+        String dialect = null;
+        String driverClass = null;
+        String connectionUrl = null;
+        if ("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            dialect = "com.tiptech.tipqadatamodel.util.TipOracleDialect";
+            driverClass = "oracle.jdbc.driver.OracleDriver";
+            connectionUrl = DatabaseConnection.getOracleConnectionUrlForConvertRiResult(connectionSettings);
+        } else if ("mssql".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
+            driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+            connectionUrl = DatabaseConnection.getMSSQLConnectionUrlForExternalUpdates(connectionSettings);
+        } else {
+            throw new IllegalArgumentException("dbType must be Oracle or MSSQL");
+        }
+        prop.setProperty("hibernate.dialect", dialect);
+        prop.setProperty("hibernate.connection.driver_class", driverClass);
+        prop.setProperty("hibernate.connection.url", connectionUrl);
+        prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
+        prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
+        System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
+        Configuration config = new Configuration();
+        config.addResource("hibernate.cfg.xml");
+        config.addProperties(prop);
+        config = config.configure();
+        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
+        SessionFactory sessionFactoryHost = config.buildSessionFactory();
+        return sessionFactoryHost;
+    }
+
 }
