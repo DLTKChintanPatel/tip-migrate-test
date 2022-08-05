@@ -1,4 +1,4 @@
-// LINT_TAG 58FD81B6F355151499EEB6B3BBC0830AE341D662E96507993E6891923F27A257
+// LINT_TAG 9189196EDDD346BB30AF43EB2D64170EF0E2AD4BC6E727CA0179B9683CDC28D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -257,7 +257,6 @@ public class IpInspectionReportService {
                     MemoRequestDTO memoRequest = new MemoRequestDTO();
                     memoRequest.setModuleType("IP");
                     memoRequest.setMtsn(ipType.getPageHeaderMtsn());
-                    memoRequest.setrStatus("A");
                     memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
                     MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
                             false);
@@ -269,7 +268,6 @@ public class IpInspectionReportService {
                     MemoRequestDTO memoRequest = new MemoRequestDTO();
                     memoRequest.setModuleType("IP");
                     memoRequest.setMtsn(ipType.getPageFooterMtsn());
-                    memoRequest.setrStatus("A");
                     memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
                     MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
                             false);
