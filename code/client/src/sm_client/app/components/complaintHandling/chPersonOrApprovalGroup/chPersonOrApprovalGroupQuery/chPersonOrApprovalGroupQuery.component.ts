@@ -48,7 +48,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
         this.domain = chPersonOrApprovalGroupDomain;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -72,8 +71,8 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         };
         this.chPersonOrApprovalGroupQueryService.getChPersonList(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.vari[0][data.message] || data.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.queriedScreen = this.domain.queryScreen;
                 this.domain.setOriginalGridData(data.chPersonList);
@@ -94,8 +93,8 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         };
         this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.vari[0][data.message] || data.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.queriedScreen = this.domain.queryScreen;
                 this.domain.setOriginalGridData(data.approvalGroupList);

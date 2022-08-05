@@ -3579,6 +3579,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<ChApprovalGroupListResp>('ch/getApprovalGroupList', params);
     }
 
+    deleteNotificationTemplate(params: SaveNotificationTemplateDTO) {
+        return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
 
 }
 
