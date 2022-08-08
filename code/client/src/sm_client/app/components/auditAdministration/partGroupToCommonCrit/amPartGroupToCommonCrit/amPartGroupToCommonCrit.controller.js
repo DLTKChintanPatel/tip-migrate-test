@@ -1,4 +1,4 @@
-// LINT_TAG 400F4B1629C26180806F672EEC757A29B428F4C7C1772B90142A8EFBE278FAFA
+// LINT_TAG 8C425926C8773901152B931D5A848A4C8992B6A1FA53EA0218109CB9FC51B188
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -70,7 +70,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 "partGroup":          currentPartGroupCode.partGroup,
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
-                "getAllRecords":      false,
+                "getAllRecords":      true,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
                 "queryLbu":           this.domain.usingChildren,
             };
@@ -201,6 +201,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            $(cellElement).css("position", "relative");
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -494,6 +495,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.refreshDataGrid();
     }
 
     rowCancelChanges() {
@@ -506,6 +508,11 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             this.currentSelectedRecord = this.amPartGroupToCommonCritListGridData[0];
             this.changeSelectedRow();
         }
+    }
+
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+        dataGrid.refresh();
     }
 }
 
