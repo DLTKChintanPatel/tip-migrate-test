@@ -9,17 +9,12 @@ type ChReportsDomainEventTypes = '';
     providedIn: 'root'
 })
 
-export class ChReportsDomain  extends EventQueueService<ChReportsDomainEventTypes, any> implements DomainInterface  {
+export class ChReportsDomain   implements DomainInterface  {
     
     businessUnit: string;
-    activeCaTypes: any[];
-    allCaTypes: any[];
-    reportType: string;
     chNumber: string;
-    downloadReportScope: any;
 
     constructor() {
-        super();
         this.clear();
     }
 

@@ -626,6 +626,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //CH Process Report Type
   CH_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "chProcessReportTypeListGridContainer",
   CH_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "chProcessReportTypeListGridGenericName",
+
+  // CH > CH General > Persons/Approval Group
+  CH_PERSON_OR_APPROVAL_GROUP_GRID_CONTAINER = "chPersonOrApprovalGroupGridContainer",
+  CH_PERSON_OR_APPROVAL_GROUP_GRID_GENERIC_NAME = "chPersonOrApprovalGroupListGenericName"
 }
 
 export enum MESSAGE_DIALOG_BOX {

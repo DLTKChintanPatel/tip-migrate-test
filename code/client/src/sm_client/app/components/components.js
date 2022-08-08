@@ -1,4 +1,4 @@
-// LINT_TAG DA17C6373257A3CF03F3BF84E1646F57967EB4940A849787ADDA8334BB1525C6
+// LINT_TAG 5228AD434A145CC81BE3051B301A7D0B509CC32F1AB81784829313684301DA2A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -150,16 +150,16 @@ import './accessControl/acAdministration/acGeneral/motd/motd';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
-import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
-import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
+// import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
+// import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate1/ncNotificationTemplate";
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
-import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
-import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
-import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
+// import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
+// import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
+// import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
 // import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
-import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+// import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -336,19 +336,19 @@ export default angular.module('app.components', [
     "app.gagerr",
     // riSkipLotGeneral.name,
     // "app.fracas",
-    ncNotificationTemplate.name,
+    // ncNotificationTemplate.name,
     gtNotificationTemplate.name,
-    chNotificationTemplate.name,
-    dmNotificationTemplate.name,
-    caNotificationTemplate.name,
-    amNotificationTemplate.name,
+    // chNotificationTemplate.name,
+    // dmNotificationTemplate.name,
+    // caNotificationTemplate.name,
+    //  amNotificationTemplate.name,
     "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
     testInspection.name,
     // 'app.advproductquality',
-    apqNotificationTemplate.name,
+    // apqNotificationTemplate.name,
     // apqType.name,
     aqpReports.name,
     // apqEscalation.name,

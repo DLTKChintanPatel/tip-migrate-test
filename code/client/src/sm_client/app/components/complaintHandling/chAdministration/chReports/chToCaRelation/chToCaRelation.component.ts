@@ -22,9 +22,18 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
     location: string;
     showSql: boolean;
     domain: ChReportsDomain;
+    findFormLoaded: {
+        location: boolean;
+    } = { location: false }
+    locationFindFormComponent: LocationFindFormComponent;
 
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent; 
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        if(element && this.findFormLoaded.location) {
+            this.locationFindFormComponent = element;
+            this.findLocation();
+        }
+    }
 
     constructor(chToCaRelationService: ChToCaRelationService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
         super('chToCaRelation', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
@@ -82,7 +91,12 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
     }
 
     findLocation() {
-        this.locationFindFormComponent.showFindForm();
+        if(this.findFormLoaded.location) {
+            this.locationFindFormComponent.showFindForm();
+        }
+        else {
+            this.findFormLoaded.location = true;
+        }
     }
 
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {

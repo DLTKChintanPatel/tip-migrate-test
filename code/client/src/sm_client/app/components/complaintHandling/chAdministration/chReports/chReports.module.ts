@@ -9,6 +9,7 @@ import { ChParetoModule } from "./chPareto/chPareto.module";
 import { ChReports } from "./chReports.component";
 import { chReportsState } from "./chReports.state";
 import { ChToCaRelationModule } from "./chToCaRelation/chToCaRelation.module";
+import { ChToNcRelationModule } from "./chToNcRelation/chToNcRelation.module";
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { ChToCaRelationModule } from "./chToCaRelation/chToCaRelation.module";
     ChListingModule,
     ChParetoModule,
     ChToCaRelationModule,
+    ChToNcRelationModule,
     UIRouterModule.forChild({
       states: [
         chReportsState,

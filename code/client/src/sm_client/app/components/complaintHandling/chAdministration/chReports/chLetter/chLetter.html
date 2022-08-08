@@ -6,8 +6,8 @@
         </div>
     </div>
     <div class="row pull-right">
-        <button class="btn" title="{{vari[0].CLEAR}}" (click)="setupReport()">{{vari[0].CLEAR}}</button>
-        <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" attr.title={{vari[0].CLEAR}} (click)="setupReport()">{{vari[0].CLEAR}}</button>
+        <button class="btn" attr.title={{vari[0].DOWNLOAD}} (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12">
@@ -53,5 +53,5 @@
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-download-file [vari]="vari"></tip-download-file>
