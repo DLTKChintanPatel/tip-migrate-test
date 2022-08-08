@@ -47,12 +47,51 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     showChNumberRead: boolean;
     reportOption: string;
     domain: ChReportsDomain;
+    loginIdFindFormComponent: LoginIdFindFormComponent;
+    customerFindFormComponent: CustomerFindFormComponent;
+    partNumberFindFormComponent: PartNumberFindFormComponent;
+    departmentFindFormComponent: DepartmentFindFormComponent;
+    findFormLoaded: { 
+        loginId: boolean,
+        partNumber: boolean,
+        customer: boolean,
+        department: boolean,
+    } = {
+        loginId: false,
+        partNumber: false,
+        customer: false,
+        department: false,
+    }
 
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
-    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
-    @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
+
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        if(element && this.findFormLoaded.loginId) {
+            this.loginIdFindFormComponent = element;
+            this.findLogin();
+        }
+    }
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        if(element && this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent = element;
+            this.findPart();
+        }
+    }
+
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        if(element && this.findFormLoaded.customer) {
+            this.customerFindFormComponent = element;
+            this.findCustomer();
+        }
+    }
+
+    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
+        if(element && this.findFormLoaded.department) {
+            this.departmentFindFormComponent = element;
+            this.findDept();
+        }
+    }
 
     constructor(chParetoService: ChParetoService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain,chReportsService: ChReportsService, tipSharedService: TipSharedService) {
         super('chPareto', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
@@ -270,7 +309,11 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     }
 
     findPart() {
-        this.partNumberFindFormComponent.showFindForm();
+        if(this.findFormLoaded.partNumber) {
+            this.partNumberFindFormComponent.showFindForm();
+        } else {
+            this.findFormLoaded.partNumber = true;
+        }
     }
 
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
@@ -278,7 +321,11 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     }
 
     findCustomer() {
-        this.customerFindFormComponent.showFindForm();
+        if(this.findFormLoaded.customer) {
+            this.customerFindFormComponent.showFindForm();
+        } else {
+            this.findFormLoaded.customer = true;
+        }
     }
 
     customerFindFormGridClickOK(rows: CustomerFindFormEvent) {
@@ -286,7 +333,11 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     }
 
     findLogin() {
-        this.loginIdFindFormComponent.showFindForm();
+        if(this.findFormLoaded.loginId) {
+            this.loginIdFindFormComponent.showFindForm();
+        } else {
+            this.findFormLoaded.loginId = true;
+        }
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
@@ -294,7 +345,11 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     }
 
     findDept() {
-        this.departmentFindFormComponent.showFindForm();
+        if(this.findFormLoaded.department) {
+            this.departmentFindFormComponent.showFindForm();
+        } else {
+            this.findFormLoaded.department = true;
+        }
     }
 
     departmentFindFormGridClickOK(rows: DepartmentFindFormEvent) {

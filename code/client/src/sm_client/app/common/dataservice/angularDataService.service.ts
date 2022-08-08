@@ -915,6 +915,12 @@ import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestD
 import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
 import { ApqActionHistoryListResponseDTO } from './dto/apqActionHistoryListResponseDTO.model';
 import { ApqActionHistoryListRequestDTO } from './dto/apqActionHistoryListRequestDTO.model';
+import { ChPersonListRequestDTO } from './dto/chPersonListRequestDTO.model';
+import { ChPersonListResp } from './dto/chPersonListResp.model';
+import { ChApprovalGroupListRequestDTO } from './dto/chApprovalGroupListRequestDTO.model';
+import { ChApprovalGroupListResp } from './dto/chApprovalGroupListResp.model';
+
+
 
 @Injectable({
     providedIn: 'root',
@@ -3617,8 +3623,7 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getAllChTypeList(params: ChTypeListRequestDTO) {
         return this.doPut<ChTypeListResponseDTO>('ch/getAllChTypeList', params);
     }
-
-    getCmProcessReportList(params : BaseRequestDTO) {
+ getCmProcessReportList(params : BaseRequestDTO) {
         return this.doPut<CmProcessReportListResponseDTO>('cm/getCmProcessReportList', params);
     }
 
@@ -3734,6 +3739,20 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     getApqActionHistoryList(params: ApqActionHistoryListRequestDTO) {
         return this.doPut<ApqActionHistoryListResponseDTO>('apq/getApqActionHistoryList', params);
     }
+
+    getChPersonList(params: ChPersonListRequestDTO) {
+        return this.doPut<ChPersonListResp>('ch/getPersonList', params);
+    }
+
+    getChApprovalGroupList(params: ChApprovalGroupListRequestDTO) {
+        return this.doPut<ChApprovalGroupListResp>('ch/getApprovalGroupList', params);
+    }
+
+    deleteNotificationTemplate(params: SaveNotificationTemplateDTO) {
+        return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
+
 }
 
  
