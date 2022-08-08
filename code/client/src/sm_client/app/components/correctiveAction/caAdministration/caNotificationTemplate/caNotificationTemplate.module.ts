@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 import { caNotificationTemplateState } from "./caNotificationTemplate.state";
-import { GenericNotificationTemplateModule } from '../../../codeMaintenance/genericNotificationTemplate1/genenricNotificationTemplate.module'
+import { GenericNotificationTemplateModule } from '../../../codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module'
 
 @NgModule({
   imports: [

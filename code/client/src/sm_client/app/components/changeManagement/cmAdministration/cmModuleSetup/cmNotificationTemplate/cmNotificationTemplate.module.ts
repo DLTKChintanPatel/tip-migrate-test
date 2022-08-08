@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { GenericNotificationTemplateModule } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate1/genenricNotificationTemplate.module";
+import { GenericNotificationTemplateModule } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
 import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 import { cmNotificationTemplateState } from "./cmNotificationTemplate.state";
 
