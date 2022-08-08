@@ -1,4 +1,4 @@
-// LINT_TAG DD38E4F41D801AED192661C003B35D3CE01236442CEDE440F51648B4974AD882
+// LINT_TAG 927E8AB259B71DCE589094E4D798D5F936B2DCD01F962BD2AF9932622E266562
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -65,6 +65,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -72,8 +73,8 @@ import java.util.Date;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.getStringValueFromQueryResult;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "CriteriaDAO")
@@ -830,14 +831,31 @@ public class CriteriaDAO extends BaseDAO{
     }
 
     public List<AmAuditToCrit> getAmAuditTypeToCritList(String auditTypeCode, List<String> businessUnits) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(AmAuditToCrit.class);
-       cr.add(Restrictions.in("businessUnit", businessUnits));
-       cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
-       cr.addOrder(Order.asc("critCodeOrder"));
-       cr.addOrder(Order.asc("critCode"));
-       List<AmAuditToCrit> response = cr.list();
-       return response;
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmAuditToCrit> criteria = builder.createQuery(AmAuditToCrit.class);
+        Root<AmAuditToCrit> amAuditToCritRoot = criteria.from(AmAuditToCrit.class);
+        Root<AmCommCrit> amCommCritRoot = criteria.from(AmCommCrit.class);
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<AmCommCrit> subAmCommCritRoot = subquery.from(AmCommCrit.class);
+
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subAmCommCritRoot.get("critCode"), amCommCritRoot.get("critCode")));
+        subPredicates.add(builder.equal(subAmCommCritRoot.get("businessUnit"), amCommCritRoot.get("businessUnit")));
+        subquery.select(builder.max(subAmCommCritRoot.get("critRev"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(amAuditToCritRoot.get("auditTypeCode"), auditTypeCode));
+        predicates.add(builder.in(amAuditToCritRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(amAuditToCritRoot.get("critCode"), amCommCritRoot.get("critCode")));
+        predicates.add(builder.equal(amAuditToCritRoot.get("origBusinessUnit"), amCommCritRoot.get("businessUnit")));
+        predicates.add(builder.equal(amCommCritRoot.get("critRev"), subquery));
+
+        criteria.multiselect(amAuditToCritRoot, amCommCritRoot.get("critDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(amAuditToCritRoot.get("critCodeOrder")), builder.asc(amAuditToCritRoot.get("critCode")));
+
+        List<AmAuditToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
     }
 
     public void writeAmAuditTypeToCrit(AmAuditToCrit amAuditToCrit, boolean isNewRecord) {
