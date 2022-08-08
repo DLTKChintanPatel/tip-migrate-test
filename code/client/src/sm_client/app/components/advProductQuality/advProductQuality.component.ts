@@ -76,13 +76,24 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     apqTypeListGridConfig: TipGridConfig<ApqType>;
     apqTypeListGridData: ApqType[];
     apqTypeListGridHelper: GridHelper;
-    @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(DxHtmlEditorComponent) documentReversalCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild(ApqStatusPresentationModalComponent) apqStatusPresentationModal: ApqStatusPresentationModalComponent;
-    @ViewChild(ApqSubscriptionComponent) apqSubscriptionComponent: ApqSubscriptionComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassignFindForm: ReassigneeFindFormComponent;
-    reassignFindFormLoaded: boolean = false;
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
+    apqStatusPresentationModal = new LazyLoadedChildHelper<ApqStatusPresentationModalComponent>();
+    @ViewChild(ApqStatusPresentationModalComponent) set apqStatusPresentationModalInit(element: ApqStatusPresentationModalComponent) {
+        this.apqStatusPresentationModal.componentSetter(element);
+    }
+    apqSubscriptionComponent = new LazyLoadedChildHelper<ApqSubscriptionComponent>();
+    @ViewChild(ApqSubscriptionComponent) set apqSubscriptionComponentInit(element: ApqSubscriptionComponent) {
+        this.apqSubscriptionComponent.componentSetter(element);
+    }
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -129,7 +140,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.showAuditTrail("APQ", this.domain.apqData.apqRecord.apqsn, this.domain.apqData.apqRecord.businessUnit)
+        this.auditTrailComponent.loadComponent()
+            .then(element => {
+                element.showAuditTrail("APQ", this.domain.apqData.apqRecord.apqsn, this.domain.apqData.apqRecord.businessUnit)
+            })
+        
     }
 
     drilldownAssignedTo() {
@@ -549,7 +564,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             "siteCode": this.domain.getApqRecord().siteCode,
             "supplierRestricted": this.domain.supplierRestrictionObj.supplierRestricted
         };
-        this.apqSubscriptionComponent.openApqSubscriptionPrompt(params);
+        this.apqSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openApqSubscriptionPrompt(params);
+            })
     }
 
     getApqRecordToRead() {
@@ -584,10 +602,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         approvalOnly: false,
                         supplierRestObj
                     }
-                    this.reassignFindFormLoaded = true;
-                    setTimeout(() => {
-                        this.reassignFindForm.showPersonApprovalFindForm(false);
-                    }, 100)
+                    this.reassignFindForm
+                        .loadComponent()
+                        .then(element => {
+                            element.showPersonApprovalFindForm(false);
+                        })
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -762,10 +781,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         parentType: apqType,
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }
-                    this.reassignFindFormLoaded = true;
-                    setTimeout(() => {
-                        this.reassignFindForm.openReassignModal(false);
-                    }, 50);
+
+                    this.reassignFindForm.loadComponent()
+                        .then(element => {
+                            element.openReassignModal(false);
+                        })
                 }
             });
         }
@@ -824,8 +844,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     openPresentationModal() {
-        // TODO:
-        this.apqStatusPresentationModal.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+        this.apqStatusPresentationModal
+            .loadComponent()
+            .then(element => {
+                element.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+            })
     }
 
     async getApqReportTypeByBU() {

@@ -274,8 +274,8 @@
 
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
-<tip-apq-subscription [vari]="vari"></tip-apq-subscription>
-<tip-reassignee-find-form *ngIf="reassignFindFormLoaded" [lang]="vari[0]"
+<tip-apq-subscription [vari]="vari" *ngIf="apqSubscriptionComponent.componentLoaded"></tip-apq-subscription>
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -283,6 +283,4 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignApq($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
-<!--This apq-status-presentation-modal directive has also been used in apqTaskPlan-->
-<!-- <apq-status-presentation-modal lang="vari[0]"></apq-status-presentation-modal> -->
-<apq-status-presentation-modal [lang]="vari[0]"></apq-status-presentation-modal>
+<apq-status-presentation-modal [lang]="vari[0]" *ngIf="apqStatusPresentationModal.componentLoaded"></apq-status-presentation-modal>
