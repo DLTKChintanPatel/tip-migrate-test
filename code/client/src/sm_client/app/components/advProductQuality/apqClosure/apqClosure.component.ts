@@ -6,7 +6,7 @@ import { UIRouter } from "@uirouter/core";
 import lodash from 'lodash';
 import $log from 'hlog';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
 import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';

@@ -1392,11 +1392,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         return true;
     }
 
-    openPresentationModal() {
-        // TODO:
-        // openApqStatusPresentationModal(this.apqTaskPlanGridData, this.apqRecord);
-    }
-
     prepareApqTaskPlanGridData() {
         this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
         this.apqTaskPlanGridData.forEach(row => {
