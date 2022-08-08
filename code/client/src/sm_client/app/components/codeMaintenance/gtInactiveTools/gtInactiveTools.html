@@ -1,0 +1,102 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .div-disabled
+    {
+    pointer-events: none;
+    opacity: 0.5;
+    }
+</style>
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vari[0].INACTIVE_ASSETS}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
+        <div class="col-sm-6">
+            <div class="col-md-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">{{vari[0].DATE_REVISED}}</legend>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                            <tip-date-field  
+                                className="form-control" 
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="record.dateCreatedFrom"
+                                (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Revised_or_Date_Reviewed', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:0')" >
+                            </tip-date-field>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                            <tip-date-field  
+                                className="form-control" 
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="record.dateCreatedTo"
+                                (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Revised_or_Date_Reviewed', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:1')">
+                            </tip-date-field>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                                <input type="text" class="form-control" [(ngModel)]="record.gtype" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:2')" >
+                                <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                                <input type="text" class="form-control" capitalize="true" maxlength="2" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:3')" >
+                                <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="center bold-red">{{vari[0].REMOVAL_FILTER_CAUSES_LONG_RUN_TIME}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="pull-right">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <label style="margin-left:5px;">{{vari[0].ACTIVE_STATUS}}</label>
+                            <div id="activeStatus" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="record.activeStatus" style="padding-right: 10px;"
+                            (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:4')" ></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        <input type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:5')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-tool-type-find-form [lang]="vari[0]" *ngIf="assetTypeFindForm.componentLoaded" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
+<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

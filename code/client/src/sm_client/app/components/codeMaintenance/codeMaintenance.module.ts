@@ -106,6 +106,7 @@ import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
 import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
 import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
 import { GtCalibrationScheduleModule } from "./gtCalibrationSchedule/gtCalibrationSchedule.module";
+import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module";
 
 @NgModule({
   imports: [
@@ -216,6 +217,7 @@ import { GtCalibrationScheduleModule } from "./gtCalibrationSchedule/gtCalibrati
     CommodityCodeModule,
     GtCalibrationHistoryModule,
     GtCalibrationScheduleModule,
+    GtInactiveToolsModule,
   ],
   entryComponents: []
 })
