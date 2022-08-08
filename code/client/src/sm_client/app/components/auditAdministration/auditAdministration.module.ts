@@ -5,6 +5,7 @@ import { AuditObjectiveCommentsModule } from "./auditObjectiveComments/auditObje
 import { AuditScheduleReportModule } from "./auditScheduleReport/auditScheduleReport.module";
 import { AuditCompletionReportModule } from "./auditCompletionReport/auditCompletionReport.module";
 import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport/auditScheduleCalendarReport.module";
+import { AmToCaRelationReportModule } from "./amToCaRelationReport/amToCaRelationReport.module";
 
 
 @NgModule({
@@ -15,6 +16,7 @@ import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport
     AuditObjectiveCommentsModule,
     AuditScheduleReportModule,
     AuditScheduleCalendarReportModule,
+    AmToCaRelationReportModule,
   ],
   entryComponents: []
 })

@@ -20,7 +20,6 @@ export class TempEmptyParentDomain extends EventQueueService<TempEmptyParentDoma
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        
         /** First argument in getCustomTabInfoList is the state name from *.state file */
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.tempEmptyParent', this.customTabSettings);
     }

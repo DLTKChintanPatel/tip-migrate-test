@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import auditAdministrationComponent from './auditAdministration.component';
 import auditAdministrationDomain from './auditAdministration.domain';
-import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
+// import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 // import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 // import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 // import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
@@ -23,7 +23,7 @@ import 'angular-ui-sortable';
 let auditadministration = angular.module('app.auditadministration', [
     'ui.router',
     'ui.bootstrap',
-    amToCaRelationReport.name,
+    // amToCaRelationReport.name,
     // auditCompletionReport.name,
     // auditScheduleReport.name,
     // auditScheduleCalendarReport.name,
