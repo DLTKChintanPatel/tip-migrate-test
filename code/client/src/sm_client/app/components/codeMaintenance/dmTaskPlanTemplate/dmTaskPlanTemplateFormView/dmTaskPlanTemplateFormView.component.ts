@@ -31,6 +31,7 @@ import { isNullOrEmpty } from './../../../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'dm-task-plan-template-form-view',
@@ -57,22 +58,14 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     dmTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     templateTextUpdated: boolean;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
-    // reassigneeFindFormComponent: ReassigneeFindFormComponent;
-    // @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
-    //     if(element && this.findFormLoaded.reassignee) {
-    //         this.reassigneeFindFormComponent = element;
-    //         this.openAssignToFindForm();
-    //     }
-    // }
-    @ViewChild(DmTaskCodeFindFormComponent) dmTaskCodeFindFormComponent: DmTaskCodeFindFormComponent;
-    // dmTaskCodeFindFormComponent: DmTaskCodeFindFormComponent;
-    // @ViewChild(DmTaskCodeFindFormComponent) set dmTaskCodeFindFormInit(element: DmTaskCodeFindFormComponent) {
-    //     if(element && this.findFormLoaded.taskCode) {
-    //         this.dmTaskCodeFindFormComponent = element;
-    //         this.openTaskCodeFindForm();
-    //     }
-    // }
+    reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(e: ReassigneeFindFormComponent) {
+        this.reassigneeFindForm.componentSetter(e);
+    };
+    dmTaskCodeFindForm = new LazyLoadedChildHelper<DmTaskCodeFindFormComponent>();
+    @ViewChild(DmTaskCodeFindFormComponent) set dmTaskCodeFindFormInit(e: DmTaskCodeFindFormComponent) {
+        this.dmTaskCodeFindForm.componentSetter(e);
+    };
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachment: TipAttachmentBarComponent;
     @ViewChild("instructionHtmlEditor") instructionHtmlEditorComponent: DxHtmlEditorComponent;
@@ -730,7 +723,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 }
                 this.multiSelectFormViewFindForm = false;
             }
-            this.dmTaskCodeFindFormComponent.showFindForm(this.domain.fromModule, this.multiSelectFormViewFindForm);
+            this.dmTaskCodeFindForm.loadComponent()
+                .then( component => {
+                    component.showFindForm(this.domain.fromModule, this.multiSelectFormViewFindForm);
+                });
         }
     }
 
@@ -782,20 +778,18 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             } else if (!lodash.isEqual(formViewGridkey, this.selectedRelation)) {
                 return;
             }
-            this.reassigneeFindFormComponent.openReassignModal(false);
+            this.reassigneeFindForm.loadComponent()
+                .then( component => {
+                    component.openReassignModal(false);
+                });
         }
     }
 
     cancelReassignModal() {
-        this.reassigneeFindFormComponent.assigneeModelClickCancel();
-    }
-
-    onReassignClick(data: ReassignFindFormReassignEvent) {
-        if (data) {
-            this.selectedRelation.assignTo = data.newWhoResp;
-            this.relationDataEdited = true;
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-        }
+        this.reassigneeFindForm.loadComponent()
+            .then( component => {
+                component.assigneeModelClickCancel();
+            });
     }
 
     approvalGroupFindFormGridClickOK(newWhoResp: string) {
