@@ -1,15 +1,19 @@
-// LINT_TAG 3161DFEF1E815F0A627A0A6EF4D6AE0FD8184BE81BF027073B784479B0286D23
+// LINT_TAG DD7A85258F61B6E65FBA06C4E8111D1827FE5EA68291BE1A634905CFB4BA4390
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
@@ -213,14 +217,18 @@ public class ApqTypeService {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
+        ApqApprovals existingRecord = apqTypeDAO.getApqTypeApprGroupRel(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
         if (approvalRecord.getApqApprovalsPk() == 0) {
-            ApqApprovals existingRecord = apqTypeDAO.getApqTypeApprGroupRel(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
             if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL");
                 return response;
             }
         } else if (isNull(apqTypeDAO.getApqApprovalsByPk(approvalRecord.getApqApprovalsPk()))) {
             response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
+            return response;
+        }
+        if (!isNull(existingRecord) && approvalRecord.getApqApprovalsPk() != existingRecord.getApqApprovalsPk()) {
+            response.setMessage("DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL");
             return response;
         }
         approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 43E97F83F0D49DC0528D761D7F52F784F60FEEA080759B40832E0E63B4928197
+// LINT_TAG 7943F19703729CADCC8FB77CABC2C3B5D7152BF5A27025C621F31A99085A4B9B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -16,6 +17,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -90,34 +95,22 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public List<ApqTypeApprGroupRelDTO> getApqTypeApprGroupRelList(String type, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT APQ_APPROVALS.APQ_TYPE, ");
-        sql.append(" APQ_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" APQ_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" APQ_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" APQ_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" APQ_APPROVALS.LOCATE_CODE, ");
-        sql.append(" APQ_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" APQ_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" APQ_APPROVALS.APQ_APPROVALS_PK ");
-        sql.append(" FROM APQ_APPROVALS APQ_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON APQ_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE APQ_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND APQ_APPROVALS.APQ_TYPE = :type ");
-        sql.append(" ORDER BY APQ_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ApqTypeApprGroupRelDTO> criteria = builder.createQuery(ApqTypeApprGroupRelDTO.class);
+        Root<ApqApprovals> apqApprovalsRoot = criteria.from(ApqApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryList = query.list();
-        List<ApqTypeApprGroupRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new ApqTypeApprGroupRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(apqApprovalsRoot.get("apqType"), type));
+        predicates.add(builder.in(apqApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(apqApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(apqApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(apqApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(apqApprovalsRoot.get("asmntOrder")));
+
+        return session.createQuery(criteria).getResultList();
     }
 
     public ApqApprovals getApqTypeApprGroupRel(String type, String groupId, List<String> businessUnitList) {
@@ -129,41 +122,23 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public ApqTypeApprGroupRelDTO getApqTypeApprGroupRelWithDetail(String type, String groupId, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT APQ_APPROVALS.APQ_TYPE, ");
-        sql.append(" APQ_APPROVALS.GROUP_ID, ");
-        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
-        sql.append(" APQ_APPROVALS.ASMNT_ORDER, ");
-        sql.append(" APQ_APPROVALS.BUSINESS_UNIT, ");
-        sql.append(" APQ_APPROVALS.ORIG_BUSINESS_UNIT, ");
-        sql.append(" APQ_APPROVALS.LOCATE_CODE, ");
-        sql.append(" APQ_APPROVALS.DATE_MODIFIED, ");
-        sql.append(" APQ_APPROVALS.WHO_MODIFIED, ");
-        sql.append(" APQ_APPROVALS.APQ_APPROVALS_PK ");
-        sql.append(" FROM APQ_APPROVALS APQ_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON APQ_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
-        sql.append(" WHERE APQ_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND APQ_APPROVALS.APQ_TYPE = :type ");
-        sql.append(" AND APQ_APPROVALS.GROUP_ID = :groupId ");
-        sql.append(" ORDER BY APQ_APPROVALS.ASMNT_ORDER \n");
-
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("type", type);
-        query.setParameter("groupId", groupId);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ApqTypeApprGroupRelDTO> criteria = builder.createQuery(ApqTypeApprGroupRelDTO.class);
+        Root<ApqApprovals> apqApprovalsRoot = criteria.from(ApqApprovals.class);
+        Root<GApprGroups> gApprGroupsRoot = criteria.from(GApprGroups.class);
 
-        List<Object[]> queryList = query.list();
-        Object[] queryResponse = null;
-        if (queryList.size() > 1) {
-            queryResponse = queryList.stream().filter(x -> x[4].equals(businessUnitList.get(0))).findFirst().orElse(null);
-            if (queryResponse == null) {
-                queryResponse = queryList.get(0);
-            }
-        } else if(!queryList.isEmpty()) {
-            queryResponse = queryList.get(0);
-        }
-        return queryResponse == null ? null : new ApqTypeApprGroupRelDTO(queryResponse);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(apqApprovalsRoot.get("apqType"), type));
+        predicates.add(builder.in(apqApprovalsRoot.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(apqApprovalsRoot.get("groupId")).value(groupId));
+        predicates.add(builder.equal(apqApprovalsRoot.get("groupId"), gApprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(apqApprovalsRoot.get("origBusinessUnit"), gApprGroupsRoot.get("businessUnit")));
+
+        criteria.multiselect(apqApprovalsRoot, gApprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(apqApprovalsRoot.get("asmntOrder")));
+
+        return session.createQuery(criteria).getSingleResult();
     }
 
     public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(String apqType, List<String> businessUnitList) {
