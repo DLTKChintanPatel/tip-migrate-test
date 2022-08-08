@@ -1,4 +1,4 @@
-// LINT_TAG 851A5A4222C370031943C5102ED2138C5CF5196AEB282445CFD674D4548C75B
+// LINT_TAG 26FBC80EEB5AD6EF38A72495EE16F81F3315732BAF9CE951AE0BD520C2DF6DC0
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -152,7 +152,7 @@ import './accessControl/acAdministration/acGeneral/motd/motd';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
-import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
+// import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
@@ -346,7 +346,7 @@ export default angular.module('app.components', [
     gtNotificationTemplate.name,
     // chNotificationTemplate.name,
     dmNotificationTemplate.name,
-    caNotificationTemplate.name,
+    // caNotificationTemplate.name,
     //  amNotificationTemplate.name,
     "app.motd",
     // "app.ipfai",

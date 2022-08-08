@@ -52,6 +52,7 @@ import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingMo
 import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
+import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 
 @NgModule({
   imports: [
@@ -106,7 +107,8 @@ import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministra
     ComplaintHandlingModule,
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
-    ApqNotificationTemplateModule
+    ApqNotificationTemplateModule,
+    CaNotificationTemplateModule,
   ],
   entryComponents: []
 })

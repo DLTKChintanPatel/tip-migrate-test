@@ -4,8 +4,6 @@ import DataService from "../../../common/dataservice/dataService";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 
-
-
 @Component({
     selector: 'ch-notification-template',
 	templateUrl: './chNotificationTemplate.html'
