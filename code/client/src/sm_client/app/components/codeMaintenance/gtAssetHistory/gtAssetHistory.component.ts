@@ -140,7 +140,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         if (element && this.findFormLoaded.loginId) {
             this.loginIdFindFormComponent = element;
-            this.openAssignedToFindFormIn(true);
+            this.openAssignedToFindFormIn(this.isCheckedInEmployee);
         }
     }
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
@@ -393,8 +393,8 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     }
 
     openAssignedToFindFormIn(isCheckedIn: boolean) {
+        this.isCheckedInEmployee = isCheckedIn;
         if (this.findFormLoaded.loginId) {
-            this.isCheckedInEmployee = isCheckedIn;
             this.loginIdFindFormComponent.showFindForm();
         } else {
             this.findFormLoaded.loginId = true;
