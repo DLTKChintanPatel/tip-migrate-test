@@ -177,9 +177,16 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
             usingChildren: false,
             templateName: '',
             templateDesc: '',
-            appliesToDM: lodash.isEqual(this.fromModule, 'DM'),
-            appliesToAPQ: lodash.isEqual(this.fromModule, 'APQ'),
-            appliesToCM: lodash.isEqual(this.fromModule, 'CM'),
+            appliesToDM: null,
+            appliesToAPQ: null,
+            appliesToCM: null,
         };
+        if (this.fromModule == 'DM') {
+            this.queryData.appliesToDM = true;
+        } else if (this.fromModule == 'APQ') {
+            this.queryData.appliesToAPQ = true;
+        } else if(this.fromModule == 'CM') {
+            this.queryData.appliesToCM = true;
+         }
     }
 }

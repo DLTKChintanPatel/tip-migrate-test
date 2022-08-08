@@ -629,7 +629,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // CH > CH General > Persons/Approval Group
   CH_PERSON_OR_APPROVAL_GROUP_GRID_CONTAINER = "chPersonOrApprovalGroupGridContainer",
-  CH_PERSON_OR_APPROVAL_GROUP_GRID_GENERIC_NAME = "chPersonOrApprovalGroupListGenericName"
+  CH_PERSON_OR_APPROVAL_GROUP_GRID_GENERIC_NAME = "chPersonOrApprovalGroupListGenericName",
 
   // Task Plan Template
   DM_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "dmTaskTemplateUpperListGridContainer",
