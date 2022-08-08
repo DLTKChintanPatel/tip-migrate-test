@@ -919,8 +919,10 @@ import { ChPersonListRequestDTO } from './dto/chPersonListRequestDTO.model';
 import { ChPersonListResp } from './dto/chPersonListResp.model';
 import { ChApprovalGroupListRequestDTO } from './dto/chApprovalGroupListRequestDTO.model';
 import { ChApprovalGroupListResp } from './dto/chApprovalGroupListResp.model';
-
-
+import { GTaskPlanTemplateListResponseDTO } from './dto/gTaskPlanTemplateListResponseDTO.model';
+import { GTaskPlanTemplateLowerListResponseDTO } from './dto/gTaskPlanTemplateLowerListResponseDTO.model';
+import { GTaskPlanTemplateUpperRequestDTO } from './dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { GTaskPlanTemplateUpperResponseDTO } from './dto/gTaskPlanTemplateUpperResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3752,7 +3754,21 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<SaveNotificationTemplateDTO>("notificationTemplate/deleteNotificationTemplate", params);
     }
 
+    saveOrUpdateGTaskPlanTemplateUpper(params: GTaskPlanTemplateUpperResponseDTO) {
+        return this.doPut<GTaskPlanTemplateUpperResponseDTO>('g/saveOrUpdateGTaskPlanTemplateUpper', params);
+    }
 
+    getGTaskPlanTemplateLowerList(params: GTaskPlanTemplateUpperRequestDTO) {
+        return this.doPut<GTaskPlanTemplateLowerListResponseDTO>('g/getGTaskPlanTemplateLowerList', params);
+    }
+
+    saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params: GTaskPlanTemplateLowerListResponseDTO) {
+        return this.doPut<GTaskPlanTemplateLowerListResponseDTO>('g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList', params);
+    }
+
+    getGTaskPlanTemplateUpperList(params: GTaskPlanTemplateUpperRequestDTO) {
+        return this.doPut<GTaskPlanTemplateListResponseDTO>('g/getGTaskPlanTemplateUpperList', params);
+    }
 }
 
  
