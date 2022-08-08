@@ -1,4 +1,4 @@
-// LINT_TAG A1F818DFDEC06DB83AD351841A3E333BA49384BA00BB79E96CC27D1143F4D315
+// LINT_TAG CFC2E1ECC4F01ECBEDC6F0AAA8C58401301EE9D2E0B4FE9B44BBE4A0AF35C8E2
 'use strict';
 
 class AmTypeCATypeRelationService {
@@ -27,6 +27,12 @@ class AmTypeCATypeRelationService {
                 dataField: 'businessUnit',
                 allowEditing: false,
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "allowEditing": false,
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT
             }
         ]
         return columns;
