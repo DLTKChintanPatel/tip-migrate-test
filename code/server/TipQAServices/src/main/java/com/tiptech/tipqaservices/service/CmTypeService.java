@@ -1,8 +1,8 @@
-// LINT_TAG B37C0AAE81087B484E839144201FAD84EC29D110A478CE1586C990EB1B4D412A
+// LINT_TAG D318787C47018178E95D62EBFB7240A5CE8EF483477B8110416B5AAEB342DEE8
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -275,7 +275,7 @@ public class CmTypeService {
             response.setMessage("CM_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
             return response;
         }
-        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(businessUnitList, cmTaskPlanTmplt.getTemplateName(), 0, null);
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(businessUnitList, cmTaskPlanTmplt.getTemplateName(), 0, "A");
         if (isNull(gTaskPlanTemplateUpper)) {
             response.setMessage("PLEASE_ENTER_VALID_TASK_PLAN_TEMP");
             return response;
@@ -285,6 +285,7 @@ public class CmTypeService {
             response.setMessage("DUPLICATE_CM_TYPE_TO_TASK_PLAN_TEMP_REL");
             return response;
         }
+        cmTaskPlanTmplt.setOrigBusinessUnit(gTaskPlanTemplateUpper.getBusinessUnit());
         cmTypeDAO.saveOrUpdate(cmTaskPlanTmplt);
         CmTypeTaskPlanTempRelDTO dto = cmTypeDAO.getCmTypeTaskPlanTempRelWithDetail(request.getCmTypeTaskPlanTempRelRecord().getCmType(), request.getCmTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
         response.setCmTypeTaskPlanTempRelRecord(dto);
