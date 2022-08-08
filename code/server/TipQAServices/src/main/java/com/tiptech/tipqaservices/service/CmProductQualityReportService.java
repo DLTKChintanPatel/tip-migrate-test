@@ -1,4 +1,4 @@
-// LINT_TAG BDB8A674B858D799932EC02F6D7F4196C82B21CE65C53F8AF1812B44EE272A69
+// LINT_TAG 90555236C15089A0528CC2F9652BBF552D81AE60E9F16AFCBF4935416FCF475
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
@@ -52,7 +52,7 @@ public class CmProductQualityReportService extends BaseDAO {
     public CmProcessReportUpdateSaveResponseDTO updateSaveCmProcessReportRecord(
             CmProcessReportUpdateSaveRequestDTO request) {
         CmProcessReportUpdateSaveResponseDTO response = new CmProcessReportUpdateSaveResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getCmProcessReportRecord().getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getCmProcessReportRecord().getBusinessUnit());
         CmProcessReport cmProcessReportRecord = cmProcessReportDAO.getCmProcessReportRecordData(
                 request.getCmProcessReportRecord().getCmRptType(), businessUnits);
         CmProcessReport newCmProcessReportRecord = new CmProcessReport();
