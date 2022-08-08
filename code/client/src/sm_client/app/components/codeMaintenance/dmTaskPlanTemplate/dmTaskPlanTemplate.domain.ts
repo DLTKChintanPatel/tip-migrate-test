@@ -37,7 +37,7 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
 
     constructor (private uiRouter : UIRouter) {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmtaskplantemplate", "TASK_PLAN_TEMPLATE");
         this.clear();
     }

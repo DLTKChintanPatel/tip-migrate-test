@@ -137,6 +137,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             this.saveData();
         });
+        this.getAttachmentSettings();
     }
 
     ngOnDestroy(): void {
@@ -177,7 +178,9 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setMemoAndAttachment() : void {
         this.getMemo();
-        this.getAttachmentSettings();
+        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
+        this.instructionAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', '');
+        this.instructionAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0);
     }
 
     getAttachmentSettings() {
@@ -217,7 +220,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         }
     }
 
-    setCommentsElement(memoHtml) {
+    setCommentsElement(memoHtml: string) {
         this.memoLoading = true;
         this.memoText = memoHtml;
         setTimeout(() => {
@@ -294,7 +297,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.component.selectRows([this.selectedRelation], false);
             }
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setRelationRecord
+                changeRecordSelection: this.setRelationRecord.bind(this)
             });
         };
         gridConfig.onRowClick = (e) => {
@@ -457,6 +460,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         }
         this.updatedDmTaskPlanTemplateRelationGridData = [];
         let exists = false;
+        let warningMessage = "";
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].taskCode) {
                 recordsToSave[i].templateULSN = this.record.templateULSN;
@@ -467,19 +471,16 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     };
                     params.lowerTemplateList.push(loginIdRelation);
                 } else {
-                    let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    if (this.relationNewRecord) {
-                        this.setParamOnError();
-                    } else {
-                        this.multiSelectFormViewFindForm = false;
-                        this.updatedDmTaskPlanTemplateRelationGridData = [];
-                    }
+                    warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
                     exists = true;
                     break;
                 }
             } else {
-                let warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
+                warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
+                exists = true;
+                break;
+            }
+            if (exists) {
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
@@ -487,8 +488,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     this.multiSelectFormViewFindForm = false;
                     this.updatedDmTaskPlanTemplateRelationGridData = [];
                 }
-                exists = true;
-                break;
             }
         }
         return {
@@ -807,7 +806,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         }
     }
 
-    checkBoxToggled(event: any): void {
+    checkBoxToggled(): void {
         this.codeMaintenanceFormViewComponent.valueChanged();
         this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
     }

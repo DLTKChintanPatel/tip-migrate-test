@@ -10,6 +10,7 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTaskPlanTemplateDomain, DmTaskPlanTemplateDomainEventTypes } from '../dmTaskPlanTemplate.domain';
 import { DmTaskPlanTemplateListService } from './dmTaskPlanTemplateList.service';
 
@@ -48,11 +49,28 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GTaskPlanTemplateUpper, DmTaskPlanTemplateDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.dmTaskPlanTemplateListService.getListGridColumns(this.vari[0]),
+            this.filterGridColumns(this.dmTaskPlanTemplateListService.getListGridColumns(this.vari[0])),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    filterGridColumns(columns: TipGridColumn[]): TipGridColumn[] {
+        let activeModuleColumn = 'appliesTo' + this.domain.fromModule;
+        let allModuleColumns = [
+            'appliesToDM',
+            'appliesToAPQ',
+            'appliesToCM',
+        ];
+        let moduleColumns = allModuleColumns.filter(column => column != activeModuleColumn);
+        moduleColumns.forEach(column => {
+            let index = columns.findIndex(item => item['dataField'] == column);
+            if (index > -1) {
+                columns.splice(index, 1);
+            }
+        });
+        return columns;
     }
 }

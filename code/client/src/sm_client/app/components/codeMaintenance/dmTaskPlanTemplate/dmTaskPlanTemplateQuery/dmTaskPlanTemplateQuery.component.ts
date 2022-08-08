@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 
 @Component({
@@ -51,9 +51,9 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
             "rstatus":      this.domain.queryData.active ? 'A' : 'I',
             "templateName": this.domain.queryData.templateName,
             "templateDesc": this.domain.queryData.templateDesc,
-            "appliesToDM":  this.domain.queryData.appliesToDM ? 'T' : 'F',
-            "appliesToAPQ": this.domain.queryData.appliesToAPQ ? 'T' : 'F',
-            "appliesToCM":  this.domain.queryData.appliesToCM ? 'T' : 'F',
+            "appliesToDM":  prepareCheckboxParams(this.domain.queryData, 'appliesToDM'),
+            "appliesToAPQ": prepareCheckboxParams(this.domain.queryData, 'appliesToAPQ'),
+            "appliesToCM":  prepareCheckboxParams(this.domain.queryData, 'appliesToCM'),
             "queryLbu":     this.domain.queryData.usingChildren,
         };
         this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params)
