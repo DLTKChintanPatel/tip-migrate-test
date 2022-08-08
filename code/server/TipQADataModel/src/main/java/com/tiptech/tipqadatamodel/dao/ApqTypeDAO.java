@@ -1,4 +1,4 @@
-// LINT_TAG 7943F19703729CADCC8FB77CABC2C3B5D7152BF5A27025C621F31A99085A4B9B
+// LINT_TAG 349DEB5A1F50AE365FC8886606DCAF87FFCAC8FB4CF45D3201DA958712C37914
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -321,13 +321,13 @@ public class ApqTypeDAO extends BaseDAO {
         return list;
     }
 
-    public <T> void deleteApqTypeRelations(List<String> businessUnitList, String apqType, String typeField, Class<T> className) {
+    public <T> void deleteApqTypeRelations(List<String> businessUnitList, String type, String typeField, Class<T> className) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, typeField, apqType));
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, type));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
             List<T> relations = queryList(className, conditions, session);
             if (relations != null && !relations.isEmpty()) {
