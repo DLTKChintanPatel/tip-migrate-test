@@ -1,0 +1,270 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vari[0].CALIBRATION_SCHEDULE}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
+        <div class="col-md-8 col-sm-12">  
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field 
+                            type="date"
+                            max='9999-12-31'
+                            min='1900-01-01'
+                            [(ngModel)]="record.dateCreatedFrom"
+                            class-name="form-control" 
+                            (focus)="helpModalListener(vari[0].FROM, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:0')"
+                            show-message-in-modal="true">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field 
+                            type="date"
+                            max='9999-12-31'
+                            min='1900-01-01'
+                            [(ngModel)]="record.dateCreatedTo"
+                            class-name="form-control" 
+                            (focus)="helpModalListener(vari[0].TO, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:1')"
+                            show-message-in-modal="true">
+                        </tip-date-field>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                    <input type="text" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
+                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:2')" >
+                    <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].CATEGORY_CODE}}">{{vari[0].CATEGORY_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:3')" >
+                    <!-- <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:4')" >
+                    <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].TOOL_STATUS}}">{{vari[0].TOOL_STATUS}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].TOOL_STATUS, 'Tool_Status', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:5')" >
+                    <span (click)="openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PROCEDURE_CODE}}">{{vari[0].PROCEDURE_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.commRefNum" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROCEDURE_CODE, 'Procedure_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:6')" >
+                    <span (click)="openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                    <input type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:7')" >
+                    <datalist id="workCenterMRUList">
+                        <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
+                    <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:8')" >
+                    <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].GT_TECHNICIAN}}">{{vari[0].GT_TECHNICIAN}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.technician" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].GT_TECHNICIAN, 'GT_TECHNICIAN', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:9')" >
+                    <span (click)="openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].GT_SUPPLIER}}">{{vari[0].GT_SUPPLIER}}</label>
+                    <input [disabled]="record.reportOption != 'E'" type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].GT_SUPPLIER, 'Supplier', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:10')" >
+                    <datalist id="supplierMRUList">
+                        <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
+                    <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
+                    <!-- <input [disabled]="record.reportOption != 'E'" type="text" class="form-control" [(ngModel)]="record.siteCode" name="none" autocomplete="off"> -->
+                    <select [disabled]="record.reportOption != 'E'" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="record.siteCode"
+                    (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:11')" >
+                        <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
+                    </select> 
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ASSET_TYPE, 'Asset_Number', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:12')" >
+                    <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:13')" >
+                    <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vari[0].USE_TOOL_STATUS_FILTER}}</label>
+                    <input type="checkbox" [(ngModel)]="record.useToolFilter" (focus)="helpModalListener(vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:14')"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].REPORT_SELECTION}}">{{vari[0].REPORT_SELECTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.reportSelection" value="D" name="reportSelectionSection"
+                                    (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Calibration_Type_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:17')" />
+                                <label>{{vari[0].DATE_SCHEDULED}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.reportSelection" value="P" name="reportSelectionSection"
+                                    (focus)="helpModalListener(vari[0].PM_SCHEDULE_OVERDUE, 'Calibration_Type_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:18')"/>
+                                <label>{{vari[0].PM_SCHEDULE_OVERDUE}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" (change)="changeReportOption(true)" [(ngModel)]="record.reportOption" value="P" name="reportOptionSection"
+                                    (focus)="helpModalListener(vari[0].ALL_GAGES, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:19')" />
+                                <label>{{vari[0].ALL_GAGES}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" (change)="changeReportOption(false)" [(ngModel)]="record.reportOption" value="E" name="reportOptionSection"
+                                    (focus)="helpModalListener(vari[0].GT_CALIBRATED_EXT, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:20')" />
+                                <label>{{vari[0].GT_CALIBRATED_EXT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" (change)="changeReportOption(true)" [(ngModel)]="record.reportOption" value="I" name="reportOptionSection"
+                                    (focus)="helpModalListener(vari[0].GT_CALIBRATED_INT, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:21')" />
+                                <label>{{vari[0].GT_CALIBRATED_INT}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">{{vari[0].ORDER_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.orderBy" value="D" name="orderBySection"
+                                    (focus)="helpModalListener(vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:22')" />
+                                <label>{{vari[0].DATE_CALIBRATION_DUE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.orderBy" value="A" name="orderBySection"
+                                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:23')" />
+                                <label>{{vari[0].ASSET_NUMBER}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.orderBy" value="G" name="orderBySection"
+                                    (focus)="helpModalListener(vari[0].GT_LOGIN_ID, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:24')" />
+                                <label>{{vari[0].GT_LOGIN_ID}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div  class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.groupBy" value="N" name="groupBySection"
+                                    (focus)="helpModalListener(vari[0].NO_GROUPING, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vari[0].NO_GROUPING}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.groupBy" value="S" name="groupBySection"
+                                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:15')" />
+                                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.groupBy" value="L" name="groupBySection"
+                                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vari[0].LOCATION_CODE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" [(ngModel)]="record.groupBy" value="T" name="groupBySection"
+                                    (focus)="helpModalListener(vari[0].GT_TECHNICIAN, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vari[0].GT_TECHNICIAN}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-stock-room-loc-find-form [lang]="vari[0]" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+<tip-procedure-code-find-form [lang]="vari[0]" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)"></tip-procedure-code-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-tool-type-find-form [lang]="vari[0]" *ngIf="assetTypeFindForm.componentLoaded" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
+<tip-asset-status-find-form [lang]="vari[0]" *ngIf="assetStatusFindForm.componentLoaded" (onOkClicked)="assetStatusFindFormGridClickOK($event)"></tip-asset-status-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-download-file [vari]="vari[0]"></tip-download-file>
