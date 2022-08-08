@@ -1,4 +1,4 @@
-// LINT_TAG 3706BE5C3E9244119DB83413C28EFCA4E4DC9830DF38DD94A08E17E973683F24
+// LINT_TAG 21AD07FF8C197FDF15C6FC9F5F6C30DB868BC7E10A59CFF79362949ED55CB6C5
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -291,7 +291,7 @@ class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     '100',
             "dataField":    'attribute',
-            "caption":      lang.ATTRIBUTE,
+            "caption":      lang.PASS_FAIL,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.attribute;
                 if ( options.data.measurementType != 'A' ) {

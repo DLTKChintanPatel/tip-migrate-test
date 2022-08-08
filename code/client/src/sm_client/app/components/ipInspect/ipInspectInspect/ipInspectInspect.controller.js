@@ -1,4 +1,4 @@
-// LINT_TAG C93F7AE89FA0966D5A3B341A7D605BC0ED4BB504AEDA8D2536293F154702AD35
+// LINT_TAG C642CB23E8A09531CBFE1E8C22CD30CF500FB369843F3362A1F38169A9A91FA0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -453,14 +453,6 @@ class IpInspectInspectController extends IpInspectController {
                 //     e.cancel = true;
                 //     return;
                 // }
-                // if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countResultRows(e.row.data.pk) == 1)) {
-                //     e.cancel = true;
-                //     return;
-                // }
-                // if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countResultRows(e.row.data.pk) == 1)) {
-                //     e.cancel = true;
-                //     return;
-                // }
                 if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                     e.editorOptions.onFocusIn = function (e1) {
                         if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
@@ -590,44 +582,10 @@ class IpInspectInspectController extends IpInspectController {
                         }
 
                         if ( e.dataField == "passQty" ) {
-                            self.showWarningMessageAndUpdateValue(e, args, self, "passQty");
-                            // $log.info( 'onValueChanged', args );
-                            // if (self.ipType.alwPfEdAftMeas == 'P') {
-                            //     self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
-                            //     self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
-                            //     self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                            // } else if (self.ipType.alwPfEdAftMeas == 'M') {
-                            //     self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
-                            //     self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
-                            //     self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            //         if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                            //             e.row.data.passQty = args.value;
-                            //             self.dataModified();
-                            //             self.setHasChanged();
-                            //             for (let i = 0; i < self.ipInspectInspectionGridData.length; i++) {
-                            //                 if (self.ipInspectInspectionGridData[i].pk == e.row.data.pk) {
-                            //                     self.ipInspectInspectionGridData[i].passQty = args.value;
-                            //                     self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
-                            //                     self.attributeUpdate(self.ipInspectInspectionGridData[i]);
-                            //                 }
-                            //             }
-                            //         }
-                            //     });
-                            // }
+                            self.showWarning(e, args, self, "passQty");
                         }
                         if ( e.dataField == "failQty" ) {
-                            self.showWarningMessageAndUpdateValue(e, args, self, "failQty");
-                            // $log.info( 'onValueChanged', args );
-                            // e.row.data.failQty = args.value;
-                            // self.dataModified();
-                            // self.setHasChanged();
-                            // for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                            //     if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
-                            //         self.ipInspectInspectionGridData[i].failQty = args.value;
-                            //         self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
-                            //         self.attributeUpdate(self.ipInspectInspectionGridData[i]);
-                            //     }
-                            // }
+                            self.showWarning(e, args, self, "failQty");
                         }
                         if ( e.dataField == "operationStatus" ) {
                             $log.info( 'onValueChanged', args );
@@ -739,10 +697,6 @@ class IpInspectInspectController extends IpInspectController {
                 // if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
                 //     e.cancel = true;
                 // }
-                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1)))
-                            && !overrideNoEdit) {
-                    e.cancel = true;
-                }
             }
             // this.timeout(() => {
             //     e.component.selectRows([ e.data ], false);
@@ -3664,7 +3618,7 @@ class IpInspectInspectController extends IpInspectController {
             }
         });
     }
-    showWarningMessageAndUpdateValue(e, args, self, key) {
+    showWarning(e, args, self, key) {
         $log.info( 'onValueChanged', args );
         if (self.ipType.alwPfEdAftMeas == 'P') {
             self.warningMessage = self.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
@@ -3675,39 +3629,24 @@ class IpInspectInspectController extends IpInspectController {
             self.warningMessage = self.warningMessage.replace("%1%", e.row.data.critCode);
             self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                    e.row.data[key] = args.value;
-                    self.dataModified();
-                    self.setHasChanged();
-                    for (let i = 0; i < self.ipInspectInspectionGridData.length; i++) {
-                        if (self.ipInspectInspectionGridData[i].pk == e.row.data.pk) {
-                            self.ipInspectInspectionGridData[i][key] = args.value;
-                            self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
-                            self.attributeUpdate(self.ipInspectInspectionGridData[i]);
-                        }
-                    }
+                    this.updateValue(e, args, self, key);
                 }
             });
+        } else {
+            this.updateValue(e, args, self, key);
         }
     }
-    warningMessageShow() {
-        if (this.inspectionData.ipTypeObj.alwPfEdAftMeas == 'P') {
-            this.warningMessage = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
-            this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage("ARMAN"));
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( response =>{
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                    return false;
-                }
-            });
-        } else if (this.inspectionData.ipTypeObj.alwPfEdAftMeas == 'M') {
-            this.warningMessage = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
-            this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage("ANIS"));
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    return true;
-                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                    return false;
-                }
-            });
+
+    updateValue(e, args, self, key) {
+        e.row.data[key] = args.value;
+        self.dataModified();
+        self.setHasChanged();
+        for (let i = 0; i < self.ipInspectInspectionGridData.length; i++) {
+            if (self.ipInspectInspectionGridData[i].pk == e.row.data.pk) {
+                self.ipInspectInspectionGridData[i][key] = args.value;
+                self.criteriaStatusUpdate(self.ipInspectInspectionGridData[i]);
+                self.attributeUpdate(self.ipInspectInspectionGridData[i]);
+            }
         }
     }
 }
