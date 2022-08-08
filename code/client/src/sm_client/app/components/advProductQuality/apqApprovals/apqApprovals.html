@@ -132,5 +132,5 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.reassign" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>

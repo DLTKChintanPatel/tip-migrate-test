@@ -394,7 +394,7 @@
 </div>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.loginId" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
 <!-- <tiploginidfindform lang="vari[0]" pagescope="vm"></tiploginidfindform> -->
 <tip-dm-task-code-find-form [lang]="vari[0]"></tip-dm-task-code-find-form>

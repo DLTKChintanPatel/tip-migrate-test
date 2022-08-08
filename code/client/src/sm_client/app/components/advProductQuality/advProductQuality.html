@@ -272,7 +272,7 @@
     </div>
 </div>
 
-<tip-info-drill-down *ngIf="findFormLoaded.infoDrillDown" [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-apq-subscription [vari]="vari"></tip-apq-subscription>
 <tip-reassignee-find-form *ngIf="reassignFindFormLoaded" [lang]="vari[0]"

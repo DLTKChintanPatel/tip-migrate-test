@@ -37,6 +37,7 @@ import { map } from "rxjs/operators";
 import { ApqDeleteRequestDTO } from "../../common/dataservice/dto/apqDeleteRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -51,12 +52,9 @@ type ProcessReportOption = {
     templateUrl: './advProductQuality.html'
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    infoDrillDown: TipInfoDrilldownComponent
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     apqTypeToApqProcessReportList: ApqTypeRptTypeRel[];
     apqProcessReportTypeList: ApqProcessReport[];
-    findFormLoaded = { infoDrillDown: false, };
-    infoDrillDownAfterInit: Function;
     apqTypeSelect: ApqType;
     processReport: ProcessReportOption;
     reportTypeList: string[];
@@ -68,12 +66,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     documentReversalApqStatus: string;
     documentReversalComment: string;
     documentReversalAskComments: boolean;
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown = element;
-        if (this.infoDrillDownAfterInit) {
-            this.infoDrillDownAfterInit();
-            this.infoDrillDownAfterInit = null;
-        }
+        this.infoDrillDown.componentSetter(element);
     }
     @ViewChild('apqTypeGrid') apqTypeGrid: GridComponent;
     apqTypeListGridContainer: string;
@@ -138,29 +133,25 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     drilldownAssignedTo() {
-        if (this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDown.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.getApqRecord().apqWhoResp,
-                businessUnit: this.userData.businessUnit
-            });
-        } else {
-            this.findFormLoaded.infoDrillDown = true;
-            this.infoDrillDownAfterInit = this.drilldownAssignedTo;
-        }
+        this.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownValue: this.domain.getApqRecord().apqWhoResp,
+                    businessUnit: this.userData.businessUnit
+                });
+            })
     }
 
     drilldownRevisedBy() {
-        if (this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDown.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.getApqRecord().whoModified,
-                businessUnit: this.userData.businessUnit
-            });
-        } else {
-            this.findFormLoaded.infoDrillDown = true;
-            this.infoDrillDownAfterInit = this.drilldownRevisedBy;
-        }
+        this.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownValue: this.domain.getApqRecord().whoModified,
+                    businessUnit: this.userData.businessUnit
+                });
+            })
     }
 
     allowPrev() {
