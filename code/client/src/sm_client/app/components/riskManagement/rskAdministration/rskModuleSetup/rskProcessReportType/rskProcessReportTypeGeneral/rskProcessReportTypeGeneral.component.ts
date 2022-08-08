@@ -1,0 +1,46 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { UIRouter } from '@uirouter/angular';
+import { RskProcessReportTypeGeneralService } from './rskProcessReportTypeGeneral.service';
+import { RskProcessReportTypeDomain } from '../rskProcessReportType.domain';
+import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import DataService from "../../../../../../common/dataservice/dataService";
+import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
+
+@Component({
+    selector: 'rsk-process-report-type-general',
+    templateUrl: './rskProcessReportTypeGeneral.html'
+})
+export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonController implements OnInit, OnDestroy {
+    rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService;
+    domain: RskProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    record: any;
+    vari: any[];
+
+    constructor(rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService, dataService: DataService,
+                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("rskProcessReportTypeGeneral", dataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+
+        this.rskProcessReportTypeGeneralService = rskProcessReportTypeGeneralService;
+        this.domain = rskProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

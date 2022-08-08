@@ -17,6 +17,8 @@ import { ApqSubscriptionModule } from "./apqSubscription/apqSubscription.module"
 import { ApqStatusPresentationModalModule } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.module";
 import { ApqTaskPlanModule } from "./apqTaskPlan/apqTaskPlan.module";
 import { ApqClosureModule } from './apqClosure/apqClosure.module';
+import { ApqApprovalsModule } from "./apqApprovals/apqApprovals.module";
+import { ApqActionHistoryModule } from "./apqActionHistory/apqActionHistory.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -33,6 +35,8 @@ import { ApqClosureModule } from './apqClosure/apqClosure.module';
     ApqProcessingModule,
     ApqTaskPlanModule,
     ApqClosureModule,
+    ApqApprovalsModule,
+    ApqActionHistoryModule,
     ApqStatusPresentationModalModule,
     UIRouterModule.forChild({
       states: [

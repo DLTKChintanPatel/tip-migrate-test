@@ -1,4 +1,4 @@
-// LINT_TAG 4AD3599876057508092AD826073F296F69ACEC89012C236616DAB3C5924E4C3A
+// LINT_TAG 5228AD434A145CC81BE3051B301A7D0B509CC32F1AB81784829313684301DA2A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -20,7 +20,6 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
-import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
 import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
@@ -119,7 +118,7 @@ import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
-import DataService from '../common/dataservice/dataService';
+//import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
@@ -134,7 +133,6 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
-import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
@@ -170,12 +168,10 @@ import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
-import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
-import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 // import failureMode from './codeMaintenance/failureMode/failureMode';
@@ -315,7 +311,6 @@ export default angular.module('app.components', [
     'app.rimaintenance',
     'app.chlettertype',
     // 'app.chreports',
-    chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
     'app.tmskilllevel',
@@ -329,7 +324,6 @@ export default angular.module('app.components', [
     tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
-    'app.snprocreporttype',
     'app.snnotificationtemplate',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
@@ -362,7 +356,6 @@ export default angular.module('app.components', [
     'app.riskmanagement',
     rskType.name,
     rskReports.name,
-    rskProcessReportType.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,
@@ -372,7 +365,6 @@ export default angular.module('app.components', [
     fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,
-    fmeProcessReportType.name,
     // detectionControl.name,
     // preventionControl.name,
     // failureMode.name,

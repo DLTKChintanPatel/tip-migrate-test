@@ -840,6 +840,8 @@ import { AuditSpecificCriteriaUpdateResponseDTO } from './dto/auditSpecificCrite
 import { GetAmSpecificCriteriaListRequestDTO } from './dto/getAmSpecificCriteriaListRequestDTO.model';
 import { GetAmSpecificCriteriaListResponseDTO } from './dto/getAmSpecificCriteriaListResponseDTO.model';
 import { GetAuditSpecificCriteriaListResponseDTO } from './dto/getAuditSpecificCriteriaListResponseDTO.model';
+import { AmTypeToCommCritAuditListRequestDTO } from './dto/amTypeToCommCritAuditListRequestDTO.model';
+import { AmTypeToCommCritAuditListResponseDTO } from './dto/amTypeToCommCritAuditListResponseDTO.model';
 import { ApqTypeApprGroupRelListResponseDTO } from './dto/apqTypeApprGroupRelListResponseDTO.model';
 import { ApqTypeApprGroupRelUpdateSaveRequestDTO } from './dto/apqTypeApprGroupRelUpdateSaveRequestDTO.model';
 import { ApqTypeApprGroupRelUpdateSaveResponseDTO } from './dto/apqTypeApprGroupRelUpdateSaveResponseDTO.model';
@@ -869,10 +871,56 @@ import { CommCodeClauseCodeRelationListRequestDTO } from './dto/commCodeClauseCo
 import { CommCodeClauseCodeRelationListResponseDTO } from './dto/commCodeClauseCodeRelationListResponseDTO.model';
 import { GetChLetterTypeListResponseDTO } from './dto/getChLetterTypeListResponseDTO.model';
 import { ChRecordGetRequestDTO } from './dto/chRecordGetRequestDTO.model';
+import { CmProcessReportListResponseDTO } from "./dto/cmProcessReportListResponseDTO.model";
+import { CmProcessReportUpdateSaveRequestDTO } from "./dto/cmProcessReportUpdateSaveRequestDTO.model";
+import { CmProcessReportUpdateSaveResponseDTO } from "./dto/cmProcessReportUpdateSaveResponseDTO.model";
+import { CmProcessReportDeleteRequestDTO } from "./dto/cmProcessReportDeleteRequestDTO.model";
+import { FmeProcessReportUpdateSaveRequestDTO } from "./dto/fmeProcessReportUpdateSaveRequestDTO.model";
+import { RskProcessReportDeleteRequestDTO } from "./dto/rskProcessReportDeleteRequestDTO.model";
+import { RskProcessReportUpdateSaveResponseDTO } from "./dto/rskProcessReportUpdateSaveResponseDTO.model";
+import { RskProcessReportUpdateSaveRequestDTO } from "./dto/rskProcessReportUpdateSaveRequestDTO.model";
+import { RskProcessReportListResponseDTO } from "./dto/rskProcessReportListResponseDTO.model";
+import { FmeProcessReportDeleteRequestDTO } from "./dto/fmeProcessReportDeleteRequestDTO.model";
+import { FmeProcessReportUpdateSaveResponseDTO } from "./dto/fmeProcessReportUpdateSaveResponseDTO.model";
+import { FmeProcessReportListResponseDTO } from "./dto/fmeProcessReportListResponseDTO.model";
+import { SnProcReportTypeListDTO } from "./dto/snProcReportTypeListDTO.model";
+import { SnProcReportTypeSaveUpdateDeleteRequestDTO } from "./dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
+import { ChProcessReportListResponseDTO } from "./dto/chProcessReportListResponseDTO.model";
+import { ChProcessReportUpdateSaveResponseDTO } from "./dto/chProcessReportUpdateSaveResponseDTO.model";
+import { ChProcessReportUpdateSaveRequestDTO } from "./dto/chProcessReportUpdateSaveRequestDTO.model";
+import { ChProcessReportListRequestDTO } from "./dto/chProcessReportListRequestDTO.model";
+import { ApqProcessReportTypeRelListRequestDTO } from "./dto/apqProcessReportTypeRelListRequestDTO.model";
+import { ApqProcessReportTypeRelListResponseDTO } from "./dto/apqProcessReportTypeRelListResponseDTO.model";
+import { ApqProcessReportTypeRelSaveUpdateRequestDTO } from "./dto/apqProcessReportTypeRelSaveUpdateRequestDTO.model";
+import { ApqProcessReportTypeRelSaveUpdateResponseDTO } from "./dto/apqProcessReportTypeRelSaveUpdateResponseDTO.model";
+import { ApqTypeTaskPlanTempRelUpdateSaveRequestDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveRequestDTO.model";
+import { ApqTypeTaskPlanTempRelUpdateSaveResponseDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveResponseDTO.model";
+import { CorrectiveActionRequestDTO } from './dto/correctiveActionRequestDTO.model';
+import { CorrectiveActionResponseDTO } from './dto/correctiveActionResponseDTO.model';
+import { CaListResponseDTO } from './dto/caListResponseDTO.model';
+import { CaReverseRequestDTO } from './dto/caReverseRequestDTO.model';
+import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
+import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
+import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
+import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
+
+import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
+import { ApqApprovalCommentsAttachResponseDTO } from './dto/apqApprovalCommentsAttachResponseDTO.model';
+import { ApqApprovalsCreateOrUpdateRequestDTO } from './dto/apqApprovalsCreateOrUpdateRequestDTO.model';
+import { ApqApprovalsCreateOrUpdateResponseDTO } from './dto/apqApprovalsCreateOrUpdateResponseDTO.model';
+import { ApqApprovalsListRequestDTO } from './dto/apqApprovalsListRequestDTO.model';
+import { ApqApprovalsListResponseDTO } from './dto/apqApprovalsListResponseDTO.model';
+import { ApqApprovalsListSaveRequestDTO } from './dto/apqApprovalsListSaveRequestDTO.model';
+import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestDTO.model';
+import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
+import { ApqActionHistoryListResponseDTO } from './dto/apqActionHistoryListResponseDTO.model';
+import { ApqActionHistoryListRequestDTO } from './dto/apqActionHistoryListRequestDTO.model';
 import { ChPersonListRequestDTO } from './dto/chPersonListRequestDTO.model';
 import { ChPersonListResp } from './dto/chPersonListResp.model';
 import { ChApprovalGroupListRequestDTO } from './dto/chApprovalGroupListRequestDTO.model';
 import { ChApprovalGroupListResp } from './dto/chApprovalGroupListResp.model';
+
+
 
 @Injectable({
     providedIn: 'root',
@@ -1002,7 +1050,7 @@ export class AngularDataService {
         });
     }
 
-    doPut<T>(api: any, queryData: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+    doPut<T>(api: any, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
         return defer(() => {
             const url = this.getBaseApiUrl() + api;
             let ms = new Date().getTime();
@@ -2443,7 +2491,8 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
     saveUpdateTmTrainingType(params: TrainingTypeUpdateRequestDTO) {
         return this.doPut<TrainingTypeUpdateResponseDTO>('cm/updateSaveTrainingType', params);
     }
- getAssetStatusList(params: GetAssetStatusListRequestDTO) {
+
+    getAssetStatusList(params: GetAssetStatusListRequestDTO) {
         return this.doPut<GetAssetStatusListResponseDTO>('gt/getAssetStatusList', params).pipe(map(response => response.body));
     }
 
@@ -2451,8 +2500,12 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<FindFormAssetNumberResponseDTO>('find/getAssetNumberList', params).pipe(map(response => response.body));
     }
 
-      getTmEscalationList(params: TmEscalationRequestDTO) {
+    getTmEscalationList(params: TmEscalationRequestDTO) {
         return this.doPut<TmEscalationResponseDTO>('tm/getTmEscalationList', params);
+    }
+
+    AmTypeToCommCritAuditList(params: AmTypeToCommCritAuditListRequestDTO) {
+        return this.doPut<AmTypeToCommCritAuditListResponseDTO>('audit/AmTypeToCommCritAuditList', params);
     }
 
     updateTmEscalation(params: TmEscalationUpdateRequestDTO) {
@@ -3569,6 +3622,122 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getAllChTypeList(params: ChTypeListRequestDTO) {
         return this.doPut<ChTypeListResponseDTO>('ch/getAllChTypeList', params);
+    }
+ getCmProcessReportList(params : BaseRequestDTO) {
+        return this.doPut<CmProcessReportListResponseDTO>('cm/getCmProcessReportList', params);
+    }
+
+    updateSaveCmProcessReportRecord(params : CmProcessReportUpdateSaveRequestDTO) {
+        return this.doPut<CmProcessReportUpdateSaveResponseDTO>('cm/updateSaveCmProcessReportRecord', params);
+    }
+
+    deleteCmProcessReportRecord(params : CmProcessReportDeleteRequestDTO ) {
+        return this.doPut<BaseDTO>('cm/deleteCmProcessReportRecord', params);
+    }
+
+    getFmeProcessReportList(params : BaseRequestDTO ) {
+        return this.doPut<FmeProcessReportListResponseDTO>('fme/getFmeProcessReportList', params);
+    }
+
+    updateSaveFmeProcessReportRecord(params : FmeProcessReportUpdateSaveRequestDTO ) {
+        return this.doPut<FmeProcessReportUpdateSaveResponseDTO>('fme/updateSaveFmeProcessReportRecord', params);
+    }
+
+    deleteFmeProcessReportRecord(params : FmeProcessReportDeleteRequestDTO ) {
+        return this.doPut<BaseDTO>('fme/deleteFmeProcessReportRecord', params);
+    }
+
+    getRskProcessReportList(params : BaseRequestDTO ) {
+        return this.doPut<RskProcessReportListResponseDTO>('rsk/getRskProcessReportList', params);
+    }
+
+    updateSaveRskProcessReportRecord(params : RskProcessReportUpdateSaveRequestDTO ) {
+        return this.doPut<RskProcessReportUpdateSaveResponseDTO>('rsk/updateSaveRskProcessReportRecord', params);
+    }
+
+    deleteRskProcessReportRecord(params : RskProcessReportDeleteRequestDTO ) {
+        return this.doPut<BaseDTO>('rsk/deleteRskProcessReportRecord', params);
+    }
+
+    getSnProcessReportTypeList() {
+        return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
+    }
+
+    saveUpdateDelSnProcessRptType(params : SnProcReportTypeSaveUpdateDeleteRequestDTO ) {
+        return this.doPut<SnProcReportTypeSaveUpdateDeleteRequestDTO>('sn/saveUpdateDelSnProcRptType', params);
+    }
+
+    getChProcessReportList(params : ChProcessReportListRequestDTO ) {
+        return this.doPut<ChProcessReportListResponseDTO>('ch/getChProcessReportList', params);
+    }
+
+    updateSaveChProcessReport(params : ChProcessReportUpdateSaveRequestDTO ) {
+        return this.doPut<ChProcessReportUpdateSaveResponseDTO>('ch/updateSaveChProcessReport', params);
+    }
+
+    getApqTypeReportTypeRelList(params: ApqProcessReportTypeRelListRequestDTO) {
+        return this.doPut<ApqProcessReportTypeRelListResponseDTO>('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params: ApqProcessReportTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<ApqProcessReportTypeRelSaveUpdateResponseDTO>('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params: ApqProcessReportTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<ApqTypeTaskPlanTempRelUpdateSaveResponseDTO>('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    //Corrective Action Process
+    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
+    }
+
+    queryCAList(params: QueryRequestDTO) {
+        return this.doPut<CaListResponseDTO>('ca/queryCAList', params);
+    }
+
+    reverseCa(params: CaReverseRequestDTO) {
+        return this.doPut<BaseDTO>('ca/reverse', params);
+    }
+
+    processCa(params: CaProcessRequestDTO) {
+        return this.doPut<CaProcessResponseDTO>('ca/processCa', params);
+    }
+
+    getCaPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
+    }
+
+    validateApprovedGrp(params: ValidateApprovedGrpRequestDTO) {
+        return this.doPut<ValidateApprovedGrpResponseDTO>('ca/validateApprovedGrp', params);
+    }
+
+    getApqApprovalsList(params: ApqApprovalsListRequestDTO) {
+        return this.doPut<ApqApprovalsListResponseDTO>('apq/getApqApprovalsList', params);
+    }
+
+    createOrUpdateApqApproval(params: ApqApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<ApqApprovalsCreateOrUpdateResponseDTO>('apq/createOrUpdateApqApproval', params);
+    }
+
+    updateApqApprovalCommentsAndAttach(params: ApqApprovalCommentsAttachRequestDTO) {
+        return this.doPut<ApqApprovalCommentsAttachResponseDTO>('apq/updateApqApprovalCommentsAndAttach', params);
+    }
+
+    saveApprovalList(params: ApqApprovalsListSaveRequestDTO) {
+        return this.doPut<ApqApprovalsListResponseDTO>('apq/saveApprovalList', params);
+    }
+
+    getApqActionHistoryList(params: ApqActionHistoryListRequestDTO) {
+        return this.doPut<ApqActionHistoryListResponseDTO>('apq/getApqActionHistoryList', params);
     }
 
     getChPersonList(params: ChPersonListRequestDTO) {

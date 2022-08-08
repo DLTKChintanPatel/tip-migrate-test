@@ -48,6 +48,10 @@ import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstP
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
+import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
+import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
+import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
+import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
 import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
 import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
@@ -105,8 +109,12 @@ import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
-    AmCommonCriteriaModule,
-    ComplaintHandlingModule,
+ AmCommonCriteriaModule,
+  FmeProcessReportTypeModule,
+    RskProcessReportTypeModule,
+    SnProcessReportTypeModule,
+    ChProcessReportTypeModule,
+  ComplaintHandlingModule,
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,

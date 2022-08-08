@@ -5,13 +5,17 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { ApqTypeRelations } from './apqTypeRelations.component';
 import { apqTypeRelationsState } from './apqTypeRelations.state';
-import { ApqTypeRelApprovalGroupModule } from './apqTypeRelApprovalGroup/apqTypeRelApprovalGroup.module'
+import { ApqTypeRelApprovalGroupModule } from './apqTypeRelApprovalGroup/apqTypeRelApprovalGroup.module';
+import { ApqTypeRelProcessReportModule } from './apqTypeRelProcessReport/apqTypeRelProcessReport.module';
+import { ApqTypeRelTaskPlanTemplateModule } from './apqTypeRelTaskPlanTemplate/apqTypeRelTaskPlanTemplate.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     ApqTypeRelApprovalGroupModule,
+    ApqTypeRelProcessReportModule,
+    ApqTypeRelTaskPlanTemplateModule,
     UIRouterModule.forChild({
       states: [
         apqTypeRelationsState
