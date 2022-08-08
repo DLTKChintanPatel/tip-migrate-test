@@ -1,4 +1,4 @@
-// LINT_TAG 7D1CBE780FCBCF9F4BD49382EC7294468AF602C76C1F1E3C806FB3BA113F5DB2
+// LINT_TAG 91B17FB02DB85BA220F5F0CFD85FD1C6ED5811A13C4645ED00F31DCF0EA426A9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -903,14 +903,32 @@ public class CriteriaDAO extends BaseDAO{
     }
 
     public List<AmPgrpToCrit> getAmPartGroupToCritList(String partGroup, List<String> businessUnits) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(AmPgrpToCrit.class);
-       cr.add(Restrictions.in("businessUnit", businessUnits));
-       cr.add(Restrictions.eq("partGroup", partGroup));
-       cr.addOrder(Order.asc("critCodeOrder"));
-       cr.addOrder(Order.asc("critCode"));
-       List<AmPgrpToCrit> response = cr.list();
-       return response;
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmPgrpToCrit> criteria = builder.createQuery(AmPgrpToCrit.class);
+        Root<AmPgrpToCrit> amPgrpToCritRoot = criteria.from(AmPgrpToCrit.class);
+        Root<AmCommCrit> amCommCritRoot = criteria.from(AmCommCrit.class);
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<AmCommCrit> subAmCommCritRoot = subquery.from(AmCommCrit.class);
+
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subAmCommCritRoot.get("critCode"), amCommCritRoot.get("critCode")));
+        subPredicates.add(builder.equal(subAmCommCritRoot.get("businessUnit"), amCommCritRoot.get("businessUnit")));
+        subquery.select(builder.max(subAmCommCritRoot.get("critRev"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(amPgrpToCritRoot.get("partGroup"), partGroup));
+        predicates.add(builder.in(amPgrpToCritRoot.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(amPgrpToCritRoot.get("critCode"), amCommCritRoot.get("critCode")));
+        predicates.add(builder.equal(amPgrpToCritRoot.get("origBusinessUnit"), amCommCritRoot.get("businessUnit")));
+        predicates.add(builder.equal(amCommCritRoot.get("critRev"), subquery));
+
+        criteria.multiselect(amPgrpToCritRoot, amCommCritRoot.get("critDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(amPgrpToCritRoot.get("critCodeOrder")), builder.asc(amPgrpToCritRoot.get("critCode")));
+
+        List<AmPgrpToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
     }
 
     public List<AmPgrpToCrit> getActiveOrDeactiveAmPartGroupToCritList(String partGroup, List<String> businessUnits, boolean activatedCriterias) {
