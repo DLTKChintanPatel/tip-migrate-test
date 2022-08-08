@@ -1,4 +1,4 @@
-// LINT_TAG 63D269C880376912AEE22C15B967C3525A91FA7DADE675928F8406DA877FE515
+// LINT_TAG 69351849A95BDEAB354F80633D48958D9CC377CDBFBA33839D833FD92E01EA97
 'use strict';
 
 class CmTypeRelReportTypeService {
@@ -51,6 +51,13 @@ class CmTypeRelReportTypeService {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
