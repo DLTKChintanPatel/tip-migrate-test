@@ -1,4 +1,4 @@
-// LINT_TAG DD6AB246CE3232F8A84A80AB6D77480A4D21438B2D306F6B0082C62A30C33954
+// LINT_TAG 24B27CB3C34E22C5A69A0A2595C0BAB87425055C8C6AFC7376FE535C4AD70592
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -391,6 +391,7 @@ public class CmTypeService {
         }
         cmTypeCaTypeRel.setDateModified(dateUtils.getCurrentUTCDate());
         cmTypeCaTypeRel.setWhoModified(utilService.getCurrentLoginId());
+        cmTypeCaTypeRel.setOrigBusinessUnit(caType.getBusinessUnit());
         cmTypeDAO.saveOrUpdate(cmTypeCaTypeRel);
         response.setCmTypeCaTypeRelRecord(cmTypeDAO.getCmTypeCaType(cmTypeCaTypeRel.getCmType(), cmTypeCaTypeRel.getCaType(), businessUnitList));
         return response;
