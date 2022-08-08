@@ -1,4 +1,4 @@
-// LINT_TAG DD7A85258F61B6E65FBA06C4E8111D1827FE5EA68291BE1A634905CFB4BA4390
+// LINT_TAG 7FDDEAFF68184A2AED73D7836CBDAA5310A6A75BB1866B6773F1D79E1AA8EBE3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -80,6 +80,9 @@ public class ApqTypeService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private ApqProcessReportDAO apqProcessReportDAO;
 
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
@@ -262,11 +265,13 @@ public class ApqTypeService {
     public ApqProcessReportTypeRelSaveUpdateResponseDTO updateSaveApqReportTypeRelRecord(ApqProcessReportTypeRelSaveUpdateRequestDTO request) {
         ApqProcessReportTypeRelSaveUpdateResponseDTO response = new ApqProcessReportTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        ApqTypeRptTypeRel esistingRecord = apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
-        if (esistingRecord != null){
+        ApqTypeRptTypeRel existingRecord = apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
+        if (existingRecord != null && existingRecord.getApqTypeRptTypeRelPk() != request.getApqTypeReportTypeRelRecord().getApqTypeRptTypeRelPk()){
             response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
             return response;
         }
+        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
+        request.getApqTypeReportTypeRelRecord().setOrigBusinessUnit(apqProcessReport.getBusinessUnit());
         apqTypeDAO.saveOrUpdate(request.getApqTypeReportTypeRelRecord());
         response.setApqTypeReportTypeRelRecord(apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList));
         return response;
