@@ -1,5 +1,4 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
 import { UIRouterModule } from "@uirouter/angular";
 import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 import { caNotificationTemplateState } from "./caNotificationTemplate.state";
@@ -7,7 +6,6 @@ import { GenericNotificationTemplateModule } from '../../../codeMaintenance/gene
 
 @NgModule({
   imports: [
-    BrowserModule,
     GenericNotificationTemplateModule,
     UIRouterModule.forChild({
       states: [

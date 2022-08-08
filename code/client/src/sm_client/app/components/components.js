@@ -1,4 +1,4 @@
-// LINT_TAG 5228AD434A145CC81BE3051B301A7D0B509CC32F1AB81784829313684301DA2A
+// LINT_TAG 1CDD08810C01F477FAC9A1B5ECBCC44264CC8E95B0C2E37BC5184B7145B78301
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -20,7 +20,7 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
-import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
+// import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
@@ -324,7 +324,7 @@ export default angular.module('app.components', [
     tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
-    'app.snnotificationtemplate',
+    // 'app.snnotificationtemplate',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,

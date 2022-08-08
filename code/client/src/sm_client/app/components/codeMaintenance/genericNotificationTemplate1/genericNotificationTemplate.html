@@ -77,7 +77,7 @@
                             <label>{{vari[0].SUBJECT}}</label>
                         </div>
                         <div class="col-md-10" style="padding-left: 0px">
-                            <input id="notificationTemplateSubject" maxlength="255" type="text" class="form-control" ng-focus="subjectFocused()"
+                            <input id="notificationTemplateSubject" maxlength="255" type="text" class="form-control" (focus)="subjectFocused()"
                                 [(ngModel)]="currentSelectedTemplate.subject"
                                 [ngModelOptions]="{standalone: true}"
                                 (ngModelChange)="valueChanged()"

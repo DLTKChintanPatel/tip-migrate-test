@@ -59,6 +59,8 @@ import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministra
 import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
+import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
+import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
 
 @NgModule({
   imports: [
@@ -121,6 +123,8 @@ import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/
     CaNotificationTemplateModule,
     DmNotificationTemplateModule,
     NcNotificationTemplateModule,
+    SnNotificationTemplateModule,
+    TemperatureControllerMaterialModule,
   ],
   entryComponents: []
 })
