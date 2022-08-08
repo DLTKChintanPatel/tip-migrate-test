@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetStatusResponseDTO.model';
 
 @Component({
   selector: 'tip-asset-status-find-form',
@@ -16,14 +17,14 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class AssetStatusFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<AssetStatusFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: AssetStatusFindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<AssetStatusResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -120,3 +121,5 @@ type AssetStatusFindFormDataType = {
     gtStatusCode?: string;
     statusDesc?: string;
 }
+
+export type AssetStatusFindFormEvent = AssetStatusResponseDTO[];
