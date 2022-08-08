@@ -1,4 +1,4 @@
-// LINT_TAG 57CE3AB03A520BAF900BB989337825782EE1B015528F1E301A1E8BAD6F9B94B4
+// LINT_TAG 2615B0B56969D06895CF07448DD2418CC195B72D5AC08C4F2AAC7269416B1D61
 'use strict';
 
 class CmTypeRelCaTypeService {
@@ -53,8 +53,15 @@ class CmTypeRelCaTypeService {
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass": '   readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
