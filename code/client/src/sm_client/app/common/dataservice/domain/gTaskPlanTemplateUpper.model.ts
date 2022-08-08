@@ -6,7 +6,7 @@ export interface  GTaskPlanTemplateUpper extends BaseInterface {
      templateULSN?: number;
      templateName?: string;
      templateDesc?: string;
-     RStatus?: string;
+     rstatus?: string;
      businessUnit?: string;
      appliesToDM?: string;
      dateModified?: Date;

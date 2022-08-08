@@ -103,7 +103,8 @@ import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module"
 import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
 import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
-
+import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
+import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
 
 @NgModule({
   imports: [
@@ -209,8 +210,10 @@ import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
     SampleAdjustModule,
     DmVoidDocumentModule,
     SampleMethodModule,
- LocationCodeModule,
- CommodityCodeModule,
+    GtAssetHistoryModule,
+    LocationCodeModule,
+    CommodityCodeModule,
+    GtCalibrationHistoryModule,
   ],
   entryComponents: []
 })

@@ -10,6 +10,7 @@ import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'tip-attachment-bar-dm-insert',
@@ -20,13 +21,9 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
     @Input() settings: TipAttachmentSettings;
     @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
-    dmDocumentFindFormLoaded: boolean = false;
-    dmDocumentFindForm: DmDocumentFindFormComponent;
+    dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
-        if(element && this.dmDocumentFindFormLoaded) {
-            this.dmDocumentFindForm = element;
-            this.open(this.linkingDmTemplate);
-        }
+        this.dmDocumentFindForm.componentSetter(element)
     }
     @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
@@ -51,13 +48,12 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate = linkingDmTemplate;
-        if (this.dmDocumentFindFormLoaded) {
-            this.pageNumber = null;
-            this.currentSelectedDm = null;
-            this.dmDocumentFindForm.showFindForm(this.linkingDmTemplate);
-        } else {
-            this.dmDocumentFindFormLoaded = true;
-        }
+        this.dmDocumentFindForm.loadComponent()
+            .then(element => {
+                this.pageNumber = null;
+                this.currentSelectedDm = null;
+                element.showFindForm(this.linkingDmTemplate);
+            });
     }
 
     actuallySelectDmDocument() {

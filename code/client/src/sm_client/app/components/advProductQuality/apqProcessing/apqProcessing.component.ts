@@ -11,6 +11,7 @@ import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -44,11 +45,6 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
     selector: 'apq-processing'
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded: {
-        dataSegment?: boolean;
-        infoDrillDown?: boolean;
-        owner?: boolean,
-    };
     apqRecord: ApqProcessingRecord;
     standardView: TipQaUiElement[];
     riskAssessmentView: TipQaUiElement[];
@@ -66,29 +62,17 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             element.handleAdminUIPaneOpenClose('APQProcessingParentId', false);
         }
     }
-    reassignFindForm: ReassigneeFindFormComponent;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        if(element && this.findFormLoaded.owner) {
-            this.reassignFindForm = element;
-            this.openPersonApprovalGroupModal();
-        }
+        this.reassignFindForm.componentSetter(element);
     }
-    infoDrillDownComponent: TipInfoDrilldownComponent;
-    infoDrillDownOpenFn: Function;
-    @ViewChild(TipInfoDrilldownComponent) set inforDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        if(element && this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDownComponent = element;
-            if(this.infoDrillDownOpenFn) {
-                this.infoDrillDownOpenFn();
-            }
-        }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
     }
-    dataSegmentFindForm: DataSegmentFindFormComponent;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        if(element && this.findFormLoaded.dataSegment) {
-            this.dataSegmentFindForm = element;
-            this.addDataSegment();
-        }
+        this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     constructor(public dataService: DataService, public uiRouter: UIRouter,
@@ -98,7 +82,6 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         private apqProcessingService: ApqProcessingService,
         public apqTypeDomain: ApqTypeDomain) {
         super( 'apqProcessing', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
-        this.findFormLoaded = {};
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
         this.thisContext = this;
@@ -538,11 +521,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openPersonApprovalGroupModal() {
-        if(this.findFormLoaded.owner) {
-            this.reassignFindForm.showPersonApprovalFindForm(false);
-        } else {
-            this.findFormLoaded.owner = true;
-        }
+        this.reassignFindForm
+            .loadComponent()
+            .then((element) => {
+                element.showPersonApprovalFindForm(false);
+            });
     }
 
     approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]) {
@@ -605,11 +588,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
     
     addDataSegment() {
-        if(this.findFormLoaded.dataSegment) {
-            super.addDataSegment(this.dataSegmentFindForm);
-        } else {
-            this.findFormLoaded.dataSegment = true;
-        }
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element))
     }
 
     removeFieldsFromAdminDrawerView() {
@@ -701,23 +681,22 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     drilldownRevisedBy() {
-        this.infoDrillDownOpenFn = this.drilldownRevisedBy.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            if(this.findFormLoaded.infoDrillDown) {
-                let params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  fieldData,
-                    "drilldownValue2": fieldData2,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
-                };
-                this.infoDrillDownComponent.showInfoDrilldown(caption, params);
-            } else {
-                this.findFormLoaded.infoDrillDown = true;
-            }
+            this.infoDrillDownComponent
+                .loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                })
         }
     }
 

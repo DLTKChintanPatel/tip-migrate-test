@@ -117,7 +117,7 @@ export class TipAttachmentBarComponent implements OnChanges {
     @Output() settingsChange = new EventEmitter<TipAttachmentSettings>();
     @Input() vari: any
 
-    @Output() saveAttachmentGrp = new EventEmitter<number>()
+    @Output() saveAttachmentGrp = new EventEmitter<TipAttachmentBarSaveAttachmentGrpEvent>()
 
     @ViewChild(TipAttachmentBarCoreComponent) coreComponent: TipAttachmentBarCoreComponent;
 
@@ -159,3 +159,6 @@ export class TipAttachmentBarComponent implements OnChanges {
       }
     }
 }
+
+
+export type TipAttachmentBarSaveAttachmentGrpEvent = number;

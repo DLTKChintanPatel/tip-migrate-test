@@ -1,0 +1,605 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import lodash from "lodash";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { ApqAppr } from "src/sm_client/app/common/dataservice/domain/apqAppr.model";
+import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
+import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
+import { ApqApprovalCommentsAttachRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalCommentsAttachRequestDTO.model";
+import { ApqApprovalsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsCreateOrUpdateRequestDTO.model";
+import { ApqApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListRequestDTO.model";
+import { ApqApprovalsListSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
+import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { AdvProductQualityDomain, ApqData, ExtendedApqRecord } from "../advProductQuality.domain";
+import { AdvProductQualityService } from "../advProductQuality.svc";
+import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
+import { ApqApprovalsService } from "./apqApprovals.svc";
+
+interface ApqApprovalData extends ApqData{
+    recordAlreadyLocked?: boolean;
+    descriptionText?: string;
+}
+
+@Component({
+    templateUrl: './apqApprovals.html',
+    selector: 'apq-approvals'
+})
+export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
+    apqApprovalsGridContainer: string;
+    apqApprovalsGridGenericName: string;
+    apqData: ApqApprovalData;
+    apqRecord: ExtendedApqRecord;
+    apqPwadmin: ApqPwadmin;
+    currentRevision: string;
+    addApprovalGrp: boolean;
+    apqApprovalsGridData: ApqAppr[];
+    apqType: ApqTypeHist;
+    isStatusViewOnly: boolean;
+    apqApprovalsGridHelper: GridHelper;
+    apqApprovalsGridConfig: TipGridConfig<ApqAppr>;
+    commentsAttachSettings: TipAttachmentSettings;
+    updateCommentsAttachSettings: TipAttachmentSettings;
+    previousDescriptionText: string;
+    previousAttachmentGrp: number;
+    selectedRowData: ApqAppr;
+    ApprPassword: string;
+    ApprUserName: string;
+    thisContext: ApqApprovalsComponent;
+
+    @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
+    @ViewChild('instructionsMemoForModal') instructionsMemoForModal: DxHtmlEditorComponent;
+    @ViewChild('updateCommentAttachment') updateCommentAttachment: TipAttachmentBarComponent;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+
+    @ViewChild(GridComponent) apqApprovalsGrid: GridComponent;
+    constructor(public dataService: DataService, public uiRouter: UIRouter,
+        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService,
+        public advProductQualityService: AdvProductQualityService,
+        private apqApprovalsService: ApqApprovalsService) {
+        super( 'apqApproval', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        this.apqApprovalsGridContainer = this.enums.APQ_APPROVALS_GRID_CONTAINER;
+        this.apqApprovalsGridGenericName = this.enums.APQ_APPROVALS_GRID_GENERIC_NAME;
+
+        this.domain.currentTab = this.name;
+        this.thisContext = this;
+        this.domain.allAttachmentBarComponents = [];
+    }
+
+    ngOnInit() {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
+            this.activate();
+        });
+
+        this.activate();
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.apqApprovalsGridHelper = new GridHelper(this.dataService, this.apqApprovalsGridContainer, this.apqApprovalsGridGenericName, this.apqApprovalsGrid.getGridInstance());
+        this.apqApprovalsGridConfig = this.getApprovalsGridConfig();
+        this.setEditorConfigForComments(this.instructionsMemo)
+        this.setEditorConfigForComments(this.instructionsMemoForModal)
+    }
+
+    activate() {
+        this.apqData = this.domain.getApqData();
+        this.apqRecord = this.domain.getApqRecord();
+        this.apqPwadmin = this.domain.apqPwadmin;
+        this.currentRevision = this.apqRecord ? this.apqRecord.apqRev : "";
+        this.apqData.descriptionText = "";
+        this.addApprovalGrp = false;
+        this.apqApprovalsGridData = [];
+        this.apqType = this.apqData ? this.apqData.apqType : null;
+        this.isStatusViewOnly = !this.domain.userHasEditAccess ? !this.domain.userHasEditAccess : false;
+
+        if (this.apqRecord) {
+            this.initializeAttachmentBars();
+            this.loadApqApprovalsGrid();
+            this.commentsAttachSettings.attachmentGrp = this.apqRecord.attachGrpAppr;
+
+            // // TODO: Check locked by properly
+            // this.checkRecordLockStatus(this.apqRecord.apqsn, false).then(data => {
+            //     if (!objectIsEmpty(data)) {
+            //         if (data.message) {
+            //             // TODO: Check proper validation
+            //             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            //                 this.unlockApq(this.apqRecord.apqsn);
+            //             });
+            //         } else if (data.isLocked && this.domain.lockedByOther) {
+            //             this.setScreenViewOnly(true);
+            //             if (data.lockedBy != this.userData.loginId) {
+            //                 this.warningMessage = this.generateRecordLockInfoMessage(data);
+            //                 this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            //                     this.unlockApq(this.apqRecord.apqsn);
+            //                 });
+            //             }
+            //         } else {
+            //             if (this.notificationService) {
+            //                 this.notificationService.subscribe("APQ" + this.apqRecord.apqsn + this.userData.businessUnit, this);
+            //             }
+            //         }
+            //     }
+            // });
+        }
+
+        if (this.apqRecord && this.apqRecord.apqsn > 0) {
+            this.loadCommentMemoText();
+            this.domain.setHeaderInfo(this.apqRecord);
+        }
+
+        if (!this.apqRecord || this.apqRecord.apqStatus != "WA") {
+            this.domain.setProcessEnabled(false);
+        } else {
+            this.domain.setProcessEnabled(true);
+        }
+
+        this.applyMenuItemAccess();
+    }
+
+    applyMenuItemAccess() {
+        if (!this.apqRecord || this.apqRecord.apqStatus != "WA") {
+            this.isStatusViewOnly = true;
+        }
+    }
+
+    initializeAttachmentBars() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "APQ",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.updateCommentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "APQ",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updateCommentsAttachSettings);
+    }
+
+    setEditorConfigForComments(component: DxHtmlEditorComponent) {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(component, editorConfig);
+    }
+
+    loadCommentMemoText() {
+        if (this.apqRecord.approvalMtsn > 0) {
+            let params: MemoRequestDTO = {
+                "moduleType":   "APQ",
+                "rStatus":      "A",
+                "mtsn":         this.apqRecord.approvalMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.apqApprovalsService.getMemo(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.apqData.descriptionText = data.text;
+                }
+            });
+        }
+    }
+
+    loadApqApprovalsGrid() {
+        let params: ApqApprovalsListRequestDTO = {
+            "apqsn":        this.apqRecord.apqsn,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.apqApprovalsService.getApqApprovalsList(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqApprovalsGridData = data.apqApprList ? data.apqApprList : [];
+            }
+        });
+    }
+
+    addRequirement() {
+        this.lockApq(this.apqRecord.apqsn);
+        this.reassignFindForm.loadComponent()
+            .then(element => {
+                this.addApprovalGrp = true;
+                element.showPersonApprovalFindForm(false);
+            });
+    }
+
+    approvalGroupFindFormGridClickCancel() {
+        this.reassignFindForm.loadComponent()
+            .then(element => {
+                element.assigneeModelClickCancel()
+            })
+        this.unlockApq(this.apqRecord.apqsn);
+    }
+
+    getAsmntOrder() {
+        let order = 0;
+        this.apqApprovalsGridData.forEach(item => {
+            order = Math.max(order, item.asmntOrder);
+        });
+        return order ? ++order : order;
+    }
+
+    createApqApprovalGroup(newApprovalGroupOrLoginId: string) {
+        let params: ApqApprovalsCreateOrUpdateRequestDTO = {
+            "apqAppr": {
+                "apqApprPk":    0,
+                "apqsn":        this.apqRecord.apqsn,
+                "businessUnit": this.userData.businessUnit,
+                "presp":        newApprovalGroupOrLoginId,
+                "asmntOrder":   this.getAsmntOrder()
+            },
+            "businessUnit": this.userData.businessUnit
+        };
+        this.apqApprovalsService.createOrUpdateApqApproval(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqApprovalsGridData = data.apqApprList;
+            }
+            this.unlockApq(this.apqRecord.apqsn);
+        });
+    }
+
+    addCommentsAndAttach() {
+        this.lockApq(this.apqRecord.apqsn);
+        this.previousDescriptionText = this.apqData.descriptionText;
+        this.previousAttachmentGrp = this.apqRecord.attachGrpAppr;
+        this.updateCommentsAttachSettings.attachmentGrp = this.apqRecord.attachGrpAppr;
+        showModal('#approvalCommentsModal');
+    }
+
+    saveAttachmentGrpForComment(e: TipAttachmentBarSaveAttachmentGrpEvent) {
+        this.updateCommentsAttachSettings.attachmentGrp = e;
+    }
+
+    saveCommentsAndAttach() {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentAttachment ]).then(() => {
+            if (this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp || this.apqData.descriptionText != this.previousDescriptionText) {
+                let params: ApqApprovalCommentsAttachRequestDTO = {
+                    "apqsn":        this.apqRecord.apqsn,
+                    "commentsText": this.apqData.descriptionText != this.previousDescriptionText ? this.apqData.descriptionText : null,
+                    "commentsMtsn": this.apqRecord.approvalMtsn,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
+                    "businessUnit": this.apqRecord.businessUnit,
+                };
+                this.apqApprovalsService.updateApqApprovalCommentsAndAttach(params).subscribe(data => {
+                    this.setApqRecordAndHeader(data.apqRecord);
+                    this.unlockApq(this.apqRecord.apqsn);
+                    this.commentsAttachSettings.attachmentGrp = this.apqRecord.attachGrpAppr;
+                    hideModal('#approvalCommentsModal');
+                });
+            }
+        });
+    }
+
+    clearCommentsAndAttach() {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.updateCommentAttachment ]).then(() => {
+            this.apqData.descriptionText = this.previousDescriptionText;
+            this.unlockApq(this.apqRecord.apqsn);
+        });
+    }
+
+    getReassignTo() {
+        let row = this.apqApprovalsGridData.find(item => {
+            if (item.presp != this.selectedRowData.presp && !item.datetimeAppr) {
+                return item;
+            }
+        });
+        return row ? row.presp : null;
+    }
+
+    changeApprovalOk() {
+        if (isNullOrEmpty(this.ApprUserName) || isNullOrEmpty(this.ApprPassword)) {
+            this.showMessageBox("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "APQ"
+            };
+            this.apqApprovalsService.validateApprovedGrp(params).subscribe(data => {
+                if (data.message) {
+                    this.changeApprovalCancel();
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.isValid) {
+                        hideModal('#changeApprovalModal');
+                        this.warningMessage = this.getVariMessage("MARK_LINE_AS_APPROVED");
+                        this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+                        this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.markAsApproved(true);
+                            }
+                        });
+                    } else {
+                        this.changeApprovalCancel();
+                        this.showMessageBox("THIS_USER_IS_NOT_VALID", this.enums.MESSAGE_DIALOG_BOX.OK);
+                        showModal('#changeApprovalModal');
+                    }
+                }
+            });
+        }
+    }
+
+    changeApprovalCancel() {
+        hideModal('#changeApprovalModal');
+        this.ApprUserName = null;
+        this.ApprPassword = null;
+    }
+
+    setApqRecordAndHeader(apqRecord) {
+        this.domain.apqData.apqRecord = apqRecord;
+        this.updateSelectedListRow(apqRecord);
+        this.setApqDataInScreen(this.domain.apqData);
+        this.apqRecord = apqRecord;
+    }
+
+    markNotApplicable(yes?) {
+        if (this.selectedRowData.datetimeAppr) {
+            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (!yes) {
+            this.warningMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
+            this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.markNotApplicable(true);
+                }
+            });
+        } else {
+            this.lockApq(this.apqRecord.apqsn);
+            let reassignTo = this.getReassignTo();
+            let params: ApqApprovalsCreateOrUpdateRequestDTO = {
+                "apqAppr":      this.selectedRowData,
+                "businessUnit": this.userData.businessUnit,
+                "reassignTo":   reassignTo
+            };
+            params.apqAppr.approvalStatus = "N/A";
+            this.apqApprovalsService.createOrUpdateApqApproval(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockApq(this.apqRecord.apqsn);
+                } else {
+                    this.apqApprovalsGridData = data.apqApprList;
+                    if (data.apqRecord) {
+                        this.setApqRecordAndHeader(data.apqRecord);
+                    }
+                    if (!reassignTo) {
+                        this.processToNextStatus();
+                    } else {
+                        this.unlockApq(this.apqRecord.apqsn);
+                    }
+                }
+            });
+        }
+    }
+
+    processToNextStatus() {
+        this.domain.dispatchEvent("PROCESS_TO_NEXT_STATUS");
+    }
+
+    markAsApproved(yes?) {
+        if (this.selectedRowData.datetimeAppr) {
+            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (!yes) {
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "APQ"
+            };
+            this.apqApprovalsService.validateApprovedGrp(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.isValid) {
+                        this.warningMessage = this.getVariMessage("MARK_LINE_AS_APPROVED");
+                        this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+                        this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.markAsApproved(true);
+                            }
+                        });
+                    } else {
+                        showModal('#changeApprovalModal');
+                    }
+                }
+            });
+        } else {
+            this.lockApq(this.apqRecord.apqsn);
+            let reassignTo = this.getReassignTo();
+            let params: ApqApprovalsCreateOrUpdateRequestDTO = {
+                "apqAppr":      this.selectedRowData,
+                "businessUnit": this.userData.businessUnit,
+                "reassignTo":   reassignTo
+            };
+            params.apqAppr.approvalStatus = "ACC";
+            this.apqApprovalsService.createOrUpdateApqApproval(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockApq(this.apqRecord.apqsn);
+                } else {
+                    this.apqApprovalsGridData = data.apqApprList;
+                    if (data.apqRecord) {
+                        this.setApqRecordAndHeader(data.apqRecord);
+                    }
+                    if (!reassignTo) {
+                        this.processToNextStatus();
+                    } else {
+                        this.unlockApq(this.apqRecord.apqsn);
+                    }
+                }
+            });
+        }
+    }
+
+    markAsReject(yes?) {
+        if (this.selectedRowData.datetimeAppr) {
+            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (!yes) {
+            this.warningMessage = this.getVariMessage("MARK_LINE_AS_REJECT");
+            this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.markAsReject(true);
+                }
+            });
+        } else {
+            this.lockApq(this.apqRecord.apqsn);
+            let params: ApqApprovalsCreateOrUpdateRequestDTO = {
+                "apqAppr":      this.selectedRowData,
+                "businessUnit": this.userData.businessUnit
+            };
+            params.apqAppr.approvalStatus = "REJ";
+            this.apqApprovalsService.createOrUpdateApqApproval(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.apqApprovalsGridData = data.apqApprList;
+                }
+                this.unlockApq(this.apqRecord.apqsn);
+            });
+        }
+    }
+
+    getApprovalsGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.apqApprovalsGridContainer);
+        gridConfig.columns = this.apqApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.sorting = {
+            "mode": 'multiple'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            if (this.apqApprovalsGridData && this.apqApprovalsGridData.length > 0) {
+                let dataGrid =  e.component;
+                if (dataGrid) {
+                    let keys = dataGrid.getSelectedRowKeys();
+                    if (keys.length == 0) {
+                        dataGrid.selectRowsByIndexes([0]);
+                        this.selectedRowData = dataGrid.getSelectedRowsData()[0];
+                    }
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.selectedRowData = e.component.getSelectedRowsData()[0];
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
+        };
+        gridConfig.onRowPrepared = (e) => {
+            if (e.rowType != 'data') {
+                return;
+            }
+            $(e.rowElement).addClass('myRow').data('keyValue', e.key);
+        };
+        gridConfig.hoverStateEnabled = true;
+        gridConfig.stateStoring = this.apqApprovalsGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.apqApprovalsGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.rowDragging = {
+            allowReordering: this.apqPwadmin.alwApprGroupAdd == "T" && !this.apqData.recordAlreadyLocked,
+            onReorder: this.handleApprovalReorder.bind(this),
+            showDragIcons: false
+        };
+        return gridConfig;
+    }
+    handleApprovalReorder(e: RowDraggingReorderEvent) {
+        const visibleRows = e.component.getVisibleRows();
+        const targetIndex = this.apqApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this.apqApprovalsGridData.indexOf(e.itemData);
+        const draggingRowKey = this.apqApprovalsGridData[draggingIndex];
+        const targetRowKey = this.apqApprovalsGridData[targetIndex];
+        if (draggingRowKey.revision == this.currentRevision && targetRowKey.revision == this.currentRevision) {
+            let draggingSequence = draggingRowKey.asmntOrder;
+            let targetSequence = targetRowKey.asmntOrder;
+            let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+            let moveTo = lodash.cloneDeep( targetRowKey );
+            this.apqApprovalsGridData.forEach(row => {
+                if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
+                    row.asmntOrder += draggingDirection;
+                }
+            });
+            this.apqApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+            this.apqApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+            this.apqApprovalsGridData.splice(draggingIndex, 1);
+            this.apqApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+            this.apqApprovalsGrid.getGridInstance().refresh();
+            this.apqApprovalsGrid.getGridInstance().repaint();
+            this.saveSortedApprovals();
+        }
+    }
+
+    saveSortedApprovals() {
+        let params: ApqApprovalsListSaveRequestDTO = {
+            "apqsn":        this.apqRecord.apqsn,
+            "apqApprList":  this.apqApprovalsGridData,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.apqApprovalsService.saveApprovalList(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqApprovalsGridData = data.apqApprList;
+            }
+        });
+    }
+
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDownComponent
+            .loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
+    }
+}

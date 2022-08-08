@@ -2,11 +2,9 @@ import { Component, Input, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
 import Enums from 'src/sm_client/app/components/common/enums';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipGanttComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.component';
 import { TipGanttConfig, TipGanttStripLines, TipGanttTask } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -118,7 +116,6 @@ export class ApqRiskStatusGanttChartComponent {
             this.showGanttChartModal();
             if(this.ganttComponent) {
                 this.ganttComponent.getGanttInstance().refresh()
-                // this.addSpikeToHeaderTaskPlans()
             }
         });
     }
