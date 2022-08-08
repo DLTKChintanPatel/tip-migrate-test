@@ -2,9 +2,8 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { warehouseState } from './warehouse.state';
-import { Warehouse } from "./warehouse.component";
-import { WarehouseQueryModule } from "./warehouseQuery/warehouseQuery.module";
+import { tempEmptyParentState } from './tempEmptyParent.state';
+import { TempEmptyParent } from "./tempEmptyParent.component";
 
 
 @NgModule({
@@ -12,13 +11,12 @@ import { WarehouseQueryModule } from "./warehouseQuery/warehouseQuery.module";
         CommonModule,
         UIRouterModule.forChild({
             states: [
-                warehouseState
+                tempEmptyParentState
             ]
         }),
-        WarehouseQueryModule,
         GenericCodeMaintenanceTabsModule,
     ],
-    declarations: [ Warehouse ]
+    declarations: [ TempEmptyParent ]
 })
 
-export class WarehouseModule {};
+export class TempEmptyParentModule {};

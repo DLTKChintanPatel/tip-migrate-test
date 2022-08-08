@@ -1,8 +1,8 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
-import { warehouseQueryState } from "./warehouseQuery.state";
-import { WarehouseQuery } from "./warehouseQuery.component";
+import { tempEmptyGenericState } from "./tempEmptyGeneric.state";
+import { TempEmptyGeneric } from "./tempEmptyGeneric.component";
 
 
 @NgModule({
@@ -10,11 +10,11 @@ import { WarehouseQuery } from "./warehouseQuery.component";
         CommonModule,
         UIRouterModule.forChild({
             states: [
-                warehouseQueryState
+                tempEmptyGenericState
             ]
         })
     ],
-    declarations: [ WarehouseQuery ]
+    declarations: [ TempEmptyGeneric ]
 })
 
-export class WarehouseQueryModule {};
+export class TempEmptyGenericModule {};

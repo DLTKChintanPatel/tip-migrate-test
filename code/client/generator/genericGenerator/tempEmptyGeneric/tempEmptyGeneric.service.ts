@@ -6,13 +6,9 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 
-export class WarehouseQueryService {
+export class TempEmptyGenericService {
     angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
-
-    // getWarehouseList(params) {
-    //     return this.dataService.getWarehouseQueryResult(params).then(result => result.data);
-    // }
 }

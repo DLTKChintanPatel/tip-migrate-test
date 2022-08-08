@@ -4,30 +4,30 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
-import { WarehouseCommonController } from "./warehouseCommon.controller";
-import { WarehouseDomain } from "./warehouse.domain";
-import { WarehouseService } from "./warehouse.service";
+import { TempEmptyParentCommonController } from "./tempEmptyParentCommon.controller";
+import { TempEmptyParentDomain } from "./tempEmptyParent.domain";
+import { TempEmptyParentService } from "./tempEmptyParent.service";
 
 @Component({
-    selector: 'warehouse',
-    templateUrl: './warehouse.html',
+    selector: 'temp-empty-parent',
+    templateUrl: './tempEmptyParent.html',
 })
 
-export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseService: WarehouseService;
+export class TempEmptyParent extends TempEmptyParentCommonController implements OnInit, OnDestroy{
+    tempEmptyParentService: TempEmptyParentService;
     dataService: DataService;
-    domain: WarehouseDomain;
+    domain: TempEmptyParentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
 
-    constructor(warehouseService: WarehouseService, dataService: DataService, warehouseDomain: WarehouseDomain,
+    constructor(tempEmptyParentService: TempEmptyParentService, dataService: DataService, tempEmptyParentDomain: TempEmptyParentDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouse", dataService, uiRouter, warehouseDomain, tipSharedService);
+        super("tempEmptyParent", dataService, uiRouter, tempEmptyParentDomain, tipSharedService);
         
-        this.warehouseService = warehouseService;
+        this.tempEmptyParentService = tempEmptyParentService;
         this.dataService = dataService;
-        this.domain = warehouseDomain;
+        this.domain = tempEmptyParentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
