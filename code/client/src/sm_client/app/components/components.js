@@ -1,4 +1,4 @@
-// LINT_TAG F3D887CFBA9321AEE524CCE1BEE1DD5532C239DBE67AFC99DDE48D0EC833E6A2
+// LINT_TAG 4AD3599876057508092AD826073F296F69ACEC89012C236616DAB3C5924E4C3A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -153,7 +153,7 @@ import lotCertificationLetter from './receivingInspection/riReports/riLotCertifi
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
-import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
+// import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate1/ncNotificationTemplate";
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 // import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
@@ -342,7 +342,7 @@ export default angular.module('app.components', [
     "app.gagerr",
     // riSkipLotGeneral.name,
     // "app.fracas",
-    ncNotificationTemplate.name,
+    // ncNotificationTemplate.name,
     gtNotificationTemplate.name,
     // chNotificationTemplate.name,
     // dmNotificationTemplate.name,

@@ -54,6 +54,7 @@ import { AmNotificationTemplateModule } from "./auditAdministration/amNotificati
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
 import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
+import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
 
 @NgModule({
   imports: [
@@ -110,7 +111,8 @@ import { DmNotificationTemplateModule } from "./documentManagement/dmNotificatio
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
     CaNotificationTemplateModule,
-    DmNotificationTemplateModule
+    DmNotificationTemplateModule,
+    NcNotificationTemplateModule,
   ],
   entryComponents: []
 })
