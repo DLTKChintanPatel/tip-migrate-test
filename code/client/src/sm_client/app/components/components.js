@@ -1,4 +1,4 @@
-// LINT_TAG 9C51A0A1BBE3AAD097C1CC6F19871CBF57F1885E29FA81D85B89A15637D6A205
+// LINT_TAG ECFC4D9B236F695C76C8DB35EE71E9ADFBAA92F6309F513AB1AB11F2E662415B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -157,11 +157,11 @@ import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotifica
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
-import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
+// import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
-import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+// import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -347,14 +347,14 @@ export default angular.module('app.components', [
     // chNotificationTemplate.name,
     dmNotificationTemplate.name,
     caNotificationTemplate.name,
-    amNotificationTemplate.name,
+    //  amNotificationTemplate.name,
     "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
     testInspection.name,
     // 'app.advproductquality',
-    apqNotificationTemplate.name,
+    // apqNotificationTemplate.name,
     // apqType.name,
     aqpReports.name,
     // apqEscalation.name,

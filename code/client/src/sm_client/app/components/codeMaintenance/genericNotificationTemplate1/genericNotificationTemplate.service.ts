@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
 
 
@@ -13,9 +12,17 @@ export class GenericNotificationTemplateService {
 
     constructor(private angularDataService: AngularDataService) {}
 
-    getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params).pipe(
-             map(response => response.body)
+    getNotificationTemplates(params: GetNotificationTemplateRequestDTO) {
+        return this.angularDataService.getNotificationTemplates(params);
+    }
+
+    saveNotificationTemplate(params: SaveNotificationTemplateDTO) {
+        return this.angularDataService.saveNotificationTemplate(params);
+    }
+
+    deleteNotificationTemplate(params: SaveNotificationTemplateDTO) {
+        return this.angularDataService.deleteNotificationTemplate(params).pipe(
+            map(response => response.body)
         );
     }
 
@@ -279,20 +286,6 @@ export class GenericNotificationTemplateService {
         }
 
         return [];
-    }
-
-    getNotificationTemplates(params: GetNotificationTemplateRequestDTO) {
-        return this.angularDataService.getNotificationTemplates(params);
-    }
-
-    saveNotificationTemplate(params: SaveNotificationTemplateDTO) {
-        return this.angularDataService.saveNotificationTemplate(params);
-    }
-
-    deleteNotificationTemplate(params: SaveNotificationTemplateDTO) {
-        return this.angularDataService.deleteNotificationTemplate(params).pipe(
-            map(response => response.body)
-        );
     }
    
     getToolBarItems () {

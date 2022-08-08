@@ -15,7 +15,7 @@
     <div class="row" style="margin-top: 50px">
         <div class="col-md-8">
             <div class="list-group">
-                <a  class="list-group-item {{currentSelectedTemplate.description == template.description ? 'active': ''}}"
+                <a class="list-group-item {{currentSelectedTemplate.description == template.description ? 'active': ''}}"
                     style="padding-top:5px; padding-bottom:5px;line-height: 30px;"
                     class="form-group"
                     (click)="clickOnTemplate(template)"
@@ -70,7 +70,6 @@
                             [ngModelOptions]="{standalone: true}"
                             (ngModelChange)="valueChanged()" [disabled]="readOnly"  maxlength="100" pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/"/>
                             <span style="color:Red" *ngIf="validateEmail()">Please Enter Valid Email</span>
-                            <!-- <span style="color:Red" *ngIf="notificationTemplate.email.error.required">Email Required</span> -->
                         </div>
                     </div>
                     <div class="row">

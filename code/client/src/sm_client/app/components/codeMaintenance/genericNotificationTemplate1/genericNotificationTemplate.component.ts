@@ -51,7 +51,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     @ViewChild("editTemplateModal", { static: false }) editTemplateModal: ElementRef;
     @ViewChild("intertFieldModal", { static: false }) insertFieldModal: ElementRef;
 
-    constructor(public dataService: DataService,public genericNotificationTemplateService: GenericNotificationTemplateService,public uiRouter: UIRouter,public tipSharedService: TipSharedService) {
+    constructor(dataService: DataService,private genericNotificationTemplateService: GenericNotificationTemplateService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super('genericNotificationTemplate', dataService, uiRouter, null, tipSharedService);
     }
 
