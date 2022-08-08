@@ -135,6 +135,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     ngAfterViewInit(): void {
         this.apqTypeListGridHelper = new GridHelper(this.dataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
         this.apqTypeListGridConfig = this.getApqTypeListGrid();
+        this.setEditorConfigDocRev()
     }
 
     showAuditTrail() {
@@ -713,7 +714,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         this.reverseApqRecord();
     }
 
-    getEditorConfigDocRev() {
+    setEditorConfigDocRev() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.readOnly = false;
