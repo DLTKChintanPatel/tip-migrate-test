@@ -181,6 +181,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     initializeScreen(loadGridData: boolean) {
+        if (this.apqTaskPlanGrid) {
+            this.apqTaskPlanGrid.getGridInstance().clearSelection();
+        }
         this.apqRecord = this.domain.getApqRecord();
         this.apqTaskCodeList = [];
         this.taskPlanTemplateUpper = [];
