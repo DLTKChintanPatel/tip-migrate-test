@@ -1,4 +1,4 @@
-// LINT_TAG 26FBC80EEB5AD6EF38A72495EE16F81F3315732BAF9CE951AE0BD520C2DF6DC0
+// LINT_TAG F3D887CFBA9321AEE524CCE1BEE1DD5532C239DBE67AFC99DDE48D0EC833E6A2
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -152,11 +152,11 @@ import './accessControl/acAdministration/acGeneral/motd/motd';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
-// import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
+// import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
-import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
+// import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
@@ -345,7 +345,7 @@ export default angular.module('app.components', [
     ncNotificationTemplate.name,
     gtNotificationTemplate.name,
     // chNotificationTemplate.name,
-    dmNotificationTemplate.name,
+    // dmNotificationTemplate.name,
     // caNotificationTemplate.name,
     //  amNotificationTemplate.name,
     "app.motd",
