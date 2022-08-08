@@ -3,6 +3,6 @@ import { AuditScheduleCalendarReport } from "./auditScheduleCalendarReport.compo
 
 export const auditScheduleCalendarReportState : Ng2StateDeclaration = {
     name: 'app.auditadministration.auditschedulecalendarreport',
-    url: '/auditScheduleCalendarReport',
+    url: '/auditschedulecalendarreport',
     component: AuditScheduleCalendarReport
 }
