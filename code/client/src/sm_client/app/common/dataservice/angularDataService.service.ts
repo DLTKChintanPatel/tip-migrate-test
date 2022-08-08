@@ -895,6 +895,26 @@ import { ApqProcessReportTypeRelSaveUpdateRequestDTO } from "./dto/apqProcessRep
 import { ApqProcessReportTypeRelSaveUpdateResponseDTO } from "./dto/apqProcessReportTypeRelSaveUpdateResponseDTO.model";
 import { ApqTypeTaskPlanTempRelUpdateSaveRequestDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveRequestDTO.model";
 import { ApqTypeTaskPlanTempRelUpdateSaveResponseDTO } from "./dto/apqTypeTaskPlanTempRelUpdateSaveResponseDTO.model";
+import { CorrectiveActionRequestDTO } from './dto/correctiveActionRequestDTO.model';
+import { CorrectiveActionResponseDTO } from './dto/correctiveActionResponseDTO.model';
+import { CaListResponseDTO } from './dto/caListResponseDTO.model';
+import { CaReverseRequestDTO } from './dto/caReverseRequestDTO.model';
+import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
+import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
+import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
+import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
+
+import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
+import { ApqApprovalCommentsAttachResponseDTO } from './dto/apqApprovalCommentsAttachResponseDTO.model';
+import { ApqApprovalsCreateOrUpdateRequestDTO } from './dto/apqApprovalsCreateOrUpdateRequestDTO.model';
+import { ApqApprovalsCreateOrUpdateResponseDTO } from './dto/apqApprovalsCreateOrUpdateResponseDTO.model';
+import { ApqApprovalsListRequestDTO } from './dto/apqApprovalsListRequestDTO.model';
+import { ApqApprovalsListResponseDTO } from './dto/apqApprovalsListResponseDTO.model';
+import { ApqApprovalsListSaveRequestDTO } from './dto/apqApprovalsListSaveRequestDTO.model';
+import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestDTO.model';
+import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
+import { ApqActionHistoryListResponseDTO } from './dto/apqActionHistoryListResponseDTO.model';
+import { ApqActionHistoryListRequestDTO } from './dto/apqActionHistoryListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3668,6 +3688,51 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     deleteApqTypeTaskPlanTempRelRecord(params: ApqTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    //Corrective Action Process
+    getCaRecord(params: CorrectiveActionRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
+    }
+
+    queryCAList(params: QueryRequestDTO) {
+        return this.doPut<CaListResponseDTO>('ca/queryCAList', params);
+    }
+
+    reverseCa(params: CaReverseRequestDTO) {
+        return this.doPut<BaseDTO>('ca/reverse', params);
+    }
+
+    processCa(params: CaProcessRequestDTO) {
+        return this.doPut<CaProcessResponseDTO>('ca/processCa', params);
+    }
+
+    getCaPwAdmin(params: pwAdminRequestDTO) {
+        return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
+    }
+
+    validateApprovedGrp(params: ValidateApprovedGrpRequestDTO) {
+        return this.doPut<ValidateApprovedGrpResponseDTO>('ca/validateApprovedGrp', params);
+    }
+
+    getApqApprovalsList(params: ApqApprovalsListRequestDTO) {
+        return this.doPut<ApqApprovalsListResponseDTO>('apq/getApqApprovalsList', params);
+    }
+
+    createOrUpdateApqApproval(params: ApqApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<ApqApprovalsCreateOrUpdateResponseDTO>('apq/createOrUpdateApqApproval', params);
+    }
+
+    updateApqApprovalCommentsAndAttach(params: ApqApprovalCommentsAttachRequestDTO) {
+        return this.doPut<ApqApprovalCommentsAttachResponseDTO>('apq/updateApqApprovalCommentsAndAttach', params);
+    }
+
+    saveApprovalList(params: ApqApprovalsListSaveRequestDTO) {
+        return this.doPut<ApqApprovalsListResponseDTO>('apq/saveApprovalList', params);
+    }
+
+    getApqActionHistoryList(params: ApqActionHistoryListRequestDTO) {
+        return this.doPut<ApqActionHistoryListResponseDTO>('apq/getApqActionHistoryList', params);
     }
 }
 

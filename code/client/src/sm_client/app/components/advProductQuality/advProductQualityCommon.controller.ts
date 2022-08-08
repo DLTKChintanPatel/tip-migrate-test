@@ -814,6 +814,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             .then(result => result.body)
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                return data;
             });
     }
 
