@@ -4,6 +4,7 @@ import { AmPassFailCodeModule } from "./amPassFailCode/amPassFailCode.module";
 import { AuditObjectiveCommentsModule } from "./auditObjectiveComments/auditObjectiveComments.module";
 import { AuditScheduleReportModule } from "./auditScheduleReport/auditScheduleReport.module";
 import { AuditCompletionReportModule } from "./auditCompletionReport/auditCompletionReport.module";
+import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport/auditScheduleCalendarReport.module";
 
 
 @NgModule({
@@ -12,7 +13,8 @@ import { AuditCompletionReportModule } from "./auditCompletionReport/auditComple
     AmPassFailCodeModule,
     AuditCompletionReportModule,
     AuditObjectiveCommentsModule,
-    AuditScheduleReportModule
+    AuditScheduleReportModule,
+    AuditScheduleCalendarReportModule,
   ],
   entryComponents: []
 })
