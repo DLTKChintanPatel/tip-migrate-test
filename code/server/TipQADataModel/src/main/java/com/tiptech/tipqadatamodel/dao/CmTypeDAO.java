@@ -1,4 +1,4 @@
-// LINT_TAG B7E493C96134E5184FBA24AF40B679593CF694400E6C600E2CEF18E34E0A6749
+// LINT_TAG FE8667EFA83BCDC236E7DE05C2CF1CB69AE62E68B3280A7DB78073EEB33C5540
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -365,5 +365,12 @@ public class CmTypeDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedCmTypeList));
         }
         return queryList(CmType.class, conditions);
+    }
+
+    public <T> List<T> getCmTypeRelData(List<String> businessUnitList, String type, String typeField, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, typeField, type));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
     }
 }

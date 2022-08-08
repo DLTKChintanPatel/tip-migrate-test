@@ -1,10 +1,12 @@
-// LINT_TAG 90555236C15089A0528CC2F9652BBF552D81AE60E9F16AFCBF4935416FCF475
+// LINT_TAG 9A10B7575D20B429C46678A2D21F99D049BE50B6F20467A6CD7858EF6BC36015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.domain.CmProcessReport;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -40,6 +42,9 @@ public class CmProductQualityReportService extends BaseDAO {
 
     @Autowired
     MemoService memoService;
+
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
 
     public CmProcessReportListResponseDTO getCmProcessReportList(BaseRequestDTO request) {
         CmProcessReportListResponseDTO response = new CmProcessReportListResponseDTO();
@@ -98,10 +103,17 @@ public class CmProductQualityReportService extends BaseDAO {
         CmProcessReport cmProcessReport = cmProcessReportDAO.getCmProcessReportRecordData(request.getCmRptType(),
                 businessUnits);
         if (!isNull(cmProcessReport)) {
+            deleteCmTypeReportTypeRelRecords(request.getCmRptType(), request.getBusinessUnit());
             cmProcessReportDAO.deleteObject(cmProcessReport);
         } else {
             response.setMessage("CM_PROCESS_REPORT_NOT_FOUND");
         }
         return response;
+    }
+
+    public void deleteCmTypeReportTypeRelRecords(String cmRptType, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        List<CmTypeRptTypeRel> cmTypeRptTypeRelList = cmTypeDAO.getCmTypeRelData(businessUnitList, cmRptType, "cmRptType", CmTypeRptTypeRel.class);
+        cmTypeDAO.deleteObjects(cmTypeRptTypeRelList);
     }
 }
