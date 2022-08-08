@@ -1,4 +1,4 @@
-// LINT_TAG 2615B0B56969D06895CF07448DD2418CC195B72D5AC08C4F2AAC7269416B1D61
+// LINT_TAG 6CAE7DDAB3F48EA91A4B974889D1BC3CACA80195DBDD08FE8AB34735BC9B511D
 'use strict';
 
 class CmTypeRelCaTypeService {
@@ -25,18 +25,18 @@ class CmTypeRelCaTypeService {
     getGridColumns(lang, caTypeLookUpData) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'caType',
-                caption: lang.CA_TYPE,
-                lookup: {
-                    dataSource: caTypeLookUpData
+                "alignment": 'center',
+                "dataField": 'caType',
+                "caption":   lang.CA_TYPE,
+                "lookup":    {
+                    "dataSource": caTypeLookUpData
                 }
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "dataType":    'datetime',
+                "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -52,7 +52,7 @@ class CmTypeRelCaTypeService {
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass": '   readonly'
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -70,5 +70,5 @@ class CmTypeRelCaTypeService {
     }
 }
 
-CmTypeRelCaTypeService.factory.$inject = ['dataService'];
+CmTypeRelCaTypeService.factory.$inject = [ 'dataService' ];
 export default CmTypeRelCaTypeService;

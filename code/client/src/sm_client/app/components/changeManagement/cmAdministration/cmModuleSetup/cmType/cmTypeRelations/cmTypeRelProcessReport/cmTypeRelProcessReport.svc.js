@@ -1,4 +1,4 @@
-// LINT_TAG 69351849A95BDEAB354F80633D48958D9CC377CDBFBA33839D833FD92E01EA97
+// LINT_TAG 8CF14114CD2E7AD7457E8DD74F1BBD3321B5447B9270F57746D39F76DFF3AA6A
 'use strict';
 
 class CmTypeRelReportTypeService {
@@ -25,18 +25,18 @@ class CmTypeRelReportTypeService {
     getGridColumns(lang, processReportList) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'cmRptType',
-                "caption":      lang.REPORT_SETUP_TYPE,
-                "lookup": {
-                    dataSource: processReportList
+                "alignment": 'center',
+                "dataField": 'cmRptType',
+                "caption":   lang.REPORT_SETUP_TYPE,
+                "lookup":    {
+                    "dataSource": processReportList
                 }
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "dataType":    'datetime',
+                "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
