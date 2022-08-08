@@ -923,6 +923,8 @@ import { GTaskPlanTemplateListResponseDTO } from './dto/gTaskPlanTemplateListRes
 import { GTaskPlanTemplateLowerListResponseDTO } from './dto/gTaskPlanTemplateLowerListResponseDTO.model';
 import { GTaskPlanTemplateUpperRequestDTO } from './dto/gTaskPlanTemplateUpperRequestDTO.model';
 import { GTaskPlanTemplateUpperResponseDTO } from './dto/gTaskPlanTemplateUpperResponseDTO.model';
+import { GtMasterRequestDTO } from './dto/gtMasterRequestDTO.model';
+import { GtMasterResponseDTO } from './dto/gtMasterResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3768,6 +3770,10 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getGTaskPlanTemplateUpperList(params: GTaskPlanTemplateUpperRequestDTO) {
         return this.doPut<GTaskPlanTemplateListResponseDTO>('g/getGTaskPlanTemplateUpperList', params);
+    }
+
+    getGTMasterRecord(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>("gt/getGtMasterRecord", params);
     }
 }
 

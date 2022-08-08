@@ -108,7 +108,7 @@ import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 import './codeMaintenance/gtInactiveTools/gtInactiveTools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
-import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
+// import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 import './codeMaintenance/gtPmHistory/gtPmHistory';
 import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
@@ -155,7 +155,7 @@ import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/
 // import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
 // import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
-import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+// import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
@@ -287,11 +287,11 @@ export default angular.module('app.components', [
     'app.gtcalibrationschedule',
     'app.gtinactivetools',
     'app.gtoverdueassets',
-    'app.gtcalibrationhistory',
+    // 'app.gtcalibrationhistory',
     'app.gtreprintreceipts',
     'app.gtpmhistory',
     'app.gtassetscurrentlyinuse',
-    'app.gtassethistory',
+    // 'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
