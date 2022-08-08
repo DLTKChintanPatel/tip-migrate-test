@@ -1,4 +1,4 @@
-// LINT_TAG C8808DB89BEBDBEFC302636515F162F82D7F05E8C0B4E899401E6C5E8E837531
+// LINT_TAG FFC914FBA7A6E9CDDA9F22F730E21E3FAFF29AB5539FABEF6AB113DFEC15FDEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3852,6 +3852,14 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<AmTypeCaTypeRel> rel = cr.list();
         return rel; 
+    }
+
+    public AmTypeCaTypeRel getAmTypeCaType(String amType, String caType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amType", amType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(AmTypeCaTypeRel.class, conditions);
     }
     
     public List<AuditFindFormDTO> getAuditListForFindForm(AuditFindFormRequestDTO request, List<String> businessUnitList) {

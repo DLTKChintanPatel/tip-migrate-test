@@ -1,4 +1,4 @@
-// LINT_TAG D9C9656E8A32CB8A6CC01BF795248DA8480D4EFF1E0A02D9037F756AE584C14B
+// LINT_TAG F5FF0C25243EA550D31469ADD1282025A56E6BE6580DE629DA8880D36EA5EC75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -228,6 +228,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -3799,21 +3800,18 @@ public class AuditService {
             CaType catype = caTypeDAO.getCaType(businessUnits, relation.getCaType());
             if(catype == null){
               response.setMessage("ENTER_VALID_CA_TYPE");
-            } else{
-
-                if(!isNullorEmpty(relation.getBusinessUnit())){
-                    relation.setBusinessUnit(req.getBusinessUnit());
-                }
-                if(!isNullorEmpty(relation.getAmType())){
-                    relation.setAmType(req.getAuditType());
-                }
-
-                auditDAO.saveOrUpdate(relation);
+              return response;
             }
+            AmTypeCaTypeRel existingRec = auditDAO.getAmTypeCaType(relation.getAmType(), relation.getCaType(), businessUnits);
+            if (!isNull(existingRec) && existingRec.getAmTypeCaTypeRelPk() != relation.getAmTypeCaTypeRelPk()) {
+                response.setMessage("DUPLICATE_CA_TYPE_REL_EXIST");
+                return response;
+            }
+            relation.setOrigBusinessUnit(catype.getBusinessUnit());
+            auditDAO.saveOrUpdate(relation);
         }
-        if(isNullorEmpty(req.getMessage())){   
-           response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType())); 
-        }
+
+        response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType()));
         
         return response;
     }
