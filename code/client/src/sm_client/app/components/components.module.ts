@@ -51,7 +51,7 @@ import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCom
 import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
 import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
-// import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
+import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
 
 @NgModule({
   imports: [
@@ -106,6 +106,7 @@ import { AmNotificationTemplateModule } from "./auditAdministration/amNotificati
     ComplaintHandlingModule,
     ChNotificationTemplateModule,
     AmNotificationTemplateModule,
+    ApqNotificationTemplateModule
   ],
   entryComponents: []
 })

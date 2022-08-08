@@ -12,6 +12,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 export class AmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 
     viewOnly: boolean;
+    moduleType: string;
 
     constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super('amNotificationScreen', dataService, uiRouter, null, tipSharedService );
@@ -20,6 +21,7 @@ export class AmNotificationTemplate extends BaseComponentController implements O
     ngOnInit(): void {
         super.onInit();
         this.viewOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
+        this.moduleType = "AM";
 
     }
 

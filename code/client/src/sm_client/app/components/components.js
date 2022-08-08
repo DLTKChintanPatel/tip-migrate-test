@@ -1,4 +1,4 @@
-// LINT_TAG ECFC4D9B236F695C76C8DB35EE71E9ADFBAA92F6309F513AB1AB11F2E662415B
+// LINT_TAG 851A5A4222C370031943C5102ED2138C5CF5196AEB282445CFD674D4548C75B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -161,7 +161,7 @@ import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
-// import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+// import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
