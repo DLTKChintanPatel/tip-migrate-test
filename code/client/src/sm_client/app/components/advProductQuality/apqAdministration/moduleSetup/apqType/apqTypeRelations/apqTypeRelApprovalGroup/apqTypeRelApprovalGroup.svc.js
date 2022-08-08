@@ -1,4 +1,4 @@
-// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
+// LINT_TAG BF77ABC2347342F8564FD442ECAD55818AC70A0CEC6C33E4CC54A15C63E988E2
 'use strict';
 
 class ApqTypeRelApprovalGroupService {
@@ -64,6 +64,13 @@ class ApqTypeRelApprovalGroupService {
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
