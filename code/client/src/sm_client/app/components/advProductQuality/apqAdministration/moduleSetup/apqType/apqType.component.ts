@@ -15,6 +15,8 @@ import { ApqTypeDomain } from './apqType.domain';
 import ApqTypeCommonController from './apqTypeCommonController';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
 import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
 
 @Component({
 	selector: 'apq-type',
@@ -42,6 +44,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     ngOnInit(): void {
         super.onInit();
+        this.activate();
         this.useHistory = null;
         this.domain.allAttachmentBarSettings = [];
         this.hasSavedAttachmentBars = false;
@@ -50,6 +53,45 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    
+    activate() {
+        super.activate();
+        if (!this.uiRouter.globals.current.name.includes('app.apqtype.apqtypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService(dataService) {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     enablePrevRecord() {
@@ -148,6 +190,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord.nextRunDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.nextRunDate, false);
+            this.domain.currentSelectedRecord = this.populateNotNullableData(this.domain.currentSelectedRecord);
             let params = {
                 "apqType":           this.domain.currentSelectedRecord,
                 "isNew":             this.domain.newRecord,
@@ -369,8 +412,37 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         return true;
     }
 
-    showWarningMessage(msg) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    populateNotNullableData(record) {
+        let defaultOValueFields = ["poNumberValidate", "snValidate", "pnValidate", "contractValidate", 
+            "projectValidate","customerNumberValidate", "programValidate", "ownerValidate"
+        ];
+
+        let defaultTValueFields = ["useEmailForApq"];
+        let defaultMValueFields = ["scheduleAutomation"];
+
+        defaultOValueFields.forEach(item=> {
+            record[item] = isNullOrEmpty(record[item]) ? 'O': record[item];
+        });
+
+        defaultTValueFields.forEach(item=> {
+            record[item] = isNullOrEmpty(record[item]) ? 'T': record[item];
+        });
+
+        defaultMValueFields.forEach(item=> {
+            record[item] = isNullOrEmpty(record[item]) ? 'M': record[item];
+        });
+
+        record = this.populateNotNullableCheckboxData(record);
+
+        return record;
     }
+
+    populateNotNullableCheckboxData(record) {
+        this.domain.dataToConvert.forEach(item => {
+            record[item] = record[item] == 'T' ? 'T' : 'F';
+        })
+        return record;
+    }
+
 }
 

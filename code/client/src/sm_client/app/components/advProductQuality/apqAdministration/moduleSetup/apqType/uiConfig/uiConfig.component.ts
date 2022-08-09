@@ -13,7 +13,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     templateUrl: './uiConfig.html'
   })
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
-
+    languageOptionClassName: string;
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("apqTypeUiConfig", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
@@ -21,6 +21,7 @@ export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
+        this.languageOptionClassName = "pull-right form-inline";
     }
 
     ngOnDestroy(): void {
