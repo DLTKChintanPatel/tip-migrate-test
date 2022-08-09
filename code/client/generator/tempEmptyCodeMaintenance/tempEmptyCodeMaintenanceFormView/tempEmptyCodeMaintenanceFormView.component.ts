@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'temp-empty-code-maintenance-form-view',

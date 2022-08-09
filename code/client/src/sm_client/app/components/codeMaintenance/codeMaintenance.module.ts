@@ -91,6 +91,7 @@ import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
 import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
@@ -116,6 +117,7 @@ import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibration
     ActionModule,
     DefectCodeModule,
     MDCategoryCodeModule,
+    StandardTextModule,
     ComplaintCodeModule,
     FindingCodeModule,
     DesignAuthorityModule,

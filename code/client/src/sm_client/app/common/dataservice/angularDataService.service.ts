@@ -925,6 +925,8 @@ import { GTaskPlanTemplateUpperRequestDTO } from './dto/gTaskPlanTemplateUpperRe
 import { GTaskPlanTemplateUpperResponseDTO } from './dto/gTaskPlanTemplateUpperResponseDTO.model';
 import { GtMasterRequestDTO } from './dto/gtMasterRequestDTO.model';
 import { GtMasterResponseDTO } from './dto/gtMasterResponseDTO.model';
+import { StandardTextUpdateRequestDTO } from './dto/standardTextUpdateRequestDTO.model';
+import { StandardTextUpdateResponseDTO } from './dto/standardTextUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -2458,10 +2460,18 @@ export class AngularDataService {
         return this.doPut<GtFedSupplyClassResponseDTO>("cm/saveOrUpdateFederalSupplyClassification", params);
     }
 
-findRecordLockList(params: RecordLockFindFormRequestDTO) {
+    findRecordLockList(params: RecordLockFindFormRequestDTO) {
         return this.doPut<RecordLockFindFormResponseDTO>('find/recordLock', params).pipe(
             map(response => response.body)
         );
+    }
+
+    updateSaveStandardText(params: StandardTextUpdateRequestDTO) {
+        return this.doPut<StandardTextUpdateResponseDTO>('cm/updateSaveStandardText', params);
+    }
+
+    getStandardTextList(params: StandardTextListRequestDTO) {
+        return this.doPut<StandardTextListResponseDTO>('cm/getStandardTextList', params);
     }
 
     saveUpdateTmSkillClassification(params: SkillClassificationUpdateRequestDTO) {
