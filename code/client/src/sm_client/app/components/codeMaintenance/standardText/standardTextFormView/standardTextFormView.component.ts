@@ -16,6 +16,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBa
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import lodash from 'lodash';
 
 @Component({
     selector: 'standard-text-form-view',
@@ -92,7 +93,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     if(!this.memoLoading) {
                         this.commentsUpdated();
@@ -194,9 +195,11 @@ export class StandardTextFormView extends StandardTextCommonController implement
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.standardText) {
-                    this.codeMaintenanceFormViewComponent.changeRecordTo(data.standardText);
-                    this.convertDataForUI(this.domain.currentSelectedRecord);
-                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.domain.currentSelectedRecord, this.filterBy.bind(this));
+                    this.record = lodash.cloneDeep(data.standardText);
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                    this.convertDataForUI(this.record);
+                    this.setMemoAndAttachment();
                     this.domain.clearFlags();
                 }
             });
@@ -204,7 +207,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
     }
 
     filterBy(record, item) {
-        return record.GStandardTextPk == item.GStandardTextPk;
+        return record.gstandardTextPk == item.gstandardTextPk;
     }
 
 
@@ -231,5 +234,6 @@ export class StandardTextFormView extends StandardTextCommonController implement
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.userData.businessUnit != record.businessUnit || this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.setMemoAndAttachment();
     }
 }

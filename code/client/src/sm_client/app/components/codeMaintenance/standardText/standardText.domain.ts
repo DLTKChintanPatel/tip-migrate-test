@@ -4,22 +4,22 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
 
 export type StandardTextDomainEventTypes = DomainEventTypes;
 
 @Injectable({
   providedIn: 'root',
 })
-export class StandardTextDomain extends EventQueueService<StandardTextDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, StandardTextDomainEventTypes> {
+export class StandardTextDomain extends EventQueueService<StandardTextDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardText, StandardTextDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (GStandardText) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: GStandardText;
+    originalGridData: (GStandardText) [];
     newRecord: boolean;
     queryData: QueryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -79,15 +79,15 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: GStandardText[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: GStandardText[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: GStandardText) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
