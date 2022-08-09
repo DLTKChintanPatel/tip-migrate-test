@@ -1,7 +1,7 @@
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 
 import { UIRouter } from "@uirouter/core";
-import BaseComponentController from "../../baseComponent.controller";
+import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TempEmptyParentDomain } from "./tempEmptyParent.domain";
 

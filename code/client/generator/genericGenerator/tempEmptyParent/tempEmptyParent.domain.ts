@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../genericCodeMaintenance/genericCodeMaintenance.utils";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 
 export type TempEmptyParentDomainEventTypes = "";
 
@@ -21,15 +21,15 @@ export class TempEmptyParentDomain extends EventQueueService<TempEmptyParentDoma
         this.clear();
         this.customTabSettings = this.getTabSettings();
         /** First argument in getCustomTabInfoList is the state name from *.state file */
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.tempEmptyParent', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.tempemptyparent', this.customTabSettings);
     }
 
     getTabSettings() {
         return [
             {
-                name:'QUERY',
+                title:'QUERY',
                 url:'query',
-                title:'query',
+                name:'query',
             },
         ]
     }
