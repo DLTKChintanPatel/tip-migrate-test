@@ -103,7 +103,21 @@ export class ChLetterType extends ChLetterTypeCommonController implements OnInit
     }
 
     createNewChLetterType() {
+        this.domain.newRecord = true;
+        this.domain.recordEdited = true;
+        this.domain.modifiedIntroductionText = "";
+        this.domain.modifiedClosingText = "";
+        this.navToTab('general');
+        this.domain.modifiedRecord = this.defaultValues();
+    }
 
+    defaultValues() {
+        let newLetterType =  {
+            "dfltLinesHeader": 0,
+            "dfltLinesFooter": 0,
+            "businessUnit":    this.userData.businessUnit
+        };
+        return this.convertStringToBoolean(newLetterType);
     }
 
     openDeleteConfirmModal() {
