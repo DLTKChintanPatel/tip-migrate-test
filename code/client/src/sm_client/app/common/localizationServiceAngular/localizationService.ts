@@ -4,6 +4,9 @@ import lodash from 'lodash';
 import DataService from 'src/sm_client/app/common/dataService/dataService';
 import { LocalizationServiceType } from './localizationService.type';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 const DEFAULT_LANGUAGE = 'en_US';
 
@@ -19,10 +22,12 @@ export class LocalizationService {
     initialized: boolean;
     edited: boolean;
     dataService: DataService;
+    angularDataService: AngularDataService;
 
     constructor(private tipShareService: TipSharedService, private options: LocalizationServiceType = {}) {
        
         this.dataService = this.tipShareService.dataService;
+        this.angularDataService = this.tipShareService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.languageList = [];
         this.enabledLanguageInApplication = DEFAULT_LANGUAGE;
@@ -52,12 +57,7 @@ export class LocalizationService {
         this.modifications = {};
         this.edited = false;
         this.newLangSelected();
-        // this.applyChanges();
     }
-
-    // applyChanges() {
-    //     this.$timeout(() => {}, 0);
-    // }
 
     cancelChanges() {
         this.setLang(this.lang);
@@ -68,8 +68,10 @@ export class LocalizationService {
             this.initialized = true;
             this.setLang(this.dataService.returnLanguage()[0]);
             let loginIdObj = { "loginId": this.userData.loginId };
-            return this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
-                this.languageList = result.data.langList;
+            return this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
+            .pipe(map(response => response.body))
+            .subscribe(result => {
+                this.languageList = result.langList;
                 this.languageList.forEach(language => {
                     if (language.isEnabled == true) {
                         this.enabledLanguageInApplication = language.langLocale;
@@ -88,8 +90,10 @@ export class LocalizationService {
         let langObj = {
             "language": this.selectedLanguage
         };
-        return this.dataService.getLanguagePropertiesOnly(langObj).then(resultLang => {
-            return resultLang.data[0];
+        return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj)
+            .pipe(map(response => response.body)))
+            .then(resultLang => {
+            return resultLang[0];
         });
     }
 
@@ -155,8 +159,8 @@ export class LocalizationService {
             "language": this.selectedLanguage,
             "changes":  changes
         };
-        return this.dataService.saveCustomLanguageProperties(params)
-            .then(result => result.data)
+        return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params)
+            .pipe(map(response => response.body)))
             .then(data => {
                 if (data.message) {
                     this.exceptionOccurred(data.message);

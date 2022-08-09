@@ -915,6 +915,10 @@ import { ValidateApprovedGrpRequestDTO } from './dto/validateApprovedGrpRequestD
 import { ValidateApprovedGrpResponseDTO } from './dto/validateApprovedGrpResponseDTO.model';
 import { ApqActionHistoryListResponseDTO } from './dto/apqActionHistoryListResponseDTO.model';
 import { ApqActionHistoryListRequestDTO } from './dto/apqActionHistoryListRequestDTO.model';
+import { GetLanguagePreferanceRequestDTO } from './dto/getLanguagePreferanceRequestDTO.model';
+import { LanguageResponseDTO } from './dto/languageResponseDTO.model';
+import { getLanguageRequestDTO } from './dto/getLanguageRequestDTO.model';
+import { UpdateLanguagePropertiesRequestDTO } from './dto/updateLanguagePropertiesRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3733,6 +3737,18 @@ findRecordLockList(params: RecordLockFindFormRequestDTO) {
 
     getApqActionHistoryList(params: ApqActionHistoryListRequestDTO) {
         return this.doPut<ApqActionHistoryListResponseDTO>('apq/getApqActionHistoryList', params);
+    }
+
+    getLanguagePreferanceFromDB(loginIdObj: GetLanguagePreferanceRequestDTO) {
+        return this.doPut<LanguageResponseDTO>('getLanguagePreferance', loginIdObj, true);
+    }
+
+    getLanguagePropertiesOnly(params: getLanguageRequestDTO) {
+        return this.doPut<Object>('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params: UpdateLanguagePropertiesRequestDTO) {
+        return this.doPut<BaseDTO>('saveCustomLanguageProperties', params);
     }
 }
 
