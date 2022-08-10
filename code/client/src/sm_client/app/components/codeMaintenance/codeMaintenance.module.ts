@@ -104,10 +104,18 @@ import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module"
 import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
 import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
+import { GtAssetsCurrentlyInUseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
+import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertificationLetter.module";
+import { GtReprintReceipts } from "./gtReprintReceipts/gtReprintReceipts.component";
+import { GtReprintReceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
+import { GtPMScheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
+import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
 import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
 import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
 import { GtCalibrationScheduleModule } from "./gtCalibrationSchedule/gtCalibrationSchedule.module";
 import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module";
+
+
 
 @NgModule({
   imports: [
@@ -220,6 +228,11 @@ import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module"
     GtCalibrationHistoryModule,
     GtCalibrationScheduleModule,
     GtInactiveToolsModule,
+    GtAssetsCurrentlyInUseModule,
+    GtCertificationLetterModule,
+    GtReprintReceiptsModule,
+    GtPMScheduleModule,
+    ReorderPointModule,
   ],
   entryComponents: []
 })

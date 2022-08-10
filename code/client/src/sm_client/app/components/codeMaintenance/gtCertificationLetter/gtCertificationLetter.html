@@ -1,28 +1,28 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].CALIBRATION_CERTIFICATION_LETTER}}</h4>
+            <h4>{{vari[0].CALIBRATION_CERTIFICATION_LETTER}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                    <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
-    <div class="row" ng-keyup="$event.keyCode == 13 && vm.triggerReport()">
+    <div class="row" (keyup)="onKeyUp($event)">
         <div class="col-md-6 col-lg-6">  
             <div class="row">
                 <div class="col-md-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_SEQ_NUM}}">{{vm.vari[0].CALIBRATION_SEQ_NUM}}</label>
-                    <input type="text" validate-number min="0" class="form-control" ng-model="vm.record.gtsn"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_SEQ_NUM, 'Sequence_Number', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:0')">
+                    <label class="wrap-lablel" attr.title="{{vari[0].CALIBRATION_SEQ_NUM}}">{{vari[0].CALIBRATION_SEQ_NUM}}</label>
+                    <input type="number" validateNumber min="0" class="form-control" [(ngModel)]="record.gtsn"
+                    (focus)="helpModalListener(vari[0].CALIBRATION_SEQ_NUM, 'Sequence_Number', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:0')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}
-                        <input type="checkbox" ng-model="vm.record.showImage" ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE, 'Include_Graphic_Image_on_Header', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:1')" />
+                        <legend class="scheduler-border" attr.title="{{vari[0].INCLUDE_GRAPHIC_IMAGE}}">{{vari[0].INCLUDE_GRAPHIC_IMAGE}}
+                        <input type="checkbox" [(ngModel)]="record.showImage" (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE, 'Include_Graphic_Image_on_Header', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:1')" />
                         </legend>
                     </fieldset>
                 </div>
@@ -30,15 +30,5 @@
         </div>
     </div>
 </div>
-<div class="modal" id="warningCertLetter" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+
+<tip-download-file [vari]="vari"></tip-download-file>

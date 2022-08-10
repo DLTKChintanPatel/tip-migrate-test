@@ -938,6 +938,11 @@ import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model
 import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
 import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
 import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
+import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.model';
+import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
+import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
+import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -3829,6 +3834,13 @@ export class AngularDataService {
 
     saveUpdateNcProcessReportType(params : NcProcessReportTypeRequestDTO ) {
         return this.doPut<NcProcessReportTypeResponseDTO>('nc/saveUpdateNcProcessReportType', params);
+    }
+    getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
+        return this.doPut<SupplierSiteCodesResponseDTO>('testInspect/getSupplierSiteCodes', params, false);
+    }
+
+    getCalRecord(params: GetCalRecordRequestDTO) {
+        return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
     }
 }
 

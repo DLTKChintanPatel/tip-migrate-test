@@ -304,51 +304,51 @@
 </div>
 
 <tip-contract-find-form 
-    [lang]="vari[0]" (onOkClicked)="contractFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.contract" (onOkClicked)="contractFindFormOkClicked($event)">
 </tip-contract-find-form>
 
 <tip-location-find-form 
-    [lang]="vari[0]" (onOkClicked)="locationFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.location" (onOkClicked)="locationFindFormOkClicked($event)">
 </tip-location-find-form>
 
 <tip-part-number-find-form 
-    [lang]="vari[0]" (onOkClicked)="partFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.partNumber" (onOkClicked)="partFindFormOkClicked($event)">
 </tip-part-number-find-form>
 
 <tip-program-find-form 
-    [lang]="vari[0]" (onOkClicked)="programFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.program" (onOkClicked)="programFindFormOkClicked($event)">
 </tip-program-find-form>
 
 <tip-factory-find-form 
-    [lang]="vari[0]" (onOkClicked)="factoryFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.factory" (onOkClicked)="factoryFindFormOkClicked($event)">
 </tip-factory-find-form>
 
 <tip-project-find-form 
-    [lang]="vari[0]" (onOkClicked)="projectFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.project" (onOkClicked)="projectFindFormOkClicked($event)">
 </tip-project-find-form>
 
 <tip-commodity-find-form 
-    [lang]="vari[0]" (onOkClicked)="commodityFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.commodity" (onOkClicked)="commodityFindFormOkClicked($event)">
 </tip-commodity-find-form>
 
 <tip-po-number-find-form 
-    [lang]="vari[0]" (onOkClicked)="poNumberFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.poNumber" (onOkClicked)="poNumberFindFormOkClicked($event)">
 </tip-po-number-find-form>
 
 <tip-supplier-find-form 
-    [lang]="vari[0]" (onOkClicked)="supplierFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.supplier" (onOkClicked)="supplierFindFormOkClicked($event)">
 </tip-supplier-find-form>
 
 <tip-customer-find-form 
-    [lang]="vari[0]" (onOkClicked)="customerFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormOkClicked($event)">
 </tip-customer-find-form>
 
 <tip-work-center-find-form 
-    [lang]="vari[0]" (onOkClicked)="workCenterFindFormOkClicked($event)">
+    [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormOkClicked($event)">
 </tip-work-center-find-form>
 
 <tip-reassignee-find-form 
-    [lang]="vari[0]" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP">
+    [lang]="vari[0]" *ngIf="findFormLoaded.reassignee" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP">
 </tip-reassignee-find-form>
 
 <tip-download-file [vari]="vari"></tip-download-file>
