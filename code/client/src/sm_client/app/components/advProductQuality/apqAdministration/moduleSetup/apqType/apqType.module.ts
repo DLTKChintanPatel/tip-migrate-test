@@ -11,6 +11,7 @@ import { ApqTypeVoidRevisionReassignmentModule } from './apqTypeVoidRevisionReas
 import { ApqTypeNotificationsModule } from './apqTypeNotifications/apqTypeNotifications.module';
 import { ApqTypeCommentsModule } from './apqTypeComments/apqTypeComments.module';
 import { ApqTypeRelationsModule } from './apqTypeRelations/apqTypeRelations.module';
+import { ApqTypeUiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
   imports: [
@@ -27,6 +28,7 @@ import { ApqTypeRelationsModule } from './apqTypeRelations/apqTypeRelations.modu
     ApqTypeNotificationsModule,
     ApqTypeCommentsModule,
     ApqTypeRelationsModule,
+    ApqTypeUiConfigModule,
   ],
   declarations: [ ApqType ],
   entryComponents: []
