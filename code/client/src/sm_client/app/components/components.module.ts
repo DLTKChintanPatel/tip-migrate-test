@@ -61,6 +61,7 @@ import { DmNotificationTemplateModule } from "./documentManagement/dmNotificatio
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
 import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
 import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
+import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
 
 @NgModule({
   imports: [
@@ -125,6 +126,7 @@ import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModul
     DmNotificationTemplateModule,
     NcNotificationTemplateModule,
     DmTaskPlanTemplateModule,
+    CaTaskPlanTemplateModule,
   ],
   entryComponents: []
 })

@@ -1,0 +1,56 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}">{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.templateName" capitalize="true" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '95af59d65133df62a6694f7d3d17c63682f7c9889baa127e5c46261714658242:0')" >
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.templateDesc" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '95af59d65133df62a6694f7d3d17c63682f7c9889baa127e5c46261714658242:1')" >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearTemplateName()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryTemplateName()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General TemplateName Warning -->
+<div class="modal" id="generalTemplateNameWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General routing yes model -->
+<div class="modal" id="yesNoCaCodeWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
