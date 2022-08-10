@@ -105,6 +105,10 @@ import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
 import { GtAssetsCurrentlyInUseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
 import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertificationLetter.module";
+import { GtReprintReceipts } from "./gtReprintReceipts/gtReprintReceipts.component";
+import { GtReprintReceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
+import { GtPMScheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
+import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
 
 
 @NgModule({
@@ -215,6 +219,9 @@ import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertifica
  CommodityCodeModule,
     GtAssetsCurrentlyInUseModule,
     GtCertificationLetterModule,
+    GtReprintReceiptsModule,
+    GtPMScheduleModule,
+    ReorderPointModule,
   ],
   entryComponents: []
 })

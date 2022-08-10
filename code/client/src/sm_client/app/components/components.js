@@ -104,13 +104,13 @@ import './codeMaintenance/procedureToCommonRelation/procedureToCommonRelation';
 import './codeMaintenance/programToNotificationRelation/programToNotificationRelation';
 import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
-import './codeMaintenance/gtPMSchedule/gtPMSchedule';
+//import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 import './codeMaintenance/gtInactiveTools/gtInactiveTools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
-import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
+//import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 import './codeMaintenance/gtPmHistory/gtPmHistory';
 //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
@@ -181,7 +181,7 @@ import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
 import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
-import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
+//import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
@@ -284,13 +284,13 @@ export default angular.module('app.components', [
     //'app.dmtypeescalation'
     'app.assetinventory',
     'app.assetrepair',
-    'app.gtpmschedule',
+    //'app.gtpmschedule',
     //'app.gtcertificationletter',
     'app.gtcalibrationschedule',
     'app.gtinactivetools',
     'app.gtoverdueassets',
     'app.gtcalibrationhistory',
-    'app.gtreprintreceipts',
+    //'app.gtreprintreceipts',
     'app.gtpmhistory',
     //'app.gtassetscurrentlyinuse',
     'app.gtassethistory',
@@ -375,7 +375,7 @@ export default angular.module('app.components', [
     logEvents.name,
     cmReports.name,
     consumableTransaction.name,
-    reorderPoint.name,
+    //reorderPoint.name,
     snReports.name
 ])
     .controller('ComponentController', ComponentController);
