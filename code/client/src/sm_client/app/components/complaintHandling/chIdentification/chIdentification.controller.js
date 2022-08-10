@@ -1,4 +1,4 @@
-// LINT_TAG B6537F00B91047E4222784D6A06AA7306F793FFB4895D6200E90863F3F6841BD
+// LINT_TAG 20119DB0A499052E0D0DDDDE6BF490AED643A72FA88A0602D85A8FEE07CA0ED1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2194,7 +2194,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             //this.chRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isChCreating) {
+        if (this.domain.isChCreating && !this.isFromChUIConfig) {
             this.chRecord.chAuthor = this.userData.loginId;
             this.chRecord.chWhoResp = this.userData.loginId;
             this.chRecord.chDateCreat = this.getCurrentDate();
