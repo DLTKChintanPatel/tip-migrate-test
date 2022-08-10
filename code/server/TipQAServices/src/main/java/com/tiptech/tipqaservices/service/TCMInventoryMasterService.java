@@ -1,4 +1,4 @@
-// LINT_TAG CE65EA1851F50D1AA97EE92EF81C1CCB7C8A5DA97F1AE297437A6C6ECBCC50AB
+// LINT_TAG 3BA87D66F6AC6C89B23C2D2D93FF81C7F9A6B79644DE94B6985E7483F13F8649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2253,9 +2253,7 @@ public class TCMInventoryMasterService {
         //check if already out, no need to make multiple out records
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         transactionRecord = temperatureControlledMaterialDAO.getHighestSnTcmTransactionRecord(inventory.getInventoryItemNumber(), materialAllocation.getWorkOrder(), businessUnitList);
-        if(isNull(transactionRecord)){
-            transactionRecord.setTcmTransactionPk(0L);
-        } else if (!"OUT".equals(transactionRecord.getStatusType())) {
+        if(isNull(transactionRecord) || !"OUT".equals(transactionRecord.getStatusType())){
             transactionRecord = new TcmTransaction();
             transactionRecord.setTcmTransactionPk(0L);
         }
