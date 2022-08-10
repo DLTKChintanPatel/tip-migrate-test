@@ -47,6 +47,20 @@ import { TrainingManagementModule } from "./trainingManagement/trainingManagemen
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
+import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
+import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
+import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
+import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
+import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
+import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
+import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
+import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
+import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
+import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
+import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
+import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
+import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
+import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 
 @NgModule({
@@ -58,6 +72,7 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
     MasterDataModule,
     AccessControlModule,
     NonconformanceModule,
+    ChLetterTypeModule,
     AuditAdministrationModule,
     GtConsumablesModule,
     NcVoidModule,
@@ -98,7 +113,20 @@ import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncR
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
-    NcReportsModule,
+ AmCommonCriteriaModule,
+  FmeProcessReportTypeModule,
+    RskProcessReportTypeModule,
+    SnProcessReportTypeModule,
+    ChProcessReportTypeModule,
+  ComplaintHandlingModule,
+    ChNotificationTemplateModule,
+    AmNotificationTemplateModule,
+    ApqNotificationTemplateModule,
+    CaNotificationTemplateModule,
+    DmNotificationTemplateModule,
+    NcNotificationTemplateModule,
+    DmTaskPlanTemplateModule,
+NcReportsModule,
   ],
   entryComponents: []
 })

@@ -1,4 +1,4 @@
-// LINT_TAG 4CF1C2AD54ADB26EF5CF96BE6B5028B936BE80D9230EDF7E86326E14BE4CB4BC
+// LINT_TAG 78383CACAD8B6C217E5912002C6ABA43847C166BD210489209712E6228853557
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -20,7 +20,6 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
-import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
 import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
@@ -74,8 +73,6 @@ import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 import './riAdministration/riMasterRelation/riMasterRelation';
 import './ipInspectAdministration/ipMasterRelation/ipMasterRelation';
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate';
-import './codeMaintenance/dmEscalation1/dmEscalation';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation';
 import './codeMaintenance/dmType/dmType';
@@ -110,7 +107,7 @@ import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 import './codeMaintenance/gtInactiveTools/gtInactiveTools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
-import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
+// import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 import './codeMaintenance/gtPmHistory/gtPmHistory';
 import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
@@ -119,7 +116,7 @@ import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
-import DataService from '../common/dataservice/dataService';
+//import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
@@ -133,10 +130,9 @@ import checkInTransaction from './gageAndTool/process/transactions/checkInTransa
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
-import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
-import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
+// import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
-import './complaintHandling/chAdministration/chReports/chReports';
+// import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
@@ -152,16 +148,16 @@ import './accessControl/acAdministration/acGeneral/motd/motd';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
-import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
-import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
+// import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
+// import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate1/ncNotificationTemplate";
 import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
-import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
-import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
-import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
-import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+// import chNotificationTemplate fro./complaintHandling/chNotificationTemplate1/chNotificationTemplateate";
+// import dmNotificationTemplate fro./documentManagement/dmNotificationTemplate1/dmNotificationTemplateate';
+// import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
+// import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
 import './riskManagement/riskManagement';
-import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+// import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
@@ -170,12 +166,10 @@ import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 import rskReports from './riskManagement/rskReports/rskReports';
-import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
-import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 // import failureMode from './codeMaintenance/failureMode/failureMode';
@@ -252,7 +246,7 @@ export default angular.module('app.components', [
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
-    'app.amcommoncriteria',
+    // 'app.amcommoncriteria',
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
@@ -266,7 +260,6 @@ export default angular.module('app.components', [
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
-    'app.dmtaskplantemplate',
     // 'app.dmescalation',
     'app.approvalgroup',
     'app.ipglobalparams',
@@ -292,11 +285,11 @@ export default angular.module('app.components', [
     'app.gtcalibrationschedule',
     'app.gtinactivetools',
     'app.gtoverdueassets',
-    'app.gtcalibrationhistory',
+    // 'app.gtcalibrationhistory',
     'app.gtreprintreceipts',
     'app.gtpmhistory',
     'app.gtassetscurrentlyinuse',
-    'app.gtassethistory',
+    // 'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
@@ -312,9 +305,8 @@ export default angular.module('app.components', [
     'app.rimasterrelation',
     'app.ipmasterrelation',
     'app.rimaintenance',
-    'app.chlettertype',
-    'app.chreports',
-    chProcessReportType.name,
+    // 'app.chlettertype',
+    // 'app.chreports',
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
     'app.tmskilllevel',
@@ -328,7 +320,6 @@ export default angular.module('app.components', [
     tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
-    'app.snprocreporttype',
     'app.snnotificationtemplate',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
@@ -341,19 +332,19 @@ export default angular.module('app.components', [
     "app.gagerr",
     // riSkipLotGeneral.name,
     // "app.fracas",
-    ncNotificationTemplate.name,
+    // ncNotificationTemplate.name,
     gtNotificationTemplate.name,
-    chNotificationTemplate.name,
-    dmNotificationTemplate.name,
-    caNotificationTemplate.name,
-    amNotificationTemplate.name,
+    // chNotificationTemplate.name,
+    // dmNotificationTemplate.name,
+    // caNotificationTemplate.name,
+    //  amNotificationTemplate.name,
     "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
     testInspection.name,
     // 'app.advproductquality',
-    apqNotificationTemplate.name,
+    // apqNotificationTemplate.name,
     // apqType.name,
     aqpReports.name,
     // apqEscalation.name,
@@ -361,7 +352,6 @@ export default angular.module('app.components', [
     'app.riskmanagement',
     rskType.name,
     rskReports.name,
-    rskProcessReportType.name,
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,
@@ -371,7 +361,6 @@ export default angular.module('app.components', [
     fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,
-    fmeProcessReportType.name,
     // detectionControl.name,
     // preventionControl.name,
     // failureMode.name,

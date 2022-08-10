@@ -38,9 +38,16 @@
                     <div class="equal-margin-forms">
                         <label class="wrap-lablel" style="float:left;margin-right:8px;"
                             attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>&nbsp;
-                        <input type="date" class="form-control input-sm" [disabled]="readOnly" (ngModelChange)="record.nextEscDate=$event" (change)="codeMaintenanceFormViewComponent.valueChanged()"
-                            [ngModel]="record.nextEscDate | date: 'yyyy-MM-dd'" style="width: 200px;float:left;"
-                            (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:3')" >
+                            <tip-date-field
+                            [readOnly]="readOnly"
+                            type="date" 
+                            class="margin-btn-rows"
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                            showMessageInModal="true"
+                            style="width: 200px;float:left;"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:3')"
+                            [(value)]="record.nextEscDate">
+                        </tip-date-field>
                     </div>
                 </div>
             </div>

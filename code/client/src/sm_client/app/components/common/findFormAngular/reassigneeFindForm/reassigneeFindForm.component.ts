@@ -311,6 +311,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
             } else if (this.fromModuleScreen == "APQ_APPROVAL") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
+                this.PersonApprovalFindFormComponent.hideFindForm();
             } else if (this.fromModuleScreen == "CM_APPROVAL") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
             } else {

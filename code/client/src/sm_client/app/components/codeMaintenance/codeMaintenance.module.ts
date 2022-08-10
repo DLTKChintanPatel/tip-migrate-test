@@ -91,6 +91,7 @@ import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
 import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
@@ -99,11 +100,12 @@ import { AllocationStatusModule } from "./allocationStatus/allocationStatus.modu
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
 import {SampleAdjustModule} from "./sampleAdjust/sampleAdjust.module";
 import { DmVoidDocumentModule } from "./dmVoidDocument/dmVoidDocument.module";
-import { FmeEscalationModule } from "./fmeEscalation/fmeEscalation.module";
-import { AmEscalationModule } from "./amEscalation/amEscalation.module";
 import { InspectionLevelModule } from "./inspectionLevel/inspectionLevel.module";
 import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
-
+import { LocationCodeModule } from "./locationCode/locationCode.module";
+import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
+import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
+import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
 
 @NgModule({
   imports: [
@@ -115,6 +117,7 @@ import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
     ActionModule,
     DefectCodeModule,
     MDCategoryCodeModule,
+    StandardTextModule,
     ComplaintCodeModule,
     FindingCodeModule,
     DesignAuthorityModule,
@@ -209,6 +212,10 @@ import { SampleMethodModule } from "./sampleMethod/sampleMethod.module";
     SampleAdjustModule,
     DmVoidDocumentModule,
     SampleMethodModule,
+    GtAssetHistoryModule,
+    LocationCodeModule,
+    CommodityCodeModule,
+    GtCalibrationHistoryModule,
   ],
   entryComponents: []
 })

@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-dm-document-find-form [lang]="vari[0]" [findFillInTemplates]="settings.useDmTemplate" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+<tip-dm-document-find-form *ngIf="dmDocumentFindForm.componentLoaded" [lang]="vari[0]" [findFillInTemplates]="settings.useDmTemplate" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
 <ng-template #pageInputModal>
     <div class="modal-header">
         <h4 class="modal-title">{{vari[0].OPEN_AT_PAGE}}</h4>

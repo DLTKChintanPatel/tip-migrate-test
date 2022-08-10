@@ -6,7 +6,7 @@ export interface GCommCode extends BaseInterface {
     commDesc?: string;
     RStatus?: string;
     businessUnit?: string;
-    opportunityCount?: string;
+    opportunityCount?: number;
     hostLastImportDate?: string;
     hostMrpType?: string;
     hostOrganization?: string;

@@ -15,7 +15,10 @@
     "build": "npm run ng-build",
     "generate-find-form": "python ./generator/findFormGenerator.py",
     "generate-code-maintenance": "python ./generator/codeMaintenanceGenerator.py",
-    "generate-dto": "node ./generator/javaClassToTsInterface/index.js"
+    "generate-dto": "node ./generator/javaClassToTsInterface/index.js",
+    "generate-relation-tab": "python ./generator/relationTabGenerator/relationTabGenerator.py",
+    "generate-generic": "python ./generator/genericGenerator/genericGenerator.py",
+    "generate-generic-parent": "python ./generator/genericGenerator/parentGenerator.py"
   },
   "browser": {
     "net": false

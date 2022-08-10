@@ -30,7 +30,6 @@ class ApqTypeCommonController extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
-        // this.activate();
     }
 
     prepareDataForUi(record) {
@@ -116,7 +115,6 @@ class ApqTypeCommonController extends BaseComponentController {
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
-                    event.preventDefault();
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -125,15 +123,14 @@ class ApqTypeCommonController extends BaseComponentController {
                     return false; 
                 } else if (this.stateInfoService.getCurrentState().includes('apqtypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
-                        event.preventDefault();
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });
+                        return false; 
                     }
-                    return false; 
                 }
                 if (!transitionInfo.goingToState.includes("app.apqtype")) {
                     this.domain.apqTypeGridData = [];
@@ -166,40 +163,6 @@ class ApqTypeCommonController extends BaseComponentController {
     isLanguageEdited() {
         return this.domain.localizationService.edited;
     }
-
-    // activate() {
-    //     super.activate();
-    //     if (!this.$state || !this.$state.current.name.includes('app.apqtype.apqtypeuiconfig')) {
-    //         this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-    //         this.domain.localizationService.initialize(true);
-    //     }
-    // }
-
-    // createLocalizationService(dataService, timeout) {
-    //     this.domain.localizationService = new LocalizationService(dataService, timeout, {
-    //         "labelEditEnabled":     this.isUiLabelEditEnabled(),
-    //         "exceptionOccurred":    (message) => this.showWarningMessage(message),
-    //         "selectingNewLanguage": () => {
-    //             return this.isSelectingNewLanguageAllowed();
-    //         },
-    //         "onNewLangSelected": () => {
-    //             this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
-    //         }
-    //     });
-    //     return this.domain.localizationService;
-    // }
-
-    // isSelectingNewLanguageAllowed() {
-    //     if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
-    //         this.showWarningMessage("SAVE_DATA_WARNING");
-    //         return false;
-    //     }
-    //     return true;
-    // }
-
-    // isUiLabelEditEnabled() {
-    //     return this.userData.isWebAdmin;
-    // }
 }
 
 export default ApqTypeCommonController;

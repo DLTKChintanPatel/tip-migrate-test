@@ -21,6 +21,7 @@ import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.com
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ListDMDocumentsRequestDTO } from '../../../../common/dataservice/dto/listDmDocumentsRequestDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
   selector: 'tip-dm-document-find-form',
@@ -42,15 +43,42 @@ export class DmDocumentFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    @ViewChild(PartNumberFindFormComponent) partNumberFindForm : PartNumberFindFormComponent;
-    @ViewChild(LocationFindFormComponent) locationFindForm : LocationFindFormComponent;
-    @ViewChild(DepartmentFindFormComponent) departmentFindForm : DepartmentFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
-    @ViewChild(CustomerFindFormComponent) customerFindForm : CustomerFindFormComponent;
-    @ViewChild(ProjectFindFormComponent) projectFindForm : ProjectFindFormComponent;
-    @ViewChild(FactoryFindFormComponent) factoryFindForm : FactoryFindFormComponent;
-    @ViewChild(ProgramFindFormComponent) programFindForm : ProgramFindFormComponent;
-    @ViewChild(ContractFindFormComponent) contractFindForm : ContractFindFormComponent;
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element)
+    }
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(element)
+    }
+    departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
+    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
+        this.departmentFindForm.componentSetter(element)
+    }
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element)
+    }
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(element)
+    }
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindForm.componentSetter(element)
+    }
+    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
+        this.factoryFindForm.componentSetter(element)
+    }
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
+        this.programFindForm.componentSetter(element)
+    }
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
+        this.contractFindForm.componentSetter(element)
+    }
     
     modalTitle: string;
     loginIdFind: string;
@@ -337,60 +365,93 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openDepartmentFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.departmentFindForm.showFindForm();
+        this.departmentFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     openAssignedToFindForm() : void {
         this.loginIdFind = "assignedTo";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.showFindForm(false);
+        this.loginIdFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     openOwnerFindForm() : void {
         this.loginIdFind = "owner";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.showFindForm(false);
+        this.loginIdFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     openAuthorFindForm() : void {
         this.loginIdFind = "author";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.showFindForm(false);
+        this.loginIdFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     openContractFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.contractFindForm.showFindForm();
+        this.contractFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     openProjectFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.projectFindForm.showFindForm();
+        this.projectFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     openCustomerFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.customerFindForm.showFindForm();
+        this.customerFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     openPartNumberFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.partNumberFindForm.showFindForm(false);
+        this.partNumberFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     openFactoryFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.factoryFindForm.showFindForm();
+        this.factoryFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     openLocationFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.locationFindForm.showFindForm({ moduleType: this.moduleType });
+        this.locationFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm({ moduleType: this.moduleType });
+            })
     }
 
     openProgramFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.programFindForm.showFindForm();
+        this.programFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     departmentFindFormClickOk(data?: any) : void {

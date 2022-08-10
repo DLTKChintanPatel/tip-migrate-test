@@ -1,0 +1,57 @@
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+
+import { UIRouter } from "@uirouter/core";
+import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ChLetterTypeDomain } from "./chLetterType.domain";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+
+export class ChLetterTypeCommonController extends BaseComponentController {
+    domain: ChLetterTypeDomain;
+    checkBoxes: string[];
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+        this.domain = chLetterTypeDomain;
+        this.checkBoxes = [
+            'showAddress',
+            'showReportedBy',
+            'showCustomerName',
+            'showSalutation',
+            'showIncident',
+            'showIntroduction',
+            'showComplimentaryClose',
+            'showAuthor',
+            'showAuthorTitle',
+            'showSignature',
+            'showInvestigationSummary',
+            'showClosing'
+        ];
+    }
+
+    navToTab(tabName: string) {
+        let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
+        if (tab) {
+            this.uiRouter.stateService.go(tab.url);
+        }
+    }
+
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly ||
+            (this.domain.newRecord == false &&
+                (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
+                )
+            );
+    }
+
+    valueChanged() {
+        this.domain.recordEdited = true;
+    }
+
+    convertStringToBoolean(data) {
+        this.checkBoxes.forEach(checkBox => {
+            data[checkBox] = data[checkBox] == 'T' ? true : false;
+        });
+        return data;
+    }
+}

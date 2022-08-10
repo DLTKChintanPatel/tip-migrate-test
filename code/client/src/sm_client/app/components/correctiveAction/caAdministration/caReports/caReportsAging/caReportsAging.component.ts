@@ -219,7 +219,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
             "exportType":           this.domain.reportType,
-            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap as Map<string, number>,
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

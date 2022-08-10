@@ -10,6 +10,7 @@ import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'tip-attachment-bar-dm-insert',
@@ -20,8 +21,10 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
     @Input() settings: TipAttachmentSettings;
     @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
-
-    @ViewChild(DmDocumentFindFormComponent) dmDocumentFindForm: DmDocumentFindFormComponent;
+    dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
+    @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
+        this.dmDocumentFindForm.componentSetter(element)
+    }
     @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
     pageNumber: number | null;
@@ -45,9 +48,12 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate = linkingDmTemplate;
-        this.pageNumber = null;
-        this.currentSelectedDm = null;
-        this.dmDocumentFindForm.showFindForm(this.linkingDmTemplate);
+        this.dmDocumentFindForm.loadComponent()
+            .then(element => {
+                this.pageNumber = null;
+                this.currentSelectedDm = null;
+                element.showFindForm(this.linkingDmTemplate);
+            });
     }
 
     actuallySelectDmDocument() {
