@@ -6,18 +6,20 @@ import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.mod
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 
 export type ApqTypeDomainEventTypes = 
     'APQ_TYPE_RECORD_CHANGED' |
     'CANCEL_APQ_TYPE_CHANGES' |
-    'APQ_SHOW_HISTORY_CHANGED';
+    'APQ_SHOW_HISTORY_CHANGED' | 
+    'UI_CONFIG_LANGUAGE_CHANGED';
 
 @Injectable({
     providedIn: 'root',
   })
 export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     dataToConvert: string[];
-    localizationService: any;   // To Do with Ui Config
+    localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
     recordEdited: boolean;
     newRecord: boolean;
@@ -83,7 +85,6 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
             "lockSiteCode",
             "lockBuyerFld"
         ];
-        this.localizationService = {};
         this.saveDataWarningModalActive = false;
     }
 

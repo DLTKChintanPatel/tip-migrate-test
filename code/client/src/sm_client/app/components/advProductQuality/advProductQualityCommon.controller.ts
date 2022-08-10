@@ -701,7 +701,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         for (let element of this.lookUpUIElementById.keys()) {
             if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: ElementSpecificDataDTO = {};
-                // spec.elementId = this.lookUpUIElementById.get(element).elementId; // no usage
+                spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 elementSpecData.push(spec);
             }

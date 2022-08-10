@@ -1,0 +1,162 @@
+<div id="reporting" class="white-bk">
+    <fieldset [disabled]="isFieldReadOnly()">
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].DETAIL}}</legend>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row equal-margin">
+                            <div class="col-sm-4"></div>
+                            <div class="col-sm-3 text-center">
+                                {{vari[0].IF_DATA_EXISTS}}
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                {{vari[0].IF_NO_DATA_EXISTS}}
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_PROCESSING}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showProcessing"
+                                       (focus)="helpModalListener(vari[0].SHOW_PROCESSING, 'Show_Processing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_APPROVALS}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showApprovals"
+                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankApproval"
+                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_CLOSURE}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showClosure"
+                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankClosure"
+                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_ACTION_HISTORY}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showActionHist"
+                                       (focus)="helpModalListener(vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].AUTHOR}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_AUTHOR_APP}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthor"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].AUTHOR}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.record.author"
+                        (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthTitle"
+                               (focus)="helpModalListener(vari[0].SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.record.authTitle"
+                               (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].TITLE, 'Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" >
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].CLOSING}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_CLOSING}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showCloseMtsn"
+                               (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
+                    </div>
+                    <div class="col-sm-9">
+                        <dx-html-editor #closeHtmlEditor
+                                        [(value)]="domain.record.closeText"
+                                        [readOnly]="isFieldReadOnly()"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-1">
+                        <label (click)="openZoomMemoClosing()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].REPORT_FOOTER}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_FOOTER}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageFooter"
+                               (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:11')" />
+                    </div>
+                    <div class="col-sm-9">
+                        <dx-html-editor #footerHtmlEditor
+                                        [(value)]="domain.record.pageFooterText"
+                                        [readOnly]="isFieldReadOnly()"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-1">
+                        <label (click)="openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</fieldset>
+</div>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
