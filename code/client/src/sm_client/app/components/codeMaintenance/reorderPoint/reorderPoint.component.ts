@@ -1,0 +1,151 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {ReorderPointService} from './reorderPoint.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { ToolTypeFindFormComponent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { StockRoomFindFormComponent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { ConsumableInventoryFindFormComponent } from '../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GtReorderPointReportDTO } from 'src/sm_client/app/common/dataservice/dto/gtReorderPointReportDTO.model';
+import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+
+@Component({
+	selector: 'reorder-point',
+    templateUrl: './reorderPoint.html'
+  })
+export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{
+    findFormLoaded: {
+        toolType?: boolean;
+        consumableInventory?: boolean;
+        stockRoom?: boolean;
+    } = {};
+
+    record: Queryvalues = {};
+
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+
+    toolTypeFindForm: ToolTypeFindFormComponent;
+    @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormInit(element: ToolTypeFindFormComponent) {
+        if (element && this.findFormLoaded.toolType) {
+            this.toolTypeFindForm = element;
+            this.openToolTypeFindForm();
+        }
+    }
+
+    stockRoomFindForm: StockRoomFindFormComponent;
+    @ViewChild(StockRoomFindFormComponent) set stockRoomFindFormInit(element: StockRoomFindFormComponent) {
+        if(element && this.findFormLoaded.stockRoom) {
+            this.stockRoomFindForm = element;
+            this.openStockRoomFindForm();
+        }
+    }
+
+    consumableInventoryFindForm: ConsumableInventoryFindFormComponent;
+    @ViewChild(ConsumableInventoryFindFormComponent) set consumableInventoryInit(element: ConsumableInventoryFindFormComponent) {
+        if(element && this.findFormLoaded.consumableInventory) {
+            this.consumableInventoryFindForm = element;
+            this.openConsumableInventoryFindForm();
+        }
+    }
+    
+    constructor(private reorderPointService: ReorderPointService, dataService: DataService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("reorderPoint", dataService, uiRouter, null, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.activate();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    activate() {
+        this.record = {};
+        if (this.userData.gtData) {
+            this.record.gtype = this.userData.gtData.gtype;
+            this.record.stockRoom = this.userData.gtData.stockRoom;
+        }
+    }
+
+    getEditAccess() {
+        return this.userData.businessUnitObj.buIsMasterBu === 'F';
+    }
+
+    openToolTypeFindForm() {
+        if(this.findFormLoaded.toolType) {
+            this.toolTypeFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.toolType = true;
+        }
+    }
+
+    toolTypeFindFormGridClickOK(row) {
+        if (row && row.length > 0) {
+            this.record.gtype = row[0].gtype;
+        }
+    }
+
+    openStockRoomFindForm() {
+        if(this.findFormLoaded.stockRoom) {
+            this.stockRoomFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.stockRoom = true;
+        }
+    }
+
+    stockRoomFindFormGridClickOK(row) {
+        if (row.length > 0) {
+            this.record.stockRoom = row[0].stockRoom;
+        }
+    }
+
+    openConsumableInventoryFindForm() {
+        if(this.findFormLoaded.consumableInventory) {
+            this.consumableInventoryFindForm.showFindForm();
+        } else {
+            this.findFormLoaded.consumableInventory = true;
+        }
+    }
+
+    consumableInventoryFindFormGridClickOK(rows) {
+        if (rows && rows.length > 0) {
+            this.record.itemNumber = rows[0].itemNumber;
+        }
+    }
+
+    onKeyUp(event) {
+        if(event.key == "Enter") {
+            this.downloadReport();
+        }
+    }
+
+    downloadReport() {
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/reorderPointReport', fields: this.prepParamsForReport()});
+    }
+
+    prepParamsForReport() {
+        let params: GtReorderPointReportDTO = {
+            "itemNumber":   isNullOrUndefined(this.record.itemNumber) ? "" : this.record.itemNumber,
+            "gtype":        isNullOrUndefined(this.record.gtype) ? "" : this.record.gtype,
+            "stockRoom":    isNullOrUndefined(this.record.stockRoom) ? "" : this.record.stockRoom,
+            "businessUnit": this.userData.businessUnit
+        };
+        return params;
+    }
+
+}
+
+interface Queryvalues{
+    gtype?: string;
+    stockRoom?: string;
+    itemNumber?: string;
+}
