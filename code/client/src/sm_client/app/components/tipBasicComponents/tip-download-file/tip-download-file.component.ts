@@ -6,7 +6,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 type SUPPORTED_METHOD = "POST" | "PUT";
 type FileDataTypeEssentials = { filename?: string }
-type DownloadAttachmentHttpParams = {
+export type DownloadAttachmentHttpParams = {
   name: string,
   method: SUPPORTED_METHOD,
   fields: any

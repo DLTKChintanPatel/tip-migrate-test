@@ -1,0 +1,33 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.module";
+import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";
+import { NcReports }  from './ncReports.component';
+import { ncReportsState } from './ncReports.state';
+import { NcReportsParetoModule } from "./ncReportsPareto/ncReportsPareto.module";
+import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module";
+
+@NgModule({
+  imports: [
+    TipDownloadFileModule,
+    NcWorkOrderSpecificRouterModule,
+    NcNcToCaRelationModule,
+    NcNcToChRelationModule,
+    NcReportsParetoModule,
+    FormsModule,
+    CommonModule,
+    UIRouterModule.forChild({
+      states: [
+        ncReportsState
+      ]
+    }),
+  ],
+  declarations: [ NcReports ],
+  entryComponents: []
+})
+class NcReportsModule { }
+
+export { NcReportsModule };

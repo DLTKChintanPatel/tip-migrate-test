@@ -47,6 +47,7 @@ import { TrainingManagementModule } from "./trainingManagement/trainingManagemen
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
+import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 
 @NgModule({
   imports: [
@@ -97,6 +98,7 @@ import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriter
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
+    NcReportsModule,
   ],
   entryComponents: []
 })

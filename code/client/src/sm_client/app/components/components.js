@@ -1,4 +1,4 @@
-// LINT_TAG B555C47D8C672296B441073CCAD32653D6E14CFA9C716B478D80B336BF4864A0
+// LINT_TAG 4CF1C2AD54ADB26EF5CF96BE6B5028B936BE80D9230EDF7E86326E14BE4CB4BC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -24,7 +24,6 @@ import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportTy
 import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
-import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -245,7 +244,6 @@ export default angular.module('app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
-    'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',

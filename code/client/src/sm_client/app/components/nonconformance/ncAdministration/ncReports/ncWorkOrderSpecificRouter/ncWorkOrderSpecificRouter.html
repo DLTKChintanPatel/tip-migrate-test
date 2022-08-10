@@ -1,40 +1,47 @@
+
+
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].WORK_ORDER_SPECIFIC_ROUTER}}</h4>
+            <h4>{{ vari[0].WORK_ORDER_SPECIFIC_ROUTER}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md" ng-click="vm.resetFields()"
-                    ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn" title="Download" ng-click="vm.chooseDownloadReportType()"><i
+                <button class="btn btn-md" (click)="resetFields()"
+                    attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                <button class="btn" title="Download" (click)="chooseDownloadReportType()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-8 has-feedback">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-            <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:0')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+            <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:0')" >
             <datalist id="workOrderMRUList">
-                <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
             </datalist>
             <span
-                ng-click="vm.openWorkOrderFindForm()"
+                (click)="openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
                     class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
-            <input type="checkbox" ng-model="vm.record.showSqlQuery"
-            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:1')"
-            ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-            <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+            <input type="checkbox" [(ngModel)]="record.showSqlQuery"
+            (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:1')"
+            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+            <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
         </div>
     </div>
 </div>
 
+<!-- <tip-download-file [vari]="vari"></tip-download-file> -->
+
 <!-- Find Form -->
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tip-work-order-find-form *ngIf="findFormLoaded.workOrder"
+    [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)">
+</tip-work-order-find-form>
+
