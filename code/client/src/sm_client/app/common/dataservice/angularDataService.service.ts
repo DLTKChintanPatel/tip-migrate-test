@@ -927,6 +927,8 @@ import { GtMasterRequestDTO } from './dto/gtMasterRequestDTO.model';
 import { GtMasterResponseDTO } from './dto/gtMasterResponseDTO.model';
 import { StandardTextUpdateRequestDTO } from './dto/standardTextUpdateRequestDTO.model';
 import { StandardTextUpdateResponseDTO } from './dto/standardTextUpdateResponseDTO.model';
+import { SaveOrUpdateChLetterTypeRequestDTO } from './dto/saveOrUpdateChLetterTypeRequestDTO.model';
+import { SaveOrUpdateChLetterTypeResponseDTO } from './dto/saveOrUpdateChLetterTypeResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -3626,6 +3628,10 @@ export class AngularDataService {
 
     listCommodityCodeClauseCodeRelations(params: CommCodeClauseCodeRelationListRequestDTO) {
         return this.doPut<CommCodeClauseCodeRelationListResponseDTO>('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
+    updateSaveChLetterType(params: SaveOrUpdateChLetterTypeRequestDTO) {
+        return this.doPut<SaveOrUpdateChLetterTypeResponseDTO>('ch/updateSaveChLetterType', params);
     }
 
     getChLetterTypeList(params: BaseRequestDTO) {

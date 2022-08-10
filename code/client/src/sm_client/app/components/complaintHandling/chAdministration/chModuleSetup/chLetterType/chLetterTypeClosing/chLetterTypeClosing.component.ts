@@ -9,6 +9,7 @@ import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeClosingService } from "./chLetterTypeClosing.service";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Component({
     selector: 'ch-letter-type-closing',
@@ -37,11 +38,26 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        this.loadAllMemoText();
+        
+        if (this.domain.loadClosingMemo) {
+            this.loadAllMemoText();
+        }
     }
 
     ngOnInit(): void {
         super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.loadAllMemoText();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_DELETE", () => {
+            this.loadAllMemoText();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_CHANGES", () => {
+            this.loadAllMemoText();
+        });
     }
 
     ngOnDestroy(): void {
@@ -78,6 +94,51 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     }
 
     loadAllMemoText() {
+        this.domain.loadClosingMemo = false;
+        this.loadMemoText(this.domain.modifiedRecord.closingMtsn, 'modifiedClosingText', 'originalClosingText', this.domain.modifiedRecord.chLetterType);
+    }
+    
+    loadMemoText(mtsn, modifiedName, originalName, chLetterType) {
+        this.getMemoText(mtsn).then(res => {
+            if (this.domain.modifiedRecord.chLetterType == chLetterType) {
+                setTimeout(() => {
+                    this.domain[modifiedName] = res;
+                    this.domain[originalName] = res;
+                }, 0);
+            }
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+        });
+    }
 
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.domain.currentSelectedRecord) {
+                let chMemoTextRequestDTO : MemoRequestDTO = {
+                    "moduleType":   "CH",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                };
+                if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {
+                    this.chLetterTypeClosingService.getMemoText(chMemoTextRequestDTO).subscribe(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
     }
 }
