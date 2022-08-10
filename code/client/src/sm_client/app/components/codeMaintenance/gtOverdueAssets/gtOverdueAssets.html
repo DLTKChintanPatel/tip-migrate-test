@@ -1,0 +1,167 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vari[0].OVERDUE_ASSETS}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="Download" [disabled] = "screenIsViewOnly" (click)="triggerReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row" (keyup)="$event.keyCode == 13 && triggerReport()">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                        <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoomlocation" name="none"
+                            capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:0')" >
+                        <span (click)="openStockRoomLocationFindForm()"
+                            [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].EMPLOYEE}}">{{vari[0].EMPLOYEE}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.employee" name="none"
+                            style="text-transform: lowercase" autocomplete="off" 
+                            [disabled]="record.transactionBy=='S' || screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].EMPLOYEE, 'EMPLOYEE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:1')" >
+                        <span (click)="openEmployeeFindForm()" [hidden]="record.transactionBy=='S' || screenIsViewOnly"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                        <input type="text" class="form-control" list="supplierMRUList" [(ngModel)]="record.supplier" name="none" capitalize="true"
+                            autocomplete="off" [disabled]="record.transactionBy=='E' || screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:2')" >
+                        <datalist id="supplierMRUList">
+                            <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openSupplierFindForm()" [hidden]="record.transactionBy=='E' || screenIsViewOnly"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">
+                    {{vari[0].DATE_DUE}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field 
+                            type="date"
+                            max='9999-12-31'
+                            min='1900-01-01'
+                            [(value)]="record.dateCreatedFrom"
+                            className="form-control" 
+                            [readOnly] = "screenIsViewOnly"
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Due', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:3')"
+                            showMessageInModal="true">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field 
+                            type="date"
+                            max='9999-12-31'
+                            min='1900-01-01'
+                            [(value)]="record.dateCreatedTo"
+                            className="form-control" 
+                            [readOnly] = "screenIsViewOnly"
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Due', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:4')"
+                            showMessageInModal="true">
+                        </tip-date-field>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].ISSUED_TO}}">
+                    {{vari[0].ISSUED_TO}}</legend>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].LOCATION}}">{{vari[0].LOCATION}}</label>
+                            <input type="text" class="form-control" [disabled]="record.transactionBy=='S' || screenIsViewOnly" capitalize="true"
+                                [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LOCATION, 'Location_Code', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:5')">
+                            <span (click)="openLocationCodeFindForm()" [hidden]="record.transactionBy=='S' || screenIsViewOnly"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                   </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-6 col-md-12">
+                    <input [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" [(ngModel)]="record.showSqlQuery"
+                    (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:6')"/>
+                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <div class="col-md-6 col-sm-12">
+                            <label class="wrap-lablel"
+                                attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                            <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.gtype" name="none"
+                                capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:7')" >
+                            <span (click)="openAssetTypeFindForm()"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <label class="wrap-lablel"
+                                attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                            <input type="text" class="form-control" [disabled] = "screenIsViewOnly" [(ngModel)]="record.stockRoom" name="none"
+                                capitalize="true" maxlength="2" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:8')" >
+                            <span (click)="openStockRoomForm()"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION}}">
+                            {{vari[0].TRANSACTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="E"
+                                (focus)="helpModalListener(vari[0].EMPLOYEE, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:9')"/>
+                                <label>{{vari[0].EMPLOYEE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input [disabled] = "screenIsViewOnly" type="radio" [(ngModel)]="record.transactionBy" value="S"
+                                (focus)="helpModalListener(vari[0].SUPPLIER, 'Transaction_Type', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:10')"/>
+                                <label>{{vari[0].SUPPLIER}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-stock-room-loc-find-form [lang]="vari[0]" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-tool-type-find-form [lang]="vari[0]" *ngIf="assetTypeFindForm.componentLoaded" (onOkClicked)="assetTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
+<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

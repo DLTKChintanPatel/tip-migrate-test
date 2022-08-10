@@ -114,6 +114,7 @@ import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
 import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
 import { GtCalibrationScheduleModule } from "./gtCalibrationSchedule/gtCalibrationSchedule.module";
 import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module";
+import { GtOverdueAssetsModule } from "./gtOverdueAssets/gtOverdueAssets.module";
 
 
 
@@ -233,6 +234,7 @@ import { GtInactiveToolsModule } from "./gtInactiveTools/gtInactiveTools.module"
     GtReprintReceiptsModule,
     GtPMScheduleModule,
     ReorderPointModule,
+    GtOverdueAssetsModule,
   ],
   entryComponents: []
 })
