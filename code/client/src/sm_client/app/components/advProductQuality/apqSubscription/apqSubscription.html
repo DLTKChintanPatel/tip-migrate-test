@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <!-- Apq Subscription Prompt -->
 <div class="modal" id="apqSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
@@ -63,4 +64,4 @@
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
-<tip-login-id-find-form *ngIf="vari && loginIdFindFormLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

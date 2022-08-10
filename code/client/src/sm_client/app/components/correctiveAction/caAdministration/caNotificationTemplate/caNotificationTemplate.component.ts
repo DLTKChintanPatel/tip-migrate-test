@@ -1,0 +1,30 @@
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { UIRouter } from "@uirouter/angular";
+import DataService from "../../../../common/dataservice/dataService";
+import BaseComponentController from "../../../baseComponent.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+
+@Component({
+    selector: 'ca-notification-template',
+	templateUrl: './caNotificationTemplate.html'
+})
+export class CaNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
+
+    viewOnly: boolean;
+    moduleType: string;
+
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('caNotificationScreen', dataService, uiRouter, null, tipSharedService );
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.viewOnly = !this.userData.menuAccessMap["CAfrmNotificationTemplate416"] || this.userData.menuAccessMap["CAfrmNotificationTemplate416"].accessType !== 'E';
+        this.moduleType = "CA";
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

@@ -62,16 +62,16 @@
     </div>
 </div>
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="findFormLoaded.dataSegment" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-po-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.poNumber" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="findFormLoaded.supplier" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partNumber" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-program-find-form [lang]="vari[0]" *ngIf="findFormLoaded.program" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-project-find-form [lang]="vari[0]" *ngIf="findFormLoaded.project" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-product-group-find-form [lang]="vari[0]" *ngIf="findFormLoaded.productGroup" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="findFormLoaded.productSubGroup" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-contract-find-form [lang]="vari[0]" *ngIf="findFormLoaded.contract" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="findFormLoaded.customer" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="findFormLoaded.alternatePart" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 <tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

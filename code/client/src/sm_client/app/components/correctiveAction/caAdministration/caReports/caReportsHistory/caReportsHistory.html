@@ -35,7 +35,7 @@
                                     max="9999-12-31"
                                     showMessageInModal="true"
                                     [(value)]="record.dateCreatedFrom" 
-                                    (focus)="helpModalListener(vari[0].FROM, 'Date_Created', '77d1c7b2d0f1986c0c80c458de368f1def0ea2cadb25836ea9295e402f5da794:1')">
+                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Created', '77d1c7b2d0f1986c0c80c458de368f1def0ea2cadb25836ea9295e402f5da794:1')">
                                 </tip-date-field>
                             </div>
                             <div class="col-md-6">
@@ -47,7 +47,7 @@
                                     max="9999-12-31"
                                     showMessageInModal="true"
                                     [(value)]="record.dateCreatedTo" 
-                                    (focus)="helpModalListener(vari[0].TO, 'Date_Created', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:2')">
+                                    (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Created', '195864969ca404f253bb4701fe099b52d87f64a83f518f0da6d49e82526f6ab2:2')">
                                 </tip-date-field>
                             </div>
                         </div>

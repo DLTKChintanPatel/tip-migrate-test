@@ -30,9 +30,19 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     showChNumberRed: boolean;
     showChNumberRead: boolean;
     domain: ChReportsDomain;
+    loginIdFindFormComponent: LoginIdFindFormComponent;
+    findFormLoaded: {
+        loginId: boolean,
+    } = { loginId: false}
 
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
+
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        if(element && this.findFormLoaded.loginId) {
+            this.loginIdFindFormComponent = element;
+            this.findLogin();
+        }
+    }
 
     constructor(chLetterService: ChLetterService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
         super('chLetter', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
@@ -150,7 +160,11 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     }
 
     findLogin() {
-        this.loginIdFindFormComponent.showFindForm();
+        if(this.findFormLoaded.loginId) {
+            this.loginIdFindFormComponent.showFindForm();
+        } else {
+            this.findFormLoaded.loginId = true;
+        }
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {

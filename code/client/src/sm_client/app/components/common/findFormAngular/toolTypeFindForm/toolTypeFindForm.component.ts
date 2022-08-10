@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 
 @Component({
   selector: 'tip-tool-type-find-form',
@@ -17,14 +18,14 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class ToolTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() currentBusinessUnitOnly: boolean = false;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ToolTypeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<GtType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -121,3 +122,5 @@ type FindFormDataType = {
     gtype?: string;
     gtypeDesc?: string;
 }
+
+export type ToolTypeFindFormEvent = GtType[];

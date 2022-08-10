@@ -19,8 +19,6 @@ def getClassArg():
         if (value.startswith("relation-class=")):
             className = value[15:]
 
-    if className == "":
-        className = sys.argv[1]
     return className
 
 def getParentDomainArg():
@@ -63,15 +61,24 @@ emptyDataClass = "tempEmptyDataClass"
 basePath = "./generator/relationTabGenerator/preview/"
 files = [".component.ts", ".html", ".module.ts", ".service.ts", ".state.ts"]
 
-
-if os.path.isdir(basePath + relationTabName):
+if relationTabName == "" and clearPreview:
+    if os.path.isdir(basePath):
+        shutil.rmtree(basePath)
+        print("The preview directory is removed!")
+    os.mkdir(basePath)
+    print("A clean preview directory is added!")
+elif relationTabName == "":
+    print("The relation-class parameter is empty!")
+elif os.path.isdir(basePath + relationTabName):
     print("Directory for " + relationTabName + " already exists!!!")
 else:
     if clearPreview and os.path.isdir(basePath):
         shutil.rmtree(basePath)
+        print("The preview directory is removed!")
 
     if not os.path.isdir(basePath):
         os.mkdir(basePath)
+        print("A clean preview directory is added!")
         
     os.mkdir(basePath + relationTabName) 
 

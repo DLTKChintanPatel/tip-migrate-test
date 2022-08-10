@@ -11,6 +11,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 
 @Component({
   selector: 'tip-receiver-find-form',
@@ -19,7 +20,7 @@ import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/info
 
 export class ReceiverFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: ReceiverFindFormDataType;
@@ -27,7 +28,7 @@ export class ReceiverFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<RiRecord> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldownComponent : TipInfoDrilldownComponent;
@@ -400,3 +401,5 @@ type ReceiverFindFormDataType = {
     siteCode?: string;
     dateCompletedCheck?: boolean;
 }
+
+export type ReceiverFindFormEvent = RiRecord[];

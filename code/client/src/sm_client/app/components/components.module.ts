@@ -52,6 +52,16 @@ import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministrati
 import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
+import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
+import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
+import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
+import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
+import { CaNotificationTemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
+import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
+import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
+import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
+import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
+
 @NgModule({
   imports: [
     BrowserModule,
@@ -61,6 +71,7 @@ import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/
     MasterDataModule,
     AccessControlModule,
     NonconformanceModule,
+    ChLetterTypeModule,
     AuditAdministrationModule,
     GtConsumablesModule,
     NcVoidModule,
@@ -101,11 +112,19 @@ import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/
     FirstPassYieldModule,
     IpFaiModule,
     AmSpecificCriteriaModule,
-    AmCommonCriteriaModule,
-    FmeProcessReportTypeModule,
+ AmCommonCriteriaModule,
+  FmeProcessReportTypeModule,
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
+  ComplaintHandlingModule,
+    ChNotificationTemplateModule,
+    AmNotificationTemplateModule,
+    ApqNotificationTemplateModule,
+    CaNotificationTemplateModule,
+    DmNotificationTemplateModule,
+    NcNotificationTemplateModule,
+    DmTaskPlanTemplateModule,
   ],
   entryComponents: []
 })

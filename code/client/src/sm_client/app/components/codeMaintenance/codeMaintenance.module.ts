@@ -91,6 +91,7 @@ import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { DmEscalationModule } from "./dmEscalation/dmEscalation.module";
 import { DispositionCodeModule } from "./dispositionCode/dispositionCode.module";
 import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
+import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
 import { ApqVoidModule } from "./apqVoid/apqVoid.module";
@@ -109,6 +110,9 @@ import { GtReprintReceipts } from "./gtReprintReceipts/gtReprintReceipts.compone
 import { GtReprintReceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
 import { GtPMScheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
 import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
+import { GtAssetHistoryModule } from "./gtAssetHistory/gtAssetHistory.module";
+import { GtCalibrationHistoryModule } from "./gtCalibrationHistory/gtCalibrationHistory.module";
+
 
 
 @NgModule({
@@ -121,6 +125,7 @@ import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
     ActionModule,
     DefectCodeModule,
     MDCategoryCodeModule,
+    StandardTextModule,
     ComplaintCodeModule,
     FindingCodeModule,
     DesignAuthorityModule,
@@ -215,8 +220,10 @@ import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
     SampleAdjustModule,
     DmVoidDocumentModule,
     SampleMethodModule,
- LocationCodeModule,
- CommodityCodeModule,
+    GtAssetHistoryModule,
+    LocationCodeModule,
+    CommodityCodeModule,
+    GtCalibrationHistoryModule,
     GtAssetsCurrentlyInUseModule,
     GtCertificationLetterModule,
     GtReprintReceiptsModule,

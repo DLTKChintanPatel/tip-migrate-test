@@ -21,6 +21,7 @@ import { ApqSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/datase
 import { ApqSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionListRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 export type ApqSubscriptionParentInfo = {
     siteCode?: any;
@@ -56,21 +57,16 @@ export class ApqSubscriptionComponent implements OnInit {
     subscriptionIdentifiers: GSubscriptionIdent[];
     apqSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set apqSubscriptionGridInit(element: GridComponent) {
-        if(element) {
+        if(element && !this.apqSubscriptionGridConfig) {
             this.apqSubscriptionGrid = element;
             this.setGridHelper();
             this.apqSubscriptionGridConfig = this.getApqSubscriptionGridConfig();
         }
     }
-    findFormClickedRowIndex: number;
-    loginIdFindFormLoaded: boolean = false;
-    loginFindForm: LoginIdFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(element: LoginIdFindFormComponent) {
-        if(element && this.loginIdFindFormLoaded) {
-            this.loginFindForm = element;
-            this.openLoginIdFindForm(this.findFormClickedRowIndex);
-        }
-    }
+    loginFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
+        this.loginFindForm.componentSetter(e);
+    };
     loginIdRowIndex: any;
     loginIdRecords: any[];
     constructor(private apqSubscriptionService: ApqSubscriptionService,
@@ -161,7 +157,7 @@ export class ApqSubscriptionComponent implements OnInit {
                 }
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (JSON.stringify(newFilter) !== JSON.stringify(this.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(this.sortOptions)) {
+                if (GridHelper.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions)) {
                     this.sortOptions = newSortOptions;
                     this.filter = newFilter;
                     if (this.apqSubMapSource) {
@@ -335,14 +331,12 @@ export class ApqSubscriptionComponent implements OnInit {
 
     openLoginIdFindForm (rowIndex: number) {
         if (!this.apqSubscriptionModified || this.currentGridResults[rowIndex].apqSubscriptionRelationPk == this.apqSubscriptionModifiedRow.apqSubscriptionRelationPk) {
-           if(this.loginIdFindFormLoaded) {
-                this.loginIdRowIndex = rowIndex;
-                let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-                this.loginFindForm.showFindForm(supplierRestObj, false)
-            } else {
-                this.findFormClickedRowIndex = rowIndex;
-                this.loginIdFindFormLoaded = true;
-            }
+            this.loginIdRowIndex = rowIndex;
+            let supplierRestObj = getRestrictSupplierParamInfoObj(this, this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
+            this.loginFindForm.loadComponent()
+                .then( component => {
+                    component.showFindForm(supplierRestObj, false)
+                })
         }
     }
 
