@@ -22,7 +22,7 @@
                             max="9999-12-31"
                             showMessageInModal="true"
                             [(value)]="record.dateTakenFrom" 
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:0')">
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:0')">
                         </tip-date-field>
                     </div>
                     <div class="col-md-6">
@@ -33,7 +33,7 @@
                             max="9999-12-31"
                             showMessageInModal="true"
                             [(value)]="record.dateTakenTo" 
-                            (focus)="helpModalListener(vari[0].TO, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:1')">
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:1')">
                         </tip-date-field>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                             showMessageInModal="true"
                             [readOnly]="record.transaction != 'S'"
                             [(value)]="record.shipperDocFrom" 
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:5')">
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:5')">
                         </tip-date-field>
                     </div>
                     <div class="col-md-6">
@@ -93,7 +93,7 @@
                             showMessageInModal="true"
                             [readOnly]="record.transaction != 'S'"
                             [(value)]="record.shipperDocTo" 
-                            (focus)="helpModalListener(vari[0].TO, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:6')">
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:6')">
                         </tip-date-field>
                     </div>
                 </div>
@@ -110,7 +110,7 @@
                             showMessageInModal="true"
                             [readOnly]="record.transaction == 'T'"
                             [(value)]="record.dateDueFrom" 
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:7')">
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:7')">
                         </tip-date-field>
                     </div>
                     <div class="col-md-6">
@@ -122,7 +122,7 @@
                             showMessageInModal="true"
                             [readOnly]="record.transaction == 'T'"
                             [(value)]="record.dateDueTo" 
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:8')">
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:8')">
                         </tip-date-field>
                     </div>
                 </div>

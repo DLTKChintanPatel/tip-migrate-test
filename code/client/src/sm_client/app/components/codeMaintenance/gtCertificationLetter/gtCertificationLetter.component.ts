@@ -22,7 +22,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 	
     constructor(private gtCertificationLetterService: GtCertificationLetterService, dataService: DataService,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("gtCertificationLetter", dataService, uiRouter, null, tipSharedService);
     }
 
@@ -44,10 +44,6 @@ export class GtCertificationLetter extends BaseComponentController implements On
         if(event.key == "Enter") {
             this.triggerReport();
         }
-    }
-
-    getCalRecord(request) {
-        return this.dataService.getCalRecord(request).then(result => result.data);
     }
 
     triggerReport() {
