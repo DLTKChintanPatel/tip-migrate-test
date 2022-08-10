@@ -112,8 +112,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                    <!-- <input [disabled]="record.reportOption != 'E'" type="text" class="form-control" [(ngModel)]="record.siteCode" name="none" autocomplete="off"> -->
-                    <select [disabled]="record.reportOption != 'E'" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="record.siteCode"
+                    <select [disabled]="record.reportOption != 'E'" class="form-control" [(ngModel)]="record.siteCode"
                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:11')" >
                         <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
