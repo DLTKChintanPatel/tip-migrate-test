@@ -119,12 +119,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
-            this.updateTaskPlanData();
-        });
-        this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
-            this.processToNextStatus();
-        });
+        if (!this.uiRouter.globals.current.name.includes("uiconfig")) {
+            this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
+                this.updateTaskPlanData();
+            });
+            this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
+                this.processToNextStatus();
+            });
+        }
         this.getApqAuxiliaryData();
     }
 
