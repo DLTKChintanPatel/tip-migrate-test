@@ -12,6 +12,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GtInactiveToolsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInactiveToolsRequestDTO.model';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
 	selector: 'gt-inactive-tools',
@@ -116,6 +117,10 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
         if (row.length > 0) {
             this.record.stockRoom = row[0].stockRoom;
         }
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }
 

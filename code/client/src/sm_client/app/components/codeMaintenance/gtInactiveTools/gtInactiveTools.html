@@ -80,8 +80,9 @@
                     <div class="col-sm-12">
                         <div class="pull-right">
                             <label style="margin-left:5px;">{{vari[0].ACTIVE_STATUS}}</label>
-                            <div id="activeStatus" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="record.activeStatus" style="padding-right: 10px;"
-                            (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:4')" ></div>
+                            <dx-check-box style="padding-right: 10px;" [(value)]="record.activeStatus" (onValueChanged)="checkBoxToggled($event)"
+                                (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', 'b5470a978879ab0906a0d972aa75a08fb262c0b345c0084c02b0ed3da0c963b8:4')" >
+                            </dx-check-box>
                         </div>
                     </div>
                 </div>
