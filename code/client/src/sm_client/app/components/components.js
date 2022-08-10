@@ -35,7 +35,7 @@ import './codeMaintenance/specificCriteria/specificCriteria';
 import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
-import './correctiveAction/correctiveAction';
+// import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
@@ -209,7 +209,7 @@ export default angular.module('app.components', [
     "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',
-    'app.correctiveaction',
+    // 'app.correctiveaction',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',
