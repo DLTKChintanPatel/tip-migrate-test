@@ -1,4 +1,4 @@
-// LINT_TAG 250C5AB776FF6A47DA999AFFDC7607B4449A096EFCB5AE111B2E06280A1AA05
+// LINT_TAG CA441AD5493195A6C4E87B650B84DC7A1477AC0B45E13684E87FA33B558EF624
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4707,6 +4707,7 @@ public class ShopFloorService {
                 snTransSpecInstRel.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
                 snTransSpecInstRel.setSpecInstSn(instructions.get(i).getSpecInstSn());
                 snTransSpecInstRel.setSpecInstRev(instructions.get(i).getSpecInstRev());
+                snTransSpecInstRel.setOrgGusinessUnit(instructions.get(i).getBusinessUnit());
                 if(session != null) {
                     shopFloorDAO.saveSnTransSpecInst(session, snTransSpecInstRel);
                 } else {
