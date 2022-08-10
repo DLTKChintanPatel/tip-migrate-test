@@ -139,7 +139,7 @@ class UiLayoutUtils {
         let missingElementInSavedLayout = new Array();
         for (let i = 0; i < defaultLayoutTemp.length; i++) {
             //Before adding into missing array, need to check if element is present in other sections
-            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]) {
+            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is newly added in current section which is not available in saved layout
                 missingElementInSavedLayout.push(defaultLayoutTemp[i]);
             }
@@ -147,14 +147,14 @@ class UiLayoutUtils {
         //Case 2 - This case is handled automaticaly
         //Case 3
         for (let i = 0; i < savedLayoutIds.length; i++) {
-            if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]]) {
+            if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements.get(savedLayoutIds[i]) && allDefaultElements.get(savedLayoutIds[i])) {
                 //It means element is moved from other section to current section
-                mergedLayout.push(lodash.clone(allDefaultElements[savedLayoutIds[i]]));
+                mergedLayout.push(lodash.clone(allDefaultElements.get(savedLayoutIds[i])));
             }
         }
         //Case 4
         for (let i = 0; i < defaultLayoutTemp.length; i++) {
-            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements[defaultLayoutTemp[i]]) {
+            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is moved to other section
                 for (let j = 0; j < mergedLayout.length; j++) {
                     if (defaultLayoutTemp[i] == mergedLayout[j].id) {

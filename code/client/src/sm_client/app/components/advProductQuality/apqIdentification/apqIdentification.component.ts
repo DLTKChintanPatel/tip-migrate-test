@@ -186,6 +186,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.setLanguageFromUiConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.apqTypeDomain, "APQ_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
     }
 
     ngOnDestroy(): void {
@@ -290,13 +295,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     readOnlyBasedOnSupplier(element: string|number) {
-        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+        if (!this.domain?.supplierRestrictionObj?.supplierRestricted) {
             return false;
         }
         let supplierFieldId = [ "apqSupplier" ];
         let disableWhenSupRestricted = [ "siteCode", "apqContract", "apqProject", "customerNumber" ];
         const elementStr = "" + element;
-        if ((supplierFieldId.includes(elementStr) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
             return true;
         }

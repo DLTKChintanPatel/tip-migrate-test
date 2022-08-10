@@ -128,9 +128,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        gridConfig.scrolling.mode = "infinite";
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

@@ -1,0 +1,12 @@
+<!-- --ignore-html-conversion -->
+<div class="{{className}}">
+    <label>{{lang.LANGUAGE}}</label>
+    <select
+        id="{{elementId ? elementId: ''}}"
+        *ngIf="localizationService && isVisible"
+        [(ngModel)]="localizationService.selectedLanguage"
+        (ngModelChange)="localizationService.selectingNewLanguage()"
+    >
+        <option *ngFor="let temp of localizationService.languageList" [ngValue]="temp.langLocale"> {{temp.language}} </option>
+    </select>
+</div>

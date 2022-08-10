@@ -102,6 +102,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
   initializeSortable() {
     const jqSortable = $(this.sortable.nativeElement) as any;
     jqSortable.sortable({
+      helper: 'clone',
       connectWith: this.connectWith,
       items: this.itemSelector,
       stop: this.stopCallback.bind(this),

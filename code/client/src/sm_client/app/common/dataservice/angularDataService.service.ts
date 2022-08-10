@@ -902,6 +902,7 @@ import { CaReverseRequestDTO } from './dto/caReverseRequestDTO.model';
 import { CaProcessRequestDTO } from './dto/caProcessRequestDTO.model';
 import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
 import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
+import { CaTypesResponseDTO } from './dto/caTypesResponseDTO.model';
 import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
 
 import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
@@ -929,6 +930,24 @@ import { StandardTextUpdateRequestDTO } from './dto/standardTextUpdateRequestDTO
 import { StandardTextUpdateResponseDTO } from './dto/standardTextUpdateResponseDTO.model';
 import { SaveOrUpdateChLetterTypeRequestDTO } from './dto/saveOrUpdateChLetterTypeRequestDTO.model';
 import { SaveOrUpdateChLetterTypeResponseDTO } from './dto/saveOrUpdateChLetterTypeResponseDTO.model';
+import { GetLanguagePreferanceRequestDTO } from './dto/getLanguagePreferanceRequestDTO.model';
+import { LanguageResponseDTO } from './dto/languageResponseDTO.model';
+import { getLanguageRequestDTO } from './dto/getLanguageRequestDTO.model';
+import { UpdateLanguagePropertiesRequestDTO } from './dto/updateLanguagePropertiesRequestDTO.model';
+import { CaProcessReportListResponseDTO } from "./dto/caProcessReportListResponseDTO.model";
+import { CaProcessReportUpdateSaveResponseDTO } from "./dto/caProcessReportUpdateSaveResponseDTO.model";
+import { CaProcessReportUpdateSaveRequestDTO } from "./dto/caProcessReportUpdateSaveRequestDTO.model";
+import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model";
+import { CaReportTypeRelRequestDTO } from "./dto/caReportTypeRelRequestDTO.model";
+import { CaReportTypeRelResponseDTO } from "./dto/caReportTypeRelResponseDTO.model";
+import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
+import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
+import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
+import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.model';
+import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
+import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
+import { GetCalRecordResponseDTO } from './dto/getCalRecordResponseDTO.model';
+
 
 @Injectable({
     providedIn: 'root',
@@ -3738,6 +3757,10 @@ export class AngularDataService {
         return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
     }
 
+    getCaTypeList(params: BaseRequestDTO) {
+         return this.doPut<CaTypesResponseDTO>('ca/getCaTypes', params);
+    }
+
     validateApprovedGrp(params: ValidateApprovedGrpRequestDTO) {
         return this.doPut<ValidateApprovedGrpResponseDTO>('ca/validateApprovedGrp', params);
     }
@@ -3792,6 +3815,49 @@ export class AngularDataService {
 
     getGTMasterRecord(params: GtMasterRequestDTO) {
         return this.doPut<GtMasterResponseDTO>("gt/getGtMasterRecord", params);
+    }
+
+    getLanguagePreferanceFromDB(loginIdObj: GetLanguagePreferanceRequestDTO) {
+        return this.doPut<LanguageResponseDTO>('getLanguagePreferance', loginIdObj, true);
+    }
+
+    getLanguagePropertiesOnly(params: getLanguageRequestDTO) {
+        return this.doPut<Object>('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params: UpdateLanguagePropertiesRequestDTO) {
+        return this.doPut<BaseDTO>('saveCustomLanguageProperties', params);
+    }
+
+    getCaProcessReportList(params :  CaProcessReportRequestDTO ) {
+        return this.doPut<CaProcessReportListResponseDTO>('ca/getCaProcessReportList', params);
+    }
+
+    getCaTypeReportTypeRelList(params :  CaReportTypeRelRequestDTO ) {
+        return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaTypeReportTypeRelList', params);
+    }
+
+    deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaProcessReportRecord', params);
+    }
+
+    updateSaveCaProcessReportRecord(params : CaProcessReportUpdateSaveRequestDTO ) {
+        return this.doPut<CaProcessReportUpdateSaveResponseDTO>('ca/updateSaveCaProcessReportRecord', params);
+    }
+
+    getNcProcessReportTypeList(params : BaseRequestDTO ) {
+        return this.doPut<NcProcessReportTypeListResponseDTO>('nc/getNcProcessReportTypeList', params);
+    }
+
+    saveUpdateNcProcessReportType(params : NcProcessReportTypeRequestDTO ) {
+        return this.doPut<NcProcessReportTypeResponseDTO>('nc/saveUpdateNcProcessReportType', params);
+    }
+    getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
+        return this.doPut<SupplierSiteCodesResponseDTO>('testInspect/getSupplierSiteCodes', params, false);
+    }
+
+    getCalRecord(params: GetCalRecordRequestDTO) {
+        return this.doPut<GetCalRecordResponseDTO>("gt/getCalRecord", params);
     }
 }
 
