@@ -644,6 +644,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DM_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME = "dmTaskTemplateUpperListGenericName",
   DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "dmTaskTemplateLowerListGridContainer",
   DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "dmTaskTemplateLowerListGenericName",
+
+  //CA Process Report Type
+  CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer",
+  CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName",
+
+  //NC Process Report Type
+  NC_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "ncProcessReportTypeListGridContainer",
+  NC_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "ncProcessReportTypeListGridGenericName",
 }
 
 export enum MESSAGE_DIALOG_BOX {

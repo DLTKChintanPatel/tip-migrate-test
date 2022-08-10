@@ -1,4 +1,4 @@
-// LINT_TAG 78383CACAD8B6C217E5912002C6ABA43847C166BD210489209712E6228853557
+// LINT_TAG 4809FA9C69AA45C48823D8D6467D987D91B0F5A928787DBC4B7FCF793BB02B4A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -22,7 +22,6 @@ import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCu
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
-import './nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncAdministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './transfer/transfer';
@@ -105,9 +104,9 @@ import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 //import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
-import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
-import './codeMaintenance/gtInactiveTools/gtInactiveTools';
-import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
+// import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
+// import './codeMaintenance/gtInactiveTools/gtInactiveTools';
+// import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 // import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 //import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 import './codeMaintenance/gtPmHistory/gtPmHistory';
@@ -238,7 +237,6 @@ export default angular.module('app.components', [
     'app.approvalgroup',
     'app.workinstruction',
     'app.itemmaster',
-    'app.ncprocessreporttype',
     'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
@@ -284,9 +282,9 @@ export default angular.module('app.components', [
     'app.assetrepair',
     //'app.gtpmschedule',
     //'app.gtcertificationletter',
-    'app.gtcalibrationschedule',
-    'app.gtinactivetools',
-    'app.gtoverdueassets',
+    // 'app.gtcalibrationschedule',
+    // 'app.gtinactivetools',
+    // 'app.gtoverdueassets',
     // 'app.gtcalibrationhistory',
     //'app.gtreprintreceipts',
     'app.gtpmhistory',

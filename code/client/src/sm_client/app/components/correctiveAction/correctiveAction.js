@@ -1,4 +1,4 @@
-// LINT_TAG 7C47C8A8CA917FA1BE21B93BCB3EC0AF08BA49C2ABB062A080D87E60C0B0E451
+// LINT_TAG 1B3A06724BBDABEA346416BFE1F0A535DA0E199E61FDCE94E74E46B131E50E8D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,7 +24,6 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import caType from './caAdministration/caModuleSetup/caType/caType';
 //import caReports from './caAdministration/caReports/caReports';
 import caLetter from './caAdministration/caModuleSetup/caLetter/caLetter';
-import caProcessReportType from './caAdministration/caModuleSetup/caProcessReportType/caProcessReportType';
 import 'angular-ui-sortable';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
@@ -46,7 +45,6 @@ let correctiveAction = angular.module('app.correctiveaction', [
     caType.name,
     //caReports.name,
     caLetter.name,
-    caProcessReportType.name,
     messageDialogBox.name,
     LoginIdFindForm.name,
     emailReport.name

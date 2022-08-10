@@ -931,6 +931,13 @@ import { GetLanguagePreferanceRequestDTO } from './dto/getLanguagePreferanceRequ
 import { LanguageResponseDTO } from './dto/languageResponseDTO.model';
 import { getLanguageRequestDTO } from './dto/getLanguageRequestDTO.model';
 import { UpdateLanguagePropertiesRequestDTO } from './dto/updateLanguagePropertiesRequestDTO.model';
+import { CaProcessReportListResponseDTO } from "./dto/caProcessReportListResponseDTO.model";
+import { CaProcessReportUpdateSaveResponseDTO } from "./dto/caProcessReportUpdateSaveResponseDTO.model";
+import { CaProcessReportUpdateSaveRequestDTO } from "./dto/caProcessReportUpdateSaveRequestDTO.model";
+import { CaProcessReportRequestDTO } from "./dto/caProcessReportRequestDTO.model";
+import { NcProcessReportTypeListResponseDTO } from "./dto/ncProcessReportTypeListResponseDTO.model";
+import { NcProcessReportTypeRequestDTO } from "./dto/ncProcessReportTypeRequestDTO.model";
+import { NcProcessReportTypeResponseDTO } from "./dto/ncProcessReportTypeResponseDTO.model";
 import { SupplierSiteCodesRequestDTO } from './dto/supplierSiteCodesRequestDTO.model';
 import { SupplierSiteCodesResponseDTO } from './dto/supplierSiteCodesResponseDTO.model';
 import { GetCalRecordRequestDTO } from './dto/getCalRecordRequestDTO.model';
@@ -3807,6 +3814,26 @@ export class AngularDataService {
 
     saveCustomLanguageProperties(params: UpdateLanguagePropertiesRequestDTO) {
         return this.doPut<BaseDTO>('saveCustomLanguageProperties', params);
+    }
+
+    getCaProcessReportList(params :  CaProcessReportRequestDTO ) {
+        return this.doPut<CaProcessReportListResponseDTO>('ca/getCaProcessReportList', params);
+    }
+
+    deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {
+        return this.doPut<BaseDTO>('ca/deleteCaProcessReportRecord', params);
+    }
+
+    updateSaveCaProcessReportRecord(params : CaProcessReportUpdateSaveRequestDTO ) {
+        return this.doPut<CaProcessReportUpdateSaveResponseDTO>('ca/updateSaveCaProcessReportRecord', params);
+    }
+
+    getNcProcessReportTypeList(params : BaseRequestDTO ) {
+        return this.doPut<NcProcessReportTypeListResponseDTO>('nc/getNcProcessReportTypeList', params);
+    }
+
+    saveUpdateNcProcessReportType(params : NcProcessReportTypeRequestDTO ) {
+        return this.doPut<NcProcessReportTypeResponseDTO>('nc/saveUpdateNcProcessReportType', params);
     }
     getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
         return this.doPut<SupplierSiteCodesResponseDTO>('testInspect/getSupplierSiteCodes', params, false);

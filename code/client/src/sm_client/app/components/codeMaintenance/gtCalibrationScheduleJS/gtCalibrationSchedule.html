@@ -1,0 +1,263 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].CALIBRATION_SCHEDULE}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.triggerReport()">
+        <div class="col-md-8 col-sm-12">  
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}"></label>{{vm.vari[0].FROM}}</label>
+                        <tip-date-field 
+                        type="date"
+                        max='9999-12-31'
+                        min='1900-01-01'
+                        ng-model="vm.record.dateCreatedFrom"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:0')"
+                        show-message-in-modal="true"></tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <tip-date-field 
+                        type="date"
+                        max='9999-12-31'
+                        min='1900-01-01'
+                        ng-model="vm.record.dateCreatedTo"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:1')"
+                        show-message-in-modal="true"></tip-date-field>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                    <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:2')" >
+                    <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.category" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:3')" >
+                    <!-- <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.location" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:4')" >
+                    <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.gtStatusCode" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].TOOL_STATUS, 'Tool_Status', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:5')" >
+                    <span ng-click="vm.openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.commRefNum" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PROCEDURE_CODE, 'Procedure_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:6')" >
+                    <span ng-click="vm.openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                    <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.record.workCenter" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:7')" >
+                    <datalist id="workCenterMRUList">
+                        <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:8')" >
+                    <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_TECHNICIAN}}">{{vm.vari[0].GT_TECHNICIAN}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.technician" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].GT_TECHNICIAN, 'GT_TECHNICIAN', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:9')" >
+                    <span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
+                    <input ng-disabled="vm.record.reportOption != 'E'" type="text" class="form-control" list="supplierMRUList" ng-model="vm.record.supplier" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].GT_SUPPLIER, 'Supplier', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:10')" >
+                    <datalist id="supplierMRUList">
+                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                    <!-- <input ng-disabled="vm.record.reportOption != 'E'" type="text" class="form-control" ng-model="vm.record.siteCode" name="none" autocomplete="off"> -->
+                    <select ng-disabled="vm.record.reportOption != 'E'" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.record.siteCode"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:11')" >
+                        <option ng-repeat="select in vm.siteCodeList" value="{{select}}">{{select}}</option>
+                    </select> 
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.gtype" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'Asset_Number', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:12')" >
+                    <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:13')" >
+                    <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
+                    <input type="checkbox" ng-model="vm.record.useToolFilter" ng-focus="vm.helpModalListener(vm.vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:14')"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_SELECTION}}">{{vm.vari[0].REPORT_SELECTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.reportSelection" value="D" ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Calibration_Type_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:17')" />
+                                <label>{{vm.vari[0].DATE_SCHEDULED}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.reportSelection" value="P" ng-focus="vm.helpModalListener(vm.vari[0].PM_SCHEDULE_OVERDUE, 'Calibration_Type_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:18')"/>
+                                <label>{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-change="vm.changeReportOption(true)" ng-model="vm.record.reportOption" value="P"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ALL_GAGES, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:19')" />
+                                <label>{{vm.vari[0].ALL_GAGES}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-change="vm.changeReportOption(false)" ng-model="vm.record.reportOption" value="E"
+                                ng-focus="vm.helpModalListener(vm.vari[0].GT_CALIBRATED_EXT, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:20')" />
+                                <label>{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-change="vm.changeReportOption(true)" ng-model="vm.record.reportOption" value="I"
+                                ng-focus="vm.helpModalListener(vm.vari[0].GT_CALIBRATED_INT, 'Report_Option', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:21')" />
+                                <label>{{vm.vari[0].GT_CALIBRATED_INT}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.orderBy" value="D" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:22')" />
+                                <label>{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.orderBy" value="A" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:23')" />
+                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.orderBy" value="G" ng-focus="vm.helpModalListener(vm.vari[0].GT_LOGIN_ID, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:24')" />
+                                <label>{{vm.vari[0].GT_LOGIN_ID}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div  class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="N" ng-focus="vm.helpModalListener(vm.vari[0].NO_GROUPING, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vm.vari[0].NO_GROUPING}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="S" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:15')" />
+                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="L" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="T" ng-focus="vm.helpModalListener(vm.vari[0].GT_TECHNICIAN, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vm.vari[0].GT_TECHNICIAN}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<!-- <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>-->
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform> 
+<tiptooltypefindform pagescope="vm" lang="vm.vari[0]"></tiptooltypefindform>
+<tipstockroomfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomfindform>
+<tipworkcenterfind pagescope="vm" lang="vm.vari[0]"></tipworkcenterfind>
+<tipprocedurecodefindform pagescope="vm" lang="vm.vari[0]"></tipprocedurecodefindform>
+<tipassetstatusfindform pagescope="vm" lang="vm.vari[0]"></tipassetstatusfindform>
+<tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>    
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"> </tipassetnumberfindform>
