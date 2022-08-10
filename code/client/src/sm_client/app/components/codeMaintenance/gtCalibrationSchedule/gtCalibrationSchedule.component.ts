@@ -30,18 +30,6 @@ import { GtCalibrationScheduleDTO } from 'src/sm_client/app/common/dataservice/d
     templateUrl: './gtCalibrationSchedule.html'
   })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
-    findFormLoaded: {
-        locationCode?: boolean;
-        project?: boolean;
-        workCenter?: boolean;
-        assetType?: boolean;
-        stockRoom?: boolean;
-        stockRoomLoc?: boolean;
-        assetNumber?: boolean;
-        assetStatus?: boolean;
-        assetCategory?: boolean;
-        procedureCode?: boolean;
-    } = {};
     vari: any[];
     siteCodeList: string[];
     workCenterMRUValues: string[];
@@ -116,10 +104,6 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
-    /***************************************************** */
-
     
     activate() {
         if (this.userData.gtData) {

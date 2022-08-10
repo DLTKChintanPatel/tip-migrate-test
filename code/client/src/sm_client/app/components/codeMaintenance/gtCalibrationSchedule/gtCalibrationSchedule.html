@@ -21,10 +21,10 @@
                             type="date"
                             max='9999-12-31'
                             min='1900-01-01'
-                            [(ngModel)]="record.dateCreatedFrom"
-                            class-name="form-control" 
+                            [(value)]="record.dateCreatedFrom"
+                            className="form-control" 
                             (focus)="helpModalListener(vari[0].FROM, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:0')"
-                            show-message-in-modal="true">
+                            showMessageInModal="true">
                         </tip-date-field>
                     </div>
                     <div class="col-md-6">
@@ -33,10 +33,10 @@
                             type="date"
                             max='9999-12-31'
                             min='1900-01-01'
-                            [(ngModel)]="record.dateCreatedTo"
-                            class-name="form-control" 
+                            [(value)]="record.dateCreatedTo"
+                            className="form-control" 
                             (focus)="helpModalListener(vari[0].TO, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:1')"
-                            show-message-in-modal="true">
+                            showMessageInModal="true">
                         </tip-date-field>
                     </div>
                 </div>
@@ -108,7 +108,7 @@
                     <datalist id="supplierMRUList">
                         <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                     </datalist>
-                    <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span [hidden]="record.reportOption != 'E'" (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
