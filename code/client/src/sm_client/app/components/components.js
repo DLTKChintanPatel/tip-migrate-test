@@ -109,7 +109,7 @@ import './codeMaintenance/assetRepair/assetRepair';
 // import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 // import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 //import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
-import './codeMaintenance/gtPmHistory/gtPmHistory';
+// import './codeMaintenance/gtPmHistory/gtPmHistory';
 //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
@@ -287,7 +287,7 @@ export default angular.module('app.components', [
     // 'app.gtoverdueassets',
     // 'app.gtcalibrationhistory',
     //'app.gtreprintreceipts',
-    'app.gtpmhistory',
+    // 'app.gtpmhistory',
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
     'app.defaultcalibration',
