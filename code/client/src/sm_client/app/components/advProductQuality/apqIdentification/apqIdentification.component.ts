@@ -8,7 +8,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
@@ -36,6 +36,7 @@ import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
@@ -49,21 +50,6 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
     selector: 'apq-identification'
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded: {
-        dataSegment?: any;
-        infoDrillDown?: any;
-        supplier?: boolean;
-        customer?: boolean;
-        program?: boolean;
-        project?: boolean;
-        contract?: boolean;
-        productSubGroup?: boolean;
-        productGroup?: boolean;
-        partNumber?: boolean;
-        alternatePart?: boolean;
-        poNumber?: boolean,
-        owner?: boolean,
-    } = {};
     apqsn: number;
     apqRecord: ApqIdentificationApqRecord;
     criticalView: TipQaUiElement[] = [];
@@ -78,101 +64,58 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     // Find forms
-    poNumberFindForm: PoNumberFindFormComponent;
     isOwnerValid: boolean;
+    poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        if(element && this.findFormLoaded.poNumber) {
-            this.poNumberFindForm = element;
-            this.openPoNumberFindForm();
-        }
+        this.poNumberFindForm.componentSetter(element);
     }
-    alternateFindForm: AlternatePartFindFormComponent;
-    alternateFindFormOpenFn: Function;
+    alternateFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     @ViewChild(AlternatePartFindFormComponent) set alternateFindFormInit(element: AlternatePartFindFormComponent) {
-        if(element && this.findFormLoaded.alternatePart && this.alternateFindFormOpenFn) {
-            this.alternateFindForm = element;
-            this.alternateFindFormOpenFn();
-        }
+        this.alternateFindForm.componentSetter(element);
     }
-    partNumberFindForm: PartNumberFindFormComponent;
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        if(element && this.findFormLoaded.partNumber) {
-            this.partNumberFindForm = element;
-            this.openPartNumberFindForm();
-        }
+        this.partNumberFindForm.componentSetter(element);
     }
-    productGroupFindForm: ProductGroupFindFormComponent;
+    productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
     @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
-        if(element && this.findFormLoaded.productGroup) {
-            this.productGroupFindForm = element;
-            this.openProductGroupFindForm();
-        }
+        this.productGroupFindForm.componentSetter(element);
     }
-    productSubGroupFindForm: ProductSubGroupFindFormComponent;
+    productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
     @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
-        if(element && this.findFormLoaded.productSubGroup) {
-            this.productSubGroupFindForm = element;
-            this.openProductSubGroupFindForm();
-        }
+        this.productSubGroupFindForm.componentSetter(element);
     }
-    contractFindForm: ContractFindFormComponent;
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        if(element && this.findFormLoaded.contract) {
-            this.contractFindForm = element;
-            this.openContractFindForm();
-        }
+        this.contractFindForm.componentSetter(element);
     }
-    projectFindFormComponent: ProjectFindFormComponent;
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        if(element && this.findFormLoaded.project) {
-            this.projectFindFormComponent = element;
-            this.projectFindForm();
-        }
+        this.projectFindFormComponent.componentSetter(element);
     }
-    programFindForm: ProgramFindFormComponent;
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        if(element && this.findFormLoaded.program) {
-            this.programFindForm = element;
-            this.openProgramFindForm();
-        }
+        this.programFindForm.componentSetter(element);
     }
-    customerFindForm: CustomerFindFormComponent;
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        if(element && this.findFormLoaded.customer) {
-            this.customerFindForm = element;
-            this.openCustomerFindForm();
-        }
+        this.customerFindForm.componentSetter(element);
     }
-    loginIdFindForm: LoginIdFindFormComponent;
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        if(element && this.findFormLoaded.owner) {
-            this.loginIdFindForm = element;
-            this.openLoginIdFindForm();
-        }
+        this.loginIdFindForm.componentSetter(element);
     }
-    supplierFindForm: SupplierFindFormComponent;
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        if(element && this.findFormLoaded.supplier) {
-            this.supplierFindForm = element;
-            this.openSupplierFindForm();
-        }
+        this.supplierFindForm.componentSetter(element);
     }
-    infoDrillDownComponent: TipInfoDrilldownComponent;
-    infoDrillDownOpenFn: Function;
-    @ViewChild(TipInfoDrilldownComponent) set inforDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        if(element && this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDownComponent = element;
-            if(this.infoDrillDownOpenFn) {
-                this.infoDrillDownOpenFn();
-            }
-        }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
     }
-    dataSegmentFindForm: DataSegmentFindFormComponent;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        if(element && this.findFormLoaded.dataSegment) {
-            this.dataSegmentFindForm = element;
-            this.addDataSegment();
-        }
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -184,7 +127,6 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
         super( 'apqIdentification', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
-        this.findFormLoaded = {};
 
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("apqsn"))  {
@@ -715,11 +657,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openPoNumberFindForm() {
-        if(this.findFormLoaded.poNumber) {
-            this.poNumberFindForm.showFindForm(this, false);
-        } else {
-            this.findFormLoaded.poNumber = true;
-        }
+        this.poNumberFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(this, false);
+            })
     }
 
     poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
@@ -736,23 +677,19 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
     openSupPartFindForm() {
-        if(this.findFormLoaded.alternatePart) {
-            this.focusId = 'apqSupPn';
-            this.alternateFindForm.showFindForm(false, this.apqRecord.apqPn);
-        } else {
-            this.findFormLoaded.alternatePart = true;
-            this.alternateFindFormOpenFn = this.openSupPartFindForm.bind(this);
-        }
+        this.focusId = 'apqSupPn';
+        this.alternateFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false, this.apqRecord.apqPn);
+            })
     }
 
     openMfgPartFindForm() {
-        if(this.findFormLoaded.alternatePart) {
-            this.focusId = 'mfgPartNumber';
-            this.alternateFindForm.showFindForm(false, this.apqRecord.apqPn);
-        } else {
-            this.findFormLoaded.alternatePart = true;
-            this.alternateFindFormOpenFn = this.openMfgPartFindForm.bind(this);
-        }
+        this.focusId = 'mfgPartNumber';
+        this.alternateFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false, this.apqRecord.apqPn);
+            })
     }
 
     alternatePartGridClickOK(selectedRows: AlternatePartFindFormEvent) {
@@ -773,11 +710,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openPartNumberFindForm() {
-        if(this.findFormLoaded.partNumber) {
-            this.partNumberFindForm.showFindForm(false);
-        } else {
-            this.findFormLoaded.partNumber = true;
-        }
+        this.partNumberFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
@@ -807,11 +743,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductGroupFindForm() {
-        if(this.findFormLoaded.productGroup) {
-            this.productGroupFindForm.showFindForm(false);
-        } else {
-            this.findFormLoaded.productGroup = true;
-        }
+        this.productGroupFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
@@ -824,11 +759,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductSubGroupFindForm() {
-        if(this.findFormLoaded.productSubGroup) {
-            this.productSubGroupFindForm.showFindForm(false);
-        } else {
-            this.findFormLoaded.productSubGroup = true;
-        }
+        this.productSubGroupFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent) {
@@ -840,11 +774,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
     openContractFindForm() {
-        if(this.findFormLoaded.contract) {
-            this.contractFindForm.showFindForm(false);
-        } else {
-            this.findFormLoaded.contract = true;
-        }
+        this.contractFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     contractFindFormGridClickOK(selectedRow: ContractFindFormEvent) {
@@ -860,11 +793,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     projectFindForm() {
-        if(this.findFormLoaded.project) {
-            this.projectFindFormComponent.showFindForm(false);
-        } else {
-            this.findFormLoaded.project = true;
-        }
+        this.projectFindFormComponent.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
@@ -881,17 +813,16 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProgramFindForm() {
-        if(this.findFormLoaded.program) {
-            let findFormParams: any = {};
-            findFormParams.moduleType = "APQ";
-            findFormParams.useContractToProgram = "F";
-            findFormParams.contract = "";
-            findFormParams.useProjectToProgram = "F";
-            findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
-            this.programFindForm.showFindForm(findFormParams, false);
-        } else {
-            this.findFormLoaded.program = true;
-        }
+        let findFormParams: any = {};
+        findFormParams.moduleType = "APQ";
+        findFormParams.useContractToProgram = "F";
+        findFormParams.contract = "";
+        findFormParams.useProjectToProgram = "F";
+        findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
+        this.programFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(findFormParams, false);
+            })
     }
 
     programFindFormGridClickOK(programRowData: ProgramFindFormEvent) {
@@ -904,11 +835,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openCustomerFindForm() {
-        if(this.findFormLoaded.customer) {
-            this.customerFindForm.showFindForm();
-        } else {
-            this.findFormLoaded.customer = true;
-        }
+        this.customerFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
@@ -921,11 +851,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openLoginIdFindForm() {
-        if(this.findFormLoaded.owner) {
-            this.loginIdFindForm.showFindForm();
-        } else {
-            this.findFormLoaded.owner = true;
-        }
+        this.loginIdFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
@@ -956,11 +885,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openSupplierFindForm() {
-        if(this.findFormLoaded.supplier) {
-            this.supplierFindForm.showFindForm();
-        } else {
-            this.findFormLoaded.supplier = true;
-        }
+        this.supplierFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
     supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent) {
@@ -976,11 +904,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     
     addDataSegment() {
-        if(this.findFormLoaded.dataSegment) {
-            super.addDataSegment(this.dataSegmentFindForm);
-        } else {
-            this.findFormLoaded.dataSegment = true;
-        }
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element))
     }
 
     lookupPartNumber () {
@@ -993,53 +918,45 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     drilldownBuyer() {
-        this.infoDrillDownOpenFn = this.drilldownBuyer.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner() {
-        this.infoDrillDownOpenFn = this.drilldownPlanner.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     supplierDrillDownOpen() {
-        this.infoDrillDownOpenFn = this.supplierDrillDownOpen.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord.siteCode);
     }
 
     partNumberDrillDownOpen() {
-        this.infoDrillDownOpenFn = this.partNumberDrillDownOpen.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     ownerDrillDownOpen() {
-        this.infoDrillDownOpenFn = this.ownerDrillDownOpen.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
     drilldownApqInspector() {
-        this.infoDrillDownOpenFn = this.drilldownApqInspector.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
     drilldownRevisedBy() {
-        this.infoDrillDownOpenFn = this.drilldownRevisedBy.bind(this);
         this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            if(this.findFormLoaded.infoDrillDown) {
-                let params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  fieldData,
-                    "drilldownValue2": fieldData2,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
-                };
-                this.infoDrillDownComponent.showInfoDrilldown(caption, params);
-            } else {
-                this.findFormLoaded.infoDrillDown = true;
-            }
+            this.infoDrillDownComponent.loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                });
         }
     }
 

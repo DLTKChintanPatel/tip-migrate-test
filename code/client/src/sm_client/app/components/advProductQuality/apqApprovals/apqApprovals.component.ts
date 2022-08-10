@@ -15,6 +15,7 @@ import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/info
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -54,10 +55,6 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     apqApprovalsGridConfig: TipGridConfig<ApqAppr>;
     commentsAttachSettings: TipAttachmentSettings;
     updateCommentsAttachSettings: TipAttachmentSettings;
-    findFormLoaded: {
-        infoDrillDown?: boolean;
-        reassign?: boolean
-    } = {};
     previousDescriptionText: string;
     previousAttachmentGrp: number;
     selectedRowData: ApqAppr;
@@ -68,24 +65,13 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoForModal') instructionsMemoForModal: DxHtmlEditorComponent;
     @ViewChild('updateCommentAttachment') updateCommentAttachment: TipAttachmentBarComponent;
-    
-    reassignFindForm: ReassigneeFindFormComponent;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        if(element && this.findFormLoaded.reassign && this.reassignFindForm != element) {
-            this.reassignFindForm = element;
-            this.addRequirement();
-        }
+        this.reassignFindForm.componentSetter(element);
     }
-    infoDrillDown: TipInfoDrilldownComponent;
-    infoDrillDownAfterInit: Function;
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        if(element && element != this.infoDrillDown) {
-            this.infoDrillDown = element;
-            if (this.infoDrillDownAfterInit) {
-                this.infoDrillDownAfterInit();
-                this.infoDrillDownAfterInit = null;
-            }
-        }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
     }
 
     @ViewChild(GridComponent) apqApprovalsGrid: GridComponent;
@@ -251,15 +237,18 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     addRequirement() {
         this.lockApq(this.apqRecord.apqsn);
-        if(this.findFormLoaded.reassign) {
-            this.addApprovalGrp = true;
-            this.reassignFindForm.showPersonApprovalFindForm(false);
-        } else {
-            this.findFormLoaded.reassign = true;
-        }
+        this.reassignFindForm.loadComponent()
+            .then(element => {
+                this.addApprovalGrp = true;
+                element.showPersonApprovalFindForm(false);
+            });
     }
 
     approvalGroupFindFormGridClickCancel() {
+        this.reassignFindForm.loadComponent()
+            .then(element => {
+                element.assigneeModelClickCancel()
+            })
         this.unlockApq(this.apqRecord.apqsn);
     }
 
@@ -603,15 +592,14 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        if (this.findFormLoaded.infoDrillDown) {
-            this.infoDrillDown.showInfoDrilldown(caption, {
-                drilldownType,
-                drilldownValue: drilldownValue,
-                businessUnit: this.userData.businessUnit
+        this.infoDrillDownComponent
+            .loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
             });
-        } else {
-            this.findFormLoaded.infoDrillDown = true;
-            this.infoDrillDownAfterInit = () => this.viewInfoDrillDown(drilldownValue, caption, drilldownType);
-        }
     }
 }

@@ -60,6 +60,7 @@ import { CaNotificationTemplateModule } from "./correctiveAction/caAdministratio
 import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
 import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
+import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
 
 @NgModule({
   imports: [
@@ -70,6 +71,7 @@ import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/d
     MasterDataModule,
     AccessControlModule,
     NonconformanceModule,
+    ChLetterTypeModule,
     AuditAdministrationModule,
     GtConsumablesModule,
     NcVoidModule,

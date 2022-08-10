@@ -38,11 +38,7 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     departmentMap: Map<string, string>;
     currentActionHistoryComments: string;
     commentsAttachSettings: TipAttachmentSettings;
-    findFormLoaded: {
-        infoDrillDown?: boolean
-    } = {};
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    infoDrillDownAfterInit: Function;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }

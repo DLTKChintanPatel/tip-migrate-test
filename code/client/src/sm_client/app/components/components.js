@@ -131,7 +131,7 @@ import checkInTransaction from './gageAndTool/process/transactions/checkInTransa
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
-import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
+// import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
@@ -307,7 +307,7 @@ export default angular.module('app.components', [
     'app.rimasterrelation',
     'app.ipmasterrelation',
     'app.rimaintenance',
-    'app.chlettertype',
+    // 'app.chlettertype',
     // 'app.chreports',
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',

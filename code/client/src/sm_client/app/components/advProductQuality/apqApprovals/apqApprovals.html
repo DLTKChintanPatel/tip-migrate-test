@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
@@ -35,7 +36,6 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <!-- <div id="instructionsMemo" dx-html-editor="getEditorConfigForComments(false)"></div> -->
                     <dx-html-editor
                         #instructionsMemo
                         [value]="apqData.descriptionText"
@@ -77,7 +77,6 @@
                             #instructionsMemoForModal
                             [(value)]="apqData.descriptionText"
                         ></dx-html-editor>
-                        <!-- <div id="instructionsMemoForModal" dx-html-editor="getEditorConfigForComments(true)"></div> -->
                     </div>
                 </div>
                 <div class="row">
@@ -132,5 +131,5 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="findFormLoaded.reassign" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>
