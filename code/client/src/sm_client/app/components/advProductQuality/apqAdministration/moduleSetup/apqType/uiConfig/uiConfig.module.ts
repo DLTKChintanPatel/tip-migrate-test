@@ -6,8 +6,10 @@ import { UIRouterModule } from "@uirouter/angular";
 import { apqTypeUiConfigState } from './uiConfig.state';
 import { ApqTypeUiConfig } from './uiConfig.component';
 import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import { ApqTypeUiConfigApqIdentificationModule } from './uiConfigApqIdentification/uiConfigApqIdentification.module';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { ApqTypeUiConfigApqIdentificationModule } from './uiConfigApqIdentification/uiConfigApqIdentification.module';
+import { ApqTypeUiConfigApqProcessingModule } from './uiConfigApqProcessing/uiConfigApqProcessing.module';
+import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigApqClosure.module';
 
 @NgModule({
   imports: [
@@ -21,6 +23,8 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
       ]
     }),
     ApqTypeUiConfigApqIdentificationModule,
+    ApqTypeUiConfigApqProcessingModule,
+    ApqTypeUiConfigApqClosureModule
   ],
   declarations: [ ApqTypeUiConfig ],
   entryComponents: []
