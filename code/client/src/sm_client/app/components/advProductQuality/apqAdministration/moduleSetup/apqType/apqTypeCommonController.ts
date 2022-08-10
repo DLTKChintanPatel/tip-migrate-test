@@ -161,7 +161,7 @@ class ApqTypeCommonController extends BaseComponentController {
     }
 
     isLanguageEdited() {
-        return this.domain.localizationService.edited;
+        return this.domain.localizationService?.edited;
     }
 }
 
