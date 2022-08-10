@@ -6,8 +6,8 @@ import DataService from '../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import {ReorderPointService} from './reorderPoint.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { ToolTypeFindFormComponent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { StockRoomFindFormComponent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { ConsumableInventoryFindFormComponent } from '../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -88,7 +88,7 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
         }
     }
 
-    toolTypeFindFormGridClickOK(row) {
+    toolTypeFindFormGridClickOK(row: ToolTypeFindFormEvent) {
         if (row && row.length > 0) {
             this.record.gtype = row[0].gtype;
         }
@@ -102,7 +102,7 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
         }
     }
 
-    stockRoomFindFormGridClickOK(row) {
+    stockRoomFindFormGridClickOK(row: StockRoomFindFormEvent) {
         if (row.length > 0) {
             this.record.stockRoom = row[0].stockRoom;
         }
@@ -116,7 +116,7 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
         }
     }
 
-    consumableInventoryFindFormGridClickOK(rows) {
+    consumableInventoryFindFormGridClickOK(rows: GtInventory[]) {
         if (rows && rows.length > 0) {
             this.record.itemNumber = rows[0].itemNumber;
         }

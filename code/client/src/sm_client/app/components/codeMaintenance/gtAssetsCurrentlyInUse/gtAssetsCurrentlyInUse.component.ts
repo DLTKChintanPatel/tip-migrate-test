@@ -8,15 +8,15 @@ import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { LocationFindFormComponent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { StockRoomLocFindFormComponent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { FactoryFindFormComponent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { WorkCenterFindFormComponent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ToolTypeFindFormComponent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { StockRoomFindFormComponent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GtToolCurrentlyInUseReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCurrentlyInUseReportRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
@@ -237,7 +237,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    toolTypeFindFormGridClickOK(row) {
+    toolTypeFindFormGridClickOK(row: ToolTypeFindFormEvent) {
         if (row && row.length > 0) {
             this.record.gtype = row[0].gtype;
         }
@@ -251,7 +251,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    stockRoomFindFormGridClickOK(row) {
+    stockRoomFindFormGridClickOK(row: StockRoomFindFormEvent) {
         if (row && row.length > 0) {
             this.record.stockRoom = row[0].stockRoom;
         }
@@ -265,7 +265,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    loginIdFindFormGridClickOK(rows) {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         if (rows && rows.length > 0) {
             this.record.employee = rows[0].loginId;
         }
@@ -279,7 +279,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    factoryFindFormGridClickOK ( selectedRow ) {
+    factoryFindFormGridClickOK ( selectedRow: FactoryFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
             this.record.factoryCode = selectedRow[0].factoryCode;
         }
@@ -293,7 +293,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    supplierFindFormGridClickOK ( selectedRows ) {
+    supplierFindFormGridClickOK (selectedRows: SupplierFindFormEvent) {
         if (selectedRows && selectedRows[0] && selectedRows[0].supplierNumber) {
             this.record.supplier = selectedRows[0].supplierNumber;
             this.supplierChanged();
@@ -324,7 +324,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    locationFindFormGridClickOK(data) {
+    locationFindFormGridClickOK(data: LocationFindFormEvent) {
         if (data && data.length > 0 && this.record.transaction == 'E') {
             this.record.locationCode = data[0].locateCode;
         }
@@ -338,7 +338,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    stockRoomLocFindFormGridClickOK(rows) {
+    stockRoomLocFindFormGridClickOK(rows: StockRoomLocFindFormEvent) {
         if (rows && rows.length > 0) {
             this.record.stockRoomLocation = rows[0].location;
         }
@@ -391,7 +391,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         }
     }
 
-    workCenterFindFormGridClickOK(row) {
+    workCenterFindFormGridClickOK(row: WorkCenterFindFormEvent) {
         if (row && row.length > 0 && this.record.transaction == 'E') {
             this.record.workCenter = row[0].workCenter;
         }
