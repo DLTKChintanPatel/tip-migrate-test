@@ -104,9 +104,9 @@ import './codeMaintenance/assetInventory/assetInventory';
 import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
-import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
-import './codeMaintenance/gtInactiveTools/gtInactiveTools';
-import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
+// import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
+// import './codeMaintenance/gtInactiveTools/gtInactiveTools';
+// import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 // import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 import './codeMaintenance/gtPmHistory/gtPmHistory';
@@ -282,9 +282,9 @@ export default angular.module('app.components', [
     'app.assetrepair',
     'app.gtpmschedule',
     'app.gtcertificationletter',
-    'app.gtcalibrationschedule',
-    'app.gtinactivetools',
-    'app.gtoverdueassets',
+    // 'app.gtcalibrationschedule',
+    // 'app.gtinactivetools',
+    // 'app.gtoverdueassets',
     // 'app.gtcalibrationhistory',
     'app.gtreprintreceipts',
     'app.gtpmhistory',
